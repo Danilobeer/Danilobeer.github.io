@@ -1,0 +1,18 @@
+{
+  "name": "GiroSync Global — Coletor AR, Termômetro & Auditoria DPCorp",
+  "short_name": "GiroSync",
+  "description": "Plataforma global de inventário geral e rotativo offline-first com Coletor AR, conversão DUN-14, monitor FEFO, Termômetro de Equipe e trilha SOC 1.",
+  "start_url": "/modulos/girosync/",
+  "scope": "/modulos/girosync/",
+  "display": "standalone",
+  "background_color": "#03060D",
+  "theme_color": "#0D9488",
+  "icons": [
+    {
+      "src": "/modulos/girosync/logo.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    }
+  ]
+}

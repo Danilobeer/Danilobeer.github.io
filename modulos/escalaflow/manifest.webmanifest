@@ -1,0 +1,20 @@
+{
+  "id": "/modulos/escalaflow/",
+  "name": "EscalaFlow 5x2 — Gestão Comercial de Escalas",
+  "short_name": "EscalaFlow 5x2",
+  "description": "Gestão comercial amigável de escalas 5x2 (EC 141/2026 • 42h/40h), horários de pico, intervalos de almoço, feriados, impressão A4 e comunicados via WhatsApp.",
+  "start_url": "/modulos/escalaflow/",
+  "scope": "/modulos/escalaflow/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f8fafc",
+  "theme_color": "#0d9488",
+  "icons": [
+    {
+      "src": "/modulos/escalaflow/logo.jpg",
+      "sizes": "1024x1024",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

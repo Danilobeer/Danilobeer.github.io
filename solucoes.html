@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soluções Comerciais &amp; Simuladores — DPCorp (Grupo DP)</title>
+  <meta name="description" content="Simule ganhos operacionais com DP Retail Suite (EscalaFlow 5x2 + GiroSync), DP Shield Enterprise, Look BrewLab 4.0 e DP Fiscal & Margem Express." />
+  <meta name="theme-color" content="#03060d" />
+  <link rel="canonical" href="https://dpcorp-portal.web.app/solucoes" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#03060d; --card:#0b1221; --cyan:#00f2fe; --green:#10b981; --gold:#ffd600; --text:#f3f5f8; --muted:#94a3b8; --border:rgba(255,255,255,0.08); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; line-height:1.6; padding:32px 20px 80px; }
+    .mono { font-family:'JetBrains Mono',monospace; }
+    .wrap { max-width:1120px; margin:0 auto; }
+    .nav { display:flex; justify-content:space-between; align-items:center; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:36px; }
+    .nav a { color:var(--cyan); text-decoration:none; font-family:'JetBrains Mono',monospace; font-size:0.85rem; }
+    h1 { font-size:clamp(2rem,4vw,2.9rem); font-weight:800; margin-bottom:12px; }
+    .sub { color:var(--muted); max-width:780px; margin-bottom:36px; }
+    .sim-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:24px; margin-bottom:44px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:26px; }
+    .card h2 { font-size:1.25rem; margin-bottom:8px; }
+    .field { margin-top:14px; }
+    .field label { display:block; font-size:0.82rem; color:var(--muted); margin-bottom:6px; }
+    .field input { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:#050a14; color:var(--text); font-family:'JetBrains Mono',monospace; }
+    .res { margin-top:18px; padding:16px; border-radius:12px; background:rgba(0,242,254,0.06); border:1px solid rgba(0,242,254,0.25); }
+    .res-val { font-family:'JetBrains Mono',monospace; font-size:1.4rem; font-weight:700; color:var(--cyan); }
+    .links-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; }
+    .proj-link { display:block; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; text-decoration:none; color:var(--text); transition:border-color 0.2s; }
+    .proj-link:hover { border-color:var(--cyan); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <a href="/">← Portal DPCorp</a>
+      <span class="mono" style="color:var(--muted);font-size:0.78rem;">SUITE COMERCIAL B2B · GRUPO DP</span>
+    </div>
+    <span class="mono" style="color:var(--cyan);font-size:0.78rem;">// SIMULADORES INTERATIVOS &amp; SOLUÇÕES</span>
+    <h1>Potência Operacional para Varejo, Indústria &amp; Digital</h1>
+    <p class="sub">Teste na prática o impacto financeiro e operacional das nossas suítes integradas antes mesmo de implantar na sua operação.</p>
+
+    <div class="sim-grid">
+      <div class="card">
+        <span class="mono" style="color:var(--cyan);font-size:0.74rem;">DP RETAIL SUITE · ESCALAFLOW + GIROSYNC</span>
+        <h2>Simulador de Economia no Varejo</h2>
+        <div class="field">
+          <label>Faturamento Mensal da Loja (R$)</label>
+          <input type="number" id="fatLoja" value="350000" oninput="calcVarejo()" />
+        </div>
+        <div class="field">
+          <label>Número de Colaboradores na Escala</label>
+          <input type="number" id="qtdFunc" value="20" oninput="calcVarejo()" />
+        </div>
+        <div class="res">
+          <div style="font-size:0.8rem;color:var(--muted);">Economia Estimada / Mês (Prevenção FEFO + Horas Escala):</div>
+          <div class="res-val" id="resVarejo">R$ 7.450,00 / mês</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="mono" style="color:var(--green);font-size:0.74rem;">DP FISCAL &amp; MARGEM EXPRESS</span>
+        <h2>Calculadora Rápida de Margem E-commerce</h2>
+        <div class="field">
+          <label>Preço de Venda no Marketplace (R$)</label>
+          <input type="number" id="precoVenda" value="129.90" step="0.10" oninput="calcMargem()" />
+        </div>
+        <div class="field">
+          <label>Custo do Produto + Embalagem (R$)</label>
+          <input type="number" id="custoProd" value="54.00" step="0.10" oninput="calcMargem()" />
+        </div>
+        <div class="field">
+          <label>Taxa Marketplace + Frete + Simples Nacional (%)</label>
+          <input type="number" id="taxasTot" value="28" step="0.5" oninput="calcMargem()" />
+        </div>
+        <div class="res">
+          <div style="font-size:0.8rem;color:var(--muted);">Lucro Líquido Real por Unidade:</div>
+          <div class="res-val" id="resMargem" style="color:var(--green);">R$ 39,53 (30,4%)</div>
+        </div>
+      </div>
+    </div>
+
+    <h2 style="font-size:1.35rem;margin-bottom:16px;">Explore as Novas Verticais do Grupo DP</h2>
+    <div class="links-grid">
+      <a href="/projetos/escalaflow" class="proj-link"><strong style="color:var(--cyan);">DP Retail Suite</strong><p style="font-size:0.84rem;color:var(--muted);margin-top:6px;">EscalaFlow 5x2 + GiroSync + Ramal 200 integrados.</p></a>
+      <a href="/projetos/look-brewlab" class="proj-link"><strong style="color:var(--gold);">Look BrewLab 4.0</strong><p style="font-size:0.84rem;color:var(--muted);margin-top:6px;">Engenharia cervejeira, IoT e APPCC.</p></a>
+      <a href="/projetos/aegis-core" class="proj-link"><strong style="color:var(--cyan);">DP Shield Enterprise</strong><p style="font-size:0.84rem;color:var(--muted);margin-top:6px;">MDM e DNS Zero-Trust para frotas corporativas.</p></a>
+      <a href="/projetos/fiscal-margem" class="proj-link"><strong style="color:var(--green);">DP Fiscal &amp; Margem Express</strong><p style="font-size:0.84rem;color:var(--muted);margin-top:6px;">Precificação líquida real para marketplaces.</p></a>
+    </div>
+  </div>
+
+  <script>
+    function calcVarejo() {
+      var fat = parseFloat(document.getElementById('fatLoja').value) || 0;
+      var func = parseFloat(document.getElementById('qtdFunc').value) || 0;
+      var econPerdas = fat * 0.015; // Redução conservadora de 1,5% em vencimentos/ruptura FEFO
+      var econHoras = func * 110;   // Otimização administrativa de escalas e horas extras
+      var total = econPerdas + econHoras;
+      document.getElementById('resVarejo').innerText = total.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) + ' / mês';
+    }
+    function calcMargem() {
+      var pv = parseFloat(document.getElementById('precoVenda').value) || 0;
+      var cp = parseFloat(document.getElementById('custoProd').value) || 0;
+      var tx = (parseFloat(document.getElementById('taxasTot').value) || 0) / 100;
+      var liquido = pv - cp - (pv * tx);
+      var pct = pv > 0 ? (liquido / pv) * 100 : 0;
+      document.getElementById('resMargem').innerText = liquido.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) + ' (' + pct.toFixed(1) + '%)';
+    }
+  </script>
+  <script src="/assets/js/nav.js?v=10" defer></script>
+  <script src="/assets/js/i18n.js?v=10" defer></script>
+</body>
+</html>

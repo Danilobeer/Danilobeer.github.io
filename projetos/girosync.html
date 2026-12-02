@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GiroSync Global — Manual de Uso com Produtos &amp; Vitrine Oficial | DPCorp (Grupo DP)</title>
+  <meta name="description" content="GiroSync Global (br.com.dpcorp.girosync) — Plataforma global de inventário geral e rotativo em Android Nativo (Kotlin + Compose) + Google Cloud com Multi-Scan AR, DUN-14, OCR FEFO, Gemini Vision, Termômetro de Equipe e trilha SOC 1." />
+  <meta name="theme-color" content="#03060d" />
+  <link rel="canonical" href="https://dpcorp-portal.web.app/projetos/girosync" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="DPCorp · Grupo DP" />
+  <meta property="og:title" content="GiroSync Global — Plataforma de Inventário Geral &amp; Rotativo + Manual Ilustrado" />
+  <meta property="og:description" content="Coletor Android Offline-First (ML Kit + AR + DUN-14 + OCR FEFO + Gemini Vision) e Painel Supervisor em tempo real com trilha auditável SOC 1." />
+  <meta property="og:url" content="https://dpcorp-portal.web.app/projetos/girosync" />
+  <meta property="og:image" content="https://dpcorp-portal.web.app/assets/girosync.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "GiroSync Global",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Android 10+, Web Supervisor, PWA, Cloud Run",
+    "url": "https://dpcorp-portal.web.app/projetos/girosync",
+    "image": "https://dpcorp-portal.web.app/assets/girosync.webp",
+    "publisher": {
+      "@type": "Organization",
+      "name": "DPCorp — Grupo DP",
+      "url": "https://dpcorp-portal.web.app/"
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1" />
+  <style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; }
+    body {
+      background: var(--bg-primary); color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65; max-width: 100%; overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4 { overflow-wrap: break-word; word-wrap: break-word; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    a { color: inherit; }
+
+    header {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(3, 6, 13, 0.88);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav-container {
+      max-width: 1220px; margin: 0 auto; padding: 0 24px; height: 74px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
+    .brand-logo { width: 42px; height: 42px; border-radius: 11px; object-fit: cover; border: none; box-shadow: 0 0 14px rgba(0,242,254,0.22); }
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-name { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; line-height: 1.1; }
+    .brand-name span { color: var(--cyan); }
+    .brand-sub { font-size: 0.68rem; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
+    .nav-links { display: flex; align-items: center; gap: 15px; }
+    .nav-links a { text-decoration: none; white-space: nowrap; font-size: 0.84rem; font-weight: 500; color: var(--text-secondary); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--cyan); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 16px; border-radius: 11px; white-space: nowrap; font-size: 0.88rem; font-weight: 700;
+      text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: all 0.2s ease;
+    }
+    .btn-cyan {
+      background: linear-gradient(135deg, #00f2fe 0%, #0d9488 100%);
+      color: #03060d; box-shadow: 0 8px 24px rgba(0, 242, 254, 0.28);
+    }
+    .btn-cyan:hover { transform: translateY(-1px); box-shadow: 0 12px 30px rgba(0, 242, 254, 0.42); }
+    .btn-outline { background: rgba(255,255,255,0.03); color: var(--text-primary); border-color: var(--border-subtle); font-weight: 600; }
+    .btn-outline:hover { border-color: var(--cyan-border); background: rgba(0,242,254,0.08); color: var(--cyan); }
+
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    .breadcrumb {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text-muted);
+      padding: 28px 0 20px;
+    }
+    .breadcrumb a { color: var(--text-secondary); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--cyan); }
+
+    .proj-emblem-img {
+      border-radius: 16px; object-fit: cover; border: 1px solid var(--cyan-border);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.5); flex-shrink: 0; background: #03060d;
+    }
+    .tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--cyan); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+    .card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 24px 26px; }
+    .card h2, .card h3 { margin-bottom: 10px; }
+    .card p { color: var(--text-secondary); font-size: 0.94rem; }
+    .card p + p { margin-top: 10px; }
+
+    .proj-hero {
+      display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 34px; align-items: center;
+      padding: 12px 0 44px; border-bottom: 1px solid var(--border-subtle);
+    }
+    .proj-id-row { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+    .proj-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .pill {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.73rem; padding: 5px 12px;
+      border-radius: 999px; border: 1px solid var(--border-subtle); background: rgba(255,255,255,0.03);
+      color: var(--text-secondary);
+    }
+    .proj-hero h1 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.025em; }
+    .proj-lead { color: var(--text-secondary); font-size: 1.02rem; margin: 14px 0 24px; }
+    .proj-cover {
+      width: 100%; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--cyan-border);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.62); background: #050811;
+    }
+    .proj-cover img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+
+    .sec { padding: 48px 0 0; }
+    .sec h2 { font-size: 1.45rem; font-weight: 800; margin-bottom: 18px; letter-spacing: -0.02em; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .feats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .feat-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 22px 24px; }
+    .feat-card h3 { font-size: 1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 9px; }
+    .feat-card p { font-size: 0.9rem; color: var(--text-secondary); }
+    .fdot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--cyan); }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .gal-item {
+      background: var(--bg-card); border: 1px solid rgba(0, 242, 254, 0.22); border-radius: 16px;
+      overflow: hidden; transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .gal-item:hover { transform: translateY(-3px); border-color: var(--cyan); }
+    .gal-item.wide { grid-column: 1 / -1; }
+    .gal-item img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top center; display: block; background: #050811; }
+    .gal-cap { padding: 12px 16px; font-size: 0.84rem; color: var(--text-secondary); border-top: 1px solid var(--border-subtle); }
+    .gal-cap strong { color: var(--text-primary); display: block; font-size: 0.9rem; margin-bottom: 2px; }
+
+    /* Grade Visual de Produtos do Manual */
+    .prod-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 26px; }
+    .prod-card {
+      background: var(--bg-card); border: 1px solid rgba(0, 242, 254, 0.2); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .prod-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: #080e1c; }
+    .prod-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+    .prod-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--cyan); text-transform: uppercase; }
+    .prod-body h4 { font-size: 0.93rem; color: var(--text-primary); }
+    .prod-body p { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45; }
+    .prod-meta { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border-subtle); font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--teal-light); }
+
+    /* Manual Passo a Passo */
+    .manual-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .manual-step {
+      background: linear-gradient(180deg, rgba(0, 242, 254, 0.06) 0%, rgba(12, 18, 32, 0.98) 100%);
+      border: 1px solid rgba(0, 242, 254, 0.22); border-radius: 16px; padding: 22px 24px;
+    }
+    .manual-step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .manual-badge {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700;
+      padding: 4px 9px; border-radius: 8px; background: rgba(0, 242, 254, 0.14);
+      border: 1px solid rgba(0, 242, 254, 0.36); color: var(--cyan); flex-shrink: 0;
+    }
+    .manual-step h3 { font-size: 1rem; color: var(--text-primary); }
+    .manual-step p { font-size: 0.9rem; color: var(--text-secondary); }
+    .manual-step ul { margin-top: 8px; padding-left: 18px; color: var(--text-secondary); font-size: 0.87rem; display: grid; gap: 4px; }
+
+    .scope-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+    .scope-box { background: rgba(255,255,255,0.025); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 18px 20px; font-size: 0.9rem; color: var(--text-secondary); }
+    .scope-box strong { display: block; margin-bottom: 6px; font-size: 0.84rem; letter-spacing: 0.04em; text-transform: uppercase; }
+
+    .dist-box {
+      margin-top: 22px; padding: 20px 24px; border-radius: 16px;
+      background: rgba(0, 242, 254, 0.06); border: 1px dashed rgba(0, 242, 254, 0.38);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
+
+    .spec-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; margin-top: 20px; }
+    .spec-list { display: grid; gap: 12px; }
+    .spec-row { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border-subtle); font-size: 0.9rem; }
+    .spec-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .spec-row span:first-child { color: var(--text-muted); }
+    .spec-row strong { color: var(--text-primary); text-align: right; }
+    .stack-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .stack-pill {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; padding: 6px 12px; border-radius: 8px;
+      background: rgba(0, 242, 254, 0.1); border: 1px solid rgba(0, 242, 254, 0.3); color: var(--text-primary);
+    }
+    .privacy-box {
+      margin-top: 20px; padding: 18px 22px; border-radius: 14px;
+      background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3);
+      font-size: 0.92rem; color: var(--text-secondary);
+    }
+    .privacy-box strong { color: #34d399; }
+
+    .rel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .rel-card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px;
+      overflow: hidden; text-decoration: none; display: flex; flex-direction: column; transition: all 0.2s;
+    }
+    .rel-card:hover { transform: translateY(-3px); border-color: var(--cyan-border); }
+    .rel-thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #060a14; }
+    .rel-thumb > img:first-child { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .rel-logo {
+      position: absolute; bottom: 10px; left: 10px; width: 36px; height: 36px; border-radius: 9px;
+      object-fit: cover; border: 1px solid rgba(255,255,255,0.22); box-shadow: 0 6px 16px rgba(0,0,0,0.55);
+    }
+    .rel-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+    .rel-body strong { font-size: 0.98rem; color: var(--text-primary); }
+    .rel-body span:last-child { font-size: 0.83rem; color: var(--text-secondary); }
+
+    .pager {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+      margin-top: 32px; padding-top: 26px; border-top: 1px solid var(--border-subtle);
+    }
+    .pager-link {
+      display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 14px;
+      background: var(--bg-card); border: 1px solid var(--border-subtle); text-decoration: none; transition: all 0.2s;
+    }
+    .pager-link:hover { border-color: var(--cyan-border); background: var(--bg-card-hover); }
+    .pager-link.next { justify-content: flex-end; text-align: right; }
+    .pager-link img { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; border: 1px solid rgba(255,255,255,0.18); flex-shrink: 0; }
+    .pager-link small { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; }
+    .pager-link strong { font-size: 0.94rem; color: var(--text-primary); }
+
+    footer { margin-top: 84px; border-top: 1px solid var(--border-subtle); background: #02040a; }
+    .footer-inner {
+      max-width: 1220px; margin: 0 auto; padding: 34px 24px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+      color: var(--text-muted); font-size: 0.85rem;
+    }
+    .footer-brand { display: flex; align-items: center; gap: 12px; }
+    .footer-brand img { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--cyan-border); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { text-decoration: none; color: var(--text-secondary); }
+    .footer-links a:hover { color: var(--cyan); }
+
+    .dp-burger {
+      display: none; align-items: center; justify-content: center;
+      width: 40px; height: 40px; border-radius: 10px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12);
+      color: #f3f5f8; cursor: pointer; flex-shrink: 0;
+    }
+    .mobile-drawer { display: none; flex-direction: column; gap: 8px; padding: 16px 20px 24px; background: #050913; border-bottom: 1px solid rgba(0,242,254,0.22); }
+    .mobile-drawer.open { display: flex; }
+
+    @media (max-width: 960px) {
+      .prod-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .proj-hero, .two-col, .feats-grid, .gallery-grid, .manual-steps, .scope-grid, .spec-grid, .rel-grid, .pager { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-right > .btn { display: none !important; }
+      .dp-burger { display: inline-flex !important; }
+      .nav-container { padding: 0 16px !important; height: 66px !important; }
+      .brand-sub { display: none !important; }
+      .wrap { padding: 0 16px !important; }
+      .prod-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="/" class="brand">
+        <img src="/assets/logo-mark.webp" alt="Logo oficial DPCorp" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">DP<span>Corp</span></span>
+          <span class="brand-sub">Grupo DP · Holding &amp; Tech</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="/" data-i18n="nav.home">Início</a>
+        <a href="/sobre" data-i18n="nav.about">Sobre</a>
+        <a href="/#ecossistema" data-i18n="nav.projects">Projetos (<span class="dp-asset-count">22</span>)</a>
+        <a href="/engenharia" data-i18n="nav.engineering">Engenharia</a>
+        <a href="/status" data-i18n="nav.status">Status</a>
+        <a href="/contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+      <div class="nav-right" style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+        <a href="/modulos/girosync/" class="btn btn-cyan" style="padding:8px 14px;font-size:0.82rem;">Abrir GiroSync →</a>
+        <button type="button" class="dp-burger" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobileDrawer" class="mobile-drawer" aria-label="Menu móvel"></nav>
+  </header>
+
+  <main class="wrap">
+    <nav class="breadcrumb" aria-label="Caminho de navegação">
+      <a href="/">Início</a> <span>›</span>
+      <a href="/#ecossistema">Projetos</a> <span>›</span>
+      <span style="color:var(--text-primary);">GiroSync Global</span>
+    </nav>
+
+    <!-- Bloco 1: Hero do Projeto com Captura Real -->
+    <section class="proj-hero">
+      <div>
+        <div class="proj-id-row">
+          <img src="/assets/logos/girosync.webp" alt="Logo oficial GiroSync Global" class="proj-emblem-img" style="width:66px;height:66px;" />
+          <div>
+            <div class="mono" style="font-size:0.74rem;color:var(--cyan);text-transform:uppercase;letter-spacing:0.08em;">Operações &amp; Auditoria de Estoque · Auth-Gate</div>
+            <h1>GiroSync Global</h1>
+          </div>
+        </div>
+        <div class="proj-pills">
+          <span class="pill" style="color:#34d399;border-color:rgba(16,185,129,0.38);">● Em Produção (v2.0.0)</span>
+          <span class="pill" style="color:#00f2fe;border-color:rgba(0,242,254,0.38);">br.com.dpcorp.girosync</span>
+          <span class="pill" style="color:#5eead4;border-color:rgba(45,212,191,0.4);">Offline-First · AR · SOC 1</span>
+        </div>
+        <p class="proj-lead">
+          Plataforma global de inventário geral e rotativo para prestadoras de serviço, supermercados, atacarejos e redes farmacêuticas: une <strong>Coletor Android Nativo (Kotlin + Jetpack Compose)</strong> 100% offline-first, leitura em lote <strong>Multi-Scan AR</strong>, foto associada ao EAN-13, conversor de caixas <strong>DUN-14</strong>, OCR de Lote/Validade (<strong>PVPS/FEFO</strong>), <strong>Gemini Vision</strong> e Painel Supervisor em tempo real.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;">
+          <a href="/modulos/girosync/" class="btn btn-cyan" data-auth-gate="required">🔒 Abrir GiroSync (Supervisor &amp; Coletor) →</a>
+          <a href="#manual" class="btn btn-outline">📘 Manual de Uso + Produtos</a>
+          <a href="/#ecossistema" class="btn btn-outline">← Todos os <span class="dp-public-count">23</span> Projetos</a>
+        </div>
+      </div>
+
+      <div class="proj-cover">
+        <img src="/assets/girosync.webp" alt="Interface real em produção do GiroSync Global — Coletor AR e Catálogo Visual EAN" />
+      </div>
+    </section>
+
+    <!-- Bloco 2: Diferenciais Estruturais & Fronteira de Escopo -->
+    <section class="sec">
+      <span class="tag">// Engenharia Operacional de Alta Velocidade</span>
+      <h2>Substituição de coletores legados com zero perda em câmara fria</h2>
+      <div class="feats-grid">
+        <div class="feat-card">
+          <h3><span class="fdot"></span>Trava Física QR Code &amp; Contagem Cega</h3>
+          <p>Nenhum bip é aceito sem antes ler o QR Code colado na gôndola ou corredor (<span class="mono">ZN-01..N</span>). O saldo teórico do ERP permanece oculto na 1ª contagem para eliminar viés de confirmação.</p>
+        </div>
+        <div class="feat-card">
+          <h3><span class="fdot"></span>Foto Associada ao EAN &amp; Multi-Scan AR</h3>
+          <p>Exibe instantaneamente a miniatura cacheada da embalagem a cada leitura para evitar confusão entre gramaturas ou sabores similares, com varredura simultânea de prateleira em Realidade Aumentada.</p>
+        </div>
+        <div class="feat-card">
+          <h3><span class="fdot"></span>Conversor DUN-14, OCR FEFO &amp; Gemini Vision</h3>
+          <p>Multiplica caixas fechadas automaticamente pelo fator de embalagem, extrai Lote/Validade via ML Kit OCR sem digitação manual e identifica etiquetas rasuradas ou avarias com IA multimodal.</p>
+        </div>
+        <div class="feat-card">
+          <h3><span class="fdot"></span>Termômetro da Equipe &amp; Botão Pedir Ajuda</h3>
+          <p>O Supervisor acompanha ritmo/hora e ociosidade (Verde/Âmbar/Vermelho) em tempo real e recebe alerta imediato com zona exata sempre que um operador aciona <strong>Pedir Ajuda</strong> em campo.</p>
+        </div>
+      </div>
+
+      <div class="scope-grid">
+        <div class="scope-box" style="border-color:rgba(16,185,129,0.3);">
+          <strong style="color:#34d399;">✓ O que está embarcado (Core Operacional)</strong>
+          Android 10+ (CameraX + Anel Bluetooth HID + Voz Mãos Livres), Persistência Offline Criptografada no Cloud Firestore com idempotência por UUID (<span class="mono">idempotencyKey == eventId</span>), Fila Automática de Recontagem, Fila de Exceções, Espelho Google Sheets API v4 e Ata Digital SOC 1.
+        </div>
+        <div class="scope-box" style="border-color:rgba(244,63,94,0.3);">
+          <strong style="color:#fb7185;">✕ Escopo deliberadamente cortado (Máxima Estabilidade)</strong>
+          Sem emissão fiscal (NF-e/NFC-e), sem frente de caixa (PDV) ou contas a pagar/receber, sem sincronização manual por cabo USB/pendrive e <strong>zero digitação livre de nomes de produtos pelo operador</strong> (códigos desconhecidos vão direto para a Fila de Exceções).
+        </div>
+      </div>
+    </section>
+
+    <!-- Bloco 3: Vitrine Visual com Capturas Reais do Módulo -->
+    <section class="sec" id="telas">
+      <span class="tag">// Interface Real em Produção</span>
+      <h2>Telas reais do Coletor AR, Painel Supervisor, Integração e Vitrine EAN</h2>
+      <div class="gallery-grid">
+        <figure class="gal-item">
+          <img src="/assets/galeria/girosync/01.webp" alt="Aba 1 do GiroSync: Coletor Android com Multi-Scan AR, foto da embalagem por EAN e log imutável SOC 1" loading="lazy" />
+          <figcaption class="gal-cap">
+            <strong>01 · App Coletor Android + Multi-Scan AR + Log SOC 1</strong>
+            Trava de zona via QR Code, leitura híbrida ML Kit / Bluetooth HID, miniatura fotográfica por EAN-13, conversão DUN-14 e botão Pedir Ajuda ao Supervisor.
+          </figcaption>
+        </figure>
+        <figure class="gal-item">
+          <img src="/assets/galeria/girosync/02.webp" alt="Aba 2 do GiroSync: Painel do Supervisor com Termômetro da Equipe, Recontagem e Monitor FEFO" loading="lazy" />
+          <figcaption class="gal-cap">
+            <strong>02 · Painel do Supervisor, Termômetro &amp; Monitor FEFO</strong>
+            Chamados de ajuda no topo, indicadores de ritmo/ociosidade, Fila Automática de Recontagem, Fila de Exceções, Checklist de Corte e validade PVPS/FEFO.
+          </figcaption>
+        </figure>
+        <figure class="gal-item">
+          <img src="/assets/galeria/girosync/03.webp" alt="Aba 3 do GiroSync: Pipeline Cloud Run, ERP e Google Sheets com JSON SOC 1" loading="lazy" />
+          <figcaption class="gal-cap">
+            <strong>03 · Pipeline Cloud Run ↔ ERP Global ↔ Google Sheets</strong>
+            Importação em lotes de até 500 SKUs, espelhamento em tempo real no Google Sheets e retorno oficial JSON/CSV assinado com hash SHA-256 SOC 1.
+          </figcaption>
+        </figure>
+        <figure class="gal-item">
+          <img src="/assets/galeria/girosync/04.webp" alt="Aba 5 do GiroSync: Manual de Uso embutido com guia visual de embalagens" loading="lazy" />
+          <figcaption class="gal-cap">
+            <strong>04 · Manual Operacional Embutido na Plataforma</strong>
+            Consulta rápida em campo e na mesa da supervisão com fluxo em 4 fases e catálogo ilustrado de embalagens homologadas.
+          </figcaption>
+        </figure>
+        <figure class="gal-item wide">
+          <img src="/assets/galeria/girosync/05.webp" alt="Vitrine de Verificação Visual de Produtos por EAN-13, DUN-14 e FEFO no GiroSync" loading="lazy" />
+          <figcaption class="gal-cap">
+            <strong>05 · Matriz Visual de Embalagens Cadastradas (Mercearia, Bebidas, Câmara Fria, Farmácia e Depósito DUN-14)</strong>
+            Miniaturas cacheadas localmente no Coletor Android para conferência visual imediata mesmo sem sinal Wi-Fi ou 4G/5G.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Bloco 4: MANUAL COMPLETO DE USO COM IMAGENS DOS PRODUTOS -->
+    <section class="sec" id="manual">
+      <span class="tag">// Manual Oficial de Operação &amp; Produtos</span>
+      <h2>Manual Completo de Como Usar o GiroSync (com Imagens dos Produtos)</h2>
+      <p style="color:var(--text-secondary);margin-bottom:20px;max-width:880px;">
+        Abaixo estão os <strong>8 modelos de produtos e embalagens de referência</strong> utilizados na verificação visual por código de barras do GiroSync, seguidos pelo roteiro operacional completo em <strong>8 passos</strong> (do corte pré-inventário à Ata Digital de Fechamento):
+      </p>
+
+      <!-- Catálogo Ilustrado de Produtos do Manual -->
+      <div class="prod-grid" aria-label="Imagens dos produtos no Manual de Uso">
+        <article class="prod-card">
+          <img src="/modulos/girosync/produtos/beb_101_pet2l.webp" alt="Produto ZN-01: Refrigerante Cola 2L PET" loading="lazy" />
+          <div class="prod-body">
+            <span class="prod-badge">ZN-01 · Bebidas</span>
+            <h4>Refrigerante Cola 2L</h4>
+            <p>Conferência unitária na gôndola por EAN-13 ou leitura rápida de fardo fechado no estoque.</p>
+            <div class="prod-meta">EAN 7891000100103<br />DUN-14 ×12 un.</div>
+          </div>
+        </article>
+        <article class="prod-card">
+          <img src="/modulos/girosync/produtos/beb_102_lata350.webp" alt="Produto ZN-01: Bebida Puro Malte Lata 350ml" loading="lazy" />
+          <div class="prod-body">
+            <span class="prod-badge">ZN-01 · Bebidas</span>
+            <h4>Bebida Puro Malte 350ml</h4>
+            <p>Ideal para leitura em lote via <strong>Multi-Scan AR</strong> na prateleira ou pack fechado ×12.</p>
+            <div class="prod-meta">EAN 7891991010856<br />DUN-14 ×12 un.</div>
+          </div>
+        </article>
+        <article class="prod-card">
+          <img src="/modulos/girosync/produtos/per_201_iogurte.webp" alt="Produto ZN-02: Iogurte Natural 170g Câmara Fria" loading="lazy" />
+          <div class="prod-body">
+            <span class="prod-badge">ZN-02 · Câmara Fria</span>
+            <h4>Iogurte Natural 170g</h4>
+            <p>Contagem 100% offline dentro da câmara frigorífica com captura automática de validade FEFO.</p>
+            <div class="prod-meta">EAN 7891000315507<br />Alerta FEFO ≤ 30d</div>
+          </div>
+        </article>
+        <article class="prod-card">
+          <img src="/modulos/girosync/produtos/per_202_queijo.webp" alt="Produto ZN-02: Queijo Mussarela Fatiado 500g" loading="lazy" />
+          <div class="prod-body">
+            <span class="prod-badge">ZN-02 · Perecíveis</span>
+            <h4>Queijo Mussarela 500g</h4>
+            <p>Item perecível de alto valor unitário: destaca alerta vermelho crítico no Monitor Global FEFO.</p>
+            <div class="prod-meta">EAN 7894900011517<br />Crítico FEFO ≤ 30d</div>
+          </div>
+        </article>
+        <article class="prod-card">
+          <img src="/modulos/girosync/produtos/far_301_dipirona.webp" alt="Produto ZN-03: Analgésico 500mg Caixa Farmácia" loading="lazy" />
+          <div class="prod-body">
+            <span class="prod-badge">ZN-03 · Farmácia</span>
+            <h4>Analgésico 500mg (20 cp)</h4>
+            <p>Ative <strong>OCR Validade: On</strong> para extrair Lote (<span class="mono">L-904A</span>) e vencimento direto pela câmera.</p>
+            <div class="prod-meta">EAN 7891024132104<br />ML Kit OCR Lote/Val</div>
+          </div>
+        </article>
+        <article class="prod-card">
+          <img src="/modulos/girosync/produtos/far_302_amoxicilina.webp" alt="Produto ZN-03: Antibiótico Controlado 500mg" loading="lazy" />
+          <div class="prod-body">
+            <span class="prod-badge">ZN-03 · Controlados</span>
+            <h4>Antibiótico 500mg (Lote)</h4>
+            <p>Medicamento rastreado: sinalização semafórica âmbar exigindo confirmação visual da embalagem e lote.</p>
+            <div class="prod-meta">EAN 7891150036819<br />Rastreio SNGPC/Lote</div>
+          </div>
+        </article>
+        <article class="prod-card">
+          <img src="/modulos/girosync/produtos/dep_401_arroz5kg.webp" alt="Produto ZN-04: Arroz Tipo 1 Fardo Master 5kg" loading="lazy" />
+          <div class="prod-body">
+            <span class="prod-badge">ZN-04 · Depósito</span>
+            <h4>Arroz Tipo 1 — Fardo 5kg</h4>
+            <p>Ao bipar a etiqueta externa DUN-14 no palete, converte 1 leitura em <strong>+10 unidades</strong> automaticamente.</p>
+            <div class="prod-meta">EAN 7896005800017<br />DUN 17896005800014 (×10)</div>
+          </div>
+        </article>
+        <article class="prod-card">
+          <img src="/modulos/girosync/produtos/dep_402_oleo900ml.webp" alt="Produto ZN-04: Óleo Vegetal 900ml Caixa Master" loading="lazy" />
+          <div class="prod-body">
+            <span class="prod-badge">ZN-04 · Depósito</span>
+            <h4>Óleo Vegetal 900ml (Cx)</h4>
+            <p>Caixa de papelão fechada: 1 bip no anel Bluetooth HID registra <strong>+20 garrafas</strong> com hash SOC 1.</p>
+            <div class="prod-meta">EAN 7896036090244<br />DUN 17896036090241 (×20)</div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 8 Passos Detalhados do Manual -->
+      <div class="manual-steps">
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 01</span>
+            <h3>Preparação Física, QR Codes e Checklist de Corte</h3>
+          </div>
+          <p>Antes de iniciar os bips na loja ou depósito, garanta o isolamento contábil do estoque:</p>
+          <ul>
+            <li>Cole as etiquetas físicas <strong>QR Code de Zona</strong> (<span class="mono">ZN-01</span>, <span class="mono">ZN-02</span>…) em cada corredor, gôndola, ilha ou câmara fria.</li>
+            <li>Na aba <strong>2. Supervisor → Checklist Pré-Inventário (Corte)</strong>, marque os 4 itens obrigatórios: corte de PDV, notas de doca processadas, avarias isoladas e QR Codes fixados.</li>
+          </ul>
+        </div>
+
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 02</span>
+            <h3>Importar Carga do ERP e Parametrizar a Loja</h3>
+          </div>
+          <p>Carregue o catálogo teórico do cliente sem cabos USB nem planilhas manuais por e-mail:</p>
+          <ul>
+            <li>Na aba <strong>4. Ajustes &amp; Config</strong>, defina a <strong>Empresa Cliente</strong>, o <strong>Modelo de Serviço</strong> (<em>Prestadora Crew</em> ou <em>SaaS Self-Count</em>), o idioma (<span class="mono">PT/EN/ES</span>), a moeda (<span class="mono">BRL/USD/EUR</span>) e a tolerância (%).</li>
+            <li>Na aba <strong>3. Integração</strong>, clique em <strong>Importar Carga ERP</strong> (<span class="mono">/api/v1/carga</span>) para gravar SKUs, códigos DUN-14 e miniaturas fotográficas no cache local.</li>
+          </ul>
+        </div>
+
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 03</span>
+            <h3>Login por PIN do Operador e Trava Obrigatória QR</h3>
+          </div>
+          <p>Cada operador trabalha autenticado individualmente sob regime de <strong>Contagem Cega</strong>:</p>
+          <ul>
+            <li>Na aba <strong>1. App Coletor</strong> (ou no app Android nativo), selecione o operador e digite seu <strong>PIN de 4 dígitos</strong> (ex.: <span class="mono">1042</span>).</li>
+            <li>Leia ou selecione o QR Code da zona e clique em <strong>Travar QR</strong>. Tentativas de bipar produtos sem zona travada disparam bloqueio vermelho sonoro/vibratório.</li>
+          </ul>
+        </div>
+
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 04</span>
+            <h3>Leitura com Foto EAN, Multi-Scan AR e Caixa DUN-14</h3>
+          </div>
+          <p>Execute a coleta em velocidade máxima com tripla proteção contra erro humano:</p>
+          <ul>
+            <li><strong>Bip Unitário + Foto EAN:</strong> confira a foto da embalagem exibida no visor; o guardião <strong>Debounce (1200ms)</strong> bloqueia bips duplos acidentais.</li>
+            <li><strong>Multi-Scan AR:</strong> aponte a câmera para a prateleira e clique em <strong>Multi-Scan AR</strong> para ler múltiplos SKUs em lote com marcação visual verde.</li>
+            <li><strong>Caixa Fechada DUN-14:</strong> no depósito (<span class="mono">ZN-04</span>), bipe o código DUN-14 da caixa master para somar automaticamente <span class="mono">×10</span>, <span class="mono">×12</span> ou <span class="mono">×20</span> unidades.</li>
+          </ul>
+        </div>
+
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 05</span>
+            <h3>Operação Offline em Câmara Fria e Modo Mãos Livres</h3>
+          </div>
+          <p>Projetado para ambientes hostis sem sinal de Wi-Fi ou rede celular:</p>
+          <ul>
+            <li>Mesmo 100% desconectado na câmara fria (<span class="mono">ZN-02</span>), o coletor grava cada bip na fila persistente local com <strong>UUID idempotente</strong> e hash <span class="mono">soc1-...</span>.</li>
+            <li>Ao retornar para área com Wi-Fi, a sincronização ocorre automaticamente <strong>sem jamais duplicar contagens</strong>.</li>
+            <li>Com leitor de anel Bluetooth HID, ative <strong>Mãos Livres: On</strong> para receber confirmação falada do produto e quantidade no fone de ouvido.</li>
+          </ul>
+        </div>
+
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 06</span>
+            <h3>OCR de Lote/Validade (FEFO) e Etiquetas Rasuradas (IA)</h3>
+          </div>
+          <p>Elimine erros de digitação em farmácias (<span class="mono">ZN-03</span>) e perecíveis (<span class="mono">ZN-02</span>):</p>
+          <ul>
+            <li>Ative <strong>OCR Validade: On</strong> para extrair Lote e Data de Validade via ML Kit Text Recognition; itens com vencimento <strong>≤ 30 dias</strong> (Crítico) ou <strong>≤ 60 dias</strong> (Atenção) sobem direto para o <strong>Monitor Global FEFO</strong>.</li>
+            <li>Encontrou código rasurado ou embalagem avariada? Acione <strong>Ler Etiqueta Rasurada / Foto Avaria (Gemini Vision)</strong> para identificação assistida por IA e registro fotográfico no Cloud Storage.</li>
+          </ul>
+        </div>
+
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 07</span>
+            <h3>Pedir Ajuda ao Supervisor, Termômetro e Fila de Exceções</h3>
+          </div>
+          <p>Coordenação de equipe em tempo real sem rádios nem deslocamentos desnecessários:</p>
+          <ul>
+            <li>Se o operador tiver dúvida na gôndola, basta tocar em <strong>Pedir Ajuda ao Supervisor</strong>: o card dele sobe imediatamente para o topo do <strong>Termômetro da Equipe</strong> piscando em vermelho com a zona exata para o supervisor clicar em <strong>Atender Chamado</strong>.</li>
+            <li>Se bipar um código inexistente no ERP, o operador não digita nada: o código cai na <strong>Fila de Exceções</strong> para o Supervisor clicar em <strong>Regularizar</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 08</span>
+            <h3>Fechar Zona, Recontar Divergências e Assinar Ata SOC 1</h3>
+          </div>
+          <p>Homologação auditável e devolução automática de saldos para o ERP do cliente:</p>
+          <ul>
+            <li>Ao terminar um corredor, toque em <strong>Fechar Zona &amp; Auditar</strong>: o sistema cruza Físico vs. ERP (incluindo rupturas com <span class="mono">contado = 0</span>) e popula a <strong>Fila Automática de Recontagem</strong>.</li>
+            <li>O 2º auditor reconta os itens divergentes, informa o motivo padronizado (<em>avaria, vencimento, erro PDV, perda/furto</em>) e homologa o ajuste.</li>
+            <li>Exporte o espelho para <strong>Google Sheets / CSV</strong>, informe o nome do Gerente da Loja e clique em <strong>Assinar Ata Digital &amp; Encerrar Inventário</strong> para travar alterações e enviar o JSON final ao ERP (<span class="mono">/api/v1/fechamento</span>).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="dist-box" role="note" aria-label="Acesso direto ao GiroSync Global">
+        <div style="max-width:680px;">
+          <strong style="display:block;font-size:0.98rem;margin-bottom:4px;color:var(--cyan);">Console Web Supervisor + Coletor Interativo pronto para uso</strong>
+          <p style="font-size:0.87rem;color:var(--text-secondary);">Acesse agora o ambiente completo autenticado pelo DPCorp Auth-Gate com sincronização em nuvem no Cloud Firestore e aba Manual de Uso integrada.</p>
+        </div>
+        <a href="/modulos/girosync/" class="btn btn-cyan" data-auth-gate="required">🔒 Acessar GiroSync Global →</a>
+      </div>
+    </section>
+
+    <!-- Bloco 5: Ficha Técnica & Governança Zero-Trust -->
+    <section class="sec">
+      <span class="tag">// Stack Google Cloud &amp; Android Nativo</span>
+      <h2>Ficha técnica, arquitetura de integração &amp; segurança SOC 1</h2>
+
+      <div class="spec-grid">
+        <div class="card">
+          <h3>Especificações de Produção</h3>
+          <div class="spec-list">
+            <div class="spec-row"><span>Status Operacional</span><strong style="color:#34d399;">● Publicado em Produção (v2.0.0 Global)</strong></div>
+            <div class="spec-row"><span>Namespace Oficial</span><strong class="mono">br.com.dpcorp.girosync</strong></div>
+            <div class="spec-row"><span>Console Web / PWA</span><strong class="mono">/modulos/girosync/</strong></div>
+            <div class="spec-row"><span>App Coletor Campo</span><strong>Android 10+ (Kotlin + Jetpack Compose + CameraX)</strong></div>
+            <div class="spec-row"><span>Controle de Acesso</span><strong>DPCorp Auth-Gate (90 min) + PIN Operador + Rules Zero-Trust</strong></div>
+            <div class="spec-row"><span>Distribuição APK</span><strong>Acesso Corporativo Controlado (Código Fechado — DPCorp)</strong></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Stack Tecnológica Obrigatória</h3>
+          <p>Componentes Google Cloud, Workspace e Android homologados no GiroSync:</p>
+          <div class="stack-pills">
+            <span class="stack-pill">Kotlin + Jetpack Compose</span>
+            <span class="stack-pill">ML Kit Barcode + OCR</span>
+            <span class="stack-pill">Multi-Scan AR</span>
+            <span class="stack-pill">Gemini 2.5 Flash Vision</span>
+            <span class="stack-pill">Cloud Firestore Offline</span>
+            <span class="stack-pill">Cloud Run FastAPI v2</span>
+            <span class="stack-pill">Cloud Storage Evidências</span>
+            <span class="stack-pill">Google Sheets API v4</span>
+            <span class="stack-pill">Bluetooth HID + Voz</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="privacy-box">
+        <strong>Governança Zero-Trust, Imutabilidade SOC 1 &amp; Privacidade:</strong> Isolamento multitenant rigoroso por <span class="mono">empresaId</span> no Cloud Firestore, log imutável em <span class="mono">eventos_coleta</span> (<span class="mono">allow update, delete: if false</span>) com hash SHA-256 determinístico, bloqueio imediato de escrita após assinatura da Ata Digital (<span class="mono">encerrado == true</span>) e zero coleta de dados pessoais sensíveis.
+      </div>
+    </section>
+
+    <!-- Bloco 6: Navegação Cruzada -->
+    <section class="sec">
+      <span class="tag">// Navegação Cruzada</span>
+      <h2>Outros sistemas de Operações, Varejo &amp; Governança</h2>
+      <div class="rel-grid">
+        <a href="/projetos/escalaflow" class="rel-card">
+          <div class="rel-thumb">
+            <img src="/assets/escalaflow.webp" alt="Capa EscalaFlow 5x2" loading="lazy" />
+            <img src="/assets/logos/escalaflow.webp" alt="Logo EscalaFlow 5x2" class="rel-logo" loading="lazy" />
+          </div>
+          <div class="rel-body">
+            <span class="mono" style="font-size:.7rem;color:#2dd4bf;">Operações · Escalas 5x2</span>
+            <strong>EscalaFlow 5x2</strong>
+            <span>Gestão comercial de escalas 5x2 (EC 141/2026 · 42h/40h), horários de pico, feriados e comunicados via WhatsApp.</span>
+          </div>
+        </a>
+        <a href="/projetos/dpradar" class="rel-card">
+          <div class="rel-thumb">
+            <img src="/assets/dpradar.webp" alt="Capa DPRadar" loading="lazy" />
+            <img src="/assets/logos/dpradar.webp" alt="Logo DPRadar" class="rel-logo" loading="lazy" />
+          </div>
+          <div class="rel-body">
+            <span class="mono" style="font-size:.7rem;color:#38bdf8;">Operações · Scanner POS</span>
+            <strong>DPRadar</strong>
+            <span>Scanner POS comercial White-Label para Android com consulta instantânea, etiquetas e operação offline.</span>
+          </div>
+        </a>
+        <a href="/projetos/dpcorp-command-center" class="rel-card">
+          <div class="rel-thumb">
+            <img src="/assets/command-center.webp" alt="Capa DPCorp Command Center" loading="lazy" />
+            <img src="/assets/logos/dpcorp-command-center.webp" alt="Logo DPCorp Command Center" class="rel-logo" loading="lazy" />
+          </div>
+          <div class="rel-body">
+            <span class="mono" style="font-size:.7rem;color:#00f2fe;">Governança · Core</span>
+            <strong>DPCorp Command Center</strong>
+            <span>Central executiva de governança, telemetria DP4 e abertura autenticada via WebView com Auth-Gate.</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="pager" aria-label="Navegação entre projetos">
+        <a href="/projetos/escalaflow" class="pager-link prev">
+          <img src="/assets/logos/escalaflow.webp" alt="Logo EscalaFlow 5x2" loading="lazy" />
+          <div><small data-i18n="proj.prev">← Projeto Anterior</small><strong>EscalaFlow 5x2</strong></div>
+        </a>
+        <a href="/projetos/dpcorp-command-center" class="pager-link next">
+          <div><small data-i18n="proj.next">Próximo Projeto →</small><strong>DPCorp Command Center</strong></div>
+          <img src="/assets/logos/dpcorp-command-center.webp" alt="Logo DPCorp Command Center" loading="lazy" />
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/logo-mark.webp" alt="Emblema DPCorp" />
+        <div><strong style="color:var(--text-primary);">DPCorp</strong> · Grupo DP. Todos os direitos reservados.</div>
+      </div>
+      <div class="footer-links">
+        <a href="/">Início</a>
+        <a href="/sobre">Sobre</a>
+        <a href="/#ecossistema">Projetos</a>
+        <a href="/engenharia">Engenharia</a>
+        <a href="/status">Status</a>
+        <a href="/contato">Contato</a>
+        <a href="/privacidade">Privacidade</a>
+        <a href="/termos">Termos</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/nav.js?v=10" defer></script>
+  <script src="/assets/js/i18n.js?v=10" defer></script>
+  <script src="/assets/js/portal-ux.js?v=2" defer></script>
+</body>
+</html>

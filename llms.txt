@@ -1,0 +1,34 @@
+# DPCorp — Grupo DP
+> Holding independente de engenharia de software proprietário, segurança mobile Zero-Trust, inteligência artificial, operações comerciais, ciência aberta e produção audiovisual.
+
+## Páginas Institucionais
+- [Portal Principal](https://dpcorp-portal.web.app/): Visão geral do ecossistema (25 ativos em produção, sendo 23 vitrines públicas e 2 hubs internos Zero-Trust).
+- [Soluções & Simuladores B2B](https://dpcorp-portal.web.app/solucoes): Simuladores operacionais de varejo, indústria e precificação.
+- [Sobre o Grupo DP & Fundador](https://dpcorp-portal.web.app/sobre): História, governança Zero-Trust, formação acadêmica e liderança de Danilo Ap. B. Pinheiro (MTB 0094489/SP).
+- [Padrão de Engenharia](https://dpcorp-portal.web.app/engenharia): Arquitetura técnica, criptografia, protocolo Auth-Gate e isolamento de dados.
+- [Status Operacional](https://dpcorp-portal.web.app/status): Disponibilidade e matriz de versões dos 25 ativos.
+
+## Portfólio Público de 23 Ativos em Produção
+- **#01 DPCorp Command Center** (Governança · Core · `v2.3.0 (Suite v6.0)`): `https://dpcorp-portal.web.app/projetos/dpcorp-command-center`
+- **#02 AEGIS CORE & AdSilence** (Segurança · Privacidade Mobile · `AdSilence v1.4.0 · AEGIS v1.3.0`): `https://dpcorp-portal.web.app/projetos/aegis-core`
+- **#03 DPNetControl** (Segurança & Rede · `v2.1.0 (build 21)`): `https://dpcorp-portal.web.app/projetos/dpnetcontrol`
+- **#04 DPSysDoctor** (Diagnóstico · Hardware · `v1.3.0 (build 13)`): `https://dpcorp-portal.web.app/projetos/dpsysdoctor`
+- **#05 DP Files** (Produtividade · Arquivos · `v2.4.0 (build 24)`): `https://dpcorp-portal.web.app/projetos/dp-files`
+- **#06 DPRadar** (Android · Scanner POS · `v1.3.0 (build 13)`): `https://dpcorp-portal.web.app/projetos/dpradar`
+- **#07 AuraCast TV** (Streaming · Smart TV · `v1.2.0 (build 3)`): `https://dpcorp-portal.web.app/projetos/auracast-tv`
+- **#08 DPMultiTela** (Produtividade · Multi-Display · `v2.2.0 (build 22)`): `https://dpcorp-portal.web.app/projetos/dpmultitela`
+- **#09 DPSmartHome** (Casa Conectada & IoT · `v1.5.0 (build 16)`): `https://dpcorp-portal.web.app/projetos/dpsmarthome`
+- **#10 DP Creator Hub** (SaaS · Criadores & IA · `v3.3.0 (build 33)`): `https://dpcorp-portal.web.app/projetos/dp-creator`
+- **#11 DPStudioIA** (IA Generativa · Criação · `v2.7.0 (build 27)`): `https://dpcorp-portal.web.app/projetos/dpstudioia`
+- **#12 TokLiveAssistantApp** (IA & Live Streaming · `v1.1.0 (build 11)`): `https://dpcorp-portal.web.app/projetos/toklive`
+- **#13 EscalaFlow 5x2** (Operações · Escalas 5x2 · `v1.3.0-commercial`): `https://dpcorp-portal.web.app/projetos/escalaflow`
+- **#14 GiroSync Global** (Operações · Inventário AR & SOC 1 · `v2.0.0-global`): `https://dpcorp-portal.web.app/projetos/girosync`
+- **#15 RBCTC — Revista Científica** (Ciência · Diamond Open Access · `v3.2.0 (CC-BY 4.0)`): `https://dpcorp-portal.web.app/projetos/rbctc`
+- **#16 DP VoIP & Cloud Comm** (Segurança · Voz Zero-Trust (ZTV) · `v1.0.0-ZTV`): `https://dpcorp-portal.web.app/projetos/dp-cloudcomm`
+- **#17 Look BrewLab 4.0** (Engenharia Cervejeira & IoT · `v1.1.0-LAB`): `https://dpcorp-portal.web.app/projetos/look-brewlab`
+- **#19 DP Shift & Ops** (Operações · Força de Trabalho 5x2 · `v1.0.0-OPS`): `https://dpcorp-portal.web.app/projetos/dp-shift-ops`
+- **#20 Core Studio Flow** (Mídia · Esteira FFmpeg & SHA-256 · `v1.0.0-MEDIA`): `https://dpcorp-portal.web.app/projetos/core-studio-flow`
+- **#22 DP OmniDesk IA** (IA · Atendimento Multi-Fila Isolado · `v1.0.0`): `https://dpcorp-portal.web.app/projetos/dp-omnidesk-ia`
+- **#23 DP Fiscal & Margem Express** (Operações · Fiscal NF-e & Margem · `v1.0.0`): `https://dpcorp-portal.web.app/projetos/fiscal-margem`
+- **#24 Look Beer®** (Marca · Cultura & Experiências · `v1.1.0 (build 11)`): `https://dpcorp-portal.web.app/projetos/look-beer`
+- **#25 Core Studios & Automação** (Estúdio · Mídia & Pipelines DP4 · `Suite v2.1 (DP4)`): `https://dpcorp-portal.web.app/projetos/core-studios`

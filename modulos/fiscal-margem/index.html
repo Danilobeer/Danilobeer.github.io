@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DP Fiscal &amp; Margem Express · Console Zero-Trust | DPCorp</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=2" />
+  <style>
+    :root { --ok: #00E676; --warn: #F59E0B; --crit: #FF2A5F; --surface: #0A111F; --input-bg: #0F172A; }
+    body { background: #03060D; color: #F3F5F8; min-height: 100vh; }
+    .gate-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .gate-card { width: 100%; max-width: 420px; background: var(--surface); border: 1px solid rgba(0,242,254,0.28); border-radius: 18px; padding: 28px; box-shadow: 0 24px 64px rgba(0,0,0,0.65); }
+    .console-shell { max-width: 1280px; margin: 0 auto; padding: 24px; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .card { background: var(--surface); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 20px; }
+    .input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(0,242,254,0.25); background: var(--input-bg); color: #F3F5F8; font-size: 0.9rem; outline: none; }
+    .input:focus { border-color: #00F2FE; }
+    .btn-cyan { width: 100%; padding: 11px 16px; border-radius: 10px; border: none; background: #00F2FE; color: #03060D; font-weight: 800; cursor: pointer; font-size: 0.9rem; }
+    .btn-outline { padding: 9px 14px; border-radius: 10px; border: 1px solid rgba(0,242,254,0.35); background: transparent; color: #00F2FE; font-weight: 600; cursor: pointer; font-size: 0.85rem; }
+    .dropzone { border: 2px dashed rgba(0,242,254,0.35); border-radius: 14px; padding: 28px; text-align: center; background: rgba(15,23,42,0.55); cursor: pointer; transition: border-color 0.2s; }
+    .dropzone:hover, .dropzone.drag { border-color: #00F2FE; background: rgba(0,242,254,0.06); }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+    .b-ok { background: rgba(0,230,118,0.14); color: var(--ok); border: 1px solid rgba(0,230,118,0.35); }
+    .b-warn { background: rgba(245,158,11,0.14); color: var(--warn); border: 1px solid rgba(245,158,11,0.35); }
+    .b-crit { background: rgba(255,42,95,0.14); color: var(--crit); border: 1px solid rgba(255,42,95,0.35); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    th { color: #9AA7BD; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <!-- DPCorp Auth-Gate (Zero-Trust · 90 min) -->
+  <div id="authGate" class="gate-wrap">
+    <div class="gate-card">
+      <div class="mono" style="font-size:0.72rem;color:#00F2FE;margin-bottom:6px;">ATIVO #23 · DPCORP AUTH-GATE</div>
+      <h1 style="font-size:1.35rem;margin-bottom:8px;">DP Fiscal &amp; Margem Express</h1>
+      <p style="font-size:0.85rem;color:#9AA7BD;margin-bottom:18px;">
+        Acesso restrito a perfis <strong>super_admin</strong> e <strong>financeiro</strong> validados no servidor.
+      </p>
+      <div id="gateLoading" class="mono" style="font-size:0.8rem;color:#00F2FE;margin-bottom:14px;">Validando política Zero-Trust...</div>
+      <div id="gateLoginActions" class="hidden">
+        <form id="gateEmailForm" style="display:flex;flex-direction:column;gap:10px;margin-bottom:12px;">
+          <input id="gateEmailInput" class="input" type="email" required autocomplete="email" placeholder="E-mail autorizado" />
+          <input id="gatePassInput" class="input" type="password" required autocomplete="current-password" placeholder="Senha" />
+          <button type="submit" class="btn-cyan">Entrar com E-mail e Senha</button>
+          <button id="btnGateResetPass" type="button" style="background:none;border:none;color:#00F2FE;font-size:0.78rem;text-align:right;cursor:pointer;">Esqueci minha senha</button>
+        </form>
+        <button id="btnGateGoogleLogin" type="button" class="btn-outline" style="width:100%;margin-bottom:10px;">Entrar com Google</button>
+        <a href="/projetos/fiscal-margem" style="display:block;text-align:center;font-size:0.78rem;color:#64748B;text-decoration:none;">← Voltar à Vitrine Institucional</a>
+      </div>
+      <div id="gateAlert" class="hidden" style="margin-top:12px;padding:10px;border-radius:10px;border:1px solid rgba(255,42,95,0.4);color:#FF2A5F;font-size:0.8rem;"></div>
+    </div>
+  </div>
+
+  <!-- Console Operacional -->
+  <main id="fiscalConsole" class="console-shell hidden">
+    <div class="topbar">
+      <div>
+        <span class="mono" style="font-size:0.74rem;color:#00F2FE;">DPCORP · ATIVO #23 · ZERO-TRUST</span>
+        <h2 style="font-size:1.5rem;">DP Fiscal &amp; Margem Express</h2>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span id="userBadge" class="mono" style="font-size:0.78rem;color:#9AA7BD;"></span>
+        <button id="btnLogout" type="button" class="btn-outline">Sair</button>
+      </div>
+    </div>
+
+    <!-- KPIs -->
+    <div class="grid-3">
+      <div class="card"><div class="mono" style="font-size:0.74rem;color:#9AA7BD;">NF-es IMPORTADAS</div><div id="kpiNfes" style="font-size:1.7rem;font-weight:800;color:#00F2FE;margin-top:4px;">0</div></div>
+      <div class="card"><div class="mono" style="font-size:0.74rem;color:#9AA7BD;">MARGEM LÍQUIDA MÉDIA</div><div id="kpiMargem" style="font-size:1.7rem;font-weight:800;color:#00E676;margin-top:4px;">0%</div></div>
+      <div class="card"><div class="mono" style="font-size:0.74rem;color:#9AA7BD;">ALERTAS CRÍTICOS (&lt;15%)</div><div id="kpiCrit" style="font-size:1.7rem;font-weight:800;color:#FF2A5F;margin-top:4px;">0</div></div>
+    </div>
+
+    <!-- 1. Upload NF-e XML -->
+    <section class="card" style="margin-bottom:24px;">
+      <h3 style="margin-bottom:10px;">1. Importação de NF-e (XML) &amp; Conciliação GiroSync</h3>
+      <div id="xmlDropzone" class="dropzone">
+        <input id="xmlFileInput" type="file" accept=".xml,text/xml,application/xml" class="hidden" />
+        <p style="font-weight:600;">Arraste e solte o XML da NF-e aqui ou clique para selecionar</p>
+        <p style="font-size:0.8rem;color:#9AA7BD;margin-top:4px;">Pré-visualização imediata de ICMS, IPI, PIS, COFINS e gravação auditada no Firestore</p>
+      </div>
+      <div id="xmlPreview" class="hidden" style="margin-top:16px;padding:14px;border-radius:10px;background:#0F172A;font-size:0.84rem;"></div>
+    </section>
+
+    <!-- 2. Simulador de Preço & Markup -->
+    <section class="card" style="margin-bottom:24px;">
+      <h3 style="margin-bottom:12px;">2. Simulador Instantâneo de Preço &amp; Markup</h3>
+      <div class="grid-3" style="margin-bottom:12px;">
+        <div><label class="mono" style="font-size:0.72rem;color:#9AA7BD;">Custo Insumo (R$)</label><input id="simInsumo" class="input" type="number" step="0.01" value="14.50" /></div>
+        <div><label class="mono" style="font-size:0.72rem;color:#9AA7BD;">Rateio EscalaFlow (R$)</label><input id="simMO" class="input" type="number" step="0.01" value="3.20" /></div>
+        <div><label class="mono" style="font-size:0.72rem;color:#9AA7BD;">Impostos Unitários (R$)</label><input id="simImp" class="input" type="number" step="0.01" value="4.10" /></div>
+        <div><label class="mono" style="font-size:0.72rem;color:#9AA7BD;">Preço de Venda Alvo (R$)</label><input id="simPreco" class="input" type="number" step="0.01" value="32.90" /></div>
+      </div>
+      <div id="simResult" class="mono" style="font-size:0.9rem;color:#00F2FE;"></div>
+    </section>
+
+    <!-- 3. Matriz de Margem por SKU -->
+    <section class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+        <h3>3. Matriz de Margem por SKU (GiroSync + BrewLab + EscalaFlow)</h3>
+        <input id="skuFilter" class="input" style="max-width:280px;" placeholder="Filtrar SKU ou origem..." />
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>SKU</th><th>Produto</th><th>Origem</th><th>Insumo</th><th>Rateio MO</th><th>Impostos</th><th>Venda</th><th>Margem Líq.</th><th>Saúde</th>
+            </tr>
+          </thead>
+          <tbody id="skuTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+    import {
+      getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword,
+      sendPasswordResetEmail, onAuthStateChanged, signOut
+    } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+    import {
+      getFirestore, collection, getDocs, doc, setDoc, addDoc, serverTimestamp
+    } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+
+    const firebaseConfig = window.__DPCORP_FIREBASE_CONFIG__ || {
+      apiKey: 'AIzaSyDb_6hQ3rdi_DhKGnWgbds3ktTU3bVkiSY',
+      authDomain: 'dpcorp-portal.firebaseapp.com',
+      projectId: 'dpcorp-portal',
+      storageBucket: 'dpcorp-portal.firebasestorage.app',
+      messagingSenderId: '1083100085273',
+      appId: '1:1083100085273:web:6188cc1f76f24dbd507e88'
+    };
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    const gate = document.getElementById('authGate');
+    const consoleEl = document.getElementById('fiscalConsole');
+    const gateLoading = document.getElementById('gateLoading');
+    const gateActions = document.getElementById('gateLoginActions');
+    const gateAlert = document.getElementById('gateAlert');
+
+    function showAlert(msg) {
+      gateAlert.textContent = msg;
+      gateAlert.classList.toggle('hidden', !msg);
+    }
+
+    function mapErr(code) {
+      const m = {
+        'auth/invalid-credential': 'E-mail ou senha inválidos.',
+        'auth/wrong-password': 'E-mail ou senha inválidos.',
+        'auth/user-not-found': 'Conta não encontrada.',
+        'auth/operation-not-allowed': 'Login por E-mail/Senha não habilitado no servidor.',
+        'auth/too-many-requests': 'Muitas tentativas. Aguarde alguns minutos.'
+      };
+      return m[code] || 'Falha na autenticação.';
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        gateLoading.classList.add('hidden');
+        gateActions.classList.remove('hidden');
+        gate.classList.remove('hidden');
+        consoleEl.classList.add('hidden');
+        return;
+      }
+      try {
+        // Validação server-side Zero-Trust no Firestore
+        const [nfeSnap, skuSnap] = await Promise.all([
+          getDocs(collection(db, 'fiscal_nfe_docs')),
+          getDocs(collection(db, 'fiscal_margem_skus'))
+        ]);
+        document.getElementById('userBadge').textContent = user.email;
+        gate.classList.add('hidden');
+        consoleEl.classList.remove('hidden');
+        renderDashboard(nfeSnap.docs.map(d => d.data()), skuSnap.docs.map(d => d.data()));
+      } catch (err) {
+        await signOut(auth);
+        gateLoading.classList.add('hidden');
+        gateActions.classList.remove('hidden');
+        showAlert('Acesso bloqueado pelo servidor (Zero-Trust): conta sem permissão fiscal-margem.');
+      }
+    });
+
+    document.getElementById('gateEmailForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      showAlert('');
+      try {
+        await signInWithEmailAndPassword(auth, document.getElementById('gateEmailInput').value.trim(), document.getElementById('gatePassInput').value);
+      } catch (err) { showAlert(mapErr(err.code)); }
+    });
+    document.getElementById('btnGateResetPass').addEventListener('click', async () => {
+      const email = document.getElementById('gateEmailInput').value.trim();
+      if (!email) return showAlert('Informe seu e-mail acima.');
+      try { await sendPasswordResetEmail(auth, email); showAlert('Instruções enviadas ao e-mail informado.'); }
+      catch (err) { showAlert(mapErr(err.code)); }
+    });
+    document.getElementById('btnGateGoogleLogin').addEventListener('click', async () => {
+      showAlert('');
+      try { await signInWithPopup(auth, provider); } catch (err) { showAlert(mapErr(err.code)); }
+    });
+    document.getElementById('btnLogout').addEventListener('click', () => signOut(auth));
+
+    let cachedSkus = [];
+    function renderDashboard(nfes, skus) {
+      cachedSkus = skus;
+      document.getElementById('kpiNfes').textContent = String(nfes.length);
+      const avg = skus.length ? (skus.reduce((s, x) => s + Number(x.margemLiquidaPct || 0), 0) / skus.length).toFixed(1) : '0.0';
+      document.getElementById('kpiMargem').textContent = avg + '%';
+      document.getElementById('kpiCrit').textContent = String(skus.filter(x => x.statusMargem === 'critica').length);
+      renderTable('');
+    }
+
+    function renderTable(q) {
+      const term = q.trim().toLowerCase();
+      const rows = cachedSkus.filter(s => !term || `${s.sku} ${s.nome} ${s.origem}`.toLowerCase().includes(term));
+      document.getElementById('skuTableBody').innerHTML = rows.map(s => {
+        const cls = s.statusMargem === 'saudavel' ? 'b-ok' : s.statusMargem === 'atencao' ? 'b-warn' : 'b-crit';
+        return `<tr>
+          <td class="mono">${s.sku || '-'}</td><td>${s.nome || '-'}</td><td class="mono">${s.origem || '-'}</td>
+          <td>R$ ${Number(s.custoInsumoUnit || 0).toFixed(2)}</td>
+          <td>R$ ${Number(s.custoMaoDeObraRateio || 0).toFixed(2)}</td>
+          <td>R$ ${Number(s.custoImpostosUnit || 0).toFixed(2)}</td>
+          <td>R$ ${Number(s.precoVendaAtual || 0).toFixed(2)}</td>
+          <td class="mono">${Number(s.margemLiquidaPct || 0).toFixed(1)}%</td>
+          <td><span class="badge ${cls}">${s.statusMargem || 'critica'}</span></td>
+        </tr>`;
+      }).join('') || '<tr><td colspan="9" style="color:#64748B;text-align:center;">Nenhum SKU cadastrado ainda.</td></tr>';
+    }
+    document.getElementById('skuFilter').addEventListener('input', (e) => renderTable(e.target.value));
+
+    // Simulador instantâneo
+    function calcSim() {
+      const ins = parseFloat(document.getElementById('simInsumo').value) || 0;
+      const mo = parseFloat(document.getElementById('simMO').value) || 0;
+      const imp = parseFloat(document.getElementById('simImp').value) || 0;
+      const pv = parseFloat(document.getElementById('simPreco').value) || 0;
+      const custo = ins + mo + imp;
+      const lucro = pv - custo;
+      const margem = pv > 0 ? (lucro / pv) * 100 : 0;
+      const cor = margem >= 25 ? '#00E676' : margem >= 15 ? '#F59E0B' : '#FF2A5F';
+      document.getElementById('simResult').innerHTML =
+        `Custo Total: R$ ${custo.toFixed(2)} · Lucro Unitário: <strong style="color:${cor}">R$ ${lucro.toFixed(2)}</strong> · Margem Líquida: <strong style="color:${cor}">${margem.toFixed(2)}%</strong>`;
+    }
+    ['simInsumo', 'simMO', 'simImp', 'simPreco'].forEach(id => document.getElementById(id).addEventListener('input', calcSim));
+    calcSim();
+
+    // Drag & Drop XML NF-e
+    const dz = document.getElementById('xmlDropzone');
+    const fi = document.getElementById('xmlFileInput');
+    dz.addEventListener('click', () => fi.click());
+    dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('drag'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+    dz.addEventListener('drop', (e) => { e.preventDefault(); dz.classList.remove('drag'); if (e.dataTransfer.files[0]) handleXml(e.dataTransfer.files[0]); });
+    fi.addEventListener('change', () => { if (fi.files[0]) handleXml(fi.files[0]); });
+
+    async function handleXml(file) {
+      const text = await file.text();
+      const xml = new DOMParser().parseFromString(text, 'text/xml');
+      const getT = (tag) => (xml.getElementsByTagName(tag)[0]?.textContent || '').trim();
+      const inf = xml.getElementsByTagName('infNFe')[0];
+      const chave = (inf?.getAttribute('Id') || '').replace(/\D/g, '');
+      const vNF = parseFloat(getT('vNF') || '0');
+      const icms = parseFloat(getT('vICMS') || '0');
+      const ipi = parseFloat(getT('vIPI') || '0');
+      const pis = parseFloat(getT('vPIS') || '0');
+      const cofins = parseFloat(getT('vCOFINS') || '0');
+      const itens = xml.getElementsByTagName('det').length;
+      const prev = document.getElementById('xmlPreview');
+      prev.classList.remove('hidden');
+      prev.innerHTML = `<div class="mono" style="color:#00F2FE;">NF-e #${getT('nNF')} (Série ${getT('serie')}) · Chave: ${chave.slice(0, 12)}...${chave.slice(-6)}</div>
+        <div style="margin-top:6px;">Valor Total: <strong>R$ ${vNF.toFixed(2)}</strong> · Itens: ${itens} · ICMS: R$ ${icms.toFixed(2)} · IPI: R$ ${ipi.toFixed(2)} · PIS: R$ ${pis.toFixed(2)} · COFINS: R$ ${cofins.toFixed(2)}</div>`;
+      if (chave.length === 44 && auth.currentUser) {
+        await setDoc(doc(db, 'fiscal_nfe_docs', chave), {
+          chaveAcesso: chave, numero: getT('nNF'), serie: getT('serie'),
+          tipo: getT('tpNF') === '0' ? 'entrada' : 'saida',
+          emitenteNome: getT('xNome') || 'Fornecedor',
+          dataEmissao: getT('dhEmi') || new Date().toISOString(),
+          valorTotal: vNF, impostos: { icms, ipi, pis, cofins }, itensCount: itens,
+          statusConciliacao: 'pendente', importadoPor: auth.currentUser.email, criadoEm: serverTimestamp()
+        }, { merge: true });
+        await addDoc(collection(db, 'audit_logs'), {
+          module: 'fiscal-margem', action: 'nfe_xml_import_web', targetId: chave,
+          actor: auth.currentUser.email, createdAt: serverTimestamp()
+        });
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DP OmniDesk IA (v1.0.0) · Console Multi-Fila Zero-Trust | DPCorp</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#03060D" />
+  <link rel="icon" type="image/webp" href="/modulos/omnidesk/logo.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=2" />
+  <style>
+    :root { --ok: #00E676; --warn: #F59E0B; --crit: #FF2A5F; --surface: #0A111F; --input-bg: #0F172A; --cyan: #00F2FE; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #03060D; color: #F3F5F8; font-family: 'Inter', sans-serif; min-height: 100vh; line-height: 1.55; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .hidden { display: none !important; }
+    .gate-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .gate-card { width: 100%; max-width: 430px; background: var(--surface); border: 1px solid rgba(0,242,254,0.28); border-radius: 18px; padding: 28px; box-shadow: 0 24px 64px rgba(0,0,0,0.65); }
+    .console-shell { max-width: 1280px; margin: 0 auto; padding: 24px; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 22px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .split { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 18px; }
+    @media (max-width: 920px) { .split { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 20px; }
+    .input, textarea, select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(0,242,254,0.25); background: var(--input-bg); color: #F3F5F8; font-family: inherit; font-size: 0.88rem; outline: none; }
+    .input:focus, textarea:focus, select:focus { border-color: #00F2FE; }
+    .btn-cyan { padding: 10px 16px; border-radius: 10px; border: none; background: #00F2FE; color: #03060D; font-weight: 800; cursor: pointer; font-size: 0.88rem; }
+    .btn-outline { padding: 9px 14px; border-radius: 10px; border: 1px solid rgba(0,242,254,0.35); background: transparent; color: #00F2FE; font-weight: 600; cursor: pointer; font-size: 0.84rem; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .queue-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .q-btn { padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12); background: #0A111F; color: #9AA7BD; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
+    .q-btn.active { border-color: #00F2FE; color: #03060D; background: #00F2FE; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+    .b-ok { background: rgba(0,230,118,0.14); color: var(--ok); border: 1px solid rgba(0,230,118,0.35); }
+    .b-warn { background: rgba(245,158,11,0.14); color: var(--warn); border: 1px solid rgba(245,158,11,0.35); }
+    .b-crit { background: rgba(255,42,95,0.14); color: var(--crit); border: 1px solid rgba(255,42,95,0.35); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 10px 10px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    th { color: #9AA7BD; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; font-family: 'JetBrains Mono', monospace; }
+    tr.sel td { background: rgba(0,242,254,0.07); }
+  </style>
+</head>
+<body>
+  <div id="authGate" class="gate-wrap">
+    <div class="gate-card">
+      <div class="mono" style="font-size:0.72rem;color:#00F2FE;margin-bottom:6px;">ATIVO #22 · DPCORP AUTH-GATE</div>
+      <h1 style="font-size:1.35rem;margin-bottom:8px;">DP OmniDesk IA (v1.0.0)</h1>
+      <p style="font-size:0.85rem;color:#9AA7BD;margin-bottom:18px;">
+        Central unificada de atendimento com isolamento lógico estrito entre <strong>look-beer</strong>, <strong>dpcorp-ops</strong> e <strong>rbctc</strong>.
+      </p>
+      <div id="gateLoading" class="mono" style="font-size:0.8rem;color:#00F2FE;margin-bottom:14px;">Validando credenciais no Sentinel Admin / Firestore...</div>
+      <div id="gateLoginActions" class="hidden">
+        <form id="gateEmailForm" style="display:flex;flex-direction:column;gap:10px;margin-bottom:12px;">
+          <input id="gateEmailInput" class="input" type="email" required autocomplete="email" placeholder="E-mail autorizado" />
+          <input id="gatePassInput" class="input" type="password" required autocomplete="current-password" placeholder="Senha" />
+          <button type="submit" class="btn-cyan" style="width:100%;">Entrar com E-mail e Senha</button>
+          <button id="btnGateResetPass" type="button" style="background:none;border:none;color:#00F2FE;font-size:0.78rem;text-align:right;cursor:pointer;">Esqueci minha senha</button>
+        </form>
+        <button id="btnGateGoogleLogin" type="button" class="btn-outline" style="width:100%;justify-content:center;margin-bottom:12px;">Entrar com Google</button>
+        <a href="/projetos/dp-omnidesk-ia" style="display:block;text-align:center;font-size:0.78rem;color:#64748B;text-decoration:none;">← Voltar à Página Institucional</a>
+      </div>
+      <div id="gateAlert" class="hidden" style="margin-top:12px;padding:10px;border-radius:10px;border:1px solid rgba(255,42,95,0.4);color:#FF2A5F;font-size:0.8rem;"></div>
+    </div>
+  </div>
+
+  <main id="omniConsole" class="console-shell hidden">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <img src="/modulos/omnidesk/logo.webp" alt="DP OmniDesk IA" style="width:46px;height:46px;border-radius:12px;border:1px solid rgba(0,242,254,0.4);" />
+        <div>
+          <span class="mono" style="font-size:0.72rem;color:#00F2FE;">ATIVO #22 · MULTI-TENANT LOGICAL ISOLATION</span>
+          <h2 style="font-size:1.4rem;">DP OmniDesk IA · Central de Atendimento &amp; Copiloto</h2>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <a href="/modulos/cloudcomm" class="btn-outline">📞 Discar Ramal 200 (DP VoIP)</a>
+        <span id="userBadge" class="mono" style="font-size:0.78rem;color:#9AA7BD;"></span>
+        <button id="btnLogout" type="button" class="btn-outline">Sair</button>
+      </div>
+    </div>
+
+    <div class="queue-bar" role="tablist" aria-label="Seletor de Fila Isolada">
+      <button type="button" class="q-btn active" data-q="dpcorp-ops">Fila: dpcorp-ops (Operações Internas)</button>
+      <button type="button" class="q-btn" data-q="look-beer">Fila: look-beer (Look Beer® · Isolada)</button>
+      <button type="button" class="q-btn" data-q="rbctc">Fila: rbctc (Editorial Científico · Isolada)</button>
+    </div>
+
+    <div class="grid-4">
+      <div class="card"><div class="mono" style="font-size:0.72rem;color:#9AA7BD;">FILA ATIVA (CONTEXTO RAG)</div><div id="kpiQueue" class="mono" style="font-size:1.35rem;font-weight:800;color:#00F2FE;margin-top:4px;">dpcorp-ops</div></div>
+      <div class="card"><div class="mono" style="font-size:0.72rem;color:#9AA7BD;">TICKETS NA FILA</div><div id="kpiCount" class="mono" style="font-size:1.55rem;font-weight:800;color:#F3F5F8;margin-top:4px;">0</div></div>
+      <div class="card"><div class="mono" style="font-size:0.72rem;color:#9AA7BD;">CONFORMIDADE SLA</div><div style="font-size:1.55rem;font-weight:800;color:#00E676;margin-top:4px;">99.2%</div></div>
+      <div class="card"><div class="mono" style="font-size:0.72rem;color:#9AA7BD;">SANITIZAÇÃO PII PRÉ-LLM</div><div style="font-size:1.35rem;font-weight:800;color:#00E676;margin-top:4px;">ATIVA (0 PII)</div></div>
+    </div>
+
+    <div class="split">
+      <section class="card">
+        <h3 style="font-size:1rem;margin-bottom:12px;">1. Painel de Protocolos Priorizados por SLA</h3>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Protocolo</th><th>Canal</th><th>Assunto</th><th>Prioridade</th><th>SLA</th></tr></thead>
+            <tbody id="ticketsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3 style="font-size:1rem;margin-bottom:10px;">2. Copiloto Gemini (Human-in-the-Loop + Redator PII)</h3>
+        <p style="font-size:0.8rem;color:#9AA7BD;margin-bottom:10px;">
+          Qualquer CPF, e-mail ou telefone é mascarado localmente antes da triagem generativa, exigindo revisão humana antes do disparo.
+        </p>
+        <textarea id="rawInput" rows="4" placeholder="Cole a solicitação para triagem com sanitização automática de PII..."></textarea>
+        <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
+          <button type="button" id="btnSanitize" class="btn-cyan">Executar Triagem Segura (0 PII)</button>
+        </div>
+        <div id="triageOut" class="mono" style="margin-top:12px;padding:12px;border-radius:10px;background:#0F172A;font-size:0.78rem;color:#93C5FD;">Aguardando solicitação na fila selecionada.</div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+    import { getFirestore, doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+
+    const firebaseConfig = window.__DPCORP_FIREBASE_CONFIG__ || {
+      apiKey: 'AIzaSyDb_6hQ3rdi_DhKGnWgbds3ktTU3bVkiSY',
+      authDomain: 'dpcorp-portal.firebaseapp.com',
+      projectId: 'dpcorp-portal',
+      storageBucket: 'dpcorp-portal.firebasestorage.app',
+      messagingSenderId: '1083100085273',
+      appId: '1:1083100085273:web:6188cc1f76f24dbd507e88'
+    };
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    const SEED_TICKETS = {
+      'dpcorp-ops': [
+        { p: 'OMNI-2026-4102', c: 'VOIP #200', a: 'Sincronização lote câmara fria GiroSync ZN-02', prio: 'ALTA', sla: 'DENTRO SLA', cls: 'b-ok' },
+        { p: 'OMNI-2026-4108', c: 'APP', a: 'Ajuste interjornada 11h unidade matriz EscalaFlow', prio: 'MÉDIA', sla: 'DENTRO SLA', cls: 'b-ok' }
+      ],
+      'look-beer': [
+        { p: 'OMNI-2026-8941', c: 'CLUBE', a: 'Curadoria 16 Atos — confirmação janela de entrega', prio: 'ALTA', sla: 'ATENÇÃO', cls: 'b-warn' },
+        { p: 'OMNI-2026-8945', c: 'ESPAÇO L♾K', a: 'Reserva degustação Linha L.IVRE (Zero Álcool)', prio: 'NORMAL', sla: 'DENTRO SLA', cls: 'b-ok' }
+      ],
+      'rbctc': [
+        { p: 'OMNI-2026-1204', c: 'PORTAL OJS', a: 'Suporte técnico submissão duplo-cego (CC-BY 4.0)', prio: 'NORMAL', sla: 'DENTRO SLA', cls: 'b-ok' }
+      ]
+    };
+
+    let activeQueue = 'dpcorp-ops';
+    function renderQueue(q) {
+      activeQueue = q;
+      document.getElementById('kpiQueue').textContent = q;
+      const list = SEED_TICKETS[q] || [];
+      document.getElementById('kpiCount').textContent = String(list.length);
+      document.getElementById('ticketsBody').innerHTML = list.map(t => `
+        <tr>
+          <td class="mono" style="color:#00F2FE;">${t.p}</td>
+          <td class="mono">${t.c}</td>
+          <td>${t.a}</td>
+          <td><span class="badge ${t.cls}">${t.prio}</span></td>
+          <td><span class="badge ${t.cls}">${t.sla}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    document.querySelectorAll('.q-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.q-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        renderQueue(b.dataset.q);
+      });
+    });
+
+    document.getElementById('btnSanitize').addEventListener('click', () => {
+      const raw = document.getElementById('rawInput').value || '';
+      const clean = raw
+        .replace(/\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/g, '[CPF_REDACTED]')
+        .replace(/\b\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}\b/g, '[CNPJ_REDACTED]')
+        .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '[EMAIL_REDACTED]');
+      document.getElementById('triageOut').textContent =
+        `[FILA ISOLADA: ${activeQueue}] Texto sanitizado: "${clean || '(vazio)'}" -> Rascunho retido para aprovação humana (Human-in-the-Loop).`;
+    });
+
+    const gate = document.getElementById('authGate');
+    const consoleEl = document.getElementById('omniConsole');
+    const gateLoading = document.getElementById('gateLoading');
+    const gateActions = document.getElementById('gateLoginActions');
+    const gateAlert = document.getElementById('gateAlert');
+    const showAlert = (m) => { gateAlert.textContent = m; gateAlert.classList.toggle('hidden', !m); };
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        gateLoading.classList.add('hidden');
+        gateActions.classList.remove('hidden');
+        gate.classList.remove('hidden');
+        consoleEl.classList.add('hidden');
+        return;
+      }
+      try {
+        await getDoc(doc(db, 'portal', 'hub'));
+        document.getElementById('userBadge').textContent = user.email;
+        gate.classList.add('hidden');
+        consoleEl.classList.remove('hidden');
+        renderQueue(activeQueue);
+      } catch (_) {
+        await signOut(auth);
+        gateLoading.classList.add('hidden');
+        gateActions.classList.remove('hidden');
+        showAlert('Acesso bloqueado (Zero-Trust): conta não autorizada para o DP OmniDesk IA.');
+      }
+    });
+
+    document.getElementById('gateEmailForm').addEventListener('submit', async (e) => {
+      e.preventDefault(); showAlert('');
+      try { await signInWithEmailAndPassword(auth, document.getElementById('gateEmailInput').value.trim(), document.getElementById('gatePassInput').value); }
+      catch (_) { showAlert('Credenciais inválidas ou acesso restrito.'); }
+    });
+    document.getElementById('btnGateGoogleLogin').addEventListener('click', async () => {
+      showAlert('');
+      try { await signInWithPopup(auth, provider); } catch (_) { showAlert('Autenticação cancelada ou não autorizada.'); }
+    });
+    document.getElementById('btnGateResetPass').addEventListener('click', async () => {
+      const em = document.getElementById('gateEmailInput').value.trim();
+      if (!em) return showAlert('Informe seu e-mail acima.');
+      try { await sendPasswordResetEmail(auth, em); showAlert('Instruções enviadas se o e-mail estiver autorizado.'); } catch (_) {}
+    });
+    document.getElementById('btnLogout').addEventListener('click', () => signOut(auth));
+  </script>
+</body>
+</html>

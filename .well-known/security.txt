@@ -1,0 +1,5 @@
+Contact: https://dpcorp-portal.web.app/contato
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: pt-BR, en
+Canonical: https://dpcorp-portal.web.app/.well-known/security.txt
+Policy: https://dpcorp-portal.web.app/engenharia

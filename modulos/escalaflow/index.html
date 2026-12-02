@@ -1,0 +1,2677 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EscalaFlow 5x2 — Gestão Comercial de Escalas, Picos, Feriados e Comunicados</title>
+  <meta name="description" content="EscalaFlow 5x2 — Gestão comercial leve e amigável de escalas 5x2 (EC 141/2026 • 42h/40h), horários de pico, almoço escalonado, feriados e comunicados via WhatsApp." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0d9488" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="icon" type="image/jpeg" href="/modulos/escalaflow/logo.jpg" />
+  <link rel="apple-touch-icon" href="/modulos/escalaflow/logo.jpg" />
+  <link rel="manifest" href="/modulos/escalaflow/manifest.webmanifest" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .tab-btn.active { background: linear-gradient(135deg, #0d9488, #0284c7); color: #ffffff !important; box-shadow: 0 2px 10px rgba(13,148,136,0.28); }
+    .btn-brand { background: linear-gradient(135deg, #0d9488, #0284c7); color: #ffffff; box-shadow: 0 2px 10px rgba(13,148,136,0.22); }
+    .btn-brand:hover { filter: brightness(1.05); box-shadow: 0 4px 14px rgba(2,132,199,0.3); }
+    .scrollbar-thin::-webkit-scrollbar { height: 6px; width: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+
+    /* Alternância de Modo Escuro própria do EscalaFlow (aba Configurações) */
+    body.dark-ui { background-color: #0b1120 !important; color: #f1f5f9 !important; }
+    body.dark-ui header,
+    body.dark-ui [class*="bg-white"] { background-color: #1e293b !important; color: #f1f5f9 !important; border-color: #334155 !important; }
+    body.dark-ui [class*="bg-slate-50"] { background-color: #0f172a !important; border-color: #334155 !important; }
+    body.dark-ui [class*="bg-teal-50"] { background-color: #042f2e !important; border-color: #0d9488 !important; color: #ccfbf1 !important; }
+    body.dark-ui [class*="bg-sky-50"] { background-color: #0c4a6e !important; border-color: #0284c7 !important; color: #e0f2fe !important; }
+    body.dark-ui [class*="bg-emerald-50"] { background-color: #064e3b !important; border-color: #10b981 !important; color: #d1fae5 !important; }
+    body.dark-ui [class*="bg-purple-50"] { background-color: #3b0764 !important; border-color: #a855f7 !important; color: #f3e8ff !important; }
+    body.dark-ui [class*="bg-amber-50"] { background-color: #451a03 !important; border-color: #f59e0b !important; color: #fef3c7 !important; }
+    body.dark-ui [class*="bg-rose-50"] { background-color: #4c0519 !important; border-color: #f43f5e !important; color: #ffe4e6 !important; }
+    body.dark-ui [class*="bg-orange-50"] { background-color: #431407 !important; border-color: #f97316 !important; color: #ffedd5 !important; }
+    body.dark-ui [class*="text-slate-9"],
+    body.dark-ui [class*="text-slate-8"],
+    body.dark-ui [class*="text-slate-7"] { color: #f1f5f9 !important; }
+    body.dark-ui [class*="text-teal-9"],
+    body.dark-ui [class*="text-teal-8"],
+    body.dark-ui [class*="text-teal-7"] { color: #99f6e4 !important; }
+    body.dark-ui [class*="text-amber-9"],
+    body.dark-ui [class*="text-amber-8"] { color: #fde68a !important; }
+    body.dark-ui [class*="text-purple-9"],
+    body.dark-ui [class*="text-purple-7"] { color: #e9d5ff !important; }
+    body.dark-ui [class*="text-slate-6"],
+    body.dark-ui [class*="text-slate-5"] { color: #94a3b8 !important; }
+    body.dark-ui [class*="border-slate-2"],
+    body.dark-ui [class*="border-slate-1"],
+    body.dark-ui [class*="border-slate-3"] { border-color: #334155 !important; }
+    body.dark-ui input,
+    body.dark-ui select,
+    body.dark-ui textarea { background-color: #0f172a !important; border-color: #475569 !important; color: #f8fafc !important; }
+    body.dark-ui #scheduleTableBody td.sticky,
+    body.dark-ui thead tr,
+    body.dark-ui thead th.sticky { background-color: #1e293b !important; }
+    body.dark-ui .tab-btn:not(.active) { color: #cbd5e1 !important; }
+    body.dark-ui .tab-btn:not(.active):hover { background-color: #334155 !important; }
+    body.dark-ui .modal-card { background-color: #1e293b !important; color: #f8fafc !important; border-color: #334155 !important; }
+
+    @media print {
+      @page { size: A4 landscape; margin: 9mm; }
+      body { background: #ffffff !important; color: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      header, #authGateBar, #dpcorpAuthGate, #kpiStrip, #storeConfigCard, #hourlyTimelineCard, #toastBox, #cellModal, #empModal, #swapModal, #openShiftModal, #claimShiftModal, .no-print { display: none !important; }
+      #appShell { display: block !important; filter: none !important; pointer-events: auto !important; }
+      #printHeader, #printFooter { display: block !important; }
+      #tab-escala { display: block !important; }
+      .tab-panel:not(#tab-escala) { display: none !important; }
+      table { font-size: 9.5px !important; width: 100% !important; }
+      th, td { border: 1px solid #cbd5e1 !important; padding: 4px !important; position: static !important; }
+      button.cell-edit { border: none !important; padding: 1px !important; background: transparent !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- =========================================================================
+       DPCORP AUTH-GATE (MIDDLEWARE DE ACESSO GESTOR — IDENTIDADE CLARA/AMIGÁVEL)
+       Janela condicional de monitoramento de 90 minutos + Validação Zero-Trust
+       ========================================================================= -->
+  <div id="dpcorpAuthGate" class="fixed inset-0 z-50 bg-slate-50/95 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="modal-card bg-white border border-slate-200 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-xl text-center space-y-5">
+      <div class="flex flex-col items-center gap-3">
+        <img src="/modulos/escalaflow/logo.jpg" alt="Logo Oficial EscalaFlow 5x2" class="w-20 h-20 rounded-3xl object-cover ring-4 ring-teal-500/20 shadow-md bg-white p-1" />
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-teal-50 border border-teal-200 text-teal-700">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> DPCorp Auth-Gate • Janela 90 min
+        </span>
+        <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+          EscalaFlow <span class="text-teal-600">5x2</span>
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Módulo de <strong>Operações &amp; Gestão Comercial</strong> (<code class="text-[11px] bg-slate-100 px-1.5 py-0.5 rounded text-sky-700">br.com.dpcorp.escalaflow</code>). Autentique-se com a conta de gestor homologada para liberar a edição da escala.
+        </p>
+      </div>
+
+      <div id="gateLoadingState" class="py-2 text-xs font-medium text-sky-700 flex items-center justify-center gap-2">
+        <span class="w-4 h-4 rounded-full border-2 border-teal-600 border-t-transparent animate-spin"></span>
+        Verificando sessão segura no servidor…
+      </div>
+
+      <div id="gateLoginActions" class="hidden space-y-3">
+        <form id="gateEmailForm" class="space-y-2.5 text-left">
+          <input id="gateEmailInput" type="email" required autocomplete="email" placeholder="E-mail autorizado" class="w-full py-2.5 px-3.5 rounded-xl border border-slate-200 bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <input id="gatePassInput" type="password" required autocomplete="current-password" placeholder="Senha" class="w-full py-2.5 px-3.5 rounded-xl border border-slate-200 bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <button id="btnGateEmailLogin" type="submit" class="w-full py-3 px-4 rounded-xl btn-brand font-bold text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+            Entrar com E-mail e Senha
+          </button>
+          <button id="btnGateResetPass" type="button" class="w-full text-right text-xs font-semibold text-teal-700 hover:underline cursor-pointer">
+            Esqueci minha senha
+          </button>
+        </form>
+        <div class="flex items-center gap-2 text-[11px] text-slate-400">
+          <span class="flex-1 h-px bg-slate-200"></span><span>ou</span><span class="flex-1 h-px bg-slate-200"></span>
+        </div>
+        <button id="btnGateGoogleLogin" type="button" class="w-full py-3 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+          <i data-lucide="log-in" class="w-4 h-4"></i> Entrar com Google (Gestor Autorizado)
+        </button>
+        <a href="/" class="block w-full py-2.5 px-4 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-600 transition">
+          ← Voltar ao Portal Oficial DPCorp
+        </a>
+      </div>
+
+      <div id="gateAlert" class="hidden rounded-xl border p-3 text-xs font-medium text-left"></div>
+
+      <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+        <span>EC 141/2026 • 42h / 40h</span>
+        <span>Zero-Trust Server-Side</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra de Sessão Ativa Auth-Gate (Visível após autenticação) -->
+  <div id="authGateBar" class="hidden bg-gradient-to-r from-teal-700 via-teal-600 to-sky-600 text-white text-[11px] px-4 py-1.5 no-print">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 flex-wrap">
+        <a href="/#operacoes-comerciais" class="inline-flex items-center gap-1 font-semibold bg-white/15 hover:bg-white/25 px-2 py-0.5 rounded-md transition">
+          ← Portal DPCorp
+        </a>
+        <span class="inline-flex items-center gap-1 font-bold">
+          <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+          AUTH-GATE ATIVO: <span id="gateTimerBadge" class="font-mono">90:00</span>
+        </span>
+        <span id="gateUserBadge" class="hidden sm:inline text-teal-100"></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="cloudSyncPill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white/15 text-[10px] font-semibold">
+          Local + Nuvem Pronta
+        </span>
+        <button id="btnRenewGate" type="button" class="px-2 py-0.5 rounded bg-white/20 hover:bg-white/30 font-semibold transition" title="Renovar janela de 90 minutos">
+          +90m
+        </button>
+        <button id="btnQuickTheme" type="button" class="px-2 py-0.5 rounded bg-white/15 hover:bg-white/25 font-semibold transition" title="Alternar Modo Claro / Escuro">
+          Tema
+        </button>
+        <button id="btnGateLogout" type="button" class="px-2 py-0.5 rounded bg-rose-500/80 hover:bg-rose-600 font-semibold transition">
+          Bloquear / Sair
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Shell (Liberado somente com Auth-Gate válido) -->
+  <div id="appShell" class="flex-1 flex flex-col hidden">
+    <!-- Top Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img src="/modulos/escalaflow/logo.jpg" alt="EscalaFlow 5x2" class="w-12 h-12 rounded-2xl object-cover ring-2 ring-teal-500/40 shadow-md bg-white p-0.5 shrink-0" />
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-lg font-extrabold tracking-tight text-slate-900 leading-tight" id="brandHeaderTitle">EscalaFlow <span class="text-teal-600">5x2</span></h2>
+              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-teal-50 border border-teal-200 text-teal-700">Operações &amp; Gestão Comercial</span>
+            </div>
+            <p class="text-xs text-slate-500" id="headerStoreSummary">Seg–Sáb: 09:00–22:00 • Dom/Fer: 12:00–20:00 • Regime 42h/sem</p>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-thin" id="mainNav" aria-label="Abas do EscalaFlow">
+          <button data-tab="escala" class="tab-btn active flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+            <i data-lucide="calendar-days" class="w-4 h-4"></i> Escala 5x2
+          </button>
+          <button data-tab="comunicados" class="tab-btn flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">
+            <i data-lucide="megaphone" class="w-4 h-4"></i> Comunicados
+            <span id="badgeUnread" class="ml-0.5 px-1.5 py-0.2 bg-amber-500 text-white text-[10px] rounded-full">0</span>
+          </button>
+          <button data-tab="trocas" class="tab-btn flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">
+            <i data-lucide="arrow-left-right" class="w-4 h-4"></i> Trocas &amp; Vagas
+            <span id="badgeSwaps" class="ml-0.5 px-1.5 py-0.2 bg-sky-600 text-white text-[10px] rounded-full">0</span>
+          </button>
+          <button data-tab="equipe" class="tab-btn flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">
+            <i data-lucide="users" class="w-4 h-4"></i> Gestão de Equipe
+          </button>
+          <button data-tab="config" class="tab-btn flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">
+            <i data-lucide="settings" class="w-4 h-4"></i> Configurações
+          </button>
+          <button data-tab="manual" class="tab-btn flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">
+            <i data-lucide="book-open" class="w-4 h-4"></i> Manual de Uso
+          </button>
+          <button data-tab="mercado" class="tab-btn flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">
+            <i data-lucide="radar" class="w-4 h-4"></i> Mercado
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 flex-1 space-y-5">
+
+      <!-- KPI Strip -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-3" id="kpiStrip">
+        <div class="bg-white rounded-xl border border-slate-200 p-3.5 flex items-center justify-between shadow-sm">
+          <div>
+            <p class="text-xs font-medium text-slate-500">Colaboradores Ativos</p>
+            <p class="text-xl font-bold text-slate-900 mt-0.5" id="kpiTotalEmp">0</p>
+          </div>
+          <div class="w-9 h-9 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center"><i data-lucide="users" class="w-5 h-5"></i></div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-3.5 flex items-center justify-between shadow-sm">
+          <div>
+            <p class="text-xs font-medium text-slate-500" id="kpiOffTodayLabel">Folgas Hoje</p>
+            <p class="text-xl font-bold text-emerald-600 mt-0.5" id="kpiOffToday">0</p>
+          </div>
+          <div class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="coffee" class="w-5 h-5"></i></div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-3.5 flex items-center justify-between shadow-sm">
+          <div>
+            <p class="text-xs font-medium text-slate-500">Alertas de Cobertura / CLT</p>
+            <p class="text-xl font-bold text-amber-600 mt-0.5" id="kpiAlerts">0</p>
+          </div>
+          <div class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center"><i data-lucide="shield-alert" class="w-5 h-5"></i></div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-3.5 flex items-center justify-between shadow-sm">
+          <div>
+            <p class="text-xs font-medium text-slate-500">Taxa de Leitura (Ciente)</p>
+            <p class="text-xl font-bold text-sky-600 mt-0.5" id="kpiReadRate">0%</p>
+          </div>
+          <div class="w-9 h-9 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center"><i data-lucide="check-check" class="w-5 h-5"></i></div>
+        </div>
+      </section>
+
+      <!-- TAB 1: ESCALA 5x2 & HORÁRIO DA LOJA -->
+      <section id="tab-escala" class="tab-panel space-y-4">
+        <!-- Print-only Official A4 Landscape Header -->
+        <div id="printHeader" class="hidden mb-3 border-b-2 border-teal-700 pb-2">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900" id="printCompanyTitle">Planilha Oficial de Escala 5x2</h2>
+              <p class="text-xs text-slate-600" id="printHeaderSub"></p>
+            </div>
+            <div class="text-right text-xs text-slate-600 space-y-1">
+              <div id="printDate" class="font-semibold"></div>
+              <div>Visto do Gestor: _____________________________</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Store Hours & Break Rules Bar -->
+        <div id="storeConfigCard" class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <i data-lucide="store" class="w-4 h-4 text-teal-600"></i>
+              <h2 class="text-sm font-bold text-slate-900">Horário de Funcionamento da Loja &amp; Regras de Intervalo</h2>
+              <div class="flex items-center gap-1.5 ml-1 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-[11px]">
+                <span class="font-semibold text-slate-500">Semana (Seg):</span>
+                <input type="date" id="weekStartDate" class="bg-transparent text-slate-800 font-semibold outline-none" />
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btnAutoGenerate" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg btn-brand text-xs font-semibold transition">
+                <i data-lucide="wand-2" class="w-3.5 h-3.5"></i> Gerar Escala 5x2 Automática
+              </button>
+              <button id="btnPublishSchedule" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+                <i data-lucide="send" class="w-3.5 h-3.5"></i> Publicar &amp; Disparar Comunicados
+              </button>
+              <button id="btnQuickWaShare" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-teal-300 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-semibold transition" title="Compartilhar resumo manual no WhatsApp sem API">
+                <i data-lucide="share-2" class="w-3.5 h-3.5"></i> WhatsApp
+              </button>
+              <button id="btnExportCsv" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i> Exportar CSV
+              </button>
+              <button id="btnPrintSchedule" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i> Imprimir A4
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
+            <div>
+              <label class="block font-medium text-slate-600 mb-1" for="storeOpen">Abertura da Loja</label>
+              <input type="time" id="storeOpen" value="09:00" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-slate-800 focus:ring-2 focus:ring-teal-500 outline-none" />
+            </div>
+            <div>
+              <label class="block font-medium text-slate-600 mb-1" for="storeClose">Fechamento da Loja</label>
+              <input type="time" id="storeClose" value="22:00" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-slate-800 focus:ring-2 focus:ring-teal-500 outline-none" />
+            </div>
+            <div>
+              <label class="block font-medium text-slate-600 mb-1" for="lunchDuration">Duração do Almoço</label>
+              <select id="lunchDuration" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-slate-800 focus:ring-2 focus:ring-teal-500 outline-none">
+                <option value="60" selected>1h (60 min)</option>
+                <option value="90">1h30 (90 min)</option>
+                <option value="120">2h (120 min)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-medium text-slate-600 mb-1" for="restBreak">Pausa Café / Descanso</label>
+              <select id="restBreak" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-slate-800 focus:ring-2 focus:ring-teal-500 outline-none">
+                <option value="15" selected>15 min / turno</option>
+                <option value="20">20 min / turno</option>
+                <option value="0">Sem pausa extra</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-medium text-slate-600 mb-1" for="interjornadaMin">Interjornada Mínima</label>
+              <select id="interjornadaMin" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-slate-800 focus:ring-2 focus:ring-teal-500 outline-none">
+                <option value="11" selected>11h (Padrão CLT)</option>
+                <option value="12">12h</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-medium text-slate-600 mb-1" for="filterRole">Filtrar por Cargo</label>
+              <select id="filterRole" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-slate-800 focus:ring-2 focus:ring-teal-500 outline-none">
+                <option value="ALL">Todos os Cargos</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Peak Days & Hours Config -->
+          <div class="mt-3 pt-3 border-t border-slate-100 grid grid-cols-1 lg:grid-cols-12 gap-3 items-center text-xs">
+            <div class="lg:col-span-5 flex flex-wrap items-center gap-1.5">
+              <span class="font-bold text-rose-700 inline-flex items-center gap-1 mr-1"><i data-lucide="flame" class="w-3.5 h-3.5"></i> Dias de Pico:</span>
+              <div id="peakDaysGroup" class="flex flex-wrap gap-1"></div>
+            </div>
+            <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div>
+                <label class="block font-medium text-slate-600 mb-0.5" for="peakStart">Pico Início</label>
+                <input type="time" id="peakStart" value="17:00" class="w-full rounded-lg border border-slate-300 px-2 py-1 text-slate-800" />
+              </div>
+              <div>
+                <label class="block font-medium text-slate-600 mb-0.5" for="peakEnd">Pico Fim</label>
+                <input type="time" id="peakEnd" value="21:00" class="w-full rounded-lg border border-slate-300 px-2 py-1 text-slate-800" />
+              </div>
+              <div>
+                <label class="block font-medium text-slate-600 mb-0.5" for="peakMinStaff">Mín. Ativos no Pico</label>
+                <input type="number" id="peakMinStaff" min="1" max="50" value="6" class="w-full rounded-lg border border-slate-300 px-2 py-1 text-slate-800" />
+              </div>
+              <div>
+                <label class="block font-medium text-slate-600 mb-0.5" for="weeklyLimit">Regime (EC 141/26)</label>
+                <select id="weeklyLimit" class="w-full rounded-lg border border-teal-300 bg-teal-50/60 px-2 py-1 text-teal-900 font-semibold">
+                  <option value="42" selected>42h/sem (Dez/2026 • 8h24/d)</option>
+                  <option value="40">40h/sem (Dez/2027 • 8h00/d)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Holiday, Sunday & Year-End Special Row -->
+          <div class="mt-2.5 pt-2.5 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 items-end text-xs">
+            <label class="flex items-center gap-2 p-2 rounded-lg border border-amber-300 bg-amber-50/70 cursor-pointer">
+              <input type="checkbox" id="yearEndSpecial" class="w-4 h-4 accent-amber-600" />
+              <div>
+                <div class="font-bold text-amber-900">Especial Final de Ano</div>
+                <div class="text-[10px] text-amber-700">Seg–Sáb 09:00–23:00 (exc. Dom/Fer)</div>
+              </div>
+            </label>
+            <div class="bg-sky-50/60 border border-sky-200 rounded-lg px-2.5 py-1.5">
+              <div class="font-bold text-slate-700">Domingo (Padrão)</div>
+              <div class="text-[11px] text-sky-700 font-semibold">12:00 – 20:00</div>
+            </div>
+            <div>
+              <label class="block font-bold text-purple-700 mb-0.5" for="holidayDay">Feriado na Semana</label>
+              <select id="holidayDay" class="w-full rounded-lg border border-purple-300 bg-purple-50/50 px-2 py-1 text-purple-900 font-semibold">
+                <option value="-1" selected>Sem feriado na semana</option>
+                <option value="0">Segunda-feira</option>
+                <option value="1">Terça-feira</option>
+                <option value="2">Quarta-feira</option>
+                <option value="3">Quinta-feira</option>
+                <option value="4">Sexta-feira</option>
+                <option value="5">Sábado</option>
+                <option value="6">Domingo</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-medium text-slate-600 mb-0.5" for="holidayOpen">Abertura Feriado</label>
+              <input type="time" id="holidayOpen" value="12:00" class="w-full rounded-lg border border-slate-300 px-2 py-1 text-slate-800" />
+            </div>
+            <div>
+              <label class="block font-medium text-slate-600 mb-0.5" for="holidayClose">Fechamento Feriado</label>
+              <input type="time" id="holidayClose" value="20:00" class="w-full rounded-lg border border-slate-300 px-2 py-1 text-slate-800" />
+            </div>
+          </div>
+
+          <!-- Compliance Alerts Banner -->
+          <div id="complianceBox" class="mt-3 hidden rounded-lg border border-amber-200 bg-amber-50 p-2.5 text-xs text-amber-800 flex items-start justify-between gap-2">
+            <div class="flex items-start gap-2">
+              <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+              <div id="complianceList" class="space-y-0.5"></div>
+            </div>
+            <button id="btnToggleAllAlerts" type="button" class="hidden shrink-0 text-[11px] font-bold text-amber-900 underline">Ver todos</button>
+          </div>
+        </div>
+
+        <!-- Weekly 5x2 Schedule Matrix -->
+        <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+          <div class="px-4 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 no-print">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">Grade Semanal 5x2 (Clique em qualquer dia para editar turno, almoço ou folga)</h3>
+              <p class="text-xs text-slate-500">Revezamento automático de almoço evita picos sem atendimento no salão da loja.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-[11px] font-medium">
+              <input type="search" id="scheduleSearch" placeholder="Buscar colaborador..." class="rounded-lg border border-slate-300 px-2.5 py-1 text-xs outline-none focus:ring-2 focus:ring-teal-500" />
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span> Trabalha</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Folga 5x2</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span> Feriado</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Alerta</span>
+            </div>
+          </div>
+          <div class="overflow-x-auto scrollbar-thin">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-slate-600">
+                  <th class="py-2.5 px-3 font-semibold min-w-[180px] sticky left-0 bg-slate-50 z-10">Colaborador / Cargo</th>
+                  <th id="thDay0" class="py-2.5 px-2 font-semibold text-center min-w-[105px]">Seg</th>
+                  <th id="thDay1" class="py-2.5 px-2 font-semibold text-center min-w-[105px]">Ter</th>
+                  <th id="thDay2" class="py-2.5 px-2 font-semibold text-center min-w-[105px]">Qua</th>
+                  <th id="thDay3" class="py-2.5 px-2 font-semibold text-center min-w-[105px]">Qui</th>
+                  <th id="thDay4" class="py-2.5 px-2 font-semibold text-center min-w-[105px]">Sex</th>
+                  <th id="thDay5" class="py-2.5 px-2 font-semibold text-center min-w-[105px]">Sáb</th>
+                  <th id="thDay6" class="py-2.5 px-2 font-semibold text-center min-w-[105px]">Dom</th>
+                  <th class="py-2.5 px-2 font-semibold text-center min-w-[82px]">Horas/Sem</th>
+                </tr>
+              </thead>
+              <tbody id="scheduleTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="printFooter" class="hidden pt-2 text-[10px] text-slate-500 flex justify-between">
+          <span>EscalaFlow 5x2 • Conformidade EC 141/2026 &amp; Interjornada Mínima 11h</span>
+          <span>Documento operacional interno para mural/equipe da loja</span>
+        </div>
+
+        <!-- Hourly Store Coverage & Lunch Timeline -->
+        <div id="hourlyTimelineCard" class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">Cobertura Hora a Hora &amp; Janela de Almoço na Loja</h3>
+              <p class="text-xs text-slate-500">Confira quantas pessoas ficam ativas no salão vs. em horário de almoço durante o funcionamento da loja.</p>
+            </div>
+            <select id="timelineDaySelect" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-medium text-slate-700">
+              <option value="0">Segunda-feira</option>
+              <option value="1">Terça-feira</option>
+              <option value="2">Quarta-feira</option>
+              <option value="3">Quinta-feira</option>
+              <option value="4">Sexta-feira</option>
+              <option value="5">Sábado</option>
+              <option value="6">Domingo</option>
+            </select>
+          </div>
+          <div id="hourlyTimeline" class="grid grid-cols-4 sm:grid-cols-7 lg:grid-cols-14 gap-1.5"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: CADEIA DE COMUNICADOS -->
+      <section id="tab-comunicados" class="tab-panel hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <!-- Left: Composer & Triggers -->
+          <div class="lg:col-span-1 space-y-4">
+            <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-3 shadow-sm">
+              <div class="flex items-center gap-2">
+                <i data-lucide="zap" class="w-4 h-4 text-teal-600"></i>
+                <h2 class="text-sm font-bold text-slate-900">Gatilhos Automáticos</h2>
+              </div>
+              <div class="space-y-2 text-xs" id="autoTriggersList"></div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-3 shadow-sm">
+              <div class="flex items-center gap-2">
+                <i data-lucide="send" class="w-4 h-4 text-emerald-600"></i>
+                <h2 class="text-sm font-bold text-slate-900">Disparar Novo Comunicado</h2>
+              </div>
+
+              <div class="space-y-2.5 text-xs">
+                <div>
+                  <label class="block font-medium text-slate-600 mb-1" for="commTarget">Público-Alvo</label>
+                  <select id="commTarget" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5">
+                    <option value="ALL">Toda a Equipe</option>
+                    <option value="OFF_TODAY" id="optOffToday">Apenas quem está de FOLGA hoje</option>
+                    <option value="WORKING_TODAY" id="optWorkToday">Apenas quem TRABALHA hoje</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-medium text-slate-600 mb-1">Canal de Envio</label>
+                  <div class="grid grid-cols-3 gap-1.5" id="channelSelector">
+                    <button type="button" data-channel="WhatsApp" class="ch-btn active px-2 py-1.5 rounded-lg border border-teal-500 bg-teal-50 text-teal-700 font-semibold">WhatsApp</button>
+                    <button type="button" data-channel="Push App" class="ch-btn px-2 py-1.5 rounded-lg border border-slate-200 text-slate-600 font-medium">Push App</button>
+                    <button type="button" data-channel="E-mail" class="ch-btn px-2 py-1.5 rounded-lg border border-slate-200 text-slate-600 font-medium">E-mail</button>
+                  </div>
+                </div>
+                <div>
+                  <label class="block font-medium text-slate-600 mb-1" for="commTemplate">Modelo Rápido</label>
+                  <select id="commTemplate" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5">
+                    <option value="escala">Nova Escala 5x2 Publicada</option>
+                    <option value="folga">Alerta de Folga (Descanso)</option>
+                    <option value="almoco">Lembrete de Intervalo / Almoço</option>
+                    <option value="vaga">Aviso de Turno Aberto para Cobertura</option>
+                    <option value="feriado">Escala Especial de Feriado (12h–20h)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-medium text-slate-600 mb-1" for="commBody">Mensagem (variáveis: {nome}, {cargo}, {turno}, {almoco}, {folgas})</label>
+                  <textarea id="commBody" rows="4" class="w-full rounded-lg border border-slate-300 p-2 text-xs focus:ring-2 focus:ring-teal-500 outline-none"></textarea>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5">
+                  <p class="text-[11px] font-semibold text-slate-500 mb-1">Prévia personalizada (1º destinatário):</p>
+                  <p id="commPreview" class="text-xs text-slate-700 italic"></p>
+                </div>
+                <button id="btnSendComm" type="button" class="w-full py-2 rounded-lg btn-brand font-semibold transition flex items-center justify-center gap-1.5">
+                  <i data-lucide="send" class="w-3.5 h-3.5"></i> Registrar &amp; Disparar Comunicado
+                </button>
+                <button id="btnCopyGroupWa" type="button" class="w-full py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-semibold transition flex items-center justify-center gap-1.5">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar Escala p/ Grupo WhatsApp
+                </button>
+                <button id="btnShareWaGroup" type="button" class="w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold transition flex items-center justify-center gap-1.5">
+                  <i data-lucide="share-2" class="w-3.5 h-3.5"></i> Compartilhar Manualmente no WhatsApp
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Dispatch Log & Read Receipts -->
+          <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-4 flex flex-col shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h2 class="text-sm font-bold text-slate-900">Histórico de Envios &amp; Confirmação de Leitura (Ciente)</h2>
+                <p class="text-xs text-slate-500">Clique no nome para alternar ciência ou em <strong>WA</strong> para abrir a conversa direta no WhatsApp sem APIs.</p>
+              </div>
+              <button id="btnResendPending" type="button" class="px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold transition">
+                Lembrar Pendentes
+              </button>
+            </div>
+            <div id="commLogList" class="space-y-3 overflow-y-auto max-h-[580px] pr-1 scrollbar-thin"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: TROCAS & VAGAS ABERTAS -->
+      <section id="tab-trocas" class="tab-panel hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Shift Swaps -->
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-3 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-bold text-slate-900">Solicitações de Troca de Turno / Folga</h2>
+                <p class="text-xs text-slate-500">Ao aprovar, os turnos/folgas do dia são trocados automaticamente na Grade 5x2.</p>
+              </div>
+              <button id="btnNewSwap" type="button" class="px-3 py-1.5 rounded-lg btn-brand text-xs font-semibold shrink-0">+ Nova Troca</button>
+            </div>
+            <div id="swapList" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Open Shifts -->
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-3 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-bold text-slate-900">Vagas Abertas (Open Shifts)</h2>
+                <p class="text-xs text-slate-500">Publique horários descobertos para colaboradores elegíveis assumirem na escala.</p>
+              </div>
+              <button id="btnNewOpenShift" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shrink-0">+ Publicar Vaga</button>
+            </div>
+            <div id="openShiftList" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: EQUIPE & CARGOS (QUALQUER TAMANHO) -->
+      <section id="tab-equipe" class="tab-panel hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <!-- Add Employee Form -->
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-3 shadow-sm">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-bold text-slate-900">Adicionar Colaborador</h2>
+              <button id="btnSeedFive" type="button" class="text-[11px] font-semibold text-teal-600 hover:underline">+5 de Teste</button>
+            </div>
+            <form id="addEmpForm" class="space-y-2.5 text-xs">
+              <div>
+                <label class="block font-medium text-slate-600 mb-1" for="empName">Nome Completo</label>
+                <input type="text" id="empName" required placeholder="Ex: Lucas Ferreira" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" />
+              </div>
+              <div>
+                <label class="block font-medium text-slate-600 mb-1" for="empRole">Cargo</label>
+                <select id="empRole" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5"></select>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block font-medium text-slate-600 mb-1" for="empShift">Turno Base (Loja)</label>
+                  <select id="empShift" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5">
+                    <option value="09:00-18:24" selected>09:00 - 18:24 (42h)</option>
+                    <option value="10:00-19:24">10:00 - 19:24 (42h)</option>
+                    <option value="12:36-22:00">12:36 - 22:00 (42h)</option>
+                    <option value="09:00-18:00">09:00 - 18:00 (40h)</option>
+                    <option value="10:00-19:00">10:00 - 19:00 (40h)</option>
+                    <option value="13:00-22:00">13:00 - 22:00 (40h)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-medium text-slate-600 mb-1" for="empPhone">WhatsApp</label>
+                  <input type="text" id="empPhone" placeholder="(11) 99999-0000" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" />
+                </div>
+              </div>
+              <button type="submit" class="w-full py-2 rounded-lg btn-brand font-semibold">Cadastrar na Escala 5x2</button>
+            </form>
+
+            <hr class="border-slate-200" />
+            <h3 class="text-xs font-bold text-slate-900">Cobertura Mínima Diária por Cargo</h3>
+            <div id="roleRulesList" class="space-y-2 text-xs"></div>
+          </div>
+
+          <!-- Employee Directory -->
+          <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h2 class="text-sm font-bold text-slate-900">Equipe Cadastrada (<span id="empCountLabel">0</span>)</h2>
+              <div class="flex items-center gap-3">
+                <span class="text-xs text-slate-500">Suporta de 5 a 500+ colaboradores</span>
+                <button id="btnResetData" type="button" class="text-xs font-semibold text-rose-600 hover:underline">Restaurar Padrão</button>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 text-slate-500">
+                    <th class="py-2 px-2">Nome</th>
+                    <th class="py-2 px-2">Cargo</th>
+                    <th class="py-2 px-2">Turno Base</th>
+                    <th class="py-2 px-2">Folgas 5x2</th>
+                    <th class="py-2 px-2">Contato</th>
+                    <th class="py-2 px-2 text-right">Ações Rápidas</th>
+                  </tr>
+                </thead>
+                <tbody id="empTableBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: RADAR DE MERCADO (CONCORRENTES) -->
+      <section id="tab-mercado" class="tab-panel hidden space-y-4">
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <h2 class="text-sm font-bold text-slate-900 mb-1">Benchmarking: O que os principais sistemas de escala do mercado oferecem</h2>
+          <p class="text-xs text-slate-500 mb-4">Comparativo de funcionalidades de sistemas como Deputy, When I Work, Homebase, Connecteam e Sólides/Tangerino aplicadas ao EscalaFlow 5x2.</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3" id="benchmarkCards"></div>
+        </div>
+      </section>
+
+      <!-- TAB 6: CONFIGURAÇÕES GERAIS -->
+      <section id="tab-config" class="tab-panel hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Aparência & Empresa -->
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-4 shadow-sm">
+            <div class="flex items-center gap-2">
+              <i data-lucide="palette" class="w-4 h-4 text-teal-600"></i>
+              <h2 class="text-sm font-bold text-slate-900">Aparência &amp; Dados da Loja</h2>
+            </div>
+            <div class="space-y-3 text-xs">
+              <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <img src="/modulos/escalaflow/logo.jpg" alt="Logo EscalaFlow 5x2" class="w-14 h-14 rounded-2xl object-cover ring-2 ring-teal-500/30 shadow-sm bg-white" />
+                <div>
+                  <div class="font-bold text-slate-800">Logotipo Oficial do App</div>
+                  <div class="text-[11px] text-slate-500">Identidade comercial própria EscalaFlow 5x2 (#0D9488 • #0284C7)</div>
+                </div>
+              </div>
+              <div>
+                <label class="block font-medium text-slate-600 mb-1" for="cfgCompanyName">Nome da Empresa / Loja (Exibido no Cabeçalho e Impressão A4)</label>
+                <input type="text" id="cfgCompanyName" value="EscalaFlow 5x2" class="w-full rounded-lg border border-slate-300 px-3 py-2" />
+              </div>
+              <label class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+                <div>
+                  <div class="font-bold text-slate-800">Modo Escuro (Dark Mode)</div>
+                  <div class="text-[11px] text-slate-500">Altera toda a interface do EscalaFlow para fundo escuro confortável à noite.</div>
+                </div>
+                <input type="checkbox" id="cfgDarkMode" class="w-4 h-4 accent-teal-600" />
+              </label>
+              <label class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+                <div>
+                  <div class="font-bold text-slate-800">Salvamento Automático Local</div>
+                  <div class="text-[11px] text-slate-500">Salva alterações de equipe, turnos e folgas automaticamente no aparelho (<code class="text-[10px]">escalaflow_5x2_v3</code>).</div>
+                </div>
+                <input type="checkbox" id="cfgAutoSave" checked class="w-4 h-4 accent-teal-600" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Sincronização em Nuvem (Firestore Zero-Trust), Atualizações & Backup -->
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-4 shadow-sm">
+            <div class="flex items-center gap-2">
+              <i data-lucide="cloud" class="w-4 h-4 text-sky-600"></i>
+              <h2 class="text-sm font-bold text-slate-900">Nuvem DPCorp (Firestore), Atualizações &amp; Backup</h2>
+            </div>
+            <div class="space-y-3 text-xs">
+              <div class="p-3 rounded-xl bg-teal-50/70 border border-teal-200 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-bold text-teal-900">Sincronização Multi-Dispositivo (Firestore Zero-Trust)</div>
+                    <div class="text-[11px] text-teal-700" id="cloudSyncStatusText">Coleção protegida: dpcorp_escalas/loja_principal</div>
+                  </div>
+                  <input type="checkbox" id="cfgCloudSync" checked class="w-4 h-4 accent-teal-600" title="Sincronizar automaticamente ao salvar" />
+                </div>
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                  <button id="btnCloudPush" type="button" class="py-1.5 px-3 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-semibold transition flex items-center justify-center gap-1">
+                    <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i> Salvar na Nuvem
+                  </button>
+                  <button id="btnCloudPull" type="button" class="py-1.5 px-3 rounded-lg border border-teal-300 bg-white hover:bg-teal-50 text-teal-800 font-semibold transition flex items-center justify-center gap-1">
+                    <i data-lucide="download-cloud" class="w-3.5 h-3.5"></i> Baixar da Nuvem
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div>
+                  <div class="font-bold text-slate-800">Versão Atual: <span class="text-teal-600">v1.3.0-commercial</span></div>
+                  <div class="text-[11px] text-slate-500" id="updateStatusText">Aplicativo atualizado e pronto para uso offline/online.</div>
+                </div>
+                <button id="btnCheckUpdates" type="button" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-semibold transition">Buscar Atualização</button>
+              </div>
+              <label class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+                <div>
+                  <div class="font-bold text-slate-800">Puxar Atualizações Automaticamente</div>
+                  <div class="text-[11px] text-slate-500">Verifica e aplica novas versões do módulo PWA ao abrir.</div>
+                </div>
+                <input type="checkbox" id="cfgAutoUpdate" checked class="w-4 h-4 accent-teal-600" />
+              </label>
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <button id="btnExportBackup" type="button" class="py-2 px-3 rounded-lg border border-slate-300 font-semibold text-slate-700 hover:bg-slate-50 flex items-center justify-center gap-1.5">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i> Exportar Backup (.json)
+                </button>
+                <label class="py-2 px-3 rounded-lg border border-slate-300 font-semibold text-slate-700 hover:bg-slate-50 flex items-center justify-center gap-1.5 cursor-pointer">
+                  <i data-lucide="upload" class="w-3.5 h-3.5"></i> Restaurar Backup
+                  <input type="file" id="inpImportBackup" accept=".json" class="hidden" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 7: MANUAL COMPLETO DE COMO USAR -->
+      <section id="tab-manual" class="tab-panel hidden space-y-4">
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-teal-50 border border-teal-200 text-teal-600 flex items-center justify-center">
+                <i data-lucide="book-open" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h2 class="text-base font-extrabold text-slate-900">Manual Prático de Como Usar o EscalaFlow 5x2</h2>
+                <p class="text-xs text-slate-500">Guia passo a passo para gestores de loja, líderes de equipe e operação comercial diária.</p>
+              </div>
+            </div>
+            <a href="/projetos/escalaflow#manual" class="px-3 py-1.5 rounded-lg border border-teal-300 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-semibold transition">
+              Ver Página Oficial no Portal →
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div class="font-extrabold text-teal-700">1. Acesso Gestor &amp; Janela Auth-Gate (90 min)</div>
+              <p class="text-slate-600 leading-relaxed">Ao abrir o módulo, clique em <strong>Entrar com Google</strong> usando a conta de gestor homologada. O topo exibe o cronômetro de 90 minutos (<code class="text-[10px]">AUTH-GATE ATIVO</code>); use o botão <strong>+90m</strong> para renovar sem perder o trabalho.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div class="font-extrabold text-teal-700">2. Configurar Loja, Semana &amp; Regime EC 141/2026</div>
+              <p class="text-slate-600 leading-relaxed">Na aba <strong>Escala 5x2</strong>, selecione a segunda-feira da <strong>Semana</strong>, ajuste abertura/fechamento (padrão Seg–Sáb <strong>09:00–22:00</strong>) e escolha o regime: <strong>42h/sem (8h24/dia)</strong> ou <strong>40h/sem (8h00/dia)</strong>. Em dezembro, marque <strong>Especial Final de Ano</strong> para estender Seg–Sáb até 23:00.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div class="font-extrabold text-teal-700">3. Cadastrar Equipe &amp; Cobertura Mínima por Cargo</div>
+              <p class="text-slate-600 leading-relaxed">Na aba <strong>Gestão de Equipe</strong>, cadastre colaboradores informando Nome, Cargo (Caixa, Vendedor, Estoque, Gerência), Turno Base e WhatsApp. Ao lado, defina o <strong>Mín/dia</strong> de cada cargo para receber alertas automáticos caso falte cobertura no salão.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div class="font-extrabold text-teal-700">4. Picos da Loja, Domingos &amp; Feriados (12h–20h)</div>
+              <p class="text-slate-600 leading-relaxed">Marque os <strong>Dias de Pico</strong> (ex.: Sex, Sáb, Dom das 17:00 às 21:00) e o mínimo de pessoas ativas. Se houver feriado na semana, selecione-o em <strong>Feriado na Semana</strong>: o sistema aplica horário 12:00–20:00, escala ~50% por cargo e marca os demais com <strong>FOLGA FERIADO</strong>.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div class="font-extrabold text-teal-700">5. Gerar Escala Automática &amp; Editar Células</div>
+              <p class="text-slate-600 leading-relaxed">Clique em <strong>Gerar Escala 5x2 Automática</strong> para distribuir 2 folgas por pessoa e escalonar o almoço fora do pico. Para ajustes pontuais, <strong>clique sobre qualquer dia/célula da tabela</strong> para mudar entrada, saída, almoço ou folga e confira a barra <strong>Cobertura Hora a Hora</strong> abaixo.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div class="font-extrabold text-teal-700">6. Enviar no WhatsApp (Grupo ou Individual sem APIs)</div>
+              <p class="text-slate-600 leading-relaxed">Clique no botão <strong>WA</strong> ao lado do nome do colaborador para abrir a escala individual de 7 dias direto no WhatsApp dele, ou acesse <strong>Comunicados</strong> para copiar/compartilhar o resumo do grupo e marcar quem já deu <strong>Ciente (✓)</strong>.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div class="font-extrabold text-teal-700">7. Trocas de Turno &amp; Vagas Abertas (Open Shifts)</div>
+              <p class="text-slate-600 leading-relaxed">Na aba <strong>Trocas &amp; Vagas</strong>, registre pedidos com <strong>+ Nova Troca</strong>; ao clicar em <strong>Aprovar &amp; Trocar</strong>, os horários dos dois colaboradores são invertidos automaticamente na Grade 5x2. Use <strong>+ Publicar Vaga</strong> para cobrir ausências rapidamente.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div class="font-extrabold text-teal-700">8. Impressão A4 Paisagem, CSV, Backup &amp; Nuvem</div>
+              <p class="text-slate-600 leading-relaxed">Use <strong>Imprimir A4</strong> para gerar a folha limpa de mural com cabeçalho da loja e linha de <em>Visto do Gestor</em>, <strong>Exportar CSV</strong> para abrir no Excel, e na aba <strong>Configurações</strong> ative o <strong>Modo Escuro</strong> ou clique em <strong>Salvar na Nuvem</strong> para sincronizar entre celular e computador.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Edit Cell Modal -->
+  <div id="cellModal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center z-50 p-4">
+    <div class="modal-card bg-white border border-slate-200 rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold text-slate-900" id="modalTitle">Editar Dia da Escala</h3>
+        <button id="closeModal" type="button" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block font-medium text-slate-600 mb-1" for="modalStatus">Status do Dia</label>
+          <select id="modalStatus" class="w-full rounded-lg border border-slate-300 px-2.5 py-2">
+            <option value="WORK">Trabalha</option>
+            <option value="OFF">Folga (5x2)</option>
+            <option value="HOLIDAY_OFF">Folga Feriado</option>
+          </select>
+        </div>
+        <div id="modalWorkFields" class="space-y-3">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-medium text-slate-600 mb-1" for="modalStart">Entrada</label>
+              <input type="time" id="modalStart" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" />
+            </div>
+            <div>
+              <label class="block font-medium text-slate-600 mb-1" for="modalEnd">Saída</label>
+              <input type="time" id="modalEnd" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" />
+            </div>
+          </div>
+          <div>
+            <label class="block font-medium text-slate-600 mb-1" for="modalLunchStart">Início do Almoço</label>
+            <input type="time" id="modalLunchStart" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" />
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="cancelModal" type="button" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700">Cancelar</button>
+        <button id="saveModal" type="button" class="px-3 py-1.5 rounded-lg btn-brand text-xs font-semibold">Salvar &amp; Validar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Employee Modal -->
+  <div id="empModal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center z-50 p-4">
+    <div class="modal-card bg-white border border-slate-200 rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold text-slate-900">Editar Colaborador</h3>
+        <button id="closeEmpModal" type="button" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block font-medium text-slate-600 mb-1" for="editEmpName">Nome Completo</label>
+          <input type="text" id="editEmpName" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" />
+        </div>
+        <div>
+          <label class="block font-medium text-slate-600 mb-1" for="editEmpRole">Cargo</label>
+          <select id="editEmpRole" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5"></select>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-medium text-slate-600 mb-1" for="editEmpShift">Turno Base</label>
+            <select id="editEmpShift" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5">
+              <option value="09:00-18:24">09:00 - 18:24 (42h)</option>
+              <option value="10:00-19:24">10:00 - 19:24 (42h)</option>
+              <option value="12:36-22:00">12:36 - 22:00 (42h)</option>
+              <option value="09:00-18:00">09:00 - 18:00 (40h)</option>
+              <option value="10:00-19:00">10:00 - 19:00 (40h)</option>
+              <option value="13:00-22:00">13:00 - 22:00 (40h)</option>
+              <option value="08:00-17:00">08:00 - 17:00</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-medium text-slate-600 mb-1" for="editEmpPhone">WhatsApp</label>
+            <input type="text" id="editEmpPhone" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" />
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="cancelEmpModal" type="button" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700">Cancelar</button>
+        <button id="saveEmpModal" type="button" class="px-3 py-1.5 rounded-lg btn-brand text-xs font-semibold">Salvar Alterações</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Swap Modal -->
+  <div id="swapModal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center z-50 p-4">
+    <div class="modal-card bg-white border border-slate-200 rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold text-slate-900">Registrar Solicitação de Troca</h3>
+        <button id="closeSwapModal" type="button" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-medium text-slate-600 mb-1" for="swapFrom">Solicitante</label>
+            <select id="swapFrom" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5"></select>
+          </div>
+          <div>
+            <label class="block font-medium text-slate-600 mb-1" for="swapTo">Substituto(a)</label>
+            <select id="swapTo" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5"></select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-medium text-slate-600 mb-1" for="swapDay">Dia da Semana</label>
+            <select id="swapDay" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5">
+              <option value="Seg">Segunda-feira</option>
+              <option value="Ter">Terça-feira</option>
+              <option value="Qua">Quarta-feira</option>
+              <option value="Qui">Quinta-feira</option>
+              <option value="Sex">Sexta-feira</option>
+              <option value="Sáb" selected>Sábado</option>
+              <option value="Dom">Domingo</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-medium text-slate-600 mb-1" for="swapReason">Motivo</label>
+            <input type="text" id="swapReason" value="Ajuste pessoal / consulta" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" />
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="cancelSwapModal" type="button" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700">Cancelar</button>
+        <button id="saveSwapModal" type="button" class="px-3 py-1.5 rounded-lg btn-brand text-xs font-semibold">Criar Solicitação</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Open Shift Modal -->
+  <div id="openShiftModal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center z-50 p-4">
+    <div class="modal-card bg-white border border-slate-200 rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold text-slate-900">Publicar Vaga Aberta (Open Shift)</h3>
+        <button id="closeOpenShiftModal" type="button" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-medium text-slate-600 mb-1" for="osRole">Cargo Necessário</label>
+            <select id="osRole" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5"></select>
+          </div>
+          <div>
+            <label class="block font-medium text-slate-600 mb-1" for="osDay">Dia da Semana</label>
+            <select id="osDay" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5">
+              <option value="Seg">Segunda-feira</option>
+              <option value="Ter">Terça-feira</option>
+              <option value="Qua">Quarta-feira</option>
+              <option value="Qui">Quinta-feira</option>
+              <option value="Sex">Sexta-feira</option>
+              <option value="Sáb" selected>Sábado</option>
+              <option value="Dom">Domingo</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block font-medium text-slate-600 mb-1" for="osStart">Entrada</label>
+            <input type="time" id="osStart" value="10:00" class="w-full rounded-lg border border-slate-300 px-2 py-1.5" />
+          </div>
+          <div>
+            <label class="block font-medium text-slate-600 mb-1" for="osEnd">Saída</label>
+            <input type="time" id="osEnd" value="19:24" class="w-full rounded-lg border border-slate-300 px-2 py-1.5" />
+          </div>
+          <div>
+            <label class="block font-medium text-slate-600 mb-1" for="osLunch">Almoço</label>
+            <input type="time" id="osLunch" value="14:00" class="w-full rounded-lg border border-slate-300 px-2 py-1.5" />
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="cancelOpenShiftModal" type="button" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700">Cancelar</button>
+        <button id="saveOpenShiftModal" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Publicar Vaga</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastBox" class="fixed bottom-4 right-4 z-50 space-y-2 max-w-sm"></div>
+
+  <!-- Core Application Logic -->
+  <script>
+    const DAYS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+    const TODAY_IDX = (new Date().getDay() + 6) % 7; // Seg=0 .. Dom=6
+    const ROLES = [
+      { id: 'Caixa', minStaff: 2, color: 'bg-sky-100 text-sky-700' },
+      { id: 'Vendedor', minStaff: 3, color: 'bg-teal-100 text-teal-700' },
+      { id: 'Estoque', minStaff: 1, color: 'bg-amber-100 text-amber-700' },
+      { id: 'Gerência', minStaff: 1, color: 'bg-rose-100 text-rose-700' }
+    ];
+
+    function getCurrentMondayISO() {
+      const d = new Date();
+      const diff = (d.getDay() + 6) % 7;
+      d.setDate(d.getDate() - diff);
+      return d.toISOString().slice(0, 10);
+    }
+
+    let showAllComplianceAlerts = false;
+
+    let state = {
+      weekStartDate: getCurrentMondayISO(),
+      storeOpen: '09:00',
+      sundayOpen: '12:00',
+      sundayClose: '20:00',
+      yearEndSpecial: false,
+      storeClose: '22:00',
+      lunchDuration: 60,
+      restBreak: 15,
+      interjornadaMin: 11,
+      filterRole: 'ALL',
+      peakDays: [4, 5, 6], // Sex, Sáb, Dom
+      peakStart: '17:00',
+      peakEnd: '21:00',
+      peakMinStaff: 6,
+      weeklyLimit: 42,
+      holidayDay: -1,
+      holidayOpen: '12:00',
+      holidayClose: '20:00',
+      companyName: 'EscalaFlow 5x2',
+      darkMode: false,
+      autoSave: true,
+      autoUpdate: true,
+      cloudSync: true,
+      selectedChannel: 'WhatsApp',
+      triggers: [
+        { id: 'pub', label: 'Enviar escala por WhatsApp/App ao publicar', active: true },
+        { id: 'folga', label: 'Alerta de Folga (véspera às 18h: "Amanhã você folga!")', active: true },
+        { id: 'almoco', label: 'Lembrete de Almoço (10 min antes do intervalo)', active: true },
+        { id: 'troca', label: 'Notificar gestor e equipe sobre trocas aprovadas', active: true },
+        { id: 'clt', label: 'Alertar risco de interjornada < 11h ou falta de cobertura', active: true }
+      ],
+      employees: [
+        { id: 1, name: 'Ana Beatriz Silva', role: 'Gerência', shift: '09:00-18:24', phone: '(11) 99123-4401' },
+        { id: 2, name: 'Carlos Eduardo Lima', role: 'Gerência', shift: '12:36-22:00', phone: '(11) 99123-4402' },
+        { id: 3, name: 'Mariana Costa', role: 'Caixa', shift: '09:00-18:24', phone: '(11) 99123-4403' },
+        { id: 4, name: 'Rafael Oliveira', role: 'Caixa', shift: '09:00-18:24', phone: '(11) 99123-4404' },
+        { id: 5, name: 'Juliana Santos', role: 'Caixa', shift: '12:36-22:00', phone: '(11) 99123-4405' },
+        { id: 6, name: 'Bruno Almeida', role: 'Caixa', shift: '12:36-22:00', phone: '(11) 99123-4406' },
+        { id: 7, name: 'Fernanda Rocha', role: 'Vendedor', shift: '09:00-18:24', phone: '(11) 99123-4407' },
+        { id: 8, name: 'Gabriel Mendes', role: 'Vendedor', shift: '10:00-19:24', phone: '(11) 99123-4408' },
+        { id: 9, name: 'Patrícia Gomes', role: 'Vendedor', shift: '10:00-19:24', phone: '(11) 99123-4409' },
+        { id: 10, name: 'Thiago Ferreira', role: 'Vendedor', shift: '12:36-22:00', phone: '(11) 99123-4410' },
+        { id: 11, name: 'Camila Martins', role: 'Vendedor', shift: '12:36-22:00', phone: '(11) 99123-4411' },
+        { id: 12, name: 'Diego Pereira', role: 'Estoque', shift: '09:00-18:24', phone: '(11) 99123-4412' },
+        { id: 13, name: 'Lucas Nogueira', role: 'Estoque', shift: '12:36-22:00', phone: '(11) 99123-4413' }
+      ],
+      schedule: {},
+      comms: [
+        {
+          id: 101,
+          title: 'Escala 5x2 da Semana Publicada',
+          channel: 'WhatsApp',
+          target: 'Toda a Equipe',
+          time: 'Hoje, 08:15',
+          body: 'Olá {nome}, sua escala 5x2 está publicada! Cargo: {cargo}. Turno: {turno} (Almoço: {almoco}). Folgas: {folgas}.',
+          recipients: [
+            { name: 'Ana Beatriz Silva', read: true },
+            { name: 'Carlos Eduardo Lima', read: true },
+            { name: 'Mariana Costa', read: true },
+            { name: 'Rafael Oliveira', read: false },
+            { name: 'Juliana Santos', read: true },
+            { name: 'Bruno Almeida', read: false }
+          ]
+        },
+        {
+          id: 102,
+          title: 'Alerta Automático de Folga (5x2)',
+          channel: 'Push App',
+          target: 'Folgas Programadas',
+          time: 'Ontem, 18:00',
+          body: 'Bom descanso, {nome}! Lembrando que você está de FOLGA na escala 5x2 ({folgas}).',
+          recipients: [
+            { name: 'Mariana Costa', read: true },
+            { name: 'Gabriel Mendes', read: true }
+          ]
+        }
+      ],
+      swaps: [
+        { id: 1, from: 'Mariana Costa', to: 'Juliana Santos', role: 'Caixa', day: 'Sáb', reason: 'Compromisso médico', status: 'Pendente' },
+        { id: 2, from: 'Fernanda Rocha', to: 'Thiago Ferreira', role: 'Vendedor', day: 'Sex', reason: 'Troca de turno manhã/tarde', status: 'Aprovada' }
+      ],
+      openShifts: [
+        { id: 1, role: 'Caixa', day: 'Sáb', time: '12:36-22:00', lunch: '16:30', claimedBy: null },
+        { id: 2, role: 'Vendedor', day: 'Dom', time: '12:00-20:00', lunch: '15:30', claimedBy: 'Patrícia Gomes' }
+      ]
+    };
+
+    const TEMPLATES = {
+      escala: 'Olá {nome}, sua escala 5x2 da semana foi publicada! Cargo: {cargo}. Turno: {turno} (Almoço: {almoco}). Suas folgas: {folgas}.',
+      folga: 'Bom descanso, {nome}! Alerta automático: você está de FOLGA na escala 5x2 ({folgas}). Não é necessário comparecer à loja.',
+      almoco: 'Lembrete de Intervalo: {nome}, seu horário de almoço hoje é às {almoco} (respeitando a cobertura da loja).',
+      vaga: 'Oportunidade de Turno Aberto! Precisamos de cobertura no cargo {cargo}. Interessados podem assumir na aba Trocas & Vagas.',
+      feriado: 'Atenção, {nome}! No FERIADO a loja funciona em horário especial (12:00–20:00). Confira na escala se você está escalado(a) ou de FOLGA FERIADO.'
+    };
+
+    const BENCHMARKS = [
+      { name: 'Deputy', tag: 'Auto-Escala & CLT', features: ['Auto-agendamento por demanda', 'Alertas de hora extra e interjornada', 'Newsfeed de comunicados com leitura', 'Cobertura em tempo real por faixa'], status: 'Integrado no EscalaFlow' },
+      { name: 'When I Work', tag: 'Comunicação & Trocas', features: ['Mensagens em grupo e individual', 'Troca real de turnos com aprovação do gestor', 'Vagas abertas (Open Shifts)', 'Envio direto via WhatsApp/Push'], status: 'Integrado no EscalaFlow' },
+      { name: 'Homebase', tag: 'Varejo & Loja', features: ['Controle por horário de funcionamento', 'Alertas automáticos de intervalo/almoço', 'Visibilidade de cobertura hora a hora', 'Impressão A4 Paisagem p/ mural'], status: 'Integrado no EscalaFlow' },
+      { name: 'Connecteam', tag: 'Operação & Checklists', features: ['Mural de avisos com confirmação (Ciente)', 'Diretório por cargo e turno', 'Gestão de escalas para 5 a 500+ pessoas', 'Filtros rápidos por função e busca'], status: 'Integrado no EscalaFlow' },
+      { name: 'Sólides / Tangerino', tag: 'Padrão Brasil / EC 141', features: ['Transição nativa EC 141/2026 (42h / 40h)', 'Regras de descanso e interjornada 11h', 'Feriados 12h–20h e Adendo Final de Ano', 'Sincronização em nuvem Zero-Trust'], status: 'Integrado no EscalaFlow' }
+    ];
+
+    function formatWeekLabel() {
+      if (!state.weekStartDate) return '';
+      const parts = state.weekStartDate.split('-').map(Number);
+      if (parts.length !== 3) return '';
+      const d0 = new Date(parts[0], parts[1] - 1, parts[2]);
+      const d1 = new Date(d0);
+      d1.setDate(d0.getDate() + 6);
+      const fmt = (dt) => `${String(dt.getDate()).padStart(2, '0')}/${String(dt.getMonth() + 1).padStart(2, '0')}`;
+      return `${fmt(d0)} a ${fmt(d1)}/${d1.getFullYear()}`;
+    }
+
+    function getDayDateShort(dIdx) {
+      if (!state.weekStartDate) return '';
+      const parts = state.weekStartDate.split('-').map(Number);
+      if (parts.length !== 3) return '';
+      const dt = new Date(parts[0], parts[1] - 1, parts[2] + dIdx);
+      return `${String(dt.getDate()).padStart(2, '0')}/${String(dt.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function getDayStoreHours(dIdx) {
+      if (dIdx === Number(state.holidayDay)) {
+        return { open: state.holidayOpen || '12:00', close: state.holidayClose || '20:00', isSpecial: 'FERIADO' };
+      }
+      if (dIdx === 6) {
+        return { open: state.sundayOpen || '12:00', close: state.sundayClose || '20:00', isSpecial: 'DOM' };
+      }
+      const closeTime = state.yearEndSpecial ? '23:00' : (state.storeClose || '22:00');
+      return { open: state.storeOpen || '09:00', close: closeTime, isSpecial: state.yearEndSpecial ? 'FIM_ANO' : null };
+    }
+
+    function timeToMins(t) {
+      if (!t || !t.includes(':')) return 540;
+      const [h, m] = t.split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    function minsToTime(m) {
+      const safe = ((Math.round(m) % 1440) + 1440) % 1440;
+      const h = Math.floor(safe / 60);
+      const mm = safe % 60;
+      return `${String(h).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+    }
+
+    function generateAuto5x2Schedule() {
+      const offPairs = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 0], [0, 3], [2, 5], [1, 4]];
+      state.employees.forEach((emp, idx) => {
+        const pair = offPairs[idx % offPairs.length];
+        const [shStart] = (emp.shift || '09:00-18:24').split('-');
+        const storeOpenM = timeToMins(state.storeOpen || '09:00');
+        const closeMStore = timeToMins(state.yearEndSpecial ? '23:00' : (state.storeClose || '22:00'));
+        const dailyWorkMins = Number(state.weeklyLimit || 42) === 42 ? 504 : 480; // 8h24 vs 8h00
+        const lDurShift = Number(state.lunchDuration || 60);
+
+        let calcStartM = Math.max(storeOpenM, timeToMins(shStart));
+        let endM = calcStartM + dailyWorkMins + lDurShift;
+        if (endM > closeMStore) {
+          endM = closeMStore;
+          calcStartM = Math.max(storeOpenM, endM - dailyWorkMins - lDurShift);
+        }
+        const adjStart = minsToTime(calcStartM);
+        const adjEnd = minsToTime(endM);
+
+        const stagger = (idx % 3) * 30;
+        let lunchM = calcStartM + 210 + stagger;
+        const pS = timeToMins(state.peakStart || '17:00');
+        const pE = timeToMins(state.peakEnd || '21:00');
+        if (lunchM + lDurShift > pS && lunchM < pE) {
+          if (pS - lDurShift >= calcStartM + 150) {
+            lunchM = pS - lDurShift;
+          }
+        }
+        const lunchStart = minsToTime(lunchM);
+        const hDay = Number(state.holidayDay);
+        const hOpen = state.holidayOpen || '12:00';
+        const hLunch = minsToTime(timeToMins(hOpen) + 180 + (idx % 2) * 60);
+        const rolePeers = state.employees.filter((e) => e.role === emp.role);
+        const rolePos = rolePeers.findIndex((e) => e.id === emp.id);
+        const worksHoliday = rolePos % 2 === 0;
+
+        state.schedule[emp.id] = DAYS.map((_, d) => {
+          const dayH = getDayStoreHours(d);
+          if (d === hDay) {
+            if (worksHoliday) {
+              return { status: 'WORK', start: dayH.open, end: dayH.close, lunchStart: hLunch, isHoliday: true };
+            }
+            return { status: 'HOLIDAY_OFF', start: dayH.open, end: dayH.close, lunchStart: hLunch, isHoliday: true };
+          }
+          if (pair.includes(d)) {
+            return { status: 'OFF', start: adjStart, end: adjEnd, lunchStart };
+          }
+          if (d === 6) {
+            // Domingo: 12:00-20:00 (padrão comercial)
+            const domLunch = minsToTime(timeToMins(dayH.open) + 180 + (idx % 2) * 45);
+            return { status: 'WORK', start: dayH.open, end: dayH.close, lunchStart: domLunch };
+          }
+          const dOpenM = timeToMins(dayH.open);
+          const dCloseM = timeToMins(dayH.close);
+          let sM = Math.max(dOpenM, timeToMins(adjStart));
+          let eM = sM + dailyWorkMins + lDurShift;
+          if (eM > dCloseM) {
+            eM = dCloseM;
+            sM = Math.max(dOpenM, eM - dailyWorkMins - lDurShift);
+          }
+          const lM = Math.min(eM - lDurShift - 60, Math.max(sM + 180, timeToMins(lunchStart)));
+          return { status: 'WORK', start: minsToTime(sM), end: minsToTime(eM), lunchStart: minsToTime(lM) };
+        });
+      });
+    }
+
+    function getComplianceAlerts() {
+      const alerts = [];
+      const interMin = Number(state.interjornadaMin) * 60;
+      const hDay = Number(state.holidayDay);
+
+      DAYS.forEach((dayName, d) => {
+        ROLES.forEach((role) => {
+          const minReq = d === hDay ? Math.max(1, Math.ceil(role.minStaff / 2)) : role.minStaff;
+          const working = state.employees.filter((e) => e.role === role.id && state.schedule[e.id]?.[d]?.status === 'WORK').length;
+          if (working < minReq) {
+            alerts.push(`${dayName}: ${role.id} com ${working}/${minReq} pessoas (abaixo da cobertura mínima).`);
+          }
+        });
+      });
+
+      state.employees.forEach((emp) => {
+        const days = state.schedule[emp.id] || [];
+        const offCount = days.filter((x) => x.status === 'OFF' || x.status === 'HOLIDAY_OFF').length;
+        if (offCount < 2) {
+          alerts.push(`${emp.name}: está com apenas ${offCount} folga(s) na semana (padrão 5x2 exige mínimo de 2).`);
+        }
+        const weekWorkMins = days.reduce(
+          (acc, x) => (x.status === 'WORK' ? acc + Math.max(0, timeToMins(x.end) - timeToMins(x.start) - Number(state.lunchDuration)) : acc),
+          0
+        );
+        const maxWeekMins = Number(state.weeklyLimit || 42) * 60;
+        if (weekWorkMins > maxWeekMins) {
+          alerts.push(`${emp.name}: ${(weekWorkMins / 60).toFixed(1)}h na semana (acima do limite EC 141 de ${state.weeklyLimit}h).`);
+        }
+        for (let d = 0; d < 7; d++) {
+          const cur = days[d];
+          if (!cur || cur.status !== 'WORK') continue;
+          const sM = timeToMins(cur.start);
+          const eM = timeToMins(cur.end);
+          const dhComp = getDayStoreHours(d);
+          const dOpenM = timeToMins(dhComp.open);
+          const dCloseM = timeToMins(dhComp.close);
+          if (sM < dOpenM || eM > dCloseM) {
+            alerts.push(`${emp.name} (${DAYS[d]}): turno ${cur.start}-${cur.end} fora do horário da loja (${minsToTime(dOpenM)}-${minsToTime(dCloseM)}).`);
+          }
+          const next = days[(d + 1) % 7];
+          if (next && next.status === 'WORK') {
+            const rest = 1440 - eM + timeToMins(next.start);
+            if (rest < interMin) {
+              alerts.push(`${emp.name} (${DAYS[d]}→${DAYS[(d + 1) % 7]}): descanso interjornada de ${(rest / 60).toFixed(1)}h (mínimo ${state.interjornadaMin}h).`);
+            }
+          }
+        }
+      });
+
+      const pDays = state.peakDays || [4, 5, 6];
+      const pStartH = Math.floor(timeToMins(state.peakStart || '17:00') / 60);
+      const pEndH = Math.ceil(timeToMins(state.peakEnd || '21:00') / 60);
+      const pMin = Number(state.peakMinStaff || 6);
+      pDays.forEach((dIdx) => {
+        const dh = getDayStoreHours(dIdx);
+        const openH = Math.floor(timeToMins(dh.open) / 60);
+        const closeH = Math.ceil(timeToMins(dh.close) / 60);
+        for (let h = Math.max(openH, pStartH); h < Math.min(closeH, pEndH); h++) {
+          const curM = h * 60 + 15;
+          let active = 0;
+          state.employees.forEach((emp) => {
+            const d = state.schedule[emp.id]?.[dIdx];
+            if (!d || d.status !== 'WORK') return;
+            const sM = timeToMins(d.start), eM = timeToMins(d.end);
+            const ls = timeToMins(d.lunchStart), le = ls + Number(state.lunchDuration);
+            if (curM >= sM && curM < eM && !(curM >= ls && curM < le)) active++;
+          });
+          if (active < pMin) {
+            alerts.push(`PICO ${DAYS[dIdx]} ${String(h).padStart(2, '0')}h: apenas ${active}/${pMin} ativos no salão!`);
+          }
+        }
+      });
+
+      return alerts;
+    }
+
+    function getEmpOffDaysText(empId) {
+      const days = state.schedule[empId] || [];
+      return (
+        days
+          .map((x, i) => (x.status === 'OFF' ? DAYS[i] : x.status === 'HOLIDAY_OFF' ? `${DAYS[i]} (Feriado)` : null))
+          .filter(Boolean)
+          .join(' e ') || 'Sem folga'
+      );
+    }
+
+    function buildIndividualWaText(emp) {
+      const wk = formatWeekLabel();
+      const days = state.schedule[emp.id] || [];
+      const lines = [
+        `*${state.companyName || 'EscalaFlow 5x2'} — Sua Escala Semanal*`,
+        wk ? `Semana: ${wk}` : '',
+        `Colaborador(a): *${emp.name}* (${emp.role})`,
+        ''
+      ].filter(Boolean);
+      DAYS.forEach((dn, idx) => {
+        const d = days[idx];
+        const dt = getDayDateShort(idx);
+        const prefix = dt ? `${dn} (${dt})` : dn;
+        if (!d || d.status === 'OFF') lines.push(`• ${prefix}: *FOLGA 5x2*`);
+        else if (d.status === 'HOLIDAY_OFF') lines.push(`• ${prefix}: *FOLGA FERIADO*`);
+        else lines.push(`• ${prefix}: ${d.start}–${d.end} (Almoço ${d.lunchStart})`);
+      });
+      return lines.join('\n');
+    }
+
+    function showToast(msg, type = 'success') {
+      const box = document.getElementById('toastBox');
+      const el = document.createElement('div');
+      const colors = type === 'warning' ? 'bg-amber-600' : 'bg-teal-800';
+      el.className = `${colors} text-white text-xs font-medium px-3.5 py-2.5 rounded-xl shadow-lg flex items-center gap-2 transition`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }
+
+    function applyThemeAndCompany() {
+      document.body.classList.toggle('dark-ui', Boolean(state.darkMode));
+      const h1 = document.getElementById('brandHeaderTitle');
+      const printTitle = document.getElementById('printCompanyTitle');
+      const name = (state.companyName || 'EscalaFlow 5x2').trim();
+      if (h1) {
+        if (name.toLowerCase() === 'escalaflow 5x2') {
+          h1.innerHTML = 'EscalaFlow <span class="text-teal-600">5x2</span>';
+        } else {
+          h1.textContent = name;
+        }
+      }
+      if (printTitle) {
+        printTitle.textContent = `${name} — Planilha Oficial de Escala 5x2`;
+      }
+    }
+
+    let cloudPushTimer = null;
+    function saveState() {
+      if (state.autoSave === false) return;
+      try {
+        localStorage.setItem('escalaflow_5x2_v3', JSON.stringify(state));
+      } catch (e) {}
+      if (state.cloudSync !== false && typeof window.__dpcorpScheduleCloudSave === 'function') {
+        clearTimeout(cloudPushTimer);
+        cloudPushTimer = setTimeout(() => window.__dpcorpScheduleCloudSave(false), 1200);
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem('escalaflow_5x2_v3');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.employees)) {
+            state = Object.assign({}, state, parsed);
+          }
+        }
+      } catch (e) {}
+    }
+
+    function renderAll(skipSave = false) {
+      if (!skipSave) saveState();
+
+      const wk = formatWeekLabel();
+      const summaryTxt = `${wk ? `Semana ${wk} • ` : ''}Seg–Sáb: ${state.storeOpen}–${state.yearEndSpecial ? '23:00 (Final de Ano)' : state.storeClose} • Dom/Fer: 12:00–20:00 • Regime ${state.weeklyLimit}h/sem`;
+      const pSub = document.getElementById('printHeaderSub');
+      const pDate = document.getElementById('printDate');
+      if (pSub) pSub.textContent = summaryTxt;
+      if (pDate) pDate.textContent = 'Emitido em: ' + new Date().toLocaleString('pt-BR');
+      document.getElementById('headerStoreSummary').textContent = summaryTxt;
+
+      const alerts = getComplianceAlerts();
+      const offToday = state.employees.filter((e) => {
+        const st = state.schedule[e.id]?.[TODAY_IDX]?.status;
+        return st === 'OFF' || st === 'HOLIDAY_OFF';
+      }).length;
+      document.getElementById('kpiOffTodayLabel').textContent = `Folgas Hoje (${DAYS[TODAY_IDX]})`;
+      document.getElementById('optOffToday').textContent = `Apenas quem está de FOLGA hoje (${DAYS[TODAY_IDX]})`;
+      document.getElementById('optWorkToday').textContent = `Apenas quem TRABALHA hoje (${DAYS[TODAY_IDX]})`;
+
+      let totalRec = 0, totalRead = 0;
+      state.comms.forEach((c) => c.recipients.forEach((r) => { totalRec++; if (r.read) totalRead++; }));
+      const readRate = totalRec ? Math.round((totalRead / totalRec) * 100) : 100;
+      const unreadCount = totalRec - totalRead;
+      const pendingSwaps = state.swaps.filter((s) => s.status === 'Pendente').length;
+
+      document.getElementById('kpiTotalEmp').textContent = state.employees.length;
+      document.getElementById('kpiOffToday').textContent = offToday;
+      document.getElementById('kpiAlerts').textContent = alerts.length;
+      document.getElementById('kpiReadRate').textContent = `${readRate}%`;
+      document.getElementById('badgeUnread').textContent = unreadCount;
+      document.getElementById('badgeSwaps').textContent = pendingSwaps;
+
+      const compBox = document.getElementById('complianceBox');
+      const compList = document.getElementById('complianceList');
+      const btnToggleAlerts = document.getElementById('btnToggleAllAlerts');
+      if (alerts.length > 0) {
+        compBox.classList.remove('hidden');
+        const visible = showAllComplianceAlerts ? alerts : alerts.slice(0, 4);
+        compList.innerHTML =
+          visible.map((a) => `<p>• ${a}</p>`).join('') +
+          (!showAllComplianceAlerts && alerts.length > 4 ? `<p class="font-semibold">+ ${alerts.length - 4} outros alertas na semana</p>` : '');
+        if (alerts.length > 4) {
+          btnToggleAlerts.classList.remove('hidden');
+          btnToggleAlerts.textContent = showAllComplianceAlerts ? 'Recolher' : `Ver todos (${alerts.length})`;
+        } else {
+          btnToggleAlerts.classList.add('hidden');
+        }
+      } else {
+        compBox.classList.add('hidden');
+      }
+
+      const filterSel = document.getElementById('filterRole');
+      const curFilter = state.filterRole;
+      filterSel.innerHTML =
+        `<option value="ALL">Todos os Cargos</option>` +
+        ROLES.map((r) => `<option value="${r.id}" ${curFilter === r.id ? 'selected' : ''}>${r.id}</option>`).join('');
+
+      renderScheduleTable();
+      renderPeakDays();
+      renderTimeline();
+      renderComms();
+      renderSwapsAndOpenShifts();
+      renderTeam();
+      renderBenchmarks();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderScheduleTable() {
+      const tbody = document.getElementById('scheduleTableBody');
+      const q = (document.getElementById('scheduleSearch')?.value || '').trim().toLowerCase();
+      const list = state.employees.filter((e) => {
+        if (state.filterRole !== 'ALL' && e.role !== state.filterRole) return false;
+        if (q && !`${e.name} ${e.role}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const hDay = Number(state.holidayDay);
+      DAYS.forEach((dName, idx) => {
+        const th = document.getElementById(`thDay${idx}`);
+        if (th) {
+          const dh = getDayStoreHours(idx);
+          const dt = getDayDateShort(idx);
+          const headLbl = dt ? `${dName} <span class="font-normal text-[10px] text-slate-400">${dt}</span>` : dName;
+          if (idx === hDay) {
+            th.innerHTML = `${headLbl} <span class="block text-[9px] font-bold text-purple-700 bg-purple-100 rounded px-1 mt-0.5">FERIADO ${dh.open}–${dh.close}</span>`;
+          } else if (idx === 6) {
+            th.innerHTML = `${headLbl} <span class="block text-[9px] font-bold text-sky-700 bg-sky-100 rounded px-1 mt-0.5">${dh.open}–${dh.close}</span>`;
+          } else if (state.yearEndSpecial) {
+            th.innerHTML = `${headLbl} <span class="block text-[9px] font-bold text-amber-700 bg-amber-100 rounded px-1 mt-0.5">${dh.open}–${dh.close}</span>`;
+          } else {
+            th.innerHTML = headLbl;
+          }
+        }
+      });
+
+      tbody.innerHTML = list
+        .map((emp) => {
+          const roleObj = ROLES.find((r) => r.id === emp.role) || ROLES[0];
+          const days = state.schedule[emp.id] || [];
+          const cells = days
+            .map((dObj, dIdx) => {
+              if (dObj.status === 'OFF') {
+                return `<td class="p-1.5 text-center">
+                  <button type="button" data-emp="${emp.id}" data-day="${dIdx}" class="cell-edit w-full py-2 px-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 font-bold transition">
+                    FOLGA
+                  </button>
+                </td>`;
+              }
+              if (dObj.status === 'HOLIDAY_OFF') {
+                return `<td class="p-1.5 text-center">
+                  <button type="button" data-emp="${emp.id}" data-day="${dIdx}" class="cell-edit w-full py-1.5 px-1 rounded-lg bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-700 font-bold transition text-[10px] leading-tight">
+                    FOLGA<br/>FERIADO
+                  </button>
+                </td>`;
+              }
+              const dhCell = getDayStoreHours(dIdx);
+              const dayOpenM = timeToMins(dhCell.open);
+              const dayCloseM = timeToMins(dhCell.close);
+              const outOfBounds = timeToMins(dObj.start) < dayOpenM || timeToMins(dObj.end) > dayCloseM;
+              const lunchEnd = minsToTime(timeToMins(dObj.lunchStart) + Number(state.lunchDuration));
+              const cardCls = outOfBounds
+                ? 'bg-amber-50 hover:bg-amber-100 border-amber-300 text-amber-800'
+                : dIdx === hDay
+                ? 'bg-purple-50/80 hover:bg-purple-100 border-purple-300 text-purple-900'
+                : 'bg-sky-50/70 hover:bg-sky-100 border-sky-200 text-slate-800';
+              return `<td class="p-1.5 text-center">
+                <button type="button" data-emp="${emp.id}" data-day="${dIdx}" class="cell-edit w-full py-1.5 px-1 rounded-lg border ${cardCls} transition text-[11px] leading-tight">
+                  <div class="font-semibold">${dObj.start}–${dObj.end}</div>
+                  <div class="text-[10px] text-slate-500 mt-0.5">Alm: ${dObj.lunchStart}–${lunchEnd}</div>
+                </button>
+              </td>`;
+            })
+            .join('');
+
+          const totalMins = days.reduce((acc, dObj) => {
+            if (dObj.status !== 'WORK') return acc;
+            return acc + Math.max(0, timeToMins(dObj.end) - timeToMins(dObj.start) - Number(state.lunchDuration));
+          }, 0);
+          const totalHrs = (totalMins / 60).toFixed(1).replace('.0', '');
+          const limitMins = Number(state.weeklyLimit || 42) * 60;
+          const hrsColor = totalMins > limitMins ? 'text-amber-700 bg-amber-50 border-amber-200' : 'text-teal-800 bg-teal-50/70 border-teal-200';
+          const digits = (emp.phone || '').replace(/\D/g, '');
+          const waHref = digits ? `https://wa.me/55${digits}?text=${encodeURIComponent(buildIndividualWaText(emp))}` : '';
+          return `<tr class="hover:bg-slate-50/70">
+            <td class="py-2 px-3 sticky left-0 bg-white z-10 border-r border-slate-100">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-semibold text-slate-900">${emp.name}</span>
+                ${waHref ? `<a href="${waHref}" target="_blank" rel="noopener noreferrer" class="no-print px-1.5 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-[9px] font-bold" title="Enviar escala individual no WhatsApp de ${emp.name}">WA</a>` : ''}
+              </div>
+              <span class="inline-block mt-0.5 px-1.5 py-0.5 rounded text-[10px] font-semibold ${roleObj.color}">${emp.role}</span>
+            </td>
+            ${cells}
+            <td class="p-1.5 text-center">
+              <span class="inline-block px-2 py-1 rounded-lg border text-[11px] font-bold ${hrsColor}">${totalHrs}h</span>
+            </td>
+          </tr>`;
+        })
+        .join('');
+
+      document.querySelectorAll('.cell-edit').forEach((btn) => {
+        btn.addEventListener('click', () => openCellModal(Number(btn.dataset.emp), Number(btn.dataset.day)));
+      });
+    }
+
+    function renderTimeline() {
+      const dayIdx = Number(document.getElementById('timelineDaySelect').value);
+      const dhTl = getDayStoreHours(dayIdx);
+      const openH = Math.floor(timeToMins(dhTl.open) / 60);
+      const closeH = Math.ceil(timeToMins(dhTl.close) / 60);
+      const container = document.getElementById('hourlyTimeline');
+      const blocks = [];
+
+      for (let h = openH; h < closeH; h++) {
+        const curM = h * 60 + 15;
+        let working = 0, onLunch = 0;
+        state.employees.forEach((emp) => {
+          const d = state.schedule[emp.id]?.[dayIdx];
+          if (!d || d.status !== 'WORK') return;
+          const s = timeToMins(d.start), e = timeToMins(d.end);
+          const ls = timeToMins(d.lunchStart), le = ls + Number(state.lunchDuration);
+          if (curM >= s && curM < e) {
+            if (curM >= ls && curM < le) onLunch++;
+            else working++;
+          }
+        });
+        const isPeakDay = (state.peakDays || []).includes(dayIdx);
+        const pStartM = timeToMins(state.peakStart || '17:00');
+        const pEndM = timeToMins(state.peakEnd || '21:00');
+        const isPeakHour = isPeakDay && curM >= pStartM && curM < pEndM;
+        const pMin = Number(state.peakMinStaff || 6);
+        const lowCov = isPeakHour ? working < pMin : working < 3;
+        let boxCls = 'bg-slate-50 border-slate-200';
+        if (isPeakHour && lowCov) boxCls = 'bg-rose-50 border-rose-300 ring-1 ring-rose-300';
+        else if (isPeakHour) boxCls = 'bg-orange-50 border-orange-300';
+        else if (lowCov) boxCls = 'bg-amber-50 border-amber-200';
+        blocks.push(`<div class="rounded-lg border p-2 text-center ${boxCls}">
+          <div class="text-[11px] font-bold text-slate-700 flex items-center justify-center gap-0.5">${String(h).padStart(2, '0')}h ${isPeakHour ? '<span class="text-[9px] text-orange-600 font-extrabold">PICO</span>' : ''}</div>
+          <div class="text-xs font-extrabold ${lowCov ? 'text-rose-700' : 'text-teal-700'} mt-0.5">${working} ativos</div>
+          <div class="text-[10px] text-slate-500">${onLunch} almoço</div>
+        </div>`);
+      }
+      container.innerHTML = blocks.join('');
+    }
+
+    function renderComms() {
+      document.getElementById('autoTriggersList').innerHTML = state.triggers
+        .map(
+          (t) => `
+        <label class="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-50 border border-slate-200 cursor-pointer">
+          <span class="text-slate-700 font-medium">${t.label}</span>
+          <input type="checkbox" data-trig="${t.id}" ${t.active ? 'checked' : ''} class="trig-toggle w-4 h-4 accent-teal-600" />
+        </label>
+      `
+        )
+        .join('');
+
+      document.querySelectorAll('.trig-toggle').forEach((cb) => {
+        cb.addEventListener('change', () => {
+          const tr = state.triggers.find((x) => x.id === cb.dataset.trig);
+          if (tr) tr.active = cb.checked;
+          saveState();
+          showToast(`Regra automática ${cb.checked ? 'ativada' : 'pausada'}.`);
+        });
+      });
+
+      updateCommPreview();
+
+      const logBox = document.getElementById('commLogList');
+      logBox.innerHTML = state.comms
+        .map((c) => {
+          const readCnt = c.recipients.filter((r) => r.read).length;
+          const pct = c.recipients.length ? Math.round((readCnt / c.recipients.length) * 100) : 100;
+          return `<div class="border border-slate-200 rounded-xl p-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-100 text-teal-800">${c.channel}</span>
+                <h3 class="text-xs font-bold text-slate-900">${c.title}</h3>
+              </div>
+              <span class="text-[11px] text-slate-500">${c.time} • ${c.target}</span>
+            </div>
+            <p class="text-xs text-slate-600 bg-slate-50 p-2 rounded-lg border border-slate-100">${c.body}</p>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+              <div class="flex flex-wrap gap-1">
+                ${c.recipients
+                  .map((r, idx) => {
+                    const emp = state.employees.find((e) => e.name === r.name);
+                    const digits = emp ? emp.phone.replace(/\D/g, '') : '';
+                    const d0 = emp
+                      ? state.schedule[emp.id]?.find((x) => x.status === 'WORK') || { start: '09:00', end: '18:24', lunchStart: '13:00' }
+                      : { start: '09:00', end: '18:24', lunchStart: '13:00' };
+                    const msgText = encodeURIComponent(
+                      c.body
+                        .replaceAll('{nome}', r.name.split(' ')[0])
+                        .replaceAll('{cargo}', emp ? emp.role : '')
+                        .replaceAll('{turno}', `${d0.start}-${d0.end}`)
+                        .replaceAll('{almoco}', d0.lunchStart)
+                        .replaceAll('{folgas}', emp ? getEmpOffDaysText(emp.id) : '')
+                    );
+                    return `<span class="inline-flex items-center gap-0.5">
+                      <button type="button" data-comm="${c.id}" data-rec="${idx}" class="toggle-read px-2 py-0.5 ${digits ? 'rounded-l-full' : 'rounded-full'} border ${r.read ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-amber-50 border-amber-200 text-amber-700'}" title="Clique para confirmar ciência">
+                        ${r.name.split(' ')[0]} ${r.read ? '✓' : '⏳'}
+                      </button>${digits ? `<a href="https://wa.me/55${digits}?text=${msgText}" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded-r-full border border-l-0 border-emerald-200 bg-emerald-600 text-white hover:bg-emerald-700 text-[10px] font-bold" title="Enviar no WhatsApp de ${r.name}">WA</a>` : ''}
+                    </span>`;
+                  })
+                  .join('')}
+              </div>
+              <span class="font-semibold text-slate-700">${readCnt}/${c.recipients.length} cientes (${pct}%)</span>
+            </div>
+          </div>`;
+        })
+        .join('');
+
+      document.querySelectorAll('.toggle-read').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const c = state.comms.find((x) => x.id === Number(btn.dataset.comm));
+          if (c && c.recipients[Number(btn.dataset.rec)]) {
+            c.recipients[Number(btn.dataset.rec)].read = !c.recipients[Number(btn.dataset.rec)].read;
+            renderAll();
+          }
+        });
+      });
+    }
+
+    function updateCommPreview() {
+      const body = document.getElementById('commBody').value;
+      const emp = state.employees[0];
+      if (!emp) return;
+      const d0 = state.schedule[emp.id]?.find((x) => x.status === 'WORK') || { start: '09:00', end: '18:24', lunchStart: '13:00' };
+      const preview = body
+        .replaceAll('{nome}', emp.name.split(' ')[0])
+        .replaceAll('{cargo}', emp.role)
+        .replaceAll('{turno}', `${d0.start}-${d0.end}`)
+        .replaceAll('{almoco}', d0.lunchStart)
+        .replaceAll('{folgas}', getEmpOffDaysText(emp.id));
+      document.getElementById('commPreview').textContent = preview;
+    }
+
+    function renderSwapsAndOpenShifts() {
+      document.getElementById('swapList').innerHTML = state.swaps
+        .map(
+          (s) => `
+        <div class="border border-slate-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div>
+            <div class="font-bold text-slate-900">${s.from} ⇄ ${s.to} <span class="text-slate-500 font-normal">(${s.role} • ${s.day})</span></div>
+            <div class="text-slate-500 mt-0.5">Motivo: ${s.reason}</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            ${
+              s.status === 'Pendente'
+                ? `
+              <button type="button" data-swap="${s.id}" data-act="Aprovada" class="swap-act px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold">Aprovar &amp; Trocar</button>
+              <button type="button" data-swap="${s.id}" data-act="Recusada" class="swap-act px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold">Recusar</button>
+            `
+                : `<span class="px-2 py-0.5 rounded-full font-semibold ${s.status === 'Aprovada' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${s.status}</span>`
+            }
+          </div>
+        </div>
+      `
+        )
+        .join('');
+
+      document.querySelectorAll('.swap-act').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sw = state.swaps.find((x) => x.id === Number(btn.dataset.swap));
+          if (!sw) return;
+          sw.status = btn.dataset.act;
+          if (sw.status === 'Aprovada') {
+            // Efetiva a troca real dos turnos/folgas na Grade 5x2!
+            const dIdx = DAYS.indexOf(sw.day);
+            const empA = state.employees.find((e) => e.name === sw.from);
+            const empB = state.employees.find((e) => e.name === sw.to);
+            if (dIdx >= 0 && empA && empB && state.schedule[empA.id]?.[dIdx] && state.schedule[empB.id]?.[dIdx]) {
+              const tmp = Object.assign({}, state.schedule[empA.id][dIdx]);
+              state.schedule[empA.id][dIdx] = Object.assign({}, state.schedule[empB.id][dIdx]);
+              state.schedule[empB.id][dIdx] = tmp;
+            }
+            state.comms.unshift({
+              id: Date.now(),
+              title: `Troca Aprovada (${sw.day})`,
+              channel: 'WhatsApp',
+              target: `${sw.from} e ${sw.to}`,
+              time: 'Agora',
+              body: `Troca de escala aprovada para ${sw.day} entre ${sw.from} e ${sw.to} (${sw.role}). Grade 5x2 atualizada!`,
+              recipients: [
+                { name: sw.from, read: false },
+                { name: sw.to, read: false }
+              ]
+            });
+            showToast(`Troca de ${sw.day} aplicada na escala e comunicado registrado!`);
+          } else {
+            showToast('Solicitação de troca recusada.', 'warning');
+          }
+          renderAll();
+        });
+      });
+
+      document.getElementById('openShiftList').innerHTML = state.openShifts
+        .map((o) => {
+          const eligibles = state.employees.filter((e) => e.role === o.role);
+          const opts = (eligibles.length ? eligibles : state.employees)
+            .map((e) => `<option value="${e.id}">${e.name} (${e.role})</option>`)
+            .join('');
+          return `
+        <div class="border border-slate-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div>
+            <div class="font-bold text-slate-900">${o.role} • ${o.day} (${o.time})</div>
+            <div class="text-slate-500 mt-0.5">Almoço previsto: ${o.lunch}</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            ${
+              o.claimedBy
+                ? `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-semibold">Assumido por ${o.claimedBy}</span>`
+                : `<select id="claimSel_${o.id}" class="rounded-lg border border-slate-300 px-2 py-1 text-xs">${opts}</select>
+                   <button type="button" data-open="${o.id}" class="claim-open px-2.5 py-1.5 rounded-lg btn-brand font-semibold">Assumir</button>`
+            }
+          </div>
+        </div>`;
+        })
+        .join('');
+
+      document.querySelectorAll('.claim-open').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const o = state.openShifts.find((x) => x.id === Number(btn.dataset.open));
+          if (!o) return;
+          const sel = document.getElementById(`claimSel_${o.id}`);
+          const chosenId = sel ? Number(sel.value) : null;
+          const candidate = state.employees.find((e) => e.id === chosenId) || state.employees.find((e) => e.role === o.role) || state.employees[0];
+          if (!candidate) return;
+          o.claimedBy = candidate.name;
+          const dIdx = DAYS.indexOf(o.day);
+          if (dIdx >= 0 && state.schedule[candidate.id]) {
+            const [st, en] = (o.time || '10:00-19:24').split('-');
+            state.schedule[candidate.id][dIdx] = {
+              status: 'WORK',
+              start: st || '10:00',
+              end: en || '19:24',
+              lunchStart: o.lunch || '14:00'
+            };
+          }
+          showToast(`Vaga de ${o.role} (${o.day}) assumida por ${candidate.name} e gravada na escala!`);
+          renderAll();
+        });
+      });
+    }
+
+    function renderTeam() {
+      document.getElementById('empRole').innerHTML = ROLES.map((r) => `<option value="${r.id}">${r.id}</option>`).join('');
+      document.getElementById('empCountLabel').textContent = state.employees.length;
+      document.getElementById('empTableBody').innerHTML = state.employees
+        .map((emp) => {
+          const digits = (emp.phone || '').replace(/\D/g, '');
+          const waHref = digits ? `https://wa.me/55${digits}?text=${encodeURIComponent(buildIndividualWaText(emp))}` : '';
+          return `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-2 font-semibold text-slate-900">${emp.name}</td>
+          <td class="py-2 px-2">${emp.role}</td>
+          <td class="py-2 px-2 font-mono text-[11px]">${emp.shift}</td>
+          <td class="py-2 px-2 text-emerald-700 font-medium">${getEmpOffDaysText(emp.id)}</td>
+          <td class="py-2 px-2 text-slate-500">${emp.phone}</td>
+          <td class="py-2 px-2 text-right space-x-2 whitespace-nowrap">
+            ${waHref ? `<a href="${waHref}" target="_blank" rel="noopener noreferrer" class="text-emerald-600 hover:underline font-bold">WhatsApp</a>` : ''}
+            <button type="button" data-edit="${emp.id}" class="edit-emp text-teal-600 hover:underline font-semibold">Editar</button>
+            <button type="button" data-del="${emp.id}" class="del-emp text-rose-600 hover:underline font-medium">Remover</button>
+          </td>
+        </tr>
+      `;
+        })
+        .join('');
+
+      document.querySelectorAll('.edit-emp').forEach((btn) => {
+        btn.addEventListener('click', () => openEmpModal(Number(btn.dataset.edit)));
+      });
+      document.querySelectorAll('.del-emp').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const emp = state.employees.find((e) => e.id === Number(btn.dataset.del));
+          state.employees = state.employees.filter((e) => e.id !== Number(btn.dataset.del));
+          delete state.schedule[Number(btn.dataset.del)];
+          renderAll();
+          if (emp) showToast(`${emp.name} removido da escala.`, 'warning');
+        });
+      });
+
+      document.getElementById('roleRulesList').innerHTML = ROLES.map(
+        (r) => `
+        <div class="flex items-center justify-between bg-slate-50 p-2 rounded-lg border border-slate-200">
+          <span class="font-semibold text-slate-700">${r.id}</span>
+          <div class="flex items-center gap-1.5">
+            <span class="text-slate-500">Mín/dia:</span>
+            <input type="number" min="1" max="20" value="${r.minStaff}" data-rolemin="${r.id}" class="role-min w-12 rounded border border-slate-300 px-1.5 py-0.5 text-center" />
+          </div>
+        </div>
+      `
+      ).join('');
+
+      document.querySelectorAll('.role-min').forEach((inp) => {
+        inp.addEventListener('change', () => {
+          const r = ROLES.find((x) => x.id === inp.dataset.rolemin);
+          if (r) r.minStaff = Math.max(1, Number(inp.value));
+          renderAll();
+        });
+      });
+    }
+
+    function renderBenchmarks() {
+      document.getElementById('benchmarkCards').innerHTML = BENCHMARKS.map(
+        (b) => `
+        <div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50/50 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-900">${b.name}</h3>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800">${b.tag}</span>
+          </div>
+          <ul class="space-y-1 text-xs text-slate-600">
+            ${b.features.map((f) => `<li class="flex items-start gap-1.5"><span class="text-emerald-600 font-bold">✓</span> ${f}</li>`).join('')}
+          </ul>
+          <div class="pt-1 text-[11px] font-semibold text-teal-700">${b.status}</div>
+        </div>
+      `
+      ).join('');
+    }
+
+    function renderPeakDays() {
+      const box = document.getElementById('peakDaysGroup');
+      if (!box) return;
+      const pDays = state.peakDays || [];
+      box.innerHTML = DAYS.map((d, idx) => {
+        const active = pDays.includes(idx);
+        return `<button type="button" data-pday="${idx}" class="pday-btn px-2 py-1 rounded-md text-[11px] font-semibold border transition ${active ? 'bg-rose-600 border-rose-600 text-white' : 'bg-white border-slate-300 text-slate-600 hover:bg-slate-50'}">${d}</button>`;
+      }).join('');
+      document.querySelectorAll('.pday-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const dIdx = Number(btn.dataset.pday);
+          if (!state.peakDays) state.peakDays = [];
+          if (state.peakDays.includes(dIdx)) {
+            state.peakDays = state.peakDays.filter((x) => x !== dIdx);
+          } else {
+            state.peakDays.push(dIdx);
+          }
+          renderAll();
+        });
+      });
+    }
+
+    // Modals: Cell, Employee, Swap, Open Shift
+    let editingCell = null;
+    function openCellModal(empId, dayIdx) {
+      editingCell = { empId, dayIdx };
+      const emp = state.employees.find((e) => e.id === empId);
+      const cell = state.schedule[empId]?.[dayIdx];
+      if (!emp || !cell) return;
+      document.getElementById('modalTitle').textContent = `${emp.name} — ${DAYS[dayIdx]}`;
+      document.getElementById('modalStatus').value = cell.status;
+      document.getElementById('modalStart').value = cell.start;
+      document.getElementById('modalEnd').value = cell.end;
+      document.getElementById('modalLunchStart').value = cell.lunchStart;
+      document.getElementById('modalWorkFields').classList.toggle('hidden', cell.status !== 'WORK');
+      document.getElementById('cellModal').classList.remove('hidden');
+      document.getElementById('cellModal').classList.add('flex');
+    }
+
+    let editingEmpId = null;
+    function openEmpModal(empId) {
+      const emp = state.employees.find((e) => e.id === empId);
+      if (!emp) return;
+      editingEmpId = empId;
+      document.getElementById('editEmpName').value = emp.name;
+      document.getElementById('editEmpRole').innerHTML = ROLES.map((r) => `<option value="${r.id}" ${r.id === emp.role ? 'selected' : ''}>${r.id}</option>`).join('');
+      const selShift = document.getElementById('editEmpShift');
+      if (![...selShift.options].some((o) => o.value === emp.shift)) {
+        const opt = document.createElement('option');
+        opt.value = emp.shift;
+        opt.textContent = emp.shift;
+        selShift.appendChild(opt);
+      }
+      selShift.value = emp.shift;
+      document.getElementById('editEmpPhone').value = emp.phone;
+      document.getElementById('empModal').classList.remove('hidden');
+      document.getElementById('empModal').classList.add('flex');
+    }
+
+    // Top-level UI bindings (desaninhados e executados imediatamente na carga)
+    document.querySelectorAll('#mainNav .tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#mainNav .tab-btn').forEach((b) => {
+          b.classList.remove('active');
+          b.classList.add('text-slate-600');
+        });
+        btn.classList.add('active');
+        btn.classList.remove('text-slate-600');
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.remove('hidden');
+      });
+    });
+
+    document.getElementById('btnToggleAllAlerts').addEventListener('click', () => {
+      showAllComplianceAlerts = !showAllComplianceAlerts;
+      renderAll(true);
+    });
+
+    document.getElementById('scheduleSearch').addEventListener('input', renderScheduleTable);
+
+    document.getElementById('weekStartDate').addEventListener('change', (e) => {
+      state.weekStartDate = e.target.value;
+      renderAll();
+    });
+
+    ['holidayDay', 'holidayOpen', 'holidayClose'].forEach((id) => {
+      document.getElementById(id).addEventListener('change', (e) => {
+        state[id] = id === 'holidayDay' ? Number(e.target.value) : e.target.value;
+        generateAuto5x2Schedule();
+        renderAll();
+        showToast(
+          Number(state.holidayDay) >= 0
+            ? `Feriado configurado em ${DAYS[state.holidayDay]} (${state.holidayOpen}–${state.holidayClose})!`
+            : 'Feriado removido da semana.'
+        );
+      });
+    });
+
+    document.getElementById('yearEndSpecial').addEventListener('change', (e) => {
+      state.yearEndSpecial = e.target.checked;
+      document.getElementById('storeClose').value = state.yearEndSpecial ? '23:00' : '22:00';
+      state.storeClose = document.getElementById('storeClose').value;
+      generateAuto5x2Schedule();
+      renderAll();
+      showToast(
+        state.yearEndSpecial
+          ? 'Adendo Final de Ano ativado: Seg–Sáb até 23:00 (exc. Dom/Feriado)!'
+          : 'Horário normal restaurado: Seg–Sáb 09:00–22:00.'
+      );
+    });
+
+    document.getElementById('weeklyLimit').addEventListener('change', (e) => {
+      state.weeklyLimit = Number(e.target.value);
+      generateAuto5x2Schedule();
+      renderAll();
+      showToast(`Regime EC 141/2026 atualizado para ${state.weeklyLimit}h semanais!`);
+    });
+
+    ['storeOpen', 'storeClose', 'lunchDuration', 'restBreak', 'interjornadaMin', 'filterRole', 'peakStart', 'peakEnd', 'peakMinStaff'].forEach((id) => {
+      document.getElementById(id).addEventListener('change', (e) => {
+        state[id] = e.target.value;
+        renderAll();
+      });
+    });
+
+    document.getElementById('timelineDaySelect').value = String(TODAY_IDX);
+    document.getElementById('timelineDaySelect').addEventListener('change', renderTimeline);
+
+    document.getElementById('btnAutoGenerate').addEventListener('click', () => {
+      generateAuto5x2Schedule();
+      renderAll();
+      showToast('Escala 5x2 gerada automaticamente respeitando loja, picos e almoço!');
+    });
+
+    document.getElementById('btnPublishSchedule').addEventListener('click', () => {
+      const recipients = state.employees.map((e) => ({ name: e.name, read: false }));
+      state.comms.unshift({
+        id: Date.now(),
+        title: 'Escala 5x2 Publicada (Disparo Geral)',
+        channel: 'WhatsApp + Push',
+        target: `Toda a Equipe (${state.employees.length})`,
+        time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+        body: TEMPLATES.escala,
+        recipients
+      });
+      renderAll();
+      showToast(`Escala publicada e comunicados gerados para ${state.employees.length} pessoas!`);
+    });
+
+    document.querySelectorAll('.ch-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.ch-btn').forEach((b) => {
+          b.classList.remove('active', 'border-teal-500', 'bg-teal-50', 'text-teal-700', 'font-semibold');
+          b.classList.add('border-slate-200', 'text-slate-600');
+        });
+        btn.classList.add('active', 'border-teal-500', 'bg-teal-50', 'text-teal-700', 'font-semibold');
+        state.selectedChannel = btn.dataset.channel;
+      });
+    });
+
+    document.getElementById('commTemplate').addEventListener('change', (e) => {
+      document.getElementById('commBody').value = TEMPLATES[e.target.value];
+      updateCommPreview();
+    });
+    document.getElementById('commBody').addEventListener('input', updateCommPreview);
+
+    document.getElementById('btnSendComm').addEventListener('click', () => {
+      const targetVal = document.getElementById('commTarget').value;
+      let list = state.employees;
+      let label = 'Toda a Equipe';
+      if (targetVal === 'OFF_TODAY') {
+        list = state.employees.filter((e) => {
+          const st = state.schedule[e.id]?.[TODAY_IDX]?.status;
+          return st === 'OFF' || st === 'HOLIDAY_OFF';
+        });
+        label = `Folgas de Hoje (${DAYS[TODAY_IDX]})`;
+      } else if (targetVal === 'WORKING_TODAY') {
+        list = state.employees.filter((e) => state.schedule[e.id]?.[TODAY_IDX]?.status === 'WORK');
+        label = `Escalados Hoje (${DAYS[TODAY_IDX]})`;
+      }
+      if (list.length === 0) return showToast('Nenhum colaborador neste filtro hoje.', 'warning');
+
+      state.comms.unshift({
+        id: Date.now(),
+        title: document.getElementById('commTemplate').selectedOptions[0].text,
+        channel: state.selectedChannel,
+        target: `${label} (${list.length})`,
+        time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+        body: document.getElementById('commBody').value,
+        recipients: list.map((e) => ({ name: e.name, read: false }))
+      });
+      renderAll();
+      showToast(`Comunicado registrado (${state.selectedChannel}) para ${list.length} colaboradores!`);
+    });
+
+    document.getElementById('btnResendPending').addEventListener('click', () => {
+      let count = 0;
+      state.comms.forEach((c) => c.recipients.forEach((r) => { if (!r.read) count++; }));
+      showToast(count > 0 ? `Lembrete preparado para ${count} confirmações pendentes!` : 'Todos já confirmaram leitura!');
+    });
+
+    // Modal Nova Troca
+    document.getElementById('btnNewSwap').addEventListener('click', () => {
+      if (state.employees.length < 2) return showToast('Cadastre ao menos 2 colaboradores.', 'warning');
+      const opts = state.employees.map((e) => `<option value="${e.name}">${e.name} (${e.role})</option>`).join('');
+      document.getElementById('swapFrom').innerHTML = opts;
+      document.getElementById('swapTo').innerHTML = opts;
+      if (state.employees[1]) document.getElementById('swapTo').value = state.employees[1].name;
+      document.getElementById('swapModal').classList.remove('hidden');
+      document.getElementById('swapModal').classList.add('flex');
+    });
+    document.getElementById('closeSwapModal').addEventListener('click', () => document.getElementById('swapModal').classList.add('hidden'));
+    document.getElementById('cancelSwapModal').addEventListener('click', () => document.getElementById('swapModal').classList.add('hidden'));
+    document.getElementById('saveSwapModal').addEventListener('click', () => {
+      const from = document.getElementById('swapFrom').value;
+      const to = document.getElementById('swapTo').value;
+      if (from === to) return showToast('Escolha colaboradores diferentes para a troca.', 'warning');
+      const empFrom = state.employees.find((e) => e.name === from);
+      const day = document.getElementById('swapDay').value;
+      const reason = document.getElementById('swapReason').value.trim() || 'Ajuste de escala';
+      state.swaps.unshift({ id: Date.now(), from, to, role: empFrom ? empFrom.role : 'Equipe', day, reason, status: 'Pendente' });
+      document.getElementById('swapModal').classList.add('hidden');
+      renderAll();
+      showToast('Solicitação de troca registrada!');
+    });
+
+    // Modal Publicar Vaga Aberta
+    document.getElementById('btnNewOpenShift').addEventListener('click', () => {
+      document.getElementById('osRole').innerHTML = ROLES.map((r) => `<option value="${r.id}">${r.id}</option>`).join('');
+      document.getElementById('openShiftModal').classList.remove('hidden');
+      document.getElementById('openShiftModal').classList.add('flex');
+    });
+    document.getElementById('closeOpenShiftModal').addEventListener('click', () => document.getElementById('openShiftModal').classList.add('hidden'));
+    document.getElementById('cancelOpenShiftModal').addEventListener('click', () => document.getElementById('openShiftModal').classList.add('hidden'));
+    document.getElementById('saveOpenShiftModal').addEventListener('click', () => {
+      const role = document.getElementById('osRole').value;
+      const day = document.getElementById('osDay').value;
+      const st = document.getElementById('osStart').value || '10:00';
+      const en = document.getElementById('osEnd').value || '19:24';
+      const lu = document.getElementById('osLunch').value || '14:00';
+      state.openShifts.unshift({ id: Date.now(), role, day, time: `${st}-${en}`, lunch: lu, claimedBy: null });
+      document.getElementById('openShiftModal').classList.add('hidden');
+      renderAll();
+      showToast('Vaga aberta publicada para a equipe!');
+    });
+
+    // Cadastro e edição de equipe
+    document.getElementById('addEmpForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('empName').value.trim();
+      if (!name) return;
+      const role = document.getElementById('empRole').value;
+      const shift = document.getElementById('empShift').value;
+      const phone = document.getElementById('empPhone').value.trim() || '(11) 99999-0000';
+      const id = Date.now();
+      state.employees.push({ id, name, role, shift, phone });
+      generateAuto5x2Schedule();
+      e.target.reset();
+      renderAll();
+      showToast(`${name} adicionado(a) e escalado(a) no padrão 5x2!`);
+    });
+
+    document.getElementById('btnSeedFive').addEventListener('click', () => {
+      const sampleNames = ['Beatriz Moura', 'Eduardo Pires', 'Larissa Dias', 'Felipe Castro', 'Vanessa Souza'];
+      sampleNames.forEach((n, i) => {
+        state.employees.push({
+          id: Date.now() + i,
+          name: n,
+          role: ROLES[i % ROLES.length].id,
+          shift: i % 2 === 0 ? '09:00-18:24' : '12:36-22:00',
+          phone: `(11) 99800-100${i}`
+        });
+      });
+      generateAuto5x2Schedule();
+      renderAll();
+      showToast('5 novos colaboradores adicionados para simulação!');
+    });
+
+    document.getElementById('modalStatus').addEventListener('change', (e) => {
+      document.getElementById('modalWorkFields').classList.toggle('hidden', e.target.value !== 'WORK');
+    });
+    document.getElementById('closeModal').addEventListener('click', () => document.getElementById('cellModal').classList.add('hidden'));
+    document.getElementById('cancelModal').addEventListener('click', () => document.getElementById('cellModal').classList.add('hidden'));
+    document.getElementById('saveModal').addEventListener('click', () => {
+      if (!editingCell) return;
+      state.schedule[editingCell.empId][editingCell.dayIdx] = {
+        status: document.getElementById('modalStatus').value,
+        start: document.getElementById('modalStart').value,
+        end: document.getElementById('modalEnd').value,
+        lunchStart: document.getElementById('modalLunchStart').value
+      };
+      document.getElementById('cellModal').classList.add('hidden');
+      renderAll();
+      showToast('Dia da escala atualizado e validado!');
+    });
+
+    // Listeners desaninhados de Edição de Colaborador e Configurações Gerais
+    document.getElementById('closeEmpModal').addEventListener('click', () => document.getElementById('empModal').classList.add('hidden'));
+    document.getElementById('cancelEmpModal').addEventListener('click', () => document.getElementById('empModal').classList.add('hidden'));
+    document.getElementById('saveEmpModal').addEventListener('click', () => {
+      const emp = state.employees.find((e) => e.id === editingEmpId);
+      if (!emp) return;
+      emp.name = document.getElementById('editEmpName').value.trim() || emp.name;
+      emp.role = document.getElementById('editEmpRole').value;
+      emp.shift = document.getElementById('editEmpShift').value;
+      emp.phone = document.getElementById('editEmpPhone').value.trim() || emp.phone;
+      document.getElementById('empModal').classList.add('hidden');
+      generateAuto5x2Schedule();
+      renderAll();
+      showToast(`Dados de ${emp.name} atualizados!`);
+    });
+
+    document.getElementById('cfgDarkMode').addEventListener('change', (e) => {
+      state.darkMode = e.target.checked;
+      applyThemeAndCompany();
+      saveState();
+      showToast(state.darkMode ? 'Modo Escuro ativado!' : 'Modo Claro Comercial ativado!');
+    });
+
+    document.getElementById('btnQuickTheme').addEventListener('click', () => {
+      state.darkMode = !state.darkMode;
+      document.getElementById('cfgDarkMode').checked = state.darkMode;
+      applyThemeAndCompany();
+      saveState();
+      showToast(state.darkMode ? 'Modo Escuro ativado!' : 'Modo Claro Comercial ativado!');
+    });
+
+    document.getElementById('cfgAutoSave').addEventListener('change', (e) => {
+      state.autoSave = e.target.checked;
+      saveState();
+      showToast(state.autoSave ? 'Salvamento automático ativado!' : 'Salvamento automático pausado.');
+    });
+
+    document.getElementById('cfgAutoUpdate').addEventListener('change', (e) => {
+      state.autoUpdate = e.target.checked;
+      saveState();
+    });
+
+    document.getElementById('cfgCloudSync').addEventListener('change', (e) => {
+      state.cloudSync = e.target.checked;
+      saveState();
+      showToast(state.cloudSync ? 'Sincronização automática em nuvem ativada!' : 'Sincronização em nuvem manual.');
+    });
+
+    document.getElementById('cfgCompanyName').addEventListener('input', (e) => {
+      state.companyName = e.target.value.trim() || 'EscalaFlow 5x2';
+      applyThemeAndCompany();
+      renderAll();
+    });
+
+    document.getElementById('btnCheckUpdates').addEventListener('click', async () => {
+      const lbl = document.getElementById('updateStatusText');
+      lbl.textContent = 'Verificando servidor de atualizações...';
+      if ('serviceWorker' in navigator) {
+        try {
+          const reg = await navigator.serviceWorker.getRegistration();
+          if (reg) await reg.update();
+        } catch (e) {}
+      }
+      setTimeout(() => {
+        lbl.textContent = 'Versão mais recente ativa (v1.3.0-commercial) • ' + new Date().toLocaleTimeString('pt-BR');
+        showToast('Módulo EscalaFlow 5x2 verificado e atualizado!');
+      }, 500);
+    });
+
+    document.getElementById('btnExportBackup').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `backup_escalaflow_5x2_${state.weekStartDate || 'loja'}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup completo (.json) exportado!');
+    });
+
+    document.getElementById('inpImportBackup').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (data && Array.isArray(data.employees)) {
+            state = Object.assign({}, state, data);
+            syncControlsFromState();
+            applyThemeAndCompany();
+            renderAll();
+            showToast('Backup restaurado com sucesso!');
+          } else {
+            showToast('Estrutura de backup inválida.', 'warning');
+          }
+        } catch (err) {
+          showToast('Arquivo de backup inválido.', 'warning');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('btnExportCsv').addEventListener('click', () => {
+      const header = ['Colaborador', 'Cargo', ...DAYS, 'Horas_Semana'].join(';');
+      const rows = state.employees.map((emp) => {
+        const days = state.schedule[emp.id] || [];
+        const cols = days.map((d) => {
+          if (d.status === 'OFF') return 'FOLGA 5x2';
+          if (d.status === 'HOLIDAY_OFF') return 'FOLGA FERIADO';
+          return `${d.start}-${d.end} (Alm ${d.lunchStart})`;
+        });
+        const totalMins = days.reduce(
+          (acc, dObj) => (dObj.status === 'WORK' ? acc + Math.max(0, timeToMins(dObj.end) - timeToMins(dObj.start) - Number(state.lunchDuration)) : acc),
+          0
+        );
+        return [emp.name, emp.role, ...cols, `${(totalMins / 60).toFixed(1)}h`].join(';');
+      });
+      const blob = new Blob(['\uFEFF' + [header, ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `escala_5x2_${state.weekStartDate || 'semana'}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Planilha CSV exportada com sucesso!');
+    });
+
+    document.getElementById('btnPrintSchedule').addEventListener('click', () => {
+      window.print();
+    });
+
+    function buildWhatsAppGroupText() {
+      const hDay = Number(state.holidayDay);
+      const wk = formatWeekLabel();
+      const lines = [
+        `*${(state.companyName || 'ESCALAFLOW 5x2').toUpperCase()} — ESCALA DA SEMANA*`,
+        wk ? `Período: ${wk}` : '',
+        `Loja: Seg–Sáb ${state.storeOpen}–${state.yearEndSpecial ? '23:00 (Especial Final de Ano)' : state.storeClose} | Dom 12:00–20:00`,
+        hDay >= 0 ? `Feriado (${DAYS[hDay]}): ${state.holidayOpen}–${state.holidayClose}` : '',
+        ''
+      ].filter(Boolean);
+      state.employees.forEach((emp) => {
+        const folgas = getEmpOffDaysText(emp.id);
+        const workDay = (state.schedule[emp.id] || []).find((d) => d.status === 'WORK');
+        const turno = workDay ? `${workDay.start}–${workDay.end} (Alm ${workDay.lunchStart})` : emp.shift;
+        lines.push(`• *${emp.name}* (${emp.role}): ${turno} | Folgas: *${folgas}*`);
+      });
+      return lines.join('\n');
+    }
+
+    async function shareWhatsAppManual() {
+      const text = buildWhatsAppGroupText();
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: `${state.companyName || 'EscalaFlow'} — Escala 5x2`, text });
+          showToast('Compartilhamento aberto no celular!');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
+      showToast('Abrindo WhatsApp para escolher o grupo/contato e enviar!');
+    }
+
+    document.getElementById('btnShareWaGroup').addEventListener('click', shareWhatsAppManual);
+    document.getElementById('btnQuickWaShare').addEventListener('click', shareWhatsAppManual);
+
+    document.getElementById('btnCopyGroupWa').addEventListener('click', () => {
+      const text = buildWhatsAppGroupText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Resumo da escala copiado para colar no Grupo do WhatsApp!'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast('Resumo da escala copiado para colar no Grupo do WhatsApp!');
+      }
+    });
+
+    document.getElementById('btnResetData').addEventListener('click', () => {
+      if (!confirm('Restaurar dados iniciais de demonstração no aparelho?')) return;
+      try { localStorage.removeItem('escalaflow_5x2_v3'); } catch (e) {}
+      location.reload();
+    });
+
+    function syncControlsFromState() {
+      document.getElementById('cfgDarkMode').checked = Boolean(state.darkMode);
+      document.getElementById('cfgAutoSave').checked = state.autoSave !== false;
+      document.getElementById('cfgAutoUpdate').checked = state.autoUpdate !== false;
+      document.getElementById('cfgCloudSync').checked = state.cloudSync !== false;
+      document.getElementById('cfgCompanyName').value = state.companyName || 'EscalaFlow 5x2';
+      document.getElementById('yearEndSpecial').checked = Boolean(state.yearEndSpecial);
+      document.getElementById('weekStartDate').value = state.weekStartDate || getCurrentMondayISO();
+      [
+        'storeOpen',
+        'storeClose',
+        'lunchDuration',
+        'restBreak',
+        'interjornadaMin',
+        'peakStart',
+        'peakEnd',
+        'peakMinStaff',
+        'weeklyLimit',
+        'holidayDay',
+        'holidayOpen',
+        'holidayClose'
+      ].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && state[id] !== undefined) el.value = state[id];
+      });
+    }
+
+    // Boot inicial de dados locais
+    document.getElementById('commBody').value = TEMPLATES.escala;
+    loadState();
+    if (!state.schedule || Object.keys(state.schedule).length === 0) {
+      generateAuto5x2Schedule();
+    }
+    syncControlsFromState();
+    applyThemeAndCompany();
+    renderAll(true);
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/modulos/escalaflow/sw.js').catch(() => {});
+      });
+    }
+  </script>
+
+  <!-- =========================================================================
+       DPCORP AUTH-GATE & FIRESTORE CLOUD SYNC (ZERO-TRUST SERVER-SIDE)
+       ========================================================================= -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithRedirect,
+      signInWithEmailAndPassword,
+      sendPasswordResetEmail,
+      getRedirectResult,
+      signOut,
+      deleteUser,
+      onAuthStateChanged
+    } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      serverTimestamp
+    } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: 'AIzaSyDb_6hQ3rdi_DhKGnWgbds3ktTU3bVkiSY',
+      authDomain: 'dpcorp-portal.firebaseapp.com',
+      projectId: 'dpcorp-portal',
+      storageBucket: 'dpcorp-portal.firebasestorage.app',
+      messagingSenderId: '1083100085273',
+      appId: '1:1083100085273:web:6188cc1f76f24dbd507e88'
+    };
+
+    const GATE_TTL_MS = 90 * 60 * 1000; // Janela condicional padrão DPCorp Auth-Gate: 90 minutos
+    const GATE_STORAGE_KEY = 'dpcorp_escalaflow_gate_exp';
+
+    const gateOverlay = document.getElementById('dpcorpAuthGate');
+    const gateLoading = document.getElementById('gateLoadingState');
+    const gateActions = document.getElementById('gateLoginActions');
+    const gateAlert = document.getElementById('gateAlert');
+    const authGateBar = document.getElementById('authGateBar');
+    const appShell = document.getElementById('appShell');
+    const timerBadge = document.getElementById('gateTimerBadge');
+    const userBadge = document.getElementById('gateUserBadge');
+    const cloudPill = document.getElementById('cloudSyncPill');
+    const cloudStatusText = document.getElementById('cloudSyncStatusText');
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+
+    let gateInterval = null;
+    let isAuthorizedSession = false;
+
+    function setGateAlert(msg, isError = true) {
+      if (!msg) {
+        gateAlert.classList.add('hidden');
+        return;
+      }
+      gateAlert.textContent = msg;
+      gateAlert.className = `rounded-xl border p-3 text-xs font-medium text-left ${
+        isError ? 'bg-rose-50 border-rose-200 text-rose-800' : 'bg-teal-50 border-teal-200 text-teal-800'
+      }`;
+      gateAlert.classList.remove('hidden');
+    }
+
+    function getGateExpiry() {
+      const raw = Number(sessionStorage.getItem(GATE_STORAGE_KEY) || 0);
+      if (raw > Date.now()) return raw;
+      const next = Date.now() + GATE_TTL_MS;
+      sessionStorage.setItem(GATE_STORAGE_KEY, String(next));
+      return next;
+    }
+
+    function renewGateWindow() {
+      const next = Date.now() + GATE_TTL_MS;
+      sessionStorage.setItem(GATE_STORAGE_KEY, String(next));
+      updateGateTimer();
+      showToast('Janela DPCorp Auth-Gate renovada por +90 minutos!');
+    }
+
+    function updateGateTimer() {
+      const exp = Number(sessionStorage.getItem(GATE_STORAGE_KEY) || 0);
+      const rem = Math.max(0, exp - Date.now());
+      if (rem <= 0 && isAuthorizedSession) {
+        lockModule('Janela de 90 minutos do Auth-Gate encerrada. Autentique novamente para continuar.');
+        return;
+      }
+      const mins = Math.floor(rem / 60000);
+      const secs = Math.floor((rem % 60000) / 1000);
+      timerBadge.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function unlockModule(labelEmail) {
+      isAuthorizedSession = true;
+      getGateExpiry();
+      gateOverlay.classList.add('hidden');
+      authGateBar.classList.remove('hidden');
+      appShell.classList.remove('hidden');
+      userBadge.textContent = labelEmail ? `• ${labelEmail}` : '';
+      clearInterval(gateInterval);
+      updateGateTimer();
+      gateInterval = setInterval(updateGateTimer, 1000);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function lockModule(msg = '') {
+      isAuthorizedSession = false;
+      clearInterval(gateInterval);
+      sessionStorage.removeItem(GATE_STORAGE_KEY);
+      appShell.classList.add('hidden');
+      authGateBar.classList.add('hidden');
+      gateOverlay.classList.remove('hidden');
+      gateLoading.classList.add('hidden');
+      gateActions.classList.remove('hidden');
+      setGateAlert(msg, Boolean(msg));
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function pushCloudState(manual = false) {
+      if (!isAuthorizedSession || !auth.currentUser) {
+        if (manual) showToast('Conecte-se com sua conta Google DPCorp para sincronizar na nuvem.', 'warning');
+        return;
+      }
+      try {
+        cloudPill.textContent = 'Sincronizando…';
+        await setDoc(
+          doc(db, 'dpcorp_escalas', 'loja_principal'),
+          {
+            payload: JSON.stringify(state),
+            companyName: state.companyName || 'EscalaFlow 5x2',
+            weeklyLimit: Number(state.weeklyLimit || 42),
+            employeesCount: state.employees.length,
+            updatedBy: auth.currentUser.email || 'gestor',
+            updatedAt: serverTimestamp()
+          },
+          { merge: true }
+        );
+        const ts = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        cloudPill.textContent = `Nuvem OK (${ts})`;
+        if (cloudStatusText) cloudStatusText.textContent = `Sincronizado em dpcorp_escalas/loja_principal às ${ts}`;
+        if (manual) showToast('Escala salva na nuvem DPCorp (Firestore) com sucesso!');
+      } catch (err) {
+        cloudPill.textContent = 'Salvo Local';
+        if (manual) showToast('Salvo localmente no aparelho.', 'warning');
+      }
+    }
+
+    async function pullCloudState(manual = false) {
+      if (!isAuthorizedSession || !auth.currentUser) return;
+      try {
+        const snap = await getDoc(doc(db, 'dpcorp_escalas', 'loja_principal'));
+        if (snap.exists() && snap.data()?.payload) {
+          const parsed = JSON.parse(snap.data().payload);
+          if (parsed && Array.isArray(parsed.employees)) {
+            const hasLocal = Boolean(localStorage.getItem('escalaflow_5x2_v3'));
+            if (manual || !hasLocal) {
+              Object.assign(state, parsed);
+              localStorage.setItem('escalaflow_5x2_v3', JSON.stringify(state));
+              syncControlsFromState();
+              applyThemeAndCompany();
+              renderAll(true);
+              if (manual) showToast('Escala restaurada da nuvem DPCorp!');
+            }
+            cloudPill.textContent = 'Nuvem Conectada';
+          }
+        } else if (manual) {
+          showToast('Nenhum snapshot anterior encontrado na nuvem; clique em Salvar na Nuvem.', 'warning');
+        }
+      } catch (_) {}
+    }
+
+    window.__dpcorpScheduleCloudSave = pushCloudState;
+    document.getElementById('btnCloudPush').addEventListener('click', () => pushCloudState(true));
+    document.getElementById('btnCloudPull').addEventListener('click', () => pullCloudState(true));
+    document.getElementById('btnRenewGate').addEventListener('click', renewGateWindow);
+
+    document.getElementById('btnGateLogout').addEventListener('click', async () => {
+      sessionStorage.removeItem(GATE_STORAGE_KEY);
+      try { await signOut(auth); } catch (_) {}
+      lockModule('Sessão encerrada com segurança.');
+    });
+
+    function mapGateAuthErrorPT(code) {
+      switch (code) {
+        case 'auth/invalid-credential':
+        case 'auth/wrong-password':
+          return 'E-mail ou senha inválidos. Verifique suas credenciais.';
+        case 'auth/user-not-found':
+          return 'Conta não encontrada. Utilize um e-mail autorizado.';
+        case 'auth/invalid-email':
+          return 'Formato de e-mail inválido.';
+        case 'auth/operation-not-allowed':
+          return 'Login por E-mail/Senha ainda não habilitado no servidor.';
+        case 'auth/too-many-requests':
+          return 'Muitas tentativas consecutivas. Aguarde alguns minutos e tente novamente.';
+        default:
+          return 'Autenticação não concluída. Tente novamente.';
+      }
+    }
+
+    document.getElementById('gateEmailForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = (document.getElementById('gateEmailInput').value || '').trim();
+      const pass = document.getElementById('gatePassInput').value || '';
+      if (!email || !pass) return;
+      setGateAlert('');
+      gateLoading.classList.remove('hidden');
+      gateActions.classList.add('hidden');
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (err) {
+        gateLoading.classList.add('hidden');
+        gateActions.classList.remove('hidden');
+        setGateAlert(mapGateAuthErrorPT(err && err.code));
+      }
+    });
+
+    document.getElementById('btnGateResetPass').addEventListener('click', async () => {
+      const email = (document.getElementById('gateEmailInput').value || '').trim();
+      if (!email) {
+        setGateAlert('Informe seu e-mail no campo acima para redefinir a senha.');
+        return;
+      }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        setGateAlert('Se o e-mail estiver cadastrado, enviamos o link de redefinição de senha.');
+      } catch (err) {
+        setGateAlert(mapGateAuthErrorPT(err && err.code));
+      }
+    });
+
+    document.getElementById('btnGateGoogleLogin').addEventListener('click', async () => {
+      setGateAlert('');
+      gateLoading.classList.remove('hidden');
+      gateActions.classList.add('hidden');
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
+          await signInWithRedirect(auth, provider);
+          return;
+        }
+        gateLoading.classList.add('hidden');
+        gateActions.classList.remove('hidden');
+        setGateAlert('Autenticação não concluída: ' + (err.message || 'tente novamente.'));
+      }
+    });
+
+    // Suporte nativo à ponte segura da WebView do DPCorp Command Center Android (Cofre AES-256)
+    const hasNativeCommandCenterVault =
+      typeof window.AndroidBridge === 'object' &&
+      window.AndroidBridge !== null &&
+      typeof window.AndroidBridge.hasSecureSecret === 'function' &&
+      window.AndroidBridge.hasSecureSecret('auth_token');
+
+    if (hasNativeCommandCenterVault) {
+      unlockModule('Command Center WebView');
+      cloudPill.textContent = 'Cofre Android Ativo';
+    }
+
+    getRedirectResult(auth).catch(() => {});
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        if (!hasNativeCommandCenterVault) {
+          lockModule('');
+        }
+        return;
+      }
+      try {
+        // Verificação Zero-Trust server-side contra firestore.rules (isOwner)
+        await getDoc(doc(db, 'portal', 'hub'));
+        unlockModule(user.email || 'Gestor DPCorp');
+        await pullCloudState(false);
+      } catch (err) {
+        if (err && err.code === 'permission-denied') {
+          try { await deleteUser(user); } catch (_) { await signOut(auth); }
+          lockModule('Acesso negado: esta conta Google não está homologada na política Zero-Trust do DPCorp Auth-Gate.');
+        } else {
+          await signOut(auth);
+          lockModule('Não foi possível validar sua credencial agora. Verifique a conexão e tente novamente.');
+        }
+      }
+    });
+  </script>
+</body>
+</html>

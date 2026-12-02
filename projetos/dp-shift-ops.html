@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DP Shift & Ops (v1.0.0-OPS) — Ecossistema DPCorp (Grupo DP)</title>
+  <meta name="description" content="DP Shift & Ops (br.com.dpcorp.shiftops) — Orquestração inteligente de força de trabalho, escalas 5x2 sem conflito de interjornada (11h), radar de pausas ao vivo e modo Direito ao Desligamento." />
+  <meta name="theme-color" content="#03060d" />
+  <link rel="canonical" href="https://dpcorp-portal.web.app/projetos/dp-shift-ops" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="DPCorp · Grupo DP" />
+  <meta property="og:title" content="DP Shift & Ops — DPCorp (Grupo DP)" />
+  <meta property="og:description" content="DP Shift & Ops (br.com.dpcorp.shiftops) — Orquestração inteligente de força de trabalho, escalas 5x2 sem conflito de interjornada (11h), radar de pausas ao vivo e modo Direito ao Desligamento." />
+  <meta property="og:url" content="https://dpcorp-portal.web.app/projetos/dp-shift-ops" />
+  <meta property="og:image" content="https://dpcorp-portal.web.app/assets/og/og-dp-shift-ops.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "DP Shift & Ops",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Console, Android 10+ (Kotlin/Compose)",
+    "softwareVersion": "v1.0.0-OPS",
+    "author": {
+      "@type": "Organization",
+      "name": "DPCorp — Grupo DP",
+      "url": "https://dpcorp-portal.web.app/"
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=2" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; }
+    body {
+      background: var(--bg-primary, #03060d); color: var(--text-primary, #f3f5f8);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65; overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    a { color: inherit; }
+    h1, h2, h3 { overflow-wrap: break-word; word-wrap: break-word; }
+    header {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(3, 6, 13, 0.88);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle, rgba(255,255,255,0.08));
+    }
+    .nav-container {
+      max-width: 1220px; margin: 0 auto; padding: 0 24px; height: 74px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
+    .brand-logo { width: 42px; height: 42px; border-radius: 11px; object-fit: cover; box-shadow: 0 0 18px rgba(0,242,254,0.18); }
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-name { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; line-height: 1.1; }
+    .brand-name span { color: var(--cyan, #00f2fe); }
+    .brand-sub { font-size: 0.68rem; color: var(--text-muted, #64748b); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
+    .nav-links { display: flex; align-items: center; gap: 15px; }
+    .nav-links a { text-decoration: none; white-space: nowrap; font-size: 0.84rem; font-weight: 500; color: var(--text-secondary, #9aa7bd); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: 10px; white-space: nowrap; font-size: 0.88rem; font-weight: 600;
+      text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: all 0.2s ease;
+    }
+    .btn-cyan { background: linear-gradient(135deg, #00f2fe 0%, #38bdf8 100%); color: #03060d; font-weight: 700; box-shadow: 0 0 22px rgba(0,242,254,0.22); }
+    .btn-cyan:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(0,242,254,0.38); }
+    .btn-outline { background: rgba(255,255,255,0.03); color: var(--text-primary); border-color: var(--border-subtle); }
+    .btn-outline:hover { border-color: var(--cyan-border); background: var(--cyan-dim); color: var(--cyan); }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    .breadcrumb {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text-muted); padding: 28px 0 20px;
+    }
+    .breadcrumb a { color: var(--text-secondary); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--cyan); }
+    .proj-emblem-img { border-radius: 14px; object-fit: cover; border: 1px solid rgba(255,255,255,0.18); box-shadow: 0 10px 28px rgba(0,0,0,0.45); flex-shrink: 0; background: #060a14; }
+    .tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--cyan); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+    .card { background: var(--bg-card, #0a111f); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 26px 28px; }
+    .card h3 { margin-bottom: 12px; }
+    .card p { color: var(--text-secondary); font-size: 0.94rem; }
+    .proj-hero {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; align-items: center;
+      padding: 12px 0 44px; border-bottom: 1px solid var(--border-subtle);
+    }
+    .proj-id-row { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+    .proj-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .pill {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; padding: 5px 12px;
+      border-radius: 999px; border: 1px solid var(--border-subtle); background: rgba(255,255,255,0.03);
+    }
+    .proj-hero h1 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.025em; }
+    .proj-lead { color: var(--text-secondary); font-size: 1.02rem; margin: 14px 0 24px; }
+    .proj-cover {
+      width: 100%; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden;
+      border: 1px solid #00F2FE66; box-shadow: 0 24px 60px rgba(0,0,0,0.55); background: #060a14;
+    }
+    .proj-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .sec { padding: 48px 0 0; }
+    .sec h2 { font-size: 1.45rem; font-weight: 800; margin-bottom: 18px; letter-spacing: -0.02em; }
+    .feats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .feat-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 22px 24px; }
+    .feat-card h3 { font-size: 1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 9px; }
+    .feat-card p { font-size: 0.9rem; color: var(--text-secondary); }
+    .fdot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .scope-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+    .scope-box { background: rgba(255,255,255,0.025); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 18px 20px; font-size: 0.9rem; color: var(--text-secondary); }
+    .scope-box strong { display: block; margin-bottom: 6px; font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .gal-item { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; overflow: hidden; }
+    .gal-item img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #060a14; }
+    .gal-cap { padding: 14px 16px; font-size: 0.84rem; color: var(--text-secondary); }
+    .gal-cap strong { display: block; color: var(--text-primary); font-size: 0.9rem; margin-bottom: 4px; }
+    .manual-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .manual-step { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 20px 22px; }
+    .manual-step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .manual-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: 6px; background: rgba(0,242,254,0.12); color: var(--cyan); border: 1px solid rgba(0,242,254,0.3); }
+    .manual-step h3 { font-size: 0.98rem; }
+    .manual-step p { font-size: 0.88rem; color: var(--text-secondary); }
+    .dist-box {
+      margin-top: 20px; padding: 20px 24px; border-radius: 16px;
+      background: rgba(255,255,255,0.025); border: 1px dashed rgba(0,242,254,0.32);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .dist-badge {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; padding: 6px 12px;
+      border-radius: 999px; background: rgba(0,242,254,0.1); border: 1px solid rgba(0,242,254,0.35); color: var(--cyan);
+    }
+    .spec-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 20px; }
+    .spec-list { display: grid; gap: 12px; }
+    .spec-row { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 11px; border-bottom: 1px solid var(--border-subtle); font-size: 0.88rem; }
+    .spec-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .spec-row span:first-child { color: var(--text-muted); }
+    .spec-row strong { color: var(--text-primary); text-align: right; }
+    .stack-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .stack-pill {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; padding: 6px 12px; border-radius: 8px;
+      background: rgba(0,242,254,0.08); border: 1px solid rgba(0,242,254,0.28); color: var(--text-primary);
+    }
+    .privacy-box {
+      margin-top: 20px; padding: 18px 22px; border-radius: 14px;
+      background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3);
+      font-size: 0.9rem; color: var(--text-secondary);
+    }
+    .privacy-box strong { color: #34d399; }
+    .rel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .rel-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; overflow: hidden; text-decoration: none; display: flex; flex-direction: column; transition: all 0.2s; }
+    .rel-card:hover { transform: translateY(-3px); border-color: var(--cyan-border); }
+    .rel-thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #060a14; }
+    .rel-thumb > img:first-child { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .rel-logo { position: absolute; bottom: 10px; left: 10px; width: 36px; height: 36px; border-radius: 9px; object-fit: cover; border: 1px solid rgba(255,255,255,0.22); }
+    .rel-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+    .rel-body strong { font-size: 0.98rem; color: var(--text-primary); }
+    .rel-body span:last-child { font-size: 0.83rem; color: var(--text-secondary); }
+    footer { margin-top: 84px; border-top: 1px solid var(--border-subtle); background: #02040a; }
+    .footer-inner { max-width: 1220px; margin: 0 auto; padding: 34px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; color: var(--text-muted); font-size: 0.85rem; }
+    .footer-brand { display: flex; align-items: center; gap: 12px; }
+    .footer-brand img { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--cyan-border); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { text-decoration: none; color: var(--text-secondary); }
+    .footer-links a:hover { color: var(--cyan); }
+    @media (max-width: 920px) {
+      .proj-hero, .feats-grid, .scope-grid, .gallery-grid, .manual-steps, .spec-grid, .rel-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="/" class="brand">
+        <img src="/assets/logo-mark.webp" alt="Logo oficial DPCorp" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">DP<span>Corp</span></span>
+          <span class="brand-sub">Grupo DP · Holding &amp; Tech</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal"></nav>
+      <div class="nav-right" style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+        <a href="/#portal-restrito" class="btn btn-outline" style="padding:8px 14px;font-size:0.82rem;">Acesso Interno</a>
+      </div>
+    </div>
+    <nav id="mobileDrawer" class="mobile-drawer" aria-label="Menu móvel"></nav>
+  </header>
+
+  <main class="wrap">
+    <nav class="breadcrumb" aria-label="Caminho de navegação">
+      <a href="/">Início</a> <span>›</span>
+      <a href="/#ecossistema">Projetos</a> <span>›</span>
+      <span style="color:var(--text-primary);">DP Shift & Ops</span>
+    </nav>
+
+    <section class="proj-hero">
+      <div>
+        <div class="proj-id-row">
+          <img src="/assets/logos/dp-shift-ops.webp" alt="Logo oficial DP Shift & Ops" class="proj-emblem-img" style="width:66px;height:66px;" />
+          <div>
+            <div class="mono" style="font-size:0.74rem;color:#00F2FE;text-transform:uppercase;letter-spacing:0.08em;">Gestão de Força de Trabalho · Motor Combinatório 5x2 & CLT</div>
+            <h1>DP Shift & Ops</h1>
+          </div>
+        </div>
+        <div class="proj-pills">
+          <span class="pill" style="color:#34d399;border-color:#34d39955;">● Em Produção (v1.0.0-OPS)</span>
+          <span class="pill" style="color:#00f2fe;border-color:#00f2fe55;">br.com.dpcorp.shiftops</span>
+          <span class="pill" style="color:#f59e0b;border-color:#f59e0b55;">Interjornada >= 11h · Silêncio de Folga</span>
+        </div>
+        <p class="proj-lead">Núcleo corporativo de orquestração de força de trabalho, alocação combinatória de turnos <strong>5x2</strong> e conformidade trabalhista para operações 7 dias por semana (lojas, centros de distribuição e Tap Houses): bloqueia automaticamente violações de interjornada (&lt; 11h), escalona pausas de almoço sem desfalcar setores e garante o <strong>Direito ao Desligamento</strong> nos dias de folga.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;">
+          <a href="/shift-ops" class="btn btn-cyan" data-auth-gate="required">🔒 Abrir Simulador & Matriz Shift Ops →</a>
+          <a href="#manual" class="btn btn-outline">📘 Manual de Uso Operacional</a>
+          <a href="/#ecossistema" class="btn btn-outline" data-i18n="proj.back">← Todos os <span class="dp-public-count">23</span> Projetos</a>
+        </div>
+      </div>
+      <div class="proj-cover">
+        <img src="/assets/dp-shift-ops.webp" alt="Interface DP Shift & Ops" />
+      </div>
+    </section>
+
+    <section class="sec">
+      <span class="tag" data-i18n="proj.sec.mod.tag">// Arquitetura &amp; Diferenciais</span>
+      <h2 data-i18n="proj.sec.mod.h2">Cobertura operacional contínua com conformidade trabalhista matemática</h2>
+      <div class="feats-grid">
+        <div class="feat-card">
+          <h3><span class="fdot" style="background:#00F2FE;box-shadow:0 0 8px #00F2FE;"></span>Motor Combinatório 5x2 & Trava de 11h</h3>
+          <p>Impede na pré-submissão qualquer alocação que viole as 11 horas mínimas de descanso interjornada ou ultrapasse dois domingos consecutivos sem folga.</p>
+        </div>
+        <div class="feat-card">
+          <h3><span class="fdot" style="background:#00F2FE;box-shadow:0 0 8px #00F2FE;"></span>Intrajornada Dinâmica sem Descobertura</h3>
+          <p>Distribui automaticamente janelas de almoço/jantar entre a 3ª e a 6ª hora de expediente evitando colisão no mesmo setor nos horários de pico.</p>
+        </div>
+        <div class="feat-card">
+          <h3><span class="fdot" style="background:#00F2FE;box-shadow:0 0 8px #00F2FE;"></span>Radar de Turnos & Pausas em Tempo Real</h3>
+          <p>Painel operacional ao vivo exibindo percentual de cobertura por função (Estoquista, PDV, Tap House, Supervisão) e cronômetros de intervalo.</p>
+        </div>
+        <div class="feat-card">
+          <h3><span class="fdot" style="background:#00F2FE;box-shadow:0 0 8px #00F2FE;"></span>Filtro Anti-Perturbação (Silêncio de Folga)</h3>
+          <p>Retém automaticamente notificações não emergenciais fora do expediente ou em dias de descanso, gerando hash SHA-256 de ciência em cada escala publicada.</p>
+        </div>
+      </div>
+      <div class="scope-grid">
+        <div class="scope-box" style="border-color:rgba(16,185,129,0.32);">
+          <strong style="color:#34d399;" data-i18n="proj.scope.for">✓ Escopo Operacional Embarcado</strong>
+          Dimensionado de equipes enxutas (10 colaboradores) até redes multi-unidade (50+ colaboradores por loja), integrado ao DP VoIP (Ramal 200) para cobertura emergencial e ao DPCorp Vault para auditoria criptográfica.
+        </div>
+        <div class="scope-box" style="border-color:rgba(244,63,94,0.32);">
+          <strong style="color:#fb7185;" data-i18n="proj.scope.not">✕ Fronteiras Éticas &amp; Isolamento</strong>
+          Proibição estrita de exposição de CPF, CNPJ, telefones pessoais ou dados médicos/atestados em telas gerais. Não realiza rastreamento GPS pessoal do colaborador fora do ambiente operacional.
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="telas">
+      <span class="tag" data-i18n="proj.sec.gal.tag">// Galeria &amp; Vitrine Técnica</span>
+      <h2 data-i18n="proj.sec.gal.h2">Módulos e painéis operacionais em alta definição</h2>
+      <div class="gallery-grid">
+        <figure class="gal-item">
+          <img src="/assets/galeria/dp-shift-ops/01.webp" alt="Matriz Inteligente 5x2 & Validador CLT" loading="lazy" />
+          <figcaption class="gal-cap">
+            <strong>01 · Matriz Inteligente 5x2 & Validador CLT</strong>
+            Alocação semanal/mensal por função com bloqueio visual em carmesim caso uma edição manual viole interjornada de 11h.
+          </figcaption>
+        </figure>
+        <figure class="gal-item">
+          <img src="/assets/galeria/dp-shift-ops/02.webp" alt="Radar de Cobertura & Intervalos ao Vivo" loading="lazy" />
+          <figcaption class="gal-cap">
+            <strong>02 · Radar de Cobertura & Intervalos ao Vivo</strong>
+            Visão instantânea da capacidade ativa da loja e controle escalonado de pausas intrajornada sem filas descobertas.
+          </figcaption>
+        </figure>
+        <figure class="gal-item">
+          <img src="/assets/galeria/dp-shift-ops/03.webp" alt="Central de Comunicados & Direito ao Desligamento" loading="lazy" />
+          <figcaption class="gal-cap">
+            <strong>03 · Central de Comunicados & Direito ao Desligamento</strong>
+            Trilha imutável SHA-256 de ciência de escala e bloqueio automático de push durante folgas programadas.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec" id="manual">
+      <span class="tag" data-i18n="proj.sec.man.tag">// Documentação Oficial</span>
+      <h2 data-i18n="proj.sec.man.h2">Manual de Uso &amp; Guia Operacional Passo a Passo</h2>
+      <div class="manual-steps">
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 01</span>
+            <h3>Requisitos & Parametrização da Unidade</h3>
+          </div>
+          <p>Acesse via navegador moderno ou app Android homologado; defina horários de abertura, fechamento, janelas de pico e cobertura mínima por cargo.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 02</span>
+            <h3>Geração Automática do Ciclo 5x2</h3>
+          </div>
+          <p>Acione o motor combinatório para distribuir 5 dias de trabalho e 2 folgas (incluindo rodízio regulamentar de domingos) para toda a equipe.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 03</span>
+            <h3>Otimização de Pausas Intrajornada</h3>
+          </div>
+          <p>Execute o cálculo automático de janelas de almoço/jantar (entre a 3ª e a 6ª hora) garantindo que o piso mínimo por setor jamais seja rompido.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 04</span>
+            <h3>Ajustes Manuais com Pré-Validação CLT</h3>
+          </div>
+          <p>Ao alterar turnos manualmente, confira o semáforo de conformidade: conflitos de interjornada (&lt; 11h) ficam travados até regularização.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 05</span>
+            <h3>Monitoramento no Radar ao Vivo</h3>
+          </div>
+          <p>Durante o expediente, acompanhe início/retorno de intervalos e acione convocação elegível caso ocorra ausência imprevista.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 06</span>
+            <h3>Publicação Assinada & Silêncio de Folga</h3>
+          </div>
+          <p>Congele a escala emitindo o hash SHA-256 de auditoria; mantenha o modo Direito ao Desligamento ativo para proteger colaboradores em descanso.</p>
+        </div>
+      </div>
+      <div class="dist-box" role="note" aria-label="Distribuição e Acesso Controlado">
+        <div style="max-width:680px;">
+          <strong style="display:block;font-size:0.98rem;margin-bottom:4px;color:var(--cyan);" data-i18n="proj.dist.title">Distribuição &amp; Acesso Controlado (Zero-Trust)</strong>
+          <p style="font-size:0.87rem;color:var(--text-secondary);" data-i18n="proj.dist.desc">
+            Este ativo opera sob regime proprietário fechado da DPCorp. Não há links públicos para download direto de APK nesta página — a disponibilização e operação ocorrem exclusivamente por canais autenticados pelo DPCorp Auth-Gate.
+          </p>
+        </div>
+        <a href="/shift-ops" class="btn btn-cyan" data-auth-gate="required">🔒 Abrir Simulador & Matriz Shift Ops →</a>
+      </div>
+    </section>
+
+    <section class="sec">
+      <span class="tag" data-i18n="proj.sec.spec.tag">// Ficha Técnica &amp; Governança</span>
+      <h2 data-i18n="proj.sec.spec.h2">Identidade visual, especificações &amp; garantias de privacidade</h2>
+      <div class="spec-grid">
+        <div class="card">
+          <h3>Especificações de Produção</h3>
+          <div class="spec-list">
+            <div class="spec-row"><span>Status Operacional</span><strong class="">● Em Produção (v1.0.0-OPS)</strong></div>
+            <div class="spec-row"><span>Package ID Oficial</span><strong class="mono">br.com.dpcorp.shiftops</strong></div>
+            <div class="spec-row"><span>Rota Operacional</span><strong class="mono">/shift-ops + /projetos/dp-shift-ops</strong></div>
+            <div class="spec-row"><span>Regras Embarcadas</span><strong class="">Ciclo 5x2 · Interjornada >= 11h · Rodízio Domingo</strong></div>
+            <div class="spec-row"><span>Auditoria</span><strong class="">Hash SHA-256 Imutável + Right-to-Disconnect</strong></div>
+            <div class="spec-row"><span>Distribuição Mobile</span><strong class="">Acesso Corporativo Controlado (Código Fechado)</strong></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Stack Tecnológica Homologada</h3>
+          <p>Componentes oficiais de engenharia e segurança deste ativo:</p>
+          <div class="stack-pills">
+            <span class="stack-pill">Python ShiftSchedulerEngine</span>
+            <span class="stack-pill">Kotlin + Jetpack Compose</span>
+            <span class="stack-pill">Cloud Firestore Zero-Trust</span>
+            <span class="stack-pill">SHA-256 Audit Ledger</span>
+            <span class="stack-pill">DP VoIP Alerts</span>
+            <span class="stack-pill">LGPD Privacy-First</span>
+          </div>
+        </div>
+      </div>
+      <div class="privacy-box">
+        <strong>Governança Zero-Trust &amp; Privacidade:</strong> Conformidade integral com a LGPD: zero exposição de CPF, telefones pessoais ou motivos clínicos de ausência, somada ao bloqueio técnico de notificações fora do turno de trabalho.
+      </div>
+    </section>
+
+    <section class="sec">
+      <span class="tag" data-i18n="proj.sec.rel.tag">// Navegação Cruzada</span>
+      <h2 data-i18n="proj.sec.rel.h2">Outros projetos conectados no ecossistema Grupo DP</h2>
+      <div class="rel-grid">
+        <a href="/projetos/escalaflow" class="rel-card">
+          <div class="rel-thumb">
+            <img src="/assets/escalaflow.webp" alt="EscalaFlow 5x2" loading="lazy" />
+            <img src="/assets/logos/escalaflow.webp" alt="Logo EscalaFlow 5x2" class="rel-logo" loading="lazy" />
+          </div>
+          <div class="rel-body">
+            <span class="mono" style="font-size:0.72rem;color:var(--cyan);">Operações · Escalas Comerciais</span>
+            <strong>EscalaFlow 5x2</strong>
+            <span>Console comercial EC 141/2026 com impressão oficial A4 paisagem e sincronização Firestore.</span>
+          </div>
+        </a>
+        <a href="/projetos/girosync" class="rel-card">
+          <div class="rel-thumb">
+            <img src="/assets/girosync.webp" alt="GiroSync Global" loading="lazy" />
+            <img src="/assets/logos/girosync.webp" alt="Logo GiroSync Global" class="rel-logo" loading="lazy" />
+          </div>
+          <div class="rel-body">
+            <span class="mono" style="font-size:0.72rem;color:var(--cyan);">Operações · Inventário AR</span>
+            <strong>GiroSync Global</strong>
+            <span>Auditoria de estoque offline-first integrada à escala operacional da loja.</span>
+          </div>
+        </a>
+        <a href="/projetos/fiscal-margem" class="rel-card">
+          <div class="rel-thumb">
+            <img src="/assets/fiscal-margem.webp" alt="DP Fiscal & Margem Express" loading="lazy" />
+            <img src="/assets/logos/fiscal-margem.webp" alt="Logo DP Fiscal & Margem Express" class="rel-logo" loading="lazy" />
+          </div>
+          <div class="rel-body">
+            <span class="mono" style="font-size:0.72rem;color:var(--cyan);">Operações · Custeio & Margem</span>
+            <strong>DP Fiscal & Margem Express</strong>
+            <span>Rateio de horas operacionais integrado ao cálculo de margem líquida por SKU.</span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/logo-mark.webp" alt="Emblema DPCorp" />
+        <div><strong style="color:var(--text-primary);">DPCorp</strong> · Grupo DP. <span data-i18n="footer.rights">Todos os direitos reservados.</span></div>
+      </div>
+      <div class="footer-links">
+        <a href="/">Início</a>
+        <a href="/sobre">Sobre</a>
+        <a href="/#ecossistema">Projetos</a>
+        <a href="/solucoes">Soluções</a>
+        <a href="/engenharia">Engenharia</a>
+        <a href="/status">Status</a>
+        <a href="/contato">Contato</a>
+        <a href="/privacidade">Privacidade</a>
+        <a href="/termos">Termos</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/nav.js?v=10" defer></script>
+  <script src="/assets/js/i18n.js?v=10" defer></script>
+  <script src="/assets/js/portal-ux.js?v=2" defer></script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engenharia &amp; Segurança Zero-Trust — DPCorp (Grupo DP)</title>
+  <meta name="description" content="Padrão de Engenharia DPCorp: comparativo técnico, Privacy by Design, Zero-Trust no servidor, protocolo Auth-Gate, Google Cloud e FAQ técnico." />
+  <meta name="theme-color" content="#03060d" />
+  <link rel="canonical" href="https://dpcorp-portal.web.app/engenharia" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Engenharia &amp; Segurança Zero-Trust — DPCorp" />
+  <meta property="og:image" content="https://dpcorp-portal.web.app/og-image.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "DPCorp — Grupo DP",
+    "url": "https://dpcorp-portal.web.app/",
+    "logo": "https://dpcorp-portal.web.app/assets/logo-dpcorp.webp",
+    "description": "Holding independente de engenharia de software, segurança mobile, inteligência artificial, ciência aberta e produção audiovisual.",
+    "sameAs": [
+      "https://github.com/Danilobeer"
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=2" />
+  <style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-primary); color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65; overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    a { color: inherit; }
+
+    header {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(3, 6, 13, 0.88);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav-container {
+      max-width: 1220px; margin: 0 auto; padding: 0 24px; height: 74px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
+    .brand-logo { width: 42px; height: 42px; border-radius: 11px; object-fit: cover; border: 1px solid var(--cyan-border); box-shadow: 0 0 18px rgba(0,242,254,0.18); }
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-name { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; line-height: 1.1; }
+    .brand-name span { color: var(--cyan); }
+    .brand-sub { font-size: 0.68rem; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
+    .nav-links { display: flex; align-items: center; gap: 15px; }
+    .nav-links a { text-decoration: none; white-space: nowrap; font-size: 0.84rem; font-weight: 500; color: var(--text-secondary); transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--cyan); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 9px 15px; border-radius: 10px; white-space: nowrap; font-size: 0.88rem; font-weight: 600;
+      text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: all 0.2s ease;
+    }
+    .btn-cyan { background: linear-gradient(135deg, #00f2fe 0%, #38bdf8 100%); color: #03060d; box-shadow: 0 0 22px rgba(0,242,254,0.22); }
+    .btn-cyan:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(0,242,254,0.38); }
+    .btn-outline { background: rgba(255,255,255,0.03); color: var(--text-primary); border-color: var(--border-subtle); }
+    .btn-outline:hover { border-color: var(--cyan-border); background: var(--cyan-dim); color: var(--cyan); }
+
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    .breadcrumb {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text-muted);
+      padding: 28px 0 20px;
+    }
+    .breadcrumb a { color: var(--text-secondary); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--cyan); }
+
+    .proj-emblem-img {
+      border-radius: 14px; object-fit: cover; border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.45); flex-shrink: 0; background: #060a14;
+    }
+    .tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--cyan); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+    .card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 26px 28px; }
+    .card h2, .card h3 { margin-bottom: 10px; }
+    .card p { color: var(--text-secondary); font-size: 0.96rem; }
+    .card p + p { margin-top: 12px; }
+
+    footer { margin-top: 84px; border-top: 1px solid var(--border-subtle); background: #02040a; }
+    .footer-inner {
+      max-width: 1220px; margin: 0 auto; padding: 34px 24px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+      color: var(--text-muted); font-size: 0.85rem;
+    }
+    .footer-brand { display: flex; align-items: center; gap: 12px; }
+    .footer-brand img { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--cyan-border); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { text-decoration: none; color: var(--text-secondary); }
+    .footer-links a:hover { color: var(--cyan); }
+    @media (max-width: 960px) { .nav-links { display: none; } }
+
+    .hero-eng { padding: 14px 0 42px; border-bottom: 1px solid var(--border-subtle); max-width: 820px; }
+    .hero-eng h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.12; margin-bottom: 14px; }
+    .hero-eng p { color: var(--text-secondary); font-size: 1.04rem; }
+    .sec { padding: 48px 0 0; }
+    .sec h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 18px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .code-box {
+      background: #060a14; border: 1px solid var(--border-subtle); border-radius: 14px; padding: 16px 18px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #93c5fd; overflow-x: auto; margin-top: 14px; line-height: 1.6;
+    }
+    .cmp-wrap { overflow-x: auto; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 18px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 16px 20px; text-align: left; border-bottom: 1px solid var(--border-subtle); vertical-align: top; }
+    th { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); background: rgba(255,255,255,0.02); }
+    tr:last-child td { border-bottom: none; }
+    .td-conv { color: var(--text-muted); }
+    .td-dp { color: var(--text-primary); font-weight: 500; }
+    .td-dp strong { color: var(--cyan); }
+    .faq-list { display: grid; gap: 14px; }
+    details.faq {
+      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 18px 22px;
+    }
+    details.faq[open] { border-color: var(--cyan-border); }
+    details.faq summary {
+      cursor: pointer; font-weight: 700; font-size: 0.98rem; list-style: none;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after { content: "+"; font-family: 'JetBrains Mono', monospace; color: var(--cyan); font-size: 1.2rem; }
+    details.faq[open] summary::after { content: "−"; }
+    details.faq p { margin-top: 12px; color: var(--text-secondary); font-size: 0.93rem; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    /* Responsividade Mobile Estática & Anti-Overflow (Viewport <= 768px) */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    h1, h2, h3 { overflow-wrap: break-word; word-wrap: break-word; }
+    .dp-burger {
+      display: none; align-items: center; justify-content: center;
+      width: 40px; height: 40px; border-radius: 10px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12);
+      color: #f3f5f8; cursor: pointer; flex-shrink: 0;
+    }
+    .mobile-drawer {
+      display: none; flex-direction: column; gap: 8px;
+      padding: 16px 20px 24px; background: #050913;
+      border-bottom: 1px solid rgba(0,242,254,0.22);
+    }
+    .mobile-drawer.open { display: flex; }
+    @media (max-width: 768px) {
+      .nav-links, .nav-right > .btn, .menu-toggle { display: none !important; }
+      .dp-burger { display: inline-flex !important; }
+      .nav-container { padding: 0 16px !important; height: 66px !important; gap: 10px !important; }
+      .brand-sub { display: none !important; }
+      .hero { grid-template-columns: 1fr !important; padding: 40px 16px 32px !important; gap: 26px !important; }
+      .hero h1, .proj-hero h1, .hero-about h1, .hero-eng h1, main h1 {
+        font-size: clamp(1.6rem, 7vw, 2.2rem) !important; line-height: 1.16 !important;
+      }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
+      .projects-grid, .eng-grid, .internal-grid, .feats-grid, .steps-grid, .rel-grid, .manual-grid {
+        grid-template-columns: 1fr !important; gap: 16px !important;
+      }
+      main, .wrap { padding-left: 16px !important; padding-right: 16px !important; }
+    }
+  </style>
+</head>
+<body>
+    <header>
+    <div class="nav-container">
+      <a href="/" class="brand">
+        <img src="/assets/logo-mark.webp" alt="Logo oficial DPCorp" class="brand-logo" style="border:none;box-shadow:0 0 14px rgba(0,242,254,0.22);" />
+        <div class="brand-text">
+          <span class="brand-name">DP<span>Corp</span></span>
+          <span class="brand-sub">Grupo DP · Holding &amp; Tech</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="/" data-i18n="nav.home">Início</a>
+        <a href="/sobre" data-i18n="nav.about">Sobre</a>
+        <a href="/#ecossistema" data-i18n="nav.projects">Projetos (<span class="dp-asset-count">25</span>)</a>
+        <a href="/engenharia" data-i18n="nav.engineering">Engenharia</a>
+        <a href="/status" data-i18n="nav.status">Status</a>
+        <a href="/contato" data-i18n="nav.contact">Contato</a>
+        <a href="/privacidade" data-i18n="nav.privacy">Privacidade</a>
+        <a href="/termos" data-i18n="nav.terms">Termos</a>
+      </nav>
+      <div class="nav-right" style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+        <a href="/#portal-restrito" class="btn btn-outline" id="headerAuthBtn">Acesso Interno</a>
+        <button type="button" class="dp-burger" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobileDrawer" class="mobile-drawer" aria-label="Menu móvel">
+      <div class="mob-top-row">
+        <span class="mono" style="font-size:0.72rem;color:#76859b;text-transform:uppercase;letter-spacing:0.08em;">Navegação · <span class="dp-asset-count">25</span> Ativos</span>
+        <a href="/#portal-restrito" class="btn btn-outline" style="padding:6px 12px;font-size:0.78rem;" data-i18n="nav.internal">Acesso Interno</a>
+      </div>
+      <a href="/" class="mob-link" data-i18n="nav.home">Início</a>
+      <details class="mob-acc">
+        <summary>Segurança &amp; Rede (4)</summary>
+        <div class="mob-sub">
+          <a href="/projetos/dpcorp-command-center">DPCorp Command Center</a>
+          <a href="/projetos/aegis-core">AEGIS CORE &amp; AdSilence</a>
+          <a href="/projetos/dpnetcontrol">DPNetControl</a>
+          <a href="/projetos/dpsysdoctor">DPSysDoctor</a>
+        </div>
+      </details>
+      <details class="mob-acc">
+        <summary>Android &amp; Casa Conectada (5)</summary>
+        <div class="mob-sub">
+          <a href="/projetos/dp-files">DP Files</a>
+          <a href="/projetos/dpradar">DPRadar</a>
+          <a href="/projetos/auracast-tv">AuraCast TV</a>
+          <a href="/projetos/dpmultitela">DPMultiTela</a>
+          <a href="/projetos/dpsmarthome">DPSmartHome</a>
+        </div>
+      </details>
+      <details class="mob-acc">
+        <summary>IA &amp; Criadores (3)</summary>
+        <div class="mob-sub">
+          <a href="/projetos/dp-creator">DP Creator Hub</a>
+          <a href="/projetos/dpstudioia">DPStudioIA</a>
+          <a href="/projetos/toklive">TokLiveAssistantApp</a>
+        </div>
+      </details>
+      <details class="mob-acc">
+        <summary>Mídia, Ciência &amp; Marcas (3)</summary>
+        <div class="mob-sub">
+          <a href="/projetos/rbctc">RBCTC — Revista Científica</a>
+          <a href="/projetos/look-beer">Look Beer®</a>
+          <a href="/projetos/core-studios">Core Studios &amp; Automação</a>
+        </div>
+      </details>
+      <a href="/sobre" class="mob-link" data-i18n="nav.about">Sobre</a>
+      <a href="/engenharia" class="mob-link" data-i18n="nav.engineering">Engenharia</a>
+      <a href="/status" class="mob-link" data-i18n="nav.status">Status</a>
+      <a href="/contato" class="mob-link" data-i18n="nav.contact">Contato</a>
+      <a href="/privacidade" class="mob-link" data-i18n="nav.privacy">Privacidade</a>
+      <a href="/termos" class="mob-link" data-i18n="nav.terms">Termos</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <nav class="breadcrumb" aria-label="Caminho de navegação"><a href="/">Início</a> <span>›</span> <span style="color:var(--text-primary);">Engenharia &amp; Governança</span></nav>
+
+    <section class="hero-eng">
+      <span class="tag">// Arquitetura &amp; Segurança da Informação</span>
+      <h1 data-i18n="eng.h1">Padrão de Engenharia DPCorp</h1>
+      <p>
+        Segurança da Informação é a prioridade número 1 do Grupo DP. Veja como blindamos nossos aplicativos Android,
+        serviços em nuvem e acessos administrativos sem abrir mão de velocidade ou privacidade.
+      </p>
+    </section>
+
+    <section class="sec">
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag">01 · PRIVACY BY DESIGN</span>
+          <h3>Zero Coleta de Dados Pessoais</h3>
+          <p>Todos os utilitários Android da DPCorp (<strong>AEGIS CORE</strong>, <strong>AdSilence</strong>, <strong>DP Files</strong> e <strong>DPSysDoctor</strong>) operam exclusivamente sobre APIs oficiais do sistema, com processamento local.</p>
+          <p>Não acessamos nem armazenamos fotos, contatos, SMS, mensagens privadas ou arquivos sensíveis — garantindo isolamento estrito de memória e uso exclusivo de APIs oficiais do Android.</p>
+        </div>
+        <div class="card">
+          <span class="tag">02 · ZERO-TRUST NO SERVIDOR</span>
+          <h3>Autenticação &amp; Controle Real</h3>
+          <p>A área restrita deste portal não guarda e-mails nem links internos no código HTML. A autorização é decidida no servidor via regras do <strong>Cloud Firestore</strong> (região <span class="mono">southamerica-east1</span>).</p>
+          <p>Contas Google não autorizadas recebem bloqueio imediato (<span class="mono">PERMISSION_DENIED</span>) e são removidas automaticamente do Authentication.</p>
+        </div>
+        <div class="card">
+          <span class="tag">03 · DPCORP AUTH-GATE</span>
+          <h3>Execução Autônoma Controlada</h3>
+          <p>Agentes homologados operam sob o protocolo <strong>DPCorp Auth-Gate</strong>: ações de escrita ou deploy só ocorrem durante uma janela ativa (<span class="mono">MONITORING_ACTIVE</span>) renovada por <em>heartbeat</em>.</p>
+          <div class="code-box">MONITORING_ACTIVE (TTL + Heartbeat) → Execução auditada<br/>Console fechado / TTL expirado → MONITORING_CLOSED (bloqueio imediato)</div>
+        </div>
+        <div class="card">
+          <span class="tag">04 · CLOUD-NATIVE &amp; DAILY PULSE</span>
+          <h3>Google Cloud &amp; Monitoramento Preditivo</h3>
+          <p><strong>Criptografia de ponta a ponta</strong> em trânsito (TLS 1.3 + HSTS Preload) e armazenamento local protegido, blindagem de APIs com restrição por domínio, segredos isolados no <strong>Google Secret Manager</strong>, backends em <strong>FastAPI + Cloud Run</strong> e código-fonte fechado sob assinatura criptográfica unificada.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <span class="tag">// Comparativo Arquitetural</span>
+      <h2>Abordagem Convencional vs. Padrão DPCorp</h2>
+      <div class="cmp-wrap">
+        <table>
+          <thead>
+            <tr><th>Dimensão</th><th>Abordagem Convencional</th><th>Padrão DPCorp</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Telemetria &amp; Dados</strong></td>
+              <td class="td-conv">Coleta silenciosa de contatos, arquivos, localização e perfis de uso para redes de anúncios.</td>
+              <td class="td-dp"><strong>Zero Coleta Invasiva:</strong> execução local sobre APIs oficiais do Android, sem venda de dados.</td>
+            </tr>
+            <tr>
+              <td><strong>Controle de Acesso</strong></td>
+              <td class="td-conv">Chaves, e-mails ou links administrativos escondidos apenas no código front-end.</td>
+              <td class="td-dp"><strong>Zero-Trust no Servidor:</strong> regras aplicadas no Cloud Firestore + auto-exclusão de contas não autorizadas.</td>
+            </tr>
+            <tr>
+              <td><strong>Automação &amp; Agentes</strong></td>
+              <td class="td-conv">Scripts e integrações com execução irrestrita, sem prazo de validade ou trilha de auditoria.</td>
+              <td class="td-dp"><strong>Protocolo DPCorp Auth-Gate:</strong> janela condicional com TTL, heartbeat e log auditável reversível.</td>
+            </tr>
+            <tr>
+              <td><strong>Infraestrutura</strong></td>
+              <td class="td-conv">Servidores monolíticos frágeis, chaves soltas e headers de segurança ausentes.</td>
+              <td class="td-dp"><strong>Cloud-Native Blindado:</strong> Cloud Run (FastAPI), Cloud Tasks, Secret Manager e Firebase Hosting com HSTS Preload.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec">
+      <span class="tag">// FAQ Técnico</span>
+      <h2>Perguntas frequentes sobre nossa engenharia</h2>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>1. Por que o código dos aplicativos da DPCorp é proprietário fechado?</summary>
+          <p>O regime de código fechado protege a propriedade intelectual do Grupo DP, evita clones maliciosos adulterados com anúncios ou spyware e garante controle integral da cadeia de assinatura criptográfica (exceto os artigos científicos da RBCTC, publicados em acesso aberto CC-BY 4.0).</p>
+        </details>
+        <details class="faq">
+          <summary>2. Como o AdSilence e o AEGIS CORE bloqueiam rastreadores sem enviar meu tráfego a terceiros?</summary>
+          <p>Eles utilizam a API oficial <span class="mono">VpnService</span> do Android em modo estritamente local: nenhuma conexão passa por servidores VPN externos. Apenas consultas DNS são filtradas no próprio aparelho via <span class="mono">NXDOMAIN</span> ou encaminhadas com criptografia <span class="mono">DNS-over-HTTPS</span>.</p>
+        </details>
+        <details class="faq">
+          <summary>3. Como funciona o armazenamento na região southamerica-east1 (São Paulo)?</summary>
+          <p>Os dados de aplicação do portal e da caixa de entrada institucional ficam armazenados no Cloud Firestore na região <span class="mono">southamerica-east1</span> (São Paulo, Brasil), reduzindo a latência para usuários brasileiros e alinhando a operação às diretrizes da LGPD.</p>
+        </details>
+        <details class="faq">
+          <summary>4. Como reportar uma vulnerabilidade ou exercer direitos previstos na LGPD?</summary>
+          <p>Utilize nosso <a href="/contato" style="color:var(--cyan);">canal institucional (/contato)</a> selecionando "Segurança / Relato Responsável" ou "Privacidade &amp; LGPD". Pesquisadores também podem consultar <a href="/.well-known/security.txt" style="color:var(--cyan);" class="mono">/.well-known/security.txt</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="sec" style="display:flex;flex-wrap:wrap;gap:14px;">
+      <a href="/#ecossistema" class="btn btn-cyan">Ver todos os <span class="dp-public-count">23</span> Projetos →</a>
+      <a href="/status" class="btn btn-outline">Status do Ecossistema</a>
+      <a href="/privacidade" class="btn btn-outline">Política de Privacidade</a>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/logo-mark.webp" alt="Emblema DPCorp" />
+        <div><strong style="color:var(--text-primary);">DPCorp</strong> · Grupo DP. Todos os direitos reservados.</div>
+      </div>
+      <div class="footer-links">
+        <a href="/">Início</a>
+        <a href="/sobre">Sobre</a>
+        <a href="/#ecossistema">Projetos</a>
+        <a href="/engenharia">Engenharia</a>
+        <a href="/status">Status</a>
+        <a href="/contato">Contato</a>
+        <a href="/privacidade">Privacidade</a>
+        <a href="/termos">Termos</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/nav.js?v=10" defer></script>
+  <script src="/assets/js/i18n.js?v=10" defer></script>
+  <script src="/assets/js/portal-ux.js?v=2" defer></script>
+</body>
+</html>

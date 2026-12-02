@@ -1,0 +1,2511 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GiroSync Global — Coletor AR, Pedido de Ajuda, Termômetro, FEFO e Auditoria SOC 1</title>
+  <meta name="description" content="GiroSync Global (br.com.dpcorp.girosync) — Plataforma de inventário geral e rotativo com Coletor Android Offline-First, Multi-Scan AR, DUN-14, OCR FEFO, Gemini Vision e Auditoria SOC 1." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#03060D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="icon" type="image/webp" href="/modulos/girosync/logo.webp" />
+  <link rel="apple-touch-icon" href="/modulos/girosync/logo.webp" />
+  <link rel="manifest" href="/modulos/girosync/manifest.webmanifest" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; transition: background-color 0.2s ease, color 0.2s ease; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Tema Escuro Nativo DPCorp Classe A (com alternância global Claro/Escuro) */
+    body.dark-mode { background-color: #03060D; color: #f1f5f9; }
+    body.dark-mode .surface-card { background-color: #080E1C !important; border-color: #1e293b !important; color: #f1f5f9 !important; }
+    body.dark-mode .surface-sub { background-color: #0F172A !important; border-color: #334155 !important; color: #e2e8f0 !important; }
+    body.dark-mode .surface-header { background-color: #050811 !important; border-color: #1e293b !important; }
+    body.dark-mode .text-main { color: #f8fafc !important; }
+    body.dark-mode .text-muted { color: #94a3b8 !important; }
+    body.dark-mode .input-themed { background-color: #0F172A !important; border-color: #334155 !important; color: #f8fafc !important; }
+    body.dark-mode .nav-pill { background-color: #0F172A !important; border: 1px solid #1e293b; }
+    body.dark-mode .tab-btn:not(.tab-active) { color: #cbd5e1 !important; }
+    body.dark-mode .tab-btn.tab-active { background: linear-gradient(135deg, #0d9488, #0284c7) !important; color: #ffffff !important; }
+    body.dark-mode tr { border-color: #1e293b !important; }
+
+    @keyframes scanSweep {
+      0%, 100% { transform: translateY(0px); opacity: 0.85; }
+      50% { transform: translateY(68px); opacity: 1; }
+    }
+    .ar-laser-line { animation: scanSweep 2.2s ease-in-out infinite; }
+
+    @media print {
+      .no-print, #dpcorpAuthGate, #authGateBar, header, #toast-container { display: none !important; }
+      #appShell { display: block !important; }
+      #view-supervisor { display: block !important; }
+      #view-android, #view-integracao, #view-ajustes, #view-manual { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .surface-card, .surface-sub { background: #ffffff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+      .text-main { color: #0f172a !important; }
+      .text-muted { color: #475569 !important; }
+    }
+  </style>
+</head>
+<body class="dark-mode bg-slate-100 text-slate-900 antialiased min-h-screen flex flex-col">
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- =========================================================================
+       DPCORP AUTH-GATE (JANELA CONDICIONAL 90 MIN + ZERO-TRUST SERVER-SIDE)
+       ========================================================================= -->
+  <div id="dpcorpAuthGate" class="fixed inset-0 z-50 bg-[#03060D]/95 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-[#080E1C] border border-slate-800 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl text-center space-y-5 text-slate-100">
+      <div class="flex flex-col items-center gap-3">
+        <img src="/modulos/girosync/logo.webp" alt="Logo Oficial GiroSync Global" class="w-20 h-20 rounded-3xl object-cover ring-4 ring-cyan-400/20 shadow-lg bg-[#03060D] p-1" />
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-cyan-500/10 border border-cyan-400/30 text-cyan-300">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> DPCorp Auth-Gate • Janela 90 min
+        </span>
+        <h1 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+          Giro<span class="text-cyan-400">Sync</span> <span class="text-xs px-2 py-0.5 rounded bg-teal-500/20 text-teal-300 align-middle">GLOBAL</span>
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          Plataforma de <strong>Inventário Geral e Rotativo</strong> (<code class="text-[11px] bg-slate-900 px-1.5 py-0.5 rounded text-cyan-300 mono">br.com.dpcorp.girosync</code>). Autentique-se com a credencial homologada DPCorp para liberar o Painel Supervisor e o Coletor AR.
+        </p>
+      </div>
+
+      <div id="gateLoadingState" class="py-2 text-xs font-medium text-cyan-300 flex items-center justify-center gap-2">
+        <span class="w-4 h-4 rounded-full border-2 border-cyan-400 border-t-transparent animate-spin"></span>
+        Validando política Zero-Trust no Cloud Firestore…
+      </div>
+
+      <div id="gateLoginActions" class="hidden space-y-2.5">
+        <form id="gateEmailForm" class="space-y-2 text-left">
+          <input id="gateEmailInput" type="email" required autocomplete="email" placeholder="E-mail autorizado" class="w-full py-2.5 px-3.5 rounded-xl border border-cyan-500/30 bg-[#03060D] text-slate-100 text-sm focus:outline-none focus:border-[#00F2FE]" />
+          <input id="gatePassInput" type="password" required autocomplete="current-password" placeholder="Senha" class="w-full py-2.5 px-3.5 rounded-xl border border-cyan-500/30 bg-[#03060D] text-slate-100 text-sm focus:outline-none focus:border-[#00F2FE]" />
+          <button id="btnGateEmailLogin" type="submit" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 transition cursor-pointer shadow-lg">
+            Entrar com E-mail e Senha
+          </button>
+          <button id="btnGateResetPass" type="button" class="w-full text-right text-xs font-semibold text-[#00F2FE] hover:underline cursor-pointer">
+            Esqueci minha senha
+          </button>
+        </form>
+        <div class="flex items-center gap-2 text-[11px] text-slate-500">
+          <span class="flex-1 h-px bg-slate-800"></span><span>ou</span><span class="flex-1 h-px bg-slate-800"></span>
+        </div>
+        <button id="btnGateGoogleLogin" type="button" class="w-full py-3 px-4 rounded-xl border border-cyan-500/40 bg-slate-900/80 hover:bg-slate-800 text-cyan-200 font-bold text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+          <i data-lucide="log-in" class="w-4 h-4"></i> Entrar com Google (Supervisor / Gestor)
+        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <a href="/projetos/girosync" class="py-2.5 px-3 rounded-xl border border-slate-700 hover:bg-slate-900 text-xs font-semibold text-cyan-300 transition">
+            Manual &amp; Vitrine
+          </a>
+          <a href="/" class="py-2.5 px-3 rounded-xl border border-slate-800 hover:bg-slate-900 text-xs font-semibold text-slate-400 transition">
+            ← Portal DPCorp
+          </a>
+        </div>
+      </div>
+
+      <div id="gateAlert" class="hidden rounded-xl border p-3 text-xs font-medium text-left"></div>
+
+      <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500 mono">
+        <span>Offline-First • SOC 1</span>
+        <span>ML Kit • Gemini Vision</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra de Sessão Auth-Gate + Cloud Sync -->
+  <div id="authGateBar" class="hidden bg-[#050811] border-b border-slate-800 text-slate-300 text-xs no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 flex-wrap">
+        <a href="/" class="inline-flex items-center gap-1 text-cyan-400 hover:text-cyan-300 font-semibold">
+          ← Portal DPCorp
+        </a>
+        <span class="text-slate-600">|</span>
+        <span class="inline-flex items-center gap-1 text-emerald-400 font-semibold">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Auth-Gate Ativo (<span id="gateTimerBadge" class="mono">90:00</span>)
+        </span>
+        <span id="gateUserBadge" class="text-slate-400 truncate max-w-[200px]"></span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span id="cloudSyncPill" class="px-2 py-0.5 rounded bg-slate-800 text-cyan-300 text-[11px] font-semibold mono">Firestore Pronto</span>
+        <button id="btnCloudPush" type="button" class="px-2.5 py-1 rounded-lg bg-teal-600/20 hover:bg-teal-600/30 border border-teal-500/30 text-teal-300 font-semibold">Salvar Nuvem</button>
+        <button id="btnCloudPull" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold">Restaurar</button>
+        <button id="btnRenewGate" type="button" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 font-semibold" title="Renovar +90 min">+90m</button>
+        <button id="btnGateLogout" type="button" class="px-2 py-1 rounded-lg bg-rose-950/60 hover:bg-rose-900/70 border border-rose-500/30 text-rose-300 font-semibold">Sair</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SHELL PRINCIPAL DA APLICAÇÃO GIROSYNC GLOBAL v2.0
+       ========================================================================= -->
+  <div id="appShell" class="hidden flex-1 flex flex-col">
+    <!-- Top Bar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 surface-header no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img src="/modulos/girosync/logo.webp" alt="GiroSync" class="w-10 h-10 rounded-xl object-cover border border-cyan-500/40 shadow-sm" />
+          <div>
+            <h2 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 text-main leading-tight">
+              Giro<span class="text-teal-500">Sync</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-teal-500/15 text-teal-400 border border-teal-500/30 font-semibold align-middle mono">v2.0 GLOBAL</span>
+            </h2>
+            <p id="hdr-client-badge" class="text-xs text-slate-500 text-muted truncate max-w-[250px]">Supermercado Central • Loja 01</p>
+          </div>
+        </div>
+
+        <nav class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl overflow-x-auto max-w-full nav-pill">
+          <button type="button" data-tab="android" id="tab-lbl-android" class="tab-btn tab-active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors bg-slate-900 text-white shadow-sm whitespace-nowrap">1. App Coletor</button>
+          <button type="button" data-tab="supervisor" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors text-slate-600 hover:text-slate-900 whitespace-nowrap inline-flex items-center gap-1.5">
+            <span id="tab-lbl-supervisor">2. Supervisor</span>
+            <span id="nav-help-badge" class="hidden px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold animate-pulse">0</span>
+          </button>
+          <button type="button" data-tab="integracao" id="tab-lbl-integracao" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors text-slate-600 hover:text-slate-900 whitespace-nowrap">3. Integração</button>
+          <button type="button" data-tab="ajustes" id="tab-lbl-ajustes" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors text-slate-600 hover:text-slate-900 whitespace-nowrap">4. Ajustes &amp; Config</button>
+          <button type="button" data-tab="manual" id="tab-lbl-manual" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors text-slate-600 hover:text-slate-900 whitespace-nowrap">5. Manual de Uso</button>
+        </nav>
+
+        <div class="flex items-center gap-1.5">
+          <select id="hdr-lang" class="px-2 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 input-themed" title="Idioma">
+            <option value="pt">PT</option>
+            <option value="en">EN</option>
+            <option value="es">ES</option>
+          </select>
+          <select id="hdr-currency" class="px-2 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 input-themed" title="Moeda">
+            <option value="BRL">BRL</option>
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+          </select>
+          <button type="button" id="btn-toggle-net" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition-colors bg-emerald-500/15 border-emerald-500/40 text-emerald-400" title="Simular queda de Wi-Fi em câmara fria">
+            <span id="net-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="net-label">Online</span>
+          </button>
+          <button type="button" id="btn-toggle-theme" class="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 surface-sub" title="Alternar Modo Claro / Escuro">
+            <i data-lucide="sun-moon" class="w-4 h-4"></i>
+          </button>
+          <button type="button" id="btn-toggle-sound" class="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 surface-sub" title="Ativar/Silenciar bip">
+            <i data-lucide="volume-2" class="w-4 h-4"></i>
+          </button>
+          <button type="button" id="btn-print-report" class="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 surface-sub" title="Imprimir Ata / PDF">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 flex-1">
+      <!-- =======================================================================
+           TAB 1: APP COLETOR ANDROID (KOTLIN + COMPOSE INTERACTIVE TWIN)
+           ======================================================================= -->
+      <section id="view-android" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Phone Frame -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="w-full max-w-[400px] bg-[#03060D] text-slate-100 rounded-[2rem] border-[6px] border-slate-800 shadow-2xl overflow-hidden flex flex-col">
+            <!-- Android Status Bar -->
+            <div class="px-5 pt-3 pb-2 bg-slate-900/90 flex items-center justify-between text-[11px] text-slate-400 mono">
+              <span id="pda-client-top" class="truncate max-w-[155px] text-cyan-300 font-semibold">Supermercado Central</span>
+              <div class="flex items-center gap-1.5">
+                <span id="pda-mode-pill" class="px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 font-semibold">Crew</span>
+                <span id="pda-offline-pill" class="hidden px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-semibold">OFFLINE (<span id="pda-queue-count">0</span>)</span>
+                <span id="pda-online-pill" class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold">SYNC OK</span>
+              </div>
+            </div>
+
+            <!-- Operator PIN Login Switcher + Zone QR Lock -->
+            <div class="px-4 py-3 bg-[#080E1C] border-b border-slate-800 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Operador (PIN)</span>
+                <div class="flex items-center gap-1.5 flex-1 justify-end">
+                  <select id="pda-operator-select" class="flex-1 max-w-[205px] px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-cyan-300 font-semibold focus:outline-none"></select>
+                  <span class="px-2 py-1 rounded bg-emerald-500/15 border border-emerald-500/30 text-[10px] text-emerald-300 mono font-semibold" title="Sessão autenticada via PIN">PIN OK</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between">
+                <span id="lbl-zone-lock" class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">1. Trava de Zona (QR)</span>
+                <span id="zone-status-badge" class="text-[11px] px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 font-semibold">Nenhuma</span>
+              </div>
+              <div class="flex gap-2">
+                <select id="pda-zone-select" class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
+                <button type="button" id="btn-lock-zone" class="px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold whitespace-nowrap">
+                  Travar QR
+                </button>
+              </div>
+            </div>
+
+            <!-- Scanner Body -->
+            <div class="p-4 space-y-3 flex-1">
+              <!-- Multi-Scan AR Camera Viewfinder Overlay (shown dynamically when Multi-Scan AR runs) -->
+              <div id="pda-ar-viewfinder" class="hidden relative rounded-2xl overflow-hidden border-2 border-cyan-400/70 bg-slate-950 p-3 space-y-2">
+                <div class="ar-laser-line absolute left-2 right-2 top-3 h-0.5 bg-gradient-to-r from-transparent via-cyan-400 to-transparent pointer-events-none"></div>
+                <div class="flex items-center justify-between text-[10px] mono text-cyan-300">
+                  <span>CAMERA-X • ML KIT MULTI-SCAN AR</span>
+                  <span id="ar-fps-badge" class="px-1.5 py-0.5 rounded bg-cyan-500/20">60 FPS • LOTE</span>
+                </div>
+                <div id="pda-ar-boxes" class="grid grid-cols-2 gap-1.5 pt-1"></div>
+              </div>
+
+              <!-- Feedback Semafórico + Miniatura Real da Embalagem EAN -->
+              <div id="pda-feedback" class="rounded-2xl p-3.5 bg-[#080E1C] border border-slate-800 transition-colors">
+                <p class="text-xs text-slate-400">Autentique o operador via PIN, trave o QR Code da zona e bipe o código EAN-13 / DUN-14 ou acione o Multi-Scan AR.</p>
+              </div>
+
+              <form id="form-pda-scan" class="space-y-2.5">
+                <div>
+                  <label for="pda-code" class="block text-[11px] font-semibold text-slate-400 mb-1">ML Kit / Anel Bluetooth HID (EAN-13, UPC-A, GS1-128, DUN-14)</label>
+                  <div class="flex gap-2">
+                    <input type="text" id="pda-code" autocomplete="off" placeholder="Bipe ou digite código..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 text-sm mono focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+                    <button type="submit" id="btn-pda-scan" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-sm">
+                      Bipar
+                    </button>
+                  </div>
+                </div>
+
+                <!-- OCR Lote & Validade Dinâmico (visível quando OCR Validade = On) -->
+                <div id="pda-ocr-inputs" class="hidden grid grid-cols-2 gap-2 p-2.5 rounded-xl bg-amber-950/30 border border-amber-500/30">
+                  <div>
+                    <label class="block text-[10px] text-amber-300 font-semibold mb-0.5">OCR Lote Capturado</label>
+                    <input type="text" id="pda-ocr-lot" value="L-904A" class="w-full px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs mono text-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] text-amber-300 font-semibold mb-0.5">OCR Validade (FEFO)</label>
+                    <input type="date" id="pda-ocr-exp" class="w-full px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs mono text-white" />
+                  </div>
+                </div>
+
+                <button type="button" id="btn-pda-multiscan" class="w-full px-3 py-2.5 rounded-xl bg-gradient-to-r from-teal-600 to-cyan-600 hover:from-teal-500 hover:to-cyan-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-md">
+                  <i data-lucide="grid-2x2-check" class="w-4 h-4"></i>
+                  <span>Multi-Scan AR (Ler Prateleira em Lote)</span>
+                </button>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" id="btn-pda-ocr" class="px-3 py-2 rounded-xl border border-slate-800 bg-slate-900 hover:bg-slate-800 text-xs font-medium text-slate-300 flex items-center justify-center gap-1.5">
+                    <i data-lucide="camera" class="w-3.5 h-3.5 text-amber-400"></i>
+                    <span id="ocr-label">OCR Validade: Off</span>
+                  </button>
+                  <button type="button" id="btn-pda-voice" class="px-3 py-2 rounded-xl border border-slate-800 bg-slate-900 hover:bg-slate-800 text-xs font-medium text-slate-300 flex items-center justify-center gap-1.5">
+                    <i data-lucide="mic" class="w-3.5 h-3.5 text-sky-400"></i>
+                    <span id="voice-label">Mãos Livres: Off</span>
+                  </button>
+                </div>
+
+                <button type="button" id="btn-pda-gemini-label" class="w-full px-3 py-2 rounded-xl border border-indigo-500/30 bg-indigo-950/40 hover:bg-indigo-900/50 text-xs font-semibold text-indigo-300 flex items-center justify-center gap-1.5">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                  <span>Ler Etiqueta Rasurada / Foto Avaria (Gemini Vision)</span>
+                </button>
+              </form>
+
+              <div class="space-y-1.5 pt-1">
+                <p class="text-[11px] font-semibold text-slate-400">Bips rápidos homologados nesta zona (com foto EAN):</p>
+                <div id="pda-quick-btns" class="grid grid-cols-2 gap-1.5"></div>
+                <button type="button" id="btn-sim-unknown" class="w-full px-2.5 py-1.5 rounded-xl bg-rose-950/40 hover:bg-rose-900/50 border border-rose-500/30 text-[11px] text-rose-300 font-semibold">
+                  Simular Código Não Cadastrado → Fila de Exceções
+                </button>
+              </div>
+            </div>
+
+            <!-- Footer Action + Help Request Button -->
+            <div class="p-4 bg-[#080E1C] border-t border-slate-800 space-y-2.5">
+              <button type="button" id="btn-pda-help" class="w-full px-3 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition-colors">
+                <i data-lucide="life-buoy" class="w-4 h-4"></i>
+                <span id="pda-help-label">Pedir Ajuda ao Supervisor</span>
+              </button>
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-xs text-slate-400">
+                  Unidades na zona: <strong id="pda-zone-bips" class="text-cyan-300 mono">0</strong>
+                </div>
+                <button type="button" id="btn-close-zone" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold">
+                  Fechar Zona &amp; Auditar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Visual EAN Showcase + Real-Time Immutable Event Log -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 surface-card">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-base font-bold text-slate-900 text-main">Diferenciais Operacionais em Campo (Zero Erro de Coleta)</h2>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-teal-500/15 text-teal-400 border border-teal-500/30 mono">Debounce 1200ms Ativo</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-600 text-muted">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 surface-sub">
+                <strong class="text-slate-900 text-main block mb-0.5">Foto Real Associada ao EAN-13</strong>
+                Exibe instantaneamente a imagem da embalagem cacheada offline para eliminar troca entre sabores, gramaturas ou dosagens parecidas.
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 surface-sub">
+                <strong class="text-slate-900 text-main block mb-0.5">Conversor Automático DUN-14</strong>
+                Ao bipar uma caixa master fechada no depósito, multiplica automaticamente pelo fator de embalagem (<code class="mono">×10</code>, <code class="mono">×12</code>, <code class="mono">×20</code>).
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 surface-sub">
+                <strong class="text-slate-900 text-main block mb-0.5">Pedido de Ajuda + Termômetro</strong>
+                Qualquer dúvida na gôndola aciona alerta vermelho sonoro/visual no Painel Supervisor informando operador, horário e zona exata.
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 surface-sub">
+                <strong class="text-slate-900 text-main block mb-0.5">Resiliência Câmara Fria (Offline-First)</strong>
+                Teste clicando no botão <strong>Online/Offline</strong> no topo: todas as leituras ficam na fila local com UUID idempotente sem duplicar na reconexão.
+              </div>
+            </div>
+          </div>
+
+          <!-- Mini Galeria Rápida de Produtos Cadastrados na Zona -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 surface-card">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-900 text-main">Catálogo Visual EAN (Clique em um produto para simular leitura)</h3>
+              <span class="text-xs text-teal-500 font-semibold mono">8 SKUs Homologados</span>
+            </div>
+            <div id="pda-visual-catalog-strip" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 surface-card">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-900 text-main">Log Imutável de Eventos de Coleta (SHA-256 SOC 1)</h3>
+              <span class="text-xs text-slate-500 text-muted mono">idempotencyKey == eventId</span>
+            </div>
+            <div id="pda-events-list" class="space-y-2 max-h-64 overflow-y-auto"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================================
+           TAB 2: PAINEL DO SUPERVISOR (TEMPO REAL, TERMÔMETRO, RECONTAGEM, FEFO)
+           ======================================================================= -->
+      <section id="view-supervisor" class="hidden space-y-4">
+        <!-- Print Header (only on Print/PDF) -->
+        <div class="hidden print:block border-b-2 border-slate-900 pb-3 mb-4">
+          <h2 class="text-xl font-bold">ATA OFICIAL DE AUDITORIA E FECHAMENTO DE INVENTÁRIO — GIROSYNC GLOBAL (SOC 1)</h2>
+          <p class="text-xs text-slate-600">DPCorp / Grupo DP • Namespace: br.com.dpcorp.girosync</p>
+        </div>
+
+        <!-- Closed Lock Banner -->
+        <div id="sup-locked-banner" class="hidden bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold">
+            <i data-lucide="shield-check" class="w-5 h-5 text-emerald-400"></i>
+            <span id="sup-locked-text">Inventário encerrado e assinado.</span>
+          </div>
+          <button type="button" id="btn-reopen-inv" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-emerald-500/40 text-xs font-semibold text-emerald-300 hover:bg-slate-800 no-print">Reabrir Auditoria</button>
+        </div>
+
+        <!-- Progress Banner -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-3 surface-card">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-bold text-slate-900 text-main">
+                Andamento Geral — <span id="sup-client-title" class="text-teal-500">Supermercado Central</span>
+              </h2>
+              <p id="sup-progress-detail" class="text-xs text-slate-500 text-muted">0 de 0 unidades contadas</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Sobras: <span id="sup-surplus">0</span></span>
+              <span class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/30">Faltas: <span id="sup-shortage">0</span></span>
+              <span id="sup-pct-badge" class="px-3 py-1 rounded-lg bg-teal-600 text-white mono">0%</span>
+            </div>
+          </div>
+          <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden surface-sub">
+            <div id="sup-progress-bar" class="h-full bg-gradient-to-r from-teal-500 to-cyan-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- KPIs -->
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 surface-card">
+            <p class="text-xs font-medium text-slate-500 text-muted">Acuracidade Estoque</p>
+            <p id="sup-accuracy" class="text-2xl font-bold text-emerald-500 mt-1 mono">100%</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 surface-card">
+            <p id="kpi-lbl-zones" class="text-xs font-medium text-slate-500 text-muted">Zonas Fechadas</p>
+            <p id="sup-zones-done" class="text-2xl font-bold text-slate-900 text-main mt-1 mono">0 / 4</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 surface-card">
+            <p id="kpi-lbl-units" class="text-xs font-medium text-slate-500 text-muted">Contado / Faltam</p>
+            <p id="sup-total-units" class="text-xl font-bold text-teal-500 mt-1 mono">0 / 0</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 surface-card">
+            <p id="kpi-lbl-recount" class="text-xs font-medium text-slate-500 text-muted">Fila de Recontagem</p>
+            <p id="sup-recount-count" class="text-2xl font-bold text-amber-500 mt-1 mono">0</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 surface-card">
+            <p id="kpi-lbl-impact" class="text-xs font-medium text-slate-500 text-muted">Impacto Divergente</p>
+            <p id="sup-impact" class="text-xl font-bold text-slate-900 text-main mt-1 mono">R$ 0,00</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-7 space-y-4">
+            <!-- Team Thermometer + Help Requests -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 surface-card">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-base font-bold text-slate-900 text-main">Termômetro da Equipe &amp; Chamados de Ajuda</h2>
+                  <p class="text-xs text-slate-500 text-muted">Monitora ritmo/hora, ociosidade e chamados urgentes disparados no coletor.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+                  <span id="thermo-help-cnt" class="hidden px-2 py-0.5 rounded bg-rose-600 text-white animate-pulse">0 Ajuda!</span>
+                  <span id="thermo-ok-cnt" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400">0 OK</span>
+                  <span id="thermo-slow-cnt" class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-400">0 Atenção</span>
+                  <span id="thermo-idle-cnt" class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400">0 Ocioso</span>
+                </div>
+              </div>
+              <div id="sup-operators-list" class="space-y-2.5"></div>
+            </div>
+
+            <!-- Recount Queue -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 surface-card">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-base font-bold text-slate-900 text-main">Fila Automática de Recontagem</h2>
+                  <p class="text-xs text-slate-500 text-muted">Divergências acima da tolerância nas zonas fechadas (inclui rupturas com contado = 0).</p>
+                </div>
+                <div class="flex items-center gap-2 no-print">
+                  <input type="text" id="sup-search" placeholder="Filtrar SKU ou nome..." class="px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 input-themed" />
+                  <select id="sup-filter" class="px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 bg-white input-themed">
+                    <option value="all">Todas divergências</option>
+                    <option value="pending">Pendentes</option>
+                    <option value="audited">Auditadas</option>
+                  </select>
+                </div>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead class="border-b border-slate-200 text-xs text-slate-500 text-muted uppercase">
+                    <tr>
+                      <th class="py-2 pr-3">Produto (Foto EAN)</th>
+                      <th class="py-2 pr-3 text-right">ERP</th>
+                      <th class="py-2 pr-3 text-right">Físico</th>
+                      <th class="py-2 pr-3 text-right">Dif.</th>
+                      <th class="py-2 text-right no-print">Auditoria</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sup-recount-tbody" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Unknown Items Exceptions Queue -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 surface-card">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-sm font-bold text-slate-900 text-main">Fila de Exceções (Não Cadastrados no ERP)</h3>
+                  <p class="text-xs text-slate-500 text-muted">Operador não digita texto livre: códigos desconhecidos vêm para homologação do Supervisor.</p>
+                </div>
+                <span id="sup-unknown-badge" class="px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-400 text-[11px] font-bold mono">0</span>
+              </div>
+              <div id="sup-unknown-list" class="space-y-2 text-xs"></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 surface-card">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-slate-900 text-main">Checklist Pré-Inventário (Corte Operacional)</h3>
+                <span id="sup-chk-status" class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-400 text-[11px] font-bold">Pendente</span>
+              </div>
+              <div id="sup-checklist" class="space-y-2 text-xs"></div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 surface-card">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-sm font-bold text-slate-900 text-main">Monitor Global de Validade (PVPS / FEFO)</h3>
+                  <p class="text-xs text-slate-500 text-muted">Crítico ≤ 30 dias • Atenção ≤ 60 dias • Seguro &gt; 60 dias.</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-400 text-[11px] font-bold mono">FEFO</span>
+              </div>
+              <div id="sup-fefo-list" class="space-y-2"></div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 surface-card">
+              <h3 class="text-sm font-bold text-slate-900 text-main">Progresso por Zona (QR Code)</h3>
+              <div id="sup-zones-list" class="space-y-2.5"></div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-2 surface-card">
+              <h3 class="text-sm font-bold text-slate-900 text-main">ERP vs. Contado por Zona</h3>
+              <div class="relative h-48">
+                <canvas id="sup-chart"></canvas>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 surface-card no-print">
+              <h3 class="text-sm font-bold text-slate-900 text-main">Ata &amp; Aceite Digital de Fechamento (SOC 1)</h3>
+              <p class="text-xs text-slate-500 text-muted">Valida o Checklist de Corte, trava novas leituras e gera o hash SHA-256 de homologação com o gerente da loja.</p>
+              <form id="form-signoff" class="space-y-2.5 text-xs">
+                <input type="text" id="signoff-manager" required placeholder="Nome do Gerente da Loja (ex: Roberto Lima)" class="w-full px-3 py-2 rounded-xl border border-slate-200 input-themed" />
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-teal-600 to-cyan-600 hover:from-teal-500 hover:to-cyan-500 text-white font-bold shadow-md">
+                  Assinar Ata Digital &amp; Encerrar Inventário
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================================
+           TAB 3: INTEGRAÇÃO ERP & PLATAFORMA GOOGLE
+           ======================================================================= -->
+      <section id="view-integracao" class="hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4 surface-card">
+            <div>
+              <h2 class="text-base font-bold text-slate-900 text-main">Pipeline Cloud Run ↔ ERP Global ↔ Google Sheets</h2>
+              <p class="text-xs text-slate-500 text-muted">Zero cabos USB ou planilhas por e-mail: sincronização REST, Firestore Offline e Google Sheets API em tempo real.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 surface-sub">
+                <span class="text-slate-500 text-muted block">Endpoint Cloud Run (/api/v1/fechamento)</span>
+                <span id="int-webhook-display" class="mono font-semibold text-slate-900 text-main truncate block mt-0.5"></span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 surface-sub">
+                <span class="text-slate-500 text-muted block">Espelho Google Sheets API v4</span>
+                <span id="int-sheets-display" class="mono font-semibold text-slate-900 text-main truncate block mt-0.5"></span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="btn-int-pull" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-800 surface-sub">
+                <i data-lucide="cloud-download" class="w-4 h-4 text-teal-500"></i>
+                <span>Importar Carga ERP (/carga)</span>
+              </button>
+              <button type="button" id="btn-int-sheets" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-emerald-500/40 bg-emerald-500/15 hover:bg-emerald-500/25 text-xs font-semibold text-emerald-400">
+                <i data-lucide="sheet" class="w-4 h-4"></i>
+                <span>Exportar Espelho CSV / Sheets</span>
+              </button>
+              <button type="button" id="btn-int-push" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Enviar Fechamento ao ERP</span>
+              </button>
+            </div>
+
+            <div class="border-t border-slate-800/40 pt-3">
+              <h3 class="text-xs font-bold text-slate-700 text-main uppercase tracking-wider mb-2">Histórico Auditável de Sincronizações</h3>
+              <div id="int-log-list" class="space-y-2 max-h-56 overflow-y-auto text-xs"></div>
+            </div>
+          </div>
+
+          <div class="bg-[#050811] text-slate-100 rounded-2xl p-5 flex flex-col justify-between space-y-3 border border-slate-800">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-bold text-white">Payload Oficial JSON (Cloud Run → ERP)</h3>
+                <p class="text-xs text-slate-400">Inclui acuracidade, sobras/faltas, curva ABC, FEFO e hash SOC 1</p>
+              </div>
+              <button type="button" id="btn-copy-json" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-cyan-300 border border-slate-700">
+                Copiar JSON
+              </button>
+            </div>
+            <pre id="int-json-preview" class="text-[11px] mono text-emerald-300 bg-[#03060D] p-3.5 rounded-xl overflow-auto max-h-80 border border-slate-800"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================================
+           TAB 4: AJUSTES & CONFIGURAÇÕES
+           ======================================================================= -->
+      <section id="view-ajustes" class="hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4 surface-card">
+            <div>
+              <h2 class="text-base font-bold text-slate-900 text-main">Empresa Cliente e Regras do Inventário</h2>
+              <p class="text-xs text-slate-500 text-muted">Personalize o cliente atendido, o modelo de operação (Crew vs. SaaS Self-Count) e as travas do coletor.</p>
+            </div>
+            <form id="form-settings" class="space-y-3 text-sm">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 text-main mb-1">Empresa Cliente (Loja/Rede)</label>
+                  <input type="text" id="cfg-client-name" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs input-themed" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 text-main mb-1">Código do Inventário</label>
+                  <input type="text" id="cfg-inv-code" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs mono input-themed" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 text-main mb-1">Tolerância Divergência (%)</label>
+                  <input type="number" id="cfg-tolerance" min="0" max="20" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs input-themed" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 text-main mb-1">Modelo de Serviço</label>
+                  <select id="cfg-service-mode" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs input-themed">
+                    <option value="Crew">Prestadora Terceirizada (Crew)</option>
+                    <option value="Self-Count">SaaS Self-Count (Equipe da Loja)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="space-y-2 pt-1 text-xs">
+                <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 surface-sub cursor-pointer">
+                  <span>Contagem Cega (ocultar saldo teórico ERP no coletor)</span>
+                  <input type="checkbox" id="cfg-blind" class="rounded text-teal-600" />
+                </label>
+                <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 surface-sub cursor-pointer">
+                  <span>Exigir trava física de QR Code da zona antes de bipar</span>
+                  <input type="checkbox" id="cfg-require-qr" class="rounded text-teal-600" />
+                </label>
+                <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 surface-sub cursor-pointer">
+                  <span>Exibir foto real da embalagem associada ao EAN-13</span>
+                  <input type="checkbox" id="cfg-visual-check" class="rounded text-teal-600" />
+                </label>
+                <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 surface-sub cursor-pointer">
+                  <span>Modo Escuro Global Nativo (Painel + Coletor)</span>
+                  <input type="checkbox" id="cfg-darkmode" class="rounded text-teal-600" />
+                </label>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 text-main mb-1">Endpoint Webhook ERP (Cloud Run)</label>
+                <input type="text" id="cfg-webhook" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs mono input-themed" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 text-main mb-1">ID / Nome da Planilha Google Sheets</label>
+                <input type="text" id="cfg-sheets" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs mono input-themed" />
+              </div>
+              <div class="flex items-center justify-between pt-2">
+                <button type="button" id="btn-reset-demo" class="px-3 py-2 rounded-xl border border-rose-500/40 text-rose-400 hover:bg-rose-500/10 text-xs font-semibold">
+                  Restaurar Dados Demo
+                </button>
+                <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold">
+                  Salvar Configurações
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="space-y-4">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 surface-card">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900 text-main">Cadastro de Operadores &amp; Credenciais (PIN)</h3>
+                <p class="text-xs text-slate-500 text-muted">Cada operador autentica sua sessão por PIN e aparece no Termômetro da Equipe.</p>
+              </div>
+              <form id="form-add-operator" class="flex flex-wrap gap-2 text-xs">
+                <input type="text" id="new-op-name" required placeholder="Nome (ex: Juliana S.)" class="flex-1 min-w-[120px] px-3 py-2 rounded-xl border border-slate-200 input-themed" />
+                <input type="text" id="new-op-pin" required placeholder="PIN (4 díg.)" class="w-28 px-3 py-2 rounded-xl border border-slate-200 mono input-themed" />
+                <select id="new-op-role" class="px-2.5 py-2 rounded-xl border border-slate-200 bg-white input-themed">
+                  <option value="Operador">Operador</option>
+                  <option value="Auditor">Auditor</option>
+                </select>
+                <button type="submit" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-semibold">Cadastrar</button>
+              </form>
+              <div id="cfg-operators-list" class="space-y-1.5 max-h-36 overflow-y-auto text-xs"></div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 surface-card">
+              <h3 class="text-sm font-bold text-slate-900 text-main">Adicionar Nova Zona / Corredor (QR Code)</h3>
+              <form id="form-add-zone" class="flex gap-2">
+                <input type="text" id="new-zone-id" required placeholder="ZN-05" class="w-24 px-3 py-2 rounded-xl border border-slate-200 text-xs mono input-themed" />
+                <input type="text" id="new-zone-name" required placeholder="Ex: Perfumaria / Higiene" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs input-themed" />
+                <button type="submit" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold">Criar</button>
+              </form>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 surface-card">
+              <h3 class="text-sm font-bold text-slate-900 text-main">Cadastrar Novo Produto no Catálogo</h3>
+              <form id="form-add-item" class="grid grid-cols-2 gap-2.5 text-xs">
+                <input type="text" id="new-item-sku" required placeholder="SKU (ex: HIG-501)" class="px-3 py-2 rounded-xl border border-slate-200 input-themed" />
+                <input type="text" id="new-item-ean" required placeholder="EAN-13 / UPC-A" class="px-3 py-2 rounded-xl border border-slate-200 mono input-themed" />
+                <input type="text" id="new-item-name" required placeholder="Nome do produto" class="col-span-2 px-3 py-2 rounded-xl border border-slate-200 input-themed" />
+                <select id="new-item-zone" class="px-3 py-2 rounded-xl border border-slate-200 bg-white input-themed"></select>
+                <select id="new-item-visual" class="px-3 py-2 rounded-xl border border-slate-200 bg-white input-themed">
+                  <option value="/modulos/girosync/produtos/beb_101_pet2l.webp">Foto: Garrafa PET</option>
+                  <option value="/modulos/girosync/produtos/beb_102_lata350.webp">Foto: Lata 350ml</option>
+                  <option value="/modulos/girosync/produtos/per_201_iogurte.webp">Foto: Pote Perecível</option>
+                  <option value="/modulos/girosync/produtos/dep_401_arroz5kg.webp">Foto: Fardo Master</option>
+                  <option value="/modulos/girosync/produtos/far_301_dipirona.webp">Foto: Caixa Farmácia</option>
+                </select>
+                <input type="number" id="new-item-erp" required min="0" value="20" placeholder="Saldo ERP" class="px-3 py-2 rounded-xl border border-slate-200 input-themed" />
+                <input type="date" id="new-item-expiry" class="px-3 py-2 rounded-xl border border-slate-200 input-themed" title="Validade FEFO (opcional)" />
+                <button type="submit" class="col-span-2 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-semibold">Adicionar ao Inventário</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================================
+           TAB 5: MANUAL COMPLETO DE USO COM IMAGENS DOS PRODUTOS
+           ======================================================================= -->
+      <section id="view-manual" class="hidden space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4 surface-card">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/40 pb-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-teal-500 mono">Guia Operacional Ilustrado • GiroSync v2.0</span>
+              <h2 class="text-xl font-extrabold text-slate-900 text-main mt-1">Manual Completo de Uso em Campo &amp; Supervisão</h2>
+              <p class="text-xs sm:text-sm text-slate-500 text-muted mt-1">Passo a passo homologado para supermercados, atacarejos, câmaras frias, depósitos e redes farmacêuticas.</p>
+            </div>
+            <a href="/projetos/girosync" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold">
+              Ver Página Pública &amp; Galeria
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+            <div class="p-4 rounded-xl border border-slate-200 surface-sub space-y-1.5">
+              <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-400 font-bold mono">PASSO 1</span>
+              <h3 class="font-bold text-sm text-main">Corte &amp; Carga ERP</h3>
+              <p class="text-muted">Importe o catálogo na aba <strong>3. Integração</strong>, fixe os QR Codes nas gôndolas e valide os 4 itens do <strong>Checklist Pré-Inventário</strong>.</p>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 surface-sub space-y-1.5">
+              <span class="px-2 py-0.5 rounded bg-teal-500/20 text-teal-400 font-bold mono">PASSO 2</span>
+              <h3 class="font-bold text-sm text-main">PIN + Trava QR Zona</h3>
+              <p class="text-muted">O operador faz login com seu <strong>PIN de 4 dígitos</strong> e lê o QR Code da zona (<code class="mono">ZN-01..04</code>). A contagem é <strong>100% cega</strong>.</p>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 surface-sub space-y-1.5">
+              <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 font-bold mono">PASSO 3</span>
+              <h3 class="font-bold text-sm text-main">Coleta AR, DUN-14 &amp; FEFO</h3>
+              <p class="text-muted">Confira a <strong>foto da embalagem</strong> a cada bip, use <strong>Multi-Scan AR</strong> na gôndola, bipe caixas <strong>DUN-14</strong> no depósito e ative <strong>OCR Validade</strong>.</p>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 surface-sub space-y-1.5">
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold mono">PASSO 4</span>
+              <h3 class="font-bold text-sm text-main">Auditoria &amp; Ata SOC 1</h3>
+              <p class="text-muted">Feche a zona, audite divergências e exceções na aba <strong>2. Supervisor</strong>, sincronize o Google Sheets e assine a <strong>Ata Digital</strong>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Catálogo Ilustrado de Produtos e Regras de Leitura -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4 surface-card">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 text-main">Guia Visual de Produtos Homologados (EAN-13, Caixa Master DUN-14 e Validade FEFO)</h3>
+            <p class="text-xs text-slate-500 text-muted mt-0.5">Como o Coletor Android exibe e processa automaticamente cada categoria física de produto durante a auditoria:</p>
+          </div>
+          <div id="manual-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: AUTENTICAÇÃO DE PIN DO OPERADOR -->
+  <div id="modal-pin" class="fixed inset-0 z-40 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xs w-full p-5 shadow-2xl space-y-4 surface-card border border-slate-700">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold text-slate-900 text-main">Confirmar PIN do Operador</h3>
+        <button type="button" id="btn-close-pin" class="p-1 rounded-lg text-slate-400 hover:text-slate-200">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="form-pin-verify" class="space-y-3 text-xs">
+        <input type="hidden" id="pin-target-op" />
+        <p id="pin-op-label" class="text-slate-500 text-muted"></p>
+        <input type="password" id="pin-input" maxlength="8" required placeholder="Digite o PIN (ex: 1042)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 mono text-center text-base tracking-widest input-themed" />
+        <p id="pin-demo-hint" class="text-[11px] text-teal-400 mono text-center"></p>
+        <div class="flex justify-end gap-2">
+          <button type="button" id="btn-cancel-pin" class="px-3 py-2 rounded-xl border border-slate-300 font-semibold surface-sub">Cancelar</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold">Autenticar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: RECONTAGEM / AUDITORIA -->
+  <div id="modal-audit" class="fixed inset-0 z-40 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4 surface-card border border-slate-700">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900 text-main">Auditar Divergência</h3>
+        <button type="button" id="btn-close-audit" class="p-1 rounded-lg text-slate-400 hover:text-slate-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="form-audit" class="space-y-3 text-sm">
+        <input type="hidden" id="audit-prod-id" />
+        <p id="audit-prod-name" class="text-xs font-semibold text-slate-600 text-muted"></p>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 text-main mb-1">Quantidade Física Recontada (2º Auditor)</label>
+          <input type="number" id="audit-qty" min="0" required class="w-full px-3 py-2 rounded-xl border border-slate-200 input-themed mono" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 text-main mb-1">Motivo Padronizado (Obrigatório)</label>
+          <select id="audit-reason" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white input-themed">
+            <option value="Recontagem confirmada">Recontagem física confirmada</option>
+            <option value="Avaria física / embalagem violada">Avaria física / embalagem violada</option>
+            <option value="Validade vencida (FEFO)">Validade vencida (PVPS/FEFO)</option>
+            <option value="Erro de registro no PDV">Erro de registro no PDV</option>
+            <option value="Suspeita de perda / furto">Suspeita de perda / furto</option>
+            <option value="Transferência pendente entre lojas">Transferência pendente entre lojas</option>
+          </select>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="btn-cancel-audit" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 surface-sub">Cancelar</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold">Homologar Auditoria</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MOTOR OPERACIONAL GIROSYNC v2.0 (OFFLINE-FIRST + DEBOUNCE + SHA-256 SOC 1)
+       ========================================================================= -->
+  <script>
+    const STORAGE_KEY = 'girosync_global_v2_prod';
+    const FX_RATES = { BRL: 1, USD: 0.18, EUR: 0.17 };
+    const DEBOUNCE_WINDOW_MS = 1200;
+
+    const I18N = {
+      pt: {
+        t1: '1. App Coletor', t2: '2. Supervisor', t3: '3. Integração', t4: '4. Ajustes & Config', t5: '5. Manual de Uso',
+        zLock: '1. Trava de Zona (QR)', kZones: 'Zonas Fechadas', kUnits: 'Contado / Faltam', kRec: 'Fila de Recontagem', kImp: 'Impacto Divergente'
+      },
+      en: {
+        t1: '1. Collector App', t2: '2. Supervisor', t3: '3. Integration', t4: '4. Settings', t5: '5. User Manual',
+        zLock: '1. Zone QR Lock', kZones: 'Closed Zones', kUnits: 'Counted / Left', kRec: 'Recount Queue', kImp: 'Variance Impact'
+      },
+      es: {
+        t1: '1. App Colector', t2: '2. Supervisor', t3: '3. Integración', t4: '4. Ajustes', t5: '5. Manual de Uso',
+        zLock: '1. Bloqueo QR Zona', kZones: 'Zonas Cerradas', kUnits: 'Contado / Faltan', kRec: 'Cola de Reconteo', kImp: 'Impacto Neto'
+      }
+    };
+
+    // Guardião Anti-Duplicado 1200ms (idêntico ao ScanDebounceGuard do Android)
+    const scanDebounceGuard = {
+      lastCode: '',
+      lastTime: 0,
+      shouldAccept(code) {
+        const now = Date.now();
+        if (code === this.lastCode && (now - this.lastTime) < DEBOUNCE_WINDOW_MS) {
+          return false;
+        }
+        this.lastCode = code;
+        this.lastTime = now;
+        return true;
+      }
+    };
+
+    // Hash determinístico SOC 1 (FNV-1a 64-bit / SHA-like hex sem Math.random)
+    function computeSoc1Hash(payload) {
+      let h1 = 0xdeadbeef ^ payload.length;
+      let h2 = 0x41c6ce57 ^ payload.length;
+      for (let i = 0; i < payload.length; i++) {
+        const ch = payload.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      const hex = (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
+      return 'soc1-' + hex.slice(0, 12);
+    }
+
+    function isoDaysFromNow(offsetDays) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function renderProductThumbHtml(item, sizeClass = 'w-14 h-14') {
+      const src = item.imageUrl || '/modulos/girosync/produtos/dep_401_arroz5kg.webp';
+      return `<img src="${src}" alt="${item.name}" loading="lazy" class="${sizeClass} rounded-xl object-cover bg-slate-900 border border-slate-700 shrink-0" />`;
+    }
+
+    function defaultState() {
+      return {
+        settings: {
+          clientName: 'Supermercado Central • Loja 01',
+          inventoryCode: 'INV-2026-001',
+          activeOperatorId: 'op1',
+          tolerancePct: 0,
+          serviceMode: 'Crew',
+          lang: 'pt',
+          currency: 'BRL',
+          blindCount: true,
+          requireQr: true,
+          visualCheck: true,
+          darkMode: true,
+          webhookUrl: 'https://girosync-api-dpcorp.a.run.app/api/v1/fechamento',
+          sheetsName: 'GiroSync_SupermercadoCentral_L01'
+        },
+        checklist: [
+          { id: 'chk1', label: 'PDV / Frente de loja com corte lógico registrado no ERP', done: true },
+          { id: 'chk2', label: 'Notas fiscais de doca/recebimento 100% processadas', done: true },
+          { id: 'chk3', label: 'Área de avarias e trocas isolada fisicamente da venda', done: true },
+          { id: 'chk4', label: 'Etiquetas físicas QR Code fixadas em todas as zonas', done: true }
+        ],
+        signoff: { locked: false, managerName: '', signedAt: '', closureHash: '' },
+        unknownItems: [],
+        operators: [
+          { id: 'op1', name: 'Carlos M.', pin: '1042', role: 'Operador', idleMins: 1, supportRequested: false, helpRequested: false, helpZone: '', helpTime: '' },
+          { id: 'op2', name: 'Fernanda R.', pin: '1088', role: 'Operador', idleMins: 6, supportRequested: false, helpRequested: false, helpZone: '', helpTime: '' },
+          { id: 'op3', name: 'Juliana S.', pin: '1095', role: 'Operador', idleMins: 14, supportRequested: false, helpRequested: false, helpZone: '', helpTime: '' },
+          { id: 'op4', name: 'Marcos T.', pin: '2001', role: 'Auditor', idleMins: 2, supportRequested: false, helpRequested: false, helpZone: '', helpTime: '' }
+        ],
+        zones: [
+          { id: 'ZN-01', name: 'Corredor Bebidas (Loja)', status: 'aberta' },
+          { id: 'ZN-02', name: 'Câmara Fria (Perecíveis)', status: 'aberta' },
+          { id: 'ZN-03', name: 'Farmácia / Controlados', status: 'aberta' },
+          { id: 'ZN-04', name: 'Depósito Central (Caixas DUN-14)', status: 'fechada' }
+        ],
+        catalog: [
+          { id: 'c1', zoneId: 'ZN-01', sku: 'BEB-101', ean: '7891000100103', dun14: '17891000100100', boxFactor: 12, name: 'Refrigerante Cola 2L', packInfo: 'PET 2L • Fardo DUN-14 (×12)', imageUrl: '/modulos/girosync/produtos/beb_101_pet2l.webp', cost: 6.50, erpQty: 48, countedQty: 0, lote: '', reason: '', audited: false, expiry: '' },
+          { id: 'c2', zoneId: 'ZN-01', sku: 'BEB-102', ean: '7891991010856', dun14: '17891991010853', boxFactor: 12, name: 'Bebida Puro Malte 350ml', packInfo: 'Lata Alumínio 350ml • Pack ×12', imageUrl: '/modulos/girosync/produtos/beb_102_lata350.webp', cost: 2.90, erpQty: 120, countedQty: 0, lote: '', reason: '', audited: false, expiry: '' },
+          { id: 'c3', zoneId: 'ZN-02', sku: 'PER-201', ean: '7891000315507', dun14: '', boxFactor: 1, name: 'Iogurte Natural 170g', packInfo: 'Pote Perecível • Câmara Fria', imageUrl: '/modulos/girosync/produtos/per_201_iogurte.webp', cost: 3.20, erpQty: 40, countedQty: 0, lote: 'L-220F', reason: '', audited: false, expiry: isoDaysFromNow(18) },
+          { id: 'c4', zoneId: 'ZN-02', sku: 'PER-202', ean: '7894900011517', dun14: '', boxFactor: 1, name: 'Queijo Mussarela 500g', packInfo: 'Peça Fatiada • Câmara Fria', imageUrl: '/modulos/girosync/produtos/per_202_queijo.webp', cost: 18.50, erpQty: 25, countedQty: 0, lote: 'L-109Q', reason: '', audited: false, expiry: isoDaysFromNow(9) },
+          { id: 'c5', zoneId: 'ZN-03', sku: 'FAR-301', ean: '7891024132104', dun14: '', boxFactor: 1, name: 'Analgésico 500mg (20 cp)', packInfo: 'Caixa Farmácia • OCR Lote/Val', imageUrl: '/modulos/girosync/produtos/far_301_dipirona.webp', cost: 7.40, erpQty: 60, countedQty: 0, lote: 'L-904A', reason: '', audited: false, expiry: isoDaysFromNow(44) },
+          { id: 'c6', zoneId: 'ZN-03', sku: 'FAR-302', ean: '7891150036819', dun14: '', boxFactor: 1, name: 'Antibiótico 500mg (Lote)', packInfo: 'Tarja Controlada • Lote Obrigatório', imageUrl: '/modulos/girosync/produtos/far_302_amoxicilina.webp', cost: 22.00, erpQty: 30, countedQty: 0, lote: 'L-RX77', reason: '', audited: false, expiry: isoDaysFromNow(135) },
+          { id: 'c7', zoneId: 'ZN-04', sku: 'DEP-401', ean: '7896005800017', dun14: '17896005800014', boxFactor: 10, name: 'Arroz Tipo 1 — Fardo 5kg', packInfo: 'Fardo Master DUN-14 (×10 un.)', imageUrl: '/modulos/girosync/produtos/dep_401_arroz5kg.webp', cost: 21.00, erpQty: 50, countedQty: 48, lote: '', reason: 'Recontagem pendente', audited: false, expiry: '' },
+          { id: 'c8', zoneId: 'ZN-04', sku: 'DEP-402', ean: '7896036090244', dun14: '17896036090241', boxFactor: 20, name: 'Óleo Vegetal 900ml (Cx)', packInfo: 'Caixa Master DUN-14 (×20 un.)', imageUrl: '/modulos/girosync/produtos/dep_402_oleo900ml.webp', cost: 5.40, erpQty: 80, countedQty: 80, lote: '', reason: '', audited: true, expiry: '' }
+        ],
+        events: [
+          { id: 'ev-init-1', hash: 'soc1-8f31c094a21b', time: '00:05:12', operatorId: 'op1', operatorName: 'Carlos M.', zoneId: 'ZN-04', code: '17896036090241', name: 'Óleo Vegetal 900ml (Cx)', qtyAdded: 80, note: '4 caixas DUN-14 (×20)', synced: true },
+          { id: 'ev-init-2', hash: 'soc1-4d92e711bc08', time: '00:07:40', operatorId: 'op2', operatorName: 'Fernanda R.', zoneId: 'ZN-04', code: '17896005800014', name: 'Arroz Tipo 1 — Fardo 5kg', qtyAdded: 40, note: '4 fardos DUN-14 (×10)', synced: true },
+          { id: 'ev-init-3', hash: 'soc1-91ab4402ef19', time: '00:09:05', operatorId: 'op2', operatorName: 'Fernanda R.', zoneId: 'ZN-04', code: '7896005800017', name: 'Arroz Tipo 1 — Fardo 5kg', qtyAdded: 8, note: 'Multi-Scan AR (Unidades)', synced: true }
+        ],
+        syncLogs: [
+          { time: '00:01', title: 'Carga ERP → Cloud Run (/api/v1/carga)', detail: '8 SKUs com fotos EAN, 4 zonas QR e 4 operadores PIN carregados no cache offline.' }
+        ]
+      };
+    }
+
+    let state = {
+      data: defaultState(),
+      activeTab: 'android',
+      lockedZoneId: 'ZN-01',
+      online: true,
+      sound: true,
+      ocrEnabled: false,
+      voiceEnabled: false,
+      supSearch: '',
+      supFilter: 'all'
+    };
+
+    let audioCtx = null;
+    let supChart = null;
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p && Array.isArray(p.catalog) && p.settings && Array.isArray(p.checklist)) {
+            state.data = p;
+          }
+        }
+      } catch (_) {}
+      const expInput = document.getElementById('pda-ocr-exp');
+      if (expInput && !expInput.value) expInput.value = isoDaysFromNow(24);
+    }
+
+    function saveData() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data)); } catch (_) {}
+      if (typeof window.__dpcorpGirosyncAutoCloud === 'function') {
+        window.__dpcorpGirosyncAutoCloud();
+      }
+    }
+
+    function getActiveOperator() {
+      const id = state.data.settings.activeOperatorId;
+      return state.data.operators.find(o => o.id === id) || state.data.operators[0] || { id: 'op1', name: 'Operador', pin: '1042', role: 'Operador' };
+    }
+
+    // Cálculo fiel de estoque (inclui itens com countedQty == 0 em zonas já fechadas!)
+    function computeInventoryMetrics() {
+      const zoneStatusMap = Object.fromEntries(state.data.zones.map(z => [z.id, z.status]));
+      const evaluatedSkus = state.data.catalog.filter(c => zoneStatusMap[c.zoneId] === 'fechada' || c.countedQty > 0);
+      const exactSkus = evaluatedSkus.filter(c => c.countedQty === c.erpQty).length;
+      const accuracy = evaluatedSkus.length ? Math.round((exactSkus / evaluatedSkus.length) * 100) : 100;
+
+      let surplus = 0;
+      let shortage = 0;
+      evaluatedSkus.forEach(c => {
+        const d = c.countedQty - c.erpQty;
+        if (d > 0) surplus += d;
+        else if (d < 0) shortage += Math.abs(d);
+      });
+
+      const tol = (Number(state.data.settings.tolerancePct) || 0) / 100;
+      const allRecounts = state.data.catalog.filter(c => {
+        if (zoneStatusMap[c.zoneId] !== 'fechada') return false;
+        const diffAbs = Math.abs(c.countedQty - c.erpQty);
+        return diffAbs > 0 && diffAbs >= c.erpQty * tol;
+      });
+      const impact = allRecounts.reduce((a, b) => a + (b.countedQty - b.erpQty) * b.cost, 0);
+
+      return { zoneStatusMap, evaluatedSkus, accuracy, surplus, shortage, allRecounts, impact };
+    }
+
+    function applyThemeAndLocale() {
+      const s = state.data.settings;
+      document.body.classList.toggle('dark-mode', Boolean(s.darkMode));
+      const chk = document.getElementById('cfg-darkmode');
+      if (chk) chk.checked = Boolean(s.darkMode);
+
+      const t = I18N[s.lang] || I18N.pt;
+      document.getElementById('hdr-client-badge').textContent = `${s.clientName} (${s.inventoryCode})`;
+      document.getElementById('pda-client-top').textContent = s.clientName;
+      document.getElementById('sup-client-title').textContent = s.clientName;
+
+      document.getElementById('tab-lbl-android').textContent = t.t1;
+      document.getElementById('tab-lbl-supervisor').textContent = t.t2;
+      document.getElementById('tab-lbl-integracao').textContent = t.t3;
+      document.getElementById('tab-lbl-ajustes').textContent = t.t4;
+      document.getElementById('tab-lbl-manual').textContent = t.t5;
+      document.getElementById('lbl-zone-lock').textContent = t.zLock;
+      document.getElementById('kpi-lbl-zones').textContent = t.kZones;
+      document.getElementById('kpi-lbl-units').textContent = t.kUnits;
+      document.getElementById('kpi-lbl-recount').textContent = t.kRec;
+      document.getElementById('kpi-lbl-impact').textContent = t.kImp;
+
+      document.getElementById('hdr-lang').value = s.lang || 'pt';
+      document.getElementById('hdr-currency').value = s.currency || 'BRL';
+
+      const helpCount = state.data.operators.filter(o => o.helpRequested).length;
+      const navHelp = document.getElementById('nav-help-badge');
+      navHelp.classList.toggle('hidden', helpCount === 0);
+      navHelp.textContent = helpCount;
+    }
+
+    function fmtMoney(brlAmount) {
+      const cur = state.data.settings.currency || 'BRL';
+      const val = (brlAmount || 0) * (FX_RATES[cur] || 1);
+      const loc = cur === 'USD' ? 'en-US' : cur === 'EUR' ? 'de-DE' : 'pt-BR';
+      return new Intl.NumberFormat(loc, { style: 'currency', currency: cur }).format(val);
+    }
+
+    function beep(freq = 1050, dur = 0.1) {
+      if (!state.sound) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.frequency.value = freq;
+        g.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.start();
+        o.stop(audioCtx.currentTime + dur + 0.02);
+      } catch (_) {}
+    }
+
+    function speakHandsFree(msg) {
+      if (!state.voiceEnabled || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(msg);
+        u.lang = state.data.settings.lang === 'en' ? 'en-US' : state.data.settings.lang === 'es' ? 'es-ES' : 'pt-BR';
+        u.rate = 1.1;
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
+    }
+
+    function toast(msg, type = 'info') {
+      const c = document.getElementById('toast-container');
+      const d = document.createElement('div');
+      const bg = type === 'success' ? 'bg-emerald-600' : type === 'error' ? 'bg-rose-600' : 'bg-slate-800 border border-slate-700';
+      d.className = `${bg} text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg pointer-events-auto`;
+      d.textContent = msg;
+      c.appendChild(d);
+      setTimeout(() => d.remove(), 2800);
+    }
+
+    function nowTime() {
+      return new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
+
+    function setPdaFeedback(color, title, subtitle, item = null) {
+      const box = document.getElementById('pda-feedback');
+      const styles = {
+        green: 'bg-emerald-950/85 border-emerald-500 text-emerald-100',
+        amber: 'bg-amber-950/85 border-amber-500 text-amber-100',
+        red:   'bg-rose-950/85 border-rose-500 text-rose-100'
+      };
+      box.className = `rounded-2xl p-3 border-2 transition-colors ${styles[color] || 'bg-[#080E1C] border-slate-800 text-slate-200'}`;
+      if (item && state.data.settings.visualCheck) {
+        const thumb = renderProductThumbHtml(item, 'w-16 h-16');
+        box.innerHTML = `
+          <div class="flex items-center gap-3">
+            ${thumb}
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-bold truncate">${title}</p>
+              <p class="text-[11px] opacity-90 truncate">${item.packInfo || item.sku} • <span class="mono">${item.ean}</span></p>
+              <p class="text-[11px] opacity-95 mt-0.5 font-semibold text-cyan-300">${subtitle}</p>
+            </div>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `<p class="text-xs font-bold">${title}</p><p class="text-[11px] opacity-90 mt-0.5">${subtitle}</p>`;
+      }
+    }
+
+    function handleScan(rawCode, customNote = '', bypassDebounce = false) {
+      if (state.data.signoff.locked) {
+        beep(260, 0.22);
+        setPdaFeedback('red', 'Inventário Encerrado e Assinado!', 'Edições bloqueadas pela Ata Digital SOC 1.');
+        return;
+      }
+      const code = String(rawCode || '').trim().toUpperCase();
+      if (!code) return;
+
+      // QR Code de Zona direto no leitor
+      const directZone = state.data.zones.find(z => z.id.toUpperCase() === code || `ZONA-${z.id.toUpperCase()}` === code);
+      if (directZone) {
+        state.lockedZoneId = directZone.id;
+        document.getElementById('pda-zone-select').value = directZone.id;
+        beep(980, 0.09);
+        setPdaFeedback('green', `Zona ${directZone.id} Travada via QR`, directZone.name);
+        renderAll();
+        return;
+      }
+
+      if (state.data.settings.requireQr && !state.lockedZoneId) {
+        beep(260, 0.22);
+        setPdaFeedback('red', 'Trava de Zona Pendente!', 'Leia ou selecione o QR Code da zona antes de bipar produtos.');
+        return;
+      }
+
+      if (!bypassDebounce && !scanDebounceGuard.shouldAccept(code)) {
+        beep(420, 0.16);
+        setPdaFeedback('amber', 'Debounce Anti-Duplicado (1200ms)', `Leitura repetida de ${code} bloqueada para evitar bip duplo acidental.`);
+        return;
+      }
+
+      const op = getActiveOperator();
+      op.idleMins = 0;
+      op.supportRequested = false;
+
+      const item = state.data.catalog.find(p =>
+        p.ean.toUpperCase() === code ||
+        p.sku.toUpperCase() === code ||
+        (p.dun14 && p.dun14.toUpperCase() === code)
+      );
+
+      if (!item) {
+        beep(260, 0.25);
+        const existing = state.data.unknownItems.find(u => u.code === code);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          state.data.unknownItems.unshift({
+            id: 'unk-' + Date.now(),
+            code,
+            zoneId: state.lockedZoneId || 'ZN-01',
+            operatorName: op.name,
+            qty: 1,
+            time: nowTime()
+          });
+        }
+        setPdaFeedback('red', 'Código Não Cadastrado → Fila de Exceções', `Código ${code} enviado automaticamente para homologação do Supervisor.`);
+        speakHandsFree('Item não cadastrado, enviado para fila de exceções');
+        saveData();
+        renderAll();
+        return;
+      }
+
+      const isBox = Boolean(item.dun14 && item.dun14.toUpperCase() === code);
+      const qtyAdd = isBox ? item.boxFactor : 1;
+      item.countedQty += qtyAdd;
+
+      const noteParts = [];
+      if (customNote) noteParts.push(customNote);
+      if (isBox) noteParts.push(`Caixa DUN-14 (×${item.boxFactor} = +${qtyAdd} un.)`);
+
+      if (state.ocrEnabled) {
+        const ocrLot = (document.getElementById('pda-ocr-lot').value || '').trim();
+        const ocrExp = (document.getElementById('pda-ocr-exp').value || '').trim();
+        if (ocrLot) item.lote = ocrLot;
+        if (ocrExp) item.expiry = ocrExp;
+        noteParts.push(`OCR Lote:${item.lote || '-'} Val:${item.expiry || '-'}`);
+      }
+      if (state.voiceEnabled) noteParts.push('Mãos Livres Voz');
+
+      const eventId = `ev-${Date.now()}-${item.sku}`;
+      const ts = nowTime();
+      const digest = computeSoc1Hash(`${eventId}:${state.data.settings.inventoryCode}:${state.lockedZoneId || item.zoneId}:${op.id}:${code}:${qtyAdd}`);
+
+      state.data.events.unshift({
+        id: eventId,
+        hash: digest,
+        time: ts,
+        operatorId: op.id,
+        operatorName: op.name,
+        zoneId: state.lockedZoneId || item.zoneId,
+        code,
+        name: item.name,
+        qtyAdded: qtyAdd,
+        note: noteParts.join(' • ') || 'Contagem unitária ML Kit',
+        synced: state.online
+      });
+      if (state.data.events.length > 50) state.data.events.pop();
+
+      const erpHint = state.data.settings.blindCount ? 'Contagem Cega' : `Saldo ERP: ${item.erpQty}`;
+      if (isBox || state.ocrEnabled || customNote) {
+        beep(840, 0.14);
+        setPdaFeedback('amber', `${item.name} (+${qtyAdd} un.)`, `Acumulado: ${item.countedQty} un. (${erpHint}) • ${op.name}`, item);
+      } else {
+        beep(1080, 0.09);
+        setPdaFeedback('green', `${item.name} (+${qtyAdd} un.)`, `Acumulado: ${item.countedQty} un. (${erpHint}) • ${op.name}`, item);
+      }
+      speakHandsFree(`${item.name}, mais ${qtyAdd} unidades`);
+
+      saveData();
+      renderAll();
+    }
+
+    function runMultiScanBatch() {
+      if (state.data.signoff.locked) {
+        toast('Inventário já encerrado e assinado.', 'error');
+        return;
+      }
+      if (state.data.settings.requireQr && !state.lockedZoneId) {
+        beep(260, 0.22);
+        setPdaFeedback('red', 'Zona não travada!', 'Trave o QR da zona antes de disparar o Multi-Scan AR.');
+        return;
+      }
+      const pool = state.lockedZoneId
+        ? state.data.catalog.filter(c => c.zoneId === state.lockedZoneId)
+        : state.data.catalog.slice(0, 3);
+      if (!pool.length) return;
+
+      const op = getActiveOperator();
+      op.idleMins = 0;
+      op.supportRequested = false;
+
+      let totalBatch = 0;
+      const arCardsHtml = [];
+      const badges = [];
+
+      pool.forEach((item, idx) => {
+        const add = Math.max(4, Math.round(item.erpQty / 2));
+        item.countedQty += add;
+        totalBatch += add;
+        const eventId = `ev-ar-${Date.now()}-${idx}`;
+        const digest = computeSoc1Hash(`${eventId}:${op.id}:${item.ean}:${add}`);
+
+        arCardsHtml.push(`
+          <div class="flex items-center gap-2 p-1.5 rounded-xl bg-emerald-950/70 border border-emerald-400/70 text-[10px]">
+            ${renderProductThumbHtml(item, 'w-8 h-8')}
+            <div class="min-w-0">
+              <p class="font-bold text-emerald-200 truncate">${item.sku} <span class="text-cyan-300">+${add}</span></p>
+              <p class="text-slate-300 truncate">${item.name}</p>
+            </div>
+          </div>
+        `);
+        badges.push(`<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-200 text-[10px] font-semibold mono">${item.sku} +${add}</span>`);
+
+        state.data.events.unshift({
+          id: eventId,
+          hash: digest,
+          time: nowTime(),
+          operatorId: op.id,
+          operatorName: op.name,
+          zoneId: state.lockedZoneId || item.zoneId,
+          code: item.ean,
+          name: item.name,
+          qtyAdded: add,
+          note: 'Multi-Scan AR (Prateleira em Lote)',
+          synced: state.online
+        });
+      });
+
+      if (state.data.events.length > 50) state.data.events.length = 50;
+      beep(1180, 0.14);
+
+      const vf = document.getElementById('pda-ar-viewfinder');
+      document.getElementById('pda-ar-boxes').innerHTML = arCardsHtml.join('');
+      vf.classList.remove('hidden');
+
+      const box = document.getElementById('pda-feedback');
+      box.className = 'rounded-2xl p-3 border-2 transition-colors bg-teal-950/90 border-cyan-400 text-teal-100';
+      box.innerHTML = `
+        <p class="text-xs font-bold">Multi-Scan AR (${op.name}): ${pool.length} SKUs lidos simultaneamente (+${totalBatch} un.)</p>
+        <div class="flex flex-wrap gap-1 mt-1.5">${badges.join('')}</div>
+      `;
+      saveData();
+      renderAll();
+      toast(`Multi-Scan AR capturou +${totalBatch} unidades na zona ${state.lockedZoneId}!`, 'success');
+    }
+
+    function renderSelects() {
+      const zSel = document.getElementById('pda-zone-select');
+      zSel.innerHTML = '<option value="">Selecionar ou bipar QR...</option>' +
+        state.data.zones.map(z => `<option value="${z.id}">${z.id} • ${z.name}</option>`).join('');
+      zSel.value = state.lockedZoneId || '';
+
+      const opSel = document.getElementById('pda-operator-select');
+      opSel.innerHTML = state.data.operators.map(o => `<option value="${o.id}">${o.name} (${o.role})</option>`).join('');
+      opSel.value = state.data.settings.activeOperatorId;
+
+      const itemZSel = document.getElementById('new-item-zone');
+      if (itemZSel) {
+        itemZSel.innerHTML = state.data.zones.map(z => `<option value="${z.id}">${z.id} • ${z.name}</option>`).join('');
+      }
+    }
+
+    function renderAndroidTab() {
+      const op = getActiveOperator();
+      const helpBtn = document.getElementById('btn-pda-help');
+      const helpLbl = document.getElementById('pda-help-label');
+      if (op.helpRequested) {
+        helpBtn.className = 'w-full px-3 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition-colors';
+        helpLbl.textContent = 'Ajuda Solicitada! (Clique p/ cancelar)';
+      } else {
+        helpBtn.className = 'w-full px-3 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition-colors';
+        helpLbl.textContent = 'Pedir Ajuda ao Supervisor';
+      }
+
+      document.getElementById('pda-mode-pill').textContent = state.data.settings.serviceMode || 'Crew';
+      const pendingOffline = state.data.events.filter(e => !e.synced).length;
+      document.getElementById('pda-offline-pill').classList.toggle('hidden', state.online);
+      document.getElementById('pda-online-pill').classList.toggle('hidden', !state.online);
+      document.getElementById('pda-queue-count').textContent = pendingOffline;
+
+      const badge = document.getElementById('zone-status-badge');
+      badge.textContent = state.lockedZoneId ? `Travada: ${state.lockedZoneId}` : 'Destravada';
+      badge.className = `text-[11px] px-2 py-0.5 rounded-md font-semibold mono ${state.lockedZoneId ? 'bg-teal-500/20 text-teal-300 border border-teal-500/40' : 'bg-amber-500/20 text-amber-300'}`;
+
+      const zoneEvents = state.data.events.filter(e => !state.lockedZoneId || e.zoneId === state.lockedZoneId);
+      document.getElementById('pda-zone-bips').textContent = zoneEvents.reduce((a, b) => a + b.qtyAdded, 0);
+
+      const targetItems = state.lockedZoneId
+        ? state.data.catalog.filter(c => c.zoneId === state.lockedZoneId)
+        : state.data.catalog.slice(0, 4);
+
+      const quickWrap = document.getElementById('pda-quick-btns');
+      quickWrap.innerHTML = targetItems.map(it => `
+        <button type="button" data-qcode="${it.ean}" class="flex items-center gap-2 px-2 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-left text-[11px] text-slate-200 truncate">
+          ${renderProductThumbHtml(it, 'w-7 h-7')}
+          <span class="truncate"><strong class="text-cyan-400 mono">${it.sku}</strong> ${it.name.split(' ').slice(0, 2).join(' ')}</span>
+        </button>
+      `).join('') + (targetItems[0] && targetItems[0].dun14 ? `
+        <button type="button" data-qcode="${targetItems[0].dun14}" class="col-span-2 px-2.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-[11px] text-amber-300 font-semibold mono">
+          Bipar Caixa Master DUN-14 (${targetItems[0].name} ×${targetItems[0].boxFactor} un.)
+        </button>
+      ` : '');
+
+      // Strip visual completa de 8 SKUs à direita
+      const stripEl = document.getElementById('pda-visual-catalog-strip');
+      stripEl.innerHTML = state.data.catalog.slice(0, 8).map(it => `
+        <button type="button" data-strip-ean="${it.ean}" data-strip-zone="${it.zoneId}" class="group text-left p-2 rounded-xl border border-slate-200 surface-sub hover:border-cyan-400 transition flex flex-col gap-1.5">
+          <div class="relative w-full aspect-square rounded-lg overflow-hidden bg-slate-950">
+            <img src="${it.imageUrl || '/modulos/girosync/produtos/dep_401_arroz5kg.webp'}" alt="${it.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+            <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-slate-950/85 text-cyan-300 text-[9px] font-bold mono">${it.zoneId}</span>
+            ${it.boxFactor > 1 ? `<span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-amber-500 text-slate-950 text-[9px] font-extrabold mono">DUN ×${it.boxFactor}</span>` : ''}
+          </div>
+          <div>
+            <p class="text-[11px] font-bold text-main truncate">${it.name}</p>
+            <p class="text-[10px] text-muted mono truncate">${it.ean}</p>
+          </div>
+        </button>
+      `).join('');
+
+      const evList = document.getElementById('pda-events-list');
+      evList.innerHTML = state.data.events.map(ev => `
+        <div class="flex items-center justify-between p-2.5 rounded-xl border ${ev.synced ? 'border-slate-200 bg-slate-50 surface-sub' : 'border-amber-500/50 bg-amber-950/30 text-amber-200'} text-xs">
+          <div class="min-w-0 pr-2">
+            <p class="font-semibold text-slate-900 text-main truncate">${ev.name} <span class="text-teal-400 font-bold mono">+${ev.qtyAdded}</span> <span class="text-[10px] text-muted">(${ev.note})</span></p>
+            <p class="text-[11px] text-slate-500 text-muted">${ev.time} • <strong>${ev.operatorName || 'Operador'}</strong> • ${ev.zoneId} • <span class="mono text-cyan-400">${ev.hash}</span></p>
+          </div>
+          <span class="px-2 py-0.5 rounded-md text-[10px] font-bold shrink-0 mono ${ev.synced ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/25 text-amber-300'}">
+            ${ev.synced ? 'Firestore OK' : 'Fila Offline'}
+          </span>
+        </div>
+      `).join('');
+    }
+
+    function renderSupervisorTab() {
+      const sOff = state.data.signoff;
+      const lockedBanner = document.getElementById('sup-locked-banner');
+      lockedBanner.classList.toggle('hidden', !sOff.locked);
+      if (sOff.locked) {
+        document.getElementById('sup-locked-text').textContent =
+          `Inventário encerrado e assinado por ${sOff.managerName} às ${sOff.signedAt} • Hash ${sOff.closureHash || 'SOC 1'}.`;
+      }
+
+      const doneZones = state.data.zones.filter(z => z.status === 'fechada').length;
+      const totalErp = state.data.catalog.reduce((a, b) => a + b.erpQty, 0);
+      const totalCounted = state.data.catalog.reduce((a, b) => a + b.countedQty, 0);
+      const remaining = Math.max(0, totalErp - totalCounted);
+      const pct = totalErp > 0 ? Math.min(100, Math.round((totalCounted / totalErp) * 100)) : 0;
+
+      const { accuracy, surplus, shortage, allRecounts, impact } = computeInventoryMetrics();
+
+      document.getElementById('sup-accuracy').textContent = `${accuracy}%`;
+      document.getElementById('sup-progress-detail').textContent = `${totalCounted} de ${totalErp} unidades contadas (restam ${remaining} un. frente ao saldo ERP)`;
+      document.getElementById('sup-surplus').textContent = `+${surplus}`;
+      document.getElementById('sup-shortage').textContent = `-${shortage}`;
+      document.getElementById('sup-pct-badge').textContent = `${pct}%`;
+      document.getElementById('sup-progress-bar').style.width = `${pct}%`;
+
+      document.getElementById('sup-zones-done').textContent = `${doneZones} / ${state.data.zones.length}`;
+      document.getElementById('sup-total-units').textContent = `${totalCounted} / ${remaining}`;
+      document.getElementById('sup-recount-count').textContent = allRecounts.filter(r => !r.audited).length;
+
+      const impEl = document.getElementById('sup-impact');
+      impEl.textContent = fmtMoney(impact);
+      impEl.className = `text-xl font-bold mt-1 mono ${impact < 0 ? 'text-rose-500' : impact > 0 ? 'text-emerald-500' : 'text-slate-900 text-main'}`;
+
+      // Termômetro da Equipe & Chamados de Ajuda
+      const opMetrics = state.data.operators.map(o => {
+        const evs = state.data.events.filter(e => e.operatorId === o.id);
+        const units = evs.reduce((a, b) => a + b.qtyAdded, 0);
+        const pace = Math.round(units * 2.4);
+        const idle = Number(o.idleMins || 0);
+        const lastZone = o.helpZone || (evs[0] ? evs[0].zoneId : 'Sem zona');
+        let status = 'ok';
+        let reasonText = 'Produtividade dentro da meta';
+        if (o.helpRequested) {
+          status = 'help';
+          reasonText = `PEDIU AJUDA às ${o.helpTime || 'agora'} na zona ${lastZone}`;
+        } else if (idle >= 10 || (units === 0 && o.role === 'Operador')) {
+          status = 'idle';
+          reasonText = `Ocioso há ${idle} min (verificar coletor/setor)`;
+        } else if (pace > 0 && pace < 50 && o.role === 'Operador') {
+          status = 'slow';
+          reasonText = `Ritmo lento (${pace}/h) — apoiar conferência`;
+        }
+        return { ...o, bips: evs.length, units, pace, idle, lastZone, status, reasonText };
+      }).sort((a, b) => (a.status === 'help' ? -1 : b.status === 'help' ? 1 : 0));
+
+      const helpCnt = opMetrics.filter(x => x.status === 'help').length;
+      const helpBadge = document.getElementById('thermo-help-cnt');
+      helpBadge.classList.toggle('hidden', helpCnt === 0);
+      helpBadge.textContent = `${helpCnt} Ajuda!`;
+
+      document.getElementById('thermo-ok-cnt').textContent = `${opMetrics.filter(x => x.status === 'ok').length} OK`;
+      document.getElementById('thermo-slow-cnt').textContent = `${opMetrics.filter(x => x.status === 'slow').length} Atenção`;
+      document.getElementById('thermo-idle-cnt').textContent = `${opMetrics.filter(x => x.status === 'idle').length} Ocioso`;
+
+      document.getElementById('sup-operators-list').innerHTML = opMetrics.map(o => {
+        const styleMap = {
+          help: 'border-rose-500 bg-rose-950/40 ring-2 ring-rose-500/40',
+          ok:   'border-emerald-500/30 bg-emerald-500/10',
+          slow: 'border-amber-500/40 bg-amber-500/10',
+          idle: 'border-rose-500/30 bg-rose-500/10'
+        };
+        const dotMap = { help: 'bg-rose-500 animate-ping', ok: 'bg-emerald-400', slow: 'bg-amber-400', idle: 'bg-rose-400' };
+        let actionBtn = `<span class="text-xs font-bold text-emerald-400 mono">${o.units} un. • ~${o.pace}/h</span>`;
+        if (o.status === 'help') {
+          actionBtn = `<button type="button" data-resolve-help="${o.id}" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold">Atender Chamado</button>`;
+        } else if (o.status !== 'ok') {
+          actionBtn = o.supportRequested
+            ? `<span class="px-2.5 py-1 rounded-lg bg-slate-800 text-cyan-300 text-[11px] font-semibold">Suporte em Rota</span>`
+            : `<button type="button" data-support-op="${o.id}" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-[11px] font-semibold">Acionar Suporte</button>`;
+        }
+
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl border ${styleMap[o.status]} text-xs">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full ${dotMap[o.status]} shrink-0"></span>
+              <div class="min-w-0">
+                <p class="font-bold text-main truncate">${o.name} <span class="font-normal text-muted">(${o.role} • ${o.lastZone})</span></p>
+                <p class="text-[11px] ${o.status === 'help' ? 'text-rose-400 font-bold' : 'text-muted'}">${o.reasonText} • ${o.units} un.</p>
+              </div>
+            </div>
+            <div class="shrink-0">${actionBtn}</div>
+          </div>
+        `;
+      }).join('');
+
+      // Fila Automática de Recontagem com miniatura da embalagem
+      const q = state.supSearch.trim().toLowerCase();
+      const filtered = allRecounts.filter(r => {
+        if (q && !r.name.toLowerCase().includes(q) && !r.sku.toLowerCase().includes(q)) return false;
+        if (state.supFilter === 'pending' && r.audited) return false;
+        if (state.supFilter === 'audited' && !r.audited) return false;
+        return true;
+      });
+
+      const tbody = document.getElementById('sup-recount-tbody');
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-xs text-slate-500 text-muted">Nenhuma divergência pendente para este filtro.</td></tr>';
+      } else {
+        tbody.innerHTML = filtered.map(r => {
+          const diff = r.countedQty - r.erpQty;
+          return `
+            <tr>
+              <td class="py-2.5 pr-3">
+                <div class="flex items-center gap-2.5">
+                  ${renderProductThumbHtml(r, 'w-9 h-9')}
+                  <div>
+                    <div class="font-semibold text-slate-900 text-main text-xs">${r.name}</div>
+                    <div class="text-[11px] text-slate-500 text-muted mono">${r.zoneId} • ${r.sku} • ${r.reason || 'Aguardando 2º auditor'}</div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-2.5 pr-3 text-right text-xs text-slate-600 text-muted mono">${r.erpQty}</td>
+              <td class="py-2.5 pr-3 text-right text-xs font-bold text-slate-900 text-main mono">${r.countedQty}</td>
+              <td class="py-2.5 pr-3 text-right text-xs font-bold mono ${diff < 0 ? 'text-rose-500' : 'text-sky-400'}">${diff > 0 ? '+' + diff : diff}</td>
+              <td class="py-2.5 text-right no-print">
+                <button type="button" data-audit="${r.id}" class="px-2.5 py-1 rounded-lg text-xs font-semibold ${r.audited ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 hover:bg-amber-500/30 text-amber-300'}">
+                  ${r.audited ? 'Homologado' : 'Recontar'}
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // Fila de Exceções
+      document.getElementById('sup-unknown-badge').textContent = state.data.unknownItems.length;
+      const unkEl = document.getElementById('sup-unknown-list');
+      if (!state.data.unknownItems.length) {
+        unkEl.innerHTML = '<p class="text-slate-400 text-muted">Nenhum código não cadastrado pendente na fila.</p>';
+      } else {
+        unkEl.innerHTML = state.data.unknownItems.map(u => `
+          <div class="flex items-center justify-between p-2.5 rounded-xl border border-rose-500/40 bg-rose-500/10">
+            <div>
+              <span class="mono font-bold text-rose-400">${u.code}</span>
+              <span class="text-muted ml-1">• ${u.qty} un. • ${u.zoneId} • ${u.operatorName}</span>
+            </div>
+            <button type="button" data-resolve-unk="${u.id}" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-semibold">
+              Regularizar
+            </button>
+          </div>
+        `).join('');
+      }
+
+      // Checklist Pré-Inventário
+      const chkDone = state.data.checklist.filter(c => c.done).length;
+      const chkBadge = document.getElementById('sup-chk-status');
+      chkBadge.textContent = chkDone === state.data.checklist.length ? 'Liberado (4/4)' : `${chkDone}/${state.data.checklist.length}`;
+      chkBadge.className = `px-2 py-0.5 rounded-md text-[11px] font-bold mono ${chkDone === state.data.checklist.length ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-400'}`;
+      document.getElementById('sup-checklist').innerHTML = state.data.checklist.map(c => `
+        <label class="flex items-center gap-2.5 p-2 rounded-xl border border-slate-200 bg-slate-50 surface-sub cursor-pointer">
+          <input type="checkbox" data-chk-id="${c.id}" ${c.done ? 'checked' : ''} class="rounded text-teal-600" />
+          <span class="${c.done ? 'line-through text-slate-400' : 'text-slate-800 text-main'}">${c.label}</span>
+        </label>
+      `).join('');
+
+      // Monitor Global de Validade FEFO (data real dinâmica!)
+      const todayMidnight = new Date();
+      todayMidnight.setHours(0, 0, 0, 0);
+      const expItems = state.data.catalog.filter(c => c.expiry).sort((a, b) => a.expiry.localeCompare(b.expiry));
+      document.getElementById('sup-fefo-list').innerHTML = expItems.map(it => {
+        const daysLeft = Math.ceil((new Date(it.expiry + 'T00:00:00') - todayMidnight) / 86400000);
+        const badge = daysLeft <= 30
+          ? `<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 border border-rose-500/30 font-bold text-[10px] mono">Crítico (${daysLeft}d)</span>`
+          : daysLeft <= 60
+          ? `<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold text-[10px] mono">Atenção (${daysLeft}d)</span>`
+          : `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-bold text-[10px] mono">Seguro (${daysLeft}d)</span>`;
+        return `
+          <div class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs surface-sub">
+            <div class="flex items-center gap-2 min-w-0">
+              ${renderProductThumbHtml(it, 'w-8 h-8')}
+              <div class="min-w-0">
+                <p class="font-semibold text-slate-900 text-main truncate">${it.name}</p>
+                <p class="text-[11px] text-slate-500 text-muted mono">Val: ${it.expiry}${it.lote ? ` • Lote ${it.lote}` : ''}</p>
+              </div>
+            </div>
+            ${badge}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('sup-zones-list').innerHTML = state.data.zones.map(z => `
+        <div class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs surface-sub">
+          <div>
+            <span class="font-bold text-slate-900 text-main mono">${z.id}</span>
+            <span class="text-slate-600 text-muted ml-1">${z.name}</span>
+          </div>
+          <span class="px-2 py-0.5 rounded-md font-semibold text-[11px] ${z.status === 'fechada' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-sky-500/20 text-sky-400'}">
+            ${z.status === 'fechada' ? 'Fechada / Auditável' : 'Em Coleta'}
+          </span>
+        </div>
+      `).join('');
+
+      if (state.activeTab === 'supervisor') renderSupChart();
+    }
+
+    function renderSupChart() {
+      const labels = state.data.zones.map(z => z.id);
+      const erpData = state.data.zones.map(z => state.data.catalog.filter(c => c.zoneId === z.id).reduce((a, b) => a + b.erpQty, 0));
+      const physData = state.data.zones.map(z => state.data.catalog.filter(c => c.zoneId === z.id).reduce((a, b) => a + b.countedQty, 0));
+      const ctx = document.getElementById('sup-chart').getContext('2d');
+      if (supChart) supChart.destroy();
+      supChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: 'Saldo ERP', data: erpData, backgroundColor: '#64748b', borderRadius: 6 },
+            { label: 'Contado GiroSync', data: physData, backgroundColor: '#14b8a6', borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { ticks: { color: '#94a3b8' }, grid: { display: false } },
+            y: { beginAtZero: true, ticks: { precision: 0, color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.12)' } }
+          },
+          plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8' } } }
+        }
+      });
+    }
+
+    function renderIntegracaoTab() {
+      document.getElementById('int-webhook-display').textContent = state.data.settings.webhookUrl;
+      document.getElementById('int-sheets-display').textContent = state.data.settings.sheetsName;
+
+      const { accuracy, surplus, shortage, impact } = computeInventoryMetrics();
+
+      const payload = {
+        sistema: 'GiroSync-Global-CloudRun-v2',
+        namespace: 'br.com.dpcorp.girosync',
+        empresa_cliente: state.data.settings.clientName,
+        codigo_inventario: state.data.settings.inventoryCode,
+        moeda: state.data.settings.currency,
+        acuracidade_pct: accuracy,
+        sobras_unidades: surplus,
+        faltas_unidades: shortage,
+        impacto_financeiro_liquido: Number(impact.toFixed(2)),
+        aceite_fechamento_soc1: state.data.signoff,
+        checklist_corte: state.data.checklist,
+        excecoes_pendentes: state.data.unknownItems.length,
+        gerado_em: new Date().toISOString(),
+        itens: state.data.catalog.map(c => ({
+          zona: c.zoneId,
+          sku: c.sku,
+          ean13: c.ean,
+          dun14: c.dun14 || null,
+          fator_caixa: c.boxFactor,
+          lote_ocr: c.lote || null,
+          validade_fefo: c.expiry || null,
+          saldo_erp: c.erpQty,
+          contado_fisico: c.countedQty,
+          divergencia: c.countedQty - c.erpQty,
+          motivo: c.reason || null,
+          auditado: c.audited
+        }))
+      };
+      document.getElementById('int-json-preview').textContent = JSON.stringify(payload, null, 2);
+      document.getElementById('int-log-list').innerHTML = state.data.syncLogs.map(l => `
+        <div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 surface-sub">
+          <div class="flex justify-between font-semibold text-slate-900 text-main"><span>${l.title}</span><span class="text-slate-400 font-normal mono">${l.time}</span></div>
+          <p class="text-slate-600 text-muted mt-0.5">${l.detail}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderSettingsTab() {
+      const s = state.data.settings;
+      document.getElementById('cfg-client-name').value = s.clientName;
+      document.getElementById('cfg-inv-code').value = s.inventoryCode;
+      document.getElementById('cfg-tolerance').value = s.tolerancePct;
+      document.getElementById('cfg-service-mode').value = s.serviceMode || 'Crew';
+      document.getElementById('cfg-blind').checked = s.blindCount;
+      document.getElementById('cfg-require-qr').checked = s.requireQr;
+      document.getElementById('cfg-visual-check').checked = s.visualCheck;
+      document.getElementById('cfg-darkmode').checked = s.darkMode;
+      document.getElementById('cfg-webhook').value = s.webhookUrl;
+      document.getElementById('cfg-sheets').value = s.sheetsName;
+
+      document.getElementById('cfg-operators-list').innerHTML = state.data.operators.map(o => `
+        <div class="flex items-center justify-between p-2 rounded-xl border border-slate-200 bg-slate-50 surface-sub">
+          <span><strong>${o.name}</strong> • PIN <span class="mono text-cyan-400">${o.pin}</span> • ${o.role}</span>
+          <button type="button" data-del-op="${o.id}" class="text-rose-500 hover:underline font-semibold">Remover</button>
+        </div>
+      `).join('');
+    }
+
+    function renderManualTab() {
+      const grid = document.getElementById('manual-products-grid');
+      if (!grid) return;
+      grid.innerHTML = state.data.catalog.slice(0, 8).map(it => `
+        <div class="rounded-2xl border border-slate-200 surface-sub overflow-hidden flex flex-col">
+          <img src="${it.imageUrl || '/modulos/girosync/produtos/dep_401_arroz5kg.webp'}" alt="${it.name}" class="w-full aspect-square object-cover bg-slate-950" />
+          <div class="p-3.5 space-y-1.5 text-xs flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="px-2 py-0.5 rounded bg-teal-500/20 text-teal-400 font-bold mono text-[10px]">${it.zoneId} • ${it.sku}</span>
+                ${it.boxFactor > 1 ? `<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold mono text-[10px]">DUN-14 ×${it.boxFactor}</span>` : `<span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold mono text-[10px]">FEFO/OCR</span>`}
+              </div>
+              <h4 class="font-bold text-main text-sm mt-1.5">${it.name}</h4>
+              <p class="text-muted text-[11px]">${it.packInfo}</p>
+            </div>
+            <div class="pt-2 border-t border-slate-700/40 text-[11px] mono text-muted">
+              <div>EAN-13: <strong class="text-main">${it.ean}</strong></div>
+              ${it.dun14 ? `<div>DUN-14: <strong class="text-amber-300">${it.dun14}</strong></div>` : `<div>Validade: <strong class="text-emerald-400">${it.expiry || 'Por Lote OCR'}</strong></div>`}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      applyThemeAndLocale();
+      renderSelects();
+      renderAndroidTab();
+      renderSupervisorTab();
+      renderIntegracaoTab();
+      renderSettingsTab();
+      renderManualTab();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ['android', 'supervisor', 'integracao', 'ajustes', 'manual'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const active = b.dataset.tab === tab;
+        b.classList.toggle('tab-active', active);
+        if (active) {
+          b.className = 'tab-btn tab-active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors bg-slate-900 text-white shadow-sm whitespace-nowrap inline-flex items-center gap-1.5';
+        } else {
+          b.className = 'tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors text-slate-600 hover:text-slate-900 whitespace-nowrap inline-flex items-center gap-1.5';
+        }
+      });
+      if (tab === 'supervisor') renderSupChart();
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS INTERATIVOS
+    // =========================================================================
+    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+    // Troca de Operador protegida por verificação real de PIN!
+    document.getElementById('pda-operator-select').addEventListener('change', e => {
+      const targetId = e.target.value;
+      const targetOp = state.data.operators.find(o => o.id === targetId);
+      if (!targetOp) return;
+      // Restaura select visualmente até confirmar PIN
+      e.target.value = state.data.settings.activeOperatorId;
+      document.getElementById('pin-target-op').value = targetOp.id;
+      document.getElementById('pin-op-label').textContent = `Autenticar sessão de ${targetOp.name} (${targetOp.role})`;
+      document.getElementById('pin-demo-hint').textContent = `Credencial cadastrada: PIN ${targetOp.pin}`;
+      document.getElementById('pin-input').value = '';
+      document.getElementById('modal-pin').classList.remove('hidden');
+      setTimeout(() => document.getElementById('pin-input').focus(), 60);
+    });
+
+    ['btn-close-pin', 'btn-cancel-pin'].forEach(id => {
+      document.getElementById(id).addEventListener('click', () => document.getElementById('modal-pin').classList.add('hidden'));
+    });
+
+    document.getElementById('form-pin-verify').addEventListener('submit', e => {
+      e.preventDefault();
+      const targetId = document.getElementById('pin-target-op').value;
+      const typedPin = document.getElementById('pin-input').value.trim();
+      const targetOp = state.data.operators.find(o => o.id === targetId);
+      if (!targetOp) return;
+      if (typedPin !== targetOp.pin) {
+        beep(260, 0.22);
+        toast(`PIN incorreto para ${targetOp.name}!`, 'error');
+        return;
+      }
+      state.data.settings.activeOperatorId = targetOp.id;
+      document.getElementById('modal-pin').classList.add('hidden');
+      beep(980, 0.08);
+      saveData();
+      renderAll();
+      toast(`Sessão PIN autenticada: ${targetOp.name}`, 'success');
+    });
+
+    document.getElementById('btn-pda-help').addEventListener('click', () => {
+      const op = getActiveOperator();
+      op.helpRequested = !op.helpRequested;
+      if (op.helpRequested) {
+        op.helpZone = state.lockedZoneId || 'Sem zona';
+        op.helpTime = nowTime().slice(0, 5);
+        beep(640, 0.22);
+        state.data.syncLogs.unshift({ time: op.helpTime, title: 'Chamado de Ajuda em Campo', detail: `${op.name} solicitou suporte imediato na zona ${op.helpZone}.` });
+        toast(`Pedido de ajuda enviado ao Supervisor (${op.helpZone})!`, 'error');
+      } else {
+        toast('Chamado de ajuda cancelado pelo operador.');
+      }
+      saveData();
+      renderAll();
+    });
+
+    document.getElementById('hdr-lang').addEventListener('change', e => { state.data.settings.lang = e.target.value; saveData(); renderAll(); });
+    document.getElementById('hdr-currency').addEventListener('change', e => { state.data.settings.currency = e.target.value; saveData(); renderAll(); });
+
+    document.getElementById('btn-toggle-theme').addEventListener('click', () => {
+      state.data.settings.darkMode = !state.data.settings.darkMode;
+      saveData();
+      applyThemeAndLocale();
+      toast(state.data.settings.darkMode ? 'Tema Escuro DPCorp ativado.' : 'Modo Claro ativado.');
+    });
+
+    document.getElementById('btn-print-report').addEventListener('click', () => {
+      switchTab('supervisor');
+      setTimeout(() => window.print(), 180);
+    });
+
+    document.getElementById('btn-toggle-net').addEventListener('click', () => {
+      state.online = !state.online;
+      const btn = document.getElementById('btn-toggle-net');
+      const dot = document.getElementById('net-dot');
+      const lbl = document.getElementById('net-label');
+      if (state.online) {
+        btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition-colors bg-emerald-500/15 border-emerald-500/40 text-emerald-400';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        lbl.textContent = 'Online';
+        let syncedNow = 0;
+        state.data.events.forEach(ev => { if (!ev.synced) { ev.synced = true; syncedNow++; } });
+        if (syncedNow) {
+          state.data.syncLogs.unshift({ time: nowTime().slice(0, 5), title: 'Auto-Sync Idempotente Firestore', detail: `${syncedNow} evento(s) da câmara fria sincronizados sem duplicidade.` });
+          toast(`${syncedNow} leitura(s) offline sincronizada(s) com sucesso!`, 'success');
+        }
+      } else {
+        btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition-colors bg-amber-500/15 border-amber-500/40 text-amber-300';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        lbl.textContent = 'Offline (Câmara Fria)';
+        toast('Modo Offline ativo: bips gravados na fila criptografada local.');
+      }
+      saveData();
+      renderAll();
+    });
+
+    document.getElementById('btn-toggle-sound').addEventListener('click', () => {
+      state.sound = !state.sound;
+      toast(state.sound ? 'Bip multissensorial ativado.' : 'Bip silenciado.');
+    });
+
+    document.getElementById('btn-lock-zone').addEventListener('click', () => {
+      const z = document.getElementById('pda-zone-select').value;
+      if (!z) { toast('Selecione ou bipe o QR de uma zona.', 'error'); return; }
+      state.lockedZoneId = z;
+      document.getElementById('pda-ar-viewfinder').classList.add('hidden');
+      beep(960, 0.08);
+      setPdaFeedback('green', `Zona ${z} Travada (QR OK)`, 'CameraX ML Kit, Multi-Scan AR e anel Bluetooth HID prontos.');
+      renderAll();
+    });
+
+    document.getElementById('form-pda-scan').addEventListener('submit', e => {
+      e.preventDefault();
+      const inp = document.getElementById('pda-code');
+      handleScan(inp.value);
+      inp.value = '';
+      inp.focus();
+    });
+
+    document.getElementById('btn-pda-multiscan').addEventListener('click', runMultiScanBatch);
+
+    document.getElementById('pda-quick-btns').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-qcode]');
+      if (!btn) return;
+      handleScan(btn.dataset.qcode, '', true);
+    });
+
+    document.getElementById('pda-visual-catalog-strip').addEventListener('click', e => {
+      const card = e.target.closest('button[data-strip-ean]');
+      if (!card) return;
+      if (card.dataset.stripZone && state.lockedZoneId !== card.dataset.stripZone) {
+        state.lockedZoneId = card.dataset.stripZone;
+      }
+      handleScan(card.dataset.stripEan, 'Verificação Visual EAN', true);
+    });
+
+    document.getElementById('btn-sim-unknown').addEventListener('click', () => {
+      handleScan('789999000' + Math.floor(100 + Math.random() * 899), '', true);
+    });
+
+    document.getElementById('btn-pda-ocr').addEventListener('click', () => {
+      state.ocrEnabled = !state.ocrEnabled;
+      document.getElementById('ocr-label').textContent = state.ocrEnabled ? 'OCR Validade: On' : 'OCR Validade: Off';
+      document.getElementById('pda-ocr-inputs').classList.toggle('hidden', !state.ocrEnabled);
+    });
+
+    document.getElementById('btn-pda-voice').addEventListener('click', () => {
+      state.voiceEnabled = !state.voiceEnabled;
+      document.getElementById('voice-label').textContent = state.voiceEnabled ? 'Mãos Livres: On' : 'Mãos Livres: Off';
+      if (state.voiceEnabled) speakHandsFree('Modo mãos livres ativado');
+    });
+
+    document.getElementById('btn-pda-gemini-label').addEventListener('click', () => {
+      const pool = state.lockedZoneId ? state.data.catalog.filter(c => c.zoneId === state.lockedZoneId) : state.data.catalog;
+      const item = pool[0] || state.data.catalog[0];
+      if (!item) return;
+      handleScan(item.ean, 'Gemini Vision (Etiqueta Rasurada + Evidência Cloud Storage)', true);
+    });
+
+    document.getElementById('btn-close-zone').addEventListener('click', () => {
+      if (!state.lockedZoneId) { toast('Nenhuma zona travada no momento.', 'error'); return; }
+      const z = state.data.zones.find(x => x.id === state.lockedZoneId);
+      if (z) z.status = 'fechada';
+      state.data.syncLogs.unshift({
+        time: nowTime().slice(0, 5),
+        title: `Zona ${state.lockedZoneId} Fechada`,
+        detail: 'Cruzamento automático Físico vs. ERP enviado para a Fila de Recontagem no Supervisor.'
+      });
+      saveData();
+      renderAll();
+      toast(`Zona ${state.lockedZoneId} fechada! Divergências apuradas na aba 2. Supervisor.`, 'success');
+    });
+
+    // Supervisor actions
+    document.getElementById('sup-operators-list').addEventListener('click', e => {
+      const supBtn = e.target.closest('button[data-support-op]');
+      const resHelpBtn = e.target.closest('button[data-resolve-help]');
+      if (supBtn) {
+        const op = state.data.operators.find(o => o.id === supBtn.dataset.supportOp);
+        if (!op) return;
+        op.supportRequested = true;
+        state.data.syncLogs.unshift({ time: nowTime().slice(0, 5), title: 'Suporte em Campo Acionado', detail: `Auditor deslocado para apoiar ${op.name}.` });
+        saveData();
+        renderAll();
+        toast(`Suporte acionado para ${op.name}!`, 'success');
+      } else if (resHelpBtn) {
+        const op = state.data.operators.find(o => o.id === resHelpBtn.dataset.resolveHelp);
+        if (!op) return;
+        op.helpRequested = false;
+        op.helpZone = '';
+        op.idleMins = 0;
+        state.data.syncLogs.unshift({ time: nowTime().slice(0, 5), title: 'Chamado Atendido', detail: `Dúvida de ${op.name} solucionada presencialmente pelo Supervisor.` });
+        saveData();
+        renderAll();
+        toast(`Chamado de ${op.name} concluído!`, 'success');
+      }
+    });
+
+    document.getElementById('sup-search').addEventListener('input', e => { state.supSearch = e.target.value; renderSupervisorTab(); });
+    document.getElementById('sup-filter').addEventListener('change', e => { state.supFilter = e.target.value; renderSupervisorTab(); });
+
+    document.getElementById('sup-checklist').addEventListener('change', e => {
+      const id = e.target.dataset.chkId;
+      const item = state.data.checklist.find(c => c.id === id);
+      if (!item) return;
+      item.done = e.target.checked;
+      saveData();
+      renderSupervisorTab();
+    });
+
+    document.getElementById('sup-unknown-list').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-resolve-unk]');
+      if (!btn) return;
+      const idx = state.data.unknownItems.findIndex(u => u.id === btn.dataset.resolveUnk);
+      if (idx < 0) return;
+      const unk = state.data.unknownItems[idx];
+      state.data.catalog.push({
+        id: 'c-' + Date.now(),
+        zoneId: unk.zoneId,
+        sku: 'EXC-' + unk.code.slice(-4),
+        ean: unk.code,
+        dun14: '',
+        boxFactor: 1,
+        name: `Item Homologado Supervisor (${unk.code.slice(-4)})`,
+        packInfo: 'Regularizado via Fila de Exceções',
+        imageUrl: '/modulos/girosync/produtos/dep_401_arroz5kg.webp',
+        cost: 10.00,
+        erpQty: 0,
+        countedQty: unk.qty,
+        lote: '',
+        reason: 'Cadastro complementar autorizado pelo Supervisor',
+        audited: true,
+        expiry: ''
+      });
+      state.data.unknownItems.splice(idx, 1);
+      saveData();
+      renderAll();
+      toast(`Código ${unk.code} homologado e incorporado ao inventário!`, 'success');
+    });
+
+    // Validação estrita antes da Ata Digital SOC 1
+    document.getElementById('form-signoff').addEventListener('submit', e => {
+      e.preventDefault();
+      const mgr = document.getElementById('signoff-manager').value.trim();
+      if (!mgr) return;
+
+      const chkPending = state.data.checklist.filter(c => !c.done).length;
+      if (chkPending > 0) {
+        beep(260, 0.22);
+        toast(`Conclua todos os itens do Checklist Pré-Inventário (${chkPending} pendente) antes de assinar a Ata!`, 'error');
+        return;
+      }
+      if (state.data.unknownItems.length > 0) {
+        beep(260, 0.22);
+        toast(`Regularize os ${state.data.unknownItems.length} item(ns) na Fila de Exceções antes do fechamento!`, 'error');
+        return;
+      }
+
+      const { accuracy, impact } = computeInventoryMetrics();
+      const signedAt = nowTime();
+      const closureHash = computeSoc1Hash(`${state.data.settings.inventoryCode}:${mgr}:${signedAt}:${accuracy}:${impact}`);
+
+      state.data.signoff = { locked: true, managerName: mgr, signedAt, closureHash };
+      state.data.syncLogs.unshift({
+        time: signedAt.slice(0, 5),
+        title: 'Ata Digital SOC 1 Assinada',
+        detail: `Homologado por ${mgr} • Acuracidade ${accuracy}% • Hash ${closureHash}`
+      });
+      saveData();
+      renderAll();
+      toast(`Inventário encerrado e assinado (${closureHash})!`, 'success');
+    });
+
+    document.getElementById('btn-reopen-inv').addEventListener('click', () => {
+      state.data.signoff.locked = false;
+      saveData();
+      renderAll();
+      toast('Auditoria reaberta pelo Supervisor.');
+    });
+
+    document.getElementById('sup-recount-tbody').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-audit]');
+      if (!btn) return;
+      const item = state.data.catalog.find(c => c.id === btn.dataset.audit);
+      if (!item) return;
+      document.getElementById('audit-prod-id').value = item.id;
+      document.getElementById('audit-prod-name').textContent = `${item.sku} — ${item.name} (Saldo ERP: ${item.erpQty} un.)`;
+      document.getElementById('audit-qty').value = item.countedQty;
+      document.getElementById('modal-audit').classList.remove('hidden');
+    });
+
+    ['btn-close-audit', 'btn-cancel-audit'].forEach(id => {
+      document.getElementById(id).addEventListener('click', () => document.getElementById('modal-audit').classList.add('hidden'));
+    });
+
+    document.getElementById('form-audit').addEventListener('submit', e => {
+      e.preventDefault();
+      const item = state.data.catalog.find(c => c.id === document.getElementById('audit-prod-id').value);
+      if (!item) return;
+      item.countedQty = Math.max(0, Number(document.getElementById('audit-qty').value) || 0);
+      item.reason = document.getElementById('audit-reason').value;
+      item.audited = true;
+      saveData();
+      document.getElementById('modal-audit').classList.add('hidden');
+      renderAll();
+      toast('Recontagem homologada pelo 2º Auditor!', 'success');
+    });
+
+    // Integration buttons
+    document.getElementById('btn-int-pull').addEventListener('click', () => {
+      state.data.syncLogs.unshift({
+        time: nowTime().slice(0, 5),
+        title: 'Carga ERP → Cloud Run (/api/v1/carga)',
+        detail: `${state.data.catalog.length} SKUs sincronizados em lote <= 500 para ${state.data.settings.clientName}.`
+      });
+      saveData();
+      renderIntegracaoTab();
+      toast('Catálogo ERP e imagens EAN atualizados!', 'success');
+    });
+
+    document.getElementById('btn-int-push').addEventListener('click', () => {
+      const { accuracy } = computeInventoryMetrics();
+      state.data.syncLogs.unshift({
+        time: nowTime().slice(0, 5),
+        title: 'Webhook Fechamento → ERP (/api/v1/fechamento)',
+        detail: `Payload JSON enviado para ${state.data.settings.clientName} (Acuracidade: ${accuracy}%).`
+      });
+      saveData();
+      renderIntegracaoTab();
+      toast('Payload oficial enviado ao ERP do cliente!', 'success');
+    });
+
+    document.getElementById('btn-int-sheets').addEventListener('click', () => {
+      const headers = ['Empresa', 'Inventario', 'Zona', 'SKU', 'EAN13', 'DUN14', 'Produto', 'Lote', 'Validade_FEFO', 'Saldo_ERP', 'Contado', 'Divergencia', 'Motivo'];
+      const rows = state.data.catalog.map(c => [
+        `"${state.data.settings.clientName}"`,
+        state.data.settings.inventoryCode,
+        c.zoneId,
+        c.sku,
+        c.ean,
+        c.dun14 || '',
+        `"${c.name}"`,
+        c.lote || '',
+        c.expiry || '',
+        c.erpQty,
+        c.countedQty,
+        c.countedQty - c.erpQty,
+        `"${c.reason || ''}"`
+      ].join(';'));
+      const blob = new Blob([[headers.join(';'), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${state.data.settings.sheetsName || 'girosync_espelho'}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      state.data.syncLogs.unshift({
+        time: nowTime().slice(0, 5),
+        title: 'Google Sheets Sync (/api/v1/sheets-sync)',
+        detail: `Planilha espelho exportada (${state.data.catalog.length} linhas).`
+      });
+      saveData();
+      renderIntegracaoTab();
+      toast('Espelho CSV/Google Sheets gerado com sucesso!', 'success');
+    });
+
+    document.getElementById('btn-copy-json').addEventListener('click', () => {
+      const text = document.getElementById('int-json-preview').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => toast('Payload JSON copiado!', 'success')).catch(() => {});
+      }
+    });
+
+    // Settings, Operators & Catalog Management
+    document.getElementById('form-settings').addEventListener('submit', e => {
+      e.preventDefault();
+      state.data.settings = {
+        ...state.data.settings,
+        clientName: document.getElementById('cfg-client-name').value.trim() || 'Empresa Cliente',
+        inventoryCode: document.getElementById('cfg-inv-code').value.trim() || 'INV-2026',
+        tolerancePct: Math.max(0, Number(document.getElementById('cfg-tolerance').value) || 0),
+        serviceMode: document.getElementById('cfg-service-mode').value,
+        blindCount: document.getElementById('cfg-blind').checked,
+        requireQr: document.getElementById('cfg-require-qr').checked,
+        visualCheck: document.getElementById('cfg-visual-check').checked,
+        darkMode: document.getElementById('cfg-darkmode').checked,
+        webhookUrl: document.getElementById('cfg-webhook').value.trim(),
+        sheetsName: document.getElementById('cfg-sheets').value.trim()
+      };
+      saveData();
+      renderAll();
+      toast('Parâmetros operacionais salvos!', 'success');
+    });
+
+    document.getElementById('form-add-operator').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('new-op-name').value.trim();
+      const pin = document.getElementById('new-op-pin').value.trim();
+      const role = document.getElementById('new-op-role').value;
+      if (!name || !pin) return;
+      state.data.operators.push({ id: 'op-' + Date.now(), name, pin, role, idleMins: 0, supportRequested: false, helpRequested: false, helpZone: '', helpTime: '' });
+      document.getElementById('new-op-name').value = '';
+      document.getElementById('new-op-pin').value = '';
+      saveData();
+      renderAll();
+      toast(`Operador ${name} (PIN ${pin}) cadastrado!`, 'success');
+    });
+
+    document.getElementById('cfg-operators-list').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-del-op]');
+      if (!btn) return;
+      if (state.data.operators.length <= 1) { toast('Mantenha ao menos 1 operador ativo.', 'error'); return; }
+      const id = btn.dataset.delOp;
+      state.data.operators = state.data.operators.filter(o => o.id !== id);
+      if (state.data.settings.activeOperatorId === id) {
+        state.data.settings.activeOperatorId = state.data.operators[0].id;
+      }
+      saveData();
+      renderAll();
+      toast('Operador removido.');
+    });
+
+    document.getElementById('btn-reset-demo').addEventListener('click', () => {
+      state.data = defaultState();
+      state.lockedZoneId = 'ZN-01';
+      saveData();
+      renderAll();
+      toast('Cenário operacional padrão restaurado.', 'success');
+    });
+
+    document.getElementById('form-add-zone').addEventListener('submit', e => {
+      e.preventDefault();
+      const id = document.getElementById('new-zone-id').value.trim().toUpperCase();
+      const name = document.getElementById('new-zone-name').value.trim();
+      if (!id || !name) return;
+      if (state.data.zones.some(z => z.id === id)) { toast('ID de zona já cadastrado.', 'error'); return; }
+      state.data.zones.push({ id, name, status: 'aberta' });
+      document.getElementById('new-zone-id').value = '';
+      document.getElementById('new-zone-name').value = '';
+      saveData();
+      renderAll();
+      toast(`Zona ${id} cadastrada!`, 'success');
+    });
+
+    document.getElementById('form-add-item').addEventListener('submit', e => {
+      e.preventDefault();
+      state.data.catalog.push({
+        id: 'c-' + Date.now(),
+        zoneId: document.getElementById('new-item-zone').value,
+        sku: document.getElementById('new-item-sku').value.trim().toUpperCase(),
+        ean: document.getElementById('new-item-ean').value.trim(),
+        dun14: '',
+        boxFactor: 1,
+        name: document.getElementById('new-item-name').value.trim(),
+        packInfo: 'Catálogo Homologado',
+        imageUrl: document.getElementById('new-item-visual').value,
+        cost: 12.00,
+        erpQty: Math.max(0, Number(document.getElementById('new-item-erp').value) || 0),
+        countedQty: 0,
+        lote: '',
+        reason: '',
+        audited: false,
+        expiry: document.getElementById('new-item-expiry').value || ''
+      });
+      document.getElementById('new-item-sku').value = '';
+      document.getElementById('new-item-ean').value = '';
+      document.getElementById('new-item-name').value = '';
+      document.getElementById('new-item-expiry').value = '';
+      saveData();
+      renderAll();
+      toast('SKU adicionado ao catálogo do inventário!', 'success');
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadData();
+      renderAll();
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/modulos/girosync/sw.js').catch(() => {});
+      }
+    });
+  </script>
+
+  <!-- =========================================================================
+       INTEGRAÇÃO DPCORP AUTH-GATE + CLOUD FIRESTORE (dpcorp_girosync/inventario_ativo)
+       ========================================================================= -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithRedirect,
+      signInWithEmailAndPassword,
+      sendPasswordResetEmail,
+      getRedirectResult,
+      onAuthStateChanged,
+      signOut,
+      deleteUser
+    } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      serverTimestamp
+    } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: 'AIzaSyDb_6hQ3rdi_DhKGnWgbds3ktTU3bVkiSY',
+      authDomain: 'dpcorp-portal.firebaseapp.com',
+      projectId: 'dpcorp-portal',
+      storageBucket: 'dpcorp-portal.firebasestorage.app',
+      messagingSenderId: '1083100085273',
+      appId: '1:1083100085273:web:6188cc1f76f24dbd507e88'
+    };
+
+    const GATE_TTL_MS = 90 * 60 * 1000;
+    const GATE_STORAGE_KEY = 'dpcorp_girosync_gate_exp';
+
+    const gateOverlay = document.getElementById('dpcorpAuthGate');
+    const gateLoading = document.getElementById('gateLoadingState');
+    const gateActions = document.getElementById('gateLoginActions');
+    const gateAlert = document.getElementById('gateAlert');
+    const authGateBar = document.getElementById('authGateBar');
+    const appShell = document.getElementById('appShell');
+    const timerBadge = document.getElementById('gateTimerBadge');
+    const userBadge = document.getElementById('gateUserBadge');
+    const cloudPill = document.getElementById('cloudSyncPill');
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+
+    let gateInterval = null;
+    let isAuthorizedSession = false;
+
+    function setGateAlert(msg, isError = true) {
+      if (!msg) {
+        gateAlert.classList.add('hidden');
+        return;
+      }
+      gateAlert.textContent = msg;
+      gateAlert.className = `rounded-xl border p-3 text-xs font-medium text-left ${
+        isError ? 'bg-rose-950/70 border-rose-500/40 text-rose-200' : 'bg-teal-950/70 border-teal-500/40 text-teal-200'
+      }`;
+      gateAlert.classList.remove('hidden');
+    }
+
+    function getGateExpiry() {
+      const raw = Number(sessionStorage.getItem(GATE_STORAGE_KEY) || 0);
+      if (raw > Date.now()) return raw;
+      const next = Date.now() + GATE_TTL_MS;
+      sessionStorage.setItem(GATE_STORAGE_KEY, String(next));
+      return next;
+    }
+
+    function updateGateTimer() {
+      const exp = Number(sessionStorage.getItem(GATE_STORAGE_KEY) || 0);
+      const rem = Math.max(0, exp - Date.now());
+      if (rem <= 0 && isAuthorizedSession) {
+        lockModule('Janela condicional de 90 minutos encerrada. Autentique novamente para continuar.');
+        return;
+      }
+      const mins = Math.floor(rem / 60000);
+      const secs = Math.floor((rem % 60000) / 1000);
+      timerBadge.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function unlockModule(labelEmail) {
+      isAuthorizedSession = true;
+      getGateExpiry();
+      gateOverlay.classList.add('hidden');
+      authGateBar.classList.remove('hidden');
+      appShell.classList.remove('hidden');
+      userBadge.textContent = labelEmail ? `• ${labelEmail}` : '';
+      clearInterval(gateInterval);
+      updateGateTimer();
+      gateInterval = setInterval(updateGateTimer, 1000);
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function lockModule(msg = '') {
+      isAuthorizedSession = false;
+      clearInterval(gateInterval);
+      sessionStorage.removeItem(GATE_STORAGE_KEY);
+      appShell.classList.add('hidden');
+      authGateBar.classList.add('hidden');
+      gateOverlay.classList.remove('hidden');
+      gateLoading.classList.add('hidden');
+      gateActions.classList.remove('hidden');
+      setGateAlert(msg, Boolean(msg));
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    async function pushCloudInventory(manual = false) {
+      if (!isAuthorizedSession || !auth.currentUser) return;
+      try {
+        cloudPill.textContent = 'Sincronizando…';
+        await setDoc(
+          doc(db, 'dpcorp_girosync', 'inventario_ativo'),
+          {
+            payload: JSON.stringify(state.data),
+            clientName: state.data.settings.clientName,
+            inventoryCode: state.data.settings.inventoryCode,
+            eventsCount: state.data.events.length,
+            updatedBy: auth.currentUser.email || 'supervisor',
+            updatedAt: serverTimestamp()
+          },
+          { merge: true }
+        );
+        const ts = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        cloudPill.textContent = `Firestore OK (${ts})`;
+        if (manual) toast('Inventário salvo no Cloud Firestore (dpcorp_girosync/inventario_ativo)!', 'success');
+      } catch (_) {
+        cloudPill.textContent = 'Cache Offline Ativo';
+      }
+    }
+
+    async function pullCloudInventory(manual = false) {
+      if (!isAuthorizedSession || !auth.currentUser) return;
+      try {
+        const snap = await getDoc(doc(db, 'dpcorp_girosync', 'inventario_ativo'));
+        if (snap.exists() && snap.data()?.payload) {
+          const parsed = JSON.parse(snap.data().payload);
+          if (parsed && Array.isArray(parsed.catalog)) {
+            if (manual || !localStorage.getItem('girosync_global_v2_prod')) {
+              state.data = parsed;
+              localStorage.setItem('girosync_global_v2_prod', JSON.stringify(state.data));
+              renderAll();
+              if (manual) toast('Inventário restaurado do Cloud Firestore!', 'success');
+            }
+            cloudPill.textContent = 'Firestore Conectado';
+          }
+        }
+      } catch (_) {}
+    }
+
+    let cloudDebounceTimer = null;
+    window.__dpcorpGirosyncAutoCloud = () => {
+      clearTimeout(cloudDebounceTimer);
+      cloudDebounceTimer = setTimeout(() => pushCloudInventory(false), 1800);
+    };
+
+    document.getElementById('btnCloudPush').addEventListener('click', () => pushCloudInventory(true));
+    document.getElementById('btnCloudPull').addEventListener('click', () => pullCloudInventory(true));
+    document.getElementById('btnRenewGate').addEventListener('click', () => {
+      sessionStorage.setItem(GATE_STORAGE_KEY, String(Date.now() + GATE_TTL_MS));
+      updateGateTimer();
+      toast('Janela DPCorp Auth-Gate renovada por +90 minutos!', 'success');
+    });
+
+    document.getElementById('btnGateLogout').addEventListener('click', async () => {
+      sessionStorage.removeItem(GATE_STORAGE_KEY);
+      try { await signOut(auth); } catch (_) {}
+      lockModule('Sessão encerrada com segurança.');
+    });
+
+    function mapGateAuthErrorPT(code) {
+      switch (code) {
+        case 'auth/invalid-credential':
+        case 'auth/wrong-password':
+          return 'E-mail ou senha inválidos. Verifique suas credenciais.';
+        case 'auth/user-not-found':
+          return 'Conta não encontrada. Utilize um e-mail autorizado.';
+        case 'auth/invalid-email':
+          return 'Formato de e-mail inválido.';
+        case 'auth/operation-not-allowed':
+          return 'Login por E-mail/Senha ainda não habilitado no servidor.';
+        case 'auth/too-many-requests':
+          return 'Muitas tentativas consecutivas. Aguarde alguns minutos e tente novamente.';
+        default:
+          return 'Autenticação não concluída. Tente novamente.';
+      }
+    }
+
+    document.getElementById('gateEmailForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = (document.getElementById('gateEmailInput').value || '').trim();
+      const pass = document.getElementById('gatePassInput').value || '';
+      if (!email || !pass) return;
+      setGateAlert('');
+      gateLoading.classList.remove('hidden');
+      gateActions.classList.add('hidden');
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (err) {
+        gateLoading.classList.add('hidden');
+        gateActions.classList.remove('hidden');
+        setGateAlert(mapGateAuthErrorPT(err && err.code));
+      }
+    });
+
+    document.getElementById('btnGateResetPass').addEventListener('click', async () => {
+      const email = (document.getElementById('gateEmailInput').value || '').trim();
+      if (!email) {
+        setGateAlert('Informe seu e-mail no campo acima para redefinir a senha.');
+        return;
+      }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        setGateAlert('Se o e-mail estiver cadastrado, enviamos o link de redefinição de senha.');
+      } catch (err) {
+        setGateAlert(mapGateAuthErrorPT(err && err.code));
+      }
+    });
+
+    document.getElementById('btnGateGoogleLogin').addEventListener('click', async () => {
+      setGateAlert('');
+      gateLoading.classList.remove('hidden');
+      gateActions.classList.add('hidden');
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
+          await signInWithRedirect(auth, provider);
+          return;
+        }
+        gateLoading.classList.add('hidden');
+        gateActions.classList.remove('hidden');
+        setGateAlert('Autenticação não concluída: ' + (err.message || 'tente novamente.'));
+      }
+    });
+
+    // Ponte segura nativa do DPCorp Command Center Android (Cofre AES-256)
+    const hasNativeCommandCenterVault =
+      typeof window.AndroidBridge === 'object' &&
+      window.AndroidBridge !== null &&
+      typeof window.AndroidBridge.hasSecureSecret === 'function' &&
+      window.AndroidBridge.hasSecureSecret('auth_token');
+
+    if (hasNativeCommandCenterVault) {
+      unlockModule('Command Center WebView');
+      cloudPill.textContent = 'Cofre Android Ativo';
+    }
+
+    getRedirectResult(auth).catch(() => {});
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        if (!hasNativeCommandCenterVault) lockModule('');
+        return;
+      }
+      try {
+        await getDoc(doc(db, 'portal', 'hub'));
+        unlockModule(user.email || 'Supervisor DPCorp');
+        await pullCloudInventory(false);
+      } catch (err) {
+        if (err && err.code === 'permission-denied') {
+          try { await deleteUser(user); } catch (_) { await signOut(auth); }
+          lockModule('Acesso negado: conta Google não homologada na política Zero-Trust do DPCorp Auth-Gate.');
+        } else {
+          await signOut(auth);
+          lockModule('Não foi possível validar sua credencial agora. Verifique a conexão e tente novamente.');
+        }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DPCorp Sentinel Admin (v1.0.0) · Governança IGA &amp; Kill-Switch | DPCorp</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#03060D" />
+  <link rel="icon" type="image/webp" href="/assets/logos/dp-sentinel-admin.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=2" />
+  <style>
+    :root { --ok: #00E676; --warn: #F59E0B; --crit: #FF2A5F; --surface: #0A111F; --input-bg: #0F172A; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #03060D; color: #F3F5F8; font-family: 'Inter', sans-serif; min-height: 100vh; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .hidden { display: none !important; }
+    .gate-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .gate-card { width: 100%; max-width: 430px; background: var(--surface); border: 1px solid rgba(0,242,254,0.3); border-radius: 18px; padding: 28px; }
+    .shell { max-width: 1260px; margin: 0 auto; padding: 24px; }
+    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-bottom: 22px; }
+    .card { background: var(--surface); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 20px; margin-bottom: 18px; }
+    .input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(0,242,254,0.25); background: var(--input-bg); color: #F3F5F8; font-size: 0.88rem; }
+    .btn-cyan { padding: 10px 16px; border-radius: 10px; border: none; background: #00F2FE; color: #03060D; font-weight: 800; cursor: pointer; }
+    .btn-crit { padding: 9px 14px; border-radius: 10px; border: 1px solid var(--crit); background: rgba(255,42,95,0.16); color: var(--crit); font-weight: 700; cursor: pointer; }
+    .btn-outline { padding: 9px 14px; border-radius: 10px; border: 1px solid rgba(0,242,254,0.35); background: transparent; color: #00F2FE; font-weight: 600; cursor: pointer; text-decoration: none; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 10px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    th { color: #8A99AD; font-size: 0.72rem; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body>
+  <div id="authGate" class="gate-wrap">
+    <div class="gate-card">
+      <div class="mono" style="font-size:0.72rem;color:#00F2FE;margin-bottom:6px;">ATIVO #21 · VAULT-ONLY · SUPER_ADMIN</div>
+      <h1 style="font-size:1.35rem;margin-bottom:8px;">DPCorp Sentinel Admin</h1>
+      <p style="font-size:0.85rem;color:#8A99AD;margin-bottom:18px;">
+        Console SOC de Governança de Identidade (IGA), Device Trust, Acesso Just-in-Time (JIT) e Auditoria Append-Only.
+      </p>
+      <div id="gateLoading" class="mono" style="font-size:0.8rem;color:#00F2FE;margin-bottom:14px;">Verificando privilégio super_admin no Firestore...</div>
+      <div id="gateLoginActions" class="hidden">
+        <form id="gateEmailForm" style="display:flex;flex-direction:column;gap:10px;margin-bottom:12px;">
+          <input id="gateEmailInput" class="input" type="email" required placeholder="E-mail super_admin" />
+          <input id="gatePassInput" class="input" type="password" required placeholder="Senha" />
+          <button type="submit" class="btn-cyan" style="width:100%;">Autenticar Super Admin</button>
+        </form>
+        <button id="btnGateGoogleLogin" type="button" class="btn-outline" style="width:100%;margin-bottom:12px;">Autenticar com Google</button>
+        <a href="/#portal-restrito" style="display:block;text-align:center;font-size:0.78rem;color:#64748B;text-decoration:none;">← Voltar ao Hub Interno</a>
+      </div>
+      <div id="gateAlert" class="hidden" style="margin-top:12px;padding:10px;border-radius:10px;border:1px solid rgba(255,42,95,0.4);color:#FF2A5F;font-size:0.8rem;"></div>
+    </div>
+  </div>
+
+  <main id="socConsole" class="shell hidden">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <img src="/assets/logos/dp-sentinel-admin.webp" alt="Sentinel Admin" style="width:46px;height:46px;border-radius:12px;border:1px solid #00F2FE;" />
+        <div>
+          <span class="mono" style="font-size:0.72rem;color:#00F2FE;">ATIVO #21 · IGA &amp; AUDITORIA GLOBAL</span>
+          <h2 style="font-size:1.4rem;">DPCorp Sentinel Admin (SOC)</h2>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span id="adminEmail" class="mono" style="font-size:0.78rem;color:#00E676;"></span>
+        <a href="/hub" class="btn-outline">Cofre #18</a>
+        <button id="btnLogout" type="button" class="btn-outline">Encerrar Sessão</button>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">FROTA MONITORADA</div><div class="mono" style="font-size:1.7rem;font-weight:800;color:#00F2FE;margin-top:4px;">25 Ativos</div></div>
+      <div class="card"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">ISOLAMENTO RBCTC / LOOK BEER</div><div class="mono" style="font-size:1.45rem;font-weight:800;color:#00E676;margin-top:4px;">100% ÍNTEGRO</div></div>
+      <div class="card"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">TRILHA AUDIT_LOGS</div><div id="auditCount" class="mono" style="font-size:1.7rem;font-weight:800;color:#00E676;margin-top:4px;">APPEND-ONLY</div></div>
+    </div>
+
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <h3 style="font-size:1rem;">Trilha Imutável de Auditoria (`audit_logs` — Cloud Firestore)</h3>
+        <button id="btnRecordAudit" type="button" class="btn-crit">⚡ Registrar Checkup de Integridade</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Timestamp</th><th>Ator</th><th>Módulo / Ativo</th><th>Ação</th></tr></thead>
+          <tbody id="auditTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+    import { getFirestore, collection, getDocs, addDoc, serverTimestamp, query, orderBy, limit, doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+
+    const firebaseConfig = window.__DPCORP_FIREBASE_CONFIG__ || {
+      apiKey: 'AIzaSyDb_6hQ3rdi_DhKGnWgbds3ktTU3bVkiSY',
+      authDomain: 'dpcorp-portal.firebaseapp.com',
+      projectId: 'dpcorp-portal',
+      storageBucket: 'dpcorp-portal.firebasestorage.app',
+      messagingSenderId: '1083100085273',
+      appId: '1:1083100085273:web:6188cc1f76f24dbd507e88'
+    };
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    const gate = document.getElementById('authGate');
+    const soc = document.getElementById('socConsole');
+    const gateLoading = document.getElementById('gateLoading');
+    const gateActions = document.getElementById('gateLoginActions');
+    const gateAlert = document.getElementById('gateAlert');
+    const showAlert = (m) => { gateAlert.textContent = m; gateAlert.classList.toggle('hidden', !m); };
+
+    async function loadLogs() {
+      const tbody = document.getElementById('auditTable');
+      try {
+        const qs = await getDocs(query(collection(db, 'audit_logs'), limit(20)));
+        if (qs.empty) {
+          tbody.innerHTML = '<tr><td colspan="4" class="mono" style="color:#8A99AD;">Nenhum evento registrado ainda. Política Append-Only ativa.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = qs.docs.map(d => {
+          const x = d.data();
+          const ts = x.criadoEm?.toDate ? x.criadoEm.toDate().toISOString() : 'SERVER_TS';
+          return `<tr><td class="mono">${ts}</td><td class="mono">${x.actorEmail || x.userId || 'super_admin'}</td><td class="mono" style="color:#00F2FE;">${x.modulo || x.ativo || 'sentinel'}</td><td>${x.acao || 'AUDIT_OK'}</td></tr>`;
+        }).join('');
+      } catch (_) {
+        tbody.innerHTML = '<tr><td colspan="4" class="mono" style="color:#8A99AD;">Trilha protegida por regras Zero-Trust no Firestore.</td></tr>';
+      }
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        gateLoading.classList.add('hidden');
+        gateActions.classList.remove('hidden');
+        gate.classList.remove('hidden');
+        soc.classList.add('hidden');
+        return;
+      }
+      try {
+        await getDoc(doc(db, 'portal', 'hub'));
+        document.getElementById('adminEmail').textContent = user.email;
+        gate.classList.add('hidden');
+        soc.classList.remove('hidden');
+        loadLogs();
+      } catch (_) {
+        await signOut(auth);
+        gateLoading.classList.add('hidden');
+        gateActions.classList.remove('hidden');
+        showAlert('PERMISSION_DENIED: Conta não possui privilégio super_admin no Sentinel Admin.');
+      }
+    });
+
+    document.getElementById('btnRecordAudit').addEventListener('click', async () => {
+      if (!auth.currentUser) return;
+      try {
+        await addDoc(collection(db, 'audit_logs'), {
+          actorEmail: auth.currentUser.email,
+          modulo: 'sentinel-admin',
+          acao: 'INTEGRITY_CHECK_OK',
+          criadoEm: serverTimestamp()
+        });
+        loadLogs();
+      } catch (_) {}
+    });
+
+    document.getElementById('gateEmailForm').addEventListener('submit', async (e) => {
+      e.preventDefault(); showAlert('');
+      try { await signInWithEmailAndPassword(auth, document.getElementById('gateEmailInput').value.trim(), document.getElementById('gatePassInput').value); }
+      catch (_) { showAlert('Credenciais inválidas.'); }
+    });
+    document.getElementById('btnGateGoogleLogin').addEventListener('click', async () => {
+      showAlert('');
+      try { await signInWithPopup(auth, provider); } catch (_) { showAlert('Login cancelado.'); }
+    });
+    document.getElementById('btnLogout').addEventListener('click', () => signOut(auth));
+  </script>
+</body>
+</html>

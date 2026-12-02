@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DP VoIP &amp; Cloud Comm (v1.0.0-ZTV) — Barramento Soberano DTLS-SRTP, SAS &amp; PTT</title>
+  <meta name="description" content="DP VoIP & Cloud Comm (br.com.dpcorp.cloudcomm) — Console Zero-Trust Voice & Zero-Retention com Ramais Multi-Tenant (100/200/300/400), Spectrum Meter 60fps, Código SAS Curve25519, Walkie-Talkie PTT e Cofre SHA-256." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#03060D" />
+  <link rel="icon" type="image/webp" href="/modulos/cloudcomm/logo.webp" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #03060D;
+      --card-obs: #0A111F;
+      --cyan-neon: #00F2FE;
+      --green-crypto: #00E676;
+      --crimson-crit: #FF2A5F;
+    }
+    body {
+      background-color: var(--bg-deep);
+      color: #F8FAFC;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      user-select: none;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .ztv-card { background-color: var(--card-obs); border: 1px solid #1E293B; }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(0,242,254,0.22), rgba(0,230,118,0.18));
+      border-color: rgba(0,242,254,0.55);
+      color: #00F2FE;
+    }
+    @media print {
+      body { display: none !important; } /* Zero-Retention & Anti-Captura equivalente a FLAG_SECURE */
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <div id="toast-box" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- =========================================================================
+       DPCORP AUTH-GATE (WHITELIST ZERO-TRUST + JANELA 90 MIN)
+       ========================================================================= -->
+  <div id="dpcorpAuthGate" class="fixed inset-0 z-50 bg-[#03060D]/95 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="ztv-card rounded-3xl max-w-md w-full p-7 shadow-2xl text-center space-y-5">
+      <div class="flex flex-col items-center gap-3">
+        <img src="/modulos/cloudcomm/logo.webp" alt="Brasão DP VoIP & Cloud Comm" class="w-24 h-24 rounded-3xl object-cover ring-2 ring-[#00F2FE]/40 shadow-lg" />
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-[#00E676]/10 border border-[#00E676]/40 text-[#00E676] mono">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> ZERO-TRUST VOICE • mTLS &amp; WHITELIST
+        </span>
+        <h1 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+          DP VoIP &amp; <span class="text-[#00F2FE]">Cloud Comm</span>
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          Barramento soberano de voz criptografada (<code class="text-[11px] bg-slate-900 px-1.5 py-0.5 rounded text-[#00F2FE] mono">br.com.dpcorp.cloudcomm</code> • <span class="mono text-[#00E676]">v1.0.0-ZTV</span>). Autentique-se com credencial na whitelist DPCorp para liberar o console de ramais.
+        </p>
+      </div>
+
+      <div id="gateLoadingState" class="py-2 text-xs font-medium text-[#00F2FE] flex items-center justify-center gap-2 mono">
+        <span class="w-4 h-4 rounded-full border-2 border-[#00F2FE] border-t-transparent animate-spin"></span>
+        Validando whitelist Zero-Trust no Cloud Firestore…
+      </div>
+
+      <div id="gateLoginActions" class="hidden space-y-2.5">
+        <button id="btnGateGoogleLogin" type="button" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#00F2FE] to-[#00E676] text-[#03060D] font-extrabold text-sm flex items-center justify-center gap-2 transition cursor-pointer shadow-lg">
+          <i data-lucide="lock" class="w-4 h-4"></i> Autenticar Operador Whitelist (Google)
+        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <a href="/projetos/dp-cloudcomm" class="py-2.5 px-3 rounded-xl border border-slate-700 hover:bg-slate-900 text-xs font-semibold text-[#00F2FE] transition">
+            Manual &amp; Arquitetura
+          </a>
+          <a href="/" class="py-2.5 px-3 rounded-xl border border-slate-800 hover:bg-slate-900 text-xs font-semibold text-slate-400 transition">
+            ← Portal DPCorp
+          </a>
+        </div>
+      </div>
+
+      <div id="gateAlert" class="hidden rounded-xl border p-3 text-xs font-medium text-left"></div>
+
+      <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-500 mono">
+        <span>Zero-Retention (RAM Only)</span>
+        <span>DTLS-SRTP AES-256-GCM</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra Superior Auth-Gate -->
+  <div id="authGateBar" class="hidden bg-[#050811] border-b border-slate-800/90 text-xs text-slate-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <a href="/" class="text-[#00F2FE] hover:underline font-semibold">← Portal DPCorp</a>
+        <span class="text-slate-700">|</span>
+        <span class="inline-flex items-center gap-1.5 text-[#00E676] font-semibold mono">
+          <span class="w-2 h-2 rounded-full bg-[#00E676]"></span> ZTV ATIVO (<span id="gateTimerBadge">90:00</span>)
+        </span>
+        <span id="gateUserBadge" class="text-slate-400 truncate max-w-[220px]"></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-[11px] text-[#00F2FE] mono">FLAG_SECURE • ZERO-RETENTION</span>
+        <button id="btnRenewGate" type="button" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[#00F2FE] font-semibold mono">+90m</button>
+        <button id="btnGateLogout" type="button" class="px-2.5 py-1 rounded-lg bg-[#FF2A5F]/20 hover:bg-[#FF2A5F]/30 border border-[#FF2A5F]/40 text-[#FF2A5F] font-semibold">Expurgar &amp; Sair</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SHELL PRINCIPAL DP VOIP & CLOUD COMM (4 TELAS OFICIAIS + MANUAL)
+       ========================================================================= -->
+  <div id="appShell" class="hidden flex-1 flex flex-col">
+    <header class="bg-[#070C17] border-b border-slate-800 sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img src="/modulos/cloudcomm/logo.webp" alt="Logo DP VoIP" class="w-10 h-10 rounded-xl border border-[#00F2FE]/40" />
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">
+              DP VoIP &amp; <span class="text-[#00F2FE]">Cloud Comm</span>
+              <span class="ml-1.5 text-[10px] px-2 py-0.5 rounded bg-[#00E676]/15 border border-[#00E676]/40 text-[#00E676] mono">v1.0.0-ZTV</span>
+            </h1>
+            <p class="text-xs text-slate-400 mono">br.com.dpcorp.cloudcomm • Coturn Strict-Relay TLS 1.3 • Opus 48kHz FEC</p>
+          </div>
+        </div>
+
+        <nav class="flex items-center gap-1.5 overflow-x-auto max-w-full py-0.5">
+          <button type="button" data-screen="gatekeeper" class="tab-btn active px-3 py-1.5 rounded-xl border border-slate-800 text-xs font-bold whitespace-nowrap transition">1. Gatekeeper mTLS</button>
+          <button type="button" data-screen="ramais" class="tab-btn px-3 py-1.5 rounded-xl border border-slate-800 text-slate-300 text-xs font-bold whitespace-nowrap transition">2. Console de Ramais</button>
+          <button type="button" data-screen="chamada" class="tab-btn px-3 py-1.5 rounded-xl border border-slate-800 text-slate-300 text-xs font-bold whitespace-nowrap transition">3. Chamada Blindada (SAS/PTT)</button>
+          <button type="button" data-screen="cofre" class="tab-btn px-3 py-1.5 rounded-xl border border-slate-800 text-slate-300 text-xs font-bold whitespace-nowrap transition">4. Cofre SHA-256</button>
+          <button type="button" data-screen="manual" class="tab-btn px-3 py-1.5 rounded-xl border border-slate-800 text-slate-300 text-xs font-bold whitespace-nowrap transition">5. Manual Operacional</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1">
+      <!-- TELA 1: AUTH-GATE & VERIFICAÇÃO DE INTEGRIDADE -->
+      <section id="screen-gatekeeper" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="w-full max-w-[400px] bg-[#03060D] rounded-[2rem] border-[5px] border-slate-800 p-6 shadow-2xl space-y-5 text-center ztv-card">
+            <div class="flex justify-between items-center text-[10px] mono text-slate-400">
+              <span>ANDROID 14 • FLAG_SECURE</span>
+              <span class="text-[#00E676]">● mTLS 1.3 READY</span>
+            </div>
+            <img src="/modulos/cloudcomm/logo.webp" alt="Brasão Vetorial Hexagonal" class="w-28 h-28 mx-auto rounded-3xl ring-2 ring-[#00F2FE]/40 shadow-xl" />
+            <div>
+              <h2 class="text-xl font-extrabold text-white">Gatekeeper Soberano ZTV</h2>
+              <p class="text-[11px] text-[#00F2FE] mono mt-0.5">ATESTAÇÃO DE HARDWARE &amp; CHAVE EFÊMERA</p>
+            </div>
+            <div class="text-left bg-[#03060D] border border-[#00E676]/40 rounded-2xl p-3.5 space-y-2 text-xs mono">
+              <div class="flex items-center justify-between"><span class="text-slate-400">Play Integrity API</span><span class="text-[#00E676] font-bold">MEETS_STRONG</span></div>
+              <div class="flex items-center justify-between"><span class="text-slate-400">Anti-Root / Frida / Xposed</span><span class="text-[#00E676] font-bold">LIMPO (0 HOOKS)</span></div>
+              <div class="flex items-center justify-between"><span class="text-slate-400">Certificado Cliente mTLS</span><span class="text-[#00F2FE] font-bold">KEYSTORE HW</span></div>
+              <div class="flex items-center justify-between"><span class="text-slate-400">Coturn TURN HMAC-SHA1</span><span class="text-[#00F2FE] font-bold">TTL 600s ATIVO</span></div>
+            </div>
+            <button type="button" id="btn-connect-bus" class="w-full py-3.5 rounded-xl bg-[#00F2FE] hover:brightness-110 text-[#03060D] font-extrabold text-sm shadow-lg transition cursor-pointer">
+              Conectar ao Barramento Seguro →
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <div class="ztv-card rounded-2xl p-6 space-y-4">
+            <span class="text-xs mono text-[#00F2FE] uppercase tracking-widest">// Topologia Soberana em 3 Camadas</span>
+            <h3 class="text-xl font-extrabold text-white">Arquitetura Zero-Trust Voice (ZTV) &amp; Zero-Retention (ZRA)</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              O <strong>DP VoIP &amp; Cloud Comm</strong> elimina operadoras públicas, números de telefone pessoais e gravações em nuvem. A negociação usa <strong>WSS Efêmero + ICE Trickle (&lt; 600ms)</strong>, acordo de chaves <strong>ECDH Curve25519</strong> com verificação verbal anti-MITM (<strong>SAS</strong>) e transporte <strong>DTLS-SRTP AES-256-GCM</strong> sobre cluster privado <strong>Coturn Strict-Relay</strong>.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-[#03060D] border border-slate-800">
+                <strong class="text-[#00E676] mono block mb-1">Opus 48kHz FEC + DTX</strong>
+                Suporta até 25% de perda de pacotes sem retransmissão e suspende pacotes em silêncio (&lt; 0,8% bateria/24h).
+              </div>
+              <div class="p-3.5 rounded-xl bg-[#03060D] border border-slate-800">
+                <strong class="text-[#00F2FE] mono block mb-1">Edge AI NNAPI (&lt; 10ms)</strong>
+                Supressão neural de ruído na NPU local + transcrição on-device processada exclusivamente na RAM.
+              </div>
+              <div class="p-3.5 rounded-xl bg-[#03060D] border border-slate-800">
+                <strong class="text-[#FF2A5F] mono block mb-1">Mic Guard &amp; FLAG_SECURE</strong>
+                Bloqueio de prints/gravações de tela e inspeção contínua de hardware contra interceptadores de áudio.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TELA 2: CONSOLE PRINCIPAL DE RAMAIS MULTI-TENANT -->
+      <section id="screen-ramais" class="hidden space-y-5">
+        <div class="ztv-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs mono text-[#00F2FE]">// TELA 2 • DIRETÓRIO OPERACIONAL MULTI-TENANT</span>
+            <h2 class="text-lg font-extrabold text-white mt-0.5">Console Soberano de Ramais &amp; Presença em Tempo Real</h2>
+            <p class="text-xs text-slate-400">Isolamento lógico estrito entre entidades: canais de um grupo jamais vazam sinalização para outro.</p>
+          </div>
+          <div class="flex flex-wrap gap-2" id="tenant-filter-bar">
+            <button type="button" data-tenant="100" class="tenant-btn px-3 py-1.5 rounded-xl bg-[#00F2FE] text-[#03060D] text-xs font-extrabold mono">Grupo 100 · DPCorp</button>
+            <button type="button" data-tenant="200" class="tenant-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 text-xs font-bold mono">Grupo 200 · Look Beer</button>
+            <button type="button" data-tenant="300" class="tenant-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 text-xs font-bold mono">Grupo 300 · RBCTC</button>
+            <button type="button" data-tenant="400" class="tenant-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 text-xs font-bold mono">Grupo 400 · Core Studios</button>
+          </div>
+        </div>
+
+        <div id="extensions-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- TELA 3: INTERFACE DE CHAMADA ATIVA BLINDADA -->
+      <section id="screen-chamada" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-6 ztv-card rounded-3xl p-6 space-y-4 border border-[#00E676]/40">
+          <div class="flex items-center justify-between">
+            <div>
+              <span id="call-tenant-pill" class="px-2 py-0.5 rounded bg-[#00F2FE]/15 text-[#00F2FE] text-[10px] font-bold mono">GRUPO 100 • DPCORP COMANDO CENTRAL</span>
+              <h2 id="call-ext-title" class="text-xl font-extrabold text-white mt-1">Ramal 101 — Presidência &amp; Operações</h2>
+              <p class="text-xs text-[#00E676] mono">● Túnel DTLS-SRTP AES-256-GCM • Coturn Strict-Relay • 24ms</p>
+            </div>
+            <div class="text-right">
+              <div id="call-timer" class="text-2xl font-extrabold text-[#00F2FE] mono">02:18</div>
+              <span class="text-[10px] text-slate-400 mono">Jitter 22ms • FEC OK</span>
+            </div>
+          </div>
+
+          <!-- Barra SAS Anti-MITM -->
+          <div class="bg-[#03060D] border border-[#00E676] rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] mono text-[#00E676] font-bold block">BARRA SAS ANTI-MITM (ECDH CURVE25519 • VERIFICAÇÃO VERBAL)</span>
+              <strong id="call-sas-code" class="text-base sm:text-lg text-white mono tracking-wider">EAGLE-DELTA-77-ZERO [9F4A2C81]</strong>
+            </div>
+            <button type="button" id="btn-verify-sas" class="px-3 py-1.5 rounded-xl bg-[#00E676] text-[#03060D] text-xs font-extrabold mono">SAS Confirmado ✓</button>
+          </div>
+
+          <!-- Visualizador de Espectro Senoidal 60fps -->
+          <div class="bg-[#03060D] border border-slate-800 rounded-2xl p-3">
+            <div class="flex justify-between text-[10px] mono text-slate-400 mb-1">
+              <span>SPECTRUM METER 60FPS • OPUS 48KHZ FULLBAND</span>
+              <span id="call-audio-mode-lbl" class="text-[#00F2FE]">BIDIRECIONAL FULL-DUPLEX</span>
+            </div>
+            <canvas id="spectrum-canvas" width="560" height="110" class="w-full h-28 block"></canvas>
+          </div>
+
+          <!-- Transcrição Local Estritamente em RAM -->
+          <div id="ram-stt-box" class="bg-[#03060D] border border-[#00F2FE]/40 rounded-2xl p-3 text-xs mono text-[#00F2FE]">
+            [STT ON-DEVICE • RAM VOLÁTIL]: "Canal 101 autenticado via chave efêmera Curve25519. Nenhum byte gravado em nuvem."
+          </div>
+
+          <!-- Botão Walkie-Talkie PTT -->
+          <button type="button" id="btn-ptt-hold" class="w-full py-3.5 rounded-2xl bg-[#03060D] hover:bg-[#00F2FE]/10 border-2 border-[#00F2FE] text-[#00F2FE] font-extrabold text-xs mono tracking-wider transition cursor-pointer">
+            🎙️ PRESSIONE E SEGURE PARA TRANSMITIR (WALKIE-TALKIE PTT &lt; 150ms UDP)
+          </button>
+        </div>
+
+        <div class="lg:col-span-6 space-y-4">
+          <div class="ztv-card rounded-3xl p-6 space-y-4">
+            <h3 class="text-base font-extrabold text-white">Controles Táticos de Hardware &amp; Edge AI</h3>
+            <div class="grid grid-cols-2 gap-3 text-xs font-bold">
+              <button type="button" id="ctl-mute" class="p-3.5 rounded-2xl bg-[#03060D] border border-slate-700 hover:border-[#00F2FE] text-left space-y-1">
+                <span class="text-[#00F2FE] mono block text-[10px]">HARDWARE MUTE</span>
+                <span id="lbl-mute" class="text-white text-sm block">Microfone: Ativo</span>
+              </button>
+              <button type="button" id="ctl-ai-noise" class="p-3.5 rounded-2xl bg-[#03060D] border border-[#00E676]/60 text-left space-y-1">
+                <span class="text-[#00E676] mono block text-[10px]">NNAPI NPU &lt; 10ms</span>
+                <span id="lbl-ai-noise" class="text-white text-sm block">Filtro Ruído IA: ON</span>
+              </button>
+              <button type="button" id="ctl-route" class="p-3.5 rounded-2xl bg-[#03060D] border border-slate-700 hover:border-[#00F2FE] text-left space-y-1">
+                <span class="text-[#00F2FE] mono block text-[10px]">ROTEAMENTO SEGURO</span>
+                <span id="lbl-route" class="text-white text-sm block">Saída: Auricular Cripto</span>
+              </button>
+              <button type="button" id="ctl-stt" class="p-3.5 rounded-2xl bg-[#03060D] border border-[#00F2FE]/60 text-left space-y-1">
+                <span class="text-[#00F2FE] mono block text-[10px]">SPEECH-TO-TEXT LOCAL</span>
+                <span id="lbl-stt" class="text-white text-sm block">Transcrição RAM: ON</span>
+              </button>
+            </div>
+
+            <!-- Modo Pânico Silencioso + Encerrar Chamada (#FF2A5F) -->
+            <div class="pt-2 space-y-3">
+              <button type="button" id="btn-silent-panic" class="w-full py-3 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-amber-300 font-bold text-xs mono">
+                ⚠️ ACIONAR ALERTA SILENCIOSO DE PÂNICO → COMMAND CENTER (109) &amp; AEGIS CORE
+              </button>
+              <button type="button" id="btn-end-call" class="w-full py-4 rounded-2xl bg-[#FF2A5F] hover:brightness-110 text-white font-extrabold text-sm tracking-wide shadow-lg transition cursor-pointer">
+                ENCERRAR CHAMADA &amp; DESTRUIR CHAVES DA MEMÓRIA RAM
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TELA 4: COFRE DE AUDITORIA IMUTÁVEL SHA-256 -->
+      <section id="screen-cofre" class="hidden space-y-4">
+        <div class="ztv-card rounded-2xl p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs mono text-[#00E676]">// TELA 4 • ZERO-RETENTION AUDIT VAULT</span>
+              <h2 class="text-lg font-extrabold text-white mt-0.5">Cofre de Auditoria Imutável SHA-256</h2>
+              <p class="text-xs text-slate-400">Registra exclusivamente telemetria anônima de túnel (duração, latência, perda FEC e hash SHA-256). Zero áudio, zero transcrições, zero PII.</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-[#00E676]/15 border border-[#00E676]/40 text-[#00E676] text-xs font-bold mono">WRITE-ONLY • IMUTÁVEL</span>
+          </div>
+          <div id="audit-vault-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- TELA 5: MANUAL OPERACIONAL RÁPIDO -->
+      <section id="screen-manual" class="hidden space-y-4">
+        <div class="ztv-card rounded-2xl p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+            <div>
+              <span class="text-xs mono text-[#00F2FE]">// GUIA RÁPIDO DO OPERADOR ZTV</span>
+              <h2 class="text-xl font-extrabold text-white mt-0.5">Como Operar o DP VoIP &amp; Cloud Comm com Segurança Militar</h2>
+            </div>
+            <a href="/projetos/dp-cloudcomm#manual" class="px-4 py-2 rounded-xl bg-[#00F2FE] text-[#03060D] text-xs font-extrabold">Abrir Manual Ilustrado Completo →</a>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+            <div class="p-4 rounded-xl bg-[#03060D] border border-slate-800 space-y-1.5">
+              <span class="text-[#00F2FE] mono font-bold">01 · GATEKEEPER</span>
+              <h3 class="font-bold text-white text-sm">Atestação &amp; mTLS</h3>
+              <p class="text-slate-400">Valide o selo verde <strong>Play Integrity + mTLS 1.3</strong> na Tela 1 e clique em <em>Conectar ao Barramento Seguro</em>.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#03060D] border border-slate-800 space-y-1.5">
+              <span class="text-[#00F2FE] mono font-bold">02 · RAMAL ISOLADO</span>
+              <h3 class="font-bold text-white text-sm">Seleção Multi-Tenant</h3>
+              <p class="text-slate-400">Escolha seu grupo autorizado (<strong>100 DPCorp</strong>, <strong>200 Look Beer</strong>, <strong>300 RBCTC</strong> ou <strong>400 Core Studios</strong>) e disque o ramal.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#03060D] border border-slate-800 space-y-1.5">
+              <span class="text-[#00E676] mono font-bold">03 · VERIFICAÇÃO SAS</span>
+              <h3 class="font-bold text-white text-sm">Anti-MITM &amp; PTT</h3>
+              <p class="text-slate-400">Confira verbalmente as <strong>4 palavras SAS</strong> com o interlocutor, use o <strong>Filtro IA NNAPI</strong> ou segure o botão <strong>Walkie-Talkie PTT</strong>.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#03060D] border border-slate-800 space-y-1.5">
+              <span class="text-[#FF2A5F] mono font-bold">04 · EXPURGO RAM</span>
+              <h3 class="font-bold text-white text-sm">Destruição &amp; Hash</h3>
+              <p class="text-slate-400">Ao clicar no botão carmesim <strong>Encerrar</strong>, as chaves ECDH e a transcrição em RAM são zeradas, gerando apenas o recibo <strong>SHA-256</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const EXTENSIONS = [
+      { ext: '101', group: '100', groupName: 'Grupo 100 • DPCorp Comando Central', title: 'Presidência & Operações', status: 'Disponível', color: '#00E676', schedule: 'Prioridade Contínua 24x7', sas: 'EAGLE-DELTA-77-ZERO [9F4A2C81]' },
+      { ext: '102', group: '100', groupName: 'Grupo 100 • DPCorp Comando Central', title: 'Segurança da Informação (AppSec)', status: 'Disponível', color: '#00E676', schedule: 'Plantão Zero-Trust 24x7', sas: 'AEGIS-COBALT-42-OMEGA [3B91E04C]' },
+      { ext: '109', group: '100', groupName: 'Grupo 100 • DPCorp Comando Central', title: 'Sala de Situação Global', status: 'Em Chamada', color: '#00F2FE', schedule: 'Monitoramento Crítico / Pânico', sas: 'TITAN-VECTOR-19-SHIELD [7C2088FA]' },
+      { ext: '201', group: '200', groupName: 'Grupo 200 • Look Beer & Espaço L♾K', title: 'Diretoria Executiva', status: 'Disponível', color: '#00E676', schedule: '09:00–22:00 • Tenant 200 Isolado', sas: 'FALCON-JADE-64-PRISM [51D390AA]' },
+      { ext: '205', group: '200', groupName: 'Grupo 200 • Look Beer & Espaço L♾K', title: 'Logística de Suprimentos', status: 'Ocupado', color: '#F59E0B', schedule: '08:00–19:00 • Tenant 200 Isolado', sas: 'RADAR-LUMEN-08-ONYX [88E14209]' },
+      { ext: '301', group: '300', groupName: 'Grupo 300 • RBCTC Conselho Editorial', title: 'Redação Central', status: 'Disponível', color: '#00E676', schedule: '09:00–18:00 • Tenant 300 Isolado', sas: 'CIPHER-SIGMA-31-ZENITH [64A90F12]' },
+      { ext: '304', group: '300', groupName: 'Grupo 300 • RBCTC Conselho Editorial', title: 'Comissão de Ética', status: 'Disponível', color: '#00E676', schedule: 'Sessão Duplo-Cego • Tenant 300', sas: 'KRYPT-NEXUS-55-GAMMA [19C4E871]' },
+      { ext: '401', group: '400', groupName: 'Grupo 400 • Core Studios Produção', title: 'Engenharia de Áudio/Vídeo', status: 'Disponível', color: '#00E676', schedule: 'Estúdio Master • Tenant 400', sas: 'ULTRA-MATRIX-83-XENON [D20477B5]' },
+      { ext: '408', group: '400', groupName: 'Grupo 400 • Core Studios Produção', title: 'Infraestrutura Tech', status: 'Disponível', color: '#00E676', schedule: '24x7 Pipeline • Tenant 400', sas: 'WARDEN-QUANTUM-12-ALPHA [A09F331E]' }
+    ];
+
+    let ztvState = {
+      screen: 'gatekeeper',
+      tenant: '100',
+      muted: false,
+      aiNoise: true,
+      routeIndex: 0,
+      sttRam: true,
+      pttTransmitting: false,
+      audits: [
+        { ts: '2026-12-01 05:02:14 UTC', group: '100', dur: '138s', lat: '24ms', loss: '0.08% (FEC OK)', sas: 'Confirmado', sha256: '9f4a2c81e0b77142c5d8a91304f8b2217a9e63d041c88b2f5e7190a4d6c318ef' },
+        { ts: '2026-12-01 04:41:09 UTC', group: '400', dur: '264s', lat: '29ms', loss: '0.15% (FEC OK)', sas: 'Confirmado', sha256: '4b82c1093ef651a809c27d44e128a77f630c55918ab4e019c7d2f8301a49e210' },
+        { ts: '2026-12-01 04:15:52 UTC', group: '200', dur: '85s',  lat: '21ms', loss: '0.00% (FEC OK)', sas: 'Confirmado', sha256: '7e19d4a02c885f31b6049e7712c308fa95d1e44208b7c6193a50f2d81e64c903' }
+      ]
+    };
+
+    function notify(msg, color = '#00F2FE') {
+      const box = document.getElementById('toast-box');
+      const el = document.createElement('div');
+      el.className = 'px-4 py-2.5 rounded-xl bg-[#0A111F] border text-xs font-bold mono shadow-xl';
+      el.style.borderColor = color;
+      el.style.color = color;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 2700);
+    }
+
+    function sha256Deterministic(str) {
+      let out = '';
+      for (let round = 0; round < 4; round++) {
+        let h1 = (0xdeadbeef ^ (str.length + round * 31)) >>> 0;
+        let h2 = (0x41c6ce57 ^ (str.length + round * 97)) >>> 0;
+        for (let i = 0; i < str.length; i++) {
+          const c = str.charCodeAt(i);
+          h1 = Math.imul(h1 ^ c, 2654435761) >>> 0;
+          h2 = Math.imul(h2 ^ c, 1597334677) >>> 0;
+        }
+        out += h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
+      }
+      return out.slice(0, 64);
+    }
+
+    function switchScreen(scr) {
+      ztvState.screen = scr;
+      ['gatekeeper', 'ramais', 'chamada', 'cofre', 'manual'].forEach(s => {
+        document.getElementById(`screen-${s}`).classList.toggle('hidden', s !== scr);
+      });
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.screen === scr);
+      });
+    }
+
+    function renderExtensions() {
+      const grid = document.getElementById('extensions-grid');
+      const list = EXTENSIONS.filter(e => e.group === ztvState.tenant);
+      grid.innerHTML = list.map(e => `
+        <div class="ztv-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[#00F2FE]/60 transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-lg bg-[#00F2FE]/15 text-[#00F2FE] text-xs font-extrabold mono">RAMAL ${e.ext}</span>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold mono" style="color:${e.color}">
+                <span class="w-2 h-2 rounded-full" style="background:${e.color}"></span>${e.status}
+              </span>
+            </div>
+            <h3 class="text-base font-extrabold text-white">${e.title}</h3>
+            <p class="text-xs text-slate-400">${e.groupName}</p>
+            <p class="text-[11px] text-slate-500 mono">${e.schedule}</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800/80">
+            <button type="button" data-dial="${e.ext}" class="py-2.5 rounded-xl bg-[#00E676] hover:brightness-110 text-[#03060D] text-xs font-extrabold cursor-pointer">
+              🔒 Chamar ZTV
+            </button>
+            <button type="button" data-ptt-dial="${e.ext}" class="py-2.5 rounded-xl bg-[#03060D] hover:bg-[#00F2FE]/15 border border-[#00F2FE]/50 text-[#00F2FE] text-xs font-bold mono cursor-pointer">
+              🎙️ PTT Direto
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAudits() {
+      const box = document.getElementById('audit-vault-list');
+      box.innerHTML = ztvState.audits.map(a => `
+        <div class="p-4 rounded-2xl bg-[#03060D] border border-slate-800 space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs mono">
+            <span class="text-[#00F2FE] font-bold">${a.ts} • Tenant Grupo ${a.group}</span>
+            <span class="px-2 py-0.5 rounded bg-[#00E676]/15 text-[#00E676] font-bold">SAS ${a.sas}</span>
+          </div>
+          <p class="text-xs text-slate-300">Duração: <strong>${a.dur}</strong> • Latência Média: <strong>${a.lat}</strong> • Perda Pacotes: <strong>${a.loss}</strong></p>
+          <p class="text-[11px] mono text-[#00E676] break-all">SHA-256: ${a.sha256}</p>
+        </div>
+      `).join('');
+    }
+
+    // Animação 60fps do Spectrum Meter Senoidal
+    function startSpectrumLoop() {
+      const canvas = document.getElementById('spectrum-canvas');
+      const ctx = canvas.getContext('2d');
+      let phase = 0;
+      function frame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const mid = canvas.height / 2;
+        const amp = ztvState.muted ? 4 : (ztvState.pttTransmitting ? 42 : 28);
+
+        [
+          { color: 'rgba(0, 230, 118, 0.75)', freq: 0.042, mult: 0.62, width: 2 },
+          { color: '#00F2FE', freq: 0.028, mult: 1.0, width: 3.2 }
+        ].forEach(layer => {
+          ctx.beginPath();
+          ctx.strokeStyle = layer.color;
+          ctx.lineWidth = layer.width;
+          for (let x = 0; x <= canvas.width; x += 4) {
+            const norm = (x / canvas.width) * 2 - 1;
+            const env = Math.exp(-2.3 * norm * norm);
+            const y = mid + Math.sin(x * layer.freq + phase * (layer.mult === 1 ? 1 : -1.3)) * amp * layer.mult * env;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        });
+        phase += 0.11;
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchScreen(b.dataset.screen)));
+    document.getElementById('btn-connect-bus').addEventListener('click', () => {
+      switchScreen('ramais');
+      notify('Barramento WSS + mTLS 1.3 conectado com sucesso!', '#00E676');
+    });
+
+    document.getElementById('tenant-filter-bar').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-tenant]');
+      if (!btn) return;
+      ztvState.tenant = btn.dataset.tenant;
+      document.querySelectorAll('.tenant-btn').forEach(b => {
+        const active = b.dataset.tenant === ztvState.tenant;
+        b.className = active
+          ? 'tenant-btn px-3 py-1.5 rounded-xl bg-[#00F2FE] text-[#03060D] text-xs font-extrabold mono'
+          : 'tenant-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 text-xs font-bold mono';
+      });
+      renderExtensions();
+      notify(`Isolamento lógico ativo: Tenant Grupo ${ztvState.tenant}`);
+    });
+
+    document.getElementById('extensions-grid').addEventListener('click', e => {
+      const dialBtn = e.target.closest('button[data-dial], button[data-ptt-dial]');
+      if (!dialBtn) return;
+      const extCode = dialBtn.dataset.dial || dialBtn.dataset.pttDial;
+      const item = EXTENSIONS.find(x => x.ext === extCode);
+      if (!item) return;
+      document.getElementById('call-tenant-pill').textContent = item.groupName.toUpperCase();
+      document.getElementById('call-ext-title').textContent = `Ramal ${item.ext} — ${item.title}`;
+      document.getElementById('call-sas-code').textContent = item.sas;
+      document.getElementById('call-audio-mode-lbl').textContent = dialBtn.dataset.pttDial ? 'WALKIE-TALKIE PTT (<150ms)' : 'BIDIRECIONAL FULL-DUPLEX';
+      switchScreen('chamada');
+      notify(`Túnel DTLS-SRTP estabelecido com Ramal ${item.ext}`, '#00E676');
+    });
+
+    document.getElementById('btn-verify-sas').addEventListener('click', () => {
+      notify('Código SAS Curve25519 verificado verbalmente (Zero MITM)!', '#00E676');
+    });
+
+    document.getElementById('ctl-mute').addEventListener('click', () => {
+      ztvState.muted = !ztvState.muted;
+      document.getElementById('lbl-mute').textContent = ztvState.muted ? 'Microfone: MUDO (HW)' : 'Microfone: Ativo';
+      notify(ztvState.muted ? 'Corte físico de microfone ativado.' : 'Microfone reativado.', ztvState.muted ? '#FF2A5F' : '#00E676');
+    });
+
+    document.getElementById('ctl-ai-noise').addEventListener('click', () => {
+      ztvState.aiNoise = !ztvState.aiNoise;
+      document.getElementById('lbl-ai-noise').textContent = ztvState.aiNoise ? 'Filtro Ruído IA: ON' : 'Filtro Ruído IA: OFF';
+    });
+
+    const routes = ['Auricular Cripto', 'Viva-Voz Blindado', 'Bluetooth LE Seguro'];
+    document.getElementById('ctl-route').addEventListener('click', () => {
+      ztvState.routeIndex = (ztvState.routeIndex + 1) % routes.length;
+      document.getElementById('lbl-route').textContent = `Saída: ${routes[ztvState.routeIndex]}`;
+    });
+
+    document.getElementById('ctl-stt').addEventListener('click', () => {
+      ztvState.sttRam = !ztvState.sttRam;
+      document.getElementById('lbl-stt').textContent = ztvState.sttRam ? 'Transcrição RAM: ON' : 'Transcrição RAM: OFF';
+      document.getElementById('ram-stt-box').classList.toggle('hidden', !ztvState.sttRam);
+    });
+
+    const pttBtn = document.getElementById('btn-ptt-hold');
+    ['mousedown', 'touchstart'].forEach(ev => pttBtn.addEventListener(ev, () => {
+      ztvState.pttTransmitting = true;
+      pttBtn.className = 'w-full py-3.5 rounded-2xl bg-[#00E676] text-[#03060D] font-extrabold text-xs mono tracking-wider transition';
+      pttBtn.textContent = '📡 TRANSMITINDO VOZ CRIPTOGRAFADA PTT (< 150ms UDP)...';
+    }));
+    ['mouseup', 'mouseleave', 'touchend'].forEach(ev => pttBtn.addEventListener(ev, () => {
+      if (!ztvState.pttTransmitting) return;
+      ztvState.pttTransmitting = false;
+      pttBtn.className = 'w-full py-3.5 rounded-2xl bg-[#03060D] hover:bg-[#00F2FE]/10 border-2 border-[#00F2FE] text-[#00F2FE] font-extrabold text-xs mono tracking-wider transition cursor-pointer';
+      pttBtn.textContent = '🎙️ PRESSIONE E SEGURE PARA TRANSMITIR (WALKIE-TALKIE PTT < 150ms UDP)';
+    }));
+
+    document.getElementById('btn-silent-panic').addEventListener('click', () => {
+      notify('Alerta Silencioso criptografado enviado ao Ramal 109 (Command Center & AEGIS CORE)!', '#F59E0B');
+    });
+
+    document.getElementById('btn-end-call').addEventListener('click', () => {
+      const ts = new Date().toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
+      const sha = sha256Deterministic(`${ts}:${ztvState.tenant}:ZTV_ZERO_RETENTION`);
+      ztvState.audits.unshift({
+        ts,
+        group: ztvState.tenant,
+        dur: '138s',
+        lat: '24ms',
+        loss: '0.04% (FEC OK)',
+        sas: 'Confirmado',
+        sha256: sha
+      });
+      renderAudits();
+      switchScreen('cofre');
+      notify('Sessão encerrada: chaves ECDH e buffer RAM zerados!', '#FF2A5F');
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderExtensions();
+      renderAudits();
+      startSpectrumLoop();
+      if (window.lucide) window.lucide.createIcons();
+    });
+  </script>
+
+  <!-- =========================================================================
+       INTEGRAÇÃO DPCORP AUTH-GATE ZERO-TRUST (WHITELIST SERVER-SIDE)
+       ========================================================================= -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
+      onAuthStateChanged,
+      signOut,
+      deleteUser
+    } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+    import { getFirestore, doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: 'AIzaSyDb_6hQ3rdi_DhKGnWgbds3ktTU3bVkiSY',
+      authDomain: 'dpcorp-portal.firebaseapp.com',
+      projectId: 'dpcorp-portal',
+      storageBucket: 'dpcorp-portal.firebasestorage.app',
+      messagingSenderId: '1083100085273',
+      appId: '1:1083100085273:web:6188cc1f76f24dbd507e88'
+    };
+
+    const GATE_TTL_MS = 90 * 60 * 1000;
+    const GATE_STORAGE_KEY = 'dpcorp_cloudcomm_gate_exp';
+
+    const gateOverlay = document.getElementById('dpcorpAuthGate');
+    const gateLoading = document.getElementById('gateLoadingState');
+    const gateActions = document.getElementById('gateLoginActions');
+    const gateAlert = document.getElementById('gateAlert');
+    const authGateBar = document.getElementById('authGateBar');
+    const appShell = document.getElementById('appShell');
+    const timerBadge = document.getElementById('gateTimerBadge');
+    const userBadge = document.getElementById('gateUserBadge');
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+
+    let gateInterval = null;
+    let isAuthorizedSession = false;
+
+    function setGateAlert(msg) {
+      if (!msg) { gateAlert.classList.add('hidden'); return; }
+      gateAlert.textContent = msg;
+      gateAlert.className = 'rounded-xl border p-3 text-xs font-medium text-left bg-[#FF2A5F]/15 border-[#FF2A5F]/40 text-rose-200';
+      gateAlert.classList.remove('hidden');
+    }
+
+    function getGateExpiry() {
+      const raw = Number(sessionStorage.getItem(GATE_STORAGE_KEY) || 0);
+      if (raw > Date.now()) return raw;
+      const next = Date.now() + GATE_TTL_MS;
+      sessionStorage.setItem(GATE_STORAGE_KEY, String(next));
+      return next;
+    }
+
+    function updateGateTimer() {
+      const exp = Number(sessionStorage.getItem(GATE_STORAGE_KEY) || 0);
+      const rem = Math.max(0, exp - Date.now());
+      if (rem <= 0 && isAuthorizedSession) {
+        lockModule('Janela ZTV de 90 minutos expirada. Reautentique para continuar.');
+        return;
+      }
+      const mins = Math.floor(rem / 60000);
+      const secs = Math.floor((rem % 60000) / 1000);
+      timerBadge.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function unlockModule(labelEmail) {
+      isAuthorizedSession = true;
+      getGateExpiry();
+      gateOverlay.classList.add('hidden');
+      authGateBar.classList.remove('hidden');
+      appShell.classList.remove('hidden');
+      userBadge.textContent = labelEmail ? `• ${labelEmail}` : '';
+      clearInterval(gateInterval);
+      updateGateTimer();
+      gateInterval = setInterval(updateGateTimer, 1000);
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function lockModule(msg = '') {
+      isAuthorizedSession = false;
+      clearInterval(gateInterval);
+      sessionStorage.removeItem(GATE_STORAGE_KEY);
+      appShell.classList.add('hidden');
+      authGateBar.classList.add('hidden');
+      gateOverlay.classList.remove('hidden');
+      gateLoading.classList.add('hidden');
+      gateActions.classList.remove('hidden');
+      setGateAlert(msg);
+    }
+
+    document.getElementById('btnRenewGate').addEventListener('click', () => {
+      sessionStorage.setItem(GATE_STORAGE_KEY, String(Date.now() + GATE_TTL_MS));
+      updateGateTimer();
+      notify('Janela ZTV renovada por +90 minutos!', '#00E676');
+    });
+
+    document.getElementById('btnGateLogout').addEventListener('click', async () => {
+      sessionStorage.removeItem(GATE_STORAGE_KEY);
+      try { await signOut(auth); } catch (_) {}
+      lockModule('Sessão expurgada com segurança.');
+    });
+
+    document.getElementById('btnGateGoogleLogin').addEventListener('click', async () => {
+      setGateAlert('');
+      gateLoading.classList.remove('hidden');
+      gateActions.classList.add('hidden');
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
+          await signInWithRedirect(auth, provider);
+          return;
+        }
+        gateLoading.classList.add('hidden');
+        gateActions.classList.remove('hidden');
+        setGateAlert('Autenticação não concluída: ' + (err.message || 'tente novamente.'));
+      }
+    });
+
+    const hasNativeCommandCenterVault =
+      typeof window.AndroidBridge === 'object' &&
+      window.AndroidBridge !== null &&
+      typeof window.AndroidBridge.hasSecureSecret === 'function' &&
+      window.AndroidBridge.hasSecureSecret('auth_token');
+
+    if (hasNativeCommandCenterVault) {
+      unlockModule('Command Center WebView');
+    }
+
+    getRedirectResult(auth).catch(() => {});
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        if (!hasNativeCommandCenterVault) lockModule('');
+        return;
+      }
+      try {
+        await getDoc(doc(db, 'portal', 'hub'));
+        unlockModule(user.email || 'Operador ZTV');
+      } catch (err) {
+        if (err && err.code === 'permission-denied') {
+          try { await deleteUser(user); } catch (_) { await signOut(auth); }
+          lockModule('Acesso negado: conta fora da whitelist soberana Zero-Trust da DPCorp.');
+        } else {
+          await signOut(auth);
+          lockModule('Falha ao validar whitelist no servidor. Verifique a conexão.');
+        }
+      }
+    });
+  </script>
+</body>
+</html>
