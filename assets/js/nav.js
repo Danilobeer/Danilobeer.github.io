@@ -175,24 +175,27 @@
 
       <div class="dp-dd">
         <button type="button" class="dp-dd-trigger" aria-expanded="false">
-          <span data-i18n="nav.projects">Projetos</span> (<span class="dp-public-count">23</span>)<span class="dp-dd-caret">▾</span>
+          <span data-i18n="nav.projects">Projetos</span> (<span class="dp-public-count">29</span>)<span class="dp-dd-caret">▾</span>
         </button>
         <div class="dp-dd-panel dp-dd-mega" role="menu">
           <div class="dp-dd-group">
-            <h5>Segurança &amp; Rede (5)</h5>
+            <h5>Segurança &amp; Core (6)</h5>
             <a href="/projetos/dpcorp-command-center">DPCorp Command Center</a>
             <a href="/projetos/aegis-core">AEGIS CORE &amp; AdSilence</a>
             <a href="/projetos/dpnetcontrol">DPNetControl</a>
             <a href="/projetos/dpsysdoctor">DPSysDoctor</a>
             <a href="/projetos/dp-cloudcomm">DP VoIP &amp; Cloud Comm (ZTV)</a>
+            <a href="/projetos/nosso-portal-app">Nosso Portal Android</a>
           </div>
           <div class="dp-dd-group">
-            <h5>Android &amp; Casa Conectada (5)</h5>
+            <h5>Android &amp; Casa Conectada (7)</h5>
             <a href="/projetos/dp-files">DP Files</a>
             <a href="/projetos/dpradar">DPRadar (Scanner POS)</a>
             <a href="/projetos/auracast-tv">AuraCast TV</a>
             <a href="/projetos/dpmultitela">DPMultiTela</a>
             <a href="/projetos/dpsmarthome">DPSmartHome</a>
+            <a href="/projetos/kinetic-pulse">DPCorp KineticPulse</a>
+            <a href="/projetos/pulsetap">PulseTap AOSP</a>
           </div>
           <div class="dp-dd-group">
             <h5>IA &amp; Criadores (4)</h5>
@@ -202,15 +205,16 @@
             <a href="/projetos/dp-omnidesk-ia">DP OmniDesk IA (Multi-Fila)</a>
           </div>
           <div class="dp-dd-group">
-            <h5>Mídia, Ciência &amp; Marcas (5)</h5>
+            <h5>Mídia, Games, Ciência &amp; Marcas (6)</h5>
             <a href="/projetos/rbctc">RBCTC — Revista Científica</a>
             <a href="/projetos/look-beer">Look Beer®</a>
             <a href="/projetos/look-brewlab">Look BrewLab 4.0 (IoT &amp; IA)</a>
             <a href="/projetos/core-studios">Core Studios &amp; Automação</a>
             <a href="/projetos/core-studio-flow">Core Studio Flow (FFmpeg)</a>
+            <a href="/projetos/levante-se">DPGames · LEVANTE-SE (3D)</a>
           </div>
           <div class="dp-dd-group" style="grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px;">
-            <h5 style="color:#2dd4bf;">Operações, Fiscal &amp; Gestão Comercial (4 + Consoles)</h5>
+            <h5 style="color:#2dd4bf;">Operações, Varejo &amp; Fiscal (6 + Consoles)</h5>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;">
               <a href="/projetos/girosync">📘 <strong>GiroSync Global</strong> — Inventário AR &amp; SOC 1</a>
               <a href="/modulos/girosync/">▶ <strong>Console GiroSync</strong></a>
@@ -220,6 +224,8 @@
               <a href="/modulos/fiscal-margem/">▶ <strong>Console Fiscal &amp; Margem</strong></a>
               <a href="/projetos/dp-shift-ops">📘 <strong>DP Shift &amp; Ops</strong> — Motor CLT &amp; Pausas</a>
               <a href="/modulos/omnidesk/">▶ <strong>Console DP OmniDesk IA</strong></a>
+              <a href="/projetos/omniloja">📘 <strong>DPCorp OmniLoja &amp; Store Mobile</strong></a>
+              <a href="/projetos/preco-certo-pro">📘 <strong>Preço Certo Pro</strong> — Consultor de Preços</a>
             </div>
           </div>
         </div>
@@ -293,24 +299,27 @@
       <a href="/" class="mob-link" data-i18n="nav.home">Início</a>
 
       <details class="mob-acc">
-        <summary>Segurança &amp; Rede (5)</summary>
+        <summary>Segurança &amp; Core (6)</summary>
         <div class="mob-sub">
           <a href="/projetos/dpcorp-command-center">DPCorp Command Center</a>
           <a href="/projetos/aegis-core">AEGIS CORE &amp; AdSilence</a>
           <a href="/projetos/dpnetcontrol">DPNetControl</a>
           <a href="/projetos/dpsysdoctor">DPSysDoctor</a>
           <a href="/projetos/dp-cloudcomm">DP VoIP &amp; Cloud Comm (ZTV)</a>
+          <a href="/projetos/nosso-portal-app">Nosso Portal Android</a>
         </div>
       </details>
 
       <details class="mob-acc">
-        <summary>Android &amp; Casa Conectada (5)</summary>
+        <summary>Android &amp; Casa Conectada (7)</summary>
         <div class="mob-sub">
           <a href="/projetos/dp-files">DP Files</a>
           <a href="/projetos/dpradar">DPRadar (Scanner POS)</a>
           <a href="/projetos/auracast-tv">AuraCast TV</a>
           <a href="/projetos/dpmultitela">DPMultiTela</a>
           <a href="/projetos/dpsmarthome">DPSmartHome</a>
+          <a href="/projetos/kinetic-pulse">DPCorp KineticPulse</a>
+          <a href="/projetos/pulsetap">PulseTap AOSP</a>
         </div>
       </details>
 
@@ -326,18 +335,19 @@
       </details>
 
       <details class="mob-acc">
-        <summary>Mídia, Ciência &amp; Marcas (5)</summary>
+        <summary>Mídia, Games, Ciência &amp; Marcas (6)</summary>
         <div class="mob-sub">
           <a href="/projetos/rbctc">RBCTC — Revista Científica</a>
           <a href="/projetos/look-beer">Look Beer®</a>
           <a href="/projetos/look-brewlab">Look BrewLab 4.0</a>
           <a href="/projetos/core-studios">Core Studios &amp; Automação</a>
           <a href="/projetos/core-studio-flow">Core Studio Flow</a>
+          <a href="/projetos/levante-se">DPGames · LEVANTE-SE (3D)</a>
         </div>
       </details>
 
       <details class="mob-acc">
-        <summary style="color:#5eead4;">Operações &amp; Fiscal (4 + Consoles)</summary>
+        <summary style="color:#5eead4;">Operações, Varejo &amp; Fiscal (6 + Consoles)</summary>
         <div class="mob-sub">
           <a href="/projetos/girosync">📘 GiroSync Global (Manual &amp; Produtos)</a>
           <a href="/modulos/girosync/">▶ Console GiroSync</a>
@@ -346,6 +356,8 @@
           <a href="/projetos/fiscal-margem">📘 DP Fiscal &amp; Margem Express</a>
           <a href="/modulos/fiscal-margem/">▶ Console Fiscal &amp; Margem</a>
           <a href="/projetos/dp-shift-ops">📘 DP Shift &amp; Ops (Motor CLT)</a>
+          <a href="/projetos/omniloja">📘 DPCorp OmniLoja &amp; Store Mobile</a>
+          <a href="/projetos/preco-certo-pro">📘 Preço Certo Pro</a>
         </div>
       </details>
 
