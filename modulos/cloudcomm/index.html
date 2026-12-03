@@ -576,164 +576,17 @@
     });
   </script>
 
-  <!-- =========================================================================
-       INTEGRAÇÃO DPCORP AUTH-GATE ZERO-TRUST (WHITELIST SERVER-SIDE)
-       ========================================================================= -->
-  <script type="module">
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-    import {
-      getAuth,
-      GoogleAuthProvider,
-      signInWithPopup,
-      signInWithRedirect,
-      getRedirectResult,
-      onAuthStateChanged,
-      signOut,
-      deleteUser
-    } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-    import { getFirestore, doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
-
-    const firebaseConfig = {
-      apiKey: 'AIzaSyDb_6hQ3rdi_DhKGnWgbds3ktTU3bVkiSY',
-      authDomain: 'dpcorp-portal.firebaseapp.com',
-      projectId: 'dpcorp-portal',
-      storageBucket: 'dpcorp-portal.firebasestorage.app',
-      messagingSenderId: '1083100085273',
-      appId: '1:1083100085273:web:6188cc1f76f24dbd507e88'
-    };
-
-    const GATE_TTL_MS = 90 * 60 * 1000;
-    const GATE_STORAGE_KEY = 'dpcorp_cloudcomm_gate_exp';
-
-    const gateOverlay = document.getElementById('dpcorpAuthGate');
-    const gateLoading = document.getElementById('gateLoadingState');
-    const gateActions = document.getElementById('gateLoginActions');
-    const gateAlert = document.getElementById('gateAlert');
-    const authGateBar = document.getElementById('authGateBar');
-    const appShell = document.getElementById('appShell');
-    const timerBadge = document.getElementById('gateTimerBadge');
-    const userBadge = document.getElementById('gateUserBadge');
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    const provider = new GoogleAuthProvider();
-    provider.setCustomParameters({ prompt: 'select_account' });
-
-    let gateInterval = null;
-    let isAuthorizedSession = false;
-
-    function setGateAlert(msg) {
-      if (!msg) { gateAlert.classList.add('hidden'); return; }
-      gateAlert.textContent = msg;
-      gateAlert.className = 'rounded-xl border p-3 text-xs font-medium text-left bg-[#FF2A5F]/15 border-[#FF2A5F]/40 text-rose-200';
-      gateAlert.classList.remove('hidden');
-    }
-
-    function getGateExpiry() {
-      const raw = Number(sessionStorage.getItem(GATE_STORAGE_KEY) || 0);
-      if (raw > Date.now()) return raw;
-      const next = Date.now() + GATE_TTL_MS;
-      sessionStorage.setItem(GATE_STORAGE_KEY, String(next));
-      return next;
-    }
-
-    function updateGateTimer() {
-      const exp = Number(sessionStorage.getItem(GATE_STORAGE_KEY) || 0);
-      const rem = Math.max(0, exp - Date.now());
-      if (rem <= 0 && isAuthorizedSession) {
-        lockModule('Janela ZTV de 90 minutos expirada. Reautentique para continuar.');
-        return;
-      }
-      const mins = Math.floor(rem / 60000);
-      const secs = Math.floor((rem % 60000) / 1000);
-      timerBadge.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-    }
-
-    function unlockModule(labelEmail) {
-      isAuthorizedSession = true;
-      getGateExpiry();
-      gateOverlay.classList.add('hidden');
-      authGateBar.classList.remove('hidden');
-      appShell.classList.remove('hidden');
-      userBadge.textContent = labelEmail ? `• ${labelEmail}` : '';
-      clearInterval(gateInterval);
-      updateGateTimer();
-      gateInterval = setInterval(updateGateTimer, 1000);
+  <!-- Modo Aberto (sem Firebase Auth / APIs externas) -->
+  <script>
+    (function openCloudCommDirectly() {
+      const gateOverlay = document.getElementById('dpcorpAuthGate');
+      const authGateBar = document.getElementById('authGateBar');
+      const appShell = document.getElementById('appShell');
+      if (gateOverlay) gateOverlay.classList.add('hidden');
+      if (authGateBar) authGateBar.classList.add('hidden');
+      if (appShell) appShell.classList.remove('hidden');
       if (window.lucide) window.lucide.createIcons();
-    }
-
-    function lockModule(msg = '') {
-      isAuthorizedSession = false;
-      clearInterval(gateInterval);
-      sessionStorage.removeItem(GATE_STORAGE_KEY);
-      appShell.classList.add('hidden');
-      authGateBar.classList.add('hidden');
-      gateOverlay.classList.remove('hidden');
-      gateLoading.classList.add('hidden');
-      gateActions.classList.remove('hidden');
-      setGateAlert(msg);
-    }
-
-    document.getElementById('btnRenewGate').addEventListener('click', () => {
-      sessionStorage.setItem(GATE_STORAGE_KEY, String(Date.now() + GATE_TTL_MS));
-      updateGateTimer();
-      notify('Janela ZTV renovada por +90 minutos!', '#00E676');
-    });
-
-    document.getElementById('btnGateLogout').addEventListener('click', async () => {
-      sessionStorage.removeItem(GATE_STORAGE_KEY);
-      try { await signOut(auth); } catch (_) {}
-      lockModule('Sessão expurgada com segurança.');
-    });
-
-    document.getElementById('btnGateGoogleLogin').addEventListener('click', async () => {
-      setGateAlert('');
-      gateLoading.classList.remove('hidden');
-      gateActions.classList.add('hidden');
-      try {
-        await signInWithPopup(auth, provider);
-      } catch (err) {
-        if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
-          await signInWithRedirect(auth, provider);
-          return;
-        }
-        gateLoading.classList.add('hidden');
-        gateActions.classList.remove('hidden');
-        setGateAlert('Autenticação não concluída: ' + (err.message || 'tente novamente.'));
-      }
-    });
-
-    const hasNativeCommandCenterVault =
-      typeof window.AndroidBridge === 'object' &&
-      window.AndroidBridge !== null &&
-      typeof window.AndroidBridge.hasSecureSecret === 'function' &&
-      window.AndroidBridge.hasSecureSecret('auth_token');
-
-    if (hasNativeCommandCenterVault) {
-      unlockModule('Command Center WebView');
-    }
-
-    getRedirectResult(auth).catch(() => {});
-
-    onAuthStateChanged(auth, async (user) => {
-      if (!user) {
-        if (!hasNativeCommandCenterVault) lockModule('');
-        return;
-      }
-      try {
-        await getDoc(doc(db, 'portal', 'hub'));
-        unlockModule(user.email || 'Operador ZTV');
-      } catch (err) {
-        if (err && err.code === 'permission-denied') {
-          try { await deleteUser(user); } catch (_) { await signOut(auth); }
-          lockModule('Acesso negado: conta fora da whitelist soberana Zero-Trust da DPCorp.');
-        } else {
-          await signOut(auth);
-          lockModule('Falha ao validar whitelist no servidor. Verifique a conexão.');
-        }
-      }
-    });
+    })();
   </script>
 </body>
 </html>

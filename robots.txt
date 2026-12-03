@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dpcorp-portal.web.app/sitemap.xml
+Sitemap: https://danilobeer.github.io/sitemap.xml

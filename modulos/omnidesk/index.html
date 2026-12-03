@@ -43,41 +43,19 @@
   </style>
 </head>
 <body>
-  <div id="authGate" class="gate-wrap">
-    <div class="gate-card">
-      <div class="mono" style="font-size:0.72rem;color:#00F2FE;margin-bottom:6px;">ATIVO #22 · DPCORP AUTH-GATE</div>
-      <h1 style="font-size:1.35rem;margin-bottom:8px;">DP OmniDesk IA (v1.0.0)</h1>
-      <p style="font-size:0.85rem;color:#9AA7BD;margin-bottom:18px;">
-        Central unificada de atendimento com isolamento lógico estrito entre <strong>look-beer</strong>, <strong>dpcorp-ops</strong> e <strong>rbctc</strong>.
-      </p>
-      <div id="gateLoading" class="mono" style="font-size:0.8rem;color:#00F2FE;margin-bottom:14px;">Validando credenciais no Sentinel Admin / Firestore...</div>
-      <div id="gateLoginActions" class="hidden">
-        <form id="gateEmailForm" style="display:flex;flex-direction:column;gap:10px;margin-bottom:12px;">
-          <input id="gateEmailInput" class="input" type="email" required autocomplete="email" placeholder="E-mail autorizado" />
-          <input id="gatePassInput" class="input" type="password" required autocomplete="current-password" placeholder="Senha" />
-          <button type="submit" class="btn-cyan" style="width:100%;">Entrar com E-mail e Senha</button>
-          <button id="btnGateResetPass" type="button" style="background:none;border:none;color:#00F2FE;font-size:0.78rem;text-align:right;cursor:pointer;">Esqueci minha senha</button>
-        </form>
-        <button id="btnGateGoogleLogin" type="button" class="btn-outline" style="width:100%;justify-content:center;margin-bottom:12px;">Entrar com Google</button>
-        <a href="/projetos/dp-omnidesk-ia" style="display:block;text-align:center;font-size:0.78rem;color:#64748B;text-decoration:none;">← Voltar à Página Institucional</a>
-      </div>
-      <div id="gateAlert" class="hidden" style="margin-top:12px;padding:10px;border-radius:10px;border:1px solid rgba(255,42,95,0.4);color:#FF2A5F;font-size:0.8rem;"></div>
-    </div>
-  </div>
-
-  <main id="omniConsole" class="console-shell hidden">
+  <main id="omniConsole" class="console-shell">
     <div class="topbar">
       <div style="display:flex;align-items:center;gap:12px;">
         <img src="/modulos/omnidesk/logo.webp" alt="DP OmniDesk IA" style="width:46px;height:46px;border-radius:12px;border:1px solid rgba(0,242,254,0.4);" />
         <div>
-          <span class="mono" style="font-size:0.72rem;color:#00F2FE;">ATIVO #22 · MULTI-TENANT LOGICAL ISOLATION</span>
+          <span class="mono" style="font-size:0.72rem;color:#00F2FE;">ATIVO #22 · MODO ABERTO (SEM AUTENTICAÇÃO)</span>
           <h2 style="font-size:1.4rem;">DP OmniDesk IA · Central de Atendimento &amp; Copiloto</h2>
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <a href="/modulos/cloudcomm" class="btn-outline">📞 Discar Ramal 200 (DP VoIP)</a>
-        <span id="userBadge" class="mono" style="font-size:0.78rem;color:#9AA7BD;"></span>
-        <button id="btnLogout" type="button" class="btn-outline">Sair</button>
+        <span id="userBadge" class="mono" style="font-size:0.78rem;color:#00E676;">Modo Local</span>
+        <a href="/" class="btn-outline">← Portal</a>
       </div>
     </div>
 
@@ -119,24 +97,7 @@
     </div>
   </main>
 
-  <script type="module">
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-    import { getFirestore, doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
-
-    const firebaseConfig = window.__DPCORP_FIREBASE_CONFIG__ || {
-      apiKey: 'AIzaSyDb_6hQ3rdi_DhKGnWgbds3ktTU3bVkiSY',
-      authDomain: 'dpcorp-portal.firebaseapp.com',
-      projectId: 'dpcorp-portal',
-      storageBucket: 'dpcorp-portal.firebasestorage.app',
-      messagingSenderId: '1083100085273',
-      appId: '1:1083100085273:web:6188cc1f76f24dbd507e88'
-    };
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    const provider = new GoogleAuthProvider();
-
+  <script>
     const SEED_TICKETS = {
       'dpcorp-ops': [
         { p: 'OMNI-2026-4102', c: 'VOIP #200', a: 'Sincronização lote câmara fria GiroSync ZN-02', prio: 'ALTA', sla: 'DENTRO SLA', cls: 'b-ok' },
@@ -186,50 +147,7 @@
         `[FILA ISOLADA: ${activeQueue}] Texto sanitizado: "${clean || '(vazio)'}" -> Rascunho retido para aprovação humana (Human-in-the-Loop).`;
     });
 
-    const gate = document.getElementById('authGate');
-    const consoleEl = document.getElementById('omniConsole');
-    const gateLoading = document.getElementById('gateLoading');
-    const gateActions = document.getElementById('gateLoginActions');
-    const gateAlert = document.getElementById('gateAlert');
-    const showAlert = (m) => { gateAlert.textContent = m; gateAlert.classList.toggle('hidden', !m); };
-
-    onAuthStateChanged(auth, async (user) => {
-      if (!user) {
-        gateLoading.classList.add('hidden');
-        gateActions.classList.remove('hidden');
-        gate.classList.remove('hidden');
-        consoleEl.classList.add('hidden');
-        return;
-      }
-      try {
-        await getDoc(doc(db, 'portal', 'hub'));
-        document.getElementById('userBadge').textContent = user.email;
-        gate.classList.add('hidden');
-        consoleEl.classList.remove('hidden');
-        renderQueue(activeQueue);
-      } catch (_) {
-        await signOut(auth);
-        gateLoading.classList.add('hidden');
-        gateActions.classList.remove('hidden');
-        showAlert('Acesso bloqueado (Zero-Trust): conta não autorizada para o DP OmniDesk IA.');
-      }
-    });
-
-    document.getElementById('gateEmailForm').addEventListener('submit', async (e) => {
-      e.preventDefault(); showAlert('');
-      try { await signInWithEmailAndPassword(auth, document.getElementById('gateEmailInput').value.trim(), document.getElementById('gatePassInput').value); }
-      catch (_) { showAlert('Credenciais inválidas ou acesso restrito.'); }
-    });
-    document.getElementById('btnGateGoogleLogin').addEventListener('click', async () => {
-      showAlert('');
-      try { await signInWithPopup(auth, provider); } catch (_) { showAlert('Autenticação cancelada ou não autorizada.'); }
-    });
-    document.getElementById('btnGateResetPass').addEventListener('click', async () => {
-      const em = document.getElementById('gateEmailInput').value.trim();
-      if (!em) return showAlert('Informe seu e-mail acima.');
-      try { await sendPasswordResetEmail(auth, em); showAlert('Instruções enviadas se o e-mail estiver autorizado.'); } catch (_) {}
-    });
-    document.getElementById('btnLogout').addEventListener('click', () => signOut(auth));
+    renderQueue(activeQueue);
   </script>
 </body>
 </html>
