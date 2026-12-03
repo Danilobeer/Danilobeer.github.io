@@ -1,0 +1,52 @@
+{
+  "name": "Portal DPCorp — Ecossistema Grupo DP",
+  "short_name": "DPCorp",
+  "description": "Portal oficial do Grupo DP (DPCorp): 31 ativos digitais, engenharia offline-first e 6 consoles operacionais.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#03060D",
+  "theme_color": "#03060D",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Admin SOC (6 Consoles)",
+      "short_name": "Admin SOC",
+      "url": "/admin/",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "EscalaFlow 5x2",
+      "short_name": "EscalaFlow",
+      "url": "/modulos/escalaflow/",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "GiroSync Global",
+      "short_name": "GiroSync",
+      "url": "/modulos/girosync/",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Look BrewLab 4.0",
+      "short_name": "BrewLab",
+      "url": "/modulos/brewlab/",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
