@@ -13,23 +13,10 @@
       .replace(/'/g, '&#39;');
   }
 
-  function isAdminSessionHint() {
-    try {
-      const gateRaw = localStorage.getItem('dpcorp_auth_gate_session') || sessionStorage.getItem('dpcorp_auth_gate_session');
-      if (gateRaw) {
-        const parsed = JSON.parse(gateRaw);
-        if (parsed && parsed.expiresAt && Date.now() < parsed.expiresAt) return true;
-      }
-      if (window.__DPCORP_ADMIN_VERIFIED__ === true) return true;
-    } catch (_) {}
-    return false;
-  }
-
   try {
     const res = await fetch('/data/assets-public.json', { cache: 'no-store' });
     if (!res.ok) return;
     const data = await res.json();
-    const isAdmin = isAdminSessionHint();
     const visibleAssets = (data.assets || []).filter(a => a.visibility === 'public');
 
     const totalCount = data.total_assets || visibleAssets.length;
@@ -63,9 +50,7 @@
         const safeLogo = escapeHtml(a.logo);
         const safeRoute = escapeHtml(a.route);
 
-        const actionHtml = isAdmin
-          ? `<a href="${safeRoute}" class="btn btn-primary btn-sm">Acessar / Testar Ativo →</a>`
-          : `<a href="${safeRoute}" class="btn btn-outline btn-sm">Ver Detalhes →</a>`;
+        const actionHtml = `<a href="${safeRoute}" class="btn btn-primary btn-sm">Acessar Ativo →</a>`;
 
         return `
           <div class="eng-card">

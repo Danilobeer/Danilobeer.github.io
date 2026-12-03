@@ -316,25 +316,12 @@
       </div>
     </div>
   </footer>
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-    const app = initializeApp({
-      apiKey: "AIzaSyDb_6hQ3rdi_DhKGnWgbds3ktTU3bVkiSY",
-      authDomain: "dpcorp-portal.firebaseapp.com",
-      projectId: "dpcorp-portal",
-      storageBucket: "dpcorp-portal.firebasestorage.app",
-      messagingSenderId: "1083100085273",
-      appId: "1:1083100085273:web:6188cc1f76f24dbd507e88"
-    });
-    const db = getFirestore(app);
-
+  <script>
     const form = document.getElementById("contactForm");
     const statusEl = document.getElementById("formStatus");
     const btn = document.getElementById("submitBtn");
 
-    form.addEventListener("submit", async (e) => {
+    form.addEventListener("submit", (e) => {
       e.preventDefault();
       if (document.getElementById("hpField").value.trim() !== "") return;
       const nome = document.getElementById("nome").value.trim();
@@ -348,23 +335,16 @@
         return;
       }
 
-      btn.disabled = true;
-      btn.textContent = "Enviando...";
-      statusEl.textContent = "";
       try {
-        await addDoc(collection(db, "contato"), {
-          nome, email, assunto, mensagem,
-          criadoEm: serverTimestamp()
-        });
+        const list = JSON.parse(localStorage.getItem("dpcorp_contato_local") || "[]");
+        list.unshift({ nome, email, assunto, mensagem, criadoEm: new Date().toISOString() });
+        localStorage.setItem("dpcorp_contato_local", JSON.stringify(list.slice(0, 50)));
         form.reset();
-        statusEl.textContent = "Mensagem enviada com sucesso! Ela já foi entregue à caixa institucional da DPCorp.";
+        statusEl.textContent = "Mensagem registrada localmente com sucesso (modo sem API externa).";
         statusEl.className = "status-msg ok";
-      } catch (err) {
-        statusEl.textContent = "Não foi possível enviar agora. Verifique os campos e tente novamente.";
+      } catch (_) {
+        statusEl.textContent = "Não foi possível registrar agora. Tente novamente.";
         statusEl.className = "status-msg err";
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Enviar mensagem segura";
       }
     });
   </script>

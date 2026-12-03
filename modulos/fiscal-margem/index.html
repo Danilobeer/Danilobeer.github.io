@@ -36,39 +36,16 @@
   </style>
 </head>
 <body>
-  <!-- DPCorp Auth-Gate (Zero-Trust · 90 min) -->
-  <div id="authGate" class="gate-wrap">
-    <div class="gate-card">
-      <div class="mono" style="font-size:0.72rem;color:#00F2FE;margin-bottom:6px;">ATIVO #23 · DPCORP AUTH-GATE</div>
-      <h1 style="font-size:1.35rem;margin-bottom:8px;">DP Fiscal &amp; Margem Express</h1>
-      <p style="font-size:0.85rem;color:#9AA7BD;margin-bottom:18px;">
-        Acesso restrito a perfis <strong>super_admin</strong> e <strong>financeiro</strong> validados no servidor.
-      </p>
-      <div id="gateLoading" class="mono" style="font-size:0.8rem;color:#00F2FE;margin-bottom:14px;">Validando política Zero-Trust...</div>
-      <div id="gateLoginActions" class="hidden">
-        <form id="gateEmailForm" style="display:flex;flex-direction:column;gap:10px;margin-bottom:12px;">
-          <input id="gateEmailInput" class="input" type="email" required autocomplete="email" placeholder="E-mail autorizado" />
-          <input id="gatePassInput" class="input" type="password" required autocomplete="current-password" placeholder="Senha" />
-          <button type="submit" class="btn-cyan">Entrar com E-mail e Senha</button>
-          <button id="btnGateResetPass" type="button" style="background:none;border:none;color:#00F2FE;font-size:0.78rem;text-align:right;cursor:pointer;">Esqueci minha senha</button>
-        </form>
-        <button id="btnGateGoogleLogin" type="button" class="btn-outline" style="width:100%;margin-bottom:10px;">Entrar com Google</button>
-        <a href="/projetos/fiscal-margem" style="display:block;text-align:center;font-size:0.78rem;color:#64748B;text-decoration:none;">← Voltar à Vitrine Institucional</a>
-      </div>
-      <div id="gateAlert" class="hidden" style="margin-top:12px;padding:10px;border-radius:10px;border:1px solid rgba(255,42,95,0.4);color:#FF2A5F;font-size:0.8rem;"></div>
-    </div>
-  </div>
-
-  <!-- Console Operacional -->
-  <main id="fiscalConsole" class="console-shell hidden">
+  <!-- Console Operacional (Modo Aberto — sem autenticação) -->
+  <main id="fiscalConsole" class="console-shell">
     <div class="topbar">
       <div>
-        <span class="mono" style="font-size:0.74rem;color:#00F2FE;">DPCORP · ATIVO #23 · ZERO-TRUST</span>
+        <span class="mono" style="font-size:0.74rem;color:#00F2FE;">DPCORP · ATIVO #23 · MODO ABERTO</span>
         <h2 style="font-size:1.5rem;">DP Fiscal &amp; Margem Express</h2>
       </div>
       <div style="display:flex;align-items:center;gap:10px;">
-        <span id="userBadge" class="mono" style="font-size:0.78rem;color:#9AA7BD;"></span>
-        <button id="btnLogout" type="button" class="btn-outline">Sair</button>
+        <span id="userBadge" class="mono" style="font-size:0.78rem;color:#00E676;">Modo Local</span>
+        <a href="/" class="btn-outline">← Portal</a>
       </div>
     </div>
 
@@ -85,7 +62,7 @@
       <div id="xmlDropzone" class="dropzone">
         <input id="xmlFileInput" type="file" accept=".xml,text/xml,application/xml" class="hidden" />
         <p style="font-weight:600;">Arraste e solte o XML da NF-e aqui ou clique para selecionar</p>
-        <p style="font-size:0.8rem;color:#9AA7BD;margin-top:4px;">Pré-visualização imediata de ICMS, IPI, PIS, COFINS e gravação auditada no Firestore</p>
+        <p style="font-size:0.8rem;color:#9AA7BD;margin-top:4px;">Pré-visualização imediata de ICMS, IPI, PIS, COFINS e armazenamento local no navegador</p>
       </div>
       <div id="xmlPreview" class="hidden" style="margin-top:16px;padding:14px;border-radius:10px;background:#0F172A;font-size:0.84rem;"></div>
     </section>
@@ -121,97 +98,15 @@
     </section>
   </main>
 
-  <script type="module">
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-    import {
-      getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword,
-      sendPasswordResetEmail, onAuthStateChanged, signOut
-    } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-    import {
-      getFirestore, collection, getDocs, doc, setDoc, addDoc, serverTimestamp
-    } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+  <script>
+    const NFE_KEY = 'dpcorp_fiscal_nfe_local';
+    const SKU_KEY = 'dpcorp_fiscal_sku_local';
 
-    const firebaseConfig = window.__DPCORP_FIREBASE_CONFIG__ || {
-      apiKey: 'AIzaSyDb_6hQ3rdi_DhKGnWgbds3ktTU3bVkiSY',
-      authDomain: 'dpcorp-portal.firebaseapp.com',
-      projectId: 'dpcorp-portal',
-      storageBucket: 'dpcorp-portal.firebasestorage.app',
-      messagingSenderId: '1083100085273',
-      appId: '1:1083100085273:web:6188cc1f76f24dbd507e88'
-    };
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    const provider = new GoogleAuthProvider();
-
-    const gate = document.getElementById('authGate');
-    const consoleEl = document.getElementById('fiscalConsole');
-    const gateLoading = document.getElementById('gateLoading');
-    const gateActions = document.getElementById('gateLoginActions');
-    const gateAlert = document.getElementById('gateAlert');
-
-    function showAlert(msg) {
-      gateAlert.textContent = msg;
-      gateAlert.classList.toggle('hidden', !msg);
+    function getLocal(key) {
+      try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (_) { return []; }
     }
 
-    function mapErr(code) {
-      const m = {
-        'auth/invalid-credential': 'E-mail ou senha inválidos.',
-        'auth/wrong-password': 'E-mail ou senha inválidos.',
-        'auth/user-not-found': 'Conta não encontrada.',
-        'auth/operation-not-allowed': 'Login por E-mail/Senha não habilitado no servidor.',
-        'auth/too-many-requests': 'Muitas tentativas. Aguarde alguns minutos.'
-      };
-      return m[code] || 'Falha na autenticação.';
-    }
-
-    onAuthStateChanged(auth, async (user) => {
-      if (!user) {
-        gateLoading.classList.add('hidden');
-        gateActions.classList.remove('hidden');
-        gate.classList.remove('hidden');
-        consoleEl.classList.add('hidden');
-        return;
-      }
-      try {
-        // Validação server-side Zero-Trust no Firestore
-        const [nfeSnap, skuSnap] = await Promise.all([
-          getDocs(collection(db, 'fiscal_nfe_docs')),
-          getDocs(collection(db, 'fiscal_margem_skus'))
-        ]);
-        document.getElementById('userBadge').textContent = user.email;
-        gate.classList.add('hidden');
-        consoleEl.classList.remove('hidden');
-        renderDashboard(nfeSnap.docs.map(d => d.data()), skuSnap.docs.map(d => d.data()));
-      } catch (err) {
-        await signOut(auth);
-        gateLoading.classList.add('hidden');
-        gateActions.classList.remove('hidden');
-        showAlert('Acesso bloqueado pelo servidor (Zero-Trust): conta sem permissão fiscal-margem.');
-      }
-    });
-
-    document.getElementById('gateEmailForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      showAlert('');
-      try {
-        await signInWithEmailAndPassword(auth, document.getElementById('gateEmailInput').value.trim(), document.getElementById('gatePassInput').value);
-      } catch (err) { showAlert(mapErr(err.code)); }
-    });
-    document.getElementById('btnGateResetPass').addEventListener('click', async () => {
-      const email = document.getElementById('gateEmailInput').value.trim();
-      if (!email) return showAlert('Informe seu e-mail acima.');
-      try { await sendPasswordResetEmail(auth, email); showAlert('Instruções enviadas ao e-mail informado.'); }
-      catch (err) { showAlert(mapErr(err.code)); }
-    });
-    document.getElementById('btnGateGoogleLogin').addEventListener('click', async () => {
-      showAlert('');
-      try { await signInWithPopup(auth, provider); } catch (err) { showAlert(mapErr(err.code)); }
-    });
-    document.getElementById('btnLogout').addEventListener('click', () => signOut(auth));
-
-    let cachedSkus = [];
+    let cachedSkus = getLocal(SKU_KEY);
     function renderDashboard(nfes, skus) {
       cachedSkus = skus;
       document.getElementById('kpiNfes').textContent = String(nfes.length);
@@ -280,21 +175,22 @@
       prev.classList.remove('hidden');
       prev.innerHTML = `<div class="mono" style="color:#00F2FE;">NF-e #${getT('nNF')} (Série ${getT('serie')}) · Chave: ${chave.slice(0, 12)}...${chave.slice(-6)}</div>
         <div style="margin-top:6px;">Valor Total: <strong>R$ ${vNF.toFixed(2)}</strong> · Itens: ${itens} · ICMS: R$ ${icms.toFixed(2)} · IPI: R$ ${ipi.toFixed(2)} · PIS: R$ ${pis.toFixed(2)} · COFINS: R$ ${cofins.toFixed(2)}</div>`;
-      if (chave.length === 44 && auth.currentUser) {
-        await setDoc(doc(db, 'fiscal_nfe_docs', chave), {
+      if (chave.length === 44) {
+        const nfes = getLocal(NFE_KEY).filter(n => n.chaveAcesso !== chave);
+        nfes.unshift({
           chaveAcesso: chave, numero: getT('nNF'), serie: getT('serie'),
           tipo: getT('tpNF') === '0' ? 'entrada' : 'saida',
           emitenteNome: getT('xNome') || 'Fornecedor',
           dataEmissao: getT('dhEmi') || new Date().toISOString(),
           valorTotal: vNF, impostos: { icms, ipi, pis, cofins }, itensCount: itens,
-          statusConciliacao: 'pendente', importadoPor: auth.currentUser.email, criadoEm: serverTimestamp()
-        }, { merge: true });
-        await addDoc(collection(db, 'audit_logs'), {
-          module: 'fiscal-margem', action: 'nfe_xml_import_web', targetId: chave,
-          actor: auth.currentUser.email, createdAt: serverTimestamp()
+          statusConciliacao: 'pendente', criadoEm: new Date().toISOString()
         });
+        localStorage.setItem(NFE_KEY, JSON.stringify(nfes.slice(0, 100)));
+        renderDashboard(nfes, cachedSkus);
       }
     }
+
+    renderDashboard(getLocal(NFE_KEY), cachedSkus);
   </script>
 </body>
 </html>

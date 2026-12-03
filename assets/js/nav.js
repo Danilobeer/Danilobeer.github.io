@@ -210,16 +210,16 @@
             <a href="/projetos/core-studio-flow">Core Studio Flow (FFmpeg)</a>
           </div>
           <div class="dp-dd-group" style="grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px;">
-            <h5 style="color:#2dd4bf;">Operações, Fiscal &amp; Gestão Comercial (4 + Consoles Auth-Gate)</h5>
+            <h5 style="color:#2dd4bf;">Operações, Fiscal &amp; Gestão Comercial (4 + Consoles)</h5>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;">
               <a href="/projetos/girosync">📘 <strong>GiroSync Global</strong> — Inventário AR &amp; SOC 1</a>
-              <a href="/modulos/girosync/" data-auth-gate="required">🔒 <strong>Console GiroSync</strong> (Auth-Gate)</a>
+              <a href="/modulos/girosync/">▶ <strong>Console GiroSync</strong></a>
               <a href="/projetos/escalaflow">📘 <strong>EscalaFlow 5x2</strong> — Escalas EC 141/2026</a>
-              <a href="/modulos/escalaflow/" data-auth-gate="required">🔒 <strong>Console EscalaFlow 5x2</strong> (Auth-Gate)</a>
+              <a href="/modulos/escalaflow/">▶ <strong>Console EscalaFlow 5x2</strong></a>
               <a href="/projetos/fiscal-margem">📘 <strong>DP Fiscal &amp; Margem Express</strong> — NF-e &amp; Custeio</a>
-              <a href="/modulos/fiscal-margem/" data-auth-gate="required">🔒 <strong>Console Fiscal &amp; Margem</strong> (Auth-Gate)</a>
+              <a href="/modulos/fiscal-margem/">▶ <strong>Console Fiscal &amp; Margem</strong></a>
               <a href="/projetos/dp-shift-ops">📘 <strong>DP Shift &amp; Ops</strong> — Motor CLT &amp; Pausas</a>
-              <a href="/modulos/omnidesk/" data-auth-gate="required">🔒 <strong>Console DP OmniDesk IA</strong> (Auth-Gate)</a>
+              <a href="/modulos/omnidesk/">▶ <strong>Console DP OmniDesk IA</strong></a>
             </div>
           </div>
         </div>
@@ -321,7 +321,7 @@
           <a href="/projetos/dpstudioia">DPStudioIA</a>
           <a href="/projetos/toklive">TokLiveAssistantApp</a>
           <a href="/projetos/dp-omnidesk-ia">DP OmniDesk IA</a>
-          <a href="/modulos/omnidesk/" data-auth-gate="required">🔒 Console OmniDesk IA</a>
+          <a href="/modulos/omnidesk/">▶ Console OmniDesk IA</a>
         </div>
       </details>
 
@@ -340,11 +340,11 @@
         <summary style="color:#5eead4;">Operações &amp; Fiscal (4 + Consoles)</summary>
         <div class="mob-sub">
           <a href="/projetos/girosync">📘 GiroSync Global (Manual &amp; Produtos)</a>
-          <a href="/modulos/girosync/" data-auth-gate="required">🔒 Console GiroSync (Auth-Gate)</a>
+          <a href="/modulos/girosync/">▶ Console GiroSync</a>
           <a href="/projetos/escalaflow">📘 EscalaFlow 5x2 (Página &amp; Manual)</a>
-          <a href="/modulos/escalaflow/" data-auth-gate="required">🔒 Console EscalaFlow (Auth-Gate)</a>
+          <a href="/modulos/escalaflow/">▶ Console EscalaFlow</a>
           <a href="/projetos/fiscal-margem">📘 DP Fiscal &amp; Margem Express</a>
-          <a href="/modulos/fiscal-margem/" data-auth-gate="required">🔒 Console Fiscal &amp; Margem</a>
+          <a href="/modulos/fiscal-margem/">▶ Console Fiscal &amp; Margem</a>
           <a href="/projetos/dp-shift-ops">📘 DP Shift &amp; Ops (Motor CLT)</a>
         </div>
       </details>
