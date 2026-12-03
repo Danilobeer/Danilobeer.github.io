@@ -1641,6 +1641,96 @@
         features: ["Parser Estruturado NF-e / XML (ICMS, IPI, PIS, COFINS)", "Cruzamento GiroSync + BrewLab + EscalaFlow", "Simulador Instantâneo de Preço & Markup", "Matriz Semafórica de Margem por SKU"],
         stack: ["FastAPI + XML Parser", "Cloud Run", "Firestore Zero-Trust", "Audit Append-Only"],
         note: "Zero PII/CNPJ público e separação institucional estrita em relação à RBCTC."
+      },
+      {
+        id: "kinetic-pulse",
+        logo: "/assets/logo-dpcorp.webp",
+        name: "DPCorp KineticPulse",
+        cat: "android",
+        catLabel: "Android · Performance & Háptica",
+        statusBadge: "Em Produção",
+        accent: "#00f2fe",
+        img: "/assets/hero.webp",
+        short: "Aplicativo Android nativo de resposta tátil, métricas de interação e produtividade mobile da DPCorp.",
+        summary: "Desenvolvido em arquitetura Android nativa proprietária, o DPCorp KineticPulse entrega feedback háptico de precisão, monitoramento leve de interações e operação 100% offline-first no dispositivo.",
+        features: ["Execução nativa leve em Android sem telemetria invasiva", "Motor háptico de precisão e resposta instantânea", "Código-fonte proprietário versionado e build APK assinado (v1.0.0)", "Integração futura ao ecossistema DPCorp Command Center"],
+        stack: ["Kotlin", "Android Nativo", "Offline-First", "APK Assinado"],
+        note: "Ativo oficial do ecossistema DPCorp (Grupo DP) — v1.0.0."
+      },
+      {
+        id: "pulsetap",
+        logo: "/assets/logo-dpcorp.webp",
+        name: "PulseTap AOSP",
+        cat: "android",
+        catLabel: "Android · Utilitário AOSP",
+        statusBadge: "Em Produção",
+        accent: "#38bdf8",
+        img: "/assets/hero.webp",
+        short: "Utilitário Android ultraleve compilado em AOSP (29 KB) para automação de toques e gatilhos rápidos.",
+        summary: "O PulseTap AOSP demonstra o padrão de engenharia minimalista da DPCorp: binário enxuto compilado diretamente sobre APIs AOSP puras, sem dependências externas pesadas e com consumo mínimo de memória.",
+        features: ["APK ultraleve (~29 KB) compilado sobre AOSP puro", "Zero dependências de terceiros e zero coleta de dados", "Acionamento rápido com latência mínima em dispositivos Android", "Assinatura criptográfica oficial do Grupo DP"],
+        stack: ["AOSP", "Android SDK", "Zero Dependencies", "APK Assinado"],
+        note: "Ativo oficial do ecossistema DPCorp (Grupo DP) — v1.0.0-AOSP."
+      },
+      {
+        id: "levante-se",
+        logo: "/assets/logo-dpcorp.webp",
+        name: "DPGames · LEVANTE-SE",
+        cat: "midia",
+        catLabel: "Games · 3D Android",
+        statusBadge: "Em Produção",
+        accent: "#a855f7",
+        img: "/assets/hero.webp",
+        short: "Jogo 3D mobile desenvolvido pela divisão DPGames com identidade própria, física fluida e experiência imersiva.",
+        summary: "LEVANTE-SE marca a frente de entretenimento interativo do Grupo DP (DPGames). Compilado em versão 3D v3.3.0 para Android, combina direção visual estilizada, jogabilidade responsiva e execução offline.",
+        features: ["Renderização 3D otimizada para smartphones Android (v3.3.0)", "Experiência offline sem anúncios intrusivos ou rastreadores", "Direção artística autoral da divisão DPGames / Core Studios", "Build release empacotado e arquivado com histórico de versões"],
+        stack: ["Android 3D", "DPGames Engine", "Offline Gaming", "APK v3.3.0"],
+        note: "Ativo oficial do ecossistema DPCorp (Grupo DP) — v3.3.0."
+      },
+      {
+        id: "omniloja",
+        logo: "/assets/logo-dpcorp.webp",
+        name: "DPCorp OmniLoja & Store Mobile",
+        cat: "operacoes",
+        catLabel: "Varejo · Loja & Vitrine Mobile",
+        statusBadge: "Em Produção",
+        accent: "#10b981",
+        img: "/assets/hero.webp",
+        short: "Suíte mobile de operação comercial OmniLoja e vitrine interna DP Store Mobile para distribuição de soluções.",
+        summary: "Unifica a experiência de frente de loja mobile (OmniLoja v2.0.0) com a vitrine corporativa DP Store Mobile (v1.0.0), conectando operação de varejo, catálogo e distribuição controlada de aplicativos do Grupo DP.",
+        features: ["OmniLoja Mobile v2.0.0 voltada à agilidade operacional no varejo", "DP Store Mobile v1.0.0 para catálogo e distribuição interna de apps", "Arquitetura leve compatível com dispositivos de loja e coletores", "Integração estratégica com GiroSync Global e EscalaFlow 5x2"],
+        stack: ["Android", "Varejo Omnichannel", "Catálogo Mobile", "APK Assinado"],
+        note: "Ativo oficial do ecossistema DPCorp (Grupo DP) — v2.0.0."
+      },
+      {
+        id: "preco-certo-pro",
+        logo: "/assets/logo-dpcorp.webp",
+        name: "Preço Certo Pro",
+        cat: "operacoes",
+        catLabel: "Varejo · Consultor de Preços",
+        statusBadge: "Em Produção",
+        accent: "#f59e0b",
+        img: "/assets/hero.webp",
+        short: "Consultor mobile de preços e auditoria de gôndola para varejo, supermercados e equipes comerciais.",
+        summary: "O Preço Certo Pro (v1.3.0) foi criado para conferir rapidamente preços na gôndola, apoiar pesquisas de mercado e eliminar divergências entre etiqueta e PDV — servindo de base direta para a suíte de varejo da DPCorp.",
+        features: ["Consulta ágil de preços e conferência de gôndola em loja", "Apoio a pesquisas de concorrência e auditoria de etiquetas", "Operação fluida em smartphones Android de equipe de campo", "Sinergia direta com DPRadar e DP Fiscal & Margem Express"],
+        stack: ["Android", "Auditoria de Preços", "Varejo", "APK v1.3.0"],
+        note: "Ativo oficial do ecossistema DPCorp (Grupo DP) — v1.3.0."
+      },
+      {
+        id: "nosso-portal-app",
+        logo: "/assets/logo-dpcorp.webp",
+        name: "Nosso Portal Android",
+        cat: "seguranca",
+        catLabel: "Ecossistema · App Oficial",
+        statusBadge: "Em Produção",
+        accent: "#00f2fe",
+        img: "/assets/hero.webp",
+        short: "Aplicativo Android oficial do Portal DPCorp para acesso rápido às vitrines, consoles e status do Grupo DP.",
+        summary: "Leva toda a experiência do Portal DPCorp direto para a tela inicial do Android em um aplicativo dedicado (v1.1.0), reunindo vitrine de ativos, status operacional e acesso rápido aos consoles web.",
+        features: ["Acesso dedicado ao Portal DPCorp direto do smartphone Android", "Navegação fluida para os 31 ativos e consoles operacionais", "Build release v1.1.0 assinado com chave oficial do Grupo DP", "Sincronizado com o portal web em modo aberto"],
+        stack: ["Android", "WebView Otimizada", "Portal DPCorp", "APK v1.1.0"],
+        note: "Ativo oficial do ecossistema DPCorp (Grupo DP) — v1.1.0."
       }
     ];
 
@@ -1672,7 +1762,7 @@
         card.href = `/projetos/${p.id}`;
         card.style.textDecoration = "none";
         card.style.setProperty("--accent", p.accent);
-        const embHtml = `<div class="thumb-emblem" style="border-color:${p.accent}66;"><img src="/assets/logos/${p.id}.webp" alt="Logo oficial ${p.name}" loading="lazy" /></div>`;
+        const embHtml = `<div class="thumb-emblem" style="border-color:${p.accent}66;"><img src="${p.logo || "/assets/logos/" + p.id + ".webp"}" alt="Logo oficial ${p.name}" loading="lazy" /></div>`;
 
         card.innerHTML = `
           <div class="project-thumb">
