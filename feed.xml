@@ -166,5 +166,41 @@
       <category>IA, SaaS &amp; E-commerce</category>
       <description>Precificação líquida real para marketplaces, alíquotas Simples Nacional e giro de SKU.</description>
     </item>
-  </channel>
+    <item>
+    <title>DPCorp KineticPulse (v1.0.0)</title>
+    <link>https://danilobeer.github.io/projetos/kinetic-pulse</link>
+    <guid>https://danilobeer.github.io/projetos/kinetic-pulse</guid>
+    <description>Aplicativo Android nativo de resposta tátil e performance mobile da DPCorp.</description>
+  </item>
+  <item>
+    <title>PulseTap AOSP (v1.0.0-AOSP)</title>
+    <link>https://danilobeer.github.io/projetos/pulsetap</link>
+    <guid>https://danilobeer.github.io/projetos/pulsetap</guid>
+    <description>Utilitário Android ultraleve compilado em AOSP puro.</description>
+  </item>
+  <item>
+    <title>DPGames · LEVANTE-SE (v3.3.0)</title>
+    <link>https://danilobeer.github.io/projetos/levante-se</link>
+    <guid>https://danilobeer.github.io/projetos/levante-se</guid>
+    <description>Jogo 3D mobile autoral da divisão DPGames.</description>
+  </item>
+  <item>
+    <title>DPCorp OmniLoja & Store Mobile (v2.0.0)</title>
+    <link>https://danilobeer.github.io/projetos/omniloja</link>
+    <guid>https://danilobeer.github.io/projetos/omniloja</guid>
+    <description>Suíte mobile de varejo OmniLoja e vitrine interna DP Store Mobile.</description>
+  </item>
+  <item>
+    <title>Preço Certo Pro (v1.3.0)</title>
+    <link>https://danilobeer.github.io/projetos/preco-certo-pro</link>
+    <guid>https://danilobeer.github.io/projetos/preco-certo-pro</guid>
+    <description>Consultor mobile de preços e auditoria de gôndola para varejo.</description>
+  </item>
+  <item>
+    <title>Nosso Portal Android (v1.1.0)</title>
+    <link>https://danilobeer.github.io/projetos/nosso-portal-app</link>
+    <guid>https://danilobeer.github.io/projetos/nosso-portal-app</guid>
+    <description>Aplicativo Android oficial de acesso rápido ao Portal DPCorp.</description>
+  </item>
+</channel>
 </rss>

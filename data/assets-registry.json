@@ -344,7 +344,7 @@
       "category": "Android · Performance & Háptica",
       "version": "v1.0.0",
       "route": "/projetos/kinetic-pulse",
-      "logo": "/assets/logo-dpcorp.webp",
+      "logo": "/assets/logos/kinetic-pulse.webp",
       "visibility": "public"
     },
     {
@@ -354,7 +354,7 @@
       "category": "Android · Utilitário AOSP",
       "version": "v1.0.0-AOSP",
       "route": "/projetos/pulsetap",
-      "logo": "/assets/logo-dpcorp.webp",
+      "logo": "/assets/logos/pulsetap.webp",
       "visibility": "public"
     },
     {
@@ -364,7 +364,7 @@
       "category": "Games · 3D Android",
       "version": "v3.3.0",
       "route": "/projetos/levante-se",
-      "logo": "/assets/logo-dpcorp.webp",
+      "logo": "/assets/logos/levante-se.webp",
       "visibility": "public"
     },
     {
@@ -374,7 +374,7 @@
       "category": "Varejo · Loja & Vitrine Mobile",
       "version": "v2.0.0",
       "route": "/projetos/omniloja",
-      "logo": "/assets/logo-dpcorp.webp",
+      "logo": "/assets/logos/omniloja.webp",
       "visibility": "public"
     },
     {
@@ -384,7 +384,7 @@
       "category": "Varejo · Consultor de Preços",
       "version": "v1.3.0",
       "route": "/projetos/preco-certo-pro",
-      "logo": "/assets/logo-dpcorp.webp",
+      "logo": "/assets/logos/preco-certo-pro.webp",
       "visibility": "public"
     },
     {
@@ -394,7 +394,7 @@
       "category": "Ecossistema · App Oficial",
       "version": "v1.1.0",
       "route": "/projetos/nosso-portal-app",
-      "logo": "/assets/logo-dpcorp.webp",
+      "logo": "/assets/logos/nosso-portal-app.webp",
       "visibility": "public"
     }
   ]
