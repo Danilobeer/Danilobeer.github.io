@@ -180,32 +180,31 @@
 
     <section>
       <h2><b>02</b>Visitantes do site público</h2>
-      <p>A navegação nas páginas públicas <strong>não exige cadastro</strong> e o portal <strong>não utiliza cookies de rastreamento, publicidade ou ferramentas de analytics</strong>. A infraestrutura de hospedagem (Google Firebase Hosting) e o carregamento técnico de tipografia (Google Fonts) podem processar dados mínimos de conexão, como endereço IP e tipo de navegador, exclusivamente para entrega estática do conteúdo, segurança e prevenção de abusos.</p>
+      <p>A navegação nas páginas públicas <strong>não exige cadastro</strong> e o portal <strong>não utiliza cookies de rastreamento, publicidade ou ferramentas de analytics</strong>. A infraestrutura de hospedagem estática (GitHub Pages) e o carregamento técnico de tipografia (Google Fonts) podem processar dados mínimos de conexão, como endereço IP e tipo de navegador, exclusivamente para entrega estática do conteúdo, segurança e prevenção de abusos.</p>
     </section>
 
     <section>
-      <h2><b>03</b>Área restrita (login com Google)</h2>
-      <p>A área restrita é de uso <strong>exclusivamente interno</strong>. Ao clicar em “Entrar com Google”, o Firebase Authentication recebe do Google:</p>
+      <h2><b>03</b>Consoles operacionais e armazenamento local</h2>
+      <p>Os consoles web integrados ao portal operam em modo <strong>local no navegador (<span class="mono">localStorage</span>)</strong>, sem envio automático de dados pessoais para servidores externos ou bancos em nuvem:</p>
       <ul>
-        <li>nome de exibição, endereço de e-mail e foto de perfil;</li>
-        <li>um identificador técnico da conta (UID).</li>
+        <li>escalas, inventários, simulações de margem e mensagens de teste ficam salvos apenas no dispositivo do usuário;</li>
+        <li>você pode limpar todos os dados a qualquer momento diretamente pelas configurações do navegador.</li>
       </ul>
-      <p style="margin-top:10px;">Se a conta <strong>não estiver autorizada</strong>, o acesso é negado no servidor e o registro dessa conta é <strong>excluído imediatamente</strong> do sistema de autenticação. Nenhum dado de visitantes não autorizados é mantido.</p>
     </section>
 
     <section>
       <h2><b>04</b>Finalidade e base legal</h2>
-      <p>Os dados de login são tratados apenas para <strong>autenticar e controlar o acesso</strong> à área restrita, com base no <strong>legítimo interesse</strong> do controlador em proteger seus sistemas (art. 7º, IX, da LGPD) e na execução de procedimentos solicitados pelo próprio titular (art. 7º, V).</p>
+      <p>Eventuais informações preenchidas voluntariamente em formulários de contato ou simuladores servem exclusivamente para atender à solicitação do titular, com base na execução de procedimentos preliminares ou no legítimo interesse (art. 7º, V e IX, da LGPD).</p>
     </section>
 
     <section>
       <h2><b>05</b>Compartilhamento e armazenamento</h2>
-      <p>Os dados <strong>não são vendidos nem compartilhados</strong> com terceiros para fins comerciais. O tratamento é realizado pelo <strong>Google LLC (Firebase)</strong> na qualidade de operador, com dados de aplicação armazenados na região <strong>southamerica-east1 (São Paulo, Brasil)</strong>. Serviços de autenticação podem envolver transferência internacional nos termos do art. 33 da LGPD, sob as salvaguardas contratuais do Google.</p>
+      <p>Os dados <strong>não são vendidos nem compartilhados</strong> com terceiros para fins comerciais. O portal é entregue como aplicação estática sem rastreadores de terceiros, mantendo o processamento de dados operacionais localmente no navegador do usuário.</p>
     </section>
 
     <section>
       <h2><b>06</b>Segurança</h2>
-      <p>Adotamos conexão criptografada (HTTPS/TLS com HSTS), regras de acesso aplicadas no servidor (Zero-Trust), cabeçalhos de segurança contra clickjacking e sniffing, e restrição de uso da chave do aplicativo aos domínios oficiais.</p>
+      <p>Adotamos conexão criptografada (HTTPS/TLS), entrega estática sem exposição de credenciais ou chaves de API no código público e criptografia local em RAM (Web Crypto API AES-256-GCM) no módulo Cofre (<span class="mono">/hub/</span>).</p>
     </section>
 
     <section>

@@ -263,21 +263,21 @@
           <p>Não acessamos nem armazenamos fotos, contatos, SMS, mensagens privadas ou arquivos sensíveis — garantindo isolamento estrito de memória e uso exclusivo de APIs oficiais do Android.</p>
         </div>
         <div class="card">
-          <span class="tag">02 · ZERO-TRUST NO SERVIDOR</span>
-          <h3>Autenticação &amp; Controle Real</h3>
-          <p>A área restrita deste portal não guarda e-mails nem links internos no código HTML. A autorização é decidida no servidor via regras do <strong>Cloud Firestore</strong> (região <span class="mono">southamerica-east1</span>).</p>
-          <p>Contas Google não autorizadas recebem bloqueio imediato (<span class="mono">PERMISSION_DENIED</span>) e são removidas automaticamente do Authentication.</p>
+          <span class="tag">02 · PERÍMETRO &amp; CONTROLE DE ACESSO</span>
+          <h3>Arquitetura Modular &amp; Isolamento</h3>
+          <p>O portal web opera em modo estático aberto durante a fase de evolução contínua, sem expor credenciais, chaves privadas ou segredos de API no código HTML público.</p>
+          <p>Na fase final de produção corporativa, as rotas internas (<span class="mono">/admin/</span> e <span class="mono">/hub/</span>) recebem proteção de perímetro na borda (Cloudflare Access / Zero-Trust).</p>
         </div>
         <div class="card">
-          <span class="tag">03 · DPCORP AUTH-GATE</span>
-          <h3>Execução Autônoma Controlada</h3>
-          <p>Agentes homologados operam sob o protocolo <strong>DPCorp Auth-Gate</strong>: ações de escrita ou deploy só ocorrem durante uma janela ativa (<span class="mono">MONITORING_ACTIVE</span>) renovada por <em>heartbeat</em>.</p>
-          <div class="code-box">MONITORING_ACTIVE (TTL + Heartbeat) → Execução auditada<br/>Console fechado / TTL expirado → MONITORING_CLOSED (bloqueio imediato)</div>
+          <span class="tag">03 · GOVERNANÇA DE RELEASES</span>
+          <h3>Fluxo Auditável via Git &amp; Pull Requests</h3>
+          <p>Toda alteração no portal passa por versionamento Git, revisão por <strong>Pull Request</strong>, validação automatizada de links/ativos e espelhamento de backup no Google Drive.</p>
+          <div class="code-box">Commit auditado → Pull Request revisado → Deploy estático automático<br/>Zero dependência de tokens manuais ou servidores legados</div>
         </div>
         <div class="card">
-          <span class="tag">04 · CLOUD-NATIVE &amp; DAILY PULSE</span>
-          <h3>Google Cloud &amp; Monitoramento Preditivo</h3>
-          <p><strong>Criptografia de ponta a ponta</strong> em trânsito (TLS 1.3 + HSTS Preload) e armazenamento local protegido, blindagem de APIs com restrição por domínio, segredos isolados no <strong>Google Secret Manager</strong>, backends em <strong>FastAPI + Cloud Run</strong> e código-fonte fechado sob assinatura criptográfica unificada.</p>
+          <span class="tag">04 · EDGE CDN &amp; OFFLINE-FIRST</span>
+          <h3>Entrega Global &amp; Execução Local</h3>
+          <p><strong>Criptografia em trânsito (HTTPS/TLS)</strong>, consoles web que rodam 100% no navegador com persistência local (<span class="mono">localStorage</span> + exportação JSON) e aplicativos Android sob código proprietário fechado com assinatura criptográfica unificada.</p>
         </div>
       </div>
     </section>
@@ -294,22 +294,22 @@
             <tr>
               <td><strong>Telemetria &amp; Dados</strong></td>
               <td class="td-conv">Coleta silenciosa de contatos, arquivos, localização e perfis de uso para redes de anúncios.</td>
-              <td class="td-dp"><strong>Zero Coleta Invasiva:</strong> execução local sobre APIs oficiais do Android, sem venda de dados.</td>
+              <td class="td-dp"><strong>Zero Coleta Invasiva:</strong> execução local sobre APIs oficiais do Android e zero rastreadores no portal.</td>
             </tr>
             <tr>
               <td><strong>Controle de Acesso</strong></td>
-              <td class="td-conv">Chaves, e-mails ou links administrativos escondidos apenas no código front-end.</td>
-              <td class="td-dp"><strong>Zero-Trust no Servidor:</strong> regras aplicadas no Cloud Firestore + auto-exclusão de contas não autorizadas.</td>
+              <td class="td-conv">Chaves, senhas ou tokens de API expostos no front-end e acoplados ao banco.</td>
+              <td class="td-dp"><strong>Zero Segredos no HTML:</strong> front-end 100% desacoplado, pronto para proteção de perímetro na borda.</td>
             </tr>
             <tr>
-              <td><strong>Automação &amp; Agentes</strong></td>
-              <td class="td-conv">Scripts e integrações com execução irrestrita, sem prazo de validade ou trilha de auditoria.</td>
-              <td class="td-dp"><strong>Protocolo DPCorp Auth-Gate:</strong> janela condicional com TTL, heartbeat e log auditável reversível.</td>
+              <td><strong>Publicação &amp; Mudanças</strong></td>
+              <td class="td-conv">Edições manuais via FTP sem histórico, sem revisão e sem trilha de auditoria.</td>
+              <td class="td-dp"><strong>CI/CD Auditável:</strong> versionamento Git + Pull Requests + sincronização espelhada no Google Drive.</td>
             </tr>
             <tr>
               <td><strong>Infraestrutura</strong></td>
-              <td class="td-conv">Servidores monolíticos frágeis, chaves soltas e headers de segurança ausentes.</td>
-              <td class="td-dp"><strong>Cloud-Native Blindado:</strong> Cloud Run (FastAPI), Cloud Tasks, Secret Manager e Firebase Hosting com HSTS Preload.</td>
+              <td class="td-conv">Servidores monolíticos frágeis, altos custos fixos e dependência de serviços de terceiros.</td>
+              <td class="td-dp"><strong>Edge Estático &amp; Offline-First:</strong> entrega global em HTTPS com consoles funcionais direto no navegador.</td>
             </tr>
           </tbody>
         </table>
@@ -329,8 +329,8 @@
           <p>Eles utilizam a API oficial <span class="mono">VpnService</span> do Android em modo estritamente local: nenhuma conexão passa por servidores VPN externos. Apenas consultas DNS são filtradas no próprio aparelho via <span class="mono">NXDOMAIN</span> ou encaminhadas com criptografia <span class="mono">DNS-over-HTTPS</span>.</p>
         </details>
         <details class="faq">
-          <summary>3. Como funciona o armazenamento na região southamerica-east1 (São Paulo)?</summary>
-          <p>Os dados de aplicação do portal e da caixa de entrada institucional ficam armazenados no Cloud Firestore na região <span class="mono">southamerica-east1</span> (São Paulo, Brasil), reduzindo a latência para usuários brasileiros e alinhando a operação às diretrizes da LGPD.</p>
+          <summary>3. Onde ficam armazenados os dados dos consoles web do portal?</summary>
+          <p>Os consoles web operam em modelo <strong>Offline-First local</strong>: todos os registros, escalas, inventários e simulações ficam armazenados exclusivamente no seu próprio navegador (<span class="mono">localStorage</span>), com suporte a backup manual em JSON — alinhando a operação às diretrizes da LGPD com exposição zero de dados pessoais em servidores externos.</p>
         </details>
         <details class="faq">
           <summary>4. Como reportar uma vulnerabilidade ou exercer direitos previstos na LGPD?</summary>

@@ -271,17 +271,17 @@
       <div class="infra-card">
         <span class="ok-badge">● Online</span>
         <h3>Edge CDN &amp; HTTPS</h3>
-        <p>Firebase Hosting global com TLS 1.3 e HSTS preload.</p>
+        <p>Entrega estática global via GitHub Pages com TLS/HTTPS automático.</p>
       </div>
       <div class="infra-card">
-        <span class="ok-badge">● Online</span>
-        <h3>Cloud Firestore</h3>
-        <p>Banco Zero-Trust na região <span class="mono">southamerica-east1</span>.</p>
+        <span class="ok-badge">● Ativo</span>
+        <h3>Offline-First Local</h3>
+        <p>Consoles web operando localmente no navegador (<span class="mono">localStorage</span>) sem dependência externa.</p>
       </div>
       <div class="infra-card">
-        <span class="ok-badge">● Blindado</span>
-        <h3>Auth &amp; Regras</h3>
-        <p>Validação server-side e API key restrita aos domínios oficiais.</p>
+        <span class="ok-badge">● Aberto</span>
+        <h3>Consoles &amp; Acesso Direto</h3>
+        <p>Modo aberto de desenvolvimento — proteção de perímetro prevista para fase final.</p>
       </div>
       <div class="infra-card">
         <span class="ok-badge">● Ativo</span>
@@ -357,6 +357,21 @@
       } catch (_) {
         el.textContent = "Verificação indisponível offline";
       }
+      try {
+        const regRes = await fetch("/data/assets-registry.json", { cache: "no-store" });
+        if (regRes.ok) {
+          const reg = await regRes.json();
+          const byRoute = new Map((reg.assets || []).map(a => [a.route.replace(/\/$/, ""), a]));
+          document.querySelectorAll("tbody tr").forEach(tr => {
+            const link = tr.querySelector("a[href]");
+            const cells = tr.querySelectorAll("td");
+            if (!link || cells.length < 3) return;
+            const key = link.getAttribute("href").replace(/\/$/, "");
+            const asset = byRoute.get(key);
+            if (asset && asset.version) cells[2].textContent = asset.version;
+          });
+        }
+      } catch (_) {}
     })();
   </script>
   <script src="/assets/js/nav.js?v=10" defer></script>
