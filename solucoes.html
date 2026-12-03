@@ -7,16 +7,16 @@
   <meta name="description" content="Simule ganhos operacionais com DP Retail Suite (EscalaFlow 5x2 + GiroSync), DP Shield Enterprise, Look BrewLab 4.0 e DP Fiscal & Margem Express." />
   <meta name="theme-color" content="#03060d" />
   <link rel="canonical" href="https://danilobeer.github.io/solucoes" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=2" />
   <style>
     :root { --bg:#03060d; --card:#0b1221; --cyan:#00f2fe; --green:#10b981; --gold:#ffd600; --text:#f3f5f8; --muted:#94a3b8; --border:rgba(255,255,255,0.08); }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; line-height:1.6; padding:32px 20px 80px; }
+    body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; line-height:1.6; }
     .mono { font-family:'JetBrains Mono',monospace; }
-    .wrap { max-width:1120px; margin:0 auto; }
-    .nav { display:flex; justify-content:space-between; align-items:center; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:36px; }
-    .nav a { color:var(--cyan); text-decoration:none; font-family:'JetBrains Mono',monospace; font-size:0.85rem; }
-    h1 { font-size:clamp(2rem,4vw,2.9rem); font-weight:800; margin-bottom:12px; }
+    .wrap { max-width:1120px; margin:0 auto; padding:108px 20px 72px; }
+    h1 { font-size:clamp(2rem,4vw,2.9rem); font-weight:800; margin:8px 0 12px; }
     .sub { color:var(--muted); max-width:780px; margin-bottom:36px; }
     .sim-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:24px; margin-bottom:44px; }
     .card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:26px; }
@@ -27,17 +27,13 @@
     .res { margin-top:18px; padding:16px; border-radius:12px; background:rgba(0,242,254,0.06); border:1px solid rgba(0,242,254,0.25); }
     .res-val { font-family:'JetBrains Mono',monospace; font-size:1.4rem; font-weight:700; color:var(--cyan); }
     .links-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; }
-    .proj-link { display:block; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; text-decoration:none; color:var(--text); transition:border-color 0.2s; }
-    .proj-link:hover { border-color:var(--cyan); }
+    .proj-link { display:block; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; text-decoration:none; color:var(--text); transition:border-color 0.2s, transform 0.2s; }
+    .proj-link:hover { border-color:var(--cyan); transform:translateY(-2px); }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="nav">
-      <a href="/">← Portal DPCorp</a>
-      <span class="mono" style="color:var(--muted);font-size:0.78rem;">SUITE COMERCIAL B2B · GRUPO DP</span>
-    </div>
-    <span class="mono" style="color:var(--cyan);font-size:0.78rem;">// SIMULADORES INTERATIVOS &amp; SOLUÇÕES</span>
+  <main class="wrap">
+    <span class="mono" style="color:var(--cyan);font-size:0.78rem;">// SIMULADORES INTERATIVOS &amp; SOLUÇÕES · <span class="dp-asset-count">25</span> ATIVOS</span>
     <h1>Potência Operacional para Varejo, Indústria &amp; Digital</h1>
     <p class="sub">Teste na prática o impacto financeiro e operacional das nossas suítes integradas antes mesmo de implantar na sua operação.</p>
 
@@ -85,7 +81,7 @@
     <div class="links-grid" style="margin-bottom:36px;">
       <a href="/projetos/escalaflow" class="proj-link"><strong style="color:var(--cyan);">DP Retail Suite</strong><p style="font-size:0.84rem;color:var(--muted);margin-top:6px;">EscalaFlow 5x2 + GiroSync + Ramal 200 integrados.</p></a>
       <a href="/projetos/look-brewlab" class="proj-link"><strong style="color:var(--gold);">Look BrewLab 4.0</strong><p style="font-size:0.84rem;color:var(--muted);margin-top:6px;">Engenharia cervejeira, IoT e APPCC.</p></a>
-      <a href="/projetos/aegis-core" class="proj-link"><strong style="color:var(--cyan);">DP Shield Enterprise</strong><p style="font-size:0.84rem;color:var(--muted);margin-top:6px;">MDM e DNS Zero-Trust para frotas corporativas.</p></a>
+      <a href="/projetos/aegis-core" class="proj-link"><strong style="color:var(--cyan);">DP Shield Enterprise</strong><p style="font-size:0.84rem;color:var(--muted);margin-top:6px;">MDM e DNS local para frotas corporativas.</p></a>
       <a href="/projetos/fiscal-margem" class="proj-link"><strong style="color:var(--green);">DP Fiscal &amp; Margem Express</strong><p style="font-size:0.84rem;color:var(--muted);margin-top:6px;">Precificação líquida real para marketplaces.</p></a>
     </div>
 
@@ -96,7 +92,26 @@
       <a href="/modulos/fiscal-margem/" class="proj-link"><strong style="color:var(--green);">▶ Console Fiscal &amp; Margem</strong><p style="font-size:0.84rem;color:var(--muted);margin-top:6px;">Importador XML NF-e e simulador de markup.</p></a>
       <a href="/modulos/omnidesk/" class="proj-link"><strong style="color:var(--cyan);">▶ Console DP OmniDesk IA</strong><p style="font-size:0.84rem;color:var(--muted);margin-top:6px;">Filas isoladas e triagem com redator PII.</p></a>
     </div>
-  </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/logo-mark.webp" alt="Emblema DPCorp" />
+        <div><strong style="color:var(--text-primary);">DPCorp</strong> · Grupo DP. Todos os direitos reservados.</div>
+      </div>
+      <div class="footer-links">
+        <a href="/">Início</a>
+        <a href="/sobre">Sobre</a>
+        <a href="/#ecossistema">Projetos</a>
+        <a href="/engenharia">Engenharia</a>
+        <a href="/status">Status</a>
+        <a href="/contato">Contato</a>
+        <a href="/privacidade">Privacidade</a>
+        <a href="/termos">Termos</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
     function calcVarejo() {
@@ -118,5 +133,7 @@
   </script>
   <script src="/assets/js/nav.js?v=10" defer></script>
   <script src="/assets/js/i18n.js?v=10" defer></script>
+  <script src="/assets/js/portal-ux.js?v=2" defer></script>
+  <script src="/assets/js/portal-dynamic-loader.js?v=2" defer></script>
 </body>
 </html>
