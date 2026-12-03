@@ -1,8 +1,8 @@
 {
   "schema_version": "6.4.0",
   "generated_at": "2026-12-02T04:38:11.405073+00:00",
-  "total_assets": 25,
-  "public_assets": 23,
+  "total_assets": 31,
+  "public_assets": 29,
   "vault_only_assets": 2,
   "assets": [
     {
@@ -335,6 +335,66 @@
       "package": "br.com.dpcorp.automation",
       "route": "/projetos/core-studios",
       "logo": "/assets/logos/core-studios.webp",
+      "visibility": "public"
+    },
+    {
+      "id": "26",
+      "name": "DPCorp KineticPulse",
+      "brand": "DPCorp",
+      "category": "Android · Performance & Háptica",
+      "version": "v1.0.0",
+      "route": "/projetos/kinetic-pulse",
+      "logo": "/assets/logo-dpcorp.webp",
+      "visibility": "public"
+    },
+    {
+      "id": "27",
+      "name": "PulseTap AOSP",
+      "brand": "DPCorp",
+      "category": "Android · Utilitário AOSP",
+      "version": "v1.0.0-AOSP",
+      "route": "/projetos/pulsetap",
+      "logo": "/assets/logo-dpcorp.webp",
+      "visibility": "public"
+    },
+    {
+      "id": "28",
+      "name": "DPGames · LEVANTE-SE",
+      "brand": "DPGames",
+      "category": "Games · 3D Android",
+      "version": "v3.3.0",
+      "route": "/projetos/levante-se",
+      "logo": "/assets/logo-dpcorp.webp",
+      "visibility": "public"
+    },
+    {
+      "id": "29",
+      "name": "DPCorp OmniLoja & Store Mobile",
+      "brand": "DPCorp",
+      "category": "Varejo · Loja & Vitrine Mobile",
+      "version": "v2.0.0",
+      "route": "/projetos/omniloja",
+      "logo": "/assets/logo-dpcorp.webp",
+      "visibility": "public"
+    },
+    {
+      "id": "30",
+      "name": "Preço Certo Pro",
+      "brand": "DPCorp",
+      "category": "Varejo · Consultor de Preços",
+      "version": "v1.3.0",
+      "route": "/projetos/preco-certo-pro",
+      "logo": "/assets/logo-dpcorp.webp",
+      "visibility": "public"
+    },
+    {
+      "id": "31",
+      "name": "Nosso Portal Android",
+      "brand": "DPCorp",
+      "category": "Ecossistema · App Oficial",
+      "version": "v1.1.0",
+      "route": "/projetos/nosso-portal-app",
+      "logo": "/assets/logo-dpcorp.webp",
       "visibility": "public"
     }
   ]
