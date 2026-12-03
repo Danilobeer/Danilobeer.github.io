@@ -51,14 +51,17 @@
 
     <div class="grid-3">
       <div class="card"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">FROTA MONITORADA</div><div class="mono" style="font-size:1.7rem;font-weight:800;color:#00F2FE;margin-top:4px;">25 Ativos</div></div>
-      <div class="card"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">ISOLAMENTO RBCTC / LOOK BEER</div><div class="mono" style="font-size:1.45rem;font-weight:800;color:#00E676;margin-top:4px;">100% ÍNTEGRO</div></div>
+      <div class="card"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">DADOS LOCAIS (FISCAL / OMNI / CONTATO)</div><div id="localSummary" class="mono" style="font-size:1.05rem;font-weight:700;color:#00E676;margin-top:8px;">Carregando…</div></div>
       <div class="card"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">TRILHA AUDIT_LOGS</div><div id="auditCount" class="mono" style="font-size:1.7rem;font-weight:800;color:#00E676;margin-top:4px;">LOCAL</div></div>
     </div>
 
     <section class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-        <h3 style="font-size:1rem;">Trilha de Auditoria (Armazenamento Local)</h3>
-        <button id="btnRecordAudit" type="button" class="btn-crit">⚡ Registrar Checkup de Integridade</button>
+        <h3 style="font-size:1rem;">Trilha de Auditoria &amp; Backup Geral (Armazenamento Local)</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btnExportBackup" type="button" class="btn-outline">⬇ Exportar Backup Geral (.json)</button>
+          <button id="btnRecordAudit" type="button" class="btn-crit">⚡ Registrar Checkup de Integridade</button>
+        </div>
       </div>
       <div style="overflow-x:auto;">
         <table>
@@ -71,15 +74,34 @@
 
   <script>
     const STORAGE_KEY = 'dpcorp_local_audit_logs';
+    const ALL_KEYS = [
+      'dpcorp_local_audit_logs',
+      'dpcorp_fiscal_nfe_local',
+      'dpcorp_fiscal_sku_local',
+      'dpcorp_omnidesk_tickets_v1',
+      'dpcorp_contato_local',
+      'escalaflow_5x2_v3',
+      'girosync_global_v2_prod'
+    ];
 
-    function getLogs() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (_) { return []; }
+    function readJson(key, fallback) {
+      try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (_) { return fallback; }
+    }
+
+    function updateSummary() {
+      const nfes = readJson('dpcorp_fiscal_nfe_local', []).length;
+      const skus = readJson('dpcorp_fiscal_sku_local', []).length;
+      const omni = readJson('dpcorp_omnidesk_tickets_v1', {});
+      const tCount = Object.values(omni).reduce((s, arr) => s + (Array.isArray(arr) ? arr.length : 0), 0);
+      const msgs = readJson('dpcorp_contato_local', []).length;
+      document.getElementById('localSummary').textContent = `${nfes} NF-e · ${skus} SKUs · ${tCount} Tickets · ${msgs} Msgs`;
     }
 
     function loadLogs() {
       const tbody = document.getElementById('auditTable');
-      const logs = getLogs();
+      const logs = readJson(STORAGE_KEY, []);
       document.getElementById('auditCount').textContent = logs.length ? `${logs.length} REG.` : 'LOCAL';
+      updateSummary();
       if (!logs.length) {
         tbody.innerHTML = '<tr><td colspan="4" class="mono" style="color:#8A99AD;">Nenhum evento registrado ainda. Modo local ativo (sem Firebase/Auth).</td></tr>';
         return;
@@ -90,7 +112,7 @@
     }
 
     document.getElementById('btnRecordAudit').addEventListener('click', () => {
-      const logs = getLogs();
+      const logs = readJson(STORAGE_KEY, []);
       logs.unshift({
         ts: new Date().toISOString(),
         actor: 'admin-local',
@@ -99,6 +121,16 @@
       });
       localStorage.setItem(STORAGE_KEY, JSON.stringify(logs.slice(0, 50)));
       loadLogs();
+    });
+
+    document.getElementById('btnExportBackup').addEventListener('click', () => {
+      const snapshot = { exportedAt: new Date().toISOString(), portal: 'DPCorp', data: {} };
+      ALL_KEYS.forEach(k => { snapshot.data[k] = readJson(k, null); });
+      const blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `dpcorp-backup-local-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
     });
 
     loadLogs();
