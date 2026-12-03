@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Look BrewLab 4.0 — Console de Brassagem, APPCC &amp; SHA-256 | DPCorp</title>
+  <meta name="description" content="Console operacional offline-first do Look BrewLab 4.0: gestão de lotes de brassagem, calculadora OG/FG/ABV, monitoramento APPCC e rastreabilidade SHA-256." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#03060D" />
+  <link rel="icon" type="image/webp" href="/assets/logos/look-brewlab.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=2" />
+  <style>
+    :root { --ok: #00E676; --warn: #F59E0B; --crit: #FF2A5F; --cyan: #00F2FE; --surface: #0A111F; --input-bg: #0F172A; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #03060D; color: #F3F5F8; font-family: 'Inter', sans-serif; min-height: 100vh; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .shell { max-width: 1260px; margin: 0 auto; padding: 24px; }
+    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 22px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; margin-bottom: 20px; }
+    .card { background: var(--surface); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 20px; margin-bottom: 18px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    .label { display: block; font-size: 0.7rem; color: #8A99AD; text-transform: uppercase; margin-bottom: 5px; font-family: 'JetBrains Mono', monospace; }
+    .input, select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(0,242,254,0.25); background: var(--input-bg); color: #F3F5F8; font-size: 0.86rem; }
+    .input:focus, select:focus { outline: none; border-color: var(--cyan); }
+    .btn-cyan { padding: 10px 16px; border-radius: 10px; border: none; background: var(--cyan); color: #03060D; font-weight: 800; cursor: pointer; font-size: 0.84rem; }
+    .btn-ok { padding: 9px 14px; border-radius: 10px; border: 1px solid rgba(0,230,118,0.45); background: rgba(0,230,118,0.14); color: var(--ok); font-weight: 700; cursor: pointer; font-size: 0.82rem; }
+    .btn-outline { padding: 9px 14px; border-radius: 10px; border: 1px solid rgba(0,242,254,0.35); background: transparent; color: var(--cyan); font-weight: 600; cursor: pointer; text-decoration: none; font-size: 0.82rem; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-crit { padding: 9px 14px; border-radius: 10px; border: 1px solid rgba(255,42,95,0.45); background: rgba(255,42,95,0.14); color: var(--crit); font-weight: 700; cursor: pointer; font-size: 0.82rem; }
+    .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; font-family: 'JetBrains Mono', monospace; cursor: pointer; border: 1px solid transparent; }
+    .pill-ok { background: rgba(0,230,118,0.14); color: var(--ok); border-color: rgba(0,230,118,0.35); }
+    .pill-warn { background: rgba(245,158,11,0.16); color: var(--warn); border-color: rgba(245,158,11,0.4); }
+    .pill-crit { background: rgba(255,42,95,0.16); color: var(--crit); border-color: rgba(255,42,95,0.4); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.06); vertical-align: middle; }
+    th { color: #8A99AD; font-size: 0.7rem; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; }
+    .toast { position: fixed; bottom: 18px; right: 18px; background: #0A111F; border: 1px solid var(--ok); color: var(--ok); padding: 10px 16px; border-radius: 12px; font-size: 0.8rem; font-weight: 700; z-index: 60; box-shadow: 0 12px 30px rgba(0,0,0,0.5); }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <img src="/assets/logos/look-brewlab.webp" alt="Look BrewLab 4.0" style="width:48px;height:48px;border-radius:12px;border:1px solid #00F2FE;object-fit:cover;" />
+        <div>
+          <span class="mono" style="font-size:0.72rem;color:#00F2FE;">LOOK BEER · CERVEJARIA INDUSTRIAL (MODO LOCAL OFFLINE-FIRST)</span>
+          <h1 style="font-size:1.45rem;font-weight:800;">Look BrewLab 4.0 — Console de Brassagem &amp; APPCC</h1>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="/projetos/look-brewlab" class="btn-outline">📘 Vitrine</a>
+        <a href="/admin/" class="btn-outline">Admin SOC</a>
+        <a href="/" class="btn-outline">← Portal</a>
+      </div>
+    </div>
+
+    <div class="grid-4">
+      <div class="card" style="margin-bottom:0;">
+        <div class="mono" style="font-size:0.7rem;color:#8A99AD;">LOTES REGISTRADOS</div>
+        <div id="kpiBatches" class="mono" style="font-size:1.75rem;font-weight:800;color:#00F2FE;margin-top:4px;">0</div>
+      </div>
+      <div class="card" style="margin-bottom:0;">
+        <div class="mono" style="font-size:0.7rem;color:#8A99AD;">VOLUME TOTAL (LITROS)</div>
+        <div id="kpiVolume" class="mono" style="font-size:1.75rem;font-weight:800;color:#00E676;margin-top:4px;">0 L</div>
+      </div>
+      <div class="card" style="margin-bottom:0;">
+        <div class="mono" style="font-size:0.7rem;color:#8A99AD;">ABV MÉDIO DA PRODUÇÃO</div>
+        <div id="kpiAbv" class="mono" style="font-size:1.75rem;font-weight:800;color:#F59E0B;margin-top:4px;">0.0%</div>
+      </div>
+      <div class="card" style="margin-bottom:0;">
+        <div class="mono" style="font-size:0.7rem;color:#8A99AD;">CONFORMIDADE APPCC</div>
+        <div id="kpiAppcc" class="mono" style="font-size:1.75rem;font-weight:800;color:#00E676;margin-top:4px;">100%</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <section class="card" style="margin-bottom:0;">
+        <h2 style="font-size:1rem;margin-bottom:12px;">Registrar Novo Lote de Brassagem</h2>
+        <form id="batchForm" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="form-grid">
+            <div>
+              <label class="label">Código do Lote</label>
+              <input id="fCode" class="input mono" required placeholder="LB-2026-045" />
+            </div>
+            <div>
+              <label class="label">Estilo / Receita</label>
+              <input id="fStyle" class="input" required placeholder="Pilsen Puro Malte" />
+            </div>
+            <div>
+              <label class="label">Volume (L)</label>
+              <input id="fVol" type="number" min="1" step="1" class="input mono" required value="500" />
+            </div>
+          </div>
+          <div class="form-grid">
+            <div>
+              <label class="label">OG (Densidade Inicial)</label>
+              <input id="fOg" type="number" step="0.001" min="1.000" max="1.200" class="input mono" required value="1.052" />
+            </div>
+            <div>
+              <label class="label">FG (Densidade Final)</label>
+              <input id="fFg" type="number" step="0.001" min="0.990" max="1.100" class="input mono" required value="1.011" />
+            </div>
+            <div>
+              <label class="label">Temp. Fermentação (°C)</label>
+              <input id="fTemp" type="number" step="0.1" class="input mono" required value="12.5" />
+            </div>
+            <div>
+              <label class="label">Status APPCC</label>
+              <select id="fAppcc">
+                <option value="Conforme">Conforme</option>
+                <option value="Alerta">Alerta</option>
+                <option value="Crítico">Crítico</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="label">Observações Técnicas / Lúpulos / Fermento</label>
+            <input id="fNotes" class="input" placeholder="ex: Dry-hopping Citra 4g/L, maturação a 1°C por 14 dias" />
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button type="submit" class="btn-cyan">+ Salvar Lote &amp; Gerar Hash SHA-256</button>
+            <span id="liveCalc" class="mono" style="font-size:0.78rem;color:#00E676;">ABV est.: 5.38% · Atenuação: 78.8%</span>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+        <div>
+          <h2 style="font-size:1rem;margin-bottom:8px;">Exportação, Backup &amp; Rastreabilidade</h2>
+          <p style="font-size:0.84rem;color:#94A3B8;line-height:1.55;">
+            Todos os lotes ficam salvos localmente em <code class="mono" style="color:#00F2FE;">dpcorp_brewlab_local</code> e são assinados com <strong>SHA-256</strong> via Web Crypto API para trilha de auditoria MAPA / APPCC. Clique no status APPCC de qualquer lote na tabela para alternar o estado.
+          </p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button id="btnExportCsv" type="button" class="btn-outline">⬇ Exportar CSV</button>
+          <button id="btnExportJson" type="button" class="btn-ok">⬇ Backup JSON</button>
+          <label class="btn-outline" style="cursor:pointer;">
+            ⬆ Importar JSON
+            <input id="inpImportJson" type="file" accept=".json" style="display:none;" />
+          </label>
+          <button id="btnResetDemo" type="button" class="btn-crit">↺ Restaurar Lotes Demo</button>
+        </div>
+        <div style="padding:12px;border-radius:12px;background:#03060D;border:1px solid rgba(0,242,254,0.2);font-size:0.76rem;color:#94A3B8;" class="mono">
+          Fórmula ABV: (OG − FG) × 131.25 · Atenuação Aparente: ((OG − FG) / (OG − 1)) × 100
+        </div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <h2 style="font-size:1rem;">Lotes de Brassagem &amp; Assinatura SHA-256</h2>
+        <input id="searchBatch" class="input" style="max-width:280px;" placeholder="Filtrar por código, estilo ou status…" />
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Lote</th>
+              <th>Estilo / Receita</th>
+              <th>Volume</th>
+              <th>OG / FG</th>
+              <th>ABV</th>
+              <th>Temp.</th>
+              <th>APPCC</th>
+              <th>Assinatura SHA-256</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="batchTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'dpcorp_brewlab_local';
+    const APPCC_CYCLE = ['Conforme', 'Alerta', 'Crítico'];
+    const DEMO_BATCHES = [
+      { id: 'b1', code: 'LB-2026-041', style: 'Look Pilsen Puro Malte', volume: 1000, og: 1.048, fg: 1.010, temp: 11.5, appcc: 'Conforme', notes: 'Lúpulo Saaz + fermentação Lager 14 dias', createdAt: '2026-11-28T10:15:00Z', sha256: '8a4f2c901e7b442d1a0f9823c4e1b077d2f9103a8c456e12b7d09f31e2a4c811' },
+      { id: 'b2', code: 'LB-2026-042', style: 'Look IPA Tropical', volume: 500, og: 1.064, fg: 1.013, temp: 19.2, appcc: 'Conforme', notes: 'Dry-hopping Citra + Mosaic 5g/L', createdAt: '2026-11-30T14:40:00Z', sha256: '3c19e07a5f2d88b19c4401e6a2b789d01f3e56a8c1209b44e7a10d55c9f2304b' },
+      { id: 'b3', code: 'LB-2026-043', style: 'Weiss Artesanal Trigo', volume: 500, og: 1.052, fg: 1.012, temp: 21.8, appcc: 'Alerta', notes: 'Pico de +0.8°C na fermentação primária — chiller ajustado', createdAt: '2026-12-01T08:20:00Z', sha256: '6f90b214d7c3e8a1504f29b6c8e103a7d5f492c0e1b863a4f7c210d9e8a3516c' },
+      { id: 'b4', code: 'LB-2026-044', style: 'Imperial Stout Café', volume: 300, og: 1.088, fg: 1.022, temp: 18.5, appcc: 'Conforme', notes: 'Adição de cold brew arábica na maturação', createdAt: '2026-12-02T16:05:00Z', sha256: '1d7a4e82b9c05f31a6e280d4c9b173f5a0e842c6d1b907f3e5a284c1d0f6927e' }
+    ];
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function calcAbv(og, fg) {
+      return Math.max(0, (Number(og) - Number(fg)) * 131.25);
+    }
+
+    function calcAtten(og, fg) {
+      const denom = Number(og) - 1;
+      if (denom <= 0) return 0;
+      return Math.max(0, ((Number(og) - Number(fg)) / denom) * 100);
+    }
+
+    async function computeSha256(text) {
+      try {
+        if (window.crypto && crypto.subtle) {
+          const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch (_) {}
+      let out = '';
+      for (let r = 0; r < 4; r++) {
+        let h1 = (0xdeadbeef ^ (text.length + r * 31)) >>> 0;
+        let h2 = (0x41c6ce57 ^ (text.length + r * 97)) >>> 0;
+        for (let i = 0; i < text.length; i++) {
+          const c = text.charCodeAt(i);
+          h1 = Math.imul(h1 ^ c, 2654435761) >>> 0;
+          h2 = Math.imul(h2 ^ c, 1597334677) >>> 0;
+        }
+        out += h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
+      }
+      return out.slice(0, 64);
+    }
+
+    function toast(msg) {
+      const el = document.createElement('div');
+      el.className = 'toast mono';
+      el.textContent = msg;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    function loadBatches() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (_) {}
+      const seed = JSON.parse(JSON.stringify(DEMO_BATCHES));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+      return seed;
+    }
+
+    let batches = loadBatches();
+
+    function saveBatches() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(batches));
+    }
+
+    function pillClass(status) {
+      if (status === 'Conforme') return 'pill pill-ok';
+      if (status === 'Alerta') return 'pill pill-warn';
+      return 'pill pill-crit';
+    }
+
+    function render() {
+      const q = (document.getElementById('searchBatch').value || '').toLowerCase().trim();
+      const filtered = batches.filter(b =>
+        !q || b.code.toLowerCase().includes(q) || b.style.toLowerCase().includes(q) || b.appcc.toLowerCase().includes(q) || (b.notes || '').toLowerCase().includes(q)
+      );
+
+      const totalVol = batches.reduce((s, b) => s + Number(b.volume || 0), 0);
+      const avgAbv = batches.length ? batches.reduce((s, b) => s + calcAbv(b.og, b.fg), 0) / batches.length : 0;
+      const okCount = batches.filter(b => b.appcc === 'Conforme').length;
+      const appccPct = batches.length ? Math.round((okCount / batches.length) * 100) : 100;
+
+      document.getElementById('kpiBatches').textContent = batches.length;
+      document.getElementById('kpiVolume').textContent = `${totalVol.toLocaleString('pt-BR')} L`;
+      document.getElementById('kpiAbv').textContent = `${avgAbv.toFixed(2)}%`;
+      document.getElementById('kpiAppcc').textContent = `${appccPct}%`;
+
+      const tbody = document.getElementById('batchTable');
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="9" class="mono" style="color:#8A99AD;text-align:center;padding:22px;">Nenhum lote encontrado.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = filtered.map(b => {
+        const abv = calcAbv(b.og, b.fg).toFixed(2);
+        return `
+          <tr>
+            <td class="mono" style="color:#00F2FE;font-weight:700;">${esc(b.code)}</td>
+            <td><strong>${esc(b.style)}</strong><div style="font-size:0.74rem;color:#8A99AD;">${esc(b.notes || '—')}</div></td>
+            <td class="mono">${Number(b.volume).toLocaleString('pt-BR')} L</td>
+            <td class="mono">${Number(b.og).toFixed(3)} → ${Number(b.fg).toFixed(3)}</td>
+            <td class="mono" style="color:#F59E0B;font-weight:700;">${abv}%</td>
+            <td class="mono">${Number(b.temp).toFixed(1)}°C</td>
+            <td><button type="button" data-toggle-appcc="${esc(b.id)}" class="${pillClass(b.appcc)}" title="Clique para alternar status APPCC">${esc(b.appcc)}</button></td>
+            <td class="mono" style="font-size:0.72rem;color:#00E676;" title="${esc(b.sha256)}">${esc((b.sha256 || '').slice(0, 16))}…</td>
+            <td><button type="button" data-del-batch="${esc(b.id)}" class="btn-crit" style="padding:5px 9px;font-size:0.74rem;">Excluir</button></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function updateLiveCalc() {
+      const og = parseFloat(document.getElementById('fOg').value) || 1.050;
+      const fg = parseFloat(document.getElementById('fFg').value) || 1.010;
+      document.getElementById('liveCalc').textContent = `ABV est.: ${calcAbv(og, fg).toFixed(2)}% · Atenuação: ${calcAtten(og, fg).toFixed(1)}%`;
+    }
+
+    ['fOg', 'fFg'].forEach(id => document.getElementById(id).addEventListener('input', updateLiveCalc));
+    document.getElementById('searchBatch').addEventListener('input', render);
+
+    document.getElementById('batchForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const code = document.getElementById('fCode').value.trim();
+      const style = document.getElementById('fStyle').value.trim();
+      const volume = parseFloat(document.getElementById('fVol').value) || 0;
+      const og = parseFloat(document.getElementById('fOg').value) || 1.050;
+      const fg = parseFloat(document.getElementById('fFg').value) || 1.010;
+      const temp = parseFloat(document.getElementById('fTemp').value) || 18.0;
+      const appcc = document.getElementById('fAppcc').value;
+      const notes = document.getElementById('fNotes').value.trim();
+      const createdAt = new Date().toISOString();
+      const sha256 = await computeSha256(`${code}|${style}|${volume}|${og}|${fg}|${temp}|${appcc}|${createdAt}`);
+      batches.unshift({ id: `b_${Date.now()}`, code, style, volume, og, fg, temp, appcc, notes, createdAt, sha256 });
+      saveBatches();
+      render();
+      e.target.reset();
+      document.getElementById('fVol').value = '500';
+      document.getElementById('fOg').value = '1.052';
+      document.getElementById('fFg').value = '1.011';
+      document.getElementById('fTemp').value = '12.5';
+      updateLiveCalc();
+      toast(`Lote ${code} salvo com hash SHA-256!`);
+    });
+
+    document.getElementById('batchTable').addEventListener('click', e => {
+      const tog = e.target.closest('button[data-toggle-appcc]');
+      if (tog) {
+        const b = batches.find(x => x.id === tog.dataset.toggleAppcc);
+        if (b) {
+          b.appcc = APPCC_CYCLE[(APPCC_CYCLE.indexOf(b.appcc) + 1) % APPCC_CYCLE.length];
+          saveBatches();
+          render();
+          toast(`Lote ${b.code} → APPCC: ${b.appcc}`);
+        }
+        return;
+      }
+      const del = e.target.closest('button[data-del-batch]');
+      if (del) {
+        const id = del.dataset.delBatch;
+        if (!confirm('Excluir este lote do armazenamento local?')) return;
+        batches = batches.filter(x => x.id !== id);
+        saveBatches();
+        render();
+        toast('Lote removido.');
+      }
+    });
+
+    document.getElementById('btnExportCsv').addEventListener('click', () => {
+      const header = 'Codigo,Estilo,Volume_L,OG,FG,ABV_Pct,Temp_C,APPCC,Notas,Data,SHA256';
+      const rows = batches.map(b => [
+        b.code, b.style, b.volume, b.og, b.fg, calcAbv(b.og, b.fg).toFixed(2), b.temp, b.appcc, b.notes || '', b.createdAt, b.sha256
+      ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+      const blob = new Blob([[header, ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `look-brewlab-lotes-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      toast('Planilha CSV de lotes exportada!');
+    });
+
+    document.getElementById('btnExportJson').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), module: 'Look BrewLab 4.0', batches }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `look-brewlab-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      toast('Backup JSON do BrewLab exportado!');
+    });
+
+    document.getElementById('inpImportJson').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.batches) ? parsed.batches : null);
+          if (!list) throw new Error('invalid');
+          batches = list;
+          saveBatches();
+          render();
+          toast(`${list.length} lote(s) restaurado(s) do JSON!`);
+        } catch (_) {
+          toast('Arquivo JSON inválido.');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('btnResetDemo').addEventListener('click', () => {
+      if (!confirm('Restaurar os 4 lotes de demonstração da Look Beer?')) return;
+      batches = JSON.parse(JSON.stringify(DEMO_BATCHES));
+      saveBatches();
+      render();
+      toast('Lotes de demonstração restaurados!');
+    });
+
+    updateLiveCalc();
+    render();
+  </script>
+</body>
+</html>

@@ -43,74 +43,9 @@
   <div id="toast-box" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- =========================================================================
-       DPCORP AUTH-GATE (WHITELIST ZERO-TRUST + JANELA 90 MIN)
-       ========================================================================= -->
-  <div id="dpcorpAuthGate" class="fixed inset-0 z-50 bg-[#03060D]/95 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="ztv-card rounded-3xl max-w-md w-full p-7 shadow-2xl text-center space-y-5">
-      <div class="flex flex-col items-center gap-3">
-        <img src="/modulos/cloudcomm/logo.webp" alt="Brasão DP VoIP & Cloud Comm" class="w-24 h-24 rounded-3xl object-cover ring-2 ring-[#00F2FE]/40 shadow-lg" />
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-[#00E676]/10 border border-[#00E676]/40 text-[#00E676] mono">
-          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> ZERO-TRUST VOICE • mTLS &amp; WHITELIST
-        </span>
-        <h1 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
-          DP VoIP &amp; <span class="text-[#00F2FE]">Cloud Comm</span>
-        </h1>
-        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-          Barramento soberano de voz criptografada (<code class="text-[11px] bg-slate-900 px-1.5 py-0.5 rounded text-[#00F2FE] mono">br.com.dpcorp.cloudcomm</code> • <span class="mono text-[#00E676]">v1.0.0-ZTV</span>). Autentique-se com credencial na whitelist DPCorp para liberar o console de ramais.
-        </p>
-      </div>
-
-      <div id="gateLoadingState" class="py-2 text-xs font-medium text-[#00F2FE] flex items-center justify-center gap-2 mono">
-        <span class="w-4 h-4 rounded-full border-2 border-[#00F2FE] border-t-transparent animate-spin"></span>
-        Validando whitelist Zero-Trust no Cloud Firestore…
-      </div>
-
-      <div id="gateLoginActions" class="hidden space-y-2.5">
-        <button id="btnGateGoogleLogin" type="button" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#00F2FE] to-[#00E676] text-[#03060D] font-extrabold text-sm flex items-center justify-center gap-2 transition cursor-pointer shadow-lg">
-          <i data-lucide="lock" class="w-4 h-4"></i> Autenticar Operador Whitelist (Google)
-        </button>
-        <div class="grid grid-cols-2 gap-2">
-          <a href="/projetos/dp-cloudcomm" class="py-2.5 px-3 rounded-xl border border-slate-700 hover:bg-slate-900 text-xs font-semibold text-[#00F2FE] transition">
-            Manual &amp; Arquitetura
-          </a>
-          <a href="/" class="py-2.5 px-3 rounded-xl border border-slate-800 hover:bg-slate-900 text-xs font-semibold text-slate-400 transition">
-            ← Portal DPCorp
-          </a>
-        </div>
-      </div>
-
-      <div id="gateAlert" class="hidden rounded-xl border p-3 text-xs font-medium text-left"></div>
-
-      <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-500 mono">
-        <span>Zero-Retention (RAM Only)</span>
-        <span>DTLS-SRTP AES-256-GCM</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Barra Superior Auth-Gate -->
-  <div id="authGateBar" class="hidden bg-[#050811] border-b border-slate-800/90 text-xs text-slate-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 flex-wrap">
-        <a href="/" class="text-[#00F2FE] hover:underline font-semibold">← Portal DPCorp</a>
-        <span class="text-slate-700">|</span>
-        <span class="inline-flex items-center gap-1.5 text-[#00E676] font-semibold mono">
-          <span class="w-2 h-2 rounded-full bg-[#00E676]"></span> ZTV ATIVO (<span id="gateTimerBadge">90:00</span>)
-        </span>
-        <span id="gateUserBadge" class="text-slate-400 truncate max-w-[220px]"></span>
-      </div>
-      <div class="flex items-center gap-2">
-        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-[11px] text-[#00F2FE] mono">FLAG_SECURE • ZERO-RETENTION</span>
-        <button id="btnRenewGate" type="button" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[#00F2FE] font-semibold mono">+90m</button>
-        <button id="btnGateLogout" type="button" class="px-2.5 py-1 rounded-lg bg-[#FF2A5F]/20 hover:bg-[#FF2A5F]/30 border border-[#FF2A5F]/40 text-[#FF2A5F] font-semibold">Expurgar &amp; Sair</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================================
        SHELL PRINCIPAL DP VOIP & CLOUD COMM (4 TELAS OFICIAIS + MANUAL)
        ========================================================================= -->
-  <div id="appShell" class="hidden flex-1 flex flex-col">
+  <div id="appShell" class="flex-1 flex flex-col">
     <header class="bg-[#070C17] border-b border-slate-800 sticky top-0 z-30">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
@@ -118,13 +53,14 @@
           <div>
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">
               DP VoIP &amp; <span class="text-[#00F2FE]">Cloud Comm</span>
-              <span class="ml-1.5 text-[10px] px-2 py-0.5 rounded bg-[#00E676]/15 border border-[#00E676]/40 text-[#00E676] mono">v1.0.0-ZTV</span>
+              <span class="ml-1.5 text-[10px] px-2 py-0.5 rounded bg-[#00E676]/15 border border-[#00E676]/40 text-[#00E676] mono">v1.1.0-LOCAL</span>
             </h1>
-            <p class="text-xs text-slate-400 mono">br.com.dpcorp.cloudcomm • Coturn Strict-Relay TLS 1.3 • Opus 48kHz FEC</p>
+            <p class="text-xs text-slate-400 mono">br.com.dpcorp.cloudcomm • Persistência Local (RAM/LocalStorage) • Opus 48kHz FEC</p>
           </div>
         </div>
 
         <nav class="flex items-center gap-1.5 overflow-x-auto max-w-full py-0.5">
+          <a href="/" class="px-3 py-1.5 rounded-xl border border-slate-700 hover:border-[#00F2FE] text-[#00F2FE] text-xs font-bold whitespace-nowrap transition">← Portal</a>
           <button type="button" data-screen="gatekeeper" class="tab-btn active px-3 py-1.5 rounded-xl border border-slate-800 text-xs font-bold whitespace-nowrap transition">1. Gatekeeper mTLS</button>
           <button type="button" data-screen="ramais" class="tab-btn px-3 py-1.5 rounded-xl border border-slate-800 text-slate-300 text-xs font-bold whitespace-nowrap transition">2. Console de Ramais</button>
           <button type="button" data-screen="chamada" class="tab-btn px-3 py-1.5 rounded-xl border border-slate-800 text-slate-300 text-xs font-bold whitespace-nowrap transition">3. Chamada Blindada (SAS/PTT)</button>
@@ -200,6 +136,24 @@
             <button type="button" data-tenant="400" class="tenant-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 text-xs font-bold mono">Grupo 400 · Core Studios</button>
           </div>
         </div>
+
+        <form id="form-new-ext" class="ztv-card rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+          <div class="sm:col-span-2">
+            <label class="block text-[10px] mono text-slate-400 mb-1">RAMAL #</label>
+            <input id="inp-ext-num" type="text" required maxlength="4" placeholder="ex: 105" class="w-full px-3 py-2 rounded-xl bg-[#03060D] border border-slate-700 text-xs text-white mono focus:border-[#00F2FE] outline-none" />
+          </div>
+          <div class="sm:col-span-4">
+            <label class="block text-[10px] mono text-slate-400 mb-1">SETOR / RESPONSÁVEL</label>
+            <input id="inp-ext-title" type="text" required placeholder="ex: Expedição & Estoque" class="w-full px-3 py-2 rounded-xl bg-[#03060D] border border-slate-700 text-xs text-white focus:border-[#00F2FE] outline-none" />
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block text-[10px] mono text-slate-400 mb-1">HORÁRIO / ESCALA</label>
+            <input id="inp-ext-sched" type="text" placeholder="08:00–18:00 • Local" class="w-full px-3 py-2 rounded-xl bg-[#03060D] border border-slate-700 text-xs text-white mono focus:border-[#00F2FE] outline-none" />
+          </div>
+          <div class="sm:col-span-3 flex gap-2">
+            <button type="submit" class="flex-1 py-2 px-3 rounded-xl bg-[#00F2FE] hover:brightness-110 text-[#03060D] text-xs font-extrabold cursor-pointer">+ Adicionar Ramal</button>
+          </div>
+        </form>
 
         <div id="extensions-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
       </section>
@@ -292,7 +246,11 @@
               <h2 class="text-lg font-extrabold text-white mt-0.5">Cofre de Auditoria Imutável SHA-256</h2>
               <p class="text-xs text-slate-400">Registra exclusivamente telemetria anônima de túnel (duração, latência, perda FEC e hash SHA-256). Zero áudio, zero transcrições, zero PII.</p>
             </div>
-            <span class="px-3 py-1 rounded-full bg-[#00E676]/15 border border-[#00E676]/40 text-[#00E676] text-xs font-bold mono">WRITE-ONLY • IMUTÁVEL</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="btn-export-csv" class="px-3 py-1.5 rounded-xl bg-[#00F2FE]/15 hover:bg-[#00F2FE]/25 border border-[#00F2FE]/40 text-[#00F2FE] text-xs font-bold mono cursor-pointer">⬇ Exportar CSV</button>
+              <button type="button" id="btn-export-json" class="px-3 py-1.5 rounded-xl bg-[#00E676]/15 hover:bg-[#00E676]/25 border border-[#00E676]/40 text-[#00E676] text-xs font-bold mono cursor-pointer">⬇ Backup JSON</button>
+              <button type="button" id="btn-reset-demo" class="px-3 py-1.5 rounded-xl bg-[#FF2A5F]/15 hover:bg-[#FF2A5F]/25 border border-[#FF2A5F]/40 text-[#FF2A5F] text-xs font-bold mono cursor-pointer">↺ Restaurar Demo</button>
+            </div>
           </div>
           <div id="audit-vault-list" class="space-y-2.5"></div>
         </div>
@@ -336,32 +294,80 @@
   </div>
 
   <script>
-    const EXTENSIONS = [
-      { ext: '101', group: '100', groupName: 'Grupo 100 • DPCorp Comando Central', title: 'Presidência & Operações', status: 'Disponível', color: '#00E676', schedule: 'Prioridade Contínua 24x7', sas: 'EAGLE-DELTA-77-ZERO [9F4A2C81]' },
-      { ext: '102', group: '100', groupName: 'Grupo 100 • DPCorp Comando Central', title: 'Segurança da Informação (AppSec)', status: 'Disponível', color: '#00E676', schedule: 'Plantão Zero-Trust 24x7', sas: 'AEGIS-COBALT-42-OMEGA [3B91E04C]' },
-      { ext: '109', group: '100', groupName: 'Grupo 100 • DPCorp Comando Central', title: 'Sala de Situação Global', status: 'Em Chamada', color: '#00F2FE', schedule: 'Monitoramento Crítico / Pânico', sas: 'TITAN-VECTOR-19-SHIELD [7C2088FA]' },
-      { ext: '201', group: '200', groupName: 'Grupo 200 • Look Beer & Espaço L♾K', title: 'Diretoria Executiva', status: 'Disponível', color: '#00E676', schedule: '09:00–22:00 • Tenant 200 Isolado', sas: 'FALCON-JADE-64-PRISM [51D390AA]' },
-      { ext: '205', group: '200', groupName: 'Grupo 200 • Look Beer & Espaço L♾K', title: 'Logística de Suprimentos', status: 'Ocupado', color: '#F59E0B', schedule: '08:00–19:00 • Tenant 200 Isolado', sas: 'RADAR-LUMEN-08-ONYX [88E14209]' },
-      { ext: '301', group: '300', groupName: 'Grupo 300 • RBCTC Conselho Editorial', title: 'Redação Central', status: 'Disponível', color: '#00E676', schedule: '09:00–18:00 • Tenant 300 Isolado', sas: 'CIPHER-SIGMA-31-ZENITH [64A90F12]' },
-      { ext: '304', group: '300', groupName: 'Grupo 300 • RBCTC Conselho Editorial', title: 'Comissão de Ética', status: 'Disponível', color: '#00E676', schedule: 'Sessão Duplo-Cego • Tenant 300', sas: 'KRYPT-NEXUS-55-GAMMA [19C4E871]' },
-      { ext: '401', group: '400', groupName: 'Grupo 400 • Core Studios Produção', title: 'Engenharia de Áudio/Vídeo', status: 'Disponível', color: '#00E676', schedule: 'Estúdio Master • Tenant 400', sas: 'ULTRA-MATRIX-83-XENON [D20477B5]' },
-      { ext: '408', group: '400', groupName: 'Grupo 400 • Core Studios Produção', title: 'Infraestrutura Tech', status: 'Disponível', color: '#00E676', schedule: '24x7 Pipeline • Tenant 400', sas: 'WARDEN-QUANTUM-12-ALPHA [A09F331E]' }
+    const STORAGE_KEY = 'dpcorp_cloudcomm_local';
+    const TENANT_NAMES = {
+      '100': 'Grupo 100 • DPCorp Comando Central',
+      '200': 'Grupo 200 • Look Beer & Espaço L♾K',
+      '300': 'Grupo 300 • RBCTC Conselho Editorial',
+      '400': 'Grupo 400 • Core Studios Produção'
+    };
+    const STATUS_CYCLE = [
+      { status: 'Disponível', color: '#00E676' },
+      { status: 'Ocupado', color: '#F59E0B' },
+      { status: 'Em Chamada', color: '#00F2FE' },
+      { status: 'Offline', color: '#64748B' }
     ];
+    const DEFAULT_EXTENSIONS = [
+      { ext: '101', group: '100', groupName: TENANT_NAMES['100'], title: 'Presidência & Operações', status: 'Disponível', color: '#00E676', schedule: 'Prioridade Contínua 24x7', sas: 'EAGLE-DELTA-77-ZERO [9F4A2C81]' },
+      { ext: '102', group: '100', groupName: TENANT_NAMES['100'], title: 'Segurança da Informação (AppSec)', status: 'Disponível', color: '#00E676', schedule: 'Plantão Zero-Trust 24x7', sas: 'AEGIS-COBALT-42-OMEGA [3B91E04C]' },
+      { ext: '109', group: '100', groupName: TENANT_NAMES['100'], title: 'Sala de Situação Global', status: 'Em Chamada', color: '#00F2FE', schedule: 'Monitoramento Crítico / Pânico', sas: 'TITAN-VECTOR-19-SHIELD [7C2088FA]' },
+      { ext: '201', group: '200', groupName: TENANT_NAMES['200'], title: 'Diretoria Executiva', status: 'Disponível', color: '#00E676', schedule: '09:00–22:00 • Tenant 200 Isolado', sas: 'FALCON-JADE-64-PRISM [51D390AA]' },
+      { ext: '205', group: '200', groupName: TENANT_NAMES['200'], title: 'Logística de Suprimentos', status: 'Ocupado', color: '#F59E0B', schedule: '08:00–19:00 • Tenant 200 Isolado', sas: 'RADAR-LUMEN-08-ONYX [88E14209]' },
+      { ext: '301', group: '300', groupName: TENANT_NAMES['300'], title: 'Redação Central', status: 'Disponível', color: '#00E676', schedule: '09:00–18:00 • Tenant 300 Isolado', sas: 'CIPHER-SIGMA-31-ZENITH [64A90F12]' },
+      { ext: '304', group: '300', groupName: TENANT_NAMES['300'], title: 'Comissão de Ética', status: 'Disponível', color: '#00E676', schedule: 'Sessão Duplo-Cego • Tenant 300', sas: 'KRYPT-NEXUS-55-GAMMA [19C4E871]' },
+      { ext: '401', group: '400', groupName: TENANT_NAMES['400'], title: 'Engenharia de Áudio/Vídeo', status: 'Disponível', color: '#00E676', schedule: 'Estúdio Master • Tenant 400', sas: 'ULTRA-MATRIX-83-XENON [D20477B5]' },
+      { ext: '408', group: '400', groupName: TENANT_NAMES['400'], title: 'Infraestrutura Tech', status: 'Disponível', color: '#00E676', schedule: '24x7 Pipeline • Tenant 400', sas: 'WARDEN-QUANTUM-12-ALPHA [A09F331E]' }
+    ];
+    const DEFAULT_AUDITS = [
+      { ts: '2026-12-01 05:02:14 UTC', group: '100', ext: '101', dur: '138s', lat: '24ms', loss: '0.08% (FEC OK)', sas: 'Confirmado', sha256: '9f4a2c81e0b77142c5d8a91304f8b2217a9e63d041c88b2f5e7190a4d6c318ef' },
+      { ts: '2026-12-01 04:41:09 UTC', group: '400', ext: '401', dur: '264s', lat: '29ms', loss: '0.15% (FEC OK)', sas: 'Confirmado', sha256: '4b82c1093ef651a809c27d44e128a77f630c55918ab4e019c7d2f8301a49e210' },
+      { ts: '2026-12-01 04:15:52 UTC', group: '200', ext: '201', dur: '85s',  lat: '21ms', loss: '0.00% (FEC OK)', sas: 'Confirmado', sha256: '7e19d4a02c885f31b6049e7712c308fa95d1e44208b7c6193a50f2d81e64c903' }
+    ];
+
+    function loadPersisted() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.extensions) && Array.isArray(parsed.audits)) return parsed;
+        }
+      } catch (_) {}
+      return {
+        extensions: JSON.parse(JSON.stringify(DEFAULT_EXTENSIONS)),
+        audits: JSON.parse(JSON.stringify(DEFAULT_AUDITS))
+      };
+    }
+
+    const persisted = loadPersisted();
+    let EXTENSIONS = persisted.extensions;
 
     let ztvState = {
       screen: 'gatekeeper',
       tenant: '100',
+      activeExt: '101',
+      callSeconds: 0,
+      callTimerId: null,
       muted: false,
       aiNoise: true,
       routeIndex: 0,
       sttRam: true,
       pttTransmitting: false,
-      audits: [
-        { ts: '2026-12-01 05:02:14 UTC', group: '100', dur: '138s', lat: '24ms', loss: '0.08% (FEC OK)', sas: 'Confirmado', sha256: '9f4a2c81e0b77142c5d8a91304f8b2217a9e63d041c88b2f5e7190a4d6c318ef' },
-        { ts: '2026-12-01 04:41:09 UTC', group: '400', dur: '264s', lat: '29ms', loss: '0.15% (FEC OK)', sas: 'Confirmado', sha256: '4b82c1093ef651a809c27d44e128a77f630c55918ab4e019c7d2f8301a49e210' },
-        { ts: '2026-12-01 04:15:52 UTC', group: '200', dur: '85s',  lat: '21ms', loss: '0.00% (FEC OK)', sas: 'Confirmado', sha256: '7e19d4a02c885f31b6049e7712c308fa95d1e44208b7c6193a50f2d81e64c903' }
-      ]
+      audits: persisted.audits
     };
+
+    function savePersisted() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          updatedAt: new Date().toISOString(),
+          extensions: EXTENSIONS,
+          audits: ztvState.audits
+        }));
+      } catch (_) {}
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
 
     function notify(msg, color = '#00F2FE') {
       const box = document.getElementById('toast-box');
@@ -389,6 +395,26 @@
       return out.slice(0, 64);
     }
 
+    function startCallTimer() {
+      if (ztvState.callTimerId) clearInterval(ztvState.callTimerId);
+      ztvState.callSeconds = 0;
+      const el = document.getElementById('call-timer');
+      el.textContent = '00:00';
+      ztvState.callTimerId = setInterval(() => {
+        ztvState.callSeconds++;
+        const mm = String(Math.floor(ztvState.callSeconds / 60)).padStart(2, '0');
+        const ss = String(ztvState.callSeconds % 60).padStart(2, '0');
+        el.textContent = `${mm}:${ss}`;
+      }, 1000);
+    }
+
+    function stopCallTimer() {
+      if (ztvState.callTimerId) {
+        clearInterval(ztvState.callTimerId);
+        ztvState.callTimerId = null;
+      }
+    }
+
     function switchScreen(scr) {
       ztvState.screen = scr;
       ['gatekeeper', 'ramais', 'chamada', 'cofre', 'manual'].forEach(s => {
@@ -402,24 +428,31 @@
     function renderExtensions() {
       const grid = document.getElementById('extensions-grid');
       const list = EXTENSIONS.filter(e => e.group === ztvState.tenant);
+      if (!list.length) {
+        grid.innerHTML = '<div class="col-span-full text-center py-8 text-xs text-slate-500 mono">Nenhum ramal cadastrado neste grupo. Use o formulário acima para adicionar.</div>';
+        return;
+      }
       grid.innerHTML = list.map(e => `
         <div class="ztv-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[#00F2FE]/60 transition">
           <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-0.5 rounded-lg bg-[#00F2FE]/15 text-[#00F2FE] text-xs font-extrabold mono">RAMAL ${e.ext}</span>
-              <span class="inline-flex items-center gap-1.5 text-xs font-bold mono" style="color:${e.color}">
-                <span class="w-2 h-2 rounded-full" style="background:${e.color}"></span>${e.status}
-              </span>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-[#00F2FE]/15 text-[#00F2FE] text-xs font-extrabold mono">RAMAL ${esc(e.ext)}</span>
+              <div class="flex items-center gap-2">
+                <button type="button" data-toggle-status="${esc(e.ext)}" title="Alternar status" class="inline-flex items-center gap-1.5 text-xs font-bold mono cursor-pointer hover:underline" style="color:${esc(e.color)}">
+                  <span class="w-2 h-2 rounded-full" style="background:${esc(e.color)}"></span>${esc(e.status)}
+                </button>
+                <button type="button" data-del-ext="${esc(e.ext)}" title="Remover ramal" class="text-[11px] text-slate-500 hover:text-[#FF2A5F] mono cursor-pointer">✕</button>
+              </div>
             </div>
-            <h3 class="text-base font-extrabold text-white">${e.title}</h3>
-            <p class="text-xs text-slate-400">${e.groupName}</p>
-            <p class="text-[11px] text-slate-500 mono">${e.schedule}</p>
+            <h3 class="text-base font-extrabold text-white">${esc(e.title)}</h3>
+            <p class="text-xs text-slate-400">${esc(e.groupName)}</p>
+            <p class="text-[11px] text-slate-500 mono">${esc(e.schedule)}</p>
           </div>
           <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800/80">
-            <button type="button" data-dial="${e.ext}" class="py-2.5 rounded-xl bg-[#00E676] hover:brightness-110 text-[#03060D] text-xs font-extrabold cursor-pointer">
+            <button type="button" data-dial="${esc(e.ext)}" class="py-2.5 rounded-xl bg-[#00E676] hover:brightness-110 text-[#03060D] text-xs font-extrabold cursor-pointer">
               🔒 Chamar ZTV
             </button>
-            <button type="button" data-ptt-dial="${e.ext}" class="py-2.5 rounded-xl bg-[#03060D] hover:bg-[#00F2FE]/15 border border-[#00F2FE]/50 text-[#00F2FE] text-xs font-bold mono cursor-pointer">
+            <button type="button" data-ptt-dial="${esc(e.ext)}" class="py-2.5 rounded-xl bg-[#03060D] hover:bg-[#00F2FE]/15 border border-[#00F2FE]/50 text-[#00F2FE] text-xs font-bold mono cursor-pointer">
               🎙️ PTT Direto
             </button>
           </div>
@@ -429,14 +462,18 @@
 
     function renderAudits() {
       const box = document.getElementById('audit-vault-list');
+      if (!ztvState.audits.length) {
+        box.innerHTML = '<div class="text-xs text-slate-500 mono py-4">Nenhum recibo de auditoria registrado ainda.</div>';
+        return;
+      }
       box.innerHTML = ztvState.audits.map(a => `
         <div class="p-4 rounded-2xl bg-[#03060D] border border-slate-800 space-y-1.5">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs mono">
-            <span class="text-[#00F2FE] font-bold">${a.ts} • Tenant Grupo ${a.group}</span>
-            <span class="px-2 py-0.5 rounded bg-[#00E676]/15 text-[#00E676] font-bold">SAS ${a.sas}</span>
+            <span class="text-[#00F2FE] font-bold">${esc(a.ts)} • Tenant Grupo ${esc(a.group)}${a.ext ? ` • Ramal ${esc(a.ext)}` : ''}</span>
+            <span class="px-2 py-0.5 rounded bg-[#00E676]/15 text-[#00E676] font-bold">SAS ${esc(a.sas)}</span>
           </div>
-          <p class="text-xs text-slate-300">Duração: <strong>${a.dur}</strong> • Latência Média: <strong>${a.lat}</strong> • Perda Pacotes: <strong>${a.loss}</strong></p>
-          <p class="text-[11px] mono text-[#00E676] break-all">SHA-256: ${a.sha256}</p>
+          <p class="text-xs text-slate-300">Duração: <strong>${esc(a.dur)}</strong> • Latência Média: <strong>${esc(a.lat)}</strong> • Perda Pacotes: <strong>${esc(a.loss)}</strong></p>
+          <p class="text-[11px] mono text-[#00E676] break-all">SHA-256: ${esc(a.sha256)}</p>
         </div>
       `).join('');
     }
@@ -476,7 +513,34 @@
     document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchScreen(b.dataset.screen)));
     document.getElementById('btn-connect-bus').addEventListener('click', () => {
       switchScreen('ramais');
-      notify('Barramento WSS + mTLS 1.3 conectado com sucesso!', '#00E676');
+      notify('Barramento local ZTV pronto (LocalStorage ativo)!', '#00E676');
+    });
+
+    document.getElementById('form-new-ext').addEventListener('submit', e => {
+      e.preventDefault();
+      const ext = document.getElementById('inp-ext-num').value.trim();
+      const title = document.getElementById('inp-ext-title').value.trim();
+      const schedule = document.getElementById('inp-ext-sched').value.trim() || `08:00–18:00 • Tenant ${ztvState.tenant}`;
+      if (!ext || !title) return;
+      if (EXTENSIONS.some(x => x.ext === ext)) {
+        notify(`Ramal ${ext} já existe! Escolha outro número.`, '#F59E0B');
+        return;
+      }
+      const hex = sha256Deterministic(`${ext}:${title}:${Date.now()}`).slice(0, 8).toUpperCase();
+      EXTENSIONS.push({
+        ext,
+        group: ztvState.tenant,
+        groupName: TENANT_NAMES[ztvState.tenant] || `Grupo ${ztvState.tenant}`,
+        title,
+        status: 'Disponível',
+        color: '#00E676',
+        schedule,
+        sas: `DPCORP-NODE-${ext}-SYNC [${hex}]`
+      });
+      savePersisted();
+      renderExtensions();
+      e.target.reset();
+      notify(`Ramal ${ext} salvo localmente no Grupo ${ztvState.tenant}!`, '#00E676');
     });
 
     document.getElementById('tenant-filter-bar').addEventListener('click', e => {
@@ -494,15 +558,41 @@
     });
 
     document.getElementById('extensions-grid').addEventListener('click', e => {
+      const toggleBtn = e.target.closest('button[data-toggle-status]');
+      if (toggleBtn) {
+        const item = EXTENSIONS.find(x => x.ext === toggleBtn.dataset.toggleStatus);
+        if (item) {
+          const idx = STATUS_CYCLE.findIndex(s => s.status === item.status);
+          const next = STATUS_CYCLE[(idx + 1) % STATUS_CYCLE.length];
+          item.status = next.status;
+          item.color = next.color;
+          savePersisted();
+          renderExtensions();
+          notify(`Ramal ${item.ext}: ${item.status}`, item.color);
+        }
+        return;
+      }
+      const delBtn = e.target.closest('button[data-del-ext]');
+      if (delBtn) {
+        const code = delBtn.dataset.delExt;
+        if (!confirm(`Remover o Ramal ${code} da lista local?`)) return;
+        EXTENSIONS = EXTENSIONS.filter(x => x.ext !== code);
+        savePersisted();
+        renderExtensions();
+        notify(`Ramal ${code} removido.`, '#FF2A5F');
+        return;
+      }
       const dialBtn = e.target.closest('button[data-dial], button[data-ptt-dial]');
       if (!dialBtn) return;
       const extCode = dialBtn.dataset.dial || dialBtn.dataset.pttDial;
       const item = EXTENSIONS.find(x => x.ext === extCode);
       if (!item) return;
+      ztvState.activeExt = item.ext;
       document.getElementById('call-tenant-pill').textContent = item.groupName.toUpperCase();
       document.getElementById('call-ext-title').textContent = `Ramal ${item.ext} — ${item.title}`;
       document.getElementById('call-sas-code').textContent = item.sas;
       document.getElementById('call-audio-mode-lbl').textContent = dialBtn.dataset.pttDial ? 'WALKIE-TALKIE PTT (<150ms)' : 'BIDIRECIONAL FULL-DUPLEX';
+      startCallTimer();
       switchScreen('chamada');
       notify(`Túnel DTLS-SRTP estabelecido com Ramal ${item.ext}`, '#00E676');
     });
@@ -552,20 +642,54 @@
     });
 
     document.getElementById('btn-end-call').addEventListener('click', () => {
+      stopCallTimer();
       const ts = new Date().toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
-      const sha = sha256Deterministic(`${ts}:${ztvState.tenant}:ZTV_ZERO_RETENTION`);
+      const dur = `${Math.max(1, ztvState.callSeconds)}s`;
+      const sha = sha256Deterministic(`${ts}:${ztvState.tenant}:${ztvState.activeExt}:${dur}:ZTV_ZERO_RETENTION`);
       ztvState.audits.unshift({
         ts,
         group: ztvState.tenant,
-        dur: '138s',
-        lat: '24ms',
-        loss: '0.04% (FEC OK)',
+        ext: ztvState.activeExt,
+        dur,
+        lat: `${18 + (ztvState.callSeconds % 14)}ms`,
+        loss: '0.02% (FEC OK)',
         sas: 'Confirmado',
         sha256: sha
       });
+      savePersisted();
       renderAudits();
       switchScreen('cofre');
-      notify('Sessão encerrada: chaves ECDH e buffer RAM zerados!', '#FF2A5F');
+      notify('Sessão encerrada e recibo SHA-256 salvo localmente!', '#FF2A5F');
+    });
+
+    document.getElementById('btn-export-csv').addEventListener('click', () => {
+      const header = 'Timestamp,Grupo,Ramal,Duracao,Latencia,Perda,SAS,SHA256';
+      const rows = ztvState.audits.map(a => [a.ts, a.group, a.ext || '', a.dur, a.lat, a.loss, a.sas, a.sha256].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+      const blob = new Blob([[header, ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `dpcorp-cloudcomm-auditoria-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      notify('Auditoria CSV exportada!', '#00F2FE');
+    });
+
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), extensions: EXTENSIONS, audits: ztvState.audits }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `dpcorp-cloudcomm-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      notify('Backup JSON do CloudComm exportado!', '#00E676');
+    });
+
+    document.getElementById('btn-reset-demo').addEventListener('click', () => {
+      if (!confirm('Restaurar ramais e logs de demonstração do CloudComm?')) return;
+      EXTENSIONS = JSON.parse(JSON.stringify(DEFAULT_EXTENSIONS));
+      ztvState.audits = JSON.parse(JSON.stringify(DEFAULT_AUDITS));
+      savePersisted();
+      renderExtensions();
+      renderAudits();
+      notify('Dados de demonstração restaurados!', '#F59E0B');
     });
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -574,19 +698,6 @@
       startSpectrumLoop();
       if (window.lucide) window.lucide.createIcons();
     });
-  </script>
-
-  <!-- Modo Aberto (sem Firebase Auth / APIs externas) -->
-  <script>
-    (function openCloudCommDirectly() {
-      const gateOverlay = document.getElementById('dpcorpAuthGate');
-      const authGateBar = document.getElementById('authGateBar');
-      const appShell = document.getElementById('appShell');
-      if (gateOverlay) gateOverlay.classList.add('hidden');
-      if (authGateBar) authGateBar.classList.add('hidden');
-      if (appShell) appShell.classList.remove('hidden');
-      if (window.lucide) window.lucide.createIcons();
-    })();
   </script>
 </body>
 </html>

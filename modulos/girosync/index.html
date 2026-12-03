@@ -55,84 +55,25 @@
 <body class="dark-mode bg-slate-100 text-slate-900 antialiased min-h-screen flex flex-col">
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- =========================================================================
-       DPCORP AUTH-GATE (JANELA CONDICIONAL 90 MIN + ZERO-TRUST SERVER-SIDE)
-       ========================================================================= -->
-  <div id="dpcorpAuthGate" class="fixed inset-0 z-50 bg-[#03060D]/95 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="bg-[#080E1C] border border-slate-800 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl text-center space-y-5 text-slate-100">
-      <div class="flex flex-col items-center gap-3">
-        <img src="/modulos/girosync/logo.webp" alt="Logo Oficial GiroSync Global" class="w-20 h-20 rounded-3xl object-cover ring-4 ring-cyan-400/20 shadow-lg bg-[#03060D] p-1" />
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-cyan-500/10 border border-cyan-400/30 text-cyan-300">
-          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> DPCorp Auth-Gate • Janela 90 min
-        </span>
-        <h1 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
-          Giro<span class="text-cyan-400">Sync</span> <span class="text-xs px-2 py-0.5 rounded bg-teal-500/20 text-teal-300 align-middle">GLOBAL</span>
-        </h1>
-        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-          Plataforma de <strong>Inventário Geral e Rotativo</strong> (<code class="text-[11px] bg-slate-900 px-1.5 py-0.5 rounded text-cyan-300 mono">br.com.dpcorp.girosync</code>). Autentique-se com a credencial homologada DPCorp para liberar o Painel Supervisor e o Coletor AR.
-        </p>
-      </div>
-
-      <div id="gateLoadingState" class="py-2 text-xs font-medium text-cyan-300 flex items-center justify-center gap-2">
-        <span class="w-4 h-4 rounded-full border-2 border-cyan-400 border-t-transparent animate-spin"></span>
-        Validando política Zero-Trust no Cloud Firestore…
-      </div>
-
-      <div id="gateLoginActions" class="hidden space-y-2.5">
-        <form id="gateEmailForm" class="space-y-2 text-left">
-          <input id="gateEmailInput" type="email" required autocomplete="email" placeholder="E-mail autorizado" class="w-full py-2.5 px-3.5 rounded-xl border border-cyan-500/30 bg-[#03060D] text-slate-100 text-sm focus:outline-none focus:border-[#00F2FE]" />
-          <input id="gatePassInput" type="password" required autocomplete="current-password" placeholder="Senha" class="w-full py-2.5 px-3.5 rounded-xl border border-cyan-500/30 bg-[#03060D] text-slate-100 text-sm focus:outline-none focus:border-[#00F2FE]" />
-          <button id="btnGateEmailLogin" type="submit" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 transition cursor-pointer shadow-lg">
-            Entrar com E-mail e Senha
-          </button>
-          <button id="btnGateResetPass" type="button" class="w-full text-right text-xs font-semibold text-[#00F2FE] hover:underline cursor-pointer">
-            Esqueci minha senha
-          </button>
-        </form>
-        <div class="flex items-center gap-2 text-[11px] text-slate-500">
-          <span class="flex-1 h-px bg-slate-800"></span><span>ou</span><span class="flex-1 h-px bg-slate-800"></span>
-        </div>
-        <button id="btnGateGoogleLogin" type="button" class="w-full py-3 px-4 rounded-xl border border-cyan-500/40 bg-slate-900/80 hover:bg-slate-800 text-cyan-200 font-bold text-sm flex items-center justify-center gap-2 transition cursor-pointer">
-          <i data-lucide="log-in" class="w-4 h-4"></i> Entrar com Google (Supervisor / Gestor)
-        </button>
-        <div class="grid grid-cols-2 gap-2">
-          <a href="/projetos/girosync" class="py-2.5 px-3 rounded-xl border border-slate-700 hover:bg-slate-900 text-xs font-semibold text-cyan-300 transition">
-            Manual &amp; Vitrine
-          </a>
-          <a href="/" class="py-2.5 px-3 rounded-xl border border-slate-800 hover:bg-slate-900 text-xs font-semibold text-slate-400 transition">
-            ← Portal DPCorp
-          </a>
-        </div>
-      </div>
-
-      <div id="gateAlert" class="hidden rounded-xl border p-3 text-xs font-medium text-left"></div>
-
-      <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500 mono">
-        <span>Offline-First • SOC 1</span>
-        <span>ML Kit • Gemini Vision</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Barra de Sessão Auth-Gate + Cloud Sync -->
-  <div id="authGateBar" class="hidden bg-[#050811] border-b border-slate-800 text-slate-300 text-xs no-print">
+  <!-- Barra Superior Portal DPCorp (Modo Local Offline-First) -->
+  <div class="bg-[#050811] border-b border-slate-800 text-slate-300 text-xs no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2 flex-wrap">
         <a href="/" class="inline-flex items-center gap-1 text-cyan-400 hover:text-cyan-300 font-semibold">
           ← Portal DPCorp
         </a>
         <span class="text-slate-600">|</span>
-        <span class="inline-flex items-center gap-1 text-emerald-400 font-semibold">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Auth-Gate Ativo (<span id="gateTimerBadge" class="mono">90:00</span>)
+        <span class="inline-flex items-center gap-1 text-emerald-400 font-semibold mono">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> MODO LOCAL OFFLINE-FIRST
         </span>
-        <span id="gateUserBadge" class="text-slate-400 truncate max-w-[200px]"></span>
       </div>
       <div class="flex items-center gap-1.5">
-        <span id="cloudSyncPill" class="px-2 py-0.5 rounded bg-slate-800 text-cyan-300 text-[11px] font-semibold mono">Firestore Pronto</span>
-        <button id="btnCloudPush" type="button" class="px-2.5 py-1 rounded-lg bg-teal-600/20 hover:bg-teal-600/30 border border-teal-500/30 text-teal-300 font-semibold">Salvar Nuvem</button>
-        <button id="btnCloudPull" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold">Restaurar</button>
-        <button id="btnRenewGate" type="button" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 font-semibold" title="Renovar +90 min">+90m</button>
-        <button id="btnGateLogout" type="button" class="px-2 py-1 rounded-lg bg-rose-950/60 hover:bg-rose-900/70 border border-rose-500/30 text-rose-300 font-semibold">Sair</button>
+        <button id="btnGiroExportJson" type="button" class="px-2.5 py-1 rounded-lg bg-teal-600/20 hover:bg-teal-600/30 border border-teal-500/30 text-teal-300 font-semibold cursor-pointer">⬇ Backup JSON</button>
+        <label class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold cursor-pointer">
+          ⬆ Importar JSON
+          <input id="inpGiroImportJson" type="file" accept=".json" class="hidden" />
+        </label>
+        <a href="/admin/" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 font-semibold">Admin SOC</a>
       </div>
     </div>
   </div>
@@ -140,7 +81,7 @@
   <!-- =========================================================================
        SHELL PRINCIPAL DA APLICAÇÃO GIROSYNC GLOBAL v2.0
        ========================================================================= -->
-  <div id="appShell" class="hidden flex-1 flex flex-col">
+  <div id="appShell" class="flex-1 flex flex-col">
     <!-- Top Bar -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 surface-header no-print">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
@@ -2230,29 +2171,45 @@
     });
   </script>
 
-  <!-- =========================================================================
-       INTEGRAÇÃO DPCORP AUTH-GATE + CLOUD FIRESTORE (dpcorp_girosync/inventario_ativo)
-       ========================================================================= -->
-  <!-- Modo Aberto (sem Firebase Auth / APIs externas) -->
+  <!-- Modo Local Offline-First: Backup e Restauração JSON -->
   <script>
-    (function openGiroSyncDirectly() {
-      const gateOverlay = document.getElementById('dpcorpAuthGate');
-      const authGateBar = document.getElementById('authGateBar');
-      const appShell = document.getElementById('appShell');
-      const cloudPill = document.getElementById('cloudSyncPill');
-      if (gateOverlay) gateOverlay.classList.add('hidden');
-      if (authGateBar) authGateBar.classList.add('hidden');
-      if (appShell) appShell.classList.remove('hidden');
-      if (cloudPill) cloudPill.textContent = 'Cache Local Ativo';
+    (function initGiroSyncLocalBackup() {
       window.__dpcorpGirosyncAutoCloud = () => {};
-      const btnPush = document.getElementById('btnCloudPush');
-      const btnPull = document.getElementById('btnCloudPull');
-      if (btnPush) btnPush.addEventListener('click', () => {
-        if (typeof toast === 'function') toast('Inventário salvo localmente no navegador (modo sem nuvem).', 'success');
-      });
-      if (btnPull) btnPull.addEventListener('click', () => {
-        if (typeof toast === 'function') toast('Modo local ativo — dados carregados do navegador.', 'info');
-      });
+      const btnExp = document.getElementById('btnGiroExportJson');
+      const inpImp = document.getElementById('inpGiroImportJson');
+      if (btnExp) {
+        btnExp.addEventListener('click', () => {
+          try {
+            const raw = localStorage.getItem('girosync_global_v2_prod');
+            const payload = raw ? JSON.parse(raw) : (window.state ? window.state.data : {});
+            const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), module: 'GiroSync', data: payload }, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `dpcorp-girosync-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            if (typeof toast === 'function') toast('Backup JSON do GiroSync exportado!', 'success');
+          } catch (_) {}
+        });
+      }
+      if (inpImp) {
+        inpImp.addEventListener('change', e => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = ev => {
+            try {
+              const parsed = JSON.parse(ev.target.result);
+              const payload = parsed && parsed.data ? parsed.data : parsed;
+              localStorage.setItem('girosync_global_v2_prod', JSON.stringify(payload));
+              if (typeof toast === 'function') toast('Backup restaurado! Recarregando…', 'success');
+              setTimeout(() => location.reload(), 600);
+            } catch (_) {
+              if (typeof toast === 'function') toast('Arquivo JSON inválido.', 'error');
+            }
+          };
+          reader.readAsText(file);
+        });
+      }
       if (window.lucide) window.lucide.createIcons();
     })();
   </script>

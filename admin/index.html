@@ -50,10 +50,22 @@
     </div>
 
     <div class="grid-3">
-      <div class="card"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">FROTA MONITORADA</div><div class="mono" style="font-size:1.7rem;font-weight:800;color:#00F2FE;margin-top:4px;">25 Ativos</div></div>
-      <div class="card"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">DADOS LOCAIS (FISCAL / OMNI / CONTATO)</div><div id="localSummary" class="mono" style="font-size:1.05rem;font-weight:700;color:#00E676;margin-top:8px;">Carregando…</div></div>
+      <div class="card"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">FROTA MONITORADA</div><div class="mono" style="font-size:1.7rem;font-weight:800;color:#00F2FE;margin-top:4px;">31 Ativos</div></div>
+      <div class="card"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">DADOS LOCAIS (6 CONSOLES + CONTATO)</div><div id="localSummary" class="mono" style="font-size:0.92rem;font-weight:700;color:#00E676;margin-top:8px;line-height:1.45;">Carregando…</div></div>
       <div class="card"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">TRILHA AUDIT_LOGS</div><div id="auditCount" class="mono" style="font-size:1.7rem;font-weight:800;color:#00E676;margin-top:4px;">LOCAL</div></div>
     </div>
+
+    <section class="card">
+      <h3 style="font-size:1rem;margin-bottom:12px;">Acesso Direto aos 6 Consoles Operacionais (Modo Local)</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <a href="/modulos/escalaflow/" class="btn-outline">📅 EscalaFlow 5x2</a>
+        <a href="/modulos/girosync/" class="btn-outline">📦 GiroSync Global</a>
+        <a href="/modulos/fiscal-margem/" class="btn-outline">🧾 Fiscal &amp; Margem</a>
+        <a href="/modulos/omnidesk/" class="btn-outline">🎧 OmniDesk AI</a>
+        <a href="/modulos/cloudcomm/" class="btn-outline">🎙️ CloudComm ZTV</a>
+        <a href="/modulos/brewlab/" class="btn-outline">🍺 Look BrewLab 4.0</a>
+      </div>
+    </section>
 
     <section class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
@@ -81,7 +93,9 @@
       'dpcorp_omnidesk_tickets_v1',
       'dpcorp_contato_local',
       'escalaflow_5x2_v3',
-      'girosync_global_v2_prod'
+      'girosync_global_v2_prod',
+      'dpcorp_cloudcomm_local',
+      'dpcorp_brewlab_local'
     ];
 
     function readJson(key, fallback) {
@@ -94,7 +108,10 @@
       const omni = readJson('dpcorp_omnidesk_tickets_v1', {});
       const tCount = Object.values(omni).reduce((s, arr) => s + (Array.isArray(arr) ? arr.length : 0), 0);
       const msgs = readJson('dpcorp_contato_local', []).length;
-      document.getElementById('localSummary').textContent = `${nfes} NF-e · ${skus} SKUs · ${tCount} Tickets · ${msgs} Msgs`;
+      const cc = readJson('dpcorp_cloudcomm_local', { extensions: [], audits: [] });
+      const ccAudits = Array.isArray(cc.audits) ? cc.audits.length : 0;
+      const brew = readJson('dpcorp_brewlab_local', []).length;
+      document.getElementById('localSummary').textContent = `${nfes} NF-e · ${skus} SKUs · ${tCount} Tickets · ${ccAudits} ZTV · ${brew} Lotes · ${msgs} Msgs`;
     }
 
     function loadLogs() {
