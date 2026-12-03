@@ -75,9 +75,19 @@
     <div class="split">
       <section class="card">
         <h3 style="font-size:1rem;margin-bottom:12px;">1. Painel de Protocolos Priorizados por SLA</h3>
+        <form id="newTicketForm" style="display:grid;grid-template-columns:120px 1fr 110px auto;gap:8px;margin-bottom:14px;">
+          <input id="tCanal" class="input" required placeholder="Canal (APP)" value="WEB" />
+          <input id="tAssunto" class="input" required placeholder="Novo protocolo na fila ativa..." />
+          <select id="tPrio" class="input">
+            <option value="NORMAL">NORMAL</option>
+            <option value="MÉDIA">MÉDIA</option>
+            <option value="ALTA">ALTA</option>
+          </select>
+          <button type="submit" class="btn-cyan">+ Criar</button>
+        </form>
         <div style="overflow-x:auto;">
           <table>
-            <thead><tr><th>Protocolo</th><th>Canal</th><th>Assunto</th><th>Prioridade</th><th>SLA</th></tr></thead>
+            <thead><tr><th>Protocolo</th><th>Canal</th><th>Assunto</th><th>Prioridade</th><th>Status / SLA</th><th>Ações</th></tr></thead>
             <tbody id="ticketsBody"></tbody>
           </table>
         </div>
@@ -86,11 +96,12 @@
       <section class="card">
         <h3 style="font-size:1rem;margin-bottom:10px;">2. Copiloto Gemini (Human-in-the-Loop + Redator PII)</h3>
         <p style="font-size:0.8rem;color:#9AA7BD;margin-bottom:10px;">
-          Qualquer CPF, e-mail ou telefone é mascarado localmente antes da triagem generativa, exigindo revisão humana antes do disparo.
+          Qualquer CPF, CNPJ ou e-mail é mascarado localmente antes da triagem generativa, podendo gerar um ticket sanitizado direto na fila ativa.
         </p>
         <textarea id="rawInput" rows="4" placeholder="Cole a solicitação para triagem com sanitização automática de PII..."></textarea>
         <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
           <button type="button" id="btnSanitize" class="btn-cyan">Executar Triagem Segura (0 PII)</button>
+          <button type="button" id="btnCreateFromPii" class="btn-outline">+ Abrir Ticket Sanitizado</button>
         </div>
         <div id="triageOut" class="mono" style="margin-top:12px;padding:12px;border-radius:10px;background:#0F172A;font-size:0.78rem;color:#93C5FD;">Aguardando solicitação na fila selecionada.</div>
       </section>
@@ -98,6 +109,7 @@
   </main>
 
   <script>
+    const TICKETS_KEY = 'dpcorp_omnidesk_tickets_v1';
     const SEED_TICKETS = {
       'dpcorp-ops': [
         { p: 'OMNI-2026-4102', c: 'VOIP #200', a: 'Sincronização lote câmara fria GiroSync ZN-02', prio: 'ALTA', sla: 'DENTRO SLA', cls: 'b-ok' },
@@ -112,22 +124,89 @@
       ]
     };
 
+    function loadTickets() {
+      try {
+        const raw = localStorage.getItem(TICKETS_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      localStorage.setItem(TICKETS_KEY, JSON.stringify(SEED_TICKETS));
+      return JSON.parse(JSON.stringify(SEED_TICKETS));
+    }
+    function saveTickets(db) {
+      localStorage.setItem(TICKETS_KEY, JSON.stringify(db));
+    }
+    function sanitizePii(raw) {
+      return String(raw || '')
+        .replace(/\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/g, '[CPF_REDACTED]')
+        .replace(/\b\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}\b/g, '[CNPJ_REDACTED]')
+        .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '[EMAIL_REDACTED]');
+    }
+
+    let ticketsDb = loadTickets();
     let activeQueue = 'dpcorp-ops';
+
     function renderQueue(q) {
       activeQueue = q;
       document.getElementById('kpiQueue').textContent = q;
-      const list = SEED_TICKETS[q] || [];
+      const list = ticketsDb[q] || [];
       document.getElementById('kpiCount').textContent = String(list.length);
-      document.getElementById('ticketsBody').innerHTML = list.map(t => `
+      document.getElementById('ticketsBody').innerHTML = list.map((t, idx) => `
         <tr>
           <td class="mono" style="color:#00F2FE;">${t.p}</td>
           <td class="mono">${t.c}</td>
           <td>${t.a}</td>
           <td><span class="badge ${t.cls}">${t.prio}</span></td>
           <td><span class="badge ${t.cls}">${t.sla}</span></td>
+          <td style="white-space:nowrap;">
+            <button type="button" class="btn-outline" style="padding:3px 7px;font-size:0.7rem;" onclick="window.toggleTicket(${idx})">${t.sla === 'RESOLVIDO' ? 'Reabrir' : 'Resolver'}</button>
+            <button type="button" class="btn-outline" style="padding:3px 7px;font-size:0.7rem;margin-left:4px;" onclick="window.deleteTicket(${idx})">✕</button>
+          </td>
         </tr>
-      `).join('');
+      `).join('') || '<tr><td colspan="6" style="color:#64748B;text-align:center;">Nenhum ticket nesta fila.</td></tr>';
     }
+
+    window.toggleTicket = (idx) => {
+      const item = ticketsDb[activeQueue]?.[idx];
+      if (!item) return;
+      item.sla = item.sla === 'RESOLVIDO' ? 'DENTRO SLA' : 'RESOLVIDO';
+      item.cls = item.sla === 'RESOLVIDO' ? 'b-ok' : (item.prio === 'ALTA' ? 'b-warn' : 'b-ok');
+      saveTickets(ticketsDb);
+      renderQueue(activeQueue);
+    };
+
+    window.deleteTicket = (idx) => {
+      if (!ticketsDb[activeQueue]) return;
+      ticketsDb[activeQueue].splice(idx, 1);
+      saveTickets(ticketsDb);
+      renderQueue(activeQueue);
+    };
+
+    function addTicket(canal, assunto, prio) {
+      const cleanAssunto = sanitizePii(assunto).trim();
+      if (!cleanAssunto) return;
+      if (!ticketsDb[activeQueue]) ticketsDb[activeQueue] = [];
+      const num = Math.floor(1000 + Math.random() * 8999);
+      ticketsDb[activeQueue].unshift({
+        p: `OMNI-2026-${num}`,
+        c: (canal || 'WEB').toUpperCase(),
+        a: cleanAssunto,
+        prio: prio || 'NORMAL',
+        sla: 'DENTRO SLA',
+        cls: prio === 'ALTA' ? 'b-warn' : 'b-ok'
+      });
+      saveTickets(ticketsDb);
+      renderQueue(activeQueue);
+    }
+
+    document.getElementById('newTicketForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      addTicket(
+        document.getElementById('tCanal').value,
+        document.getElementById('tAssunto').value,
+        document.getElementById('tPrio').value
+      );
+      document.getElementById('tAssunto').value = '';
+    });
 
     document.querySelectorAll('.q-btn').forEach(b => {
       b.addEventListener('click', () => {
@@ -138,13 +217,17 @@
     });
 
     document.getElementById('btnSanitize').addEventListener('click', () => {
-      const raw = document.getElementById('rawInput').value || '';
-      const clean = raw
-        .replace(/\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/g, '[CPF_REDACTED]')
-        .replace(/\b\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}\b/g, '[CNPJ_REDACTED]')
-        .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '[EMAIL_REDACTED]');
+      const clean = sanitizePii(document.getElementById('rawInput').value);
       document.getElementById('triageOut').textContent =
         `[FILA ISOLADA: ${activeQueue}] Texto sanitizado: "${clean || '(vazio)'}" -> Rascunho retido para aprovação humana (Human-in-the-Loop).`;
+    });
+
+    document.getElementById('btnCreateFromPii').addEventListener('click', () => {
+      const clean = sanitizePii(document.getElementById('rawInput').value).trim();
+      if (!clean) return;
+      addTicket('COPILOTO IA', clean.slice(0, 120), 'MÉDIA');
+      document.getElementById('rawInput').value = '';
+      document.getElementById('triageOut').textContent = `[OK] Ticket sanitizado criado na fila ${activeQueue}!`;
     });
 
     renderQueue(activeQueue);

@@ -83,13 +83,34 @@
     <section class="card">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
         <h3>3. Matriz de Margem por SKU (GiroSync + BrewLab + EscalaFlow)</h3>
-        <input id="skuFilter" class="input" style="max-width:280px;" placeholder="Filtrar SKU ou origem..." />
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input id="skuFilter" class="input" style="max-width:220px;" placeholder="Filtrar SKU ou origem..." />
+          <button id="btnSeedSkus" type="button" class="btn-outline">Carregar Exemplo</button>
+          <button id="btnExportCsv" type="button" class="btn-outline">Exportar CSV</button>
+        </div>
       </div>
+
+      <form id="skuForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:16px;padding:12px;border-radius:12px;background:#0F172A;border:1px solid rgba(0,242,254,0.18);">
+        <input id="fSku" class="input" required placeholder="SKU (ex: LB-001)" />
+        <input id="fNome" class="input" required placeholder="Nome do Produto" />
+        <select id="fOrigem" class="input">
+          <option value="GiroSync">GiroSync</option>
+          <option value="BrewLab">BrewLab</option>
+          <option value="NF-e XML">NF-e XML</option>
+          <option value="Manual">Manual</option>
+        </select>
+        <input id="fInsumo" class="input" type="number" step="0.01" required placeholder="Insumo (R$)" />
+        <input id="fMo" class="input" type="number" step="0.01" value="0" placeholder="MO (R$)" />
+        <input id="fImp" class="input" type="number" step="0.01" value="0" placeholder="Impostos (R$)" />
+        <input id="fVenda" class="input" type="number" step="0.01" required placeholder="Venda (R$)" />
+        <button type="submit" class="btn-cyan">+ Adicionar SKU</button>
+      </form>
+
       <div style="overflow-x:auto;">
         <table>
           <thead>
             <tr>
-              <th>SKU</th><th>Produto</th><th>Origem</th><th>Insumo</th><th>Rateio MO</th><th>Impostos</th><th>Venda</th><th>Margem Líq.</th><th>Saúde</th>
+              <th>SKU</th><th>Produto</th><th>Origem</th><th>Insumo</th><th>Rateio MO</th><th>Impostos</th><th>Venda</th><th>Margem Líq.</th><th>Saúde</th><th>Ação</th>
             </tr>
           </thead>
           <tbody id="skuTableBody"></tbody>
@@ -105,6 +126,12 @@
     function getLocal(key) {
       try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (_) { return []; }
     }
+    function saveLocal(key, data) {
+      localStorage.setItem(key, JSON.stringify(data));
+    }
+    function calcStatus(margem) {
+      return margem >= 25 ? 'saudavel' : margem >= 15 ? 'atencao' : 'critica';
+    }
 
     let cachedSkus = getLocal(SKU_KEY);
     function renderDashboard(nfes, skus) {
@@ -113,7 +140,7 @@
       const avg = skus.length ? (skus.reduce((s, x) => s + Number(x.margemLiquidaPct || 0), 0) / skus.length).toFixed(1) : '0.0';
       document.getElementById('kpiMargem').textContent = avg + '%';
       document.getElementById('kpiCrit').textContent = String(skus.filter(x => x.statusMargem === 'critica').length);
-      renderTable('');
+      renderTable(document.getElementById('skuFilter').value || '');
     }
 
     function renderTable(q) {
@@ -129,10 +156,64 @@
           <td>R$ ${Number(s.precoVendaAtual || 0).toFixed(2)}</td>
           <td class="mono">${Number(s.margemLiquidaPct || 0).toFixed(1)}%</td>
           <td><span class="badge ${cls}">${s.statusMargem || 'critica'}</span></td>
+          <td><button type="button" class="btn-outline" style="padding:4px 8px;font-size:0.72rem;" onclick="window.removeSku('${String(s.sku).replace(/'/g, '')}')">Excluir</button></td>
         </tr>`;
-      }).join('') || '<tr><td colspan="9" style="color:#64748B;text-align:center;">Nenhum SKU cadastrado ainda.</td></tr>';
+      }).join('') || '<tr><td colspan="10" style="color:#64748B;text-align:center;">Nenhum SKU cadastrado ainda. Adicione acima, importe um XML NF-e ou clique em "Carregar Exemplo".</td></tr>';
     }
     document.getElementById('skuFilter').addEventListener('input', (e) => renderTable(e.target.value));
+
+    window.removeSku = (skuCode) => {
+      const next = cachedSkus.filter(x => x.sku !== skuCode);
+      saveLocal(SKU_KEY, next);
+      renderDashboard(getLocal(NFE_KEY), next);
+    };
+
+    document.getElementById('skuForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const sku = document.getElementById('fSku').value.trim();
+      const nome = document.getElementById('fNome').value.trim();
+      const origem = document.getElementById('fOrigem').value;
+      const ins = parseFloat(document.getElementById('fInsumo').value) || 0;
+      const mo = parseFloat(document.getElementById('fMo').value) || 0;
+      const imp = parseFloat(document.getElementById('fImp').value) || 0;
+      const pv = parseFloat(document.getElementById('fVenda').value) || 0;
+      const margem = pv > 0 ? ((pv - (ins + mo + imp)) / pv) * 100 : 0;
+      const next = cachedSkus.filter(x => x.sku !== sku);
+      next.unshift({
+        sku, nome, origem,
+        custoInsumoUnit: ins, custoMaoDeObraRateio: mo, custoImpostosUnit: imp,
+        precoVendaAtual: pv, margemLiquidaPct: margem, statusMargem: calcStatus(margem)
+      });
+      saveLocal(SKU_KEY, next);
+      e.target.reset();
+      renderDashboard(getLocal(NFE_KEY), next);
+    });
+
+    document.getElementById('btnSeedSkus').addEventListener('click', () => {
+      const sample = [
+        { sku: 'LB-PILSEN-500', nome: 'First Look Pilsen 500ml', origem: 'BrewLab', custoInsumoUnit: 6.20, custoMaoDeObraRateio: 1.80, custoImpostosUnit: 2.10, precoVendaAtual: 18.90 },
+        { sku: 'LB-IPA-500', nome: 'Look Deeper IPA 500ml', origem: 'BrewLab', custoInsumoUnit: 8.40, custoMaoDeObraRateio: 2.10, custoImpostosUnit: 2.40, precoVendaAtual: 21.90 },
+        { sku: 'GS-BEB-2L', nome: 'Refrigerante Cola PET 2L', origem: 'GiroSync', custoInsumoUnit: 5.90, custoMaoDeObraRateio: 0.70, custoImpostosUnit: 1.10, precoVendaAtual: 9.20 },
+        { sku: 'GS-ARR-5KG', nome: 'Arroz Tipo 1 Pacote 5kg', origem: 'GiroSync', custoInsumoUnit: 22.80, custoMaoDeObraRateio: 1.20, custoImpostosUnit: 2.00, precoVendaAtual: 28.90 }
+      ].map(s => {
+        const m = ((s.precoVendaAtual - (s.custoInsumoUnit + s.custoMaoDeObraRateio + s.custoImpostosUnit)) / s.precoVendaAtual) * 100;
+        return { ...s, margemLiquidaPct: m, statusMargem: calcStatus(m) };
+      });
+      saveLocal(SKU_KEY, sample);
+      renderDashboard(getLocal(NFE_KEY), sample);
+    });
+
+    document.getElementById('btnExportCsv').addEventListener('click', () => {
+      const header = 'SKU,Produto,Origem,Insumo,RateioMO,Impostos,Venda,MargemPct,Status\n';
+      const body = cachedSkus.map(s =>
+        `"${s.sku}","${s.nome}","${s.origem}",${s.custoInsumoUnit},${s.custoMaoDeObraRateio},${s.custoImpostosUnit},${s.precoVendaAtual},${Number(s.margemLiquidaPct).toFixed(2)},${s.statusMargem}`
+      ).join('\n');
+      const blob = new Blob([header + body], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'dpcorp-fiscal-margem-skus.csv';
+      a.click();
+    });
 
     // Simulador instantâneo
     function calcSim() {
@@ -150,7 +231,7 @@
     ['simInsumo', 'simMO', 'simImp', 'simPreco'].forEach(id => document.getElementById(id).addEventListener('input', calcSim));
     calcSim();
 
-    // Drag & Drop XML NF-e
+    // Drag & Drop XML NF-e (com extração automática dos SKUs para a matriz)
     const dz = document.getElementById('xmlDropzone');
     const fi = document.getElementById('xmlFileInput');
     dz.addEventListener('click', () => fi.click());
@@ -162,7 +243,7 @@
     async function handleXml(file) {
       const text = await file.text();
       const xml = new DOMParser().parseFromString(text, 'text/xml');
-      const getT = (tag) => (xml.getElementsByTagName(tag)[0]?.textContent || '').trim();
+      const getT = (tag, ctx = xml) => (ctx.getElementsByTagName(tag)[0]?.textContent || '').trim();
       const inf = xml.getElementsByTagName('infNFe')[0];
       const chave = (inf?.getAttribute('Id') || '').replace(/\D/g, '');
       const vNF = parseFloat(getT('vNF') || '0');
@@ -170,24 +251,42 @@
       const ipi = parseFloat(getT('vIPI') || '0');
       const pis = parseFloat(getT('vPIS') || '0');
       const cofins = parseFloat(getT('vCOFINS') || '0');
-      const itens = xml.getElementsByTagName('det').length;
+      const dets = Array.from(xml.getElementsByTagName('det'));
       const prev = document.getElementById('xmlPreview');
       prev.classList.remove('hidden');
       prev.innerHTML = `<div class="mono" style="color:#00F2FE;">NF-e #${getT('nNF')} (Série ${getT('serie')}) · Chave: ${chave.slice(0, 12)}...${chave.slice(-6)}</div>
-        <div style="margin-top:6px;">Valor Total: <strong>R$ ${vNF.toFixed(2)}</strong> · Itens: ${itens} · ICMS: R$ ${icms.toFixed(2)} · IPI: R$ ${ipi.toFixed(2)} · PIS: R$ ${pis.toFixed(2)} · COFINS: R$ ${cofins.toFixed(2)}</div>`;
-      if (chave.length === 44) {
-        const nfes = getLocal(NFE_KEY).filter(n => n.chaveAcesso !== chave);
-        nfes.unshift({
-          chaveAcesso: chave, numero: getT('nNF'), serie: getT('serie'),
-          tipo: getT('tpNF') === '0' ? 'entrada' : 'saida',
-          emitenteNome: getT('xNome') || 'Fornecedor',
-          dataEmissao: getT('dhEmi') || new Date().toISOString(),
-          valorTotal: vNF, impostos: { icms, ipi, pis, cofins }, itensCount: itens,
-          statusConciliacao: 'pendente', criadoEm: new Date().toISOString()
-        });
-        localStorage.setItem(NFE_KEY, JSON.stringify(nfes.slice(0, 100)));
-        renderDashboard(nfes, cachedSkus);
-      }
+        <div style="margin-top:6px;">Valor Total: <strong>R$ ${vNF.toFixed(2)}</strong> · Itens extraídos: ${dets.length} · ICMS: R$ ${icms.toFixed(2)} · IPI: R$ ${ipi.toFixed(2)} · PIS: R$ ${pis.toFixed(2)} · COFINS: R$ ${cofins.toFixed(2)}</div>`;
+
+      const nextSkus = [...cachedSkus];
+      dets.forEach(det => {
+        const cProd = getT('cProd', det);
+        const xProd = getT('xProd', det);
+        const vUn = parseFloat(getT('vUnCom', det) || '0');
+        if (!cProd || !xProd || vUn <= 0) return;
+        const impUnit = vUn * 0.12;
+        const pvSug = Number((vUn * 1.45).toFixed(2));
+        const margem = ((pvSug - (vUn + impUnit)) / pvSug) * 100;
+        const idx = nextSkus.findIndex(s => s.sku === cProd);
+        const obj = {
+          sku: cProd, nome: xProd, origem: 'NF-e XML',
+          custoInsumoUnit: vUn, custoMaoDeObraRateio: 0, custoImpostosUnit: impUnit,
+          precoVendaAtual: pvSug, margemLiquidaPct: margem, statusMargem: calcStatus(margem)
+        };
+        if (idx >= 0) nextSkus[idx] = obj; else nextSkus.unshift(obj);
+      });
+      if (dets.length) saveLocal(SKU_KEY, nextSkus);
+
+      const nfes = getLocal(NFE_KEY).filter(n => !chave || n.chaveAcesso !== chave);
+      nfes.unshift({
+        chaveAcesso: chave || `XML-${Date.now()}`, numero: getT('nNF'), serie: getT('serie'),
+        tipo: getT('tpNF') === '0' ? 'entrada' : 'saida',
+        emitenteNome: getT('xNome') || 'Fornecedor',
+        dataEmissao: getT('dhEmi') || new Date().toISOString(),
+        valorTotal: vNF, impostos: { icms, ipi, pis, cofins }, itensCount: dets.length,
+        statusConciliacao: 'importado_local', criadoEm: new Date().toISOString()
+      });
+      saveLocal(NFE_KEY, nfes.slice(0, 100));
+      renderDashboard(nfes, nextSkus);
     }
 
     renderDashboard(getLocal(NFE_KEY), cachedSkus);
