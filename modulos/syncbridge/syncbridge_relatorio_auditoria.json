@@ -1,0 +1,221 @@
+{
+  "projeto": "DPCorp SyncBridge v1.0.0",
+  "gerado_em_utc": "2026-12-04T03:33:40.257970+00:00",
+  "governanca": {
+    "expor_cnpj_publicamente": false,
+    "expor_chaves_ou_segredos": false,
+    "separacao_editorial": "RBCTC (Diamond Open Access, CC-BY 4.0) independente de Look Beer®"
+  },
+  "resumo": {
+    "arquivos_drive_auditados": 0,
+    "ativos_catalogo": 0,
+    "rotas_web_verificadas": 24,
+    "rotas_web_ok": 24,
+    "rotas_web_falhas": 0,
+    "urls_no_sitemap": 37,
+    "alertas_governanca_drive": 0,
+    "alertas_governanca_web": 0
+  },
+  "pastas_detectadas": {
+    "portal_public": null,
+    "sites_seo": null,
+    "syncbridge": null
+  },
+  "alertas_drive": [],
+  "alertas_web": [],
+  "faltando_no_sitemap": [],
+  "rotas": [
+    {
+      "rota": "/",
+      "url": "https://danilobeer.github.io/",
+      "http_status": 200,
+      "ok": true,
+      "erro": "",
+      "bytes": 107159
+    },
+    {
+      "rota": "/sobre",
+      "url": "https://danilobeer.github.io/sobre",
+      "http_status": 200,
+      "ok": true,
+      "erro": "",
+      "bytes": 42729
+    },
+    {
+      "rota": "/solucoes",
+      "url": "https://danilobeer.github.io/solucoes",
+      "http_status": 200,
+      "ok": true,
+      "erro": "",
+      "bytes": 10261
+    },
+    {
+      "rota": "/engenharia",
+      "url": "https://danilobeer.github.io/engenharia",
+      "http_status": 200,
+      "ok": true,
+      "erro": "",
+      "bytes": 23448
+    },
+    {
+      "rota": "/status",
+      "url": "https://danilobeer.github.io/status",
+      "http_status": 200,
+      "ok": true,
+      "erro": "",
+      "bytes": 36667
+    },
+    {
+      "rota": "/contato",
+      "url": "https://danilobeer.github.io/contato",
+      "http_status": 200,
+      "ok": true,
+      "erro": "",
+      "bytes": 21058
+    },
+    {
+      "rota": "/privacidade",
+      "url": "https://danilobeer.github.io/privacidade",
+      "http_status": 200,
+      "ok": true,
+      "erro": "",
+      "bytes": 15946
+    },
+    {
+      "rota": "/termos",
+      "url": "https://danilobeer.github.io/termos",
+      "http_status": 200,
+      "ok": true,
+      "erro": "",
+      "bytes": 15946
+    },
+    {
+      "rota": "/app/",
+      "url": "https://danilobeer.github.io/app/",
+      "http_status": 200,
+      "ok": true,
+      "erro": "",
+      "bytes": 59971
+    },
+    {
+      "rota": "/sitemap.xml",
+      "url": "https://danilobeer.github.io/sitemap.xml",
+      "http_status": 200,
+      "ok": true,
+      "erro": "",
+      "bytes": 4736
+    },
+    {
+      "rota": "/feed.xml",
+      "url": "https://danilobeer.github.io/feed.xml",
+      "http_status": 200,
+      "ok": true,
+      "erro": "",
+      "bytes": 13810
+    },
+    {
+      "rota": "/robots.txt",
+      "url": "https://danilobeer.github.io/robots.txt",
+      "http_status": 200,
+      "ok": true,
+      "erro": "",
+      "bytes": 128
+    },
+    {
+      "rota": "/manifest.webmanifest",
+      "url": "https://danilobeer.github.io/manifest.webmanifest",
+      "http_status": 200,
+      "ok": true,
+      "erro": "",
+      "bytes": 1466
+    },
+    {
+      "rota": "/sw.js",
+      "url": "https://danilobeer.github.io/sw.js",
+      "http_status": 200,
+      "ok": true,
+      "erro": "",
+      "bytes": 2497
+    },
+    {
+      "rota": "/data/assets-public.json",
+      "url": "https://danilobeer.github.io/data/assets-public.json",
+      "http_status": 200,
+      "ok": true,
+      "erro": "",
+      "bytes": 11260
+    },
+    {
+      "rota": "/data/assets-registry.json",
+      "url": "https://danilobeer.github.io/data/assets-registry.json",
+      "http_status": 200,
+      "ok": true,
+      "erro": "",
+      "bytes": 12507
+    },
+    {
+      "rota": "/admin/",
+      "url": "https://danilobeer.github.io/admin/",
+      "http_status": 200,
+      "ok": true,
+      "erro": "",
+      "bytes": 11954
+    },
+    {
+      "rota": "/hub/sentinel.html",
+      "url": "https://danilobeer.github.io/hub/sentinel.html",
+      "http_status": 200,
+      "ok": true,
+      "erro": "",
+      "bytes": 11954
+    },
+    {
+      "rota": "/modulos/escalaflow/",
+      "url": "https://danilobeer.github.io/modulos/escalaflow/",
+      "http_status": 200,
+      "ok": true,
+      "erro": "",
+      "bytes": 132884
+    },
+    {
+      "rota": "/modulos/girosync/",
+      "url": "https://danilobeer.github.io/modulos/girosync/",
+      "http_status": 200,
+      "ok": true,
+      "erro": "",
+      "bytes": 130058
+    },
+    {
+      "rota": "/modulos/fiscal-margem/",
+      "url": "https://danilobeer.github.io/modulos/fiscal-margem/",
+      "http_status": 200,
+      "ok": true,
+      "erro": "",
+      "bytes": 18997
+    },
+    {
+      "rota": "/modulos/omnidesk/",
+      "url": "https://danilobeer.github.io/modulos/omnidesk/",
+      "http_status": 200,
+      "ok": true,
+      "erro": "",
+      "bytes": 14113
+    },
+    {
+      "rota": "/modulos/cloudcomm/",
+      "url": "https://danilobeer.github.io/modulos/cloudcomm/",
+      "http_status": 200,
+      "ok": true,
+      "erro": "",
+      "bytes": 42598
+    },
+    {
+      "rota": "/modulos/brewlab/",
+      "url": "https://danilobeer.github.io/modulos/brewlab/",
+      "http_status": 200,
+      "ok": true,
+      "erro": "",
+      "bytes": 22607
+    }
+  ]
+}

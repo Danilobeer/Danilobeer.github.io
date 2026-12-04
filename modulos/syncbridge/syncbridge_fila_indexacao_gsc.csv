@@ -1,0 +1,8 @@
+prioridade,grupo,url,http_status,acao_gsc
+P1 - Alta,Institucional,https://danilobeer.github.io/,200,Inspecionar URL e solicitar indexação
+P1 - Alta,Institucional,https://danilobeer.github.io/sobre,200,Inspecionar URL e solicitar indexação
+P1 - Alta,Institucional,https://danilobeer.github.io/solucoes,200,Inspecionar URL e solicitar indexação
+P1 - Alta,Institucional,https://danilobeer.github.io/engenharia,200,Inspecionar URL e solicitar indexação
+P1 - Alta,Institucional,https://danilobeer.github.io/status,200,Inspecionar URL e solicitar indexação
+P1 - Alta,Super App PWA,https://danilobeer.github.io/app/,200,Inspecionar URL e solicitar indexação
+P1 - Alta,Sitemap,https://danilobeer.github.io/sitemap.xml,200,Inspecionar URL e solicitar indexação
