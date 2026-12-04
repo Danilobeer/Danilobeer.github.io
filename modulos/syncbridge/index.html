@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DPCorp SyncBridge v1.0.0 — Conector Drive ↔ GitHub Pages ↔ Search Console</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#03060D" />
+  <link rel="icon" type="image/webp" href="/assets/logo-mark.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=2" />
+  <style>
+    :root {
+      --bg: #03060D;
+      --surface: #0B1221;
+      --surface-2: #0F172A;
+      --cyan: #00F2FE;
+      --ok: #00E676;
+      --warn: #F59E0B;
+      --crit: #FF2A5F;
+      --text: #F3F5F8;
+      --muted: #8A99AD;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .shell { max-width: 1260px; margin: 0 auto; padding: 24px 20px 64px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 22px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(0, 242, 254, 0.45); }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 18px; }
+    .kpi-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-family: 'JetBrains Mono', monospace; }
+    .kpi-val { font-size: 1.65rem; font-weight: 800; color: var(--cyan); font-family: 'JetBrains Mono', monospace; margin-top: 4px; }
+    .btn-cyan {
+      padding: 10px 16px; border-radius: 10px; border: none; background: var(--cyan); color: #03060D;
+      font-weight: 800; font-size: 0.84rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    }
+    .btn-cyan:hover { filter: brightness(1.06); }
+    .btn-outline {
+      padding: 9px 14px; border-radius: 10px; border: 1px solid rgba(0, 242, 254, 0.35);
+      background: rgba(0, 242, 254, 0.04); color: var(--cyan); font-weight: 600; font-size: 0.82rem;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    }
+    .btn-outline:hover { background: rgba(0, 242, 254, 0.12); }
+    .pill {
+      display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.7rem;
+      font-weight: 700; font-family: 'JetBrains Mono', monospace;
+    }
+    .pill-ok { background: rgba(0, 230, 118, 0.14); color: var(--ok); border: 1px solid rgba(0, 230, 118, 0.35); }
+    .pill-warn { background: rgba(245, 158, 11, 0.15); color: var(--warn); border: 1px solid rgba(245, 158, 11, 0.38); }
+    .pill-crit { background: rgba(255, 42, 95, 0.15); color: var(--crit); border: 1px solid rgba(255, 42, 95, 0.38); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .input {
+      padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(0, 242, 254, 0.25);
+      background: var(--surface-2); color: var(--text); font-size: 0.84rem; outline: none;
+    }
+    .input:focus { border-color: var(--cyan); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+    th { color: var(--muted); font-size: 0.7rem; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; }
+    .gov-box {
+      background: rgba(0, 242, 254, 0.05); border: 1px solid rgba(0, 242, 254, 0.22);
+      border-radius: 12px; padding: 14px 16px; font-size: 0.82rem; color: #CBD5E1;
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="topbar">
+      <div class="brand">
+        <img src="/assets/logo-mark.webp" alt="DPCorp SyncBridge" />
+        <div>
+          <span class="mono" style="font-size:0.72rem;color:var(--cyan);">CONECTOR OPERACIONAL · DRIVE ↔ GITHUB PAGES ↔ SEARCH CONSOLE</span>
+          <h1 style="font-size:1.4rem;font-weight:800;">DPCorp SyncBridge <span class="mono" style="font-size:0.85rem;color:var(--ok);">v1.0.0</span></h1>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <a href="/app/" class="btn-outline">⚡ Super App</a>
+        <a href="/admin/" class="btn-outline">🛡️ Sentinel Admin</a>
+        <a href="/" class="btn-outline">← Portal</a>
+      </div>
+    </div>
+
+    <div class="grid-4">
+      <div class="card">
+        <div class="kpi-label">ATIVOS MONITORADOS</div>
+        <div class="kpi-val" id="kpiAssets">31</div>
+        <div class="mono" style="font-size:0.72rem;color:var(--muted);margin-top:3px;">29 públicos + 2 hubs ZT</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">ROTAS VERIFICADAS (HTTP 200)</div>
+        <div class="kpi-val" id="kpiRoutesOk" style="color:var(--ok);">—</div>
+        <div class="mono" id="kpiRoutesSub" style="font-size:0.72rem;color:var(--muted);margin-top:3px;">Clique em Executar Auditoria</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">URLS NO SITEMAP.XML</div>
+        <div class="kpi-val" id="kpiSitemap">—</div>
+        <div class="mono" style="font-size:0.72rem;color:var(--muted);margin-top:3px;">danilobeer.github.io/sitemap.xml</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">GOVERNANÇA &amp; PRIVACIDADE</div>
+        <div class="kpi-val" id="kpiGov" style="color:var(--ok);font-size:1.25rem;margin-top:8px;">ZERO-TRUST OK</div>
+        <div class="mono" style="font-size:0.72rem;color:var(--muted);margin-top:5px;">Sem CNPJ · RBCTC ≠ Look Beer®</div>
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="toolbar">
+        <div>
+          <h2 style="font-size:1.05rem;font-weight:800;">1. Sincronização &amp; Auditoria ao Vivo</h2>
+          <p style="font-size:0.8rem;color:var(--muted);margin-top:2px;">Verifica em tempo real as rotas publicadas em <code class="mono" style="color:var(--cyan);">https://danilobeer.github.io/</code>, valida <code class="mono">sitemap.xml</code> e registra na trilha do Sentinel Admin.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button id="btnRunAudit" type="button" class="btn-cyan">⚡ Executar Auditoria Completa</button>
+          <button id="btnExportGscCsv" type="button" class="btn-outline">⬇ Exportar Fila GSC (.csv)</button>
+          <button id="btnExportAuditJson" type="button" class="btn-outline">⬇ Relatório (.json)</button>
+        </div>
+      </div>
+
+      <div class="gov-box" style="margin-bottom:14px;">
+        <strong>Política Ativa:</strong> Domínio canônico <code class="mono">https://danilobeer.github.io/</code> (sem domínio próprio registrado) · Zero exposição pública de CNPJs ou credenciais · Separação editorial rigorosa entre <strong>RBCTC</strong> (<em>Diamond Open Access</em>, CC-BY 4.0) e <strong>Look Beer®</strong>.
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center;">
+        <input id="routeFilter" type="search" class="input" style="max-width:320px;" placeholder="Filtrar rota ou URL..." />
+        <span id="auditTimestamp" class="mono" style="font-size:0.75rem;color:var(--muted);">Aguardando execução…</span>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Prioridade</th>
+              <th>Grupo</th>
+              <th>Rota / URL Canônica</th>
+              <th>Status HTTP</th>
+              <th>Ação Search Console</th>
+            </tr>
+          </thead>
+          <tbody id="routesTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">2. Pontes Integradas (Google Drive &amp; Colab)</h2>
+      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:12px;">Para auditoria profunda de arquivos e hashes <code class="mono">SHA-256</code> no Google Drive, utilize o motor Python <code class="mono">dpcorp_syncbridge.py</code> ou o notebook <code class="mono">DPCorp_SyncBridge_v1.ipynb</code> na pasta <code class="mono" style="color:var(--cyan);">DPCorp_SyncBridge_v1</code>.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <a href="https://danilobeer.github.io/sitemap.xml" target="_blank" rel="noopener noreferrer" class="btn-outline">🗺️ Abrir sitemap.xml</a>
+        <a href="https://danilobeer.github.io/feed.xml" target="_blank" rel="noopener noreferrer" class="btn-outline">📡 Abrir feed.xml</a>
+        <a href="https://danilobeer.github.io/data/assets-public.json" target="_blank" rel="noopener noreferrer" class="btn-outline">📦 assets-public.json</a>
+        <a href="https://search.google.com/search-console" target="_blank" rel="noopener noreferrer" class="btn-outline">🔎 Google Search Console</a>
+        <a href="https://sites.google.com/" target="_blank" rel="noopener noreferrer" class="btn-outline">🌐 Google Sites</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="/assets/js/local-pin-lock.js"></script>
+  <script>
+    const BASE_ORIGIN = 'https://danilobeer.github.io';
+    const AUDIT_LOG_KEY = 'dpcorp_local_audit_logs';
+    const SYNC_CACHE_KEY = 'dpcorp_syncbridge_last_report_v1';
+
+    const CORE_ROUTES = [
+      { prio: 'P1 - Alta', grupo: 'Portal Principal', path: '/', action: 'Inspecionar URL e solicitar indexação' },
+      { prio: 'P1 - Alta', grupo: 'Institucional', path: '/sobre', action: 'Inspecionar URL e solicitar indexação' },
+      { prio: 'P1 - Alta', grupo: 'Institucional', path: '/solucoes', action: 'Inspecionar URL e solicitar indexação' },
+      { prio: 'P1 - Alta', grupo: 'Institucional', path: '/engenharia', action: 'Inspecionar URL e solicitar indexação' },
+      { prio: 'P1 - Alta', grupo: 'Institucional', path: '/status', action: 'Inspecionar URL e solicitar indexação' },
+      { prio: 'P1 - Alta', grupo: 'Institucional', path: '/contato', action: 'Verificar indexação no sitemap' },
+      { prio: 'P1 - Alta', grupo: 'Institucional', path: '/privacidade', action: 'Verificar indexação no sitemap' },
+      { prio: 'P1 - Alta', grupo: 'Institucional', path: '/termos', action: 'Verificar indexação no sitemap' },
+      { prio: 'P1 - Alta', grupo: 'Super App PWA', path: '/app/', action: 'Inspecionar URL e solicitar indexação' },
+      { prio: 'P1 - Alta', grupo: 'Indexação XML', path: '/sitemap.xml', action: 'Enviar na aba Sitemaps do GSC' },
+      { prio: 'P1 - Alta', grupo: 'Feed RSS', path: '/feed.xml', action: 'Validar leitura RSS' },
+      { prio: 'P1 - Alta', grupo: 'PWA / SW', path: '/sw.js', action: 'Validar Service Worker' },
+      { prio: 'P1 - Alta', grupo: 'Catálogo JSON', path: '/data/assets-public.json', action: 'Sincronizado com 29 ativos públicos' }
+    ];
+
+    let lastReport = null;
+
+    function readJson(k, fb) {
+      try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (_) { return fb; }
+    }
+
+    function appendSentinelLog(acao) {
+      try {
+        const logs = readJson(AUDIT_LOG_KEY, []);
+        logs.unshift({
+          ts: new Date().toISOString(),
+          actor: 'syncbridge-v1',
+          modulo: 'dpcorp-syncbridge',
+          acao
+        });
+        localStorage.setItem(AUDIT_LOG_KEY, JSON.stringify(logs.slice(0, 60)));
+      } catch (_) {}
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('routesTableBody');
+      const q = (document.getElementById('routeFilter').value || '').toLowerCase().trim();
+      const rows = (lastReport && Array.isArray(lastReport.rows)) ? lastReport.rows : CORE_ROUTES.map(r => ({
+        prio: r.prio,
+        grupo: r.grupo,
+        url: BASE_ORIGIN + r.path,
+        path: r.path,
+        status: 'PENDENTE',
+        ok: null,
+        action: r.action
+      }));
+
+      const filtered = rows.filter(r => !q || `${r.prio} ${r.grupo} ${r.url} ${r.status}`.toLowerCase().includes(q));
+      tbody.innerHTML = filtered.map(r => {
+        let badge = '<span class="pill pill-warn">AGUARDANDO</span>';
+        if (r.ok === true) badge = `<span class="pill pill-ok">HTTP ${r.status}</span>`;
+        else if (r.ok === false) badge = `<span class="pill pill-crit">ERRO ${r.status}</span>`;
+        return `<tr>
+          <td class="mono">${r.prio}</td>
+          <td>${r.grupo}</td>
+          <td class="mono"><a href="${r.url}" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);text-decoration:none;">${r.url}</a></td>
+          <td>${badge}</td>
+          <td style="color:#CBD5E1;">${r.action}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    async function runFullAudit() {
+      const btn = document.getElementById('btnRunAudit');
+      btn.disabled = true;
+      btn.textContent = '⏳ Auditando rotas e catálogo…';
+
+      let dynamicAssets = [];
+      try {
+        const res = await fetch('/data/assets-public.json', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          dynamicAssets = Array.isArray(data.assets) ? data.assets : [];
+        }
+      } catch (_) {}
+
+      const allItems = [
+        ...CORE_ROUTES,
+        ...dynamicAssets.map(a => ({
+          prio: 'P2 - Ativo',
+          grupo: a.category || 'Portfólio',
+          path: a.route || `/projetos/${a.slug}`,
+          action: 'Coberto pelo sitemap.xml (inspecionar se atualizado)'
+        }))
+      ];
+
+      let sitemapCount = 0;
+      let govClean = true;
+      const results = [];
+
+      for (const item of allItems) {
+        const url = BASE_ORIGIN + item.path;
+        let status = 0;
+        let ok = false;
+        try {
+          const resp = await fetch(item.path, { cache: 'no-store' });
+          status = resp.status;
+          ok = resp.ok;
+          if (ok) {
+            const txt = await resp.text();
+            if (/\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}/.test(txt) || txt.includes('AIzaSy')) {
+              govClean = false;
+            }
+            if (item.path === '/sitemap.xml') {
+              const matches = txt.match(/<loc>/g);
+              sitemapCount = matches ? matches.length : 0;
+            }
+          }
+        } catch (_) {
+          status = 0;
+          ok = false;
+        }
+        results.push({
+          prio: item.prio,
+          grupo: item.grupo,
+          path: item.path,
+          url,
+          status,
+          ok,
+          action: ok ? item.action : 'Verificar publicação no GitHub Pages'
+        });
+      }
+
+      const okTotal = results.filter(r => r.ok).length;
+      lastReport = {
+        projeto: 'DPCorp SyncBridge v1.0.0',
+        timestamp: new Date().toISOString(),
+        totalAssets: 31,
+        publicAssets: dynamicAssets.length || 29,
+        routesChecked: results.length,
+        routesOk: okTotal,
+        sitemapUrls: sitemapCount,
+        governanceClean: govClean,
+        rows: results
+      };
+
+      try { localStorage.setItem(SYNC_CACHE_KEY, JSON.stringify(lastReport)); } catch (_) {}
+      appendSentinelLog(`SYNCBRIDGE_AUDIT: ${okTotal}/${results.length} rotas OK · Sitemap: ${sitemapCount} URLs`);
+
+      document.getElementById('kpiRoutesOk').textContent = `${okTotal}/${results.length}`;
+      document.getElementById('kpiRoutesSub').textContent = okTotal === results.length ? '100% operacional' : 'Verificar rotas pendentes';
+      document.getElementById('kpiSitemap').textContent = sitemapCount ? String(sitemapCount) : 'OK';
+      const govEl = document.getElementById('kpiGov');
+      govEl.textContent = govClean ? 'ZERO-TRUST OK' : 'ALERTA GOV';
+      govEl.style.color = govClean ? 'var(--ok)' : 'var(--crit)';
+      document.getElementById('auditTimestamp').textContent = `Última auditoria: ${new Date().toLocaleString('pt-BR')}`;
+
+      renderTable();
+      btn.disabled = false;
+      btn.textContent = '⚡ Executar Auditoria Completa';
+    }
+
+    document.getElementById('btnRunAudit').addEventListener('click', runFullAudit);
+    document.getElementById('routeFilter').addEventListener('input', renderTable);
+
+    document.getElementById('btnExportGscCsv').addEventListener('click', () => {
+      const rows = (lastReport && lastReport.rows) ? lastReport.rows : CORE_ROUTES.map(r => ({
+        prio: r.prio, grupo: r.grupo, url: BASE_ORIGIN + r.path, status: 'PENDENTE', action: r.action
+      }));
+      const lines = ['prioridade,grupo,url,http_status,acao_gsc'];
+      rows.forEach(r => {
+        lines.push(`"${r.prio}","${r.grupo}","${r.url}","${r.status}","${r.action}"`);
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `syncbridge_fila_gsc_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+    });
+
+    document.getElementById('btnExportAuditJson').addEventListener('click', () => {
+      const payload = lastReport || { note: 'Execute a auditoria primeiro', generatedAt: new Date().toISOString() };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `syncbridge_auditoria_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+    });
+
+    const cached = readJson(SYNC_CACHE_KEY, null);
+    if (cached && Array.isArray(cached.rows)) {
+      lastReport = cached;
+      document.getElementById('kpiRoutesOk').textContent = `${cached.routesOk}/${cached.routesChecked}`;
+      document.getElementById('kpiRoutesSub').textContent = 'Cache local carregado';
+      document.getElementById('kpiSitemap').textContent = cached.sitemapUrls ? String(cached.sitemapUrls) : '—';
+      document.getElementById('auditTimestamp').textContent = `Cache local: ${new Date(cached.timestamp).toLocaleString('pt-BR')}`;
+    }
+    renderTable();
+  </script>
+</body>
+</html>
