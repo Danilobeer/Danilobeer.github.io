@@ -83,8 +83,25 @@
         </table>
       </div>
     </section>
+
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+        <div>
+          <h3 style="font-size:1rem;">🔐 Trava Opcional por PIN Local (Offline-First · SHA-256)</h3>
+          <p id="pinStatusText" class="mono" style="font-size:0.78rem;color:#8A99AD;margin-top:4px;">Verificando status…</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input id="inpNewPin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN (4–8 dígitos)" class="input mono" style="width:170px;" />
+          <button id="btnSavePin" type="button" class="btn-cyan">Ativar / Alterar PIN</button>
+          <button id="btnLockNow" type="button" class="btn-outline">🔒 Bloquear Agora</button>
+          <button id="btnClearPin" type="button" class="btn-crit">Desativar PIN</button>
+        </div>
+      </div>
+      <p style="font-size:0.78rem;color:#8A99AD;">Quando ativado, protege <code>/admin/</code>, <code>/hub/</code> e todos os 6 consoles em <code>/modulos/</code> neste navegador (salvo apenas como hash SHA-256 local, sem servidor externo). Deixe desativado para acesso direto.</p>
+    </section>
   </main>
 
+  <script src="/assets/js/local-pin-lock.js"></script>
   <script>
     const STORAGE_KEY = 'dpcorp_local_audit_logs';
     const ALL_KEYS = [
@@ -115,11 +132,21 @@
       document.getElementById('localSummary').textContent = `${nfes} NF-e · ${skus} SKUs · ${tCount} Tickets · ${ccAudits} ZTV · ${brew} Lotes · ${msgs} Msgs`;
     }
 
+    function updatePinUI() {
+      const active = window.DPCorpPinLock && window.DPCorpPinLock.hasPin();
+      const el = document.getElementById('pinStatusText');
+      if (el) {
+        el.textContent = active ? '● PIN ATIVO — Módulos internos protegidos neste navegador.' : '○ PIN DESATIVADO — Modo aberto sem bloqueio.';
+        el.style.color = active ? '#00E676' : '#8A99AD';
+      }
+    }
+
     function loadLogs() {
       const tbody = document.getElementById('auditTable');
       const logs = readJson(STORAGE_KEY, []);
       document.getElementById('auditCount').textContent = logs.length ? `${logs.length} REG.` : 'LOCAL';
       updateSummary();
+      updatePinUI();
       if (!logs.length) {
         tbody.innerHTML = '<tr><td colspan="4" class="mono" style="color:#8A99AD;">Nenhum evento registrado ainda. Modo local ativo (sem Firebase/Auth).</td></tr>';
         return;
@@ -128,6 +155,30 @@
         `<tr><td class="mono">${x.ts}</td><td class="mono">${x.actor}</td><td class="mono" style="color:#00F2FE;">${x.modulo}</td><td>${x.acao}</td></tr>`
       ).join('');
     }
+
+    document.getElementById('btnSavePin').addEventListener('click', async () => {
+      const val = document.getElementById('inpNewPin').value.trim();
+      try {
+        await window.DPCorpPinLock.setPin(val);
+        document.getElementById('inpNewPin').value = '';
+        updatePinUI();
+        alert('PIN local salvo com hash SHA-256! Todos os módulos internos agora exigirão o PIN em novas sessões.');
+      } catch (err) {
+        alert(err.message || 'Use de 4 a 8 dígitos numéricos.');
+      }
+    });
+
+    document.getElementById('btnLockNow').addEventListener('click', () => {
+      if (!window.DPCorpPinLock.hasPin()) { alert('Defina um PIN primeiro antes de bloquear.'); return; }
+      window.DPCorpPinLock.lockNow();
+    });
+
+    document.getElementById('btnClearPin').addEventListener('click', () => {
+      if (!window.DPCorpPinLock.hasPin()) return;
+      if (!confirm('Desativar o PIN local e voltar ao modo aberto?')) return;
+      window.DPCorpPinLock.clearPin();
+      updatePinUI();
+    });
 
     document.getElementById('btnRecordAudit').addEventListener('click', () => {
       const logs = readJson(STORAGE_KEY, []);
