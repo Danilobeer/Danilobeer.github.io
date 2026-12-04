@@ -86,7 +86,7 @@
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 surface-header no-print">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <img src="/modulos/girosync/logo.webp" alt="GiroSync" class="w-10 h-10 rounded-xl object-cover border border-cyan-500/40 shadow-sm" />
+          <img src="/modulos/girosync/logo.webp" alt="GiroSync" class="w-10 h-10 rounded-xl object-cover border border-cyan-500/40 shadow-sm" decoding="async" />
           <div>
             <h2 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 text-main leading-tight">
               Giro<span class="text-teal-500">Sync</span>
@@ -831,7 +831,7 @@
 
     function renderProductThumbHtml(item, sizeClass = 'w-14 h-14') {
       const src = item.imageUrl || '/modulos/girosync/produtos/dep_401_arroz5kg.webp';
-      return `<img src="${src}" alt="${item.name}" loading="lazy" class="${sizeClass} rounded-xl object-cover bg-slate-900 border border-slate-700 shrink-0" />`;
+      return `<img src="${src}" alt="${item.name}" loading="lazy" class="${sizeClass} rounded-xl object-cover bg-slate-900 border border-slate-700 shrink-0" decoding="async" />`;
     }
 
     function defaultState() {
@@ -1313,7 +1313,7 @@
       stripEl.innerHTML = state.data.catalog.slice(0, 8).map(it => `
         <button type="button" data-strip-ean="${it.ean}" data-strip-zone="${it.zoneId}" class="group text-left p-2 rounded-xl border border-slate-200 surface-sub hover:border-cyan-400 transition flex flex-col gap-1.5">
           <div class="relative w-full aspect-square rounded-lg overflow-hidden bg-slate-950">
-            <img src="${it.imageUrl || '/modulos/girosync/produtos/dep_401_arroz5kg.webp'}" alt="${it.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+            <img src="${it.imageUrl || '/modulos/girosync/produtos/dep_401_arroz5kg.webp'}" alt="${it.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform" decoding="async" />
             <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-slate-950/85 text-cyan-300 text-[9px] font-bold mono">${it.zoneId}</span>
             ${it.boxFactor > 1 ? `<span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-amber-500 text-slate-950 text-[9px] font-extrabold mono">DUN ×${it.boxFactor}</span>` : ''}
           </div>
@@ -1639,7 +1639,7 @@
       if (!grid) return;
       grid.innerHTML = state.data.catalog.slice(0, 8).map(it => `
         <div class="rounded-2xl border border-slate-200 surface-sub overflow-hidden flex flex-col">
-          <img src="${it.imageUrl || '/modulos/girosync/produtos/dep_401_arroz5kg.webp'}" alt="${it.name}" class="w-full aspect-square object-cover bg-slate-950" />
+          <img src="${it.imageUrl || '/modulos/girosync/produtos/dep_401_arroz5kg.webp'}" alt="${it.name}" class="w-full aspect-square object-cover bg-slate-950" decoding="async" />
           <div class="p-3.5 space-y-1.5 text-xs flex-1 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-1">
