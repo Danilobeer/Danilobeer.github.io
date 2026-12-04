@@ -1,5 +1,5 @@
-/* Portal DPCorp — Service Worker Offline-First v1.0 */
-const CACHE_NAME = 'dpcorp-portal-v2';
+/* Portal DPCorp — Service Worker Offline-First v3.0 */
+const CACHE_NAME = 'dpcorp-portal-v3';
 const CORE_SHELL = [
   '/',
   '/index.html',

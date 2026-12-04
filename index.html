@@ -821,11 +821,12 @@
   <!-- Hero -->
   <section class="hero-wrap">
     <img src="/assets/hero.webp" alt="Ecossistema DPCorp — Tecnologia, Segurança Mobile e IA" class="hero-bg" aria-hidden="true" decoding="async" />
+    <canvas id="dpHeroCanvas" class="dp-hero-canvas" aria-hidden="true"></canvas>
     <div class="hero">
       <div>
         <div class="hero-pill mono">
           <span class="pulse-dot"></span>
-          Ecossistema Ativo · Zero-Trust · Privacy-First
+          Ecossistema Ativo · Offline-First · Privacy-First
         </div>
         <h1>
           Engenharia de Software,<br />
@@ -851,20 +852,125 @@
     <div class="kpi-strip">
       <div class="kpi-grid">
         <div class="kpi">
-          <div class="kpi-val"><span class="dp-asset-count">25</span><span>+</span></div>
-          <div class="kpi-label" data-i18n="kpi.1">Projetos proprietários em produção</div>
+          <div class="kpi-val"><span class="dp-asset-count">31</span><span>+</span></div>
+          <div class="kpi-label" data-i18n="kpi.1">Ativos proprietários no ecossistema</div>
         </div>
         <div class="kpi">
           <div class="kpi-val">100<span>%</span></div>
-          <div class="kpi-label" data-i18n="kpi.2">APIs oficiais &amp; zero coleta invasiva</div>
+          <div class="kpi-label" data-i18n="kpi.2">Offline-First &amp; zero coleta invasiva</div>
         </div>
         <div class="kpi">
-          <div class="kpi-val">Zero<span>-Trust</span></div>
-          <div class="kpi-label" data-i18n="kpi.3">Governança, cofre e Auth-Gate</div>
+          <div class="kpi-val">6 <span>Consoles</span></div>
+          <div class="kpi-label" data-i18n="kpi.3">Operação local + Super App &amp; APK</div>
         </div>
         <div class="kpi">
           <div class="kpi-val">5 <span>Frentes</span></div>
           <div class="kpi-label" data-i18n="kpi.4">Segurança, Android, Operações, IA e Mídia</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Faixa Marquee Infinita do Ecossistema -->
+  <div class="dp-marquee-wrap" aria-label="Ativos do Ecossistema DPCorp">
+    <div class="dp-marquee-track">
+      <a href="/app/" class="dp-marquee-chip"><img src="/assets/logo-mark.webp" alt="Super App" decoding="async" />Super App v2.0</a>
+      <a href="/projetos/aegis-core" class="dp-marquee-chip"><img src="/assets/logos/aegis-core.webp" alt="AEGIS CORE" decoding="async" />AEGIS CORE</a>
+      <a href="/projetos/escalaflow" class="dp-marquee-chip"><img src="/assets/logos/escalaflow.webp" alt="EscalaFlow" decoding="async" />EscalaFlow 5x2</a>
+      <a href="/projetos/girosync" class="dp-marquee-chip"><img src="/assets/logos/girosync.webp" alt="GiroSync" decoding="async" />GiroSync Global</a>
+      <a href="/projetos/look-brewlab" class="dp-marquee-chip"><img src="/assets/logos/look-brewlab.webp" alt="BrewLab" decoding="async" />Look BrewLab 4.0</a>
+      <a href="/projetos/dp-cloudcomm" class="dp-marquee-chip"><img src="/assets/logos/dp-cloudcomm.webp" alt="CloudComm" decoding="async" />CloudComm ZTV</a>
+      <a href="/projetos/fiscal-margem" class="dp-marquee-chip"><img src="/assets/logos/fiscal-margem.webp" alt="Fiscal" decoding="async" />Fiscal &amp; Margem</a>
+      <a href="/projetos/dp-omnidesk-ia" class="dp-marquee-chip"><img src="/assets/logos/dp-omnidesk-ia.webp" alt="OmniDesk" decoding="async" />OmniDesk IA</a>
+      <a href="/projetos/levante-se" class="dp-marquee-chip"><img src="/assets/logos/levante-se.webp" alt="LEVANTE-SE" decoding="async" />LEVANTE-SE 3D</a>
+      <a href="/projetos/omniloja" class="dp-marquee-chip"><img src="/assets/logos/omniloja.webp" alt="OmniLoja" decoding="async" />OmniLoja</a>
+      <a href="/projetos/kinetic-pulse" class="dp-marquee-chip"><img src="/assets/logos/kinetic-pulse.webp" alt="KineticPulse" decoding="async" />KineticPulse</a>
+      <a href="/projetos/preco-certo-pro" class="dp-marquee-chip"><img src="/assets/logos/preco-certo-pro.webp" alt="Preço Certo" decoding="async" />Preço Certo Pro</a>
+      <a href="/projetos/dpcorp-command-center" class="dp-marquee-chip"><img src="/assets/logos/dpcorp-command-center.webp" alt="Command Center" decoding="async" />Command Center</a>
+      <a href="/projetos/rbctc" class="dp-marquee-chip"><img src="/assets/logos/rbctc.webp" alt="RBCTC" decoding="async" />RBCTC Ciência</a>
+      <!-- Duplicação para loop infinito suave -->
+      <a href="/app/" class="dp-marquee-chip" aria-hidden="true"><img src="/assets/logo-mark.webp" alt="" decoding="async" />Super App v2.0</a>
+      <a href="/projetos/aegis-core" class="dp-marquee-chip" aria-hidden="true"><img src="/assets/logos/aegis-core.webp" alt="" decoding="async" />AEGIS CORE</a>
+      <a href="/projetos/escalaflow" class="dp-marquee-chip" aria-hidden="true"><img src="/assets/logos/escalaflow.webp" alt="" decoding="async" />EscalaFlow 5x2</a>
+      <a href="/projetos/girosync" class="dp-marquee-chip" aria-hidden="true"><img src="/assets/logos/girosync.webp" alt="" decoding="async" />GiroSync Global</a>
+      <a href="/projetos/look-brewlab" class="dp-marquee-chip" aria-hidden="true"><img src="/assets/logos/look-brewlab.webp" alt="" decoding="async" />Look BrewLab 4.0</a>
+      <a href="/projetos/dp-cloudcomm" class="dp-marquee-chip" aria-hidden="true"><img src="/assets/logos/dp-cloudcomm.webp" alt="" decoding="async" />CloudComm ZTV</a>
+      <a href="/projetos/fiscal-margem" class="dp-marquee-chip" aria-hidden="true"><img src="/assets/logos/fiscal-margem.webp" alt="" decoding="async" />Fiscal &amp; Margem</a>
+      <a href="/projetos/dp-omnidesk-ia" class="dp-marquee-chip" aria-hidden="true"><img src="/assets/logos/dp-omnidesk-ia.webp" alt="" decoding="async" />OmniDesk IA</a>
+      <a href="/projetos/levante-se" class="dp-marquee-chip" aria-hidden="true"><img src="/assets/logos/levante-se.webp" alt="" decoding="async" />LEVANTE-SE 3D</a>
+      <a href="/projetos/omniloja" class="dp-marquee-chip" aria-hidden="true"><img src="/assets/logos/omniloja.webp" alt="" decoding="async" />OmniLoja</a>
+      <a href="/projetos/kinetic-pulse" class="dp-marquee-chip" aria-hidden="true"><img src="/assets/logos/kinetic-pulse.webp" alt="" decoding="async" />KineticPulse</a>
+      <a href="/projetos/preco-certo-pro" class="dp-marquee-chip" aria-hidden="true"><img src="/assets/logos/preco-certo-pro.webp" alt="" decoding="async" />Preço Certo Pro</a>
+      <a href="/projetos/dpcorp-command-center" class="dp-marquee-chip" aria-hidden="true"><img src="/assets/logos/dpcorp-command-center.webp" alt="" decoding="async" />Command Center</a>
+      <a href="/projetos/rbctc" class="dp-marquee-chip" aria-hidden="true"><img src="/assets/logos/rbctc.webp" alt="" decoding="async" />RBCTC Ciência</a>
+    </div>
+  </div>
+
+  <!-- Banner Showcase Animado (Carros-Chefe DPCorp) -->
+  <section class="dp-showcase" aria-label="Destaques em Rotação">
+    <div id="dpShowcaseBox" class="dp-showcase-box">
+      <div class="dp-showcase-slide active">
+        <div>
+          <span class="mono" style="font-size:0.72rem;color:#00F2FE;letter-spacing:0.08em;">// NOVIDADE · PWA &amp; APK v1.2.0</span>
+          <h2 style="font-size:1.55rem;margin:8px 0 10px;line-height:1.2;">Super App DPCorp v2.0 — Vertical, Horizontal &amp; Tela Dividida</h2>
+          <p style="color:#94a3b8;font-size:0.9rem;line-height:1.6;margin-bottom:18px;">Todos os 6 consoles operacionais, catálogo dos 31 ativos, gráficos SVG, PIN local SHA-256 e backup geral em um único aplicativo adaptativo.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="/app/" class="btn btn-cyan">📱 Abrir Super App Agora →</a>
+            <a href="/projetos/nosso-portal-app" class="btn btn-outline">Ver Detalhes &amp; Manual</a>
+          </div>
+        </div>
+        <div class="dp-showcase-media"><img src="/assets/nosso-portal-app.webp" alt="Super App DPCorp v2.0" decoding="async" /></div>
+      </div>
+
+      <div class="dp-showcase-slide">
+        <div>
+          <span class="mono" style="font-size:0.72rem;color:#00E676;letter-spacing:0.08em;">// SEGURANÇA MOBILE · BLINDAGEM</span>
+          <h2 style="font-size:1.55rem;margin:8px 0 10px;line-height:1.2;">AEGIS CORE — Defesa de Dispositivos &amp; Telemetria Local</h2>
+          <p style="color:#94a3b8;font-size:0.9rem;line-height:1.6;margin-bottom:18px;">Auditoria contínua de integridade, detecção de ameaças e proteção proativa sem coleta invasiva para dispositivos Android corporativos.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="/projetos/aegis-core" class="btn btn-cyan">Explorar AEGIS CORE →</a>
+            <a href="/projetos/aegis-core#manual" class="btn btn-outline">📘 Manual &amp; Telas</a>
+          </div>
+        </div>
+        <div class="dp-showcase-media"><img src="/assets/aegis-core.webp" alt="Interface AEGIS CORE" decoding="async" /></div>
+      </div>
+
+      <div class="dp-showcase-slide">
+        <div>
+          <span class="mono" style="font-size:0.72rem;color:#F59E0B;letter-spacing:0.08em;">// CERVEJARIA INDUSTRIAL · LOOK BEER</span>
+          <h2 style="font-size:1.55rem;margin:8px 0 10px;line-height:1.2;">Look BrewLab 4.0 — Brassagem, APPCC &amp; Hash SHA-256</h2>
+          <p style="color:#94a3b8;font-size:0.9rem;line-height:1.6;margin-bottom:18px;">Console operacional offline-first para gestão de lotes, cálculo OG/FG/ABV em tempo real, monitoramento APPCC e assinatura criptográfica por lote.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="/modulos/brewlab/" class="btn btn-cyan">🍺 Abrir Console BrewLab →</a>
+            <a href="/projetos/look-brewlab" class="btn btn-outline">Vitrine &amp; Manual</a>
+          </div>
+        </div>
+        <div class="dp-showcase-media"><img src="/assets/look-brewlab.webp" alt="Interface Look BrewLab 4.0" decoding="async" /></div>
+      </div>
+
+      <div class="dp-showcase-slide">
+        <div>
+          <span class="mono" style="font-size:0.72rem;color:#A855F7;letter-spacing:0.08em;">// DPGAMES · AÇÃO 3D MOBILE</span>
+          <h2 style="font-size:1.55rem;margin:8px 0 10px;line-height:1.2;">LEVANTE-SE (v3.3.0) — Arena Cyberpunk 3D Autoral</h2>
+          <p style="color:#94a3b8;font-size:0.9rem;line-height:1.6;margin-bottom:18px;">Título 3D mobile da divisão DPGames com combate fluido, habilidades especiais, progressão offline e otimização para smartphones Android.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="/projetos/levante-se" class="btn btn-cyan">Ver Projeto LEVANTE-SE →</a>
+            <a href="/projetos/levante-se#manual" class="btn btn-outline">📘 Guia de Controles</a>
+          </div>
+        </div>
+        <div class="dp-showcase-media"><img src="/assets/levante-se.webp" alt="Jogo 3D LEVANTE-SE" decoding="async" /></div>
+      </div>
+
+      <div class="dp-showcase-controls">
+        <div class="dp-showcase-dots" role="tablist" aria-label="Slides em destaque">
+          <button type="button" class="dp-showcase-dot active" aria-label="Slide 1"></button>
+          <button type="button" class="dp-showcase-dot" aria-label="Slide 2"></button>
+          <button type="button" class="dp-showcase-dot" aria-label="Slide 3"></button>
+          <button type="button" class="dp-showcase-dot" aria-label="Slide 4"></button>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="dp-lb-btn" data-sc-prev aria-label="Anterior">←</button>
+          <button type="button" class="dp-lb-btn" data-sc-next aria-label="Próximo">→</button>
         </div>
       </div>
     </div>
