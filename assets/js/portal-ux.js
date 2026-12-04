@@ -263,8 +263,181 @@
     });
   }
 
+  /* 8. Barra de Progresso Neon no Topo */
+  function initScrollProgress() {
+    if (document.querySelector('.dp-scroll-progress')) return;
+    const bar = document.createElement('div');
+    bar.className = 'dp-scroll-progress';
+    document.body.appendChild(bar);
+    const update = () => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      bar.style.width = max > 0 ? `${Math.min(100, (h.scrollTop / max) * 100)}%` : '0%';
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+
+  /* 9. Lightbox Tela Cheia para Todas as Galerias e Capas */
+  function initGalleryLightbox() {
+    const imgs = Array.from(document.querySelectorAll('.proj-cover img, .gallery-card img, .gal-card img, .shot-card img, .galeria-grid img, .proj-cover-box img'));
+    if (!imgs.length) return;
+
+    const lb = document.createElement('div');
+    lb.className = 'dp-lightbox';
+    lb.setAttribute('hidden', '');
+    lb.innerHTML = `
+      <img class="dp-lightbox-img" alt="" />
+      <div class="dp-lightbox-caption mono"></div>
+      <div class="dp-lightbox-bar">
+        <button type="button" class="dp-lb-btn" data-act="prev">← Anterior</button>
+        <button type="button" class="dp-lb-btn" data-act="next">Próxima →</button>
+        <button type="button" class="dp-lb-btn" data-act="close">✕ Fechar (ESC)</button>
+      </div>
+    `;
+    document.body.appendChild(lb);
+    const lbImg = lb.querySelector('.dp-lightbox-img');
+    const lbCap = lb.querySelector('.dp-lightbox-caption');
+    let idx = 0;
+
+    function show(i) {
+      idx = (i + imgs.length) % imgs.length;
+      const target = imgs[idx];
+      lbImg.src = target.currentSrc || target.src;
+      lbImg.alt = target.alt || '';
+      lbCap.textContent = `${idx + 1}/${imgs.length} · ${target.alt || 'Interface DPCorp'}`;
+      lb.removeAttribute('hidden');
+    }
+    function close() { lb.setAttribute('hidden', ''); }
+
+    imgs.forEach((im, i) => im.addEventListener('click', (e) => { e.preventDefault(); show(i); }));
+    lb.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-act]');
+      if (btn) {
+        if (btn.dataset.act === 'prev') show(idx - 1);
+        else if (btn.dataset.act === 'next') show(idx + 1);
+        else close();
+      } else if (e.target === lb) {
+        close();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (lb.hasAttribute('hidden')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowRight') show(idx + 1);
+      if (e.key === 'ArrowLeft') show(idx - 1);
+    });
+  }
+
+  /* 10. Rede Neural Animada 60fps no Hero da Home */
+  function initHeroNeuralCanvas() {
+    const canvas = document.getElementById('dpHeroCanvas');
+    if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ctx = canvas.getContext('2d');
+    let w = 0, h = 0;
+    const nodes = [];
+    const COUNT = window.innerWidth < 768 ? 26 : 48;
+    const mouse = { x: -999, y: -999 };
+
+    function resize() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      w = canvas.width = rect.width;
+      h = canvas.height = rect.height;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+    canvas.parentElement.addEventListener('mousemove', (e) => {
+      const r = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - r.left;
+      mouse.y = e.clientY - r.top;
+    });
+    canvas.parentElement.addEventListener('mouseleave', () => { mouse.x = -999; mouse.y = -999; });
+
+    for (let i = 0; i < COUNT; i++) {
+      nodes.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        r: Math.random() * 1.8 + 1.1
+      });
+    }
+
+    function frame() {
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        a.x += a.vx; a.y += a.vy;
+        if (a.x < 0 || a.x > w) a.vx *= -1;
+        if (a.y < 0 || a.y > h) a.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(0, 242, 254, 0.72)';
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dx = a.x - b.x, dy = a.y - b.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 135) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = `rgba(0, 242, 254, ${(1 - dist / 135) * 0.24})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+        const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+        if (md < 160) {
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = `rgba(0, 230, 118, ${(1 - md / 160) * 0.42})`;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* 11. Banner Showcase Rotativo na Home */
+  function initShowcaseCarousel() {
+    const box = document.getElementById('dpShowcaseBox');
+    if (!box) return;
+    const slides = Array.from(box.querySelectorAll('.dp-showcase-slide'));
+    const dots = Array.from(box.querySelectorAll('.dp-showcase-dot'));
+    if (!slides.length) return;
+    let cur = 0;
+    let timer = null;
+
+    function go(n) {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+      dots.forEach((d, i) => d.classList.toggle('active', i === cur));
+    }
+    function start() {
+      stop();
+      timer = setInterval(() => go(cur + 1), 5500);
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+
+    dots.forEach((d, i) => d.addEventListener('click', () => { go(i); start(); }));
+    const prev = box.querySelector('[data-sc-prev]');
+    const next = box.querySelector('[data-sc-next]');
+    if (prev) prev.addEventListener('click', () => { go(cur - 1); start(); });
+    if (next) next.addEventListener('click', () => { go(cur + 1); start(); });
+    box.addEventListener('mouseenter', stop);
+    box.addEventListener('mouseleave', start);
+    start();
+  }
+
   function boot() {
     animateKPIs(); initSpotlight(); initReveal(); initInlineSearch(); initCommandPalette(); initEcosystemMap(); initPWA();
+    initScrollProgress(); initGalleryLightbox(); initHeroNeuralCanvas(); initShowcaseCarousel();
   }
 
   if (document.readyState === 'loading') {
