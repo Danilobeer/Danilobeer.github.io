@@ -593,7 +593,7 @@
       <nav class="sb-nav">
         <div class="sb-section-title">Principal</div>
         <button type="button" class="sb-item active" data-view="home"><span class="sb-icon">🏠</span><span class="sb-label">Início &amp; Gráficos</span></button>
-        <button type="button" class="sb-item" data-view="consoles"><span class="sb-icon">⚡</span><span class="sb-label">6 Consoles</span></button>
+        <button type="button" class="sb-item" data-view="consoles"><span class="sb-icon">⚡</span><span class="sb-label">7 Consoles</span></button>
         <button type="button" class="sb-item" data-view="assets"><span class="sb-icon">🧩</span><span class="sb-label">31 Ativos</span></button>
         <button type="button" class="sb-item" data-view="admin"><span class="sb-icon">🛡️</span><span class="sb-label">Admin &amp; Backup</span></button>
         <button type="button" class="sb-item" data-view="settings"><span class="sb-icon">⚙️</span><span class="sb-label">Configurações</span></button>
@@ -605,6 +605,7 @@
         <button type="button" class="sb-item" data-open-console="omnidesk"><span class="sb-icon">🎧</span><span class="sb-label">OmniDesk AI</span></button>
         <button type="button" class="sb-item" data-open-console="cloudcomm"><span class="sb-icon">🎙️</span><span class="sb-label">CloudComm ZTV</span></button>
         <button type="button" class="sb-item" data-open-console="brewlab"><span class="sb-icon">🍺</span><span class="sb-label">Look BrewLab 4.0</span></button>
+        <button type="button" class="sb-item" data-open-console="syncbridge"><span class="sb-icon">🔄</span><span class="sb-label">SyncBridge GSC</span></button>
       </nav>
 
       <div class="sb-footer">
@@ -634,7 +635,7 @@
             <div>
               <div id="greetingMeta" class="mono" style="font-size:0.7rem;color:var(--accent);">DPCORP · ECOSSISTEMA OFFLINE-FIRST</div>
               <h1 id="greetingTitle" style="font-size:1.28rem;font-weight:800;margin-top:3px;">Central Unificada DPCorp</h1>
-              <p style="font-size:0.8rem;color:var(--muted);margin-top:3px;">31 ativos, 6 consoles com tela dividida e controles rápidos para mobile e desktop.</p>
+              <p style="font-size:0.8rem;color:var(--muted);margin-top:3px;">31 ativos, 7 consoles com tela dividida e controles rápidos para mobile e desktop.</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn-primary" onclick="switchView('consoles')">⚡ Abrir Consoles</button>
@@ -672,7 +673,7 @@
               </svg>
               <div style="flex:1;min-width:160px;display:flex;flex-direction:column;gap:6px;">
                 <h3 style="font-size:0.92rem;font-weight:800;">Saúde &amp; Modo Local</h3>
-                <p id="healthSummary" style="font-size:0.76rem;color:var(--muted);line-height:1.45;">6/6 consoles operacionais prontos com persistência local, PWA v2 e backup JSON unificado.</p>
+                <p id="healthSummary" style="font-size:0.76rem;color:var(--muted);line-height:1.45;">7/7 consoles operacionais prontos com persistência local, PWA v2 e backup JSON unificado.</p>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;">
                   <button type="button" class="btn-outline" style="padding:6px 10px;font-size:0.73rem;" onclick="switchView('admin')">⬇ Backup JSON</button>
                   <button type="button" class="btn-outline" style="padding:6px 10px;font-size:0.73rem;" onclick="openSplitDemo()">◫ Tela Dividida</button>
@@ -691,6 +692,7 @@
             <button type="button" class="ctab" data-c="omnidesk">🎧 OmniDesk</button>
             <button type="button" class="ctab" data-c="cloudcomm">🎙️ CloudComm</button>
             <button type="button" class="ctab" data-c="brewlab">🍺 BrewLab 4.0</button>
+            <button type="button" class="ctab" data-c="syncbridge">🔄 SyncBridge</button>
             <span style="flex:1;"></span>
             <select id="selSplitConsole" class="hidden" style="width:auto;padding:5px 8px;font-size:0.74rem;" title="2º Console na Tela Dividida">
               <option value="fiscal">2º: Fiscal &amp; Margem</option>
@@ -699,6 +701,7 @@
               <option value="cloudcomm">2º: CloudComm</option>
               <option value="girosync">2º: GiroSync</option>
               <option value="escalaflow">2º: EscalaFlow</option>
+              <option value="syncbridge">2º: SyncBridge GSC</option>
             </select>
             <button id="btnSplitView" type="button" class="icon-btn" title="Abrir 2 consoles lado a lado">◫ Dividir</button>
             <button id="btnReloadConsole" type="button" class="icon-btn" title="Recarregar console">↻</button>
@@ -808,7 +811,7 @@
               <div class="setting-info"><h4>Tela Inicial ao Abrir o App</h4><p>Escolha qual aba abre primeiro.</p></div>
               <select id="selStartView" style="max-width:220px;">
                 <option value="home">Início &amp; Gráficos</option>
-                <option value="consoles">6 Consoles Operacionais</option>
+                <option value="consoles">7 Consoles Operacionais</option>
                 <option value="assets">Catálogo 31 Ativos</option>
                 <option value="admin">Admin &amp; Backup</option>
               </select>
@@ -822,6 +825,7 @@
                 <option value="omnidesk">OmniDesk AI</option>
                 <option value="cloudcomm">CloudComm ZTV</option>
                 <option value="brewlab">Look BrewLab 4.0</option>
+                <option value="syncbridge">SyncBridge GSC</option>
               </select>
             </div>
             <div class="setting-row">
@@ -879,7 +883,8 @@
       { id: 'fiscal', name: 'Fiscal & Margem', desc: 'Leitor XML NF-e, SKUs e margem líquida.', url: '/modulos/fiscal-margem/', logo: '/assets/logos/fiscal-margem.webp' },
       { id: 'omnidesk', name: 'OmniDesk AI', desc: 'Atendimento multi-fila e redator LGPD.', url: '/modulos/omnidesk/', logo: '/assets/logos/dp-omnidesk-ia.webp' },
       { id: 'cloudcomm', name: 'CloudComm ZTV', desc: 'Ramais multi-tenant, PTT e cofre SHA-256.', url: '/modulos/cloudcomm/', logo: '/assets/logos/dp-cloudcomm.webp' },
-      { id: 'brewlab', name: 'Look BrewLab 4.0', desc: 'Lotes, ABV/OG/FG, APPCC e SHA-256.', url: '/modulos/brewlab/', logo: '/assets/logos/look-brewlab.webp' }
+      { id: 'brewlab', name: 'Look BrewLab 4.0', desc: 'Lotes, ABV/OG/FG, APPCC e SHA-256.', url: '/modulos/brewlab/', logo: '/assets/logos/look-brewlab.webp' },
+      { id: 'syncbridge', name: 'SyncBridge GSC', desc: 'Auditoria de rotas, manifesto Drive e fila Search Console.', url: '/modulos/syncbridge/', logo: '/assets/logo-mark.webp' }
     ];
 
     const DEFAULT_SETTINGS = {
@@ -1028,7 +1033,7 @@
 
       const items = [
         { l: 'ATIVOS', v: '31' },
-        { l: 'CONSOLES', v: '6' },
+        { l: 'CONSOLES', v: '7' },
         { l: 'NF-E / SKUS', v: `${nfes}/${skus}` },
         { l: 'TICKETS', v: String(tickets) },
         { l: 'BREWLAB', v: String(brew) },
