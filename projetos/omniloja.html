@@ -25,16 +25,22 @@
     .proj-list li::before { content: "▹ "; color: #00f2fe; font-weight: 700; }
     .stack-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .stack-pill { padding: 5px 11px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #e2e8f0; }
+    .proj-cover-box { margin-top: 22px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(0,242,254,0.25); box-shadow: 0 20px 50px rgba(0,0,0,0.45); background: #050a14; }
+    .proj-cover-box img { width: 100%; height: auto; display: block; object-fit: cover; }
+    .manual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 16px; }
+    .manual-step { background: #050a14; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 16px; }
+    .manual-step strong { display: block; color: #00f2fe; font-size: 0.78rem; margin-bottom: 6px; font-family: 'JetBrains Mono', monospace; }
+    .manual-step p { font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; margin: 0; }
   </style>
   <meta property="og:type" content="website" />
   <meta property="og:title" content="DPCorp OmniLoja & Store Mobile (v2.0.0) — DPCorp (Grupo DP)" />
   <meta property="og:description" content="Suíte mobile de operação comercial OmniLoja e vitrine interna DP Store Mobile para distribuição de soluções." />
   <meta property="og:url" content="https://danilobeer.github.io/projetos/omniloja" />
-  <meta property="og:image" content="https://danilobeer.github.io/assets/logos/omniloja.webp" />
+  <meta property="og:image" content="https://danilobeer.github.io/assets/omniloja.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="DPCorp OmniLoja & Store Mobile (v2.0.0) — DPCorp (Grupo DP)" />
   <meta name="twitter:description" content="Suíte mobile de operação comercial OmniLoja e vitrine interna DP Store Mobile para distribuição de soluções." />
-  <meta name="twitter:image" content="https://danilobeer.github.io/assets/logos/omniloja.webp" />
+  <meta name="twitter:image" content="https://danilobeer.github.io/assets/omniloja.webp" />
 </head>
 <body>
   <main class="proj-wrap">
@@ -53,8 +59,13 @@
       </div>
       <p style="font-size:1rem;color:#cbd5e1;line-height:1.7;margin-bottom:20px;">Unifica a experiência de frente de loja mobile (OmniLoja v2.0.0) com a vitrine corporativa DP Store Mobile (v1.0.0), conectando operação de varejo, catálogo e distribuição controlada de aplicativos do Grupo DP.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;">
-        <a href="/status" class="btn btn-cyan">Ver na Matriz de Status →</a>
+        <a href="#manual" class="btn btn-cyan">📘 Manual de Uso Operacional</a>
+        <a href="/status" class="btn btn-outline">Matriz de Status</a>
         <a href="/contato" class="btn btn-outline">Falar com a DPCorp</a>
+      </div>
+
+      <div class="proj-cover-box proj-cover">
+        <img src="/assets/omniloja.webp" alt="Interface oficial omniloja" decoding="async" />
       </div>
     </section>
 
@@ -82,6 +93,17 @@
         </div>
       </section>
     </div>
+
+    <section id="manual" class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// MANUAL DE USO OPERACIONAL</span>
+      <h2 style="margin-top:6px;">Como Utilizar na Prática</h2>
+      <div class="manual-grid">
+        <div class="manual-step"><strong>01 · Abertura do Painel</strong><p>Acesse a suíte OmniLoja no tablet ou celular de loja para visualizar vendas do dia, pedidos e ticket médio.</p></div>
+        <div class="manual-step"><strong>02 · Vitrine de Produtos</strong><p>Navegue pelo catálogo visual com status de estoque em tempo real e adicione itens ao pedido com 1 toque.</p></div>
+        <div class="manual-step"><strong>03 · Controle de Inventário</strong><p>Acompanhe os alertas de estoque (Verde / Amarelo) na barra inferior e integre com o GiroSync Global.</p></div>
+        <div class="manual-step"><strong>04 · Relatórios Locais</strong><p>Consulte a curva horária de vendas e exporte o fechamento diário para conferência gerencial.</p></div>
+      </div>
+    </section>
   </main>
 
   <footer>

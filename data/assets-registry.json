@@ -345,7 +345,9 @@
       "version": "v1.0.0",
       "route": "/projetos/kinetic-pulse",
       "logo": "/assets/logos/kinetic-pulse.webp",
-      "visibility": "public"
+      "visibility": "public",
+      "slug": "kinetic-pulse",
+      "cover": "/assets/kinetic-pulse.webp"
     },
     {
       "id": "27",
@@ -355,7 +357,9 @@
       "version": "v1.0.0-AOSP",
       "route": "/projetos/pulsetap",
       "logo": "/assets/logos/pulsetap.webp",
-      "visibility": "public"
+      "visibility": "public",
+      "slug": "pulsetap",
+      "cover": "/assets/pulsetap.webp"
     },
     {
       "id": "28",
@@ -365,7 +369,9 @@
       "version": "v3.3.0",
       "route": "/projetos/levante-se",
       "logo": "/assets/logos/levante-se.webp",
-      "visibility": "public"
+      "visibility": "public",
+      "slug": "levante-se",
+      "cover": "/assets/levante-se.webp"
     },
     {
       "id": "29",
@@ -375,7 +381,9 @@
       "version": "v2.0.0",
       "route": "/projetos/omniloja",
       "logo": "/assets/logos/omniloja.webp",
-      "visibility": "public"
+      "visibility": "public",
+      "slug": "omniloja",
+      "cover": "/assets/omniloja.webp"
     },
     {
       "id": "30",
@@ -385,7 +393,9 @@
       "version": "v1.3.0",
       "route": "/projetos/preco-certo-pro",
       "logo": "/assets/logos/preco-certo-pro.webp",
-      "visibility": "public"
+      "visibility": "public",
+      "slug": "preco-certo-pro",
+      "cover": "/assets/preco-certo-pro.webp"
     },
     {
       "id": "31",
@@ -395,7 +405,9 @@
       "version": "v1.1.0",
       "route": "/projetos/nosso-portal-app",
       "logo": "/assets/logos/nosso-portal-app.webp",
-      "visibility": "public"
+      "visibility": "public",
+      "slug": "nosso-portal-app",
+      "cover": "/assets/nosso-portal-app.webp"
     }
   ]
 }
