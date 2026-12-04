@@ -163,7 +163,20 @@
       { title: 'DP OmniDesk IA', sub: 'Atendimento Multi-Fila Isolado + Gemini (#22)', url: '/projetos/dp-omnidesk-ia' },
       { title: 'DP Fiscal & Margem Express', sub: 'NF-e/XML, Custeio Real & Margem SKU (#23)', url: '/projetos/fiscal-margem' },
       { title: 'Look Beer®', sub: 'Marca Autoral, Linha L.IVRE & Espaço L♾K (#24)', url: '/projetos/look-beer' },
-      { title: 'Core Studios & Automação', sub: 'Estúdio Audiovisual & Suíte DP4 (#25)', url: '/projetos/core-studios' }
+      { title: 'Core Studios & Automação', sub: 'Estúdio Audiovisual & Suíte DP4 (#25)', url: '/projetos/core-studios' },
+      { title: 'DPCorp KineticPulse', sub: 'Performance & Resposta Tátil Android (#26)', url: '/projetos/kinetic-pulse' },
+      { title: 'PulseTap AOSP', sub: 'Utilitário Android Ultraleve AOSP (#27)', url: '/projetos/pulsetap' },
+      { title: 'DPGames · LEVANTE-SE', sub: 'Jogo 3D Mobile Autoral (#28)', url: '/projetos/levante-se' },
+      { title: 'DPCorp OmniLoja & Store Mobile', sub: 'Suíte Mobile de Varejo (#29)', url: '/projetos/omniloja' },
+      { title: 'Preço Certo Pro', sub: 'Auditoria de Gôndola & Preços (#30)', url: '/projetos/preco-certo-pro' },
+      { title: 'Nosso Portal Android', sub: 'App Oficial de Acesso ao Portal (#31)', url: '/projetos/nosso-portal-app' },
+      { title: 'Console · EscalaFlow 5x2', sub: 'Abrir Módulo Operacional Local', url: '/modulos/escalaflow/' },
+      { title: 'Console · GiroSync Global', sub: 'Abrir Módulo Operacional Local', url: '/modulos/girosync/' },
+      { title: 'Console · Fiscal & Margem', sub: 'Abrir Módulo Operacional Local', url: '/modulos/fiscal-margem/' },
+      { title: 'Console · OmniDesk AI', sub: 'Abrir Módulo Operacional Local', url: '/modulos/omnidesk/' },
+      { title: 'Console · CloudComm ZTV', sub: 'Abrir Módulo Operacional Local', url: '/modulos/cloudcomm/' },
+      { title: 'Console · Look BrewLab 4.0', sub: 'Abrir Módulo Operacional Local', url: '/modulos/brewlab/' },
+      { title: 'Admin SOC · Sentinel', sub: 'Painel Central & Backup Geral (.json)', url: '/admin/' }
     ];
 
     const cmdInput = document.getElementById('dpCmdInput');
@@ -221,11 +234,41 @@
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => {
-      animateKPIs(); initSpotlight(); initReveal(); initInlineSearch(); initCommandPalette(); initEcosystemMap();
+  /* 7. PWA Offline-First (Service Worker + Botão Instalar) */
+  function initPWA() {
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+      });
+    }
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (document.getElementById('dpPwaInstallBtn')) return;
+      const btn = document.createElement('button');
+      btn.id = 'dpPwaInstallBtn';
+      btn.type = 'button';
+      btn.textContent = '📲 Instalar App DPCorp';
+      btn.style.cssText = 'position:fixed;bottom:18px;left:18px;z-index:80;padding:10px 16px;border-radius:999px;border:1px solid rgba(0,242,254,0.55);background:rgba(10,17,31,0.92);color:#00F2FE;font-family:Inter,sans-serif;font-size:0.8rem;font-weight:700;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,0.45);backdrop-filter:blur(8px);';
+      btn.addEventListener('click', async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        try { await deferredPrompt.userChoice; } catch (_) {}
+        deferredPrompt = null;
+        btn.remove();
+      });
+      document.body.appendChild(btn);
     });
+  }
+
+  function boot() {
+    animateKPIs(); initSpotlight(); initReveal(); initInlineSearch(); initCommandPalette(); initEcosystemMap(); initPWA();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
   } else {
-    animateKPIs(); initSpotlight(); initReveal(); initInlineSearch(); initCommandPalette(); initEcosystemMap();
+    boot();
   }
 })();
