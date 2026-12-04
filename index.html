@@ -735,6 +735,7 @@
       }
       main, .wrap { padding-left: 16px !important; padding-right: 16px !important; }
     }
+    @keyframes dpFadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
   </style>
   <link rel="manifest" href="/manifest.webmanifest" />
 </head>
@@ -928,6 +929,7 @@
       </div>
 
       <div id="projectsGrid" class="projects-grid"></div>
+      <div id="projectsToggleWrap" style="text-align:center;margin-top:24px;"></div>
     </section>
 
     <!-- Operações & Gestão Comercial (Consoles Operacionais em Acesso Direto) -->
@@ -1738,10 +1740,13 @@
 
     const grid = document.getElementById("projectsGrid");
     const searchInput = document.getElementById("projectSearch");
+    const toggleWrap = document.getElementById("projectsToggleWrap");
     let currentCat = "all";
+    let showAllProjects = false;
 
     function renderProjects() {
       grid.replaceChildren();
+      if (toggleWrap) toggleWrap.replaceChildren();
       const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
       const list = PROJECTS.filter((p) => {
         if (currentCat !== "all" && p.cat !== currentCat) {
@@ -1758,12 +1763,15 @@
         grid.appendChild(empty);
         return;
       }
-      list.forEach((p) => {
+      const limit = (currentCat === "all" && !q && !showAllProjects) ? 6 : list.length;
+      const visible = list.slice(0, limit);
+      visible.forEach((p, idx) => {
         const card = document.createElement("a");
         card.className = "project-card";
         card.href = `/projetos/${p.id}`;
         card.style.textDecoration = "none";
         card.style.setProperty("--accent", p.accent);
+        card.style.animation = `dpFadeUp 0.28s ease ${Math.min(idx * 25, 220)}ms both`;
         const embHtml = `<div class="thumb-emblem" style="border-color:${p.accent}66;"><img src="${p.logo || "/assets/logos/" + p.id + ".webp"}" alt="Logo oficial ${p.name}" loading="lazy" decoding="async" /></div>`;
 
         card.innerHTML = `
@@ -1784,6 +1792,25 @@
         `;
         grid.appendChild(card);
       });
+
+      if (toggleWrap && currentCat === "all" && !q && list.length > 6) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn btn-outline";
+        btn.style.cssText = "padding:12px 24px;font-size:0.9rem;border-radius:12px;cursor:pointer;";
+        btn.textContent = showAllProjects
+          ? "↑ Recolher para 6 destaques"
+          : `+ Ver todos os ${list.length} projetos (mais ${list.length - 6})`;
+        btn.addEventListener("click", () => {
+          showAllProjects = !showAllProjects;
+          renderProjects();
+          if (!showAllProjects) {
+            const sec = document.getElementById("ecossistema");
+            if (sec) sec.scrollIntoView({ behavior: "smooth" });
+          }
+        });
+        toggleWrap.appendChild(btn);
+      }
     }
 
     document.querySelectorAll(".filter-btn").forEach((btn) => {
