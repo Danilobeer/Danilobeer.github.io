@@ -1,8 +1,10 @@
 /* Portal DPCorp — Service Worker Offline-First v1.0 */
-const CACHE_NAME = 'dpcorp-portal-v1';
+const CACHE_NAME = 'dpcorp-portal-v2';
 const CORE_SHELL = [
   '/',
   '/index.html',
+  '/app/',
+  '/app/index.html',
   '/solucoes.html',
   '/status.html',
   '/contato.html',
@@ -18,6 +20,7 @@ const CORE_SHELL = [
   '/assets/js/nav.js',
   '/assets/js/portal-ux.js',
   '/assets/js/portal-dynamic-loader.js',
+  '/assets/js/local-pin-lock.js',
   '/data/assets-public.json',
   '/data/assets-registry.json',
   '/manifest.webmanifest',

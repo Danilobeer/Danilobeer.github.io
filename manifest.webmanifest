@@ -2,7 +2,7 @@
   "name": "Portal DPCorp — Ecossistema Grupo DP",
   "short_name": "DPCorp",
   "description": "Portal oficial do Grupo DP (DPCorp): 31 ativos digitais, engenharia offline-first e 6 consoles operacionais.",
-  "start_url": "/",
+  "start_url": "/app/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",

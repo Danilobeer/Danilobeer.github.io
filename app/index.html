@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark" data-accent="cyan" data-density="comfortable" data-layout="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Super App DPCorp — Ecossistema Unificado (Mobile &amp; Desktop)</title>
+  <meta name="description" content="Aplicativo unificado DPCorp: 31 ativos, 6 consoles operacionais offline-first, backup geral e configurações adaptativas para modo vertical, horizontal, mobile e desktop." />
+  <meta name="theme-color" content="#03060D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" type="image/webp" href="/assets/logo-mark.webp" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #03060D;
+      --bg-elev: #080E1C;
+      --surface: #0A111F;
+      --surface-2: #0F172A;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #F3F5F8;
+      --muted: #8A99AD;
+      --accent: #00F2FE;
+      --accent-fg: #03060D;
+      --ok: #00E676;
+      --warn: #F59E0B;
+      --crit: #FF2A5F;
+      --radius: 14px;
+      --pad: 18px;
+      --sidebar-w: 244px;
+      --bottom-h: 64px;
+      --topbar-h: 56px;
+      --font-size: 16px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #F1F5F9;
+      --bg-elev: #FFFFFF;
+      --surface: #FFFFFF;
+      --surface-2: #F8FAFC;
+      --border: rgba(15, 23, 42, 0.12);
+      --text: #0F172A;
+      --muted: #475569;
+      --accent-fg: #FFFFFF;
+    }
+
+    html[data-theme="contrast"] {
+      --bg: #000000;
+      --bg-elev: #050505;
+      --surface: #0A0A0A;
+      --surface-2: #121212;
+      --border: rgba(255, 255, 255, 0.35);
+      --text: #FFFFFF;
+      --muted: #D4D4D8;
+      --accent-fg: #000000;
+    }
+
+    html[data-accent="cyan"] { --accent: #00F2FE; }
+    html[data-accent="emerald"] { --accent: #00E676; }
+    html[data-accent="amber"] { --accent: #F59E0B; }
+    html[data-accent="violet"] { --accent: #A855F7; }
+    html[data-theme="light"][data-accent="cyan"] { --accent: #0284C7; }
+    html[data-theme="light"][data-accent="emerald"] { --accent: #059669; }
+    html[data-theme="light"][data-accent="amber"] { --accent: #D97706; }
+    html[data-theme="light"][data-accent="violet"] { --accent: #7C3AED; }
+
+    html[data-density="compact"] { --pad: 12px; --radius: 10px; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { font-size: var(--font-size); height: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .hidden { display: none !important; }
+
+    /* ===== APP SHELL (ADAPTIVE VERTICAL / HORIZONTAL / DESKTOP) ===== */
+    .app-root {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      position: relative;
+    }
+
+    /* Sidebar (Desktop + Landscape Mobile + Forced Sidebar) */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--bg-elev);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      transition: width 0.2s ease;
+      z-index: 20;
+    }
+    .sidebar.collapsed { width: 72px; }
+    .sidebar.collapsed .sb-label,
+    .sidebar.collapsed .sb-brand-text,
+    .sidebar.collapsed .sb-section-title,
+    .sidebar.collapsed .sb-footer-text { display: none; }
+    .sidebar.collapsed .sb-item { justify-content: center; padding: 11px 0; }
+    .sidebar.collapsed .sb-brand { justify-content: center; padding: 14px 8px; }
+
+    .sb-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      min-height: var(--topbar-h);
+    }
+    .sb-brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--accent);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .sb-brand-title { font-weight: 800; font-size: 0.96rem; line-height: 1.1; }
+    .sb-brand-sub { font-size: 0.68rem; color: var(--accent); font-family: 'JetBrains Mono', monospace; }
+
+    .sb-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .sb-section-title {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 10px 10px 4px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .sb-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .sb-item:hover { background: var(--surface-2); color: var(--text); }
+    .sb-item.active {
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+      color: var(--accent);
+    }
+    .sb-icon { font-size: 1.05rem; width: 22px; text-align: center; flex-shrink: 0; }
+
+    .sb-footer {
+      padding: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Main Column */
+    .main-col {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      height: var(--topbar-h);
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 14px;
+      flex-shrink: 0;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar-title { font-size: 0.96rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .icon-btn {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .pill-badge {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      color: var(--accent);
+      font-size: 0.68rem;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Scrollable View Container */
+    .view-area {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: var(--pad);
+      scroll-behavior: smooth;
+    }
+    .view-area.console-mode {
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Bottom Navigation (Mobile Portrait / Forced Bottom) */
+    .bottom-nav {
+      display: none;
+      height: calc(var(--bottom-h) + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background: var(--bg-elev);
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+      z-index: 30;
+    }
+    .bottom-nav-inner {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      height: var(--bottom-h);
+      width: 100%;
+    }
+    .bn-item {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .bn-item .bn-ico { font-size: 1.18rem; line-height: 1; }
+    .bn-item.active { color: var(--accent); }
+
+    /* Adaptive Breakpoints */
+    /* Mobile Portrait -> Bottom Bar */
+    @media (max-width: 820px) and (orientation: portrait) {
+      html[data-layout="auto"] .sidebar { display: none; }
+      html[data-layout="auto"] .bottom-nav { display: block; }
+      html[data-layout="auto"] #btnToggleSidebar { display: none; }
+    }
+    /* Mobile Landscape -> Compact Left Rail (maximum horizontal space!) */
+    @media (max-height: 560px) and (orientation: landscape) {
+      html[data-layout="auto"] .sidebar { width: 68px; }
+      html[data-layout="auto"] .sb-label,
+      html[data-layout="auto"] .sb-brand-text,
+      html[data-layout="auto"] .sb-section-title,
+      html[data-layout="auto"] .sb-footer-text { display: none; }
+      html[data-layout="auto"] .sb-item { justify-content: center; padding: 9px 0; }
+      html[data-layout="auto"] .sb-brand { justify-content: center; padding: 10px 6px; }
+      html[data-layout="auto"] .bottom-nav { display: none; }
+      html[data-layout="auto"] .topbar { height: 46px; }
+    }
+    /* Forced layouts from Settings */
+    html[data-layout="bottom"] .sidebar { display: none !important; }
+    html[data-layout="bottom"] .bottom-nav { display: block !important; }
+    html[data-layout="bottom"] #btnToggleSidebar { display: none !important; }
+    html[data-layout="sidebar"] .sidebar { display: flex !important; }
+    html[data-layout="sidebar"] .bottom-nav { display: none !important; }
+
+    /* ===== UI COMPONENTS ===== */
+    .section-wrap { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .grid-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; }
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--pad);
+    }
+    .kpi-label { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; font-family: 'JetBrains Mono', monospace; }
+    .kpi-val { font-size: 1.55rem; font-weight: 800; color: var(--accent); font-family: 'JetBrains Mono', monospace; margin-top: 4px; }
+
+    .module-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.15s;
+      text-align: left;
+      color: var(--text);
+    }
+    .module-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .module-head { display: flex; align-items: center; gap: 10px; }
+    .module-head img { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; border: 1px solid var(--border); }
+    .module-title { font-size: 0.92rem; font-weight: 800; }
+    .module-sub { font-size: 0.74rem; color: var(--muted); line-height: 1.35; }
+
+    .btn-primary {
+      padding: 10px 15px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-fg);
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .btn-outline {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-crit {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 42, 95, 0.45);
+      background: rgba(255, 42, 95, 0.14);
+      color: var(--crit);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-family: inherit;
+    }
+    .input:focus, select:focus { outline: none; border-color: var(--accent); }
+
+    /* Console Workspace Strip */
+    .console-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      flex-shrink: 0;
+    }
+    .ctab {
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ctab.active {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+    }
+    .console-frame {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: var(--bg);
+    }
+
+    /* Settings Controls */
+    .setting-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .setting-row:last-child { border-bottom: none; }
+    .setting-info h4 { font-size: 0.88rem; font-weight: 700; }
+    .setting-info p { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .seg-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .seg-btn {
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .toast {
+      position: fixed;
+      top: 66px;
+      right: 16px;
+      z-index: 120;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-root">
+    <!-- SIDEBAR (Desktop + Mobile Horizontal + Forced Sidebar) -->
+    <aside id="sidebar" class="sidebar" aria-label="Navegação do Aplicativo">
+      <div class="sb-brand">
+        <img src="/assets/logo-mark.webp" alt="DPCorp" decoding="async" />
+        <div class="sb-brand-text">
+          <div class="sb-brand-title">DPCorp App</div>
+          <div class="sb-brand-sub">SUPER APP v1.0</div>
+        </div>
+      </div>
+
+      <nav class="sb-nav">
+        <div class="sb-section-title">Principal</div>
+        <button type="button" class="sb-item active" data-view="home"><span class="sb-icon">🏠</span><span class="sb-label">Início &amp; KPIs</span></button>
+        <button type="button" class="sb-item" data-view="consoles"><span class="sb-icon">⚡</span><span class="sb-label">6 Consoles</span></button>
+        <button type="button" class="sb-item" data-view="assets"><span class="sb-icon">🧩</span><span class="sb-label">31 Ativos</span></button>
+        <button type="button" class="sb-item" data-view="admin"><span class="sb-icon">🛡️</span><span class="sb-label">Admin &amp; Backup</span></button>
+        <button type="button" class="sb-item" data-view="settings"><span class="sb-icon">⚙️</span><span class="sb-label">Configurações</span></button>
+
+        <div class="sb-section-title">Acesso Rápido</div>
+        <button type="button" class="sb-item" data-open-console="escalaflow"><span class="sb-icon">📅</span><span class="sb-label">EscalaFlow 5x2</span></button>
+        <button type="button" class="sb-item" data-open-console="girosync"><span class="sb-icon">📦</span><span class="sb-label">GiroSync Global</span></button>
+        <button type="button" class="sb-item" data-open-console="fiscal"><span class="sb-icon">🧾</span><span class="sb-label">Fiscal &amp; Margem</span></button>
+        <button type="button" class="sb-item" data-open-console="omnidesk"><span class="sb-icon">🎧</span><span class="sb-label">OmniDesk AI</span></button>
+        <button type="button" class="sb-item" data-open-console="cloudcomm"><span class="sb-icon">🎙️</span><span class="sb-label">CloudComm ZTV</span></button>
+        <button type="button" class="sb-item" data-open-console="brewlab"><span class="sb-icon">🍺</span><span class="sb-label">Look BrewLab 4.0</span></button>
+      </nav>
+
+      <div class="sb-footer">
+        <a href="/" class="sb-item"><span class="sb-icon">🌐</span><span class="sb-label">Portal Clássico</span></a>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btnToggleSidebar" type="button" class="icon-btn" title="Recolher/Expandir menu">☰</button>
+          <span id="topbarTitle" class="topbar-title">Início · Super App DPCorp</span>
+        </div>
+        <div class="topbar-right">
+          <span id="orientBadge" class="pill-badge">DESKTOP</span>
+          <button id="btnInstallApp" type="button" class="icon-btn hidden">📲 Instalar</button>
+          <button id="btnFullscreen" type="button" class="icon-btn" title="Tela Cheia">⛶</button>
+          <button id="btnQuickLock" type="button" class="icon-btn hidden" title="Bloquear com PIN">🔒</button>
+        </div>
+      </header>
+
+      <main id="viewArea" class="view-area">
+        <!-- VIEW 1: INÍCIO / DASHBOARD -->
+        <section id="view-home" class="section-wrap">
+          <div class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+            <div>
+              <div class="mono" style="font-size:0.72rem;color:var(--accent);">ECOSSISTEMA GRUPO DP · OFFLINE-FIRST</div>
+              <h1 style="font-size:1.3rem;font-weight:800;margin-top:3px;">Central Unificada DPCorp</h1>
+              <p style="font-size:0.82rem;color:var(--muted);margin-top:4px;">Todos os 31 ativos, os 6 consoles operacionais e ajustes de tela (vertical, horizontal, mobile e desktop) em um único aplicativo.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-primary" onclick="switchView('consoles')">⚡ Abrir Consoles</button>
+              <button type="button" class="btn-outline" onclick="switchView('settings')">⚙️ Ajustar App</button>
+            </div>
+          </div>
+
+          <div class="grid-kpi" id="homeKpiGrid"></div>
+
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <h2 style="font-size:0.98rem;font-weight:800;">Consoles Operacionais Ativos</h2>
+              <button type="button" class="btn-outline" style="padding:6px 10px;font-size:0.74rem;" onclick="switchView('settings')">Personalizar</button>
+            </div>
+            <div class="grid-cards" id="homeConsolesGrid"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: CONSOLES INTEGRADOS -->
+        <section id="view-consoles" class="hidden" style="display:flex;flex-direction:column;height:100%;">
+          <div class="console-bar">
+            <button type="button" class="ctab active" data-c="escalaflow">📅 EscalaFlow</button>
+            <button type="button" class="ctab" data-c="girosync">📦 GiroSync</button>
+            <button type="button" class="ctab" data-c="fiscal">🧾 Fiscal &amp; Margem</button>
+            <button type="button" class="ctab" data-c="omnidesk">🎧 OmniDesk</button>
+            <button type="button" class="ctab" data-c="cloudcomm">🎙️ CloudComm</button>
+            <button type="button" class="ctab" data-c="brewlab">🍺 BrewLab 4.0</button>
+            <span style="flex:1;"></span>
+            <button id="btnReloadConsole" type="button" class="icon-btn" title="Recarregar console">↻</button>
+            <a id="btnOpenConsoleTab" href="/modulos/escalaflow/" target="_blank" rel="noopener noreferrer" class="icon-btn">↗ Nova Aba</a>
+          </div>
+          <iframe id="consoleFrame" class="console-frame" title="Console Operacional DPCorp"></iframe>
+        </section>
+
+        <!-- VIEW 3: CATÁLOGO 31 ATIVOS -->
+        <section id="view-assets" class="section-wrap hidden">
+          <div class="card" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+            <input id="assetSearch" class="input" style="max-width:340px;" placeholder="Buscar entre os 31 ativos (nome, pacote, categoria)…" />
+            <div id="assetCats" class="seg-group"></div>
+          </div>
+          <div class="grid-cards" id="assetsGrid"></div>
+        </section>
+
+        <!-- VIEW 4: ADMIN & BACKUP -->
+        <section id="view-admin" class="section-wrap hidden">
+          <div class="grid-2">
+            <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+              <h2 style="font-size:1rem;font-weight:800;">Backup &amp; Restauração Geral (.json)</h2>
+              <p style="font-size:0.8rem;color:var(--muted);line-height:1.5;">Exporta ou restaura em um único arquivo todos os dados locais dos 6 consoles, mensagens de contato, auditoria e configurações do Super App.</p>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <button id="btnExportAll" type="button" class="btn-primary">⬇ Exportar Backup Completo</button>
+                <label class="btn-outline" style="cursor:pointer;">
+                  ⬆ Restaurar Backup (.json)
+                  <input id="inpImportAll" type="file" accept=".json" class="hidden" />
+                </label>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:6px;">
+                <a href="/admin/" class="btn-outline">🛡️ Abrir Admin SOC Completo</a>
+                <a href="/status" class="btn-outline">📡 Status do Ecossistema</a>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 style="font-size:1rem;font-weight:800;margin-bottom:10px;">Uso de Armazenamento Local</h2>
+              <div id="storageStats" style="display:flex;flex-direction:column;gap:8px;font-size:0.8rem;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: CONFIGURAÇÕES DO APLICATIVO -->
+        <section id="view-settings" class="section-wrap hidden">
+          <div class="card">
+            <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:4px;">🎨 Aparência &amp; Leitura</h2>
+            <div class="setting-row">
+              <div class="setting-info"><h4>Tema Visual</h4><p>Escolha o contraste ideal para dia, noite ou operação industrial.</p></div>
+              <div class="seg-group" data-setting="theme">
+                <button type="button" class="seg-btn" data-val="dark">Obsidian Escuro</button>
+                <button type="button" class="seg-btn" data-val="light">Claro</button>
+                <button type="button" class="seg-btn" data-val="contrast">Alto Contraste</button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info"><h4>Cor de Destaque</h4><p>Personaliza botões, abas ativas e indicadores do aplicativo.</p></div>
+              <div class="seg-group" data-setting="accent">
+                <button type="button" class="seg-btn" data-val="cyan">Ciano</button>
+                <button type="button" class="seg-btn" data-val="emerald">Verde</button>
+                <button type="button" class="seg-btn" data-val="amber">Âmbar</button>
+                <button type="button" class="seg-btn" data-val="violet">Violeta</button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info"><h4>Tamanho da Fonte</h4><p>Ajusta a legibilidade no celular ou monitor grande.</p></div>
+              <div class="seg-group" data-setting="fontSize">
+                <button type="button" class="seg-btn" data-val="14">Pequena</button>
+                <button type="button" class="seg-btn" data-val="16">Padrão</button>
+                <button type="button" class="seg-btn" data-val="18">Grande</button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info"><h4>Densidade da Tela</h4><p>Compacta exibe mais dados simultâneos (ideal na horizontal).</p></div>
+              <div class="seg-group" data-setting="density">
+                <button type="button" class="seg-btn" data-val="comfortable">Confortável</button>
+                <button type="button" class="seg-btn" data-val="compact">Compacta</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:4px;">📱 Orientação, Layout &amp; Inicialização</h2>
+            <div class="setting-row">
+              <div class="setting-info"><h4>Modo de Navegação (Vertical / Horizontal / Desktop)</h4><p>Automático usa barra inferior no celular em pé e barra lateral na horizontal e no PC.</p></div>
+              <div class="seg-group" data-setting="layout">
+                <button type="button" class="seg-btn" data-val="auto">Automático</button>
+                <button type="button" class="seg-btn" data-val="sidebar">Sempre Lateral</button>
+                <button type="button" class="seg-btn" data-val="bottom">Sempre Inferior</button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info"><h4>Tela Inicial ao Abrir o App</h4><p>Escolha qual aba abre primeiro ao iniciar o aplicativo.</p></div>
+              <select id="selStartView" style="max-width:220px;">
+                <option value="home">Início &amp; KPIs</option>
+                <option value="consoles">6 Consoles Operacionais</option>
+                <option value="assets">Catálogo 31 Ativos</option>
+                <option value="admin">Admin &amp; Backup</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info"><h4>Console Padrão na Aba Consoles</h4><p>Define qual módulo carrega primeiro ao abrir a aba Consoles.</p></div>
+              <select id="selDefaultConsole" style="max-width:220px;">
+                <option value="escalaflow">EscalaFlow 5x2</option>
+                <option value="girosync">GiroSync Global</option>
+                <option value="fiscal">Fiscal &amp; Margem</option>
+                <option value="omnidesk">OmniDesk AI</option>
+                <option value="cloudcomm">CloudComm ZTV</option>
+                <option value="brewlab">Look BrewLab 4.0</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info"><h4>Consoles Visíveis no Início</h4><p>Ative ou oculte os cartões de acesso rápido na tela inicial.</p></div>
+              <div id="favConsolesBox" style="display:flex;flex-wrap:wrap;gap:10px;font-size:0.8rem;"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:4px;">🔐 Segurança (PIN Local) &amp; Manutenção</h2>
+            <div class="setting-row">
+              <div class="setting-info">
+                <h4>Trava Opcional por PIN Local (SHA-256)</h4>
+                <p id="appPinStatus">Verificando status…</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <input id="appPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="PIN (4–8 dígitos)" class="input mono" style="width:155px;" />
+                <button id="btnAppSavePin" type="button" class="btn-primary">Salvar PIN</button>
+                <button id="btnAppClearPin" type="button" class="btn-crit">Desativar</button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info"><h4>Cache Offline (PWA) &amp; Reset de Ajustes</h4><p>Atualiza o cache do aplicativo ou restaura apenas as preferências visuais padrão (sem apagar seus dados dos consoles).</p></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button id="btnClearPwaCache" type="button" class="btn-outline">🧹 Atualizar Cache PWA</button>
+                <button id="btnResetSettings" type="button" class="btn-crit">↺ Restaurar Padrões</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- BOTTOM NAVIGATION (Mobile Portrait / Forced Bottom) -->
+      <nav class="bottom-nav" aria-label="Navegação inferior">
+        <div class="bottom-nav-inner">
+          <button type="button" class="bn-item active" data-view="home"><span class="bn-ico">🏠</span><span>Início</span></button>
+          <button type="button" class="bn-item" data-view="consoles"><span class="bn-ico">⚡</span><span>Consoles</span></button>
+          <button type="button" class="bn-item" data-view="assets"><span class="bn-ico">🧩</span><span>Ativos</span></button>
+          <button type="button" class="bn-item" data-view="admin"><span class="bn-ico">🛡️</span><span>Admin</span></button>
+          <button type="button" class="bn-item" data-view="settings"><span class="bn-ico">⚙️</span><span>Ajustes</span></button>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <script src="/assets/js/local-pin-lock.js"></script>
+  <script>
+    const SETTINGS_KEY = 'dpcorp_app_settings_v1';
+    const ALL_BACKUP_KEYS = [
+      'dpcorp_app_settings_v1',
+      'dpcorp_local_audit_logs',
+      'dpcorp_fiscal_nfe_local',
+      'dpcorp_fiscal_sku_local',
+      'dpcorp_omnidesk_tickets_v1',
+      'dpcorp_contato_local',
+      'escalaflow_5x2_v3',
+      'girosync_global_v2_prod',
+      'dpcorp_cloudcomm_local',
+      'dpcorp_brewlab_local'
+    ];
+
+    const CONSOLES = [
+      { id: 'escalaflow', name: 'EscalaFlow 5x2', desc: 'Escalas comerciais EC 141/26, trocas, CSV e impressão A4.', url: '/modulos/escalaflow/', logo: '/assets/logos/escalaflow.webp' },
+      { id: 'girosync', name: 'GiroSync Global', desc: 'Inventário rotativo/geral, auditoria de divergência e CSV/JSON.', url: '/modulos/girosync/', logo: '/assets/logos/girosync.webp' },
+      { id: 'fiscal', name: 'Fiscal & Margem', desc: 'Leitor de XML NF-e, cadastro de SKUs e margem líquida real.', url: '/modulos/fiscal-margem/', logo: '/assets/logos/fiscal-margem.webp' },
+      { id: 'omnidesk', name: 'OmniDesk AI', desc: 'Atendimento multi-fila e anonimização LGPD de PII.', url: '/modulos/omnidesk/', logo: '/assets/logos/dp-omnidesk-ia.webp' },
+      { id: 'cloudcomm', name: 'CloudComm ZTV', desc: 'Ramais multi-tenant, PTT, Spectrum 60fps e cofre SHA-256.', url: '/modulos/cloudcomm/', logo: '/assets/logos/dp-cloudcomm.webp' },
+      { id: 'brewlab', name: 'Look BrewLab 4.0', desc: 'Lotes de brassagem, calculadora OG/FG/ABV, APPCC e SHA-256.', url: '/modulos/brewlab/', logo: '/assets/logos/look-brewlab.webp' }
+    ];
+
+    const DEFAULT_SETTINGS = {
+      theme: 'dark',
+      accent: 'cyan',
+      fontSize: '16',
+      density: 'comfortable',
+      layout: 'auto',
+      startView: 'home',
+      defaultConsole: 'escalaflow',
+      visibleConsoles: CONSOLES.map(c => c.id)
+    };
+
+    function readJson(k, fb) {
+      try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (_) { return fb; }
+    }
+
+    let settings = Object.assign({}, DEFAULT_SETTINGS, readJson(SETTINGS_KEY, {}));
+    let currentView = settings.startView || 'home';
+    let currentConsole = settings.defaultConsole || 'escalaflow';
+    let consoleLoaded = false;
+    let registryAssets = [];
+    let activeCat = 'TODOS';
+
+    function toast(msg) {
+      const el = document.createElement('div');
+      el.className = 'toast mono';
+      el.textContent = msg;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2500);
+    }
+
+    function saveSettings() {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      applySettings();
+    }
+
+    function applySettings() {
+      const html = document.documentElement;
+      html.setAttribute('data-theme', settings.theme);
+      html.setAttribute('data-accent', settings.accent);
+      html.setAttribute('data-density', settings.density);
+      html.setAttribute('data-layout', settings.layout);
+      html.style.setProperty('--font-size', `${settings.fontSize}px`);
+
+      document.querySelectorAll('.seg-group[data-setting]').forEach(group => {
+        const key = group.dataset.setting;
+        group.querySelectorAll('.seg-btn').forEach(btn => {
+          btn.classList.toggle('active', String(settings[key]) === String(btn.dataset.val));
+        });
+      });
+      document.getElementById('selStartView').value = settings.startView;
+      document.getElementById('selDefaultConsole').value = settings.defaultConsole;
+      renderHomeConsoles();
+      updatePinStatus();
+    }
+
+    function updateOrientBadge() {
+      const w = window.innerWidth, h = window.innerHeight;
+      const isLandscape = w > h;
+      let label = '🖥️ DESKTOP';
+      if (w <= 820 && !isLandscape) label = '📱 VERTICAL';
+      else if (h <= 560 && isLandscape) label = '📱 HORIZONTAL';
+      else if (w <= 1024) label = isLandscape ? '📟 TABLET HORIZ.' : '📟 TABLET VERT.';
+      document.getElementById('orientBadge').textContent = label;
+    }
+
+    const VIEW_TITLES = {
+      home: 'Início · Super App DPCorp',
+      consoles: 'Consoles Operacionais',
+      assets: 'Catálogo · 31 Ativos DPCorp',
+      admin: 'Admin & Backup Geral',
+      settings: 'Configurações do Aplicativo'
+    };
+
+    function switchView(view) {
+      currentView = view;
+      ['home', 'consoles', 'assets', 'admin', 'settings'].forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== view);
+      });
+      document.getElementById('viewArea').classList.toggle('console-mode', view === 'consoles');
+      document.getElementById('topbarTitle').textContent = VIEW_TITLES[view] || 'DPCorp App';
+
+      document.querySelectorAll('.sb-item[data-view], .bn-item[data-view]').forEach(b => {
+        b.classList.toggle('active', b.dataset.view === view);
+      });
+
+      if (view === 'home') renderHomeKpis();
+      if (view === 'consoles' && !consoleLoaded) loadConsole(currentConsole);
+      if (view === 'assets' && !registryAssets.length) fetchRegistry();
+      if (view === 'admin') renderStorageStats();
+      if (view === 'settings') updatePinStatus();
+    }
+    window.switchView = switchView;
+
+    function loadConsole(id) {
+      const c = CONSOLES.find(x => x.id === id) || CONSOLES[0];
+      currentConsole = c.id;
+      consoleLoaded = true;
+      document.getElementById('consoleFrame').src = c.url;
+      document.getElementById('btnOpenConsoleTab').href = c.url;
+      document.querySelectorAll('.ctab').forEach(b => b.classList.toggle('active', b.dataset.c === c.id));
+    }
+
+    function renderHomeKpis() {
+      const nfes = readJson('dpcorp_fiscal_nfe_local', []).length;
+      const skus = readJson('dpcorp_fiscal_sku_local', []).length;
+      const omni = readJson('dpcorp_omnidesk_tickets_v1', {});
+      const tickets = Object.values(omni).reduce((s, arr) => s + (Array.isArray(arr) ? arr.length : 0), 0);
+      const brew = readJson('dpcorp_brewlab_local', []).length;
+      const cc = readJson('dpcorp_cloudcomm_local', { extensions: [], audits: [] });
+      const ccCount = Array.isArray(cc.extensions) ? cc.extensions.length : 9;
+      const esc = readJson('escalaflow_5x2_v3', null);
+      const empCount = esc && Array.isArray(esc.employees) ? esc.employees.length : 0;
+
+      const items = [
+        { l: 'ATIVOS NO PORTAL', v: '31' },
+        { l: 'CONSOLES LOCAIS', v: '6' },
+        { l: 'NF-E / SKUS', v: `${nfes} / ${skus}` },
+        { l: 'TICKETS OMNIDESK', v: String(tickets) },
+        { l: 'LOTES BREWLAB', v: String(brew) },
+        { l: 'RAMAIS / EQUIPE', v: `${ccCount} / ${empCount}` }
+      ];
+      document.getElementById('homeKpiGrid').innerHTML = items.map(i => `
+        <div class="card"><div class="kpi-label">${i.l}</div><div class="kpi-val">${i.v}</div></div>
+      `).join('');
+    }
+
+    function renderHomeConsoles() {
+      const visible = CONSOLES.filter(c => settings.visibleConsoles.includes(c.id));
+      const box = document.getElementById('homeConsolesGrid');
+      if (!visible.length) {
+        box.innerHTML = '<div class="card mono" style="font-size:0.8rem;color:var(--muted);">Nenhum console marcado como visível. Ative em Configurações.</div>';
+        return;
+      }
+      box.innerHTML = visible.map(c => `
+        <button type="button" class="module-card" data-launch-console="${c.id}">
+          <div class="module-head">
+            <img src="${c.logo}" alt="${c.name}" decoding="async" />
+            <div>
+              <div class="module-title">${c.name}</div>
+              <div class="mono" style="font-size:0.68rem;color:var(--accent);">OFFLINE-FIRST</div>
+            </div>
+          </div>
+          <div class="module-sub">${c.desc}</div>
+        </button>
+      `).join('');
+    }
+
+    function renderFavCheckboxes() {
+      const box = document.getElementById('favConsolesBox');
+      box.innerHTML = CONSOLES.map(c => `
+        <label style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);cursor:pointer;">
+          <input type="checkbox" data-fav-console="${c.id}" ${settings.visibleConsoles.includes(c.id) ? 'checked' : ''} />
+          <span>${c.name}</span>
+        </label>
+      `).join('');
+    }
+
+    async function fetchRegistry() {
+      try {
+        const res = await fetch('/data/assets-registry.json');
+        const data = await res.json();
+        registryAssets = Array.isArray(data.assets) ? data.assets : [];
+        const cats = ['TODOS', ...Array.from(new Set(registryAssets.map(a => a.category).filter(Boolean)))];
+        document.getElementById('assetCats').innerHTML = cats.map(c => `
+          <button type="button" class="seg-btn ${c === activeCat ? 'active' : ''}" data-cat="${c}">${c}</button>
+        `).join('');
+        renderAssets();
+      } catch (_) {
+        document.getElementById('assetsGrid').innerHTML = '<div class="card">Não foi possível carregar o catálogo offline ainda.</div>';
+      }
+    }
+
+    function renderAssets() {
+      const q = (document.getElementById('assetSearch').value || '').toLowerCase().trim();
+      const filtered = registryAssets.filter(a => {
+        const okCat = activeCat === 'TODOS' || a.category === activeCat;
+        const text = `${a.name || ''} ${a.category || ''} ${a.package_id || ''} ${a.summary || ''}`.toLowerCase();
+        return okCat && (!q || text.includes(q));
+      });
+      document.getElementById('assetsGrid').innerHTML = filtered.map(a => {
+        const href = a.url || (a.slug ? `/projetos/${a.slug}` : '/');
+        const logo = a.logo || '/assets/logo-mark.webp';
+        return `
+          <a href="${href}" class="module-card" style="text-decoration:none;">
+            <div class="module-head">
+              <img src="${logo}" alt="${a.name || ''}" decoding="async" loading="lazy" />
+              <div>
+                <div class="module-title">${a.name || a.id}</div>
+                <div class="mono" style="font-size:0.68rem;color:var(--accent);">${a.category || 'DPCorp'} · ${a.version || ''}</div>
+              </div>
+            </div>
+            <div class="module-sub">${a.summary || a.tagline || ''}</div>
+          </a>
+        `;
+      }).join('') || '<div class="card mono" style="font-size:0.8rem;color:var(--muted);">Nenhum ativo encontrado.</div>';
+    }
+
+    function renderStorageStats() {
+      let totalBytes = 0;
+      const rows = ALL_BACKUP_KEYS.map(k => {
+        const raw = localStorage.getItem(k) || '';
+        const bytes = new Blob([raw]).size;
+        totalBytes += bytes;
+        return `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);"><span class="mono">${k}</span><span class="mono" style="color:var(--accent);">${(bytes / 1024).toFixed(2)} KB</span></div>`;
+      }).join('');
+      document.getElementById('storageStats').innerHTML = rows + `<div style="display:flex;justify-content:space-between;padding-top:8px;font-weight:800;"><span>TOTAL LOCAL</span><span class="mono" style="color:var(--ok);">${(totalBytes / 1024).toFixed(2)} KB</span></div>`;
+    }
+
+    function updatePinStatus() {
+      const has = window.DPCorpPinLock && window.DPCorpPinLock.hasPin();
+      const el = document.getElementById('appPinStatus');
+      if (el) {
+        el.textContent = has ? '● PIN ATIVO — Módulos protegidos neste navegador.' : '○ PIN DESATIVADO — Acesso direto sem senha.';
+        el.style.color = has ? 'var(--ok)' : 'var(--muted)';
+      }
+      document.getElementById('btnQuickLock').classList.toggle('hidden', !has);
+    }
+
+    // Event Wiring
+    document.querySelectorAll('.sb-item[data-view], .bn-item[data-view]').forEach(b => {
+      b.addEventListener('click', () => switchView(b.dataset.view));
+    });
+    document.querySelectorAll('.sb-item[data-open-console]').forEach(b => {
+      b.addEventListener('click', () => {
+        loadConsole(b.dataset.openConsole);
+        switchView('consoles');
+      });
+    });
+    document.getElementById('homeConsolesGrid').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-launch-console]');
+      if (!btn) return;
+      loadConsole(btn.dataset.launchConsole);
+      switchView('consoles');
+    });
+    document.querySelectorAll('.ctab').forEach(b => b.addEventListener('click', () => loadConsole(b.dataset.c)));
+    document.getElementById('btnReloadConsole').addEventListener('click', () => loadConsole(currentConsole));
+
+    document.getElementById('btnToggleSidebar').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('collapsed');
+    });
+
+    document.getElementById('btnFullscreen').addEventListener('click', () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    });
+
+    document.getElementById('btnQuickLock').addEventListener('click', () => {
+      if (window.DPCorpPinLock) window.DPCorpPinLock.lockNow();
+    });
+
+    document.getElementById('assetSearch').addEventListener('input', renderAssets);
+    document.getElementById('assetCats').addEventListener('click', e => {
+      const b = e.target.closest('button[data-cat]');
+      if (!b) return;
+      activeCat = b.dataset.cat;
+      document.querySelectorAll('#assetCats .seg-btn').forEach(x => x.classList.toggle('active', x.dataset.cat === activeCat));
+      renderAssets();
+    });
+
+    // Settings handlers
+    document.querySelectorAll('.seg-group[data-setting]').forEach(group => {
+      group.addEventListener('click', e => {
+        const btn = e.target.closest('.seg-btn');
+        if (!btn) return;
+        settings[group.dataset.setting] = btn.dataset.val;
+        saveSettings();
+        toast('Configuração salva!');
+      });
+    });
+    document.getElementById('selStartView').addEventListener('change', e => {
+      settings.startView = e.target.value;
+      saveSettings();
+      toast('Tela inicial atualizada!');
+    });
+    document.getElementById('selDefaultConsole').addEventListener('change', e => {
+      settings.defaultConsole = e.target.value;
+      saveSettings();
+      toast('Console padrão atualizado!');
+    });
+    document.getElementById('favConsolesBox').addEventListener('change', e => {
+      const cb = e.target.closest('input[data-fav-console]');
+      if (!cb) return;
+      const id = cb.dataset.favConsole;
+      if (cb.checked && !settings.visibleConsoles.includes(id)) settings.visibleConsoles.push(id);
+      if (!cb.checked) settings.visibleConsoles = settings.visibleConsoles.filter(x => x !== id);
+      saveSettings();
+    });
+
+    document.getElementById('btnAppSavePin').addEventListener('click', async () => {
+      const val = document.getElementById('appPinInput').value.trim();
+      try {
+        await window.DPCorpPinLock.setPin(val);
+        document.getElementById('appPinInput').value = '';
+        updatePinStatus();
+        toast('PIN local (SHA-256) ativado!');
+      } catch (err) {
+        toast(err.message || 'Use de 4 a 8 dígitos.');
+      }
+    });
+    document.getElementById('btnAppClearPin').addEventListener('click', () => {
+      if (!window.DPCorpPinLock.hasPin()) return;
+      if (!confirm('Desativar o PIN local?')) return;
+      window.DPCorpPinLock.clearPin();
+      updatePinStatus();
+      toast('PIN desativado.');
+    });
+
+    document.getElementById('btnExportAll').addEventListener('click', () => {
+      const snapshot = { exportedAt: new Date().toISOString(), app: 'Super App DPCorp', data: {} };
+      ALL_BACKUP_KEYS.forEach(k => { snapshot.data[k] = readJson(k, null); });
+      const blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `dpcorp-superapp-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      toast('Backup geral exportado!');
+    });
+
+    document.getElementById('inpImportAll').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          const data = parsed && parsed.data ? parsed.data : parsed;
+          let count = 0;
+          ALL_BACKUP_KEYS.forEach(k => {
+            if (data[k] !== undefined && data[k] !== null) {
+              localStorage.setItem(k, JSON.stringify(data[k]));
+              count++;
+            }
+          });
+          toast(`${count} bloco(s) restaurados! Recarregando…`);
+          setTimeout(() => location.reload(), 650);
+        } catch (_) {
+          toast('Arquivo JSON inválido.');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('btnClearPwaCache').addEventListener('click', async () => {
+      try {
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        }
+        toast('Cache atualizado! Recarregando…');
+        setTimeout(() => location.reload(), 600);
+      } catch (_) {}
+    });
+
+    document.getElementById('btnResetSettings').addEventListener('click', () => {
+      if (!confirm('Restaurar configurações visuais padrão do Super App?')) return;
+      settings = Object.assign({}, DEFAULT_SETTINGS, { visibleConsoles: CONSOLES.map(c => c.id) });
+      saveSettings();
+      renderFavCheckboxes();
+      toast('Configurações restauradas!');
+    });
+
+    // PWA Install & SW
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {}));
+    }
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('btnInstallApp').classList.remove('hidden');
+    });
+    document.getElementById('btnInstallApp').addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      try { await deferredPrompt.userChoice; } catch (_) {}
+      deferredPrompt = null;
+      document.getElementById('btnInstallApp').classList.add('hidden');
+    });
+
+    window.addEventListener('resize', updateOrientBadge);
+    window.addEventListener('orientationchange', updateOrientBadge);
+
+    // Boot
+    renderFavCheckboxes();
+    applySettings();
+    updateOrientBadge();
+    switchView(currentView);
+  </script>
+</body>
+</html>
