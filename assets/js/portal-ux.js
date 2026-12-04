@@ -176,7 +176,8 @@
       { title: 'Console · OmniDesk AI', sub: 'Abrir Módulo Operacional Local', url: '/modulos/omnidesk/' },
       { title: 'Console · CloudComm ZTV', sub: 'Abrir Módulo Operacional Local', url: '/modulos/cloudcomm/' },
       { title: 'Console · Look BrewLab 4.0', sub: 'Abrir Módulo Operacional Local', url: '/modulos/brewlab/' },
-      { title: 'Admin SOC · Sentinel', sub: 'Painel Central & Backup Geral (.json)', url: '/admin/' }
+      { title: 'Admin SOC · Sentinel', sub: 'Painel Central & Backup Geral (.json)', url: '/admin/' },
+      { title: 'Super App DPCorp (/app/)', sub: 'Aplicativo Unificado Mobile & Desktop + Configurações', url: '/app/' }
     ];
 
     const cmdInput = document.getElementById('dpCmdInput');
