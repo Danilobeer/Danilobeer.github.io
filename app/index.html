@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark" data-accent="cyan" data-density="comfortable" data-layout="auto">
+<html lang="pt-BR" data-theme="dark" data-accent="cyan" data-density="comfortable" data-layout="auto" data-motion="full">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Super App DPCorp — Ecossistema Unificado (Mobile &amp; Desktop)</title>
-  <meta name="description" content="Aplicativo unificado DPCorp: 31 ativos, 6 consoles operacionais offline-first, backup geral e configurações adaptativas para modo vertical, horizontal, mobile e desktop." />
+  <title>Super App DPCorp v2.0 — Ecossistema Unificado (Mobile &amp; Desktop)</title>
+  <meta name="description" content="Aplicativo unificado DPCorp v2.0: 31 ativos, 6 consoles operacionais offline-first com tela dividida, gráficos interativos, backup geral e configurações adaptativas." />
   <meta name="theme-color" content="#03060D" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -17,31 +17,34 @@
   <style>
     :root {
       --bg: #03060D;
-      --bg-elev: #080E1C;
-      --surface: #0A111F;
-      --surface-2: #0F172A;
+      --bg-elev: rgba(8, 14, 28, 0.82);
+      --surface: rgba(12, 20, 38, 0.78);
+      --surface-solid: #0A111F;
+      --surface-2: rgba(15, 23, 42, 0.88);
       --border: rgba(255, 255, 255, 0.09);
       --text: #F3F5F8;
       --muted: #8A99AD;
       --accent: #00F2FE;
+      --accent-2: #00E676;
       --accent-fg: #03060D;
       --ok: #00E676;
       --warn: #F59E0B;
       --crit: #FF2A5F;
-      --radius: 14px;
+      --radius: 16px;
       --pad: 18px;
-      --sidebar-w: 244px;
-      --bottom-h: 64px;
+      --sidebar-w: 248px;
+      --bottom-h: 66px;
       --topbar-h: 56px;
       --font-size: 16px;
     }
 
     html[data-theme="light"] {
-      --bg: #F1F5F9;
-      --bg-elev: #FFFFFF;
-      --surface: #FFFFFF;
+      --bg: #EEF2F7;
+      --bg-elev: rgba(255, 255, 255, 0.86);
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #FFFFFF;
       --surface-2: #F8FAFC;
-      --border: rgba(15, 23, 42, 0.12);
+      --border: rgba(15, 23, 42, 0.11);
       --text: #0F172A;
       --muted: #475569;
       --accent-fg: #FFFFFF;
@@ -50,24 +53,25 @@
     html[data-theme="contrast"] {
       --bg: #000000;
       --bg-elev: #050505;
-      --surface: #0A0A0A;
-      --surface-2: #121212;
-      --border: rgba(255, 255, 255, 0.35);
+      --surface: #0B0B0B;
+      --surface-solid: #0B0B0B;
+      --surface-2: #141414;
+      --border: rgba(255, 255, 255, 0.36);
       --text: #FFFFFF;
       --muted: #D4D4D8;
       --accent-fg: #000000;
     }
 
-    html[data-accent="cyan"] { --accent: #00F2FE; }
-    html[data-accent="emerald"] { --accent: #00E676; }
-    html[data-accent="amber"] { --accent: #F59E0B; }
-    html[data-accent="violet"] { --accent: #A855F7; }
-    html[data-theme="light"][data-accent="cyan"] { --accent: #0284C7; }
-    html[data-theme="light"][data-accent="emerald"] { --accent: #059669; }
-    html[data-theme="light"][data-accent="amber"] { --accent: #D97706; }
-    html[data-theme="light"][data-accent="violet"] { --accent: #7C3AED; }
+    html[data-accent="cyan"] { --accent: #00F2FE; --accent-2: #00E676; }
+    html[data-accent="emerald"] { --accent: #00E676; --accent-2: #00F2FE; }
+    html[data-accent="amber"] { --accent: #F59E0B; --accent-2: #FB7185; }
+    html[data-accent="violet"] { --accent: #A855F7; --accent-2: #00F2FE; }
+    html[data-theme="light"][data-accent="cyan"] { --accent: #0284C7; --accent-2: #059669; }
+    html[data-theme="light"][data-accent="emerald"] { --accent: #059669; --accent-2: #0284C7; }
+    html[data-theme="light"][data-accent="amber"] { --accent: #D97706; --accent-2: #E11D48; }
+    html[data-theme="light"][data-accent="violet"] { --accent: #7C3AED; --accent-2: #0284C7; }
 
-    html[data-density="compact"] { --pad: 12px; --radius: 10px; }
+    html[data-density="compact"] { --pad: 12px; --radius: 11px; }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html { font-size: var(--font-size); height: 100%; }
@@ -80,35 +84,80 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      position: relative;
     }
+
+    /* Ambient animated glow backdrop */
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.16;
+      transition: opacity 0.4s ease;
+    }
+    body::before {
+      width: 420px; height: 420px; top: -120px; right: -80px;
+      background: radial-gradient(circle, var(--accent), transparent 70%);
+      animation: floatGlow 14s ease-in-out infinite alternate;
+    }
+    body::after {
+      width: 380px; height: 380px; bottom: -120px; left: -60px;
+      background: radial-gradient(circle, var(--accent-2), transparent 70%);
+      animation: floatGlow 18s ease-in-out infinite alternate-reverse;
+    }
+    html[data-theme="light"] body::before, html[data-theme="light"] body::after { opacity: 0.09; }
+    html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    @keyframes floatGlow {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-28px, 24px) scale(1.12); }
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes barGrow {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
     .mono { font-family: 'JetBrains Mono', monospace; }
     .hidden { display: none !important; }
+    .animate-view { animation: fadeSlideIn 0.24s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
-    /* ===== APP SHELL (ADAPTIVE VERTICAL / HORIZONTAL / DESKTOP) ===== */
+    /* ===== APP SHELL ===== */
     .app-root {
       display: flex;
       flex: 1;
       min-height: 0;
       width: 100%;
       position: relative;
+      z-index: 1;
     }
 
-    /* Sidebar (Desktop + Landscape Mobile + Forced Sidebar) */
+    /* Glass Sidebar */
     .sidebar {
       width: var(--sidebar-w);
       background: var(--bg-elev);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       flex-shrink: 0;
-      transition: width 0.2s ease;
+      transition: width 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
       z-index: 20;
     }
     .sidebar.collapsed { width: 72px; }
     .sidebar.collapsed .sb-label,
     .sidebar.collapsed .sb-brand-text,
-    .sidebar.collapsed .sb-section-title,
-    .sidebar.collapsed .sb-footer-text { display: none; }
+    .sidebar.collapsed .sb-section-title { display: none; }
     .sidebar.collapsed .sb-item { justify-content: center; padding: 11px 0; }
     .sidebar.collapsed .sb-brand { justify-content: center; padding: 14px 8px; }
 
@@ -116,20 +165,18 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 14px 16px;
+      padding: 12px 16px;
       border-bottom: 1px solid var(--border);
       min-height: var(--topbar-h);
     }
     .sb-brand img {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      border: 1px solid var(--accent);
-      object-fit: cover;
-      flex-shrink: 0;
+      width: 34px; height: 34px; border-radius: 10px;
+      border: 1px solid color-mix(in srgb, var(--accent) 65%, transparent);
+      box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 28%, transparent);
+      object-fit: cover; flex-shrink: 0;
     }
-    .sb-brand-title { font-weight: 800; font-size: 0.96rem; line-height: 1.1; }
-    .sb-brand-sub { font-size: 0.68rem; color: var(--accent); font-family: 'JetBrains Mono', monospace; }
+    .sb-brand-title { font-weight: 800; font-size: 0.95rem; line-height: 1.1; }
+    .sb-brand-sub { font-size: 0.66rem; color: var(--accent); font-family: 'JetBrains Mono', monospace; }
 
     .sb-nav {
       flex: 1;
@@ -140,9 +187,9 @@
       gap: 4px;
     }
     .sb-section-title {
-      font-size: 0.65rem;
+      font-size: 0.63rem;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       color: var(--muted);
       padding: 10px 10px 4px;
       font-family: 'JetBrains Mono', monospace;
@@ -153,45 +200,36 @@
       gap: 10px;
       width: 100%;
       padding: 10px 12px;
-      border-radius: 11px;
+      border-radius: 12px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
       text-align: left;
       text-decoration: none;
-      transition: all 0.15s ease;
+      transition: all 0.16s ease;
     }
-    .sb-item:hover { background: var(--surface-2); color: var(--text); }
+    .sb-item:hover { background: var(--surface-2); color: var(--text); transform: translateX(2px); }
+    .sb-item:active { transform: scale(0.98); }
     .sb-item.active {
-      background: color-mix(in srgb, var(--accent) 14%, transparent);
-      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 18%, transparent), color-mix(in srgb, var(--accent-2) 10%, transparent));
+      border-color: color-mix(in srgb, var(--accent) 48%, transparent);
       color: var(--accent);
+      box-shadow: 0 4px 16px color-mix(in srgb, var(--accent) 12%, transparent);
     }
     .sb-icon { font-size: 1.05rem; width: 22px; text-align: center; flex-shrink: 0; }
-
-    .sb-footer {
-      padding: 10px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .sb-footer { padding: 10px 8px; border-top: 1px solid var(--border); }
 
     /* Main Column */
-    .main-col {
-      flex: 1;
-      min-width: 0;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-    }
+    .main-col { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
 
     .topbar {
       height: var(--topbar-h);
       background: var(--bg-elev);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -201,7 +239,7 @@
       flex-shrink: 0;
     }
     .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .topbar-title { font-size: 0.96rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-title { font-size: 0.94rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
     .icon-btn {
@@ -216,23 +254,26 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       text-decoration: none;
       white-space: nowrap;
+      transition: all 0.15s ease;
     }
     .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .icon-btn:active { transform: scale(0.95); }
+    .icon-btn.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+
     .pill-badge {
       padding: 4px 9px;
       border-radius: 999px;
       background: color-mix(in srgb, var(--accent) 14%, transparent);
-      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 36%, transparent);
       color: var(--accent);
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
       font-family: 'JetBrains Mono', monospace;
     }
 
-    /* Scrollable View Container */
     .view-area {
       flex: 1;
       min-height: 0;
@@ -247,22 +288,19 @@
       flex-direction: column;
     }
 
-    /* Bottom Navigation (Mobile Portrait / Forced Bottom) */
+    /* Glass Bottom Navigation (Mobile Portrait) */
     .bottom-nav {
       display: none;
       height: calc(var(--bottom-h) + env(safe-area-inset-bottom, 0px));
       padding-bottom: env(safe-area-inset-bottom, 0px);
       background: var(--bg-elev);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-top: 1px solid var(--border);
       flex-shrink: 0;
       z-index: 30;
     }
-    .bottom-nav-inner {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      height: var(--bottom-h);
-      width: 100%;
-    }
+    .bottom-nav-inner { display: grid; grid-template-columns: repeat(5, 1fr); height: var(--bottom-h); width: 100%; }
     .bn-item {
       border: none;
       background: transparent;
@@ -272,53 +310,92 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       font-weight: 700;
       cursor: pointer;
+      position: relative;
+      transition: color 0.15s ease, transform 0.15s ease;
     }
+    .bn-item:active { transform: scale(0.92); }
     .bn-item .bn-ico { font-size: 1.18rem; line-height: 1; }
     .bn-item.active { color: var(--accent); }
+    .bn-item.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 28px;
+      height: 3px;
+      border-radius: 0 0 4px 4px;
+      background: var(--accent);
+    }
 
     /* Adaptive Breakpoints */
-    /* Mobile Portrait -> Bottom Bar */
     @media (max-width: 820px) and (orientation: portrait) {
       html[data-layout="auto"] .sidebar { display: none; }
       html[data-layout="auto"] .bottom-nav { display: block; }
       html[data-layout="auto"] #btnToggleSidebar { display: none; }
+      #btnSplitView { display: none; }
     }
-    /* Mobile Landscape -> Compact Left Rail (maximum horizontal space!) */
     @media (max-height: 560px) and (orientation: landscape) {
       html[data-layout="auto"] .sidebar { width: 68px; }
       html[data-layout="auto"] .sb-label,
       html[data-layout="auto"] .sb-brand-text,
-      html[data-layout="auto"] .sb-section-title,
-      html[data-layout="auto"] .sb-footer-text { display: none; }
+      html[data-layout="auto"] .sb-section-title { display: none; }
       html[data-layout="auto"] .sb-item { justify-content: center; padding: 9px 0; }
       html[data-layout="auto"] .sb-brand { justify-content: center; padding: 10px 6px; }
       html[data-layout="auto"] .bottom-nav { display: none; }
       html[data-layout="auto"] .topbar { height: 46px; }
     }
-    /* Forced layouts from Settings */
     html[data-layout="bottom"] .sidebar { display: none !important; }
     html[data-layout="bottom"] .bottom-nav { display: block !important; }
     html[data-layout="bottom"] #btnToggleSidebar { display: none !important; }
     html[data-layout="sidebar"] .sidebar { display: flex !important; }
     html[data-layout="sidebar"] .bottom-nav { display: none !important; }
 
-    /* ===== UI COMPONENTS ===== */
-    .section-wrap { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
-    .grid-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; }
-    .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+    /* ===== CARDS & COMPONENTS ===== */
+    .section-wrap { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .grid-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 12px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+
+    /* Compact horizontal carousel on narrow portrait mobile so Home is super snappy */
+    @media (max-width: 640px) and (orientation: portrait) {
+      #homeConsolesGrid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 10px;
+        padding-bottom: 6px;
+      }
+      #homeConsolesGrid .module-card {
+        min-width: 225px;
+        scroll-snap-align: start;
+        flex-shrink: 0;
+      }
+    }
 
     .card {
       background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: var(--pad);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
-    .kpi-label { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; font-family: 'JetBrains Mono', monospace; }
-    .kpi-val { font-size: 1.55rem; font-weight: 800; color: var(--accent); font-family: 'JetBrains Mono', monospace; margin-top: 4px; }
+    .hero-banner {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, var(--surface-solid)), color-mix(in srgb, var(--accent-2) 8%, var(--surface-solid)));
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--border));
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .kpi-card { position: relative; overflow: hidden; }
+    .kpi-card:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+    .kpi-label { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 1.5rem; font-weight: 800; color: var(--accent); font-family: 'JetBrains Mono', monospace; margin-top: 4px; }
 
     .module-card {
       background: var(--surface);
@@ -330,22 +407,40 @@
       justify-content: space-between;
       gap: 10px;
       cursor: pointer;
-      transition: border-color 0.15s, transform 0.15s;
+      transition: all 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
       text-align: left;
       color: var(--text);
     }
-    .module-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .module-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px color-mix(in srgb, var(--accent) 14%, transparent);
+    }
+    .module-card:active { transform: scale(0.98); }
     .module-head { display: flex; align-items: center; gap: 10px; }
-    .module-head img { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; border: 1px solid var(--border); }
-    .module-title { font-size: 0.92rem; font-weight: 800; }
-    .module-sub { font-size: 0.74rem; color: var(--muted); line-height: 1.35; }
+    .module-head img { width: 42px; height: 42px; border-radius: 11px; object-fit: cover; border: 1px solid var(--border); flex-shrink: 0; }
+    .module-title { font-size: 0.9rem; font-weight: 800; }
+    .module-sub { font-size: 0.74rem; color: var(--muted); line-height: 1.38; }
+
+    /* Bar chart */
+    .bar-row { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 0.74rem; }
+    .bar-track { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transform-origin: left center;
+      animation: barGrow 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
 
     .btn-primary {
       padding: 10px 15px;
-      border-radius: 10px;
+      border-radius: 11px;
       border: none;
-      background: var(--accent);
-      color: var(--accent-fg);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #03060D;
       font-weight: 800;
       font-size: 0.82rem;
       cursor: pointer;
@@ -353,10 +448,13 @@
       align-items: center;
       gap: 6px;
       text-decoration: none;
+      transition: transform 0.15s ease, filter 0.15s ease;
     }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-primary:active { transform: scale(0.96); }
     .btn-outline {
       padding: 9px 14px;
-      border-radius: 10px;
+      border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
@@ -367,11 +465,13 @@
       align-items: center;
       gap: 6px;
       text-decoration: none;
+      transition: all 0.15s ease;
     }
     .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-outline:active { transform: scale(0.96); }
     .btn-crit {
       padding: 9px 14px;
-      border-radius: 10px;
+      border-radius: 11px;
       border: 1px solid rgba(255, 42, 95, 0.45);
       background: rgba(255, 42, 95, 0.14);
       color: var(--crit);
@@ -383,7 +483,7 @@
     .input, select {
       width: 100%;
       padding: 10px 12px;
-      border-radius: 10px;
+      border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
@@ -392,7 +492,7 @@
     }
     .input:focus, select:focus { outline: none; border-color: var(--accent); }
 
-    /* Console Workspace Strip */
+    /* Console Workspace + Split-View */
     .console-bar {
       display: flex;
       align-items: center;
@@ -409,25 +509,28 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      transition: all 0.15s ease;
     }
     .ctab.active {
       background: var(--accent);
       color: var(--accent-fg);
       border-color: var(--accent);
     }
-    .console-frame {
+    .frames-wrap {
       flex: 1;
-      width: 100%;
-      height: 100%;
-      border: none;
-      background: var(--bg);
+      min-height: 0;
+      display: flex;
+      gap: 2px;
+      background: var(--border);
     }
+    .frame-pane { flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--bg); }
+    .console-frame { flex: 1; width: 100%; height: 100%; border: none; background: var(--bg); }
 
-    /* Settings Controls */
+    /* Settings */
     .setting-row {
       display: flex;
       flex-wrap: wrap;
@@ -439,7 +542,7 @@
     }
     .setting-row:last-child { border-bottom: none; }
     .setting-info h4 { font-size: 0.88rem; font-weight: 700; }
-    .setting-info p { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .setting-info p { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
     .seg-group { display: flex; flex-wrap: wrap; gap: 6px; }
     .seg-btn {
       padding: 7px 11px;
@@ -447,9 +550,10 @@
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--muted);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
     .seg-btn.active {
       background: color-mix(in srgb, var(--accent) 18%, transparent);
@@ -462,7 +566,7 @@
       top: 66px;
       right: 16px;
       z-index: 120;
-      background: var(--surface);
+      background: var(--surface-solid);
       border: 1px solid var(--accent);
       color: var(--accent);
       padding: 10px 14px;
@@ -470,24 +574,25 @@
       font-size: 0.78rem;
       font-weight: 700;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      animation: fadeSlideIn 0.2s ease;
     }
   </style>
 </head>
 <body>
   <div class="app-root">
-    <!-- SIDEBAR (Desktop + Mobile Horizontal + Forced Sidebar) -->
+    <!-- SIDEBAR -->
     <aside id="sidebar" class="sidebar" aria-label="Navegação do Aplicativo">
       <div class="sb-brand">
         <img src="/assets/logo-mark.webp" alt="DPCorp" decoding="async" />
         <div class="sb-brand-text">
           <div class="sb-brand-title">DPCorp App</div>
-          <div class="sb-brand-sub">SUPER APP v1.0</div>
+          <div class="sb-brand-sub">SUPER APP v2.0</div>
         </div>
       </div>
 
       <nav class="sb-nav">
         <div class="sb-section-title">Principal</div>
-        <button type="button" class="sb-item active" data-view="home"><span class="sb-icon">🏠</span><span class="sb-label">Início &amp; KPIs</span></button>
+        <button type="button" class="sb-item active" data-view="home"><span class="sb-icon">🏠</span><span class="sb-label">Início &amp; Gráficos</span></button>
         <button type="button" class="sb-item" data-view="consoles"><span class="sb-icon">⚡</span><span class="sb-label">6 Consoles</span></button>
         <button type="button" class="sb-item" data-view="assets"><span class="sb-icon">🧩</span><span class="sb-label">31 Ativos</span></button>
         <button type="button" class="sb-item" data-view="admin"><span class="sb-icon">🛡️</span><span class="sb-label">Admin &amp; Backup</span></button>
@@ -507,7 +612,7 @@
       </div>
     </aside>
 
-    <!-- MAIN WORKSPACE -->
+    <!-- MAIN -->
     <div class="main-col">
       <header class="topbar">
         <div class="topbar-left">
@@ -523,13 +628,13 @@
       </header>
 
       <main id="viewArea" class="view-area">
-        <!-- VIEW 1: INÍCIO / DASHBOARD -->
-        <section id="view-home" class="section-wrap">
-          <div class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <!-- VIEW 1: INÍCIO + GRÁFICOS -->
+        <section id="view-home" class="section-wrap animate-view">
+          <div class="card hero-banner">
             <div>
-              <div class="mono" style="font-size:0.72rem;color:var(--accent);">ECOSSISTEMA GRUPO DP · OFFLINE-FIRST</div>
-              <h1 style="font-size:1.3rem;font-weight:800;margin-top:3px;">Central Unificada DPCorp</h1>
-              <p style="font-size:0.82rem;color:var(--muted);margin-top:4px;">Todos os 31 ativos, os 6 consoles operacionais e ajustes de tela (vertical, horizontal, mobile e desktop) em um único aplicativo.</p>
+              <div id="greetingMeta" class="mono" style="font-size:0.7rem;color:var(--accent);">DPCORP · ECOSSISTEMA OFFLINE-FIRST</div>
+              <h1 id="greetingTitle" style="font-size:1.28rem;font-weight:800;margin-top:3px;">Central Unificada DPCorp</h1>
+              <p style="font-size:0.8rem;color:var(--muted);margin-top:3px;">31 ativos, 6 consoles com tela dividida e controles rápidos para mobile e desktop.</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn-primary" onclick="switchView('consoles')">⚡ Abrir Consoles</button>
@@ -540,15 +645,44 @@
           <div class="grid-kpi" id="homeKpiGrid"></div>
 
           <div>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-              <h2 style="font-size:0.98rem;font-weight:800;">Consoles Operacionais Ativos</h2>
-              <button type="button" class="btn-outline" style="padding:6px 10px;font-size:0.74rem;" onclick="switchView('settings')">Personalizar</button>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <h2 style="font-size:0.95rem;font-weight:800;">Consoles Operacionais</h2>
+              <span class="mono" style="font-size:0.68rem;color:var(--muted);">Deslize ou toque para abrir →</span>
             </div>
             <div class="grid-cards" id="homeConsolesGrid"></div>
           </div>
+
+          <!-- Gráficos SVG Interativos -->
+          <div class="grid-2">
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <h3 style="font-size:0.92rem;font-weight:800;">📊 Ecossistema por Categoria (31 Ativos)</h3>
+                <button type="button" class="btn-outline" style="padding:4px 9px;font-size:0.7rem;" onclick="switchView('assets')">Ver todos</button>
+              </div>
+              <div id="catChartBox" style="font-size:0.78rem;color:var(--muted);">Carregando gráfico…</div>
+            </div>
+
+            <div class="card" style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+              <svg width="112" height="112" viewBox="0 0 120 120" aria-label="Saúde dos Consoles" style="flex-shrink:0;">
+                <circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="12" />
+                <circle id="donutArc" cx="60" cy="60" r="48" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round"
+                  stroke-dasharray="301.6" stroke-dashoffset="0" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset 0.7s ease;" />
+                <text id="donutPct" x="60" y="58" text-anchor="middle" fill="currentColor" font-size="20" font-weight="800" font-family="JetBrains Mono,monospace">100%</text>
+                <text x="60" y="75" text-anchor="middle" fill="#8A99AD" font-size="9" font-family="JetBrains Mono,monospace">PRONTO</text>
+              </svg>
+              <div style="flex:1;min-width:160px;display:flex;flex-direction:column;gap:6px;">
+                <h3 style="font-size:0.92rem;font-weight:800;">Saúde &amp; Modo Local</h3>
+                <p id="healthSummary" style="font-size:0.76rem;color:var(--muted);line-height:1.45;">6/6 consoles operacionais prontos com persistência local, PWA v2 e backup JSON unificado.</p>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;">
+                  <button type="button" class="btn-outline" style="padding:6px 10px;font-size:0.73rem;" onclick="switchView('admin')">⬇ Backup JSON</button>
+                  <button type="button" class="btn-outline" style="padding:6px 10px;font-size:0.73rem;" onclick="openSplitDemo()">◫ Tela Dividida</button>
+                </div>
+              </div>
+            </div>
+          </div>
         </section>
 
-        <!-- VIEW 2: CONSOLES INTEGRADOS -->
+        <!-- VIEW 2: CONSOLES INTEGRADOS + SPLIT-VIEW -->
         <section id="view-consoles" class="hidden" style="display:flex;flex-direction:column;height:100%;">
           <div class="console-bar">
             <button type="button" class="ctab active" data-c="escalaflow">📅 EscalaFlow</button>
@@ -558,14 +692,30 @@
             <button type="button" class="ctab" data-c="cloudcomm">🎙️ CloudComm</button>
             <button type="button" class="ctab" data-c="brewlab">🍺 BrewLab 4.0</button>
             <span style="flex:1;"></span>
+            <select id="selSplitConsole" class="hidden" style="width:auto;padding:5px 8px;font-size:0.74rem;" title="2º Console na Tela Dividida">
+              <option value="fiscal">2º: Fiscal &amp; Margem</option>
+              <option value="brewlab">2º: BrewLab 4.0</option>
+              <option value="omnidesk">2º: OmniDesk</option>
+              <option value="cloudcomm">2º: CloudComm</option>
+              <option value="girosync">2º: GiroSync</option>
+              <option value="escalaflow">2º: EscalaFlow</option>
+            </select>
+            <button id="btnSplitView" type="button" class="icon-btn" title="Abrir 2 consoles lado a lado">◫ Dividir</button>
             <button id="btnReloadConsole" type="button" class="icon-btn" title="Recarregar console">↻</button>
-            <a id="btnOpenConsoleTab" href="/modulos/escalaflow/" target="_blank" rel="noopener noreferrer" class="icon-btn">↗ Nova Aba</a>
+            <a id="btnOpenConsoleTab" href="/modulos/escalaflow/" target="_blank" rel="noopener noreferrer" class="icon-btn">↗</a>
           </div>
-          <iframe id="consoleFrame" class="console-frame" title="Console Operacional DPCorp"></iframe>
+          <div class="frames-wrap">
+            <div class="frame-pane">
+              <iframe id="consoleFrame" class="console-frame" title="Console Operacional Principal"></iframe>
+            </div>
+            <div id="splitPane" class="frame-pane hidden">
+              <iframe id="consoleFrame2" class="console-frame" title="Segundo Console (Tela Dividida)"></iframe>
+            </div>
+          </div>
         </section>
 
         <!-- VIEW 3: CATÁLOGO 31 ATIVOS -->
-        <section id="view-assets" class="section-wrap hidden">
+        <section id="view-assets" class="section-wrap hidden animate-view">
           <div class="card" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
             <input id="assetSearch" class="input" style="max-width:340px;" placeholder="Buscar entre os 31 ativos (nome, pacote, categoria)…" />
             <div id="assetCats" class="seg-group"></div>
@@ -574,7 +724,7 @@
         </section>
 
         <!-- VIEW 4: ADMIN & BACKUP -->
-        <section id="view-admin" class="section-wrap hidden">
+        <section id="view-admin" class="section-wrap hidden animate-view">
           <div class="grid-2">
             <div class="card" style="display:flex;flex-direction:column;gap:12px;">
               <h2 style="font-size:1rem;font-weight:800;">Backup &amp; Restauração Geral (.json)</h2>
@@ -587,8 +737,8 @@
                 </label>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:6px;">
-                <a href="/admin/" class="btn-outline">🛡️ Abrir Admin SOC Completo</a>
-                <a href="/status" class="btn-outline">📡 Status do Ecossistema</a>
+                <a href="/admin/" class="btn-outline">🛡️ Admin SOC Completo</a>
+                <a href="/status" class="btn-outline">📡 Status</a>
               </div>
             </div>
 
@@ -599,12 +749,12 @@
           </div>
         </section>
 
-        <!-- VIEW 5: CONFIGURAÇÕES DO APLICATIVO -->
-        <section id="view-settings" class="section-wrap hidden">
+        <!-- VIEW 5: CONFIGURAÇÕES -->
+        <section id="view-settings" class="section-wrap hidden animate-view">
           <div class="card">
-            <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:4px;">🎨 Aparência &amp; Leitura</h2>
+            <h2 style="font-size:1.02rem;font-weight:800;margin-bottom:4px;">🎨 Aparência, Animações &amp; Leitura</h2>
             <div class="setting-row">
-              <div class="setting-info"><h4>Tema Visual</h4><p>Escolha o contraste ideal para dia, noite ou operação industrial.</p></div>
+              <div class="setting-info"><h4>Tema Visual</h4><p>Contraste ideal para dia, noite ou operação industrial.</p></div>
               <div class="seg-group" data-setting="theme">
                 <button type="button" class="seg-btn" data-val="dark">Obsidian Escuro</button>
                 <button type="button" class="seg-btn" data-val="light">Claro</button>
@@ -612,12 +762,19 @@
               </div>
             </div>
             <div class="setting-row">
-              <div class="setting-info"><h4>Cor de Destaque</h4><p>Personaliza botões, abas ativas e indicadores do aplicativo.</p></div>
+              <div class="setting-info"><h4>Cor de Destaque</h4><p>Personaliza botões, gráficos e abas ativas.</p></div>
               <div class="seg-group" data-setting="accent">
                 <button type="button" class="seg-btn" data-val="cyan">Ciano</button>
                 <button type="button" class="seg-btn" data-val="emerald">Verde</button>
                 <button type="button" class="seg-btn" data-val="amber">Âmbar</button>
                 <button type="button" class="seg-btn" data-val="violet">Violeta</button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info"><h4>Animações da Interface</h4><p>Suaves com transições modernas ou Reduzidas para economia máxima.</p></div>
+              <div class="seg-group" data-setting="motion">
+                <button type="button" class="seg-btn" data-val="full">Suaves</button>
+                <button type="button" class="seg-btn" data-val="reduced">Reduzidas</button>
               </div>
             </div>
             <div class="setting-row">
@@ -629,7 +786,7 @@
               </div>
             </div>
             <div class="setting-row">
-              <div class="setting-info"><h4>Densidade da Tela</h4><p>Compacta exibe mais dados simultâneos (ideal na horizontal).</p></div>
+              <div class="setting-info"><h4>Densidade da Tela</h4><p>Compacta exibe mais dados simultâneos.</p></div>
               <div class="seg-group" data-setting="density">
                 <button type="button" class="seg-btn" data-val="comfortable">Confortável</button>
                 <button type="button" class="seg-btn" data-val="compact">Compacta</button>
@@ -638,9 +795,9 @@
           </div>
 
           <div class="card">
-            <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:4px;">📱 Orientação, Layout &amp; Inicialização</h2>
+            <h2 style="font-size:1.02rem;font-weight:800;margin-bottom:4px;">📱 Orientação, Layout &amp; Inicialização</h2>
             <div class="setting-row">
-              <div class="setting-info"><h4>Modo de Navegação (Vertical / Horizontal / Desktop)</h4><p>Automático usa barra inferior no celular em pé e barra lateral na horizontal e no PC.</p></div>
+              <div class="setting-info"><h4>Modo de Navegação</h4><p>Automático usa barra inferior em pé e barra lateral deitado/PC.</p></div>
               <div class="seg-group" data-setting="layout">
                 <button type="button" class="seg-btn" data-val="auto">Automático</button>
                 <button type="button" class="seg-btn" data-val="sidebar">Sempre Lateral</button>
@@ -648,16 +805,16 @@
               </div>
             </div>
             <div class="setting-row">
-              <div class="setting-info"><h4>Tela Inicial ao Abrir o App</h4><p>Escolha qual aba abre primeiro ao iniciar o aplicativo.</p></div>
+              <div class="setting-info"><h4>Tela Inicial ao Abrir o App</h4><p>Escolha qual aba abre primeiro.</p></div>
               <select id="selStartView" style="max-width:220px;">
-                <option value="home">Início &amp; KPIs</option>
+                <option value="home">Início &amp; Gráficos</option>
                 <option value="consoles">6 Consoles Operacionais</option>
                 <option value="assets">Catálogo 31 Ativos</option>
                 <option value="admin">Admin &amp; Backup</option>
               </select>
             </div>
             <div class="setting-row">
-              <div class="setting-info"><h4>Console Padrão na Aba Consoles</h4><p>Define qual módulo carrega primeiro ao abrir a aba Consoles.</p></div>
+              <div class="setting-info"><h4>Console Padrão</h4><p>Define qual módulo carrega primeiro na aba Consoles.</p></div>
               <select id="selDefaultConsole" style="max-width:220px;">
                 <option value="escalaflow">EscalaFlow 5x2</option>
                 <option value="girosync">GiroSync Global</option>
@@ -668,18 +825,15 @@
               </select>
             </div>
             <div class="setting-row">
-              <div class="setting-info"><h4>Consoles Visíveis no Início</h4><p>Ative ou oculte os cartões de acesso rápido na tela inicial.</p></div>
-              <div id="favConsolesBox" style="display:flex;flex-wrap:wrap;gap:10px;font-size:0.8rem;"></div>
+              <div class="setting-info"><h4>Consoles Visíveis no Início</h4><p>Escolha quais atalhos ficam na tela inicial.</p></div>
+              <div id="favConsolesBox" style="display:flex;flex-wrap:wrap;gap:8px;font-size:0.78rem;"></div>
             </div>
           </div>
 
           <div class="card">
-            <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:4px;">🔐 Segurança (PIN Local) &amp; Manutenção</h2>
+            <h2 style="font-size:1.02rem;font-weight:800;margin-bottom:4px;">🔐 Segurança (PIN Local) &amp; Manutenção</h2>
             <div class="setting-row">
-              <div class="setting-info">
-                <h4>Trava Opcional por PIN Local (SHA-256)</h4>
-                <p id="appPinStatus">Verificando status…</p>
-              </div>
+              <div class="setting-info"><h4>Trava Opcional por PIN Local (SHA-256)</h4><p id="appPinStatus">Verificando status…</p></div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                 <input id="appPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="PIN (4–8 dígitos)" class="input mono" style="width:155px;" />
                 <button id="btnAppSavePin" type="button" class="btn-primary">Salvar PIN</button>
@@ -687,7 +841,7 @@
               </div>
             </div>
             <div class="setting-row">
-              <div class="setting-info"><h4>Cache Offline (PWA) &amp; Reset de Ajustes</h4><p>Atualiza o cache do aplicativo ou restaura apenas as preferências visuais padrão (sem apagar seus dados dos consoles).</p></div>
+              <div class="setting-info"><h4>Cache Offline (PWA) &amp; Reset</h4><p>Atualiza o cache ou restaura apenas preferências visuais.</p></div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button id="btnClearPwaCache" type="button" class="btn-outline">🧹 Atualizar Cache PWA</button>
                 <button id="btnResetSettings" type="button" class="btn-crit">↺ Restaurar Padrões</button>
@@ -697,7 +851,7 @@
         </section>
       </main>
 
-      <!-- BOTTOM NAVIGATION (Mobile Portrait / Forced Bottom) -->
+      <!-- BOTTOM NAV -->
       <nav class="bottom-nav" aria-label="Navegação inferior">
         <div class="bottom-nav-inner">
           <button type="button" class="bn-item active" data-view="home"><span class="bn-ico">🏠</span><span>Início</span></button>
@@ -714,36 +868,24 @@
   <script>
     const SETTINGS_KEY = 'dpcorp_app_settings_v1';
     const ALL_BACKUP_KEYS = [
-      'dpcorp_app_settings_v1',
-      'dpcorp_local_audit_logs',
-      'dpcorp_fiscal_nfe_local',
-      'dpcorp_fiscal_sku_local',
-      'dpcorp_omnidesk_tickets_v1',
-      'dpcorp_contato_local',
-      'escalaflow_5x2_v3',
-      'girosync_global_v2_prod',
-      'dpcorp_cloudcomm_local',
-      'dpcorp_brewlab_local'
+      'dpcorp_app_settings_v1', 'dpcorp_local_audit_logs', 'dpcorp_fiscal_nfe_local',
+      'dpcorp_fiscal_sku_local', 'dpcorp_omnidesk_tickets_v1', 'dpcorp_contato_local',
+      'escalaflow_5x2_v3', 'girosync_global_v2_prod', 'dpcorp_cloudcomm_local', 'dpcorp_brewlab_local'
     ];
 
     const CONSOLES = [
-      { id: 'escalaflow', name: 'EscalaFlow 5x2', desc: 'Escalas comerciais EC 141/26, trocas, CSV e impressão A4.', url: '/modulos/escalaflow/', logo: '/assets/logos/escalaflow.webp' },
-      { id: 'girosync', name: 'GiroSync Global', desc: 'Inventário rotativo/geral, auditoria de divergência e CSV/JSON.', url: '/modulos/girosync/', logo: '/assets/logos/girosync.webp' },
-      { id: 'fiscal', name: 'Fiscal & Margem', desc: 'Leitor de XML NF-e, cadastro de SKUs e margem líquida real.', url: '/modulos/fiscal-margem/', logo: '/assets/logos/fiscal-margem.webp' },
-      { id: 'omnidesk', name: 'OmniDesk AI', desc: 'Atendimento multi-fila e anonimização LGPD de PII.', url: '/modulos/omnidesk/', logo: '/assets/logos/dp-omnidesk-ia.webp' },
-      { id: 'cloudcomm', name: 'CloudComm ZTV', desc: 'Ramais multi-tenant, PTT, Spectrum 60fps e cofre SHA-256.', url: '/modulos/cloudcomm/', logo: '/assets/logos/dp-cloudcomm.webp' },
-      { id: 'brewlab', name: 'Look BrewLab 4.0', desc: 'Lotes de brassagem, calculadora OG/FG/ABV, APPCC e SHA-256.', url: '/modulos/brewlab/', logo: '/assets/logos/look-brewlab.webp' }
+      { id: 'escalaflow', name: 'EscalaFlow 5x2', desc: 'Escalas EC 141/26, trocas e impressão A4.', url: '/modulos/escalaflow/', logo: '/assets/logos/escalaflow.webp' },
+      { id: 'girosync', name: 'GiroSync Global', desc: 'Inventário rotativo/geral e divergências.', url: '/modulos/girosync/', logo: '/assets/logos/girosync.webp' },
+      { id: 'fiscal', name: 'Fiscal & Margem', desc: 'Leitor XML NF-e, SKUs e margem líquida.', url: '/modulos/fiscal-margem/', logo: '/assets/logos/fiscal-margem.webp' },
+      { id: 'omnidesk', name: 'OmniDesk AI', desc: 'Atendimento multi-fila e redator LGPD.', url: '/modulos/omnidesk/', logo: '/assets/logos/dp-omnidesk-ia.webp' },
+      { id: 'cloudcomm', name: 'CloudComm ZTV', desc: 'Ramais multi-tenant, PTT e cofre SHA-256.', url: '/modulos/cloudcomm/', logo: '/assets/logos/dp-cloudcomm.webp' },
+      { id: 'brewlab', name: 'Look BrewLab 4.0', desc: 'Lotes, ABV/OG/FG, APPCC e SHA-256.', url: '/modulos/brewlab/', logo: '/assets/logos/look-brewlab.webp' }
     ];
 
     const DEFAULT_SETTINGS = {
-      theme: 'dark',
-      accent: 'cyan',
-      fontSize: '16',
-      density: 'comfortable',
-      layout: 'auto',
-      startView: 'home',
-      defaultConsole: 'escalaflow',
-      visibleConsoles: CONSOLES.map(c => c.id)
+      theme: 'dark', accent: 'cyan', motion: 'full', fontSize: '16',
+      density: 'comfortable', layout: 'auto', startView: 'home',
+      defaultConsole: 'escalaflow', visibleConsoles: CONSOLES.map(c => c.id)
     };
 
     function readJson(k, fb) {
@@ -753,6 +895,7 @@
     let settings = Object.assign({}, DEFAULT_SETTINGS, readJson(SETTINGS_KEY, {}));
     let currentView = settings.startView || 'home';
     let currentConsole = settings.defaultConsole || 'escalaflow';
+    let splitActive = false;
     let consoleLoaded = false;
     let registryAssets = [];
     let activeCat = 'TODOS';
@@ -762,7 +905,7 @@
       el.className = 'toast mono';
       el.textContent = msg;
       document.body.appendChild(el);
-      setTimeout(() => el.remove(), 2500);
+      setTimeout(() => el.remove(), 2400);
     }
 
     function saveSettings() {
@@ -774,6 +917,7 @@
       const html = document.documentElement;
       html.setAttribute('data-theme', settings.theme);
       html.setAttribute('data-accent', settings.accent);
+      html.setAttribute('data-motion', settings.motion || 'full');
       html.setAttribute('data-density', settings.density);
       html.setAttribute('data-layout', settings.layout);
       html.style.setProperty('--font-size', `${settings.fontSize}px`);
@@ -788,6 +932,12 @@
       document.getElementById('selDefaultConsole').value = settings.defaultConsole;
       renderHomeConsoles();
       updatePinStatus();
+    }
+
+    function updateGreeting() {
+      const h = new Date().getHours();
+      const greet = h < 12 ? 'Bom dia' : (h < 18 ? 'Boa tarde' : 'Boa noite');
+      document.getElementById('greetingTitle').textContent = `${greet} · Central DPCorp`;
     }
 
     function updateOrientBadge() {
@@ -812,16 +962,22 @@
       currentView = view;
       ['home', 'consoles', 'assets', 'admin', 'settings'].forEach(v => {
         const el = document.getElementById(`view-${v}`);
-        if (el) el.classList.toggle('hidden', v !== view);
+        if (el) {
+          el.classList.toggle('hidden', v !== view);
+          if (v === view && v !== 'consoles') {
+            el.classList.remove('animate-view');
+            void el.offsetWidth;
+            el.classList.add('animate-view');
+          }
+        }
       });
       document.getElementById('viewArea').classList.toggle('console-mode', view === 'consoles');
       document.getElementById('topbarTitle').textContent = VIEW_TITLES[view] || 'DPCorp App';
-
       document.querySelectorAll('.sb-item[data-view], .bn-item[data-view]').forEach(b => {
         b.classList.toggle('active', b.dataset.view === view);
       });
 
-      if (view === 'home') renderHomeKpis();
+      if (view === 'home') { renderHomeKpis(); if (!registryAssets.length) fetchRegistry(); }
       if (view === 'consoles' && !consoleLoaded) loadConsole(currentConsole);
       if (view === 'assets' && !registryAssets.length) fetchRegistry();
       if (view === 'admin') renderStorageStats();
@@ -838,6 +994,27 @@
       document.querySelectorAll('.ctab').forEach(b => b.classList.toggle('active', b.dataset.c === c.id));
     }
 
+    function toggleSplitView(forceState) {
+      splitActive = typeof forceState === 'boolean' ? forceState : !splitActive;
+      const pane = document.getElementById('splitPane');
+      const sel = document.getElementById('selSplitConsole');
+      const btn = document.getElementById('btnSplitView');
+      pane.classList.toggle('hidden', !splitActive);
+      sel.classList.toggle('hidden', !splitActive);
+      btn.classList.toggle('active', splitActive);
+      if (splitActive) {
+        const c2 = CONSOLES.find(x => x.id === sel.value) || CONSOLES[2];
+        document.getElementById('consoleFrame2').src = c2.url;
+        toast('Modo Tela Dividida ativado!');
+      }
+    }
+
+    window.openSplitDemo = function () {
+      switchView('consoles');
+      if (!consoleLoaded) loadConsole(currentConsole);
+      toggleSplitView(true);
+    };
+
     function renderHomeKpis() {
       const nfes = readJson('dpcorp_fiscal_nfe_local', []).length;
       const skus = readJson('dpcorp_fiscal_sku_local', []).length;
@@ -850,15 +1027,15 @@
       const empCount = esc && Array.isArray(esc.employees) ? esc.employees.length : 0;
 
       const items = [
-        { l: 'ATIVOS NO PORTAL', v: '31' },
-        { l: 'CONSOLES LOCAIS', v: '6' },
-        { l: 'NF-E / SKUS', v: `${nfes} / ${skus}` },
-        { l: 'TICKETS OMNIDESK', v: String(tickets) },
-        { l: 'LOTES BREWLAB', v: String(brew) },
-        { l: 'RAMAIS / EQUIPE', v: `${ccCount} / ${empCount}` }
+        { l: 'ATIVOS', v: '31' },
+        { l: 'CONSOLES', v: '6' },
+        { l: 'NF-E / SKUS', v: `${nfes}/${skus}` },
+        { l: 'TICKETS', v: String(tickets) },
+        { l: 'BREWLAB', v: String(brew) },
+        { l: 'RAMAIS/EQUIPE', v: `${ccCount}/${empCount}` }
       ];
       document.getElementById('homeKpiGrid').innerHTML = items.map(i => `
-        <div class="card"><div class="kpi-label">${i.l}</div><div class="kpi-val">${i.v}</div></div>
+        <div class="card kpi-card"><div class="kpi-label">${i.l}</div><div class="kpi-val">${i.v}</div></div>
       `).join('');
     }
 
@@ -866,7 +1043,7 @@
       const visible = CONSOLES.filter(c => settings.visibleConsoles.includes(c.id));
       const box = document.getElementById('homeConsolesGrid');
       if (!visible.length) {
-        box.innerHTML = '<div class="card mono" style="font-size:0.8rem;color:var(--muted);">Nenhum console marcado como visível. Ative em Configurações.</div>';
+        box.innerHTML = '<div class="card mono" style="font-size:0.8rem;color:var(--muted);">Nenhum console visível. Ative em Ajustes.</div>';
         return;
       }
       box.innerHTML = visible.map(c => `
@@ -875,7 +1052,7 @@
             <img src="${c.logo}" alt="${c.name}" decoding="async" />
             <div>
               <div class="module-title">${c.name}</div>
-              <div class="mono" style="font-size:0.68rem;color:var(--accent);">OFFLINE-FIRST</div>
+              <div class="mono" style="font-size:0.65rem;color:var(--accent);">● LOCAL ATIVO</div>
             </div>
           </div>
           <div class="module-sub">${c.desc}</div>
@@ -883,9 +1060,26 @@
       `).join('');
     }
 
+    function renderCategoryChart() {
+      const box = document.getElementById('catChartBox');
+      if (!registryAssets.length) return;
+      const counts = {};
+      registryAssets.forEach(a => {
+        const c = a.category || 'Outros';
+        counts[c] = (counts[c] || 0) + 1;
+      });
+      const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+      const max = sorted[0] ? sorted[0][1] : 1;
+      box.innerHTML = sorted.map(([cat, n]) => `
+        <div class="bar-row">
+          <div class="bar-meta"><span>${cat}</span><strong class="mono" style="color:var(--accent);">${n}</strong></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.round((n / max) * 100)}%;"></div></div>
+        </div>
+      `).join('');
+    }
+
     function renderFavCheckboxes() {
-      const box = document.getElementById('favConsolesBox');
-      box.innerHTML = CONSOLES.map(c => `
+      document.getElementById('favConsolesBox').innerHTML = CONSOLES.map(c => `
         <label style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);cursor:pointer;">
           <input type="checkbox" data-fav-console="${c.id}" ${settings.visibleConsoles.includes(c.id) ? 'checked' : ''} />
           <span>${c.name}</span>
@@ -902,9 +1096,10 @@
         document.getElementById('assetCats').innerHTML = cats.map(c => `
           <button type="button" class="seg-btn ${c === activeCat ? 'active' : ''}" data-cat="${c}">${c}</button>
         `).join('');
+        renderCategoryChart();
         renderAssets();
       } catch (_) {
-        document.getElementById('assetsGrid').innerHTML = '<div class="card">Não foi possível carregar o catálogo offline ainda.</div>';
+        document.getElementById('catChartBox').textContent = 'Gráfico disponível após primeira sincronização.';
       }
     }
 
@@ -924,7 +1119,7 @@
               <img src="${logo}" alt="${a.name || ''}" decoding="async" loading="lazy" />
               <div>
                 <div class="module-title">${a.name || a.id}</div>
-                <div class="mono" style="font-size:0.68rem;color:var(--accent);">${a.category || 'DPCorp'} · ${a.version || ''}</div>
+                <div class="mono" style="font-size:0.66rem;color:var(--accent);">${a.category || 'DPCorp'} · ${a.version || ''}</div>
               </div>
             </div>
             <div class="module-sub">${a.summary || a.tagline || ''}</div>
@@ -955,15 +1150,8 @@
     }
 
     // Event Wiring
-    document.querySelectorAll('.sb-item[data-view], .bn-item[data-view]').forEach(b => {
-      b.addEventListener('click', () => switchView(b.dataset.view));
-    });
-    document.querySelectorAll('.sb-item[data-open-console]').forEach(b => {
-      b.addEventListener('click', () => {
-        loadConsole(b.dataset.openConsole);
-        switchView('consoles');
-      });
-    });
+    document.querySelectorAll('.sb-item[data-view], .bn-item[data-view]').forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
+    document.querySelectorAll('.sb-item[data-open-console]').forEach(b => b.addEventListener('click', () => { loadConsole(b.dataset.openConsole); switchView('consoles'); }));
     document.getElementById('homeConsolesGrid').addEventListener('click', e => {
       const btn = e.target.closest('button[data-launch-console]');
       if (!btn) return;
@@ -972,19 +1160,18 @@
     });
     document.querySelectorAll('.ctab').forEach(b => b.addEventListener('click', () => loadConsole(b.dataset.c)));
     document.getElementById('btnReloadConsole').addEventListener('click', () => loadConsole(currentConsole));
-
-    document.getElementById('btnToggleSidebar').addEventListener('click', () => {
-      document.getElementById('sidebar').classList.toggle('collapsed');
+    document.getElementById('btnSplitView').addEventListener('click', () => toggleSplitView());
+    document.getElementById('selSplitConsole').addEventListener('change', e => {
+      const c2 = CONSOLES.find(x => x.id === e.target.value);
+      if (c2) document.getElementById('consoleFrame2').src = c2.url;
     });
 
+    document.getElementById('btnToggleSidebar').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('collapsed'));
     document.getElementById('btnFullscreen').addEventListener('click', () => {
       if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
       else document.exitFullscreen().catch(() => {});
     });
-
-    document.getElementById('btnQuickLock').addEventListener('click', () => {
-      if (window.DPCorpPinLock) window.DPCorpPinLock.lockNow();
-    });
+    document.getElementById('btnQuickLock').addEventListener('click', () => { if (window.DPCorpPinLock) window.DPCorpPinLock.lockNow(); });
 
     document.getElementById('assetSearch').addEventListener('input', renderAssets);
     document.getElementById('assetCats').addEventListener('click', e => {
@@ -995,7 +1182,6 @@
       renderAssets();
     });
 
-    // Settings handlers
     document.querySelectorAll('.seg-group[data-setting]').forEach(group => {
       group.addEventListener('click', e => {
         const btn = e.target.closest('.seg-btn');
@@ -1005,16 +1191,8 @@
         toast('Configuração salva!');
       });
     });
-    document.getElementById('selStartView').addEventListener('change', e => {
-      settings.startView = e.target.value;
-      saveSettings();
-      toast('Tela inicial atualizada!');
-    });
-    document.getElementById('selDefaultConsole').addEventListener('change', e => {
-      settings.defaultConsole = e.target.value;
-      saveSettings();
-      toast('Console padrão atualizado!');
-    });
+    document.getElementById('selStartView').addEventListener('change', e => { settings.startView = e.target.value; saveSettings(); toast('Tela inicial salva!'); });
+    document.getElementById('selDefaultConsole').addEventListener('change', e => { settings.defaultConsole = e.target.value; saveSettings(); toast('Console padrão salvo!'); });
     document.getElementById('favConsolesBox').addEventListener('change', e => {
       const cb = e.target.closest('input[data-fav-console]');
       if (!cb) return;
@@ -1025,26 +1203,22 @@
     });
 
     document.getElementById('btnAppSavePin').addEventListener('click', async () => {
-      const val = document.getElementById('appPinInput').value.trim();
       try {
-        await window.DPCorpPinLock.setPin(val);
+        await window.DPCorpPinLock.setPin(document.getElementById('appPinInput').value.trim());
         document.getElementById('appPinInput').value = '';
         updatePinStatus();
         toast('PIN local (SHA-256) ativado!');
-      } catch (err) {
-        toast(err.message || 'Use de 4 a 8 dígitos.');
-      }
+      } catch (err) { toast(err.message || 'Use de 4 a 8 dígitos.'); }
     });
     document.getElementById('btnAppClearPin').addEventListener('click', () => {
-      if (!window.DPCorpPinLock.hasPin()) return;
-      if (!confirm('Desativar o PIN local?')) return;
+      if (!window.DPCorpPinLock.hasPin() || !confirm('Desativar o PIN local?')) return;
       window.DPCorpPinLock.clearPin();
       updatePinStatus();
       toast('PIN desativado.');
     });
 
     document.getElementById('btnExportAll').addEventListener('click', () => {
-      const snapshot = { exportedAt: new Date().toISOString(), app: 'Super App DPCorp', data: {} };
+      const snapshot = { exportedAt: new Date().toISOString(), app: 'Super App DPCorp v2.0', data: {} };
       ALL_BACKUP_KEYS.forEach(k => { snapshot.data[k] = readJson(k, null); });
       const blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
@@ -1064,40 +1238,31 @@
           const data = parsed && parsed.data ? parsed.data : parsed;
           let count = 0;
           ALL_BACKUP_KEYS.forEach(k => {
-            if (data[k] !== undefined && data[k] !== null) {
-              localStorage.setItem(k, JSON.stringify(data[k]));
-              count++;
-            }
+            if (data[k] !== undefined && data[k] !== null) { localStorage.setItem(k, JSON.stringify(data[k])); count++; }
           });
-          toast(`${count} bloco(s) restaurados! Recarregando…`);
-          setTimeout(() => location.reload(), 650);
-        } catch (_) {
-          toast('Arquivo JSON inválido.');
-        }
+          toast(`${count} bloco(s) restaurados!`);
+          setTimeout(() => location.reload(), 600);
+        } catch (_) { toast('Arquivo JSON inválido.'); }
       };
       reader.readAsText(file);
     });
 
     document.getElementById('btnClearPwaCache').addEventListener('click', async () => {
       try {
-        if ('caches' in window) {
-          const keys = await caches.keys();
-          await Promise.all(keys.map(k => caches.delete(k)));
-        }
-        toast('Cache atualizado! Recarregando…');
-        setTimeout(() => location.reload(), 600);
+        if ('caches' in window) { const keys = await caches.keys(); await Promise.all(keys.map(k => caches.delete(k))); }
+        toast('Cache PWA atualizado!');
+        setTimeout(() => location.reload(), 550);
       } catch (_) {}
     });
 
     document.getElementById('btnResetSettings').addEventListener('click', () => {
-      if (!confirm('Restaurar configurações visuais padrão do Super App?')) return;
+      if (!confirm('Restaurar configurações visuais padrão?')) return;
       settings = Object.assign({}, DEFAULT_SETTINGS, { visibleConsoles: CONSOLES.map(c => c.id) });
       saveSettings();
       renderFavCheckboxes();
       toast('Configurações restauradas!');
     });
 
-    // PWA Install & SW
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {}));
     }
@@ -1118,7 +1283,7 @@
     window.addEventListener('resize', updateOrientBadge);
     window.addEventListener('orientationchange', updateOrientBadge);
 
-    // Boot
+    updateGreeting();
     renderFavCheckboxes();
     applySettings();
     updateOrientBadge();
