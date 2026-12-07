@@ -3,6 +3,16 @@
  "items": [
   {
    "badge": "NOVO",
+   "cover": "/assets/dp-comercio.webp",
+   "date": "2026-12-07",
+   "route": "/projetos/dp-comercio",
+   "summary": "Gestão comercial e PDV offline para lojas: vender no balcão, controlar estoque, fiado, orçamentos, contas e relatórios — em reais, sem conta e sem Firebase.",
+   "title": "DPComércio",
+   "type": "app",
+   "version": "v1.0.0"
+  },
+  {
+   "badge": "NOVO",
    "cover": "/assets/dp2048.webp",
    "date": "2026-12-07",
    "route": "/projetos/dp2048",

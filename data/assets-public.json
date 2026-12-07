@@ -863,12 +863,33 @@
    "summary": "Central de arquivos e partilha com busca aproximada, notas por arquivo e partilha de texto — tudo local, sem conta.",
    "version": "v1.0.3",
    "visibility": "public"
+  },
+  {
+   "apk_file": "DPComercio-v1.0.0-SemAuth.apk",
+   "apk_min_sdk": 24,
+   "apk_note": "APK DPComércio v1.0.0 (reimplementação DPCorp informada pelo modelo do Shop Management Pro, MIT; PDV, estoque, fiado, orçamentos, financeiro e relatórios offline; sem leitor de câmera e sem NF-e).",
+   "apk_size_mb": 2.21,
+   "apk_target_sdk": 34,
+   "apk_version": "v1.0.0",
+   "brand": "DPCorp",
+   "cat_key": "operacoes",
+   "category": "Comercial · Gestão & PDV",
+   "cover": "/assets/dp-comercio.webp",
+   "id": "48",
+   "logo": "/assets/logos/dp-comercio.webp",
+   "name": "DPComércio",
+   "package": "br.com.dpcorp.dpcomercio",
+   "route": "/projetos/dp-comercio",
+   "slug": "dp-comercio",
+   "summary": "Gestão comercial e PDV offline para lojas: vender no balcão, controlar estoque, fiado, orçamentos, contas e relatórios — em reais, sem conta e sem Firebase.",
+   "version": "v1.0.0",
+   "visibility": "public"
   }
  ],
  "canonical_origin": "https://danilobeer.github.io/",
- "generated_at": "2026-12-07T18:17:55Z",
- "public_assets": 45,
+ "generated_at": "2026-12-07T19:36:35Z",
+ "public_assets": 46,
  "schema_version": "6.5-public",
- "total_assets": 45,
+ "total_assets": 46,
  "vault_only_assets": 2
 }

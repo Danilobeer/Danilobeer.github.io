@@ -176,6 +176,14 @@
    "route": "/projetos/dpdesliza",
    "title": "DPDesliza",
    "version": "v1.0.0"
+  },
+  {
+   "changes": "Gestão comercial e PDV offline: carrinho com desconto e troco, PIX, cartão e fiado, produtos com margem, clientes com saldo devedor, orçamentos com validade, financeiro com fluxo de caixa e DRE, relatórios e fornecedores.",
+   "date": "2026-12-07",
+   "kind": "novo",
+   "route": "/projetos/dp-comercio",
+   "title": "DPComércio",
+   "version": "v1.0.0"
   }
  ]
 }

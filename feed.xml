@@ -368,5 +368,11 @@
     <guid>https://danilobeer.github.io/projetos/nosso-portal-app</guid>
     <description>Aplicativo Android oficial de acesso rápido ao Portal DPCorp.</description>
   </item>
+  <item>
+    <title>DPComércio (v1.0.0)</title>
+    <link>https://danilobeer.github.io/projetos/dp-comercio</link>
+    <guid>https://danilobeer.github.io/projetos/dp-comercio</guid>
+    <description>Gestão comercial e PDV offline para lojas: venda no balcão, estoque, fiado, orçamentos, contas e relatórios.</description>
+  </item>
 </channel>
 </rss>

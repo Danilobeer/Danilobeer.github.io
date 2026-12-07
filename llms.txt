@@ -57,3 +57,4 @@
 - **#45 DPMemória** (Android · Jogos & Memória · `v1.0.0`): `https://danilobeer.github.io/projetos/dpmemoria`
 - **#46 DPDesliza** (Android · Jogos & Lógica · `v1.0.0`): `https://danilobeer.github.io/projetos/dpdesliza`
 - **#47 Dpify** (Android · Produtividade · Arquivos · `v1.0.3`): `https://danilobeer.github.io/projetos/dpify`
+- **#48 DPComércio** (Comercial · Gestão & PDV · `v1.0.0`): `https://danilobeer.github.io/projetos/dp-comercio`
