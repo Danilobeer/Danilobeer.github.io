@@ -236,6 +236,9 @@ window.DPCORP_TOTAL_ASSETS = 31;
 
       <a href="/solucoes" data-i18n="nav.solutions">Soluções</a>
 
+      <a href="/novidades">Novidades</a>
+      <a href="/atualizacoes">Atualizações</a>
+
       <div class="dp-dd">
         <button type="button" class="dp-dd-trigger" aria-expanded="false">
           <span data-i18n="nav.engineering">Engenharia</span><span class="dp-dd-caret">▾</span>
@@ -253,7 +256,8 @@ window.DPCORP_TOTAL_ASSETS = 31;
         </button>
         <div class="dp-dd-panel dp-dd-sm" role="menu">
           <a href="/sobre">Sobre a DPCorp</a>
-          <a href="/#novidades">Novidades &amp; Changelog</a>
+          <a href="/novidades">Novidades</a>
+          <a href="/atualizacoes">Atualizações</a>
           <a href="/contato">Contato Institucional</a>
           <a href="/privacidade">Política de Privacidade</a>
           <a href="/termos">Termos de Uso</a>
@@ -369,7 +373,8 @@ window.DPCORP_TOTAL_ASSETS = 31;
 
       <a href="/solucoes" class="mob-link" data-i18n="nav.solutions">Soluções &amp; Simuladores</a>
       <a href="/sobre" class="mob-link" data-i18n="nav.about">Sobre</a>
-      <a href="/#novidades" class="mob-link">Novidades</a>
+      <a href="/novidades" class="mob-link">Novidades</a>
+      <a href="/atualizacoes" class="mob-link">Atualizações</a>
       <a href="/engenharia" class="mob-link" data-i18n="nav.engineering">Engenharia</a>
       <a href="/status" class="mob-link" data-i18n="nav.status">Status</a>
       <a href="/contato" class="mob-link" data-i18n="nav.contact">Contato</a>

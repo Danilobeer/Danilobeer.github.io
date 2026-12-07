@@ -5,7 +5,15 @@
     <link>https://danilobeer.github.io/</link>
     <description>Lançamentos, engenharia de software Zero-Trust, IA, ciência aberta (RBCTC) e inovação do Grupo DP.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Mon, 07 Dec 2026 16:47:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 17:11:00 +0000</lastBuildDate>
+    <item>
+      <title>Novidades e Atualizações — duas abas novas no portal</title>
+      <link>https://danilobeer.github.io/novidades</link>
+      <guid>https://danilobeer.github.io/novidades#abas-2026-12-07</guid>
+      <pubDate>Mon, 07 Dec 2026 17:11:00 +0000</pubDate>
+      <category>Institucional</category>
+      <description>Duas abas novas no portal: /novidades, com os lançamentos mais recentes (apps, jogos e projetos, o mais novo no topo), e /atualizacoes, com o histórico cronológico das atualizações dos projetos e APKs — o último item é sempre o mais recente.</description>
+    </item>
     <item>
       <title>DPCurta v1.0.0 — editor de vídeo offline do ecossistema DPCorp</title>
       <link>https://danilobeer.github.io/projetos/dp-curta</link>

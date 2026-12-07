@@ -7,6 +7,8 @@
 - [Sobre o Grupo DP & Fundador](https://danilobeer.github.io/sobre): História, governança Zero-Trust, formação acadêmica e liderança de Danilo.
 - [Padrão de Engenharia](https://danilobeer.github.io/engenharia): Arquitetura técnica, criptografia, protocolo Auth-Gate e isolamento de dados.
 - [Status Operacional](https://danilobeer.github.io/status): Disponibilidade e matriz de versões dos 34 ativos.
+- [Novidades](https://danilobeer.github.io/novidades): Lançamentos mais recentes do ecossistema — apps, jogos e projetos novos, o mais recente no topo.
+- [Atualizações](https://danilobeer.github.io/atualizacoes): Histórico cronológico das atualizações dos projetos e APKs — o último item é sempre o mais recente.
 
 ## Portfólio Público de 34 ativos em Produção
 - **#01 DPCorp Command Center** (Governança · Core · `v2.5.0 (Suite v6.0)`): `https://danilobeer.github.io/projetos/dpcorp-command-center`
