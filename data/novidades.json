@@ -1,1 +1,115 @@
-{"_comment":"Fonte de dados da aba Novidades (/novidades). Ordem: do lançamento MAIS RECENTE para o mais antigo. Para anunciar um lançamento novo, adicione um objeto no TOPO desta lista (e, se quiser, um <item> no feed.xml). Campos: title, type (app|jogo|projeto|portal), version, date (AAAA-MM-DD), cover (capa em /assets — exibida quando o arquivo já estiver no GitHub; sem o arquivo, o cartão mostra o monograma), route, summary, badge.","items":[{"badge":"NOVO","cover":"/assets/dp-curta.webp","date":"2026-12-07","route":"/projetos/dp-curta","summary":"Editor de vídeo 100% offline: linha do tempo com vídeos e fotos, cortes por clipe, filtros, textos sobre o vídeo, formatos 16:9/9:16/1:1 e exportação WebM em tempo real.","title":"DPCurta","type":"app","version":"v1.0.0"},{"badge":"NOVO","cover":"/assets/dp-anselmo.webp","date":"2026-12-07","route":"/projetos/dp-anselmo","summary":"Assistente pessoal do ecossistema: conversa por voz e texto em português, busca web real, notas, listas, lembretes, rascunhos e resumos salvos no aparelho, e skills novas em JSON.","title":"DP Anselmo","type":"app","version":"v1.0.0"},{"badge":"NOVO","cover":"/assets/dp-financas.webp","date":"2026-12-07","route":"/projetos/dp-financas","summary":"Controle financeiro pessoal offline: Safe-to-Spend semanal, patrimônio líquido, planejador de dívidas, contas fixas, metas e valores emprestados — em reais, sem conta.","title":"DPFinanças","type":"app","version":"v1.0.0"},{"badge":"NOVA VERSÃO","cover":"/assets/command-center.webp","date":"2026-12-07","route":"/projetos/dpcorp-command-center","summary":"Redesign completo: 5 abas, lançador com detecção de instalado, instalador local de APKs, Configurações com tema claro/escuro e idioma pt/en/es, e manual interno em 13 passos.","title":"DPCorp Command Center","type":"app","version":"v2.5.0"},{"badge":"RELANÇAMENTO","cover":"/assets/logos/preco-certo-pro.webp","date":"2026-12-07","route":"/projetos/preco-certo-pro","summary":"Relançamento com a verdade corrigida: scanner EAN offline de verdade, consulta à Loja e ao Ri Happy Digital, manual completo em 10 passos, prints reais e destaque na home.","title":"Preço Certo Pro","type":"app","version":"v1.3.0"}]}
+{
+ "_comment": "Fonte de dados da aba Novidades (/novidades). Ordem: do lançamento MAIS RECENTE para o mais antigo. Para anunciar um lançamento novo, adicione um objeto no TOPO desta lista (e, se quiser, um <item> no feed.xml). Campos: title, type (app|jogo|projeto|portal), version, date (AAAA-MM-DD), cover (capa em /assets — exibida quando o arquivo já estiver no GitHub; sem o arquivo, o cartão mostra o monograma), route, summary, badge.",
+ "items": [
+  {
+   "badge": "NOVO",
+   "cover": "/assets/dp-cobra.webp",
+   "date": "2026-12-07",
+   "route": "/projetos/dp-cobra",
+   "summary": "Jogo da cobrinha offline: coma, cresça e desvie — grade 20×20, 3 velocidades, sons sintetizados e recorde local.",
+   "title": "DPCobra",
+   "type": "app",
+   "version": "v1.0.0"
+  },
+  {
+   "badge": "NOVO",
+   "cover": "/assets/dp-quebra-blocos.webp",
+   "date": "2026-12-07",
+   "route": "/projetos/dp-quebra-blocos",
+   "summary": "Quebra-blocos neon: 5 fases, 8 poderes, 3 raquetes com habilidades e multibola.",
+   "title": "DPQuebra-Blocos",
+   "type": "app",
+   "version": "v1.0.0"
+  },
+  {
+   "badge": "NOVO",
+   "cover": "/assets/dp-campo-minado.webp",
+   "date": "2026-12-07",
+   "route": "/projetos/dp-campo-minado",
+   "summary": "O clássico campo minado: 3 níveis, primeiro toque sempre seguro e melhores tempos por nível.",
+   "title": "DPCampoMinado",
+   "type": "app",
+   "version": "v1.0.0"
+  },
+  {
+   "badge": "NOVO",
+   "cover": "/assets/dp-blocos.webp",
+   "date": "2026-12-07",
+   "route": "/projetos/dp-blocos",
+   "summary": "Peças que caem: rotações com impulsos de parede, peça fantasma, guardar peça e 4 velocidades.",
+   "title": "DPBlocos",
+   "type": "app",
+   "version": "v1.0.0"
+  },
+  {
+   "badge": "NOVO",
+   "cover": "/assets/dp-jogos.webp",
+   "date": "2026-12-07",
+   "route": "/projetos/dp-jogos",
+   "summary": "Hub com 7 jogos clássicos offline: Empurra-Caixas, Reversi, Cinco em Linha, Nonograma, Combina 3, Pingue-Pongue e Sequência de Cores, com recordes locais por jogo.",
+   "title": "DPJogos",
+   "type": "app",
+   "version": "v1.0.0"
+  },
+  {
+   "badge": "NOVO",
+   "cover": "/assets/dp-quiz.webp",
+   "date": "2026-12-07",
+   "route": "/projetos/dp-quiz",
+   "summary": "Quiz de conhecimentos gerais em português: 8 categorias, 3 dificuldades, timer, explicações, conquistas e recordes por categoria — 100% offline.",
+   "title": "DPQuiz",
+   "type": "app",
+   "version": "v1.0.0"
+  },
+  {
+   "badge": "NOVO",
+   "cover": "/assets/dp-curta.webp",
+   "date": "2026-12-07",
+   "route": "/projetos/dp-curta",
+   "summary": "Editor de vídeo 100% offline: linha do tempo com vídeos e fotos, cortes por clipe, filtros, textos sobre o vídeo, formatos 16:9/9:16/1:1 e exportação WebM em tempo real.",
+   "title": "DPCurta",
+   "type": "app",
+   "version": "v1.0.0"
+  },
+  {
+   "badge": "RENOMEADO",
+   "cover": "/assets/dp-rafael.webp",
+   "date": "2026-12-07",
+   "route": "/projetos/dp-rafael",
+   "summary": "Assistente pessoal do ecossistema (antes DP Anselmo): conversa por voz e texto em português, busca web real, notas, listas, lembretes, rascunhos e resumos salvos no aparelho, e skills novas em JSON.",
+   "title": "DP Rafael",
+   "type": "app",
+   "version": "v1.0.1"
+  },
+  {
+   "badge": "NOVO",
+   "cover": "/assets/dp-financas.webp",
+   "date": "2026-12-07",
+   "route": "/projetos/dp-financas",
+   "summary": "Controle financeiro pessoal offline: Safe-to-Spend semanal, patrimônio líquido, planejador de dívidas, contas fixas, metas e valores emprestados — em reais, sem conta.",
+   "title": "DPFinanças",
+   "type": "app",
+   "version": "v1.0.0"
+  },
+  {
+   "badge": "NOVA VERSÃO",
+   "cover": "/assets/command-center.webp",
+   "date": "2026-12-07",
+   "route": "/projetos/dpcorp-command-center",
+   "summary": "Redesign completo: 5 abas, lançador com detecção de instalado, instalador local de APKs, Configurações com tema claro/escuro e idioma pt/en/es, e manual interno em 13 passos.",
+   "title": "DPCorp Command Center",
+   "type": "app",
+   "version": "v2.5.0"
+  },
+  {
+   "badge": "RELANÇAMENTO",
+   "cover": "/assets/logos/preco-certo-pro.webp",
+   "date": "2026-12-07",
+   "route": "/projetos/preco-certo-pro",
+   "summary": "Relançamento com a verdade corrigida: scanner EAN offline de verdade, consulta à Loja e ao Ri Happy Digital, manual completo em 10 passos, prints reais e destaque na home.",
+   "title": "Preço Certo Pro",
+   "type": "app",
+   "version": "v1.3.0"
+  }
+ ]
+}

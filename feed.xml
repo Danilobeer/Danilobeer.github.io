@@ -5,9 +5,49 @@
     <link>https://danilobeer.github.io/</link>
     <description>Lançamentos, engenharia de software Zero-Trust, IA, ciência aberta (RBCTC) e inovação do Grupo DP.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Mon, 07 Dec 2026 17:20:10 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 17:38:03 +0000</lastBuildDate>
     <item>
-      <title>DPCapas v1.0.0 — design & capas offline do ecossistema DPCorp</title>
+      <title>DPCobra v1.0.0 — Jogo da cobrinha offline: coma, cresça e desvie — grade 20×20, 3 velocidades, sons sintetizados e recorde local.</title>
+      <link>https://danilobeer.github.io/projetos/dp-cobra</link>
+      <guid>https://danilobeer.github.io/projetos/dp-cobra#v100</guid>
+      <pubDate>Mon, 07 Dec 2026 17:38:03 +0000</pubDate>
+      <category>Android &amp; Jogos</category>
+      <description>DPCobra v1.0.0: o clássico jogo da cobrinha com identidade própria DPCorp — grade 20×20, frutas de 10 pontos, aceleração progressiva, 3 velocidades, controles por teclado, deslize e direcional na tela, recorde e histórico das últimas 10 partidas salvos só no aparelho. Manual interno, Configurações (tema claro/escuro, idioma pt/en/es, verificação de atualização) e galeria com prints reais. Sem Firebase, sem login e sem telemetria.</description>
+    </item>
+    <item>
+      <title>DPQuebra-Blocos v1.0.0 — Quebra-blocos neon: 5 fases, 8 poderes, 3 raquetes com habilidades e multibola.</title>
+      <link>https://danilobeer.github.io/projetos/dp-quebra-blocos</link>
+      <guid>https://danilobeer.github.io/projetos/dp-quebra-blocos#v100</guid>
+      <pubDate>Mon, 07 Dec 2026 17:38:03 +0000</pubDate>
+      <category>Android &amp; Jogos</category>
+      <description>DPQuebra-Blocos v1.0.0: quebra-blocos neon do ecossistema DPCorp — 5 fases com blocos de 5 tipos, 8 poderes (multibola, laser, expansão, bola de fogo, escudo, tempo lento, ímã e míssil), 3 raquetes com habilidades próprias, combo multiplicador, partículas e tremor de tela. Manual interno, Configurações (tema claro/escuro, idioma pt/en/es, verificação de atualização) e galeria com prints reais. Sem Firebase, sem login e sem telemetria.</description>
+    </item>
+    <item>
+      <title>DPCampoMinado v1.0.0 — O clássico campo minado: 3 níveis, primeiro toque sempre seguro e melhores tempos por nível.</title>
+      <link>https://danilobeer.github.io/projetos/dp-campo-minado</link>
+      <guid>https://danilobeer.github.io/projetos/dp-campo-minado#v100</guid>
+      <pubDate>Mon, 07 Dec 2026 17:38:03 +0000</pubDate>
+      <category>Android &amp; Jogos</category>
+      <description>DPCampoMinado v1.0.0: o clássico campo minado com identidade própria DPCorp — 3 níveis (Fácil 9×9/10 minas, Médio 16×16/40, Difícil 30×16/99), primeiro toque sempre seguro, revelação em cascata, bandeiras por toque longo ou modo bandeira, cronômetro e melhores tempos por nível salvos só no aparelho. Manual interno, Configurações (tema claro/escuro, idioma pt/en/es, verificação de atualização) e galeria com prints reais. Sem Firebase, sem login e sem telemetria.</description>
+    </item>
+    <item>
+      <title>DPBlocos v1.0.0 — Peças que caem: rotações com impulsos de parede, peça fantasma, guardar peça e 4 velocidades.</title>
+      <link>https://danilobeer.github.io/projetos/dp-blocos</link>
+      <guid>https://danilobeer.github.io/projetos/dp-blocos#v100</guid>
+      <pubDate>Mon, 07 Dec 2026 17:38:03 +0000</pubDate>
+      <category>Android &amp; Jogos</category>
+      <description>DPBlocos v1.0.0: jogo de peças que caem com identidade própria DPCorp — rotações com impulsos de parede, peça fantasma, guardar peça, próximas 5 peças, embaralhamento equilibrado, Giro em T, combos e 4 velocidades de queda. Manual interno, Configurações (tema claro/escuro, idioma pt/en/es, verificação de atualização) e galeria com prints reais. Sem Firebase, sem login e sem telemetria.</description>
+    </item>
+    <item>
+      <title>DP Rafael v1.0.1 — assistente pessoal renomeado (antes DP Anselmo)</title>
+      <link>https://danilobeer.github.io/projetos/dp-rafael</link>
+      <guid>https://danilobeer.github.io/projetos/dp-rafael#v101</guid>
+      <pubDate>Mon, 07 Dec 2026 17:26:00 +0000</pubDate>
+      <category>Android &amp; IA</category>
+      <description>DP Rafael v1.0.1: o assistente pessoal do ecossistema DPCorp foi renomeado de DP Anselmo para DP Rafael, por decisão do Danilo. Mesmo pacote br.com.dpcorp.jarvis, mesmas funções — voz e texto em português, busca web real, notas, listas, lembretes, skills em JSON e hub de apps — monograma “R” e página nova em /projetos/dp-rafael (a página antiga redireciona). Sem Firebase, sem login e sem telemetria.</description>
+    </item>
+    <item>
+      <title>DPCapas v1.0.0 — design &amp; capas offline do ecossistema DPCorp</title>
       <link>https://danilobeer.github.io/projetos/dp-capas</link>
       <guid>https://danilobeer.github.io/projetos/dp-capas#v100</guid>
       <pubDate>Mon, 07 Dec 2026 17:20:10 +0000</pubDate>
@@ -29,6 +69,22 @@
       <pubDate>Mon, 07 Dec 2026 17:11:00 +0000</pubDate>
       <category>Institucional</category>
       <description>Duas abas novas no portal: /novidades, com os lançamentos mais recentes (apps, jogos e projetos, o mais novo no topo), e /atualizacoes, com o histórico cronológico das atualizações dos projetos e APKs — o último item é sempre o mais recente.</description>
+    </item>
+    <item>
+      <title>DPJogos v1.0.0 — hub com 7 jogos clássicos offline do ecossistema DPCorp</title>
+      <link>https://danilobeer.github.io/projetos/dp-jogos</link>
+      <guid>https://danilobeer.github.io/projetos/dp-jogos#v100</guid>
+      <pubDate>Mon, 07 Dec 2026 17:35:00 +0000</pubDate>
+      <category>Android &amp; Jogos</category>
+      <description>DPJogos v1.0.0: hub com 7 jogos clássicos — Empurra-Caixas (10 fases), Reversi, Cinco em Linha, Nonograma (20 desenhos), Combina 3, Pingue-Pongue e Sequência de Cores — com recordes locais por jogo, manual interno, Configurações (tema, idioma pt/en/es, verificação de atualização) e perfil local opcional. Sem Firebase, sem login e sem telemetria.</description>
+    </item>
+    <item>
+      <title>DPQuiz v1.0.0 — quiz de conhecimentos gerais em português do ecossistema DPCorp</title>
+      <link>https://danilobeer.github.io/projetos/dp-quiz</link>
+      <guid>https://danilobeer.github.io/projetos/dp-quiz#v100</guid>
+      <pubDate>Mon, 07 Dec 2026 17:35:00 +0000</pubDate>
+      <category>Android &amp; Jogos</category>
+      <description>DPQuiz v1.0.0: quiz de conhecimentos gerais com 96 perguntas originais em português, em 8 categorias (Conhecimentos Gerais, Brasil, Piracicaba, Cerveja Artesanal, DPCorp, Ciência e Tecnologia, História e Esportes), 3 dificuldades, timer por pergunta, explicação em cada resposta, sequência de acertos, 6 conquistas e recordes por categoria. Sem Firebase, sem login e sem telemetria.</description>
     </item>
     <item>
       <title>DPCurta v1.0.0 — editor de vídeo offline do ecossistema DPCorp</title>

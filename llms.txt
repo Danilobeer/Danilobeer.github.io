@@ -2,15 +2,15 @@
 > Holding independente de engenharia de software proprietário, segurança mobile Zero-Trust, inteligência artificial, operações comerciais, ciência aberta e produção audiovisual.
 
 ## Páginas Institucionais
-- [Portal Principal](https://danilobeer.github.io/): Visão geral do ecossistema (36 ativos em produção, sendo 34 vitrines públicas e 2 hubs internos Zero-Trust).
+- [Portal Principal](https://danilobeer.github.io/): Visão geral do ecossistema (42 ativos em produção, sendo 40 vitrines públicas e 2 hubs internos Zero-Trust).
 - [Soluções & Simuladores B2B](https://danilobeer.github.io/solucoes): Simuladores operacionais de varejo, indústria e precificação.
 - [Sobre o Grupo DP & Fundador](https://danilobeer.github.io/sobre): História, governança Zero-Trust, formação acadêmica e liderança de Danilo.
 - [Padrão de Engenharia](https://danilobeer.github.io/engenharia): Arquitetura técnica, criptografia, protocolo Auth-Gate e isolamento de dados.
-- [Status Operacional](https://danilobeer.github.io/status): Disponibilidade e matriz de versões dos 34 ativos.
+- [Status Operacional](https://danilobeer.github.io/status): Disponibilidade e matriz de versões dos 42 ativos.
 - [Novidades](https://danilobeer.github.io/novidades): Lançamentos mais recentes do ecossistema — apps, jogos e projetos novos, o mais recente no topo.
 - [Atualizações](https://danilobeer.github.io/atualizacoes): Histórico cronológico das atualizações dos projetos e APKs — o último item é sempre o mais recente.
 
-## Portfólio Público de 36 ativos em Produção
+## Portfólio Público de 40 ativos em Produção
 - **#01 DPCorp Command Center** (Governança · Core · `v2.5.0 (Suite v6.0)`): `https://danilobeer.github.io/projetos/dpcorp-command-center`
 - **#02 AEGIS CORE & AdSilence** (Segurança · Privacidade Mobile · `AdSilence v1.4.0 · AEGIS v1.3.0`): `https://danilobeer.github.io/projetos/aegis-core`
 - **#03 DPNetControl** (Segurança & Rede · `v2.1.1 (build 21)`): `https://danilobeer.github.io/projetos/dpnetcontrol`
@@ -40,8 +40,14 @@
 - **#29 DPCorp OmniLoja & Store Mobile** (Varejo · Loja & Vitrine Mobile · `v2.0.0`): `https://danilobeer.github.io/projetos/omniloja`
 - **#30 Preço Certo Pro** (Varejo · Consultor de Preços · `v1.3.0`): `https://danilobeer.github.io/projetos/preco-certo-pro`
 - **#31 Nosso Portal Android** (Ecossistema · App Oficial · `v1.1.0`): `https://danilobeer.github.io/projetos/nosso-portal-app`
-- **#32 DP Anselmo** (IA · Assistente Pessoal · `v1.0.0`): `https://danilobeer.github.io/projetos/dp-anselmo`
+- **#32 DP Rafael** (IA · Assistente Pessoal · `v1.0.1`): `https://danilobeer.github.io/projetos/dp-rafael`
 - **#33 DPFinanças** (Finanças · Pessoal & PME · `v1.0.0`): `https://danilobeer.github.io/projetos/dp-financas`
 - **#34 DPCurta** (Android · Edição de Vídeo · `v1.0.0`): `https://danilobeer.github.io/projetos/dp-curta`
+- **#37 DPJogos** (Android · Jogos & Entretenimento · `v1.0.0`): `https://danilobeer.github.io/projetos/dp-jogos`
+- **#38 DPQuiz** (Android · Jogos & Educação · `v1.0.0`): `https://danilobeer.github.io/projetos/dp-quiz`
 - **#35 DPEditorFoto** (Android · Edição de Fotos · `v1.0.0`): `https://danilobeer.github.io/projetos/dp-editor-foto`
 - **#36 DPCapas** (Android · Design & Capas · `v1.0.0`): `https://danilobeer.github.io/projetos/dp-capas`
+- **#39 DPCobra** (Android · Jogos Arcade · `v1.0.0`): `https://danilobeer.github.io/projetos/dp-cobra`
+- **#40 DPQuebra-Blocos** (Android · Jogos Arcade · `v1.0.0`): `https://danilobeer.github.io/projetos/dp-quebra-blocos`
+- **#41 DPCampoMinado** (Android · Jogos Arcade · `v1.0.0`): `https://danilobeer.github.io/projetos/dp-campo-minado`
+- **#42 DPBlocos** (Android · Jogos Arcade · `v1.0.0`): `https://danilobeer.github.io/projetos/dp-blocos`
