@@ -1,4 +1,4 @@
-window.DPCORP_TOTAL_ASSETS = 22;
+window.DPCORP_TOTAL_ASSETS = 31;
 /**
  * DPCorp Portal — Navegação Interativa Universal (Desktop Dropdowns + Mobile Drawer + Pulso Ciano)
  * Disparo imediato com verificação de document.readyState.
@@ -252,6 +252,7 @@ window.DPCORP_TOTAL_ASSETS = 22;
         </button>
         <div class="dp-dd-panel dp-dd-sm" role="menu">
           <a href="/sobre">Sobre a DPCorp</a>
+          <a href="/#novidades">Novidades &amp; Changelog</a>
           <a href="/contato">Contato Institucional</a>
           <a href="/privacidade">Política de Privacidade</a>
           <a href="/termos">Termos de Uso</a>
@@ -295,7 +296,7 @@ window.DPCORP_TOTAL_ASSETS = 22;
     drawer.className = "mobile-drawer";
     drawer.innerHTML = `
       <div class="mob-top-row">
-        <span class="mono" style="font-size:0.72rem;color:#76859b;text-transform:uppercase;letter-spacing:0.08em;">Navegação · <span class="dp-asset-count">22</span> Ativos</span>
+        <span class="mono" style="font-size:0.72rem;color:#76859b;text-transform:uppercase;letter-spacing:0.08em;">Navegação · <span class="dp-asset-count">31</span> Ativos</span>
         <a href="/#portal-restrito" class="btn btn-outline" style="padding:6px 12px;font-size:0.78rem;" data-i18n="nav.internal">Acesso Interno</a>
       </div>
       <a href="/" class="mob-link" data-i18n="nav.home">Início</a>
@@ -366,6 +367,7 @@ window.DPCORP_TOTAL_ASSETS = 22;
 
       <a href="/solucoes" class="mob-link" data-i18n="nav.solutions">Soluções &amp; Simuladores</a>
       <a href="/sobre" class="mob-link" data-i18n="nav.about">Sobre</a>
+      <a href="/#novidades" class="mob-link">Novidades</a>
       <a href="/engenharia" class="mob-link" data-i18n="nav.engineering">Engenharia</a>
       <a href="/status" class="mob-link" data-i18n="nav.status">Status</a>
       <a href="/contato" class="mob-link" data-i18n="nav.contact">Contato</a>
@@ -443,8 +445,8 @@ window.DPCORP_TOTAL_ASSETS = 22;
       document.querySelectorAll('.dp-public-count').forEach(el => { el.textContent = String(pub); });
       document.querySelectorAll('#asset-counter, #dpcorp-total-assets').forEach(el => { el.textContent = total + ' Ativos'; });
     } catch (e) {
-      document.querySelectorAll('.dp-asset-count').forEach(el => { if (el.textContent === '--') el.textContent = '22'; });
-      document.querySelectorAll('.dp-public-count').forEach(el => { if (el.textContent === '--') el.textContent = '22'; });
+      document.querySelectorAll('.dp-asset-count').forEach(el => { if (el.textContent === '--') el.textContent = '31'; });
+      document.querySelectorAll('.dp-public-count').forEach(el => { if (el.textContent === '--') el.textContent = '29'; });
     }
   })();
 
