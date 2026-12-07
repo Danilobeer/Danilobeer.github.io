@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DPCorp Command Center — Ecossistema DP Corp</title>
-  <meta name="description" content="Central nativa de governança, telemetria privada, controle de agentes e protocolo Auth-Gate em tempo real." />
+  <meta name="description" content="Hub de comando do ecossistema DPCorp: lançar e instalar apps, saúde do aparelho, perfis locais e Configurações — tudo offline, sem conta e sem Firebase." />
   <meta name="theme-color" content="#03060d" />
   <link rel="canonical" href="https://danilobeer.github.io/projetos/dpcorp-command-center" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -12,7 +12,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="DPCorp · Grupo DP" />
   <meta property="og:title" content="DPCorp Command Center — DPCorp" />
-  <meta property="og:description" content="Central nativa de governança, telemetria privada, controle de agentes e protocolo Auth-Gate em tempo real." />
+  <meta property="og:description" content="Hub de comando do ecossistema DPCorp: lançar e instalar apps, saúde do aparelho, perfis locais e Configurações — tudo offline, sem conta e sem Firebase." />
   <meta property="og:url" content="https://danilobeer.github.io/projetos/dpcorp-command-center" />
   <meta property="og:image" content="https://danilobeer.github.io/assets/command-center.webp" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -362,7 +362,7 @@
           <span class="pill" style="color:#34d399;border-color:rgba(16,185,129,0.38);">● Em Produção</span>
           <span class="pill" style="color:#00f2fe;border-color:color-mix(in srgb, #00f2fe 45%, transparent);">Ecossistema DPCorp</span>
         </div>
-        <p class="proj-lead">Central nativa de governança, telemetria privada, controle de agentes e protocolo Auth-Gate em tempo real.</p>
+        <p class="proj-lead">Hub de comando do ecossistema DPCorp: lançar e instalar apps, saúde do aparelho, perfis locais e Configurações — tudo offline, sem conta e sem Firebase.</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px;">
           <a href="/#ecossistema" class="btn btn-outline" data-i18n="proj.back">← Todos os <span class="dp-public-count">29</span> Projetos</a>
           <a href="/engenharia" class="btn btn-outline" data-i18n="proj.eng">Padrão de Engenharia</a>
@@ -381,11 +381,11 @@
       <div class="two-col">
         <div class="card">
           <h3>O que é o DPCorp Command Center</h3>
-          <p>O DPCorp Command Center é o núcleo de governança e observabilidade de todo o ecossistema Grupo DP. Em uma única interface nativa Android conectada à nuvem, ele consolida a saúde operacional dos <span class="dp-asset-count">31</span>+ ativos, os serviços em Cloud Run, a integridade de builds e as janelas de execução autônoma.</p>
+          <p>O DPCorp Command Center é o hub de comando do ecossistema Grupo DP em um único app Android: ele reúne os 26 apps do ecossistema, mostra a saúde do aparelho (bateria, rede e armazenamento), instala APKs da pasta Download e administra perfis locais por empresa — tudo no aparelho, sem conta, sem nuvem e sem Firebase.</p>
         </div>
         <div class="card">
           <h3>Qual problema resolve</h3>
-          <p>Operar mais de uma dezena de aplicativos, APIs e agentes automatizados sem um painel unificado fragmenta o controle e reduz a rastreabilidade. O Command Center elimina pontos cegos e garante que nenhuma automação crítica execute fora de uma sessão autorizada.</p>
+          <p>Operar mais de uma dezena de aplicativos sem um painel unificado fragmenta o controle. O Command Center reúne tudo em um só lugar: lançar, instalar e organizar os apps do ecossistema, com perfis separados por empresa e Configurações com tema, idioma e verificação de atualização.</p>
         </div>
       </div>
     </section>
@@ -395,9 +395,9 @@
       <span class="tag" data-i18n="proj.sec.how.tag">// Fluxo Operacional</span>
       <h2 data-i18n="proj.sec.how.h2">Como funciona na prática</h2>
       <div class="steps-grid">
-        <div class="step-card"><div class="step-num mono" style="color:#00f2fe;">01</div><h3>Abertura da Janela Auth-Gate</h3><p>O operador autentica a sessão no Command Center, ativando o estado MONITORING_ACTIVE com token assinado e prazo de validade (TTL).</p></div>
-<div class="step-card"><div class="step-num mono" style="color:#00f2fe;">02</div><h3>Heartbeat &amp; Telemetria DP4</h3><p>Pulsos periódicos mantêm a janela viva enquanto o barramento DP4 consolida saúde operacional, latência média e pendências de cada frente.</p></div>
-<div class="step-card"><div class="step-num mono" style="color:#00f2fe;">03</div><h3>Revogação &amp; Trilha Auditável</h3><p>Ao encerrar o console ou expirar o heartbeat, o estado volta instantaneamente para MONITORING_CLOSED, bloqueando mutações autônomas.</p></div>
+        <div class="step-card"><div class="step-num mono" style="color:#00f2fe;">01</div><h3>Abrir e lançar apps</h3><p>Na aba Apps, busque e toque em Abrir. O selo mostra se o app já está instalado; favoritos ficam fixados no Início e os últimos usados aparecem em Recentes.</p></div>
+<div class="step-card"><div class="step-num mono" style="color:#00f2fe;">02</div><h3>Instalar APKs</h3><p>Na aba Instalar, escolha um .apk da pasta Download e confirme no instalador do sistema — ou copie o comando aShell. Também é possível baixar por URL ou manifesto JSON.</p></div>
+<div class="step-card"><div class="step-num mono" style="color:#00f2fe;">03</div><h3>Perfis e Configurações</h3><p>Perfis locais por empresa com PIN opcional (SHA-256) e Configurações com tema claro/escuro, idioma (português, inglês e espanhol) e verificação honesta de atualização.</p></div>
       </div>
     </section>
 
@@ -412,6 +412,12 @@
         <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/03.webp" alt="Vitrine visual 3 — DPCorp Command Center" loading="lazy" /></figure>
         <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/04.webp" alt="DPCorp Command Center — tela inicial" loading="lazy" /></figure>
         <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/05.webp" alt="DPCorp Command Center — cadastro de perfil e lista de APKs (rolagem)" loading="lazy" /></figure>
+        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-inicio.webp" alt="v2.5.0 — Início: saúde do aparelho, ações rápidas e favoritos" loading="lazy" /><figcaption>v2.5.0 — Início</figcaption></figure>
+        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-apps.webp" alt="v2.5.0 — Apps: busca, filtros e selo de instalado" loading="lazy" /><figcaption>v2.5.0 — Apps</figcaption></figure>
+        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-instalar.webp" alt="v2.5.0 — Instalar: APKs da pasta Download" loading="lazy" /><figcaption>v2.5.0 — Instalar</figcaption></figure>
+        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-config.webp" alt="v2.5.0 — Configurações: tema, idioma e atualizações" loading="lazy" /><figcaption>v2.5.0 — Configurações</figcaption></figure>
+        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-config-claro.webp" alt="v2.5.0 — Configurações no tema claro" loading="lazy" /><figcaption>v2.5.0 — Tema claro</figcaption></figure>
+        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-manual.webp" alt="v2.5.0 — Manual interno em 13 passos" loading="lazy" /><figcaption>v2.5.0 — Manual</figcaption></figure>
       </div>
     </section>
 
@@ -419,140 +425,134 @@
     <section class="sec" id="manual">
       <span class="tag" data-i18n="proj.sec.man.tag">// Documentação</span>
       <h2 data-i18n="proj.sec.man.h2">Manual de Uso &amp; Guia Operacional</h2>
-            <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">Manual completo do DPCorp Command Center (v2.4.6) em 11 passos: o console de governança do ecossistema — janela Auth-Gate, telemetria, manifestos SHA-256 e encerramento auditável. Atenção: a v2.4.6 não atualiza por cima da v2.4.2.</p>
+            <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">Manual completo do DPCorp Command Center (v2.5.0) em 13 passos: o hub de comando do ecossistema — abrir e instalar apps, saúde do aparelho, perfis por empresa, Configurações (tema, idioma e atualizações) e limites honestos. Atenção: a v2.5.0 atualiza por cima da v2.4.6 (mesma assinatura); quem ainda está na v2.4.2 precisa exportar os perfis, desinstalar a v2.4.2 e instalar a v2.5.0.</p>
       <div class="manual-steps">
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 01</span>
-            <h3>Requisitos e acesso</h3>
+            <h3>O que é o Command Center</h3>
           </div>
-          <p>Android 10 ou superior (API 29+), com conectividade HTTPS e conta de operador homologada. É o console de governança — não é um app de uso geral.</p>
+          <p>O Command Center é o <strong>hub (central)</strong> do ecossistema DPCorp: ele reúne os apps, instala APKs e administra perfis — tudo no aparelho, sem conta, sem nuvem e sem Firebase. <strong>APK</strong> é o arquivo de instalação de um app Android.</p>
           <ul>
-            <li>Sem conta de operador homologada não há sessão válida.</li>
-            <li>Use sempre rede confiável; o console não opera sem HTTPS.</li>
+            <li>O mesmo manual existe dentro do app, na aba Manual, em português, inglês e espanhol.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 02</span>
-            <h3>Instalação e atualização (v2.4.6)</h3>
+            <h3>Abrir um app do ecossistema</h3>
           </div>
-          <p>Instale o build assinado pelo canal interno. Atenção: a v2.4.6 foi re-assinada com o keystore DPCorp e NÃO atualiza por cima da v2.4.2.</p>
+          <p>Vá à aba <strong>Apps</strong>, busque pelo nome ou filtre por DPCorp, Look Beer ou RBCTC e toque em <strong>Abrir</strong>. O selo <strong>Instalado / Não instalado</strong> mostra se o app já está neste aparelho.</p>
           <ul>
-            <li>Para migrar da v2.4.2: exporte os perfis, desinstale a v2.4.2, instale a v2.4.6 e importe os perfis.</li>
-            <li>Não desinstale a versão antiga antes de exportar os perfis.</li>
+            <li>A busca também funciona como calculadora: digite uma conta (ex.: 2+2) e o resultado aparece abaixo do campo.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 03</span>
-            <h3>Primeiro uso: abrir a janela Auth-Gate</h3>
+            <h3>Favoritos e Recentes</h3>
           </div>
-          <p>Abra o console e autentique a sessão do operador. Com a autenticação válida, o estado no topo do console passa para MONITORING_ACTIVE, com token assinado e prazo de validade (TTL).</p>
-          <ul>
-            <li>Confirme o status MONITORING_ACTIVE no topo antes de operar.</li>
-            <li>Se o status não mudar, a sessão não foi autenticada — não opere.</li>
-          </ul>
-
+          <p>Toque na <strong>estrela</strong> de um app para fixá-lo em <strong>Favoritos</strong> no Início. Os últimos apps abertos aparecem em <strong>Recentes</strong>. Para desafixar, toque na estrela de novo.</p>
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 04</span>
-            <h3>Monitorar a saúde operacional</h3>
+            <h3>Ver a saúde do aparelho</h3>
           </div>
-          <p>O console consolida a saúde dos ativos, os serviços em nuvem, a latência média e as pendências de cada frente, no barramento DP4.</p>
+          <p>No <strong>Início</strong> você vê <strong>bateria (%)</strong>, <strong>rede</strong> (Wi-Fi ou dados móveis) e <strong>armazenamento livre</strong>. Toque em <strong>Atualizar status</strong> para ler os valores de novo.</p>
           <ul>
-            <li>Leia os pendentes de cada frente antes de priorizar ações.</li>
-            <li>A telemetria é uma visão consolidada; o detalhe de cada ativo fica na página do próprio ativo.</li>
+            <li>Os dados vêm da ponte nativa do aparelho — nada é enviado para fora. Sem a ponte (navegador), os valores ficam em branco.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 05</span>
-            <h3>Manter o heartbeat vivo</h3>
+            <h3>Instalar um APK da pasta Download</h3>
           </div>
-          <p>Pulsos periódicos (heartbeat) mantêm a janela Auth-Gate viva enquanto você opera. Sem heartbeat, a janela expira.</p>
+          <p>Vá à aba <strong>Instalar</strong>, toque em <strong>Atualizar lista</strong>, escolha o arquivo <strong>.apk</strong> e toque em <strong>Instalar</strong>. O instalador do sistema abre e pede sua confirmação.</p>
           <ul>
-            <li>Se a janela expirar no meio da operação, autentique novamente.</li>
-            <li>Não deixe a janela aberta sem necessidade: janela aberta é janela com permissão de mutação.</li>
+            <li>Ative <strong>Fontes APK</strong> se o sistema pedir permissão para instalar apps desconhecidos.</li><li>Se o instalador disser que não conseguiu ler o arquivo, toque em <strong>Permitir acesso a arquivos</strong> ou instale pelo comando aShell.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 06</span>
-            <h3>Acompanhar manifestos SHA-256</h3>
+            <h3>Copiar o comando aShell</h3>
           </div>
-          <p>Confira os manifestos de build e a assinatura criptográfica dos releases no console antes de distribuir qualquer build.</p>
-          <ul>
-            <li>Build sem manifesto válido não deve ser distribuído.</li>
-            <li>Guarde o registro da verificação junto com o release.</li>
-          </ul>
-
+          <p>O <strong>aShell</strong> é um app de terminal do Android. Toque em <strong>Copiar comando aShell</strong> para copiar o comando <strong>pm install</strong> do APK escolhido e cole no aShell se preferir instalar por linha de comando.</p>
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 07</span>
-            <h3>Encerrar a janela</h3>
+            <h3>Atualizar por URL ou manifesto JSON</h3>
           </div>
-          <p>Ao concluir, encerre a janela no console. O estado volta instantaneamente para MONITORING_CLOSED, bloqueando mutações autônomas.</p>
-          <ul>
-            <li>Encerrar é obrigatório ao fim do trabalho — não dependa do vencimento do TTL.</li>
-            <li>Após o encerramento, nenhuma automação crítica executa até a próxima janela autorizada.</li>
-          </ul>
-
+          <p>Cole uma URL de <strong>manifesto JSON</strong> (um arquivo de texto com o endereço do APK) ou de um <strong>.apk</strong> e toque em <strong>Baixar e instalar</strong>. O app baixa o arquivo e abre o instalador do sistema.</p>
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 08</span>
-            <h3>Perfil local (DPCorpLocalAuth)</h3>
+            <h3>Perfis, empresas e programas</h3>
           </div>
-          <p>Toque no botão “Perfil local” para criar uma conta local, entrar ou sair. O perfil local é opcional e fica só no aparelho — ele não substitui a autenticação de operador do Auth-Gate.</p>
+          <p>Na aba <strong>Perfis</strong>, crie um perfil com nome, empresa e programa. O <strong>PIN/senha</strong> é opcional e fica guardado com hash <strong>SHA-256</strong> (um código irreversível: nem o app mostra sua senha depois).</p>
           <ul>
-            <li>A sessão de operador (Auth-Gate) e o perfil local são coisas diferentes.</li>
-            <li>Nunca compartilhe a sua conta de operador.</li>
+            <li>Perfis de Look Beer® nunca acessam programas da RBCTC, e vice-versa — a separação é aplicada na hora de salvar.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 09</span>
             <h3>Exportar e importar perfis</h3>
           </div>
-          <p>Exporte os perfis e registros em JSON antes de qualquer migração de versão ou troca de aparelho; importe o arquivo depois para restaurar.</p>
+          <p>Use <strong>Exportar JSON</strong> para copiar todos os perfis em texto e <strong>Importar JSON</strong> para colar de volta — por exemplo, ao trocar de aparelho ou de versão.</p>
           <ul>
-            <li>A exportação é obrigatória antes de sair da v2.4.2 para a v2.4.6.</li>
-            <li>Confira os perfis após importar, antes de apagar o arquivo antigo.</li>
+            <li>Exporte antes de desinstalar o app, ou os perfis se perdem.</li><li>A v2.5.0 atualiza por cima da v2.4.6 sem perder os perfis; da v2.4.2, só com exportar → desinstalar → instalar → importar.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 10</span>
-            <h3>Solução de problemas</h3>
+            <h3>Configurações: tema claro e escuro</h3>
           </div>
-          <p>Janela expirou: autentique novamente e confirme MONITORING_ACTIVE antes de continuar.</p>
+          <p>Toque no botão <strong>Configurações</strong> (engrenagem, no topo) e escolha o <strong>Tema</strong>: Escuro, Claro ou Sistema (segue o tema do aparelho). O tema claro é um tema de verdade, com fundo claro e texto escuro legível.</p>
           <ul>
-            <li>Heartbeat perdido: confira a conectividade HTTPS e reabra a janela.</li>
-            <li>Status sem atualizar: feche e reabra o console; se persistir, confira a rede.</li>
+            <li>A escolha fica salva no aparelho. Veja na galeria: Configurações no tema claro.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 11</span>
-            <h3>Privacidade e limites</h3>
+            <h3>Configurações: trocar o idioma</h3>
           </div>
-          <p>O console usa apenas rede HTTPS e autenticação do operador. Sem acesso a fotos, contatos ou dados pessoais.</p>
-          <ul>
-            <li>Toda ação relevante fica na trilha auditável do console.</li>
-            <li>Nenhuma automação crítica executa fora de uma sessão autorizada.</li>
-          </ul>
-
+          <p>Em <strong>Configurações</strong>, escolha o <strong>Idioma</strong>: Português (BR), English ou Español. Todas as telas principais mudam na hora, e a escolha fica salva no aparelho e vale ao reabrir o app.</p>
         </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 12</span>
+            <h3>Configurações: verificar atualizações</h3>
+          </div>
+          <p>Em <strong>Configurações</strong>, toque em <strong>Verificar atualizações</strong>. Sem backend (sem servidor próprio), o app consulta a página do projeto no portal e compara a versão publicada com a instalada.</p>
+          <ul>
+            <li>Se houver versão nova, a atualização é manual: baixe o APK e instale pela aba Instalar — o app nunca finge que atualizou sozinho.</li><li>Sem internet, o app informa a versão instalada e orienta a atualização manual.</li>
+          </ul>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 13</span>
+            <h3>Limpar dados e redefinir preferências</h3>
+          </div>
+          <p>Em <strong>Configurações</strong>, <strong>Limpar dados locais</strong> apaga perfis, favoritos, recentes e preferências deste app (a conta do Perfil local não é apagada). <strong>Redefinir preferências</strong> volta tema, idioma e ajustes para o padrão, sem apagar perfis.</p>
+          <ul>
+            <li>Limites honestos: o Command Center não controla hardware real, não faz VPN, chamadas VoIP, streaming/cast nem usa IA.</li>
+          </ul>
+        </div>
+      </div>
+<div class="gallery-grid" style="margin-top:14px;">
+        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-inicio.webp" alt="Passo 4 — Início com saúde do aparelho" loading="lazy" /><figcaption>Passo 4 — Início</figcaption></figure>
+        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-apps.webp" alt="Passos 2 e 3 — Apps com busca e favoritos" loading="lazy" /><figcaption>Passos 2 e 3 — Apps</figcaption></figure>
+        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-instalar.webp" alt="Passos 5 a 7 — Instalador de APK" loading="lazy" /><figcaption>Passos 5 a 7 — Instalar</figcaption></figure>
+        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-config.webp" alt="Passos 10 a 13 — Configurações" loading="lazy" /><figcaption>Passos 10 a 13 — Configurações</figcaption></figure>
+        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-config-claro.webp" alt="Passo 10 — Tema claro" loading="lazy" /><figcaption>Passo 10 — Tema claro</figcaption></figure>
+        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-manual.webp" alt="Manual interno do app" loading="lazy" /><figcaption>Manual dentro do app</figcaption></figure>
       </div>
       <div class="dist-box" role="note" aria-label="Status de distribuição">
         <div style="max-width:680px;">
@@ -568,10 +568,10 @@
       <span class="tag" data-i18n="proj.sec.mod.tag">// Funcionalidades &amp; Escopo</span>
       <h2 data-i18n="proj.sec.mod.h2">Módulos, diferenciais e limites éticos</h2>
       <div class="feats-grid">
-        <div class="feat-card"><h3><span class="fdot" style="background:#00f2fe;"></span>Protocolo DPCorp Auth-Gate</h3><p>Liberação condicional por TTL + heartbeat para agentes homologados (adsilence, toklive, dp-creator, rbctc, dp4, drive-guardian e daily-pulse).</p></div>
-<div class="feat-card"><h3><span class="fdot" style="background:#00f2fe;"></span>Telemetria Unificada DP4</h3><p>Visão consolidada de saúde operacional, progresso das frentes e SLA dos serviços em nuvem.</p></div>
-<div class="feat-card"><h3><span class="fdot" style="background:#00f2fe;"></span>Releases &amp; Verificação SHA-256</h3><p>Controle centralizado de manifestos de build, assinatura criptográfica e distribuição segura.</p></div>
-<div class="feat-card"><h3><span class="fdot" style="background:#00f2fe;"></span>Reversibilidade &amp; Auditoria</h3><p>Registro completo de sessões e snapshots para reversão segura de alterações.</p></div>
+        <div class="feat-card"><h3><span class="fdot" style="background:#00f2fe;"></span>Lançador do ecossistema</h3><p>Abre os 26 apps do ecossistema com detecção de instalado/não instalado, busca instantânea (com calculadora), favoritos e recentes.</p></div>
+<div class="feat-card"><h3><span class="fdot" style="background:#00f2fe;"></span>Instalador local de APK</h3><p>Instala APKs da pasta Download com o instalador do sistema, download por URL ou manifesto JSON e comando aShell.</p></div>
+<div class="feat-card"><h3><span class="fdot" style="background:#00f2fe;"></span>Perfis locais por empresa</h3><p>Perfis com PIN opcional (SHA-256) e separação estrita entre Look Beer® e RBCTC, com exportar e importar em JSON.</p></div>
+<div class="feat-card"><h3><span class="fdot" style="background:#00f2fe;"></span>Configurações e Manual</h3><p>Tema claro/escuro, idioma em português, inglês e espanhol, verificação honesta de atualização e manual interno em 13 passos.</p></div>
       </div>
       <div class="scope-grid">
         <div class="scope-box">
@@ -607,7 +607,7 @@
         <div class="card">
           <h3>Arquitetura &amp; Tecnologias</h3>
           <p>Principais tecnologias que sustentam este ativo em produção:</p>
-          <div class="stack-pills"><span class="stack-pill">Kotlin</span><span class="stack-pill">Android Nativo</span><span class="stack-pill">FastAPI</span><span class="stack-pill">Armazenamento Local</span><span class="stack-pill">Cloud Run</span><span class="stack-pill">Auth-Gate</span></div>
+          <div class="stack-pills"><span class="stack-pill">Kotlin</span><span class="stack-pill">Android Nativo</span><span class="stack-pill">Armazenamento Local</span><span class="stack-pill">Ponte Nativa</span><span class="stack-pill">DPCorpLocalAuth</span></div>
         </div>
       </div>
       <div class="privacy-box">

@@ -8,11 +8,11 @@
    "id": "01",
    "logo": "/assets/logos/dpcorp-command-center.webp",
    "name": "DPCorp Command Center",
-   "package": "br.com.dpcorp.commandcenter",
+   "package": "br.com.dpcorp.monitor",
    "route": "/projetos/dpcorp-command-center",
    "slug": "dpcorp-command-center",
-   "summary": "Central nativa de governança, telemetria privada, controle de agentes e protocolo Auth-Gate em tempo real.",
-   "version": "v2.4.6 (Suite v6.0)",
+   "summary": "Hub de comando do ecossistema: lançar e instalar apps, saúde do aparelho, perfis locais e Configurações — tudo offline, sem conta e sem Firebase.",
+   "version": "v2.5.0 (Suite v6.0)",
    "visibility": "public"
   },
   {
