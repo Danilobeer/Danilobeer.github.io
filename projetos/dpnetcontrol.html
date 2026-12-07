@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DPNetControl — Ecossistema DP Corp</title>
-  <meta name="description" content="Controle de conectividade, radar de dispositivos na rede local e diagnóstico de latência e DNS em tempo real." />
+  <title>DPNetControl (v2.1.4) — Ecossistema DP Corp</title>
+  <meta name="description" content="Ferramentas de rede com identidade azul: estado da conexão, ping real, teste rápido de 4 destinos, varredura da LAN e calculadora de sub-rede (biblioteca netmask). Sem traceroute, DNS lookup ou tes…" />
   <meta name="theme-color" content="#03060d" />
   <link rel="canonical" href="https://danilobeer.github.io/projetos/dpnetcontrol" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -12,7 +12,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="DPCorp · Grupo DP" />
   <meta property="og:title" content="DPNetControl — DPCorp" />
-  <meta property="og:description" content="Controle de conectividade, radar de dispositivos na rede local e diagnóstico de latência e DNS em tempo real." />
+  <meta property="og:description" content="Ferramentas de rede com identidade azul: estado da conexão, ping real, teste rápido de 4 destinos, varredura da LAN e calculadora de sub-rede (biblioteca netmask). Sem traceroute, DNS lookup ou tes…" />
   <meta property="og:url" content="https://danilobeer.github.io/projetos/dpnetcontrol" />
   <meta property="og:image" content="https://danilobeer.github.io/assets/dpnetcontrol.webp" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -302,7 +302,7 @@
         <summary>Segurança &amp; Rede (4)</summary>
         <div class="mob-sub">
           <a href="/projetos/dpcorp-command-center">DPCorp Command Center</a>
-          <a href="/projetos/aegis-core">AEGIS CORE &amp; AdSilence</a>
+          <a href="/projetos/aegis-core">DP Escudo &amp; DP Silêncio</a>
           <a href="/projetos/dpnetcontrol">DPNetControl</a>
           <a href="/projetos/dpsysdoctor">DPSysDoctor</a>
         </div>
@@ -312,9 +312,9 @@
         <div class="mob-sub">
           <a href="/projetos/dp-files">DP Files</a>
           <a href="/projetos/dpradar">DPRadar</a>
-          <a href="/projetos/auracast-tv">AuraCast TV</a>
+          <a href="/projetos/auracast-tv">DP CastTV</a>
           <a href="/projetos/dpmultitela">DPMultiTela</a>
-          <a href="/projetos/dpsmarthome">DPSmartHome</a>
+          <a href="/projetos/dpsmarthome">DPCorp Casa Inteligente</a>
         </div>
       </details>
       <details class="mob-acc">
@@ -322,7 +322,7 @@
         <div class="mob-sub">
           <a href="/projetos/dp-creator">DP Creator Hub</a>
           <a href="/projetos/dpstudioia">DPStudioIA</a>
-          <a href="/projetos/toklive">TokLiveAssistantApp</a>
+          <a href="/projetos/toklive">DP Live Assistant</a>
         </div>
       </details>
       <details class="mob-acc">
@@ -360,9 +360,10 @@
         </div>
         <div class="proj-pills">
           <span class="pill" style="color:#34d399;border-color:rgba(16,185,129,0.38);">● Em Produção</span>
+          <span class="pill" style="color:#00f2fe;border-color:color-mix(in srgb, #00f2fe 45%, transparent);">v2.1.4</span>
           <span class="pill" style="color:#22c55e;border-color:color-mix(in srgb, #22c55e 45%, transparent);">Ecossistema DPCorp</span>
         </div>
-        <p class="proj-lead">Controle de conectividade, radar de dispositivos na rede local e diagnóstico de latência e DNS em tempo real.</p>
+        <p class="proj-lead">Ferramentas de rede com identidade azul: estado da conexão, ping real, teste rápido de 4 destinos, varredura da LAN e calculadora de sub-rede (biblioteca netmask). Sem traceroute, DNS lookup ou teste de velocidade — a varredura cobre só os hosts .1 a .30 da rede Wi-Fi atual.</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px;">
           <a href="/#ecossistema" class="btn btn-outline" data-i18n="proj.back">← Todos os <span class="dp-public-count">30</span> Projetos</a>
           <a href="/engenharia" class="btn btn-outline" data-i18n="proj.eng">Padrão de Engenharia</a>
@@ -419,127 +420,195 @@
     <section class="sec" id="manual">
       <span class="tag" data-i18n="proj.sec.man.tag">// Documentação</span>
       <h2 data-i18n="proj.sec.man.h2">Manual de Uso &amp; Guia Operacional</h2>
-            <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">Manual completo do DPNetControl em 10 passos: informações reais da rede, ping, varredura da LAN e histórico — tudo no aparelho, com ferramentas de rede de verdade.</p>
+            <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">O DPNetControl é um conjunto de ferramentas de rede que usa a ponte nativa do Android: estado da conexão, ping real, teste rápido de vários destinos, varredura da rede local e histórico com estatísticas. Tudo offline, dados só neste aparelho.</p>
       <div class="manual-steps">
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 01</span>
-            <h3>Requisitos e instalação</h3>
+            <h3>Novidades desta versão (v2.1.4)</h3>
           </div>
-          <p>Android 9 ou superior (API 28+), conectado a rede Wi-Fi ou dados móveis. Instalação manual pelo canal controlado da DPCorp.</p>
           <ul>
-            <li>O app lê apenas a rede à qual o aparelho está conectado.</li>
-            <li>Não há login obrigatório.</li>
+            <li>Nova identidade visual azul, própria do DPNetControl.</li>
+            <li>Teste rápido: pinga 8.8.8.8, 1.1.1.1, o gateway e o portal de uma vez, com classificação de qualidade.</li>
+            <li>Copiar diagnóstico: resumo da rede e dos últimos pings pronto para partilhar.</li>
+            <li>Estatísticas do histórico (total de pings, taxa de sucesso e média).</li>
+            <li>Configurações: tema escuro/claro, idioma (pt-BR, inglês, espanhol), verificação de atualização, limpar dados e redefinir preferências.</li>
+            <li>Calculadora de sub-rede com a biblioteca netmask (MIT): rede, máscara, broadcast, faixa útil e teste de pertinência.</li>
+            <li>Código aberto incorporado (ver a aba Sobre): netmask, com aviso de licença no app.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 02</span>
-            <h3>Primeiro uso</h3>
+            <h3>Primeiros passos</h3>
           </div>
-          <p>Abra o console e permita a leitura do estado de rede do Android. O app mostra as informações da conexão (networkInfo): rede atual, gateway, sub-rede e servidores DNS.</p>
           <ul>
-            <li>Confira se a rede exibida é a rede que você quer diagnosticar.</li>
-            <li>Sem permissão de leitura de rede, o console fica sem dados.</li>
+            <li>Abra o app: ele já funciona, sem conta e sem internet.</li>
+            <li>Use as abas no topo para navegar entre as funções.</li>
+            <li>Leia a aba <strong>Sobre</strong> para conhecer as limitações honestas do app.</li>
+            <li>Toque em <strong>⚙ Configurações</strong> para ajustar tema e idioma.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 03</span>
-            <h3>Testar a latência (ping)</h3>
+            <h3>Ver a rede</h3>
           </div>
-          <p>Execute o ping para 8.8.8.8, 1.1.1.1, o gateway ou um host livre, e leia o tempo de resposta em milissegundos.</p>
           <ul>
-            <li>Ping baixo e estável indica link saudável; ping alto ou oscilando indica gargalo.</li>
-            <li>Compare o ping do gateway com o da internet para separar problema local de problema externo.</li>
+            <li>Na aba <strong>Rede</strong>, veja o estado da conexão (online/offline), o Wi-Fi (SSID), o IP local e o tipo de transporte (Wi-Fi, dados móveis ou Ethernet).</li>
+            <li>O botão <strong>Atualizar</strong> lê os dados novamente pela ponte nativa.</li>
+            <li><strong>Ajustes de Wi-Fi</strong> e <strong>Ajustes do sistema</strong> abrem as configurações do Android.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 04</span>
-            <h3>Varrer a rede local (scan LAN)</h3>
+            <h3>Pingar um host</h3>
           </div>
-          <p>Inicie a varredura da LAN (.1 a .30): o app testa cada endereço e lista os hosts que respondem, com ping por host.</p>
           <ul>
-            <li>A varredura cobre a faixa .1–.30 da sua sub-rede.</li>
-            <li>Hosts que não respondem ao ping não aparecem na lista.</li>
+            <li>Na aba <strong>Ping</strong>, digite um host ou IP (ex.: 8.8.8.8, 1.1.1.1 ou o gateway) e toque em <strong>Ping host</strong>.</li>
+            <li><strong>Ping</strong> é um teste de alcance: o app envia um pequeno sinal ao endereço e mede quanto tempo leva para responder, em milissegundos (ms).</li>
+            <li>Os botões prontos testam o 8.8.8.8 (DNS do Google), o 1.1.1.1 (DNS da Cloudflare) e o <strong>gateway</strong> — o endereço do roteador da sua rede.</li>
+            <li>Cada ping é guardado no histórico automaticamente.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 05</span>
-            <h3>Identificar os hosts</h3>
+            <h3>Teste rápido (4 destinos)</h3>
           </div>
-          <p>Na lista de hosts, veja gateway, DNS e dispositivos ativos; toque num host para copiar o IP dele.</p>
           <ul>
-            <li>Copie o IP para usar em outras ferramentas ou no roteador.</li>
-            <li>Dispositivo desconhecido na lista: confira o que está conectado à sua rede antes de concluir qualquer coisa.</li>
+            <li>Na aba <strong>Ping</strong>, toque em <strong>Teste rápido (4 destinos)</strong>.</li>
+            <li>O app testa em sequência: 8.8.8.8, 1.1.1.1, o gateway da sua rede e o portal danilobeer.github.io.</li>
+            <li>Cada destino recebe uma classificação: <strong>Ótima</strong> (menos de 50 ms), <strong>Boa</strong> (menos de 150 ms), <strong>Lenta</strong> (150 ms ou mais) ou <strong>Sem resposta</strong>.</li>
+            <li>Se o gateway responder rápido mas os destinos da internet estiverem lentos, o problema está fora da sua casa (provedor ou internet). Se nem o gateway responder, o problema é a rede local ou o Wi-Fi.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 06</span>
-            <h3>Abrir os ajustes do sistema</h3>
+            <h3>Copiar diagnóstico</h3>
           </div>
-          <p>Use o atalho do app para abrir os ajustes de Wi-Fi e do sistema quando precisar trocar de rede, esquecer uma rede ou revisar configurações.</p>
           <ul>
-            <li>O app abre os ajustes; a alteração é feita por você, no sistema.</li>
-            <li>Após trocar de rede, refaça a varredura: os hosts são da rede anterior.</li>
+            <li>Depois de um teste, toque em <strong>Copiar diagnóstico</strong>.</li>
+            <li>O app monta um texto com data e hora, estado da rede, IP, SSID e os últimos 10 pings, e copia para a área de transferência.</li>
+            <li>Cole o texto onde quiser (mensagem, e-mail, anotação) — útil para pedir ajuda ao suporte do provedor.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 07</span>
-            <h3>Perfil local (DPCorpLocalAuth)</h3>
+            <h3>Varrer a rede local</h3>
           </div>
-          <p>Toque no botão “Perfil local” para criar uma conta local, entrar ou sair. O perfil é opcional e fica só no aparelho.</p>
           <ul>
-            <li>Conta e sessão ficam no aparelho, sem servidor externo.</li>
-            <li>O perfil não sincroniza medições com outros aparelhos.</li>
+            <li>Na aba <strong>Scanner</strong>, toque em <strong>Varrer rede (.1–.30)</strong>.</li>
+            <li>A <strong>varredura de rede</strong> testa os endereços de .1 a .30 da sua rede Wi-Fi e lista os aparelhos (hosts) que respondem — roteador, celular, TV, impressora e outros.</li>
+            <li>A varredura pode levar alguns segundos. Para cada host encontrado, você pode pingar novamente ou <strong>Copiar IP</strong>.</li>
+            <li>A varredura só alcança a rede Wi-Fi atual e os hosts .1 a .30.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 08</span>
-            <h3>Exportar o histórico</h3>
+            <h3>Calculadora de sub-rede</h3>
           </div>
-          <p>Exporte o histórico de medições e varreduras em JSON para guardar registros e comparar a rede ao longo do tempo.</p>
           <ul>
-            <li>Guarde o arquivo exportado com a data no nome.</li>
-            <li>O histórico exportado contém apenas as suas medições.</li>
+            <li>Na aba <strong>Rede</strong>, em <strong>Calculadora de sub-rede</strong>, informe uma rede no formato IP/CIDR (ex.: 192.168.1.0/24) e toque em <strong>Calcular</strong>.</li>
+            <li><strong>CIDR</strong> é a notação com barra: o número depois da barra diz quantos bits são da rede (24 = 256 endereços, 16 = 65.536).</li>
+            <li>O app mostra: endereço da rede, <strong>máscara</strong> (ex.: 255.255.255.0), máscara inversa, <strong>broadcast</strong> (o endereço que fala com todos da rede), primeiro e último host útil e o total de endereços.</li>
+            <li>Toque em <strong>Usar minha rede</strong> para preencher com a rede Wi-Fi atual do aparelho.</li>
+            <li>Em <strong>Testar se um IP está nesta rede</strong>, digite um IP e toque em <strong>Testar</strong>: o app diz se ele pertence à rede calculada.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 09</span>
-            <h3>Solução de problemas</h3>
+            <h3>Histórico e exportação</h3>
           </div>
-          <p>Ping sem resposta: confira se o aparelho está conectado e se o destino está acessível; teste o gateway antes da internet.</p>
           <ul>
-            <li>Varredura vazia: confira se está no Wi-Fi certo e se a sub-rede é a esperada.</li>
-            <li>Troca de rede no meio do diagnóstico: os resultados passam a valer para a rede nova — refaça os testes.</li>
+            <li>A aba <strong>Histórico</strong> guarda os pings feitos, com data, host e tempo.</li>
+            <li>No topo aparecem as estatísticas: total de pings, quantos tiveram resposta (e o percentual) e o tempo médio.</li>
+            <li>Use <strong>Exportar JSON</strong> para salvar o histórico e as varreduras no arquivo <strong>dpnetcontrol_historico.json</strong>, na pasta Downloads.</li>
+            <li><strong>Apagar histórico</strong> remove os registros deste aparelho (pede confirmação).</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 10</span>
-            <h3>Privacidade e limites</h3>
+            <h3>Configurações</h3>
           </div>
-          <p>Análise 100% local no aparelho, sem armazenamento remoto de endereços ou histórico de redes; nenhum mapa da sua LAN é enviado para a nuvem.</p>
           <ul>
-            <li>O app usa apenas as APIs oficiais de rede do Android.</li>
-            <li>O app não invade redes de terceiros: ele só enxerga a rede à qual o aparelho está conectado.</li>
+            <li>Toque em <strong>⚙ Configurações</strong> na barra de abas.</li>
+            <li><strong>Aparência:</strong> escolha <strong>Escuro</strong> ou <strong>Claro</strong>. O tema claro é um tema claro de verdade, com fundo claro e o azul do DPNetControl adaptado. A escolha fica salva e vale ao reabrir o app.</li>
+            <li><strong>Idioma:</strong> escolha <strong>Português (Brasil)</strong>, <strong>English</strong> ou <strong>Español</strong>. Navegação, botões, títulos e rótulos principais passam para o idioma escolhido e a escolha fica salva no aparelho. O texto do manual e os registros do histórico continuam em português.</li>
+            <li><strong>Verificar atualizações:</strong> o app tenta consultar a página do projeto no portal (danilobeer.github.io/projetos/dpnetcontrol) e comparar a versão publicada com a instalada. Se estiver offline ou a página não informar a versão, o app diz isso claramente e orienta a atualização manual pelo portal ou pelo Drive — nunca finge que atualizou sozinho.</li>
+            <li><strong>Limpar dados locais:</strong> apaga todos os dados do app neste aparelho (histórico, varreduras, preferências e perfil local), com confirmação. Exporte antes se precisar de backup.</li>
+            <li><strong>Redefinir preferências:</strong> volta tema e idioma ao padrão (escuro, português).</li>
+            <li>A <strong>versão instalada</strong> aparece na própria tela de Configurações.</li>
           </ul>
-
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 11</span>
+            <h3>Glossário</h3>
+          </div>
+          <ul>
+            <li><strong>Ping:</strong> teste que mede se um endereço responde e em quanto tempo.</li>
+            <li><strong>Latência:</strong> o tempo de ida e volta de um sinal na rede, em milissegundos (ms). Quanto menor, melhor.</li>
+            <li><strong>IP:</strong> o endereço de um aparelho dentro da rede.</li>
+            <li><strong>SSID:</strong> o nome da rede Wi-Fi à qual o aparelho está conectado.</li>
+            <li><strong>Gateway:</strong> o endereço do roteador, porta de saída da rede local para a internet.</li>
+            <li><strong>Host:</strong> qualquer aparelho ou servidor endereçável na rede.</li>
+            <li><strong>Varredura (scan):</strong> teste sistemático de vários endereços para descobrir quais aparelhos estão na rede.</li>
+            <li><strong>DNS:</strong> serviço que traduz nomes (ex.: google.com) em endereços IP.</li>
+            <li><strong>ICMP:</strong> o protocolo usado pelo ping. Alguns servidores bloqueiam ping e mesmo assim estão online.</li>
+            <li><strong>CIDR:</strong> notação IP/prefixo (ex.: 192.168.1.0/24) que define uma rede e seu tamanho.</li>
+            <li><strong>Máscara de sub-rede:</strong> número que separa a parte da rede da parte dos hosts no endereço IP.</li>
+            <li><strong>Broadcast:</strong> endereço especial que envia para todos os hosts da rede ao mesmo tempo.</li>
+          </ul>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 12</span>
+            <h3>Perfil local (opcional)</h3>
+          </div>
+          <p>O app funciona <strong>sem login</strong> — nenhuma função exige conta. Se quiser, toque no botão <strong>“Perfil local”</strong> no canto inferior direito para criar uma conta só neste aparelho (usuário + senha guardados com hash SHA-256 e salt, sem nuvem, sem envio externo). Ela serve apenas para identificar a sessão local. Não existe conta padrão.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 13</span>
+            <h3>Seus dados e exportação</h3>
+          </div>
+          <p>Todos os dados ficam <strong>só neste aparelho</strong> (armazenamento local), sem servidor e sem sincronização automática. O botão de exportação fica na aba Histórico. Para backup, use <strong>Exportar JSON</strong> — o arquivo <strong>dpnetcontrol_historico.json</strong> é salvo na pasta Downloads. Para restaurar, use <strong>Importar JSON</strong> com o mesmo arquivo.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 14</span>
+            <h3>Solução de problemas</h3>
+          </div>
+          <ul>
+            <li><strong>Ping sem resposta?</strong> O host pode bloquear ping (ICMP) e ainda assim estar online. Teste outro host conhecido, como 8.8.8.8.</li>
+            <li><strong>Scanner vazio?</strong> Confira se o aparelho está no Wi-Fi (a varredura usa a rede Wi-Fi atual) e aguarde a varredura terminar.</li>
+            <li><strong>Gateway não identificado?</strong> Conecte-se ao Wi-Fi primeiro; sem Wi-Fi não há gateway local.</li>
+            <li><strong>Os dados sumiram?</strong> Tudo fica no armazenamento interno do app. Limpar os dados do app nas configurações do Android apaga tudo — exporte antes.</li>
+            <li><strong>Um botão não responde?</strong> Feche o app e abra novamente. O app não precisa de internet para funcionar.</li>
+            <li><strong>O app pediu login?</strong> Não deve pedir. O login é opcional: use o botão “Perfil local” só se quiser identificar a sessão.</li>
+            <li><strong>Exportação não baixou?</strong> Confira a pasta Downloads do aparelho e permita o armazenamento ao navegador do app, se solicitado.</li>
+          </ul>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 15</span>
+            <h3>Privacidade</h3>
+          </div>
+          <p>Sem Firebase, sem conta Google, sem rastreamento e sem telemetria. Nenhum dado sai do aparelho, exceto quando <strong>você</strong> exporta um arquivo ou partilha algo manualmente. O manual é acessível sem login.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 16</span>
+            <h3>Limitação honesta</h3>
+          </div>
+          <p>As medições usam a ponte nativa do aparelho e dependem da rede atual: sem Wi-Fi ou dados móveis, ping e varredura não têm como responder. A varredura cobre só os hosts .1 a .30 da rede Wi-Fi atual.</p>
         </div>
       </div>
       <div class="dist-box" role="note" aria-label="Status de distribuição">
@@ -579,14 +648,17 @@
       <h2 data-i18n="proj.sec.spec.h2">Identidade visual, ficha técnica &amp; privacidade</h2>
       <div class="card">
         <h3>Identidade Visual &amp; Posicionamento</h3>
-        <p>Escudo radar proprietário em verde-esmeralda e ciano sobre fundo técnico escuro, projetado para leitura rápida de status de rede e diagnóstico de conectividade em campo.</p>
-        <div class="swatches"><div class="swatch"><span class="swatch-dot" style="background:#050A0E;"></span><div><strong class="mono">#050A0E</strong><small>Noite Radar</small></div></div><div class="swatch"><span class="swatch-dot" style="background:#22C55E;"></span><div><strong class="mono">#22C55E</strong><small>Verde Rede</small></div></div><div class="swatch"><span class="swatch-dot" style="background:#06B6D4;"></span><div><strong class="mono">#06B6D4</strong><small>Ciano Telemetria</small></div></div></div>
+        <p>Nova identidade própria azul (#3B82F6) com apoio céu, cantos retos e números em monospace — a cara de uma ferramenta técnica de rede, distinta do ciano padrão do portal.</p>
+        <div class="swatches">
+<div class="swatch"><span class="swatch-dot" style="background:#3B82F6;"></span><div><strong class="mono">#3B82F6</strong><small>Azul</small></div></div><div class="swatch"><span class="swatch-dot" style="background:#38BDF8;"></span><div><strong class="mono">#38BDF8</strong><small>Céu apoio</small></div></div><div class="swatch"><span class="swatch-dot" style="background:#050D1A;"></span><div><strong class="mono">#050D1A</strong><small>Fundo escuro</small></div></div>
+      </div>
       </div>
       <div class="spec-grid">
         <div class="card">
           <h3>Especificações</h3>
           <div class="spec-list">
             <div class="spec-row"><span>Status</span><strong style="color:#34d399;">● Em Produção</strong></div>
+            <div class="spec-row"><span>Versão</span><strong>v2.1.4</strong></div>
             <div class="spec-row"><span>Plataforma</span><strong>Android (Kotlin / Jetpack Compose)</strong></div>
             <div class="spec-row"><span>Regime / Licença</span><strong>Proprietário Fechado</strong></div>
             <div class="spec-row"><span>Grupo Controlador</span><strong>DPCorp · Grupo DP</strong></div>
@@ -609,13 +681,13 @@
       <h2 data-i18n="proj.sec.rel.h2">Outros projetos desta frente</h2>
       <div class="rel-grid">
         <a href="/projetos/dpcorp-command-center" class="rel-card"><div class="rel-thumb"><img src="/assets/command-center.webp" alt="Capa de DPCorp Command Center" loading="lazy" /><img src="/assets/logos/dpcorp-command-center.webp" alt="Logo oficial DPCorp Command Center" class="rel-logo" loading="lazy" /></div><div class="rel-body"><span class="mono" style="font-size:.7rem;color:#00f2fe;">Governança · Core</span><strong>DPCorp Command Center</strong><span>Central nativa de governança, telemetria privada, controle de agentes e protocolo Auth-Gate em tempo real.</span></div></a>
-<a href="/projetos/aegis-core" class="rel-card"><div class="rel-thumb"><img src="/assets/aegis-core.webp" alt="Capa de AEGIS CORE &amp; AdSilence" loading="lazy" /><img src="/assets/logos/aegis-core.webp" alt="Logo oficial AEGIS CORE &amp; AdSilence" class="rel-logo" loading="lazy" /></div><div class="rel-body"><span class="mono" style="font-size:.7rem;color:#00f2fe;">Segurança · Privacidade Mobile</span><strong>AEGIS CORE &amp; AdSilence</strong><span>Suíte fechada de proteção e privacidade Android com filtragem DNS/VPN local, auditoria LAN e bloqueio biométrico.</span></div></a>
+<a href="/projetos/aegis-core" class="rel-card"><div class="rel-thumb"><img src="/assets/aegis-core.webp" alt="Capa de DP Escudo &amp; DP Silêncio" loading="lazy" /><img src="/assets/logos/aegis-core.webp" alt="Logo oficial DP Escudo &amp; DP Silêncio" class="rel-logo" loading="lazy" /></div><div class="rel-body"><span class="mono" style="font-size:.7rem;color:#00f2fe;">Segurança · Privacidade Mobile</span><strong>DP Escudo &amp; DP Silêncio</strong><span>Suíte fechada de proteção e privacidade Android com filtragem DNS/VPN local, auditoria LAN e bloqueio biométrico.</span></div></a>
 <a href="/projetos/dpsysdoctor" class="rel-card"><div class="rel-thumb"><img src="/assets/dpsysdoctor.webp" alt="Capa de DPSysDoctor" loading="lazy" /><img src="/assets/logos/dpsysdoctor.webp" alt="Logo oficial DPSysDoctor" class="rel-logo" loading="lazy" /></div><div class="rel-body"><span class="mono" style="font-size:.7rem;color:#eab308;">Diagnóstico · Hardware</span><strong>DPSysDoctor</strong><span>Diagnóstico técnico de hardware, bateria, sensores, temperatura e integridade real do sistema Android.</span></div></a>
       </div>
       <div class="pager" aria-label="Navegação entre projetos">
         <a href="/projetos/aegis-core" class="pager-link prev">
-          <img src="/assets/logos/aegis-core.webp" alt="Logo AEGIS CORE &amp; AdSilence" loading="lazy" />
-          <div><small data-i18n="proj.prev">← Projeto Anterior</small><strong>AEGIS CORE &amp; AdSilence</strong></div>
+          <img src="/assets/logos/aegis-core.webp" alt="Logo DP Escudo &amp; DP Silêncio" loading="lazy" />
+          <div><small data-i18n="proj.prev">← Projeto Anterior</small><strong>DP Escudo &amp; DP Silêncio</strong></div>
         </a>
         <a href="/projetos/dpsysdoctor" class="pager-link next">
           <div><small data-i18n="proj.next">Próximo Projeto →</small><strong>DPSysDoctor</strong></div>

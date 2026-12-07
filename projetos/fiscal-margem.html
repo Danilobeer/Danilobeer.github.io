@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DP Fiscal & Margem Express (v1.0.0) — Ecossistema DP Corp</title>
-  <meta name="description" content="DP Fiscal & Margem Express (br.com.dpcorp.fiscal) — Ingestão automatizada de NF-e/NFC-e XML, conciliação de insumos com GiroSync, custo de batelada BrewLab 4.0, rateio EscalaFlow 5x2 e margem líquida por SKU." />
+  <title>DP Fiscal Margem (v1.0.3) — Ecossistema DP Corp</title>
+  <meta name="description" content="Simulador fiscal e de margem com identidade verde: custo, impostos em R$, preço, margem e status, com preço reverso, ponto de equilíbrio, histórico e matriz de SKUs — agora com dinheiro exato em ce…" />
   <meta name="theme-color" content="#03060d" />
   <link rel="canonical" href="https://danilobeer.github.io/projetos/fiscal-margem" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="DPCorp · Grupo DP" />
-  <meta property="og:title" content="DP Fiscal & Margem Express — DP Corp" />
-  <meta property="og:description" content="DP Fiscal & Margem Express (br.com.dpcorp.fiscal) — Ingestão automatizada de NF-e/NFC-e XML, conciliação de insumos com GiroSync, custo de batelada BrewLab 4.0, rateio EscalaFlow 5x2 e margem líquida por SKU." />
+  <meta property="og:title" content="DP Fiscal Margem — DPCorp" />
+  <meta property="og:description" content="Simulador fiscal e de margem com identidade verde: custo, impostos em R$, preço, margem e status, com preço reverso, ponto de equilíbrio, histórico e matriz de SKUs — agora com dinheiro exato em ce…" />
   <meta property="og:url" content="https://danilobeer.github.io/projetos/fiscal-margem" />
   <meta property="og:image" content="https://danilobeer.github.io/assets/og/og-fiscal-margem.webp" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -20,7 +20,7 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "DP Fiscal & Margem Express",
+    "name": "DP Fiscal Margem",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "Web Console (/modulos/fiscal-margem), Cloud Run FastAPI, Android Companion",
     "softwareVersion": "v1.0.0",
@@ -192,24 +192,25 @@
     <nav class="breadcrumb" aria-label="Caminho de navegação">
       <a href="/">Início</a> <span>›</span>
       <a href="/#ecossistema">Projetos</a> <span>›</span>
-      <span style="color:var(--text-primary);">DP Fiscal & Margem Express</span>
+      <span style="color:var(--text-primary);">DP Fiscal Margem</span>
     </nav>
 
     <section class="proj-hero">
       <div>
         <div class="proj-id-row">
-          <img src="/assets/logos/fiscal-margem.webp" alt="Logo oficial DP Fiscal & Margem Express" class="proj-emblem-img" style="width:66px;height:66px;" decoding="async" />
+          <img src="/assets/logos/fiscal-margem.webp" alt="Logo oficial DP Fiscal Margem" class="proj-emblem-img" style="width:66px;height:66px;" decoding="async" />
           <div>
             <div class="mono" style="font-size:0.74rem;color:#00E676;text-transform:uppercase;letter-spacing:0.08em;">Operações, Inteligência Fiscal NF-e/XML & Margem Líquida Real · Auth-Gate</div>
-            <h1>DP Fiscal & Margem Express</h1>
+            <h1>DP Fiscal Margem</h1>
           </div>
         </div>
         <div class="proj-pills">
           <span class="pill" style="color:#34d399;border-color:#34d39955;">● Em Produção (v1.1.0 · Offline-First)</span>
+          <span class="pill" style="color:#00f2fe;border-color:color-mix(in srgb, #00f2fe 45%, transparent);">v1.0.3</span>
           <span class="pill" style="color:#00f2fe;border-color:#00f2fe55;">br.com.dpcorp.fiscal</span>
           <span class="pill" style="color:#00e676;border-color:#00e67655;">NF-e XML · Custeio Real · Zero-Trust</span>
         </div>
-        <p class="proj-lead">Motor proprietário de ingestão fiscal (<strong>NF-e / NFC-e XML</strong>), apuração de custos diretos/indiretos e cálculo automatizado de <strong>margem líquida real por SKU</strong>: cruza automaticamente entradas de insumos no <strong>GiroSync</strong>, custos de batelada do <strong>Look BrewLab 4.0</strong> e rateio operacional de turnos do <strong>EscalaFlow 5x2</strong> sob governança Zero-Trust.</p>
+        <p class="proj-lead">Simulador fiscal e de margem com identidade verde: custo, impostos em R$, preço, margem e status, com preço reverso, ponto de equilíbrio, histórico e matriz de SKUs — agora com dinheiro exato em centavos (currency.js), sem erros de arredondamento. As fontes vêm de CDN: sem internet, o app usa a fonte do sistema.</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px;">
           <a href="/modulos/fiscal-margem/" class="btn btn-cyan">▶ Abrir Console Fiscal & Margem →</a>
           <a href="#manual" class="btn btn-outline">📘 Manual de Uso Operacional</a>
@@ -217,7 +218,7 @@
         </div>
       </div>
       <div class="proj-cover">
-        <img src="/assets/fiscal-margem.webp" alt="Interface DP Fiscal & Margem Express" decoding="async" />
+        <img src="/assets/fiscal-margem.webp" alt="Interface DP Fiscal Margem" decoding="async" />
       </div>
     </section>
 
@@ -301,44 +302,97 @@
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 01</span>
-            <h3>Acesso Restrito via DPCorp Auth-Gate</h3>
+            <h3>Primeiros passos</h3>
           </div>
-          <p>Abra /modulos/fiscal-margem/ e autentique-se com E-mail/Senha ou Google; o Armazenamento Local valida no servidor os perfis super_admin ou financeiro.</p>
+          <ul>
+            <li>Abra o app: ele já funciona, sem conta e sem internet.</li>
+            <li>Use as abas e os botões da tela para navegar entre as funções.</li>
+          </ul>
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 02</span>
-            <h3>Importação de XML de NF-e na Dropzone</h3>
+            <h3>Fluxos principais</h3>
           </div>
-          <p>Arraste o arquivo .xml da nota fiscal de entrada para visualizar imediatamente o resumo de tributos (ICMS, IPI, PIS, COFINS) e itens.</p>
+          <ul>
+            <li><strong>Simular:</strong> informe o custo do insumo, da mão de obra e dos impostos (em R$) para ver o custo total, o lucro e a margem.</li>
+            <li><strong>Definir o preço:</strong> informe o preço de venda: o app calcula a margem em % e o status (abaixo, dentro ou acima da margem alvo).</li>
+            <li><strong>Comparar cenários:</strong> ajuste os valores para comparar cenários de preço antes de decidir.</li>
+            <li><strong>Exportar CSV:</strong> use a exportação em CSV para abrir a simulação no Excel ou no Planilhas.</li>
+            <li><strong>Preço reverso:</strong> na seção 4, informe a margem alvo (%) e o app calcula o preço de venda a partir do custo total do simulador.</li>
+            <li><strong>Ponto de equilíbrio:</strong> informe os custos fixos do mês; o app calcula quantas unidades precisam ser vendidas para cobrir os fixos (fixos ÷ margem por unidade).</li>
+            <li><strong>Histórico:</strong> use <strong>Salvar simulação</strong> para guardar o cenário atual (custo, preço e margem) e consultar depois.</li>
+          </ul>
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 03</span>
-            <h3>Conciliação Automática de Custos</h3>
+            <h3>Perfil local (opcional)</h3>
           </div>
-          <p>Confirme a gravação auditada no Armazenamento Local para atualizar o custo médio de insumos integrado ao GiroSync e às bateladas do Look BrewLab 4.0.</p>
+          <p>O app funciona <strong>sem login</strong>. O botão <strong>“Perfil local”</strong> no canto inferior direito cria uma conta só neste aparelho (hash SHA-256 com salt, sem nuvem). Não existe conta padrão.</p>
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 04</span>
-            <h3>Simulação de Preço de Venda & Markup</h3>
+            <h3>Seus dados e exportação</h3>
           </div>
-          <p>No Simulador Instantâneo, informe Custo de Insumo, Rateio de Mão de Obra e Impostos Unitários para validar a margem líquida antes de precificar.</p>
+          <p>Os dados da simulação ficam só neste aparelho (armazenamento local). Use a exportação em CSV para guardar o resultado — não há sincronização com servidor.</p>
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 05</span>
-            <h3>Auditoria na Matriz Semafórica de SKUs</h3>
+            <h3>Solução de problemas</h3>
           </div>
-          <p>Filtre a tabela de SKUs e priorize itens sinalizados em Âmbar (margem comprimida) ou Carmesim (&lt; 10% ou desvio abrupto de fornecedor).</p>
+          <ul>
+            <li><strong>Margem negativa?</strong> Confira se o preço de venda cobre custo + impostos; margem negativa significa prejuízo na venda.</li>
+            <li><strong>Layout diferente sem internet?</strong> É a fonte do CDN indisponível; os cálculos não são afetados.</li>
+            <li><strong>Os dados sumiram?</strong> Tudo fica no armazenamento interno do app. Limpar os dados do app nas configurações do Android apaga tudo — exporte antes (abaixo).</li>
+            <li><strong>Um botão não responde?</strong> Feche o app e abra novamente. O app não precisa de internet para funcionar.</li>
+            <li><strong>O app pediu login?</strong> Não deve pedir. O login é opcional: use o botão “Perfil local” só se quiser identificar a sessão.</li>
+            <li><strong>Exportação não baixou?</strong> Confira a pasta Downloads do aparelho e permita o armazenamento ao navegador do app, se solicitado.</li>
+          </ul>
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 06</span>
-            <h3>Governança & Trilha Append-Only</h3>
+            <h3>Privacidade</h3>
           </div>
-          <p>Todas as importações e revisões geram eventos imutáveis em audit_logs (sem permissão de edição ou exclusão por operadores comuns).</p>
+          <p>Sem conta Google, sem rastreamento e sem telemetria. Nenhum dado sai do aparelho, exceto quando <strong>você</strong> exporta ou partilha manualmente. O manual é acessível sem login.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 07</span>
+            <h3>Limitação honesta</h3>
+          </div>
+          <p>As fontes do módulo vêm de CDN (Google Fonts): sem internet, o app cai para a fonte do sistema — os cálculos continuam funcionando. O link “← Portal” não tem destino dentro do app.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 08</span>
+            <h3>Configurações do app (novidade)</h3>
+          </div>
+          <p>O botão <strong>“⚙ Configurações”</strong> no canto inferior esquerdo, acima do botão Manual, abre os ajustes do app: <strong>modo escuro / modo claro</strong> (o claro é um tema claro de verdade, com o verde do app como acento), <strong>idioma</strong> (português, inglês ou espanhol — títulos, botões e rótulos principais), <strong>verificar atualizações</strong> (consulta a página do projeto no portal; se houver versão nova, avisa, mas não baixa nem instala sozinho), <strong>limpar dados locais</strong> (com confirmação), <strong>sobre/versão</strong> e <strong>redefinir preferências</strong>. Tudo fica salvo no aparelho.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 09</span>
+            <h3>Glossário</h3>
+          </div>
+          <p><strong>Margem:</strong> a parte do preço de venda que sobra depois de pagar os custos — margem = (preço − custo) ÷ preço. <strong>Markup:</strong> o acréscimo sobre o custo para chegar ao preço (preço = custo × (1 + markup)). <strong>ICMS:</strong> imposto estadual sobre a circulação de mercadorias. <strong>IPI:</strong> imposto federal sobre produtos industrializados. <strong>PIS e COFINS:</strong> contribuições federais sobre o faturamento. <strong>NF-e:</strong> nota fiscal eletrônica, o documento da venda/compra. <strong>SKU:</strong> o código de cada produto. <strong>Ponto de equilíbrio:</strong> a quantidade vendida em que o lucro é zero — abaixo disso, prejuízo; acima, lucro. <strong>Preço reverso:</strong> calcular o preço a partir da margem desejada, em vez de calcular a margem a partir do preço.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 10</span>
+            <h3>Dinheiro exato (novidade)</h3>
+          </div>
+          <p>As contas de dinheiro agora usam centavos inteiros (biblioteca aberta currency.js): o custo, o lucro e a margem não sofrem mais os erros de arredondamento do ponto flutuante (como 2,5199999), e os valores aparecem no formato brasileiro (R$ 1.234,56).</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 11</span>
+            <h3>Código aberto usado</h3>
+          </div>
+          <p>O cálculo em centavos exatos usa o <strong>currency.js v2.0.4</strong> (MIT — Copyright (c) 2021 Jason Wilson — scurker/currency.js), embutido no app para funcionar offline.</p>
         </div>
       </div>
       <div class="dist-box" role="note" aria-label="Distribuição e Acesso Controlado">
@@ -360,6 +414,7 @@
           <h3>Especificações de Produção</h3>
           <div class="spec-list">
             <div class="spec-row"><span>Status Operacional</span><strong class="">● Publicado em Produção (v1.0.0 · Ativo #23)</strong></div>
+            <div class="spec-row"><span>Versão</span><strong>v1.0.3</strong></div>
             <div class="spec-row"><span>Package ID Companion</span><strong class="mono">br.com.dpcorp.fiscal</strong></div>
             <div class="spec-row"><span>Console Web Protegido</span><strong class="mono">/modulos/fiscal-margem/</strong></div>
             <div class="spec-row"><span>Micro-Serviço Backend</span><strong class="mono">dp-fiscal-margem-api (Cloud Run · southamerica-east1)</strong></div>

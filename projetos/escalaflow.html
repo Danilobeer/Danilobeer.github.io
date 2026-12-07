@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EscalaFlow 5x2 — Manual de Uso &amp; Vitrine Oficial | DP Corp</title>
-  <meta name="description" content="EscalaFlow 5x2 (br.com.dpcorp.escalaflow) — Sistema comercial de gestão de escalas 5x2 com transição EC 141/2026 (42h/40h), picos, almoço, feriados 12h–20h, impressão A4 e comunicados via WhatsApp." />
+  <title>EscalaFlow 5x2 (v1.3.3) — Manual de Uso &amp; Vitrine Oficial | DP Corp</title>
+  <meta name="description" content="Sistema comercial leve e amigável para gestão completa de escalas 5x2 em lojas e varejo: automatiza a escala semanal, picos, feriados, trocas e o envio por WhatsApp — agora com folga fixa semanal p…" />
   <meta name="theme-color" content="#03060d" />
   <link rel="canonical" href="https://danilobeer.github.io/projetos/escalaflow" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="DPCorp · Grupo DP" />
-  <meta property="og:title" content="EscalaFlow 5x2 — Gestão Comercial de Escalas &amp; Manual de Uso" />
-  <meta property="og:description" content="Gestão amigável de escalas 5x2 (EC 141/2026 • 42h/40h), horários de pico, feriados, impressão A4 paisagem e comunicados no WhatsApp." />
+  <meta property="og:title" content="EscalaFlow 5x2 — DPCorp" />
+  <meta property="og:description" content="Sistema comercial leve e amigável para gestão completa de escalas 5x2 em lojas e varejo: automatiza a escala semanal, picos, feriados, trocas e o envio por WhatsApp — agora com folga fixa semanal p…" />
   <meta property="og:url" content="https://danilobeer.github.io/projetos/escalaflow" />
   <meta property="og:image" content="https://danilobeer.github.io/assets/escalaflow.webp" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -303,12 +303,11 @@
         </div>
         <div class="proj-pills">
           <span class="pill" style="color:#34d399;border-color:rgba(16,185,129,0.38);">● Em Produção (v1.3.0)</span>
+          <span class="pill" style="color:#00f2fe;border-color:color-mix(in srgb, #00f2fe 45%, transparent);">v1.3.3</span>
           <span class="pill" style="color:#5eead4;border-color:rgba(45,212,191,0.4);">br.com.dpcorp.escalaflow</span>
           <span class="pill" style="color:#7dd3fc;border-color:rgba(56,189,248,0.4);">EC 141/2026 · 42h / 40h</span>
         </div>
-        <p class="proj-lead">
-          Sistema comercial leve e amigável para gestão completa de escalas 5x2 em lojas e varejo: automatiza folgas, horários de pico, revezamento de almoço, feriados (12h–20h), impressão A4 paisagem e comunicados manuais via WhatsApp sob proteção do <strong>DPCorp Auth-Gate</strong>.
-        </p>
+        <p class="proj-lead">Sistema comercial leve e amigável para gestão completa de escalas 5x2 em lojas e varejo: automatiza a escala semanal, picos, feriados, trocas e o envio por WhatsApp — agora com folga fixa semanal por colaborador (RRULE) e Configurações com tema claro/escuro e idiomas. No app, sem login e sem janela de 90 minutos.</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px;">
           <a href="/modulos/escalaflow/" class="btn btn-teal">▶ Abrir EscalaFlow 5x2 (Console) →</a>
           <a href="#manual" class="btn btn-outline">📘 Manual de Como Usar</a>
@@ -393,114 +392,139 @@
     <section class="sec" id="manual">
       <span class="tag">// Guia Operacional Passo a Passo</span>
       <h2>Manual Completo de Como Usar o EscalaFlow 5x2</h2>
-      <p style="color:var(--text-secondary);max-width:780px;margin-bottom:22px;">
-        Siga o roteiro prático abaixo para configurar sua loja, gerar escalas semanais sem conflitos de horário de almoço, gerenciar feriados/trocas e distribuir a escala para sua equipe em poucos minutos.
-      </p>
+      <p style="color:var(--text-secondary);max-width:780px;margin-bottom:22px;">o EscalaFlow 5x2 Guia passo a passo para gestores de loja, líderes de equipe e operação comercial diária.</p>
 
       <div class="manual-steps">
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 01</span>
-            <h3>Acesso Gestor pelo DPCorp Auth-Gate (90 min)</h3>
+            <h3>Acesso aberto — sem login e sem janela de 90 minutos</h3>
           </div>
-          <p>Para proteger os dados da equipe, a edição da escala exige autenticação do gestor homologado:</p>
-          <ul>
-            <li>Clique em <strong>Abrir EscalaFlow 5x2</strong> nesta página ou na seção <em>Operações &amp; Gestão Comercial</em> da Home.</li>
-            <li>Toque em <strong>Entrar com Google (Gestor Autorizado)</strong>. O servidor valida sua permissão Zero-Trust e libera uma janela de <strong>90 minutos</strong>.</li>
-            <li>No topo da tela, acompanhe o contador <span class="mono">AUTH-GATE ATIVO</span> e clique em <strong>+90m</strong> sempre que desejar estender a sessão.</li>
-          </ul>
+          <p>Ao abrir o módulo, você já está no Modo Aberto: não há login nem janela de 90 minutos no app — o trabalho fica salvo neste aparelho. Se quiser identificar a sessão, use o botão “Perfil local” no canto inferior direito (conta só local, opcional).</p>
         </div>
-
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 02</span>
-            <h3>Definir Semana, Horário da Loja e Regime (42h / 40h)</h3>
+            <h3>Configurar Loja, Semana &amp; Regime EC 141/2026</h3>
           </div>
-          <p>Na barra superior da aba <strong>Escala 5x2</strong>, configure os parâmetros gerais da unidade:</p>
-          <ul>
-            <li><strong>Semana (Seg):</strong> escolha a segunda-feira da semana desejada (as datas aparecem automaticamente nas colunas Seg–Dom e na impressão).</li>
-            <li><strong>Abertura e Fechamento:</strong> padrão comercial Seg–Sáb das <strong>09:00 às 22:00</strong> e Domingos das <strong>12:00 às 20:00</strong>.</li>
-            <li><strong>Regime (EC 141/26):</strong> selecione <strong>42h/sem (8h24/dia)</strong> para a transição de Dez/2026 ou <strong>40h/sem (8h00/dia)</strong> para Dez/2027.</li>
-            <li><strong>Especial Final de Ano:</strong> marque esta caixa em dezembro para ampliar Seg–Sáb até <strong>23:00</strong> (mantendo Domingos e Feriados em 12:00–20:00).</li>
-          </ul>
+          <p>Na aba Escala 5x2, selecione a segunda-feira da Semana, ajuste abertura/fechamento (padrão Seg–Sáb 09:00–22:00) e escolha o regime: 42h/sem (8h24/dia) ou 40h/sem (8h00/dia). Em dezembro, marque Especial Final de Ano para estender Seg–Sáb até 23:00.</p>
         </div>
-
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 03</span>
-            <h3>Cadastrar Equipe e Cobertura Mínima por Cargo</h3>
+            <h3>Cadastrar Equipe &amp; Cobertura Mínima por Cargo</h3>
           </div>
-          <p>Abra a aba <strong>Gestão de Equipe</strong> para montar o quadro da loja (suporta de 5 a 500+ pessoas):</p>
-          <ul>
-            <li>Informe <strong>Nome Completo</strong>, <strong>Cargo</strong> (<em>Caixa, Vendedor, Estoque ou Gerência</em>), <strong>Turno Base</strong> (abertura, intermediário ou fechamento) e <strong>WhatsApp</strong>.</li>
-            <li>Clique em <strong>Cadastrar na Escala 5x2</strong> (ou em <strong>Editar</strong> na tabela ao lado para atualizar qualquer colaborador existente).</li>
-            <li>Em <strong>Cobertura Mínima Diária por Cargo</strong>, defina quantas pessoas de cada função precisam estar trabalhando por dia (ex.: mín. 2 Caixas e 3 Vendedores).</li>
-          </ul>
+          <p>Na aba Gestão de Equipe, cadastre colaboradores informando Nome, Cargo (Caixa, Vendedor, Estoque, Gerência), Turno Base e WhatsApp. Ao lado, defina o Mín/dia de cada cargo para receber alertas automáticos caso falte cobertura no salão.</p>
         </div>
-
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 04</span>
-            <h3>Configurar Dias de Pico e Feriados na Semana</h3>
+            <h3>Picos da Loja, Domingos &amp; Feriados (12h–20h)</h3>
           </div>
-          <p>Evite filas sem atendimento nos momentos de maior movimento e organize feriados em 1 clique:</p>
-          <ul>
-            <li><strong>Dias de Pico:</strong> clique nos dias mais fortes (ex.: <em>Sex, Sáb, Dom</em>), defina a faixa (ex.: <strong>17:00 às 21:00</strong>) e o <strong>Mín. Ativos no Pico</strong>.</li>
-            <li><strong>Feriado na Semana:</strong> selecione o dia do feriado (ex.: <em>Quarta-feira</em>) e confirme o horário (padrão <strong>12:00–20:00</strong>). O sistema escala automaticamente equipe reduzida (~50% de cada cargo) e atribui <strong>FOLGA FERIADO</strong> aos demais.</li>
-          </ul>
+          <p>Marque os Dias de Pico (ex.: Sex, Sáb, Dom das 17:00 às 21:00) e o mínimo de pessoas ativas. Se houver feriado na semana, selecione-o em Feriado na Semana: o sistema aplica horário 12:00–20:00, escala ~50% por cargo e marca os demais com FOLGA FERIADO.</p>
         </div>
-
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 05</span>
-            <h3>Gerar Escala 5x2 Automática e Editar Células</h3>
+            <h3>Gerar Escala Automática &amp; Editar Células</h3>
           </div>
-          <p>Monte a semana inteira em 1 segundo e faça ajustes finos onde precisar:</p>
-          <ul>
-            <li>Clique em <strong>Gerar Escala 5x2 Automática</strong>: o algoritmo distribui 2 folgas por colaborador e escalona os horários de almoço (60/90/120 min) fora do horário de pico.</li>
-            <li><strong>Edição Manual:</strong> clique sobre <strong>qualquer célula da Grade Semanal</strong> para alterar o dia entre <em>Trabalha</em>, <em>Folga (5x2)</em> ou <em>Folga Feriado</em>, ou ajustar Entrada, Saída e Almoço.</li>
-            <li><strong>Validação Automática:</strong> se algum ajuste violar a <strong>interjornada mínima de 11h</strong>, ultrapassar o limite semanal ou deixar o salão descoberto, o painel amarelo de alertas avisa na hora.</li>
-            <li>Role até <strong>Cobertura Hora a Hora</strong> para ver quantos colaboradores estão ativos no salão vs. em almoço em cada faixa horária.</li>
-          </ul>
+          <p>Clique em Gerar Escala 5x2 Automática para distribuir 2 folgas por pessoa e escalonar o almoço fora do pico. Para ajustes pontuais, clique sobre qualquer dia/célula da tabela para mudar entrada, saída, almoço ou folga e confira a barra Cobertura Hora a Hora abaixo.</p>
         </div>
-
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 06</span>
-            <h3>Comunicar Equipe e Enviar no WhatsApp (Sem APIs)</h3>
+            <h3>Enviar no WhatsApp (Grupo ou Individual sem APIs)</h3>
           </div>
-          <p>Compartilhe a escala direto pelo celular ou computador sem depender de APIs pagas:</p>
-          <ul>
-            <li><strong>Envio Individual Rápido:</strong> na própria Grade 5x2 ou na aba Equipe, clique no botão verde <strong>WA</strong> ao lado do nome do colaborador para abrir o WhatsApp já preenchido com os 7 dias, turnos e almoço dele.</li>
-            <li><strong>Envio para o Grupo da Loja:</strong> clique em <strong>Compartilhar Manualmente no WhatsApp</strong> (usa o menu nativo do celular) ou em <strong>Copiar Escala p/ Grupo WhatsApp</strong>.</li>
-            <li><strong>Confirmação de Ciência:</strong> na aba <strong>Comunicados</strong>, clique sobre o nome de cada destinatário para marcar <strong>Ciente (✓)</strong> e acompanhar a taxa de leitura no topo.</li>
-          </ul>
+          <p>Clique no botão WA ao lado do nome do colaborador para abrir a escala individual de 7 dias direto no WhatsApp dele, ou acesse Comunicados para copiar/compartilhar o resumo do grupo e marcar quem já deu Ciente (✓).</p>
         </div>
-
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 07</span>
-            <h3>Aprovar Trocas de Turno e Vagas Abertas</h3>
+            <h3>Trocas de Turno &amp; Vagas Abertas (Open Shifts)</h3>
           </div>
-          <p>Gerencie imprevistos sem bagunçar a cobertura da loja na aba <strong>Trocas &amp; Vagas</strong>:</p>
-          <ul>
-            <li>Clique em <strong>+ Nova Troca</strong>, escolha o solicitante, o substituto, o dia da semana e o motivo.</li>
-            <li>Ao clicar em <strong>Aprovar &amp; Trocar</strong>, o EscalaFlow inverte automaticamente os turnos/folgas dos dois colaboradores na Grade 5x2 e registra o comunicado oficial.</li>
-            <li>Surgiu uma ausência? Clique em <strong>+ Publicar Vaga</strong>, selecione o colaborador substituto na lista e clique em <strong>Assumir</strong> para gravar direto na escala.</li>
-          </ul>
+          <p>Na aba Trocas &amp; Vagas, registre pedidos com + Nova Troca; ao clicar em Aprovar &amp; Trocar, os horários dos dois colaboradores são invertidos automaticamente na Grade 5x2. Use + Publicar Vaga para cobrir ausências rapidamente.</p>
         </div>
-
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 08</span>
-            <h3>Imprimir Quadro A4 Paisagem, CSV e Salvar na Nuvem</h3>
+            <h3>Impressão A4 Paisagem, CSV, Backup &amp; Nuvem</h3>
           </div>
-          <p>Exporte documentos oficiais para auditoria/mural e mantenha seus dados sincronizados:</p>
+          <p>Use Imprimir A4 para gerar a folha limpa de mural com cabeçalho da loja e linha de Visto do Gestor, Exportar CSV para abrir no Excel, e na aba Configurações ative o Modo Escuro ou clique em Salvar na Nuvem para sincronizar entre celular e computador.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 09</span>
+            <h3>Manual no app — o que muda aqui</h3>
+          </div>
+          <p>No app, <strong>não há “Entrar com Google” nem janela de 90 minutos</strong> (o passo 1 do manual acima é do portal): o app funciona aberto, sem login. O botão <strong>“Perfil local”</strong> no canto inferior direito é opcional e só guarda uma conta neste aparelho.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 10</span>
+            <h3>Perfil local (opcional)</h3>
+          </div>
+          <p>O app funciona <strong>sem login</strong>. O botão <strong>“Perfil local”</strong> no canto inferior direito cria uma conta só neste aparelho (hash SHA-256 com salt, sem nuvem). Não existe conta padrão.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 11</span>
+            <h3>Seus dados e exportação</h3>
+          </div>
+          <p>Todos os dados ficam <strong>só neste aparelho</strong> (armazenamento local), sem servidor e sem sincronização automática. Use os botões de exportação do módulo (JSON/CSV) para backup antes de limpar os dados do app — limpar os dados apaga tudo.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 12</span>
+            <h3>Solução de problemas</h3>
+          </div>
           <ul>
-            <li><strong>Imprimir A4:</strong> gera automaticamente a planilha limpa em <strong>A4 Paisagem</strong> com o Nome da Loja, período da semana e linha para <em>Visto do Gestor</em> (ocultando botões e menus).</li>
-            <li><strong>Exportar CSV:</strong> baixa a tabela compatível com Microsoft Excel e Google Planilhas com o total de horas semanais por colaborador.</li>
-            <li><strong>Configurações, Modo Escuro &amp; Nuvem:</strong> na aba <strong>Configurações</strong>, personalize o <strong>Nome da Loja</strong>, ative o <strong>Modo Escuro</strong>, baixe um <strong>Backup (.json)</strong> ou clique em <strong>Salvar Localmente</strong> para sincronizar no armazenamento local entre celular e computador.</li>
+            <li><strong>Os dados sumiram?</strong> Tudo fica no armazenamento interno do app. Limpar os dados do app nas configurações do Android apaga tudo — exporte antes (abaixo).</li>
+            <li><strong>Um botão não responde?</strong> Feche o app e abra novamente. O app não precisa de internet para funcionar.</li>
+            <li><strong>O app pediu login?</strong> Não deve pedir. O login é opcional: use o botão “Perfil local” só se quiser identificar a sessão.</li>
+            <li><strong>Exportação não baixou?</strong> Confira a pasta Downloads do aparelho e permita o armazenamento ao navegador do app, se solicitado.</li>
           </ul>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 13</span>
+            <h3>Privacidade e limitação honesta</h3>
+          </div>
+          <p>Sem conta Google, sem rastreamento e sem telemetria. Nenhum dado sai do aparelho, exceto quando <strong>você</strong> exporta ou partilha manualmente. O módulo indica “Modo Aberto, sem Serviço Externo Auth”. Links wa.me e o link “Ver Página Oficial no Portal” precisam de internet e não abrem nada dentro do app.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 14</span>
+            <h3>Configurações do app (novidade)</h3>
+          </div>
+          <p>O botão <strong>“⚙ Configurações”</strong> no canto inferior esquerdo abre os ajustes do app: <strong>modo escuro / modo claro</strong> (o claro é o tema areia do EscalaFlow; o escuro usa o tema escuro próprio do módulo), <strong>idioma</strong> (português, inglês ou espanhol — navegação, botões e rótulos principais), <strong>verificar atualizações</strong> (consulta a página do projeto no portal; se houver versão nova, avisa, mas não baixa nem instala sozinho), <strong>limpar dados locais</strong> (com confirmação), <strong>sobre/versão</strong> e <strong>redefinir preferências</strong>. Tudo fica salvo no aparelho. O botão “Buscar Atualização” da aba Config do módulo abre a mesma verificação honesta das Configurações do app; o interruptor “Puxar Atualizações Automaticamente” não tem efeito dentro do app.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 15</span>
+            <h3>Horas no período (novidade)</h3>
+          </div>
+          <p>Abaixo dos indicadores, o cartão <strong>Horas no período</strong> soma, por colaborador, os dias de trabalho na escala gerada vezes a duração do turno — uma estimativa local para conferir a carga de cada um antes de publicar. Não conta horas extras nem banco de horas.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 16</span>
+            <h3>Folga fixa semanal (novidade)</h3>
+          </div>
+          <p>Na edição do colaborador, o campo <strong>Folga fixa semanal (RRULE)</strong> fixa um dia da semana como folga toda semana (por exemplo, toda segunda-feira). O gerador automático respeita essa folga e ajusta o rodízio para manter 2 dias de folga por semana; o cartão <strong>Horas no período</strong> reflete a mudança automaticamente. A recorrência segue o padrão RRULE (FREQ=WEEKLY), gerada localmente pela biblioteca aberta rrule.js.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 17</span>
+            <h3>Glossário</h3>
+          </div>
+          <p><strong>Escala 5x2:</strong> 5 dias de trabalho e 2 de folga por semana, em rodízio. <strong>Interjornada:</strong> descanso mínimo de 11h entre jornadas (CLT, art. 66). <strong>Rodízio:</strong> revezamento das folgas entre a equipe. <strong>Ciente (✓):</strong> confirmação de leitura do comunicado pelo colaborador. <strong>Open shift (vaga aberta):</strong> turno sem dono fixo, que qualquer colaborador pode assumir. <strong>RRULE:</strong> regra de recorrência (padrão RFC 5545) — aqui, “toda semana, no mesmo dia da semana”; o app usa a biblioteca aberta rrule.js para gerar as datas.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 18</span>
+            <h3>Código aberto usado</h3>
+          </div>
+          <p>A folga fixa semanal usa o <strong>rrule.js v2.8.1</strong> (BSD 3-Clause — Copyright 2010, Jakub Roztocil and Lars Schöning — jkbrzt/rrule), embutido no módulo para funcionar offline.</p>
         </div>
       </div>
 
@@ -519,15 +543,10 @@
       <h2>Identidade visual própria, ficha técnica &amp; segurança</h2>
       <div class="card">
         <h3>Identidade Visual Comercial Independente</h3>
-        <p>
-          Diferente dos utilitários de infraestrutura em tema escuro profundo da holding, o <strong>EscalaFlow 5x2</strong> preserva uma identidade visual comercial clara, leve e amigável para uso prolongado em escritórios, balcões e gerências de loja — oferecendo também <strong>Modo Escuro opcional</strong> na aba Configurações.
-        </p>
+        <p>Identidade teal (#0D9488) com o ciano do portal, tema claro padrão e escuro próprio do módulo — a cara de uma ferramenta de loja, rápida de ler no salão.</p>
         <div class="swatches">
-          <div class="swatch"><span class="swatch-dot" style="background:#F8FAFC;"></span><div><strong class="mono">#F8FAFC</strong><small>Fundo Claro Loja</small></div></div>
-          <div class="swatch"><span class="swatch-dot" style="background:#0D9488;"></span><div><strong class="mono">#0D9488</strong><small>Verde-Água Comercial</small></div></div>
-          <div class="swatch"><span class="swatch-dot" style="background:#0284C7;"></span><div><strong class="mono">#0284C7</strong><small>Azul Céu Operacional</small></div></div>
-          <div class="swatch"><span class="swatch-dot" style="background:#F59E0B;"></span><div><strong class="mono">#F59E0B</strong><small>Âmbar Alertas CLT</small></div></div>
-        </div>
+<div class="swatch"><span class="swatch-dot" style="background:#0D9488;"></span><div><strong class="mono">#0D9488</strong><small>Teal</small></div></div><div class="swatch"><span class="swatch-dot" style="background:#00F2FE;"></span><div><strong class="mono">#00F2FE</strong><small>Ciano DPCorp</small></div></div><div class="swatch"><span class="swatch-dot" style="background:#F5F5F0;"></span><div><strong class="mono">#F5F5F0</strong><small>Fundo claro</small></div></div>
+      </div>
       </div>
 
       <div class="spec-grid">
@@ -535,6 +554,7 @@
           <h3>Especificações Técnicas</h3>
           <div class="spec-list">
             <div class="spec-row"><span>Status</span><strong style="color:#34d399;">● Publicado em Produção (v1.3.0-commercial)</strong></div>
+            <div class="spec-row"><span>Versão</span><strong>v1.3.3</strong></div>
             <div class="spec-row"><span>Namespace</span><strong class="mono">br.com.dpcorp.escalaflow</strong></div>
             <div class="spec-row"><span>Rota Oficial</span><strong class="mono">/modulos/escalaflow/</strong></div>
             <div class="spec-row"><span>Controle de Acesso</span><strong>DPCorp Auth-Gate (Janela 90 min + Zero-Trust)</strong></div>

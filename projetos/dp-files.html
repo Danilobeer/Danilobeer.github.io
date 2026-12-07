@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DP Files — Ecossistema DP Corp</title>
-  <meta name="description" content="Gerenciador de arquivos corporativo para Android com Storage Access Framework, cofre local e navegação instantânea." />
+  <title>DP Files (v2.4.4) — Ecossistema DP Corp</title>
+  <meta name="description" content="Gerenciador de arquivos com identidade violeta: lista Downloads, Documentos e Imagens reais, com busca aproximada (tolera erros de digitação e acentos), filtro por tipo com centenas de extensões, f…" />
   <meta name="theme-color" content="#03060d" />
   <link rel="canonical" href="https://danilobeer.github.io/projetos/dp-files" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -12,7 +12,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="DPCorp · Grupo DP" />
   <meta property="og:title" content="DP Files — DPCorp" />
-  <meta property="og:description" content="Gerenciador de arquivos corporativo para Android com Storage Access Framework, cofre local e navegação instantânea." />
+  <meta property="og:description" content="Gerenciador de arquivos com identidade violeta: lista Downloads, Documentos e Imagens reais, com busca aproximada (tolera erros de digitação e acentos), filtro por tipo com centenas de extensões, f…" />
   <meta property="og:url" content="https://danilobeer.github.io/projetos/dp-files" />
   <meta property="og:image" content="https://danilobeer.github.io/assets/dp-files.webp" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -302,7 +302,7 @@
         <summary>Segurança &amp; Rede (4)</summary>
         <div class="mob-sub">
           <a href="/projetos/dpcorp-command-center">DPCorp Command Center</a>
-          <a href="/projetos/aegis-core">AEGIS CORE &amp; AdSilence</a>
+          <a href="/projetos/aegis-core">DP Escudo &amp; DP Silêncio</a>
           <a href="/projetos/dpnetcontrol">DPNetControl</a>
           <a href="/projetos/dpsysdoctor">DPSysDoctor</a>
         </div>
@@ -312,9 +312,9 @@
         <div class="mob-sub">
           <a href="/projetos/dp-files">DP Files</a>
           <a href="/projetos/dpradar">DPRadar</a>
-          <a href="/projetos/auracast-tv">AuraCast TV</a>
+          <a href="/projetos/auracast-tv">DP CastTV</a>
           <a href="/projetos/dpmultitela">DPMultiTela</a>
-          <a href="/projetos/dpsmarthome">DPSmartHome</a>
+          <a href="/projetos/dpsmarthome">DPCorp Casa Inteligente</a>
         </div>
       </details>
       <details class="mob-acc">
@@ -322,7 +322,7 @@
         <div class="mob-sub">
           <a href="/projetos/dp-creator">DP Creator Hub</a>
           <a href="/projetos/dpstudioia">DPStudioIA</a>
-          <a href="/projetos/toklive">TokLiveAssistantApp</a>
+          <a href="/projetos/toklive">DP Live Assistant</a>
         </div>
       </details>
       <details class="mob-acc">
@@ -360,9 +360,10 @@
         </div>
         <div class="proj-pills">
           <span class="pill" style="color:#34d399;border-color:rgba(16,185,129,0.38);">● Em Produção</span>
+          <span class="pill" style="color:#00f2fe;border-color:color-mix(in srgb, #00f2fe 45%, transparent);">v2.4.4</span>
           <span class="pill" style="color:#38bdf8;border-color:color-mix(in srgb, #38bdf8 45%, transparent);">Ecossistema DPCorp</span>
         </div>
-        <p class="proj-lead">Gerenciador de arquivos corporativo para Android com Storage Access Framework, cofre local e navegação instantânea.</p>
+        <p class="proj-lead">Gerenciador de arquivos com identidade violeta: lista Downloads, Documentos e Imagens reais, com busca aproximada (tolera erros de digitação e acentos), filtro por tipo com centenas de extensões, favoritos e detecção de duplicados. Só listagem: não apaga, renomeia, move ou edita arquivos.</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px;">
           <a href="/#ecossistema" class="btn btn-outline" data-i18n="proj.back">← Todos os <span class="dp-public-count">30</span> Projetos</a>
           <a href="/engenharia" class="btn btn-outline" data-i18n="proj.eng">Padrão de Engenharia</a>
@@ -419,127 +420,98 @@
     <section class="sec" id="manual">
       <span class="tag" data-i18n="proj.sec.man.tag">// Documentação</span>
       <h2 data-i18n="proj.sec.man.h2">Manual de Uso &amp; Guia Operacional</h2>
-            <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">Manual completo do DP Files em 10 passos: liste e organize os arquivos do aparelho com rapidez, sem anúncios e sem nuvem. O app só lista arquivos — não apaga, não renomeia, não move e não edita nada.</p>
+            <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">arquivos do aparelho: lista Downloads, Documentos e Imagens reais, com busca, ordenação, filtro por tipo, favoritos e detecção de duplicados. O app funciona sem login; este guia está sempre disponível aqui.</p>
       <div class="manual-steps">
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 01</span>
-            <h3>Requisitos e instalação</h3>
+            <h3>Primeiros passos</h3>
           </div>
-          <p>Android 9 ou superior (API 28+), com suporte ao Storage Access Framework (SAF) oficial do Android. Instalação manual pelo canal controlado da DPCorp.</p>
           <ul>
-            <li>Não é necessário root nem permissão ampla de arquivos.</li>
-            <li>O app trabalha sobre o SAF oficial; fora dele, não há acesso a arquivos.</li>
+            <li>Abra o app: ele já funciona, sem conta e sem internet.</li>
+            <li>Use as abas no topo para navegar entre as funções: <strong>Downloads</strong>, <strong>Documentos</strong>, <strong>Imagens</strong>, <strong>Resumo</strong> e <strong>Sobre</strong>.</li>
+            <li>Leia a aba <strong>Sobre</strong> para conhecer as limitações honestas do app.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 02</span>
-            <h3>Primeiro uso</h3>
+            <h3>Configurações (botão no canto inferior esquerdo)</h3>
           </div>
-          <p>Na primeira abertura, o DP Files já lista as pastas principais do aparelho — Downloads, Documentos e Imagens — com nome, tamanho e data de cada arquivo.</p>
           <ul>
-            <li>Não há cadastro nem login obrigatório.</li>
-            <li>Se uma pasta aparecer vazia, confira se há arquivos nela pelo gerenciador do sistema.</li>
+            <li>Toque em <strong>⚙ Configurações</strong> no canto inferior esquerdo da tela principal para abrir os ajustes do app.</li>
+            <li><strong>Modo escuro / modo claro:</strong> escolha o tema. O modo claro é um tema claro de verdade — fundo claro, texto escuro e o violeta do DP Files como acento. A escolha fica salva e vale ao reabrir o app.</li>
+            <li><strong>Idioma:</strong> escolha Português, English ou Español. Navegação, botões, títulos e rótulos principais passam para o idioma escolhido e a escolha fica salva no aparelho. O texto deste manual continua em português.</li>
+            <li><strong>Verificar atualizações:</strong> o app consulta a página do projeto no portal e compara com a versão instalada. Se houver versão nova, ele avisa — mas não baixa nem instala sozinho: baixe a versão nova no portal ou no Drive e instale por cima desta. Sem internet ou sem versão legível na página, ele diz que não foi possível confirmar.</li>
+            <li><strong>Limpar dados locais:</strong> apaga todos os dados do app neste aparelho (favoritos e a sessão do perfil local) depois de confirmar. Exporte antes, se precisar.</li>
+            <li><strong>Redefinir preferências:</strong> volta tema e idioma para o padrão do app.</li>
+            <li><strong>Sobre / versão:</strong> mostra a versão instalada, o pacote e a página do projeto no portal.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 03</span>
-            <h3>Navegar por categorias</h3>
+            <h3>Fluxos principais</h3>
           </div>
-          <p>Navegue por categorias — documentos, imagens, vídeos, áudios, downloads e pacotes — para localizar arquivos em segundos.</p>
           <ul>
-            <li>Alterne entre memória interna, diretórios de projeto e unidades externas.</li>
-            <li>Use a categoria certa antes de buscar: a busca é mais rápida num conjunto menor.</li>
+            <li><strong>Trocar de pasta:</strong> use as abas <strong>Downloads</strong>, <strong>Documentos</strong> e <strong>Imagens</strong> para listar os arquivos reais de cada pasta do aparelho.</li>
+            <li><strong>Buscar:</strong> digite parte do nome no campo de busca para filtrar a lista.</li>
+            <li><strong>Ordenar:</strong> em cada pasta, use <strong>Ordenar</strong> para ver por mais recentes, mais antigos, nome (A–Z ou Z–A) ou tamanho (maiores ou menores).</li>
+            <li><strong>Filtrar por tipo:</strong> use <strong>Tipo</strong> para ver só imagens, documentos, vídeos, áudios, arquivos compactados ou outros arquivos. O tipo é identificado pela extensão do arquivo (ex.: .jpg é imagem, .pdf é documento, .zip é compactado) — a tabela de extensões cobre centenas de formatos (mime-db, código aberto).</li>
+            <li><strong>Favoritar:</strong> toque na estrela (☆) ao lado de um arquivo para marcá-lo como favorito; toque de novo para desfazer. Os favoritos aparecem na aba <strong>Resumo</strong> e ficam salvos no aparelho.</li>
+            <li><strong>Copiar o nome:</strong> toque em copiar ao lado do arquivo para guardar o nome na área de transferência.</li>
+            <li><strong>Resumo:</strong> a aba <strong>Resumo</strong> mostra os totais por tipo de arquivo nas três pastas, os arquivos com mesmo nome e tamanho em mais de uma pasta (possíveis duplicados) e os seus favoritos.</li>
+            <li><strong>Exportar a lista:</strong> use o botão de exportação para salvar a listagem em JSON.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 04</span>
-            <h3>Buscar um arquivo</h3>
+            <h3>Glossário</h3>
           </div>
-          <p>Digite parte do nome na busca para filtrar a listagem atual sem percorrer pasta por pasta.</p>
-          <ul>
-            <li>A busca filtra pelo nome do arquivo na pasta ou categoria aberta.</li>
-            <li>Se não encontrar, confira a grafia e a pasta selecionada.</li>
-          </ul>
-
+          <p><strong>Extensão:</strong> as letras depois do ponto no nome do arquivo (ex.: .jpg, .pdf); é ela que indica o tipo do arquivo. <strong>Duplicado:</strong> aqui, um arquivo com o mesmo nome e o mesmo tamanho em duas pastas diferentes — vale conferir antes de apagar qualquer coisa. <strong>Favorito:</strong> um atalho salvo por você, só uma marcação local; o arquivo continua onde estava. <strong>MIME:</strong> o padrão que identifica o tipo de um arquivo pela extensão (ex.: image/jpeg, application/pdf); o app usa uma tabela aberta (mime-db) com centenas de extensões para classificar cada arquivo.</p>
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 05</span>
-            <h3>Inspecionar detalhes</h3>
+            <h3>Perfil local (opcional)</h3>
           </div>
-          <p>Toque num arquivo para ver seus detalhes — nome, tamanho, data e tipo — e copiar o nome quando precisar dele em outro lugar.</p>
-          <ul>
-            <li>Os indicadores (KPIs) resumem quantos arquivos e quanto espaço há por pasta.</li>
-            <li>A inspeção é só leitura: nada é alterado no arquivo.</li>
-          </ul>
-
+          <p>O app funciona <strong>sem login</strong> — nenhuma função exige conta. Se quiser, toque no botão <strong>“Perfil local”</strong> no canto inferior direito para criar uma conta só neste aparelho (usuário + senha guardados com hash SHA-256 e salt, sem nuvem, sem envio externo). Ela serve apenas para identificar a sessão local. Não existe conta padrão.</p>
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 06</span>
-            <h3>Perfil local (DPCorpLocalAuth)</h3>
+            <h3>Seus dados e exportação</h3>
           </div>
-          <p>Toque no botão “Perfil local” para criar uma conta local, entrar ou sair. O perfil é opcional e não bloqueia o uso do app.</p>
-          <ul>
-            <li>Conta e sessão ficam só no aparelho, sem servidor externo.</li>
-            <li>O perfil não sincroniza a listagem com outros aparelhos.</li>
-          </ul>
-
+          <p>Todos os dados ficam <strong>só neste aparelho</strong> (armazenamento local), sem servidor e sem sincronização automática. O botão de exportação fica no fim de cada aba de pasta. Para backup, use <strong>Exportar JSON</strong> — o arquivo <strong>dpfiles.json</strong> é salvo na pasta Downloads. Para restaurar, use <strong>Importar JSON</strong> com o mesmo arquivo.</p>
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 07</span>
-            <h3>Exportar a listagem</h3>
+            <h3>Solução de problemas</h3>
           </div>
-          <p>Exporte a listagem em JSON — nome, tamanho e data dos arquivos — para guardar um registro ou conferir depois.</p>
           <ul>
-            <li>Guarde o arquivo exportado num local seguro.</li>
-            <li>A exportação registra a listagem, não copia os arquivos em si.</li>
+            <li><strong>Pasta vazia?</strong> O app lista até 200 arquivos por pasta, ordenados pelos mais recentes. Arquivos em pastas de outros apps podem não aparecer por restrição do Android.</li>
+            <li><strong>Arquivo não aparece?</strong> Confira se o arquivo está mesmo na pasta escolhida, se o filtro de tipo não está escondendo ele e se o app tem permissão de leitura de mídia.</li>
+            <li><strong>Os dados sumiram?</strong> Tudo fica no armazenamento interno do app. Limpar os dados do app nas configurações do Android apaga tudo — exporte antes (abaixo).</li>
+            <li><strong>Um botão não responde?</strong> Feche o app e abra novamente. O app não precisa de internet para funcionar.</li>
+            <li><strong>O app pediu login?</strong> Não deve pedir. O login é opcional: use o botão “Perfil local” só se quiser identificar a sessão.</li>
+            <li><strong>Exportação não baixou?</strong> Confira a pasta Downloads do aparelho e permita o armazenamento ao navegador do app, se solicitado.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 08</span>
-            <h3>Guardar a exportação como backup</h3>
+            <h3>Privacidade</h3>
           </div>
-          <p>O arquivo JSON exportado é o seu backup da listagem. A listagem em si é sempre relida ao vivo do aparelho, por isso não há importação de arquivos de volta para o app.</p>
-          <ul>
-            <li>Para comparar duas épocas, exporte de novo e compare os arquivos JSON.</li>
-            <li>Não apague arquivos do aparelho confiando só na exportação: ela não contém o conteúdo deles.</li>
-          </ul>
-
+          <p>Sem Firebase, sem conta Google, sem rastreamento e sem telemetria. Nenhum dado sai do aparelho, exceto quando <strong>você</strong> exporta um arquivo ou partilha algo manualmente. O manual é acessível sem login.</p>
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 09</span>
-            <h3>Solução de problemas</h3>
+            <h3>Limitação honesta</h3>
           </div>
-          <p>Arquivo que não aparece: confira se ele está na pasta aberta e se o nome está correto; a listagem é relida a cada abertura.</p>
-          <ul>
-            <li>Pasta vazia no app mas cheia no sistema: feche e reabra o app para reler a pasta.</li>
-            <li>Detalhes incompletos: o app só mostra o que o SAF oficial disponibiliza.</li>
-          </ul>
-
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 10</span>
-            <h3>Privacidade e limites honestos</h3>
-          </div>
-          <p>Seus documentos permanecem 100% sob o seu controle local; zero telemetria sobre nomes ou conteúdos de arquivos, e nada é indexado em nuvens de terceiros.</p>
-          <ul>
-            <li>Limite: o app só lista arquivos — NÃO apaga, renomeia, move ou edita arquivos externos.</li>
-            <li>Para mover, renomear ou apagar, use o gerenciador de arquivos do sistema.</li>
-          </ul>
-
+          <p>Só listagem: o app <strong>não apaga, renomeia, move ou edita</strong> arquivos externos — ele apenas lista e mostra nome, tamanho e data. Favoritos e duplicados são marcações e comparações locais, não alteram os arquivos.</p>
         </div>
       </div>
       <div class="dist-box" role="note" aria-label="Status de distribuição">
@@ -579,14 +551,17 @@
       <h2 data-i18n="proj.sec.spec.h2">Identidade visual, ficha técnica &amp; privacidade</h2>
       <div class="card">
         <h3>Identidade Visual &amp; Posicionamento</h3>
-        <p>Logo oficial pasta-escudo em azul celeste e esmeralda, simbolizando organização ágil aliada à proteção local de documentos sensíveis.</p>
-        <div class="swatches"><div class="swatch"><span class="swatch-dot" style="background:#070B14;"></span><div><strong class="mono">#070B14</strong><small>Base Escura</small></div></div><div class="swatch"><span class="swatch-dot" style="background:#38BDF8;"></span><div><strong class="mono">#38BDF8</strong><small>Azul Celeste</small></div></div><div class="swatch"><span class="swatch-dot" style="background:#10B981;"></span><div><strong class="mono">#10B981</strong><small>Esmeralda Proteção</small></div></div></div>
+        <p>Nova identidade própria violeta (#7C5CFF) sobre fundo escuro, com filtro por tipo ampliado pela tabela aberta mime-db — centenas de extensões classificadas, incluindo compactados (.zip, .rar, .7z).</p>
+        <div class="swatches">
+<div class="swatch"><span class="swatch-dot" style="background:#7C5CFF;"></span><div><strong class="mono">#7C5CFF</strong><small>Violeta</small></div></div><div class="swatch"><span class="swatch-dot" style="background:#0D0B1A;"></span><div><strong class="mono">#0D0B1A</strong><small>Fundo escuro</small></div></div><div class="swatch"><span class="swatch-dot" style="background:#F4F2FA;"></span><div><strong class="mono">#F4F2FA</strong><small>Fundo claro</small></div></div>
+      </div>
       </div>
       <div class="spec-grid">
         <div class="card">
           <h3>Especificações</h3>
           <div class="spec-list">
             <div class="spec-row"><span>Status</span><strong style="color:#34d399;">● Em Produção</strong></div>
+            <div class="spec-row"><span>Versão</span><strong>v2.4.4</strong></div>
             <div class="spec-row"><span>Plataforma</span><strong>Android (Kotlin / Storage Access Framework)</strong></div>
             <div class="spec-row"><span>Regime / Licença</span><strong>Proprietário Fechado</strong></div>
             <div class="spec-row"><span>Grupo Controlador</span><strong>DPCorp · Grupo DP</strong></div>
@@ -608,9 +583,9 @@
       <span class="tag" data-i18n="proj.sec.rel.tag">// Navegação Cruzada</span>
       <h2 data-i18n="proj.sec.rel.h2">Outros projetos desta frente</h2>
       <div class="rel-grid">
-        <a href="/projetos/auracast-tv" class="rel-card"><div class="rel-thumb"><img src="/assets/auracast-tv.webp" alt="Capa de AuraCast TV" loading="lazy" /><img src="/assets/logos/auracast-tv.webp" alt="Logo oficial AuraCast TV" class="rel-logo" loading="lazy" /></div><div class="rel-body"><span class="mono" style="font-size:.7rem;color:#a855f7;">Streaming · Smart TV</span><strong>AuraCast TV</strong><span>Central de streaming e mídia construída nativamente para controle remoto (D-Pad) em Android TV e Amazon Fire TV.</span></div></a>
+        <a href="/projetos/auracast-tv" class="rel-card"><div class="rel-thumb"><img src="/assets/auracast-tv.webp" alt="Capa de DP CastTV" loading="lazy" /><img src="/assets/logos/auracast-tv.webp" alt="Logo oficial DP CastTV" class="rel-logo" loading="lazy" /></div><div class="rel-body"><span class="mono" style="font-size:.7rem;color:#a855f7;">Streaming · Smart TV</span><strong>DP CastTV</strong><span>Central de streaming e mídia construída nativamente para controle remoto (D-Pad) em Android TV e Amazon Fire TV.</span></div></a>
 <a href="/projetos/dpmultitela" class="rel-card"><div class="rel-thumb"><img src="/assets/dpmultitela.webp" alt="Capa de DPMultiTela" loading="lazy" /><img src="/assets/logos/dpmultitela.webp" alt="Logo oficial DPMultiTela" class="rel-logo" loading="lazy" /></div><div class="rel-body"><span class="mono" style="font-size:.7rem;color:#ec4899;">Produtividade · Multi-Display</span><strong>DPMultiTela</strong><span>Extensão e espelhamento de telas com baixa latência em rede local para produtividade e estações de trabalho.</span></div></a>
-<a href="/projetos/dpsmarthome" class="rel-card"><div class="rel-thumb"><img src="/assets/dpsmarthome.webp" alt="Capa de DPSmartHome" loading="lazy" /><img src="/assets/logos/dpsmarthome.webp" alt="Logo oficial DPSmartHome" class="rel-logo" loading="lazy" /></div><div class="rel-body"><span class="mono" style="font-size:.7rem;color:#14b8a6;">IoT · Automação Residencial</span><strong>DPSmartHome</strong><span>Central unificada para controle de dispositivos inteligentes, rotinas automatizadas e comunicação prioritária na rede local.</span></div></a>
+<a href="/projetos/dpsmarthome" class="rel-card"><div class="rel-thumb"><img src="/assets/dpsmarthome.webp" alt="Capa de DPCorp Casa Inteligente" loading="lazy" /><img src="/assets/logos/dpsmarthome.webp" alt="Logo oficial DPCorp Casa Inteligente" class="rel-logo" loading="lazy" /></div><div class="rel-body"><span class="mono" style="font-size:.7rem;color:#14b8a6;">IoT · Automação Residencial</span><strong>DPCorp Casa Inteligente</strong><span>Central unificada para controle de dispositivos inteligentes, rotinas automatizadas e comunicação prioritária na rede local.</span></div></a>
       </div>
       <div class="pager" aria-label="Navegação entre projetos">
         <a href="/projetos/dpsysdoctor" class="pager-link prev">
@@ -618,8 +593,8 @@
           <div><small data-i18n="proj.prev">← Projeto Anterior</small><strong>DPSysDoctor</strong></div>
         </a>
         <a href="/projetos/auracast-tv" class="pager-link next">
-          <div><small data-i18n="proj.next">Próximo Projeto →</small><strong>AuraCast TV</strong></div>
-          <img src="/assets/logos/auracast-tv.webp" alt="Logo AuraCast TV" loading="lazy" />
+          <div><small data-i18n="proj.next">Próximo Projeto →</small><strong>DP CastTV</strong></div>
+          <img src="/assets/logos/auracast-tv.webp" alt="Logo DP CastTV" loading="lazy" />
         </a>
       </div>
     </section>

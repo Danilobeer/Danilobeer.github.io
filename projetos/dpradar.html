@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DPRadar — Ecossistema DP Corp</title>
-  <meta name="description" content="Scanner POS comercial White-Label para Android com consulta instantânea, gestão de etiquetas e operação em loja." />
+  <title>DPRadar (v1.3.3) — Ecossistema DP Corp</title>
+  <meta name="description" content="Monitor de rede e dispositivo com identidade laranja: latência real com gráfico temporal (uPlot), jitter, perda e disponibilidade, alvos monitorados, intervalo configurável e alertas. Sem tracerout…" />
   <meta name="theme-color" content="#03060d" />
   <link rel="canonical" href="https://danilobeer.github.io/projetos/dpradar" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -12,7 +12,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="DPCorp · Grupo DP" />
   <meta property="og:title" content="DPRadar — DPCorp" />
-  <meta property="og:description" content="Scanner POS comercial White-Label para Android com consulta instantânea, gestão de etiquetas e operação em loja." />
+  <meta property="og:description" content="Monitor de rede e dispositivo com identidade laranja: latência real com gráfico temporal (uPlot), jitter, perda e disponibilidade, alvos monitorados, intervalo configurável e alertas. Sem tracerout…" />
   <meta property="og:url" content="https://danilobeer.github.io/projetos/dpradar" />
   <meta property="og:image" content="https://danilobeer.github.io/assets/dpradar.webp" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -313,7 +313,7 @@
         <summary>Segurança &amp; Rede (4)</summary>
         <div class="mob-sub">
           <a href="/projetos/dpcorp-command-center">DPCorp Command Center</a>
-          <a href="/projetos/aegis-core">AEGIS CORE &amp; AdSilence</a>
+          <a href="/projetos/aegis-core">DP Escudo &amp; DP Silêncio</a>
           <a href="/projetos/dpnetcontrol">DPNetControl</a>
           <a href="/projetos/dpsysdoctor">DPSysDoctor</a>
         </div>
@@ -323,9 +323,9 @@
         <div class="mob-sub">
           <a href="/projetos/dp-files">DP Files</a>
           <a href="/projetos/dpradar">DPRadar</a>
-          <a href="/projetos/auracast-tv">AuraCast TV</a>
+          <a href="/projetos/auracast-tv">DP CastTV</a>
           <a href="/projetos/dpmultitela">DPMultiTela</a>
-          <a href="/projetos/dpsmarthome">DPSmartHome</a>
+          <a href="/projetos/dpsmarthome">DPCorp Casa Inteligente</a>
         </div>
       </details>
       <details class="mob-acc">
@@ -333,7 +333,7 @@
         <div class="mob-sub">
           <a href="/projetos/dp-creator">DP Creator Hub</a>
           <a href="/projetos/dpstudioia">DPStudioIA</a>
-          <a href="/projetos/toklive">TokLiveAssistantApp</a>
+          <a href="/projetos/toklive">DP Live Assistant</a>
         </div>
       </details>
       <details class="mob-acc">
@@ -371,9 +371,10 @@
         </div>
         <div class="proj-pills">
           <span class="pill" style="color:#34d399;border-color:rgba(16,185,129,0.38);">● Em Produção</span>
+          <span class="pill" style="color:#00f2fe;border-color:color-mix(in srgb, #00f2fe 45%, transparent);">v1.3.3</span>
           <span class="pill" style="color:#38bdf8;border-color:color-mix(in srgb, #38bdf8 45%, transparent);">Ecossistema DPCorp</span>
         </div>
-        <p class="proj-lead">Scanner POS comercial White-Label para Android com consulta instantânea, gestão de etiquetas e operação em loja.</p>
+        <p class="proj-lead">Monitor de rede e dispositivo com identidade laranja: latência real com gráfico temporal (uPlot), jitter, perda e disponibilidade, alvos monitorados, intervalo configurável e alertas. Sem traceroute por salto — a atualização automática só roda com o app aberto.</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px;">
           <a href="/#ecossistema" class="btn btn-outline" data-i18n="proj.back">← Todos os <span class="dp-public-count">30</span> Projetos</a>
           <a href="/engenharia" class="btn btn-outline" data-i18n="proj.eng">Padrão de Engenharia</a>
@@ -392,11 +393,11 @@
       <div class="two-col">
         <div class="card">
           <h3>O que é o DPRadar</h3>
-          <p>O DPRadar é a solução comercial Android da DPCorp para operação em ponto de venda e estoque: combina visor POS integrado ao scanner, consulta rápida de itens, impressão/gestão de etiquetas e personalização White-Label por loja e operador.</p>
+          <p>O DPRadar monitora rede e dispositivo com atualização periódica: estado da conexão, bateria, IP, latência real (ping via ponte nativa), gráfico de latência com jitter e perda, alertas e log de eventos. Tudo offline, com os dados só neste aparelho.</p>
         </div>
         <div class="card">
           <h3>Qual problema resolve</h3>
-          <p>Operações de varejo e conferência de estoque sofrem com coletores caros ou aplicativos lentos e confusos. O DPRadar transforma smartphones Android em terminais ágeis com interface Daylight-First Light e Dark Comfort.</p>
+          <p>Saber se a rede está lenta, instável ou fora do ar exige medir — não adivinhar. O DPRadar registra a latência ao longo do tempo, separa perda de pacotes de variação (jitter) e guarda o histórico para comparar — sem prometer o que não faz: sem traceroute por salto e sem monitoramento com o app fechado.</p>
         </div>
       </div>
     </section>
@@ -429,127 +430,170 @@
     <section class="sec" id="manual">
       <span class="tag" data-i18n="proj.sec.man.tag">// Documentação Oficial · Manual Operacional</span>
       <h2 data-i18n="proj.sec.man.h2">Manual de Uso &amp; Guia Operacional</h2>
-            <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">Manual completo do DPRadar em 10 passos: monitor real de rede e dispositivo — atualização automática a cada 30 segundos, gráfico de latência, alertas por limite e log de eventos. Correção: a versão anterior deste manual descrevia um scanner de ponto de venda; o app atual é um monitor de rede.</p>
+            <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">O DPRadar monitora rede e dispositivo com atualização periódica: estado da conexão, bateria, IP, latência real (ping via ponte nativa), gráfico de latência com jitter e perda, alertas e log de eventos. Tudo offline, dados só neste aparelho.</p>
       <div class="manual-steps">
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 01</span>
-            <h3>Requisitos e instalação</h3>
+            <h3>Novidades desta versão (v1.3.3)</h3>
           </div>
-          <p>Android 9 ou superior (API 28+), conectado a rede Wi-Fi ou dados móveis. Instalação manual pelo canal controlado da DPCorp.</p>
           <ul>
-            <li>O app monitora a rede à qual o aparelho está conectado.</li>
-            <li>Não há login obrigatório.</li>
+            <li>Nova identidade visual laranja, própria do DPRadar.</li>
+            <li>Alvos monitorados: além do 8.8.8.8, monitore outros hosts (roteador, servidor, site).</li>
+            <li>Intervalo configurável da atualização automática (15, 30 ou 60 segundos).</li>
+            <li>Estatísticas novas: jitter (variação da latência), perda de pacotes e disponibilidade.</li>
+            <li>Exportação em CSV, além do JSON.</li>
+            <li>Configurações: tema escuro/claro, idioma (pt-BR, inglês, espanhol), verificação de atualização, limpar dados e redefinir preferências.</li>
+            <li>Gráfico de latência redesenhado com uPlot (MIT): linha temporal com eixo, linha do limite e zoom por arraste; o gráfico de barras antigo fica como fallback.</li>
+            <li>Código aberto incorporado (ver a aba Sobre): uPlot, com aviso de licença no app.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 02</span>
-            <h3>Primeiro uso</h3>
+            <h3>Primeiros passos</h3>
           </div>
-          <p>Na primeira abertura, o app faz a leitura inicial de rede e dispositivo. Toque em atualizar para a primeira medição manual de latência.</p>
           <ul>
-            <li>A primeira amostra já aparece no gráfico.</li>
-            <li>Se a leitura vier vazia, confira a conexão e atualize de novo.</li>
+            <li>Abra o app: ele já funciona, sem conta e sem internet.</li>
+            <li>Use as abas no topo para navegar entre as funções.</li>
+            <li>Leia a aba <strong>Sobre</strong> para conhecer as limitações honestas do app.</li>
+            <li>Toque em <strong>⚙ Configurações</strong> para ajustar tema e idioma.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 03</span>
-            <h3>Atualização manual e automática</h3>
+            <h3>Monitorar</h3>
           </div>
-          <p>Alterne entre atualização manual e automática: no modo automático, o app atualiza as medições a cada 30 segundos sozinho.</p>
           <ul>
-            <li>Use o modo automático para acompanhar uma instabilidade ao longo do tempo.</li>
-            <li>No modo manual, cada atualização é feita por você.</li>
+            <li>Na aba <strong>Monitor</strong>, veja o estado atual da rede e do aparelho: conexão, latência do 8.8.8.8, bateria e IP local.</li>
+            <li>A atualização pode ser manual (<strong>Atualizar agora</strong>) ou automática, a cada 30 segundos por padrão.</li>
+            <li>O botão <strong>Auto: ligado/desligado</strong> liga e desliga a atualização automática. Ela só roda enquanto o app estiver aberto.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 04</span>
-            <h3>Ler o gráfico de latência</h3>
+            <h3>Alvos monitorados e intervalo</h3>
           </div>
-          <p>O gráfico mostra o ping para 8.8.8.8 nas últimas 24 amostras. Subidas sustentadas indicam instabilidade; picos isolados podem ser momentâneos.</p>
           <ul>
-            <li>Compare a amostra atual com as anteriores antes de concluir.</li>
-            <li>Um gráfico vazio significa que ainda não há amostras suficientes.</li>
+            <li>Em <strong>Alvos monitorados</strong>, digite um host ou IP (ex.: 1.1.1.1, o IP do roteador, um site) e toque em <strong>Adicionar alvo</strong>.</li>
+            <li>Cada atualização testa o 8.8.8.8 (alvo principal, que alimenta o gráfico) e todos os alvos extras, mostrando a latência de cada um em uma tabela.</li>
+            <li>Para remover um alvo extra, toque em <strong>Remover</strong> ao lado dele. O 8.8.8.8 não pode ser removido.</li>
+            <li>Em <strong>Intervalo da atualização automática</strong>, escolha 15, 30 ou 60 segundos. Intervalos menores gastam mais bateria e dados; 30 segundos é o equilíbrio recomendado.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 05</span>
-            <h3>Configurar alertas por limite</h3>
+            <h3>Ver a latência</h3>
           </div>
-          <p>Defina o limite de latência que considera aceitável. Quando a medição ultrapassar o limite, o app registra um alerta.</p>
           <ul>
-            <li>Limite muito baixo gera alertas demais; ajuste conforme a sua rede.</li>
-            <li>Revise o limite ao trocar de rede ou de plano.</li>
+            <li>Na aba <strong>Latência</strong>, acompanhe o gráfico com as últimas 24 amostras de ping para 8.8.8.8.</li>
+            <li>Cada barra é uma medição: barras laranja são normais, barras vermelhas passaram do limite de alerta, e barras vermelhas baixas são pings sem resposta.</li>
+            <li>Abaixo do gráfico aparecem: quantidade de amostras, latência média, mínima e máxima.</li>
+            <li>Na segunda linha aparecem três medidas novas: <strong>jitter</strong>, <strong>perda</strong> e <strong>disponibilidade</strong> (veja o glossário).</li>
+            <li>Use <strong>Exportar JSON</strong> ou <strong>Exportar CSV</strong> para salvar as amostras. O CSV abre direto em planilhas.</li>
+            <li>O gráfico agora é uma <strong>linha temporal</strong> (biblioteca uPlot, MIT): o eixo horizontal é a sequência das amostras e o vertical é a latência em ms.</li>
+            <li>A linha tracejada vermelha marca o <strong>limite de alerta</strong> configurado na aba Alertas.</li>
+            <li>Arraste sobre o gráfico para ampliar um trecho e acompanhar picos de latência.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 06</span>
-            <h3>Consultar o log de eventos</h3>
+            <h3>Configurar alertas</h3>
           </div>
-          <p>O log de eventos registra as medições relevantes e os alertas disparados, com data e hora, para consulta posterior.</p>
           <ul>
-            <li>Use o log para mostrar a evolução de um problema à operadora ou ao técnico.</li>
-            <li>Eventos antigos ajudam a separar falha pontual de falha recorrente.</li>
+            <li>Na aba <strong>Alertas</strong>, defina o limite de latência em milissegundos (padrão: 300 ms).</li>
+            <li>Acima do limite, o app registra um alerta com data, hora e o valor medido.</li>
+            <li>Redes móveis variam mais que Wi-Fi estável: se houver alertas demais, suba o limite.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 07</span>
-            <h3>Perfil local (DPCorpLocalAuth)</h3>
+            <h3>Consultar o log</h3>
           </div>
-          <p>Toque no botão “Perfil local” para criar uma conta local, entrar ou sair. O perfil é opcional e fica só no aparelho.</p>
           <ul>
-            <li>Conta e sessão ficam no aparelho, sem servidor externo.</li>
-            <li>O perfil não sincroniza amostras nem alertas com outros aparelhos.</li>
+            <li>A aba <strong>Log</strong> guarda os eventos do monitor: atualizações, alertas e mudanças de conexão.</li>
+            <li>Use <strong>Exportar JSON</strong> para salvar amostras, alertas e eventos no arquivo <strong>dpradar_latencia.json</strong>.</li>
+            <li><strong>Apagar dados</strong> remove amostras e log deste aparelho (pede confirmação).</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 08</span>
-            <h3>Exportar os dados</h3>
+            <h3>Configurações</h3>
           </div>
-          <p>Exporte amostras, alertas e o log de eventos em JSON para guardar registros e analisar a rede fora do app.</p>
           <ul>
-            <li>Guarde o arquivo exportado com a data no nome.</li>
-            <li>A exportação contém apenas as suas medições locais.</li>
+            <li>Toque em <strong>⚙ Configurações</strong> na barra de abas.</li>
+            <li><strong>Aparência:</strong> escolha <strong>Escuro</strong> ou <strong>Claro</strong>. O tema claro é um tema claro de verdade, com fundo claro e o laranja do DPRadar adaptado. A escolha fica salva e vale ao reabrir o app.</li>
+            <li><strong>Idioma:</strong> escolha <strong>Português (Brasil)</strong>, <strong>English</strong> ou <strong>Español</strong>. Navegação, botões, títulos e rótulos principais passam para o idioma escolhido e a escolha fica salva no aparelho. O texto do manual e os registros do log continuam em português.</li>
+            <li><strong>Verificar atualizações:</strong> o app tenta consultar a página do projeto no portal (danilobeer.github.io/projetos/dpradar) e comparar a versão publicada com a instalada. Se estiver offline ou a página não informar a versão, o app diz isso claramente e orienta a atualização manual pelo portal ou pelo Drive — nunca finge que atualizou sozinho.</li>
+            <li><strong>Limpar dados locais:</strong> apaga todos os dados do app neste aparelho (amostras, alertas, log, preferências e perfil local), com confirmação. Exporte antes se precisar de backup.</li>
+            <li><strong>Redefinir preferências:</strong> volta tema e idioma ao padrão (escuro, português).</li>
+            <li>A <strong>versão instalada</strong> aparece na própria tela de Configurações.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 09</span>
-            <h3>Solução de problemas</h3>
+            <h3>Glossário</h3>
           </div>
-          <p>Sem amostras no gráfico: confira a conexão e aguarde o próximo ciclo de 30 segundos no modo automático.</p>
           <ul>
-            <li>Ping sempre alto: teste outra rede para separar problema local de problema do link.</li>
-            <li>Alertas demais: suba o limite configurado e observe por um período.</li>
+            <li><strong>Latência:</strong> o tempo de ida e volta de um sinal na rede, em milissegundos (ms). Quanto menor, melhor. Abaixo de 50 ms é ótima; acima de 300 ms costuma ser sentida em jogos e chamadas.</li>
+            <li><strong>Ping:</strong> o teste que mede a latência: envia um sinal e cronometra a resposta.</li>
+            <li><strong>Jitter:</strong> a variação da latência entre medições seguidas. Jitter alto significa conexão instável, mesmo com latência média boa.</li>
+            <li><strong>Perda de pacotes:</strong> o percentual de pings sem resposta. Perda acima de 5% já causa travamentos em chamadas e jogos.</li>
+            <li><strong>Disponibilidade:</strong> o percentual de pings que tiveram resposta no período.</li>
+            <li><strong>Alvo (target):</strong> o endereço testado a cada atualização (ex.: 8.8.8.8).</li>
+            <li><strong>SSID:</strong> o nome da rede Wi-Fi à qual o aparelho está conectado.</li>
+            <li><strong>IP:</strong> o endereço do aparelho dentro da rede.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 10</span>
-            <h3>Privacidade e limites</h3>
+            <h3>Perfil local (opcional)</h3>
           </div>
-          <p>Monitor local: nada é enviado para nuvem e nenhum dado de rede sai do aparelho.</p>
+          <p>O app funciona <strong>sem login</strong> — nenhuma função exige conta. Se quiser, toque no botão <strong>“Perfil local”</strong> no canto inferior direito para criar uma conta só neste aparelho (usuário + senha guardados com hash SHA-256 e salt, sem nuvem, sem envio externo). Ela serve apenas para identificar a sessão local. Não existe conta padrão.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 11</span>
+            <h3>Seus dados e exportação</h3>
+          </div>
+          <p>Todos os dados ficam <strong>só neste aparelho</strong> (armazenamento local), sem servidor e sem sincronização automática. Os botões de exportação ficam na aba Latência. Para backup, use <strong>Exportar JSON</strong> — o arquivo <strong>dpradar_latencia.json</strong> é salvo na pasta Downloads — ou <strong>Exportar CSV</strong> para abrir em planilhas.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 12</span>
+            <h3>Solução de problemas</h3>
+          </div>
           <ul>
-            <li>O app monitora rede e dispositivo — não é scanner de código de barras nem consulta de preços.</li>
-            <li>O DPRadar não acessa dados de lojas, estoques ou sistemas de terceiros.</li>
+            <li><strong>Gráfico parado?</strong> Confira se a atualização automática está ligada e se há conexão com a internet.</li>
+            <li><strong>Alertas demais?</strong> Suba o limite na aba Alertas: redes móveis variam mais que Wi-Fi estável.</li>
+            <li><strong>Latência alta de repente?</strong> Pode ser a rede — Wi-Fi fraco, congestionamento ou o provedor — e não um problema do app. Compare com outro alvo na aba Monitor.</li>
+            <li><strong>Os dados sumiram?</strong> Tudo fica no armazenamento interno do app. Limpar os dados do app nas configurações do Android apaga tudo — exporte antes.</li>
+            <li><strong>Um botão não responde?</strong> Feche o app e abra novamente. O app não precisa de internet para funcionar.</li>
+            <li><strong>O app pediu login?</strong> Não deve pedir. O login é opcional: use o botão “Perfil local” só se quiser identificar a sessão.</li>
+            <li><strong>Exportação não baixou?</strong> Confira a pasta Downloads do aparelho e permita o armazenamento ao navegador do app, se solicitado.</li>
           </ul>
-
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 13</span>
+            <h3>Privacidade</h3>
+          </div>
+          <p>Sem Firebase, sem conta Google, sem rastreamento e sem telemetria. Nenhum dado sai do aparelho, exceto quando <strong>você</strong> exporta um arquivo ou partilha algo manualmente. O manual é acessível sem login.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 14</span>
+            <h3>Limitação honesta</h3>
+          </div>
+          <p>O monitor mede a latência percebida na rede atual (ping para 8.8.8.8 e alvos configurados). Valores altos podem refletir a rede — Wi-Fi fraco, congestionamento — e não um problema do app. A atualização automática só roda com o app aberto.</p>
         </div>
       </div>
       <div class="dist-box" role="note" aria-label="Status de distribuição">
@@ -589,14 +633,17 @@
       <h2 data-i18n="proj.sec.spec.h2">Identidade visual, ficha técnica &amp; privacidade</h2>
       <div class="card">
         <h3>Identidade Visual &amp; Posicionamento</h3>
-        <p>Logo oficial pasta-escudo em azul celeste e esmeralda, simbolizando organização ágil aliada à proteção local de documentos sensíveis.</p>
-        <div class="swatches"><div class="swatch"><span class="swatch-dot" style="background:#070B14;"></span><div><strong class="mono">#070B14</strong><small>Base Escura</small></div></div><div class="swatch"><span class="swatch-dot" style="background:#38BDF8;"></span><div><strong class="mono">#38BDF8</strong><small>Azul Celeste</small></div></div><div class="swatch"><span class="swatch-dot" style="background:#10B981;"></span><div><strong class="mono">#10B981</strong><small>Esmeralda Proteção</small></div></div></div>
+        <p>Nova identidade própria laranja (#F97316) com apoio vermelho, gráfico de linha temporal em canvas com eixo e linha do limite — a cara de um monitor de rede, distinta do ciano padrão do portal.</p>
+        <div class="swatches">
+<div class="swatch"><span class="swatch-dot" style="background:#F97316;"></span><div><strong class="mono">#F97316</strong><small>Laranja</small></div></div><div class="swatch"><span class="swatch-dot" style="background:#EF4444;"></span><div><strong class="mono">#EF4444</strong><small>Vermelho apoio</small></div></div><div class="swatch"><span class="swatch-dot" style="background:#150B03;"></span><div><strong class="mono">#150B03</strong><small>Fundo escuro</small></div></div>
+      </div>
       </div>
       <div class="spec-grid">
         <div class="card">
           <h3>Especificações</h3>
           <div class="spec-list">
             <div class="spec-row"><span>Status</span><strong style="color:#34d399;">● Em Produção</strong></div>
+            <div class="spec-row"><span>Versão</span><strong>v1.3.3</strong></div>
             <div class="spec-row"><span>Plataforma</span><strong>Android (Kotlin / Storage Access Framework)</strong></div>
             <div class="spec-row"><span>Regime / Licença</span><strong>Proprietário Fechado</strong></div>
             <div class="spec-row"><span>Grupo Controlador</span><strong>DPCorp · Grupo DP</strong></div>
@@ -618,9 +665,9 @@
       <span class="tag" data-i18n="proj.sec.rel.tag">// Navegação Cruzada</span>
       <h2 data-i18n="proj.sec.rel.h2">Outros projetos desta frente</h2>
       <div class="rel-grid">
-        <a href="/projetos/auracast-tv" class="rel-card"><div class="rel-thumb"><img src="/assets/auracast-tv.webp" alt="Capa de AuraCast TV" loading="lazy" /><img src="/assets/logos/auracast-tv.webp" alt="Logo oficial AuraCast TV" class="rel-logo" loading="lazy" /></div><div class="rel-body"><span class="mono" style="font-size:.7rem;color:#a855f7;">Streaming · Smart TV</span><strong>AuraCast TV</strong><span>Central de streaming e mídia construída nativamente para controle remoto (D-Pad) em Android TV e Amazon Fire TV.</span></div></a>
+        <a href="/projetos/auracast-tv" class="rel-card"><div class="rel-thumb"><img src="/assets/auracast-tv.webp" alt="Capa de DP CastTV" loading="lazy" /><img src="/assets/logos/auracast-tv.webp" alt="Logo oficial DP CastTV" class="rel-logo" loading="lazy" /></div><div class="rel-body"><span class="mono" style="font-size:.7rem;color:#a855f7;">Streaming · Smart TV</span><strong>DP CastTV</strong><span>Central de streaming e mídia construída nativamente para controle remoto (D-Pad) em Android TV e Amazon Fire TV.</span></div></a>
 <a href="/projetos/dpmultitela" class="rel-card"><div class="rel-thumb"><img src="/assets/dpmultitela.webp" alt="Capa de DPMultiTela" loading="lazy" /><img src="/assets/logos/dpmultitela.webp" alt="Logo oficial DPMultiTela" class="rel-logo" loading="lazy" /></div><div class="rel-body"><span class="mono" style="font-size:.7rem;color:#ec4899;">Produtividade · Multi-Display</span><strong>DPMultiTela</strong><span>Extensão e espelhamento de telas com baixa latência em rede local para produtividade e estações de trabalho.</span></div></a>
-<a href="/projetos/dpsmarthome" class="rel-card"><div class="rel-thumb"><img src="/assets/dpsmarthome.webp" alt="Capa de DPSmartHome" loading="lazy" /><img src="/assets/logos/dpsmarthome.webp" alt="Logo oficial DPSmartHome" class="rel-logo" loading="lazy" /></div><div class="rel-body"><span class="mono" style="font-size:.7rem;color:#14b8a6;">IoT · Automação Residencial</span><strong>DPSmartHome</strong><span>Central unificada para controle de dispositivos inteligentes, rotinas automatizadas e comunicação prioritária na rede local.</span></div></a>
+<a href="/projetos/dpsmarthome" class="rel-card"><div class="rel-thumb"><img src="/assets/dpsmarthome.webp" alt="Capa de DPCorp Casa Inteligente" loading="lazy" /><img src="/assets/logos/dpsmarthome.webp" alt="Logo oficial DPCorp Casa Inteligente" class="rel-logo" loading="lazy" /></div><div class="rel-body"><span class="mono" style="font-size:.7rem;color:#14b8a6;">IoT · Automação Residencial</span><strong>DPCorp Casa Inteligente</strong><span>Central unificada para controle de dispositivos inteligentes, rotinas automatizadas e comunicação prioritária na rede local.</span></div></a>
       </div>
       <div class="pager" aria-label="Navegação entre projetos">
         <a href="/projetos/dpsysdoctor" class="pager-link prev">
@@ -628,8 +675,8 @@
           <div><small data-i18n="proj.prev">← Projeto Anterior</small><strong>DPSysDoctor</strong></div>
         </a>
         <a href="/projetos/auracast-tv" class="pager-link next">
-          <div><small data-i18n="proj.next">Próximo Projeto →</small><strong>AuraCast TV</strong></div>
-          <img src="/assets/logos/auracast-tv.webp" alt="Logo AuraCast TV" loading="lazy" />
+          <div><small data-i18n="proj.next">Próximo Projeto →</small><strong>DP CastTV</strong></div>
+          <img src="/assets/logos/auracast-tv.webp" alt="Logo DP CastTV" loading="lazy" />
         </a>
       </div>
     </section>

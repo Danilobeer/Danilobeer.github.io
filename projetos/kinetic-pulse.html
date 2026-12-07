@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DPCorp KineticPulse (v1.0.0) — DP Corp</title>
-  <meta name="description" content="Aplicativo Android nativo de resposta tátil, métricas de interação e produtividade mobile da DPCorp." />
+  <title>KineticPulse (v1.0.3) — DP Corp</title>
+  <meta name="description" content="Teste de toque e latência com identidade verde-limão: gráfico das últimas 30 medições, modo reação e sessão WALT de 20 toques (mediana e p95). A medição é feita em JavaScript no WebView — resposta …" />
   <meta name="theme-color" content="#03060d" />
   <link rel="canonical" href="https://danilobeer.github.io/projetos/kinetic-pulse" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -33,12 +33,12 @@
     .manual-step p { font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; margin: 0; }
   </style>
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="DPCorp KineticPulse (v1.0.0) — DP Corp" />
+  <meta property="og:title" content="KineticPulse — DPCorp" />
   <meta property="og:description" content="Aplicativo Android nativo de resposta tátil, métricas de interação e produtividade mobile da DPCorp." />
   <meta property="og:url" content="https://danilobeer.github.io/projetos/kinetic-pulse" />
   <meta property="og:image" content="https://danilobeer.github.io/assets/kinetic-pulse.webp" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="DPCorp KineticPulse (v1.0.0) — DP Corp" />
+  <meta name="twitter:title" content="KineticPulse (v1.0.3) — DP Corp" />
   <meta name="twitter:description" content="Aplicativo Android nativo de resposta tátil, métricas de interação e produtividade mobile da DPCorp." />
   <meta name="twitter:image" content="https://danilobeer.github.io/assets/kinetic-pulse.webp" />
 </head>
@@ -50,14 +50,14 @@
 
     <section class="proj-hero">
       <div class="proj-head">
-        <img src="/assets/logos/kinetic-pulse.webp" alt="Logo DPCorp KineticPulse" decoding="async" />
+        <img src="/assets/logos/kinetic-pulse.webp" alt="Logo KineticPulse" decoding="async" />
         <div>
-          <span class="proj-badge">ATIVO #26 · DPCorp · v1.0.0</span>
-          <h1 style="font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;line-height:1.15;">DPCorp KineticPulse</h1>
+          <span class="proj-badge">ATIVO #26 · DPCorp · v1.0.3</span>
+          <h1 style="font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;line-height:1.15;">KineticPulse</h1>
           <div class="mono" style="font-size:0.82rem;color:#94a3b8;margin-top:4px;">Android · Performance & Háptica</div>
         </div>
       </div>
-      <p style="font-size:1rem;color:#cbd5e1;line-height:1.7;margin-bottom:20px;">Desenvolvido em arquitetura Android nativa proprietária, o DPCorp KineticPulse entrega feedback háptico de precisão, monitoramento leve de interações e operação 100% offline-first no dispositivo.</p>
+      <p style="font-size:1rem;color:#cbd5e1;line-height:1.7;margin-bottom:20px;">Teste de toque e latência com identidade verde-limão: gráfico das últimas 30 medições, modo reação e sessão WALT de 20 toques (mediana e p95). A medição é feita em JavaScript no WebView — resposta percebida na tela, não calibração de hardware.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;">
         <a href="#manual" class="btn btn-cyan">📘 Manual de Uso Operacional</a>
         <span class="btn btn-outline" aria-disabled="true" title="Download em homologação interna" style="opacity:.65;cursor:not-allowed;">APK em homologação</span>
@@ -72,8 +72,8 @@
 
     <section class="proj-card" style="margin-bottom:28px;">
       <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// O QUE É &amp; POR QUE FOI CRIADO</span>
-      <h2 style="margin-top:6px;">O que é o DPCorp KineticPulse</h2>
-      <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;">Desenvolvido em arquitetura Android nativa proprietária, o DPCorp KineticPulse entrega feedback háptico de precisão, monitoramento leve de interações e operação 100% offline-first no dispositivo.</p>
+      <h2 style="margin-top:6px;">O que é o KineticPulse</h2>
+      <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;">O KineticPulse é um teste de toque e latência: mede a resposta ao toque, guarda perfis hápticos e mostra estatísticas — agora com gráfico das últimas 30 medições, modo reação (reflexo) e sessão WALT de 20 toques, com mediana e percentil 95. Tudo local, sem conta e sem internet.</p>
       <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;margin-top:12px;">O KineticPulse nasceu para medir o que o usuário sente mas não vê: a latência entre o toque e a resposta do aparelho. Em frotas e aparelhos de uso intenso, essa medição vira diagnóstico — e o diagnóstico vira decisão de troca, manutenção ou ajuste.</p>
       <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:12px;">Ativo #26 de 31 do ecossistema DPCorp · Android · Performance & Háptica · <a href="/status" style="color:#00f2fe;">ver na matriz de status</a>.</p>
     </section>
@@ -82,17 +82,17 @@
       <section class="proj-card">
         <h2>Principais Recursos &amp; Diferenciais</h2>
         <ul class="proj-list">
-          <li>Execução nativa leve em Android sem telemetria invasiva</li>
-          <li>Motor háptico de precisão e resposta instantânea</li>
-          <li>Código-fonte proprietário versionado e build APK assinado (v1.0.0)</li>
-          <li>Integração futura ao ecossistema DPCorp Command Center</li>
+          <li>Sessão WALT (20 toques): mediana, p95, menor, maior e média — protocolo do projeto WALT, do Google</li>
+          <li>Modo reação com estatísticas e gráfico de latência das últimas 30 medições</li>
+          <li>Vibração configurável e perfis hápticos salvos</li>
+          <li>Tema claro/escuro, idiomas pt-BR/en/es e verificação honesta de atualização</li>
         </ul>
       </section>
 
       <section class="proj-card">
         <h2>Especificações Técnicas</h2>
         <p style="font-size:0.88rem;color:#94a3b8;margin-bottom:10px;">Artefato oficial registrado no Google Drive do Grupo DP:</p>
-        <div class="mono" style="padding:10px 12px;border-radius:10px;background:#050a14;border:1px solid rgba(0,242,254,0.2);color:#00f2fe;font-size:0.8rem;word-break:break-all;margin-bottom:16px;">DPCorp_KineticPulse_v1.0.0.apk</div>
+        <div class="mono" style="padding:10px 12px;border-radius:10px;background:#050a14;border:1px solid rgba(0,242,254,0.2);color:#00f2fe;font-size:0.8rem;word-break:break-all;margin-bottom:16px;">KineticPulse-v1.0.3-SemAuth.apk</div>
         <div class="mono" style="font-size:0.74rem;color:#94a3b8;text-transform:uppercase;">Stack &amp; Arquitetura</div>
         <div class="stack-row">
           <span class="stack-pill">Kotlin</span>
@@ -116,33 +116,90 @@
     <section id="manual" class="proj-card" style="margin-top:20px;">
       <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// MANUAL DE USO OPERACIONAL</span>
       <h2 style="margin-top:6px;">Como Utilizar na Prática</h2>
+      <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;margin-bottom:18px;">Teste de toque e latência: medição de resposta ao toque, perfis hápticos salvos e estatísticas. O app funciona sem login; este guia está sempre disponível aqui.</p>
       <div class="manual-grid">
-        <div class="manual-step"><strong>01 · Instalação Segura</strong><p>O APK assinado `DPCorp_KineticPulse_v1.0.0.apk` é distribuído no repositório interno durante a homologação; a instalação requer Android 8+.</p></div>
-        <div class="manual-step"><strong>02 · Calibração Háptica</strong><p>Na tela inicial, toque em Iniciar Teste para medir a latência tátil e de renderização do dispositivo em milissegundos.</p></div>
-        <div class="manual-step"><strong>03 · Telemetria Local</strong><p>Acompanhe FPS, CPU, GPU e temperatura em tempo real sem enviar nenhum dado para servidores externos.</p></div>
-        <div class="manual-step"><strong>04 · Diagnóstico Contínuo</strong><p>Use o perfilamento na aba Profiling para comparar estabilidade entre sessões e validar aparelhos da frota.</p></div>
+        <div class="manual-step"><strong>01 · Primeiros passos</strong>
+          <ul>
+            <li>Abra o app: ele já funciona, sem conta e sem internet.</li>
+            <li>Use as abas no topo para navegar entre as funções.</li>
+            <li>Leia a aba Sobre para conhecer as limitações honestas do app.</li>
+          </ul></div>
+        <div class="manual-step"><strong>02 · Fluxos principais</strong>
+          <ul>
+            <li>Fazer o teste: na aba Teste, toque na área indicada e acompanhe a latência medida a cada toque.</li>
+            <li>Salvar perfis: na aba Perfis, salve conjuntos de configuração (nome, vibração etc.) para reutilizar.</li>
+            <li>Ver estatísticas: o app mostra média, menor e maior latência da sessão.</li>
+            <li>Exportar: salve medições e perfis em JSON.</li>
+          </ul></div>
+        <div class="manual-step"><strong>03 · Perfil local (opcional)</strong>
+          <p>O app funciona sem login — nenhuma função exige conta. Se quiser, toque no botão “Perfil local” no canto inferior direito para criar uma conta só neste aparelho (usuário + senha guardados com hash SHA-256 e salt, sem nuvem, sem envio externo). Ela serve apenas para identificar a sessão local. Não existe conta padrão.</p></div>
+        <div class="manual-step"><strong>04 · Seus dados e exportação</strong>
+          <p>Todos os dados ficam só neste aparelho (armazenamento local), sem servidor e sem sincronização automática. O botão de exportação fica no fim da aba Perfis. Para backup, use Exportar JSON — o arquivo kineticpulse.json é salvo na pasta Downloads. Para restaurar, use Importar JSON com o mesmo arquivo.</p></div>
+        <div class="manual-step"><strong>05 · Solução de problemas</strong>
+          <ul>
+            <li>Valores variando muito? Feche outros apps e repita o teste: a carga do aparelho interfere na medição.</li>
+            <li>Sem vibração? Confira se a vibração está ligada no perfil e se o aparelho não está no modo silencioso.</li>
+            <li>Os dados sumiram? Tudo fica no armazenamento interno do app. Limpar os dados do app nas configurações do Android apaga tudo — exporte antes (abaixo).</li>
+            <li>Um botão não responde? Feche o app e abra novamente. O app não precisa de internet para funcionar.</li>
+            <li>O app pediu login? Não deve pedir. O login é opcional: use o botão “Perfil local” só se quiser identificar a sessão.</li>
+            <li>Exportação não baixou? Confira a pasta Downloads do aparelho e permita o armazenamento ao navegador do app, se solicitado.</li>
+          </ul></div>
+        <div class="manual-step"><strong>06 · Configurações — como usar</strong>
+          <ul>
+            <li>Toque no botão “⚙ Configurações” no topo da tela (ao lado de “Manual”).</li>
+            <li>Aparência (tema): escolha Escuro (verde-limão sobre fundo escuro) ou Claro (fundo claro com o verde do app). A escolha fica salva e vale ao reabrir o app.</li>
+            <li>Idioma: escolha Português, English ou Español. Os menus, botões e títulos principais mudam na hora e a escolha fica salva no aparelho. O manual e os textos longos continuam em português.</li>
+            <li>Atualizações: toque em “Verificar atualizações”. O app consulta a página do projeto no portal e compara a versão. Se aparecer uma versão maior, atualize manualmente pelo portal ou pelo Drive — o app não baixa nem instala nada sozinho. Sem internet, ele avisa que não conseguiu verificar.</li>
+            <li>Se a versão instalada for mais recente que a do portal, o app avisa isso — significa que a página do projeto ainda não foi atualizada, não que haja algo errado no app.</li>
+            <li>Vibrar ao tocar: escolha Sim ou Não. É a vibração curta de confirmação a cada toque no botão de teste.</li>
+            <li>Limpar dados locais: apaga TODOS os toques, reações e perfis deste aparelho, após confirmação. Exporte antes se quiser guardar.</li>
+            <li>Sobre / versão: mostra a versão instalada. Redefinir preferências volta tema, idioma e vibração para o padrão, sem apagar toques e perfis.</li>
+          </ul></div>
+        <div class="manual-step"><strong>07 · Novidades da v1.0.3</strong>
+          <ul>
+            <li>Gráfico de latência: abaixo das medições, um gráfico de linha mostra as últimas 30 latências, para ver se a resposta está estável ou oscilando.</li>
+            <li>Modo reação (reflexo): toque em “Iniciar reação”, aguarde o alvo acender e toque nele. O app mede o seu tempo de reação e guarda as estatísticas (média, menor e maior).</li>
+            <li>Vibrar ao tocar: agora dá para ligar ou desligar a vibração de confirmação nas Configurações.</li>
+            <li>Sessão WALT (20 toques): o botão “Sessão WALT (20 toques)” mede 20 toques seguidos e mostra mediana, percentil 95, menor, maior e média — o protocolo de medição do projeto open-source WALT, do Google (Apache 2.0). O WALT original usa hardware externo; aqui só o protocolo foi adaptado, sem hardware.</li>
+            <li>Identidade própria: paleta verde-limão elétrico com números em fonte monoespaçada e selo discreto “DPCorp” no rodapé.</li>
+          </ul></div>
+        <div class="manual-step"><strong>08 · Glossário</strong>
+          <ul>
+            <li>Latência de toque: o tempo entre o seu dedo tocar na tela e o app registrar o toque, medido em milissegundos (ms). Quanto menor, mais responsiva a tela.</li>
+            <li>Háptica: a vibração do aparelho usada como resposta ao toque.</li>
+            <li>Tempo de reação (reflexo): o tempo entre ver um estímulo (o alvo acender) e tocar nele. Inclui o seu tempo humano — é diferente da latência do aparelho.</li>
+            <li>Perfil háptico: um conjunto guardado com nome e intensidade de vibração, para reutilizar.</li>
+            <li>Calibração de hardware: ajuste fino do sensor de toque feito com equipamento de laboratório. Este app não calibra hardware: ele mede em JavaScript dentro do WebView, ou seja, a resposta percebida na tela.</li>
+            <li>Tema claro/escuro: o esquema de cores da tela. O claro usa fundo claro; o escuro, fundo escuro.</li>
+          </ul></div>
+        <div class="manual-step"><strong>09 · Créditos de código aberto</strong>
+          <p>A “Sessão WALT (20 toques)” adapta o protocolo de medição do projeto WALT (What an Awesome Latency Tester), do Google (licença Apache 2.0): 20 toques seguidos, com mediana e percentil 95. O WALT original usa hardware externo (placa e sensores); aqui só o protocolo foi adaptado, sem hardware — a medição continua sendo feita em JavaScript no WebView. O app continua 100% offline: nada é enviado a servidores.</p></div>
+        <div class="manual-step"><strong>10 · Privacidade</strong>
+          <p>Sem Firebase, sem conta Google, sem rastreamento e sem telemetria. Nenhum dado sai do aparelho, exceto quando você exporta um arquivo ou partilha algo manualmente. O manual é acessível sem login.</p></div>
+        <div class="manual-step"><strong>11 · Limitação honesta</strong>
+          <p>A medição é feita em JavaScript dentro do WebView — é a resposta percebida na tela, não uma calibração de hardware do sensor de toque.</p></div>
       </div>
     </section>
     <section class="proj-card" style="margin-top:20px;">
       <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// MÓDULOS, DIFERENCIAIS E LIMITES</span>
       <h2 style="margin-top:6px;">Módulos, diferenciais e limites</h2>
       <div class="manual-grid">
-        <div class="manual-step"><strong>DIFERENCIAL 01</strong><p>Execução nativa leve em Android sem telemetria invasiva</p></div>
-        <div class="manual-step"><strong>DIFERENCIAL 02</strong><p>Motor háptico de precisão e resposta instantânea</p></div>
-        <div class="manual-step"><strong>DIFERENCIAL 03</strong><p>Código-fonte proprietário versionado e build APK assinado (v1.0.0)</p></div>
-        <div class="manual-step"><strong>DIFERENCIAL 04</strong><p>Integração futura ao ecossistema DPCorp Command Center</p></div>
+        <div class="manual-step"><strong>DIFERENCIAL 01</strong><p>Sessão WALT (20 toques): mediana, p95, menor, maior e média — protocolo do projeto WALT, do Google</p></div>
+        <div class="manual-step"><strong>DIFERENCIAL 02</strong><p>Modo reação com estatísticas e gráfico de latência das últimas 30 medições</p></div>
+        <div class="manual-step"><strong>DIFERENCIAL 03</strong><p>Vibração configurável e perfis hápticos salvos</p></div>
+        <div class="manual-step"><strong>DIFERENCIAL 04</strong><p>Tema claro/escuro, idiomas pt-BR/en/es e verificação honesta de atualização</p></div>
       </div>
-      <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:16px;">Limites honestos: o APK está em homologação interna e não tem download público; o app opera 100% offline-first e não envia dados a servidores externos.</p>
+      <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:16px;">Limites honestos: a medição é feita em JavaScript dentro do WebView — é a resposta percebida na tela, não uma calibração de hardware do sensor de toque. O WALT original usa hardware externo; aqui só o protocolo foi adaptado, sem hardware. O app opera 100% offline-first e não envia dados a servidores externos.</p>
     </section>
     <section class="proj-card" style="margin-top:20px;">
       <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// FICHA TÉCNICA</span>
       <h2 style="margin-top:6px;">Ficha técnica</h2>
       <table style="width:100%;border-collapse:collapse;font-size:0.9rem;color:#cbd5e1;">
-        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Versão</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">v1.0.0</span></td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Versão</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">v1.0.3</span></td></tr>
         <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Pacote</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">br.com.dpcorp.kineticpulse</span></td></tr>
         <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Categoria</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);">Android · Performance & Háptica</td></tr>
         <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Status</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);">Em produção · <a href="/status" style="color:#00f2fe;">matriz de status</a></td></tr>
-<tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">APK oficial</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">KineticPulse-v1.0.0-SemAuth.apk</span> · 2.17 MB · Android 24+ (alvo 34)</td></tr>
+<tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">APK oficial</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">KineticPulse-v1.0.3-SemAuth.apk</span> · 2.37 MB · Android 24+ (alvo 34)</td></tr>
         <tr><td style="padding:10px 14px;color:#94a3b8;">Download</td><td style="padding:10px 14px;">Em homologação interna — sem link público. O manual de uso está nesta página.</td></tr>
       </table>
     </section>
@@ -152,7 +209,7 @@
       <div class="manual-grid">
         <div class="manual-step"><strong><a href="/projetos/dp-files" style="color:#00f2fe;text-decoration:none;">DP Files →</a></strong><p>Gerenciador de arquivos corporativo para Android com Storage Access Framework, cofre local e navegação instantânea.</p></div>
         <div class="manual-step"><strong><a href="/projetos/dpradar" style="color:#00f2fe;text-decoration:none;">DPRadar →</a></strong><p>Scanner POS comercial White-Label para Android com consulta instantânea, gestão de etiquetas e operação em loja.</p></div>
-        <div class="manual-step"><strong><a href="/projetos/auracast-tv" style="color:#00f2fe;text-decoration:none;">AuraCast TV →</a></strong><p>Central de streaming e mídia construída nativamente para controle remoto (D-Pad) em Android TV e Amazon Fire TV.</p></div>
+        <div class="manual-step"><strong><a href="/projetos/auracast-tv" style="color:#00f2fe;text-decoration:none;">DP CastTV →</a></strong><p>Central de streaming e mídia construída nativamente para controle remoto (D-Pad) em Android TV e Amazon Fire TV.</p></div>
         <div class="manual-step"><strong><a href="/projetos/dpmultitela" style="color:#00f2fe;text-decoration:none;">DPMultiTela →</a></strong><p>Extensão e espelhamento de telas com baixa latência em rede local para produtividade e estações de trabalho.</p></div>
       </div>
     </section>

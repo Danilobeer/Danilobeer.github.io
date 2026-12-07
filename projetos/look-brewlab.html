@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Look BrewLab 4.0 (v1.1.0-LAB) — Ecossistema DP Corp</title>
-  <meta name="description" content="Look BrewLab 4.0 (br.com.lookbeer.brewlab40) — Plataforma Offline-First de engenharia cervejeira, balanço de massa, telemetria IoT 60fps, contagem de levedura via NNAPI, Smart CIP e rastreabilidade SHA-256." />
+  <title>Look BrewLab 4.0 (v1.1.3) — Ecossistema DP Corp</title>
+  <meta name="description" content="Console de brassagem com identidade cobre: lotes com OG/FG, ABV e atenuação, APPCC e assinatura SHA-256 — agora com calculadoras de amargor IBU (Tinseth/Rager) e cor SRM/EBC (Brauhaus.js). Sem ende…" />
   <meta name="theme-color" content="#03060d" />
   <link rel="canonical" href="https://danilobeer.github.io/projetos/look-brewlab" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="DPCorp · Grupo DP" />
-  <meta property="og:title" content="Look BrewLab 4.0 — DP Corp" />
-  <meta property="og:description" content="Look BrewLab 4.0 (br.com.lookbeer.brewlab40) — Plataforma Offline-First de engenharia cervejeira, balanço de massa, telemetria IoT 60fps, contagem de levedura via NNAPI, Smart CIP e rastreabilidade SHA-256." />
+  <meta property="og:title" content="Look BrewLab 4.0 — DPCorp" />
+  <meta property="og:description" content="Console de brassagem com identidade cobre: lotes com OG/FG, ABV e atenuação, APPCC e assinatura SHA-256 — agora com calculadoras de amargor IBU (Tinseth/Rager) e cor SRM/EBC (Brauhaus.js). Sem ende…" />
   <meta property="og:url" content="https://danilobeer.github.io/projetos/look-brewlab" />
   <meta property="og:image" content="https://danilobeer.github.io/assets/og/og-look-brewlab.webp" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -206,10 +206,11 @@
         </div>
         <div class="proj-pills">
           <span class="pill" style="color:#34d399;border-color:#34d39955;">● Em Produção (v1.1.0-LAB)</span>
+          <span class="pill" style="color:#00f2fe;border-color:color-mix(in srgb, #00f2fe 45%, transparent);">v1.1.3</span>
           <span class="pill" style="color:#ffd600;border-color:#ffd60055;">br.com.lookbeer.brewlab40</span>
           <span class="pill" style="color:#00f2fe;border-color:#00f2fe55;">Offline-First · NNAPI · SHA-256</span>
         </div>
-        <p class="proj-lead">Plataforma proprietária de engenharia cervejeira industrial e controle de qualidade da <strong>Look Beer®</strong>: une motor termodinâmico em Python (balanço de massa, perfil iônico da água e índice Arrhenius), <strong>Digital Twin 60 FPS</strong> via Modbus/MQTT, contagem óptica de leveduras <em>on-device</em> (NNAPI) e controle enzimático dedicado da <strong>Linha L.IVRE</strong> (&lt; 10 ppm glúten e zero álcool).</p>
+        <p class="proj-lead">Console de brassagem com identidade cobre: lotes com OG/FG, ABV e atenuação, APPCC e assinatura SHA-256 — agora com calculadoras de amargor IBU (Tinseth/Rager) e cor SRM/EBC (Brauhaus.js). Sem endereço ou localização divulgados; totalmente separada da RBCTC.</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px;">
           <a href="/modulos/brewlab/" class="btn btn-primary">⚡ Abrir Console BrewLab 4.0 →</a>
           <a href="#manual" class="btn btn-outline">📘 Manual de Uso Operacional</a>
@@ -301,44 +302,120 @@
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 01</span>
-            <h3>Requisitos & Pareamento Chão de Fábrica</h3>
+            <h3>Primeiros passos</h3>
           </div>
-          <p>Requer tablet/coletor Android 11+ homologado no DPCorp Sentinel Admin, rede local industrial (Modbus-TCP/MQTT) ou modo 100% Offline-First via Room DB.</p>
+          <ul>
+            <li>Abra o app: ele já funciona, sem conta e sem internet.</li>
+            <li>Use as abas e os botões da tela para navegar entre as funções.</li>
+          </ul>
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 02</span>
-            <h3>Autenticação Auth-Gate & Seleção de Planta</h3>
+            <h3>Fluxos principais</h3>
           </div>
-          <p>Autentique o operador via biometria/token físico, selecione a unidade fabril ou planta piloto P&D e vincule o fermentador/tina ativo.</p>
+          <ul>
+            <li>Registrar um lote: preencha os dados da brassagem: nome do lote, receita, OG (densidade inicial) e FG (densidade final).</li>
+            <li>Calcular o amargor (IBU): na seção “Amargor (IBU)”, informe lúpulo, alfa-ácido, tempo de fervura, OG e volume — o app mostra o IBU por Tinseth e por Rager. Some as adições para o IBU total.</li>
+            <li>Ver a cor (SRM): na seção “Cor da cerveja”, informe o SRM e veja a amostra da cor, o nome (ex.: âmbar) e o equivalente EBC.</li>
+            <li>Conferir os cálculos: o app estima o ABV com a fórmula (OG − FG) × 131,25 e calcula a atenuação automaticamente.</li>
+            <li>APPCC: preencha os pontos de controle do APPCC do lote para manter a rastreabilidade.</li>
+            <li>Assinar o lote: cada lote recebe uma assinatura SHA-256, que comprova que o registro não foi alterado depois.</li>
+            <li>Exportar e backup: use a exportação/backup para guardar os lotes e restaurar em outro aparelho.</li>
+          </ul>
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 03</span>
-            <h3>Formulação, Água & Parâmetros Linha L.IVRE</h3>
+            <h3>Perfil local (opcional)</h3>
           </div>
-          <p>Configure o grist de maltes, ajuste sais e pH de mostura e, nos lotes L.IVRE, valide a dosagem de endoprotease e meta de extrato residual.</p>
+          <p>O app funciona sem login. O botão “Perfil local” no canto inferior direito cria uma conta só neste aparelho (hash SHA-256 com salt, sem nuvem). Não existe conta padrão.</p>
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 04</span>
-            <h3>Monitoramento Digital Twin & Setpoint Glicol</h3>
+            <h3>Seus dados e exportação</h3>
           </div>
-          <p>Acompanhe a curva °Plato/hora a 60 FPS, registre purgas de levedura e configure limites críticos para alerta automático no Ramal 200.</p>
+          <p>Os lotes ficam só neste aparelho (armazenamento local). Use a exportação/backup para não perder o histórico de brassagem.</p>
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 05</span>
-            <h3>Validação Smart CIP & Viabilidade NNAPI</h3>
+            <h3>Solução de problemas</h3>
           </div>
-          <p>Antes da trasfega, aprove os 4 indicadores do ciclo CIP e capture a lâmina de Neubauer pela câmera para aferir viabilidade celular instantânea.</p>
+          <ul>
+            <li>ABV estranho? Confira OG e FG: a OG deve ser maior que a FG; valores invertidos geram ABV negativo.</li>
+            <li>Assinatura não confere? Qualquer edição no lote muda a assinatura — é o comportamento esperado da trilha de auditoria.</li>
+            <li>Os dados sumiram? Tudo fica no armazenamento interno do app. Limpar os dados do app nas configurações do Android apaga tudo — exporte antes (abaixo).</li>
+            <li>Um botão não responde? Feche o app e abra novamente. O app não precisa de internet para funcionar.</li>
+            <li>O app pediu login? Não deve pedir. O login é opcional: use o botão “Perfil local” só se quiser identificar a sessão.</li>
+            <li>Exportação não baixou? Confira a pasta Downloads do aparelho e permita o armazenamento ao navegador do app, se solicitado.</li>
+          </ul>
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 06</span>
-            <h3>Assinatura SHA-256 & Dataset Anonimizado</h3>
+            <h3>Privacidade</h3>
           </div>
-          <p>Encerre o lote gerando o hash SHA-256 para rastreabilidade de barris/garrafas; opcionalmente exporte variáveis físico-químicas puras anonimizadas.</p>
+          <p>Sem conta Google, sem rastreamento e sem telemetria. Nenhum dado sai do aparelho, exceto quando você exporta ou partilha manualmente. O manual é acessível sem login.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 07</span>
+            <h3>Licenças open-source</h3>
+          </div>
+          <p>Este app embute Brauhaus.js 1.1.1 © Daniel G. Taylor, licenciado sob MIT (homebrewing/brauhausjs), para os cálculos de IBU (Tinseth/Rager) e cor SRM. O código foi incluído sem modificação no app e funciona 100% offline. Projetos GPL avaliados (Brewtarget e Brew-libre, ambos GPL-3.0) não foram incorporados: a GPL exigiria abrir o código do app inteiro.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 08</span>
+            <h3>Limitação honesta</h3>
+          </div>
+          <p>Sem endereço ou localização divulgados, por decisão da Look Beer®. As fontes são as do sistema: o app funciona igual com ou sem internet. O link “← Portal” não tem destino dentro do app.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 09</span>
+            <h3>Configurações</h3>
+          </div>
+          <ul>
+            <li>Aparência: toque em ⚙ Configurações no topo e escolha Escuro ou Claro. O modo claro é um tema claro de verdade, cobre sobre fundo creme. A escolha fica salva e vale ao reabrir.</li>
+            <li>Idioma: Português, English ou Español. As telas principais e as Configurações mudam de idioma; a escolha fica salva. Os nomes dos lotes e as notas não são traduzidos.</li>
+            <li>Verificar atualizações: o app consulta a página do projeto no portal. Se houver versão mais nova, ele avisa; se estiver atualizado, diz isso; sem internet, avisa que não conseguiu verificar e orienta a atualização manual pelo portal ou pelo Drive. Nada é baixado ou instalado sozinho.</li>
+            <li>Limpar dados locais: apaga lotes, leituras e preferências de brassagem deste aparelho, após confirmação. Exporte antes.</li>
+            <li>Redefinir preferências: volta tema escuro e português, sem apagar os lotes.</li>
+          </ul>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 10</span>
+            <h3>Novidades desta versão</h3>
+          </div>
+          <ul>
+            <li>Amargor IBU (Brauhaus.js): nova calculadora de IBU pelas fórmulas de Tinseth e Rager — informe peso do lúpulo, alfa-ácido, tempo de fervura, OG e volume do lote.</li>
+            <li>Cor SRM: novo estimador de cor da cerveja (escala SRM, com nome e equivalente EBC) com amostra visual da cor.</li>
+            <li>Calculadoras: priming (açúcar por litro conforme o CO₂ alvo e a temperatura) e correção do densímetro para 20 °C.</li>
+            <li>Timer de brassagem: defina os minutos e o nome da etapa (mostura, fervura…), inicie e pause. Só corre com o app aberto.</li>
+            <li>Leituras de fermentação: registre a SG de cada dia por lote e acompanhe a atenuação aparente ao longo da fermentação.</li>
+          </ul>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 11</span>
+            <h3>Glossário</h3>
+          </div>
+          <ul>
+            <li>OG (Original Gravity): densidade do mosto antes da fermentação (ex.: 1,052). Quanto maior, mais açúcar para o fermento.</li>
+            <li>FG (Final Gravity): densidade depois da fermentação (ex.: 1,011). A diferença OG − FG vira álcool.</li>
+            <li>ABV: teor alcoólico (% do volume), estimado por (OG − FG) × 131,25.</li>
+            <li>Atenuação: % do açúcar consumido pelo fermento: ((OG − FG) / (OG − 1)) × 100.</li>
+            <li>APPCC: Análise de Perigos e Pontos Críticos de Controle — o plano de segurança do alimento da brassagem.</li>
+            <li>Priming: açúcar adicionado antes do envase para gerar o gás (CO₂) da cerveja na garrafa.</li>
+            <li>SHA-256: assinatura digital do lote: qualquer mudança no registro muda a assinatura, provando adulteração.</li>
+            <li>IBU (International Bitterness Units): unidade de amargor da cerveja. Tinseth e Rager são duas fórmulas clássicas para estimá-lo a partir do lúpulo, do tempo de fervura e da OG.</li>
+            <li>SRM (Standard Reference Method): escala de cor da cerveja (1 = palha clara, 40 = quase preta). EBC é a escala europeia equivalente (EBC ≈ SRM × 1,97).</li>
+            <li>Densímetro / hidrômetro: instrumento que mede a densidade (SG) do mosto/cerveja; a leitura muda com a temperatura, por isso existe a correção para 20 °C.</li>
+          </ul>
         </div>
       </div>
       <div class="dist-box" role="note" aria-label="Distribuição e Acesso Controlado">
@@ -360,6 +437,7 @@
           <h3>Especificações de Produção</h3>
           <div class="spec-list">
             <div class="spec-row"><span>Status Operacional</span><strong class="">● Em Produção (v1.1.0-LAB)</strong></div>
+            <div class="spec-row"><span>Versão</span><strong>v1.1.3</strong></div>
             <div class="spec-row"><span>Package ID Oficial</span><strong class="mono">br.com.lookbeer.brewlab40</strong></div>
             <div class="spec-row"><span>Marca Associada</span><strong class="">Look Beer® — Engenharia & Qualidade</strong></div>
             <div class="spec-row"><span>Arquitetura de Campo</span><strong class="">Offline-First (Room DB + Python Engine + MQTT)</strong></div>
@@ -404,12 +482,12 @@
         </a>
         <a href="/projetos/fiscal-margem" class="rel-card">
           <div class="rel-thumb">
-            <img src="/assets/fiscal-margem.webp" alt="DP Fiscal & Margem Express" loading="lazy" />
-            <img src="/assets/logos/fiscal-margem.webp" alt="Logo DP Fiscal & Margem Express" class="rel-logo" loading="lazy" />
+            <img src="/assets/fiscal-margem.webp" alt="DP Fiscal Margem" loading="lazy" />
+            <img src="/assets/logos/fiscal-margem.webp" alt="Logo DP Fiscal Margem" class="rel-logo" loading="lazy" />
           </div>
           <div class="rel-body">
             <span class="mono" style="font-size:0.72rem;color:var(--cyan);">Operações · Custeio & Fiscal</span>
-            <strong>DP Fiscal & Margem Express</strong>
+            <strong>DP Fiscal Margem</strong>
             <span>Conciliação de notas de insumos com custo real por batelada do BrewLab 4.0.</span>
           </div>
         </a>

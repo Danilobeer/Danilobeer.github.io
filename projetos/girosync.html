@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GiroSync Global — Manual de Uso com Produtos &amp; Vitrine Oficial | DP Corp</title>
-  <meta name="description" content="GiroSync Global (br.com.dpcorp.girosync) — Plataforma global de inventário geral e rotativo em Android Nativo (Kotlin + Compose) + Google Cloud com Multi-Scan AR, DUN-14, OCR FEFO, Gemini Vision, Termômetro de Equipe e trilha SOC 1." />
+  <title>GiroSync Global (v2.0.3) — Manual de Uso com Produtos &amp; Vitrine Oficial | DP Corp</title>
+  <meta name="description" content="Plataforma global de inventário geral e rotativo para prestadoras de serviço, supermercados, atacarejos, câmaras frias e redes farmacêuticas: contagem cega por zona com PIN, Curva ABC por valor em …" />
   <meta name="theme-color" content="#03060d" />
   <link rel="canonical" href="https://danilobeer.github.io/projetos/girosync" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="DPCorp · Grupo DP" />
-  <meta property="og:title" content="GiroSync Global — Plataforma de Inventário Geral &amp; Rotativo + Manual Ilustrado" />
-  <meta property="og:description" content="Coletor Android Offline-First (ML Kit + AR + DUN-14 + OCR FEFO + Gemini Vision) e Painel Supervisor em tempo real com trilha auditável SOC 1." />
+  <meta property="og:title" content="GiroSync Global — DPCorp" />
+  <meta property="og:description" content="Plataforma global de inventário geral e rotativo para prestadoras de serviço, supermercados, atacarejos, câmaras frias e redes farmacêuticas: contagem cega por zona com PIN, Curva ABC por valor em …" />
   <meta property="og:url" content="https://danilobeer.github.io/projetos/girosync" />
   <meta property="og:image" content="https://danilobeer.github.io/assets/girosync.webp" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -311,12 +311,11 @@
         </div>
         <div class="proj-pills">
           <span class="pill" style="color:#34d399;border-color:rgba(16,185,129,0.38);">● Em Produção (v2.0.0)</span>
+          <span class="pill" style="color:#00f2fe;border-color:color-mix(in srgb, #00f2fe 45%, transparent);">v2.0.3</span>
           <span class="pill" style="color:#00f2fe;border-color:rgba(0,242,254,0.38);">br.com.dpcorp.girosync</span>
           <span class="pill" style="color:#5eead4;border-color:rgba(45,212,191,0.4);">Offline-First · AR · SOC 1</span>
         </div>
-        <p class="proj-lead">
-          Plataforma global de inventário geral e rotativo para prestadoras de serviço, supermercados, atacarejos e redes farmacêuticas: une <strong>Coletor Android Nativo (Kotlin + Jetpack Compose)</strong> 100% offline-first, leitura em lote <strong>Multi-Scan AR</strong>, foto associada ao EAN-13, conversor de caixas <strong>DUN-14</strong>, OCR de Lote/Validade (<strong>PVPS/FEFO</strong>), <strong>Gemini Vision</strong> e Painel Supervisor em tempo real.
-        </p>
+        <p class="proj-lead">Plataforma global de inventário geral e rotativo para prestadoras de serviço, supermercados, atacarejos, câmaras frias e redes farmacêuticas: contagem cega por zona com PIN, Curva ABC por valor em estoque e etiquetas de código de barras imprimíveis (EAN-13/CODE128). A sincronização com o endpoint externo depende de autenticação ainda não verificada — sem ela, nada é enviado.</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px;">
           <a href="/modulos/girosync/" class="btn btn-cyan">▶ Abrir GiroSync (Supervisor &amp; Coletor) →</a>
           <a href="#manual" class="btn btn-outline">📘 Manual de Uso + Produtos</a>
@@ -423,9 +422,7 @@
     <section class="sec" id="manual">
       <span class="tag">// Manual Oficial de Operação &amp; Produtos</span>
       <h2>Manual Completo de Como Usar o GiroSync (com Imagens dos Produtos)</h2>
-      <p style="color:var(--text-secondary);margin-bottom:20px;max-width:880px;">
-        Abaixo estão os <strong>8 modelos de produtos e embalagens de referência</strong> utilizados na verificação visual por código de barras do GiroSync, seguidos pelo roteiro operacional completo em <strong>8 passos</strong> (do corte pré-inventário à Ata Digital de Fechamento):
-      </p>
+      <p style="color:var(--text-secondary);margin-bottom:20px;max-width:880px;">.0 Passo a passo homologado para supermercados, atacarejos, câmaras frias, depósitos e redes farmacêuticas.</p>
 
       <!-- Catálogo Ilustrado de Produtos do Manual -->
       <div class="prod-grid" aria-label="Imagens dos produtos no Manual de Uso">
@@ -508,100 +505,105 @@
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 01</span>
-            <h3>Preparação Física, QR Codes e Checklist de Corte</h3>
+            <h3>Corte &amp; Carga ERP</h3>
           </div>
-          <p>Antes de iniciar os bips na loja ou depósito, garanta o isolamento contábil do estoque:</p>
-          <ul>
-            <li>Cole as etiquetas físicas <strong>QR Code de Zona</strong> (<span class="mono">ZN-01</span>, <span class="mono">ZN-02</span>…) em cada corredor, gôndola, ilha ou câmara fria.</li>
-            <li>Na aba <strong>2. Supervisor → Checklist Pré-Inventário (Corte)</strong>, marque os 4 itens obrigatórios: corte de PDV, notas de doca processadas, avarias isoladas e QR Codes fixados.</li>
-          </ul>
+          <p>Importe o catálogo na aba 3. Integração, fixe os QR Codes nas gôndolas e valide os 4 itens do Checklist Pré-Inventário.</p>
         </div>
-
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 02</span>
-            <h3>Importar Carga do ERP e Parametrizar a Loja</h3>
+            <h3>PIN + Trava QR Zona</h3>
           </div>
-          <p>Carregue o catálogo teórico do cliente sem cabos USB nem planilhas manuais por e-mail:</p>
-          <ul>
-            <li>Na aba <strong>4. Ajustes &amp; Config</strong>, defina a <strong>Empresa Cliente</strong>, o <strong>Modelo de Serviço</strong> (<em>Prestadora Crew</em> ou <em>SaaS Self-Count</em>), o idioma (<span class="mono">PT/EN/ES</span>), a moeda (<span class="mono">BRL/USD/EUR</span>) e a tolerância (%).</li>
-            <li>Na aba <strong>3. Integração</strong>, clique em <strong>Importar Carga ERP</strong> (<span class="mono">/api/v1/carga</span>) para gravar SKUs, códigos DUN-14 e miniaturas fotográficas no cache local.</li>
-          </ul>
+          <p>O operador faz login com seu PIN de 4 dígitos e lê o QR Code da zona (ZN-01..04). A contagem é 100% cega.</p>
         </div>
-
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 03</span>
-            <h3>Login por PIN do Operador e Trava Obrigatória QR</h3>
+            <h3>Coleta AR, DUN-14 &amp; FEFO</h3>
           </div>
-          <p>Cada operador trabalha autenticado individualmente sob regime de <strong>Contagem Cega</strong>:</p>
-          <ul>
-            <li>Na aba <strong>1. App Coletor</strong> (ou no app Android nativo), selecione o operador e digite seu <strong>PIN de 4 dígitos</strong> (ex.: <span class="mono">1042</span>).</li>
-            <li>Leia ou selecione o QR Code da zona e clique em <strong>Travar QR</strong>. Tentativas de bipar produtos sem zona travada disparam bloqueio vermelho sonoro/vibratório.</li>
-          </ul>
+          <p>Confira a foto da embalagem a cada bip, use Multi-Scan AR na gôndola, bipe caixas DUN-14 no depósito e ative OCR Validade.</p>
         </div>
-
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 04</span>
-            <h3>Leitura com Foto EAN, Multi-Scan AR e Caixa DUN-14</h3>
+            <h3>Auditoria &amp; Ata SOC 1</h3>
           </div>
-          <p>Execute a coleta em velocidade máxima com tripla proteção contra erro humano:</p>
-          <ul>
-            <li><strong>Bip Unitário + Foto EAN:</strong> confira a foto da embalagem exibida no visor; o guardião <strong>Debounce (1200ms)</strong> bloqueia bips duplos acidentais.</li>
-            <li><strong>Multi-Scan AR:</strong> aponte a câmera para a prateleira e clique em <strong>Multi-Scan AR</strong> para ler múltiplos SKUs em lote com marcação visual verde.</li>
-            <li><strong>Caixa Fechada DUN-14:</strong> no depósito (<span class="mono">ZN-04</span>), bipe o código DUN-14 da caixa master para somar automaticamente <span class="mono">×10</span>, <span class="mono">×12</span> ou <span class="mono">×20</span> unidades.</li>
-          </ul>
+          <p>Feche a zona, audite divergências e exceções na aba 2. Supervisor, sincronize o Google Sheets e assine a Ata Digital.</p>
         </div>
-
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 05</span>
-            <h3>Operação Offline em Câmara Fria e Modo Mãos Livres</h3>
+            <h3>Manual no app — o que muda aqui</h3>
           </div>
-          <p>Projetado para ambientes hostis sem sinal de Wi-Fi ou rede celular:</p>
-          <ul>
-            <li>Mesmo 100% desconectado na câmara fria (<span class="mono">ZN-02</span>), o coletor grava cada bip na fila persistente local com <strong>UUID idempotente</strong> e hash <span class="mono">soc1-...</span>.</li>
-            <li>Ao retornar para área com Wi-Fi, a sincronização ocorre automaticamente <strong>sem jamais duplicar contagens</strong>.</li>
-            <li>Com leitor de anel Bluetooth HID, ative <strong>Mãos Livres: On</strong> para receber confirmação falada do produto e quantidade no fone de ouvido.</li>
-          </ul>
+          <p>No app, a coleta e a supervisão funcionam com os dados locais do aparelho. O PIN do operador é local ao módulo; o botão <strong>“Perfil local”</strong> no canto inferior direito é a conta DPCorp opcional, separada do PIN.</p>
         </div>
-
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 06</span>
-            <h3>OCR de Lote/Validade (FEFO) e Etiquetas Rasuradas (IA)</h3>
+            <h3>Perfil local (opcional)</h3>
           </div>
-          <p>Elimine erros de digitação em farmácias (<span class="mono">ZN-03</span>) e perecíveis (<span class="mono">ZN-02</span>):</p>
-          <ul>
-            <li>Ative <strong>OCR Validade: On</strong> para extrair Lote e Data de Validade via ML Kit Text Recognition; itens com vencimento <strong>≤ 30 dias</strong> (Crítico) ou <strong>≤ 60 dias</strong> (Atenção) sobem direto para o <strong>Monitor Global FEFO</strong>.</li>
-            <li>Encontrou código rasurado ou embalagem avariada? Acione <strong>Ler Etiqueta Rasurada / Foto Avaria (Gemini Vision)</strong> para identificação assistida por IA e registro fotográfico no Cloud Storage.</li>
-          </ul>
+          <p>O app funciona <strong>sem login</strong>. O botão <strong>“Perfil local”</strong> no canto inferior direito cria uma conta só neste aparelho (hash SHA-256 com salt, sem nuvem). Não existe conta padrão.</p>
         </div>
-
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 07</span>
-            <h3>Pedir Ajuda ao Supervisor, Termômetro e Fila de Exceções</h3>
+            <h3>Seus dados e exportação</h3>
           </div>
-          <p>Coordenação de equipe em tempo real sem rádios nem deslocamentos desnecessários:</p>
-          <ul>
-            <li>Se o operador tiver dúvida na gôndola, basta tocar em <strong>Pedir Ajuda ao Supervisor</strong>: o card dele sobe imediatamente para o topo do <strong>Termômetro da Equipe</strong> piscando em vermelho com a zona exata para o supervisor clicar em <strong>Atender Chamado</strong>.</li>
-            <li>Se bipar um código inexistente no ERP, o operador não digita nada: o código cai na <strong>Fila de Exceções</strong> para o Supervisor clicar em <strong>Regularizar</strong>.</li>
-          </ul>
+          <p>Todos os dados ficam <strong>só neste aparelho</strong> (armazenamento local), sem servidor e sem sincronização automática. Use os botões de exportação do módulo (JSON/CSV) para backup antes de limpar os dados do app — limpar os dados apaga tudo.</p>
         </div>
-
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 08</span>
-            <h3>Fechar Zona, Recontar Divergências e Assinar Ata SOC 1</h3>
+            <h3>Solução de problemas</h3>
           </div>
-          <p>Homologação auditável e devolução automática de saldos para o ERP do cliente:</p>
           <ul>
-            <li>Ao terminar um corredor, toque em <strong>Fechar Zona &amp; Auditar</strong>: o sistema cruza Físico vs. ERP (incluindo rupturas com <span class="mono">contado = 0</span>) e popula a <strong>Fila Automática de Recontagem</strong>.</li>
-            <li>O 2º auditor reconta os itens divergentes, informa o motivo padronizado (<em>avaria, vencimento, erro PDV, perda/furto</em>) e homologa o ajuste.</li>
-            <li>Exporte o espelho para <strong>Google Sheets / CSV</strong>, informe o nome do Gerente da Loja e clique em <strong>Assinar Ata Digital &amp; Encerrar Inventário</strong> para travar alterações e enviar o JSON final ao ERP (<span class="mono">/api/v1/fechamento</span>).</li>
+            <li><strong>Os dados sumiram?</strong> Tudo fica no armazenamento interno do app. Limpar os dados do app nas configurações do Android apaga tudo — exporte antes (abaixo).</li>
+            <li><strong>Um botão não responde?</strong> Feche o app e abra novamente. O app não precisa de internet para funcionar.</li>
+            <li><strong>O app pediu login?</strong> Não deve pedir. O login é opcional: use o botão “Perfil local” só se quiser identificar a sessão.</li>
+            <li><strong>Exportação não baixou?</strong> Confira a pasta Downloads do aparelho e permita o armazenamento ao navegador do app, se solicitado.</li>
           </ul>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 09</span>
+            <h3>Privacidade e limitação honesta</h3>
+          </div>
+          <p>Sem conta Google, sem rastreamento e sem telemetria. Nenhum dado sai do aparelho, exceto quando <strong>você</strong> exporta ou partilha manualmente. A sincronização com o endpoint externo (girosync-api-dpcorp.a.run.app) depende de internet e de autenticação ainda não verificada — sem ela, os dados ficam só no aparelho e nada é enviado. O botão Online/Offline do coletor só marca as leituras como sincronizadas localmente; não envia nada ao servidor. Tailwind, Chart.js e Lucide vêm de CDN: sem internet, parte do visual pode cair para o básico.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 10</span>
+            <h3>Configurações do app (novidade)</h3>
+          </div>
+          <p>O botão <strong>“⚙ Configurações”</strong> no canto inferior esquerdo abre os ajustes do app: <strong>modo escuro / modo claro</strong> (usa o tema escuro próprio do módulo), <strong>idioma</strong> (português, inglês ou espanhol — o módulo já tinha seletor de idioma no topo; o ajuste aqui muda o mesmo idioma e fica salvo), <strong>verificar atualizações</strong> (consulta a página do projeto no portal; se houver versão nova, avisa, mas não baixa nem instala sozinho), <strong>limpar dados locais</strong> (com confirmação), <strong>sobre/versão</strong> e <strong>redefinir preferências</strong>. Tudo fica salvo no aparelho.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 11</span>
+            <h3>Curva ABC por valor em estoque (novidade)</h3>
+          </div>
+          <p>Na aba <strong>Supervisor</strong>, o cartão <strong>Curva ABC por valor em estoque</strong> classifica os produtos pelo valor em estoque (quantidade ERP × custo): classe <strong>A</strong> soma os primeiros 80% do valor, <strong>B</strong> vai até 95% e <strong>C</strong> é o restante. A coluna <strong>Divergência</strong> mostra (contado − ERP) × custo: positiva é sobra, negativa é falta. O cálculo é 100% local, a partir dos dados já contados.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 12</span>
+            <h3>Etiqueta de código de barras (novidade)</h3>
+          </div>
+          <p>Na aba <strong>Supervisor</strong>, o cartão <strong>Etiqueta de código de barras</strong> gera uma etiqueta imprimível para qualquer produto do catálogo: escolha o produto e o formato (<strong>Automático</strong> usa EAN-13 para códigos de 12–13 dígitos e CODE128 nos demais casos), toque em <strong>Gerar etiqueta</strong> e depois em <strong>Imprimir etiqueta</strong>. A etiqueta usa o EAN do produto (ou o SKU, se não houver EAN) e é gerada localmente pela biblioteca aberta JsBarcode — nada é enviado.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 13</span>
+            <h3>Glossário</h3>
+          </div>
+          <p><strong>Giro de estoque:</strong> quantas vezes o estoque “gira” (é vendido e reposto) num período — giro alto é produto que vende rápido. <strong>Curva ABC:</strong> classificação dos itens pelo valor: poucos itens A concentram a maior parte do valor. <strong>Divergência:</strong> diferença entre o contado e o saldo do ERP. <strong>Contagem cega:</strong> o coletor não mostra o saldo teórico do ERP, para não influenciar a contagem. <strong>ERP:</strong> o sistema de gestão da loja, que guarda o saldo teórico de cada produto. <strong>Código de barras:</strong> a representação gráfica de um código (EAN-13, usado no varejo brasileiro, ou CODE128, genérico) que pode ser lido por um leitor óptico; aqui, a etiqueta é gerada a partir do EAN/SKU do produto.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 14</span>
+            <h3>Código aberto usado</h3>
+          </div>
+          <p>A etiqueta de código de barras usa o <strong>JsBarcode v3.11.0</strong> (MIT — Copyright (c) Johan Lindell — lindell/JsBarcode), embutido no módulo para funcionar offline.</p>
         </div>
       </div>
 
@@ -624,6 +626,7 @@
           <h3>Especificações de Produção</h3>
           <div class="spec-list">
             <div class="spec-row"><span>Status Operacional</span><strong style="color:#34d399;">● Publicado em Produção (v2.0.0 Global)</strong></div>
+            <div class="spec-row"><span>Versão</span><strong>v2.0.3</strong></div>
             <div class="spec-row"><span>Namespace Oficial</span><strong class="mono">br.com.dpcorp.girosync</strong></div>
             <div class="spec-row"><span>Console Web / PWA</span><strong class="mono">/modulos/girosync/</strong></div>
             <div class="spec-row"><span>App Coletor Campo</span><strong>Android 10+ (Kotlin + Jetpack Compose + CameraX)</strong></div>

@@ -3,71 +3,100 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DP OmniDesk IA (v1.0.0) · Console Multi-Fila Zero-Trust | DPCorp</title>
+  <title>DP Desk IA (v1.0.3) · Console Multi-Fila Zero-Trust | DPCorp</title>
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#03060D" />
+  <meta name="theme-color" content="#0B0F1E" />
   <link rel="icon" type="image/webp" href="/modulos/omnidesk/logo.webp" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/css/main.css?v=2" />
   <style>
-    :root { --ok: #00E676; --warn: #F59E0B; --crit: #FF2A5F; --surface: #0A111F; --input-bg: #0F172A; --cyan: #00F2FE; }
+    :root { --ok: #00E676; --warn: #F59E0B; --crit: #FF2A5F; --surface: #131A2E; --input-bg: #182138; --cyan: #6366F1; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: #03060D; color: #F3F5F8; font-family: 'Inter', sans-serif; min-height: 100vh; line-height: 1.55; }
-    .mono { font-family: 'JetBrains Mono', monospace; }
+    body { background: #0B0F1E; color: #F3F5F8; font-family: system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; min-height: 100vh; line-height: 1.55; }
+    .mono { font-family: ui-monospace,'Cascadia Code',Consolas,monospace; }
     .hidden { display: none !important; }
     .gate-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
-    .gate-card { width: 100%; max-width: 430px; background: var(--surface); border: 1px solid rgba(0,242,254,0.28); border-radius: 18px; padding: 28px; box-shadow: 0 24px 64px rgba(0,0,0,0.65); }
+    .gate-card { width: 100%; max-width: 430px; background: var(--surface); border: 1px solid rgba(99,102,241,0.28); border-radius: 18px; padding: 28px; box-shadow: 0 24px 64px rgba(0,0,0,0.65); }
     .console-shell { max-width: 1280px; margin: 0 auto; padding: 24px; }
     .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 22px; }
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 22px; }
     .split { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 18px; }
     @media (max-width: 920px) { .split { grid-template-columns: 1fr; } }
     .card { background: var(--surface); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 20px; }
-    .input, textarea, select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(0,242,254,0.25); background: var(--input-bg); color: #F3F5F8; font-family: inherit; font-size: 0.88rem; outline: none; }
-    .input:focus, textarea:focus, select:focus { border-color: #00F2FE; }
-    .btn-cyan { padding: 10px 16px; border-radius: 10px; border: none; background: #00F2FE; color: #03060D; font-weight: 800; cursor: pointer; font-size: 0.88rem; }
-    .btn-outline { padding: 9px 14px; border-radius: 10px; border: 1px solid rgba(0,242,254,0.35); background: transparent; color: #00F2FE; font-weight: 600; cursor: pointer; font-size: 0.84rem; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .input, textarea, select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(99,102,241,0.25); background: var(--input-bg); color: #F3F5F8; font-family: inherit; font-size: 0.88rem; outline: none; }
+    .input:focus, textarea:focus, select:focus { border-color: #6366F1; }
+    .btn-cyan { padding: 10px 16px; border-radius: 10px; border: none; background: #6366F1; color: #0B0F1E; font-weight: 800; cursor: pointer; font-size: 0.88rem; }
+    .btn-outline { padding: 9px 14px; border-radius: 10px; border: 1px solid rgba(99,102,241,0.35); background: transparent; color: #6366F1; font-weight: 600; cursor: pointer; font-size: 0.84rem; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
     .queue-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
-    .q-btn { padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12); background: #0A111F; color: #9AA7BD; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
-    .q-btn.active { border-color: #00F2FE; color: #03060D; background: #00F2FE; }
-    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+    .q-btn { padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12); background: #131A2E; color: #9AA7BD; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
+    .q-btn.active { border-color: #6366F1; color: #0B0F1E; background: #6366F1; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; font-family: ui-monospace,'Cascadia Code',Consolas,monospace; }
     .b-ok { background: rgba(0,230,118,0.14); color: var(--ok); border: 1px solid rgba(0,230,118,0.35); }
     .b-warn { background: rgba(245,158,11,0.14); color: var(--warn); border: 1px solid rgba(245,158,11,0.35); }
     .b-crit { background: rgba(255,42,95,0.14); color: var(--crit); border: 1px solid rgba(255,42,95,0.35); }
     table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
     th, td { padding: 10px 10px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.06); }
-    th { color: #9AA7BD; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; font-family: 'JetBrains Mono', monospace; }
-    tr.sel td { background: rgba(0,242,254,0.07); }
+    th { color: #9AA7BD; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; font-family: ui-monospace,'Cascadia Code',Consolas,monospace; }
+    tr.sel td { background: rgba(99,102,241,0.07); }
   </style>
   <link rel="stylesheet" href="/assets/css/dp-consoles.css" />
+
+<style>
+:root{--omni-accent:#6366F1;--omni-accent2:#0EA5E9}
+.btn-cyan{background:#6366F1 !important;color:#fff !important}
+.q-btn.active{background:#6366F1 !important;border-color:#6366F1 !important;color:#fff !important}
+.dp-modal{position:fixed;inset:0;z-index:50;background:rgba(3,6,13,.85);display:none;align-items:flex-end;justify-content:center}
+.dp-modal-card{width:100%;max-width:560px;max-height:85vh;overflow:auto;margin:0 12px 24px;background:#0B0F1E;border:1px solid #6366F1;border-radius:14px;padding:16px;color:#F3F5F8}
+.dp-modal-card h2{color:#818CF8;margin:0 0 8px;font-size:17px}
+.dp-modal-card label{display:block;font-size:13px;color:#9AA7BD;margin:14px 0 4px}
+.dp-seg{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.dp-seg button{background:#131A2E;color:#D7DEE6;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:9px 14px;font-size:14px;font-weight:600;cursor:pointer}
+.dp-seg button.on{background:#6366F1;color:#fff;border-color:#6366F1;font-weight:700}
+.dp-modal-card .btn-cyan{width:100%;margin-top:10px}
+.dp-modal-card .btn-outline{width:100%;margin-top:8px;justify-content:center}
+html[data-theme="light"] body{background:#F2F5FC !important;color:#141A2E !important}
+html[data-theme="light"] .card{background:#FFFFFF !important;border-color:#D8E0F0 !important;color:#141A2E}
+html[data-theme="light"] .input,html[data-theme="light"] textarea,html[data-theme="light"] select{background:#F2F5FC !important;color:#141A2E !important;border-color:#C6D2EA !important}
+html[data-theme="light"] .topbar{border-bottom-color:#D8E0F0 !important}
+html[data-theme="light"] .q-btn{background:#FFFFFF !important;color:#3A4763 !important;border-color:#C6D2EA !important}
+html[data-theme="light"] th{color:#5A6B8C !important}
+html[data-theme="light"] td{border-bottom-color:#E4EAF6 !important}
+html[data-theme="light"] #triageOut{background:#EDEFFC !important;color:#3730A3 !important}
+html[data-theme="light"] .dp-modal-card{background:#FFFFFF !important;color:#141A2E;border-color:#6366F1}
+html[data-theme="light"] .dp-modal-card label{color:#5A6B8C !important}
+html[data-theme="light"] .dp-seg button{background:#F2F5FC !important;color:#141A2E !important;border-color:#C6D2EA !important}
+html[data-theme="light"] .dp-seg button.on{background:#6366F1 !important;color:#fff !important}
+</style>
 </head>
 <body>
   <main id="omniConsole" class="console-shell">
     <div class="topbar">
       <div style="display:flex;align-items:center;gap:12px;">
-        <img src="/modulos/omnidesk/logo.webp" alt="DP OmniDesk IA" style="width:46px;height:46px;border-radius:12px;border:1px solid rgba(0,242,254,0.4);" />
+        <img src="/modulos/omnidesk/logo.webp" alt="DP Desk IA" style="width:46px;height:46px;border-radius:12px;border:1px solid rgba(99,102,241,0.4);" />
         <div>
-          <span class="mono" style="font-size:0.72rem;color:#00F2FE;">ATIVO #22 · MODO ABERTO (SEM AUTENTICAÇÃO)</span>
-          <h2 style="font-size:1.4rem;">DP OmniDesk IA · Central de Atendimento &amp; Copiloto</h2>
+          <span class="mono" style="font-size:0.72rem;color:#6366F1;">ATIVO #22 · MODO ABERTO (SEM AUTENTICAÇÃO)</span>
+          <h2 style="font-size:1.4rem;" data-i18n="subtitle">DP Desk IA · Central de Atendimento &amp; Copiloto</h2>
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <a href="/modulos/cloudcomm" class="btn-outline">📞 Discar Ramal 200 (DP VoIP)</a>
         <span id="userBadge" class="mono" style="font-size:0.78rem;color:#00E676;">Modo Local</span>
+        <button type="button" class="btn-outline" id="dpSettingsBtnTop">⚙ Configurações</button>
         <a href="/" class="btn-outline">← Portal</a>
       </div>
     </div>
 
+    <p style="font-size:0.82rem;color:#9AA7BD;margin-bottom:14px" data-i18n="about_new"><b style="color:#818CF8">Novidades da v1.0.3:</b> identidade própria (índigo de atendimento), Configurações (tema claro/escuro, idioma, verificação de atualização), busca e filtro de tickets, tempo de SLA por ticket, respostas prontas e exportação de tickets.</p>
+
     <div class="queue-bar" role="tablist" aria-label="Seletor de Fila Isolada">
-      <button type="button" class="q-btn active" data-q="dpcorp-ops">Fila: dpcorp-ops (Operações Internas)</button>
-      <button type="button" class="q-btn" data-q="look-beer">Fila: look-beer (Look Beer® · Isolada)</button>
-      <button type="button" class="q-btn" data-q="rbctc">Fila: rbctc (Editorial Científico · Isolada)</button>
+      <button type="button" class="q-btn active" data-q="dpcorp-ops" data-i18n="q_ops">Fila: dpcorp-ops (Operações Internas)</button>
+      <button type="button" class="q-btn" data-q="look-beer" data-i18n="q_beer">Fila: look-beer (Look Beer® · Isolada)</button>
+      <button type="button" class="q-btn" data-q="rbctc" data-i18n="q_rbctc">Fila: rbctc (Editorial Científico · Isolada)</button>
     </div>
 
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px"><input id="dpSearch" class="input" style="flex:1;min-width:180px" placeholder="Buscar por protocolo, assunto ou canal..."><select id="dpStatusFilter" class="input" style="max-width:190px"><option value="">Todos os status</option><option value="DENTRO SLA">Dentro do SLA</option><option value="ATENÇÃO">Atenção</option><option value="RESOLVIDO">Resolvido</option></select><button type="button" class="btn-outline" id="dpExportBtn">Exportar tickets (JSON)</button></div>
+
     <div class="grid-4">
-      <div class="card"><div class="mono" style="font-size:0.72rem;color:#9AA7BD;">FILA ATIVA (CONTEXTO RAG)</div><div id="kpiQueue" class="mono" style="font-size:1.35rem;font-weight:800;color:#00F2FE;margin-top:4px;">dpcorp-ops</div></div>
+      <div class="card"><div class="mono" style="font-size:0.72rem;color:#9AA7BD;">FILA ATIVA (CONTEXTO RAG)</div><div id="kpiQueue" class="mono" style="font-size:1.35rem;font-weight:800;color:#6366F1;margin-top:4px;">dpcorp-ops</div></div>
       <div class="card"><div class="mono" style="font-size:0.72rem;color:#9AA7BD;">TICKETS NA FILA</div><div id="kpiCount" class="mono" style="font-size:1.55rem;font-weight:800;color:#F3F5F8;margin-top:4px;">0</div></div>
       <div class="card"><div class="mono" style="font-size:0.72rem;color:#9AA7BD;">CONFORMIDADE SLA</div><div style="font-size:1.55rem;font-weight:800;color:#00E676;margin-top:4px;">99.2%</div></div>
       <div class="card"><div class="mono" style="font-size:0.72rem;color:#9AA7BD;">SANITIZAÇÃO PII PRÉ-LLM</div><div style="font-size:1.35rem;font-weight:800;color:#00E676;margin-top:4px;">ATIVA (0 PII)</div></div>
@@ -75,8 +104,8 @@
 
     <div class="split">
       <section class="card">
-        <h3 style="font-size:1rem;margin-bottom:12px;">1. Painel de Protocolos Priorizados por SLA</h3>
-        <form id="newTicketForm" style="display:grid;grid-template-columns:120px 1fr 110px auto;gap:8px;margin-bottom:14px;">
+        <h3 style="font-size:1rem;margin-bottom:12px;" data-i18n="h_tickets">1. Painel de Protocolos Priorizados por SLA</h3>
+        <form id="newTicketForm" style="display:grid;grid-template-columns:120px 1fr 110px 130px auto;gap:8px;margin-bottom:14px;">
           <input id="tCanal" class="input" required placeholder="Canal (APP)" value="WEB" />
           <input id="tAssunto" class="input" required placeholder="Novo protocolo na fila ativa..." />
           <select id="tPrio" class="input">
@@ -84,7 +113,15 @@
             <option value="MÉDIA">MÉDIA</option>
             <option value="ALTA">ALTA</option>
           </select>
-          <button type="submit" class="btn-cyan">+ Criar</button>
+          <select id="tLabel" class="input">
+            <option value="">Sem etiqueta</option>
+            <option value="suporte">suporte</option>
+            <option value="vendas">vendas</option>
+            <option value="financeiro">financeiro</option>
+            <option value="técnico">técnico</option>
+            <option value="elogio">elogio</option>
+          </select>
+          <button type="submit" class="btn-cyan" data-i18n="b_create">+ Criar</button>
         </form>
         <div style="overflow-x:auto;">
           <table>
@@ -95,16 +132,17 @@
       </section>
 
       <section class="card">
-        <h3 style="font-size:1rem;margin-bottom:10px;">2. Copiloto Gemini (Human-in-the-Loop + Redator PII)</h3>
+        <h3 style="font-size:1rem;margin-bottom:10px;" data-i18n="h_copilot">2. Copiloto Gemini (Human-in-the-Loop + Redator PII)</h3>
         <p style="font-size:0.8rem;color:#9AA7BD;margin-bottom:10px;">
           Qualquer CPF, CNPJ ou e-mail é mascarado localmente antes da triagem generativa, podendo gerar um ticket sanitizado direto na fila ativa.
         </p>
         <textarea id="rawInput" rows="4" placeholder="Cole a solicitação para triagem com sanitização automática de PII..."></textarea>
         <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
-          <button type="button" id="btnSanitize" class="btn-cyan">Executar Triagem Segura (0 PII)</button>
-          <button type="button" id="btnCreateFromPii" class="btn-outline">+ Abrir Ticket Sanitizado</button>
+          <button type="button" id="btnSanitize" class="btn-cyan" data-i18n="b_sanitize">Executar Triagem Segura (0 PII)</button>
+          <button type="button" id="btnCreateFromPii" class="btn-outline" data-i18n="b_create_pii">+ Abrir Ticket Sanitizado</button>
         </div>
-        <div id="triageOut" class="mono" style="margin-top:12px;padding:12px;border-radius:10px;background:#0F172A;font-size:0.78rem;color:#93C5FD;">Aguardando solicitação na fila selecionada.</div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center"><span style="font-size:0.8rem;color:#9AA7BD" data-i18n="macros">Respostas prontas:</span><button type="button" class="btn-outline" onclick="dpMacro(0)">Saudação</button><button type="button" class="btn-outline" onclick="dpMacro(1)">Pedido de dados</button><button type="button" class="btn-outline" onclick="dpMacro(2)">Encerramento</button></div>
+        <div id="triageOut" class="mono" style="margin-top:12px;padding:12px;border-radius:10px;background:#182138;font-size:0.78rem;color:#93C5FD;">Aguardando solicitação na fila selecionada.</div>
       </section>
     </div>
   </main>
@@ -113,15 +151,15 @@
     const TICKETS_KEY = 'dpcorp_omnidesk_tickets_v1';
     const SEED_TICKETS = {
       'dpcorp-ops': [
-        { p: 'OMNI-2026-4102', c: 'VOIP #200', a: 'Sincronização lote câmara fria GiroSync ZN-02', prio: 'ALTA', sla: 'DENTRO SLA', cls: 'b-ok' },
-        { p: 'OMNI-2026-4108', c: 'APP', a: 'Ajuste interjornada 11h unidade matriz EscalaFlow', prio: 'MÉDIA', sla: 'DENTRO SLA', cls: 'b-ok' }
+        { p: 'OMNI-2026-4102', c: 'VOIP #200', a: 'Sincronização lote câmara fria GiroSync ZN-02', prio: 'ALTA', sla: 'DENTRO SLA', cls: 'b-ok', lbl: 'técnico' },
+        { p: 'OMNI-2026-4108', c: 'APP', a: 'Ajuste interjornada 11h unidade matriz EscalaFlow', prio: 'MÉDIA', sla: 'DENTRO SLA', cls: 'b-ok', lbl: 'suporte' }
       ],
       'look-beer': [
-        { p: 'OMNI-2026-8941', c: 'CLUBE', a: 'Curadoria 16 Atos — confirmação janela de entrega', prio: 'ALTA', sla: 'ATENÇÃO', cls: 'b-warn' },
-        { p: 'OMNI-2026-8945', c: 'ESPAÇO L♾K', a: 'Reserva degustação Linha L.IVRE (Zero Álcool)', prio: 'NORMAL', sla: 'DENTRO SLA', cls: 'b-ok' }
+        { p: 'OMNI-2026-8941', c: 'CLUBE', a: 'Curadoria 16 Atos — confirmação janela de entrega', prio: 'ALTA', sla: 'ATENÇÃO', cls: 'b-warn', lbl: 'vendas' },
+        { p: 'OMNI-2026-8945', c: 'ESPAÇO L♾K', a: 'Reserva degustação Linha L.IVRE (Zero Álcool)', prio: 'NORMAL', sla: 'DENTRO SLA', cls: 'b-ok', lbl: 'elogio' }
       ],
       'rbctc': [
-        { p: 'OMNI-2026-1204', c: 'PORTAL OJS', a: 'Suporte técnico submissão duplo-cego (CC-BY 4.0)', prio: 'NORMAL', sla: 'DENTRO SLA', cls: 'b-ok' }
+        { p: 'OMNI-2026-1204', c: 'PORTAL OJS', a: 'Suporte técnico submissão duplo-cego (CC-BY 4.0)', prio: 'NORMAL', sla: 'DENTRO SLA', cls: 'b-ok', lbl: 'suporte' }
       ]
     };
 
@@ -149,15 +187,17 @@
     function renderQueue(q) {
       activeQueue = q;
       document.getElementById('kpiQueue').textContent = q;
-      const list = ticketsDb[q] || [];
+      var _sq=((document.getElementById('dpSearch')||{}).value||'').toLowerCase();
+      var _sf=((document.getElementById('dpStatusFilter')||{}).value||'');
+      const list = (ticketsDb[q] || []).filter(function(t){var okS=!_sq||((t.p||'')+' '+(t.a||'')+' '+(t.c||'')+' '+(t.lbl||'')).toLowerCase().indexOf(_sq)>=0;var okF=!_sf||t.sla===_sf;return okS&&okF});
       document.getElementById('kpiCount').textContent = String(list.length);
       document.getElementById('ticketsBody').innerHTML = list.map((t, idx) => `
         <tr>
-          <td class="mono" style="color:#00F2FE;">${t.p}</td>
+          <td class="mono" style="color:#6366F1;">${t.p}</td>
           <td class="mono">${t.c}</td>
-          <td>${t.a}</td>
+          <td>${t.a}${t.lbl?` <span class="badge" style="background:rgba(99,102,241,.18);color:#A5B4FC;border:1px solid rgba(99,102,241,.4)">${t.lbl}</span>`:``}</td>
           <td><span class="badge ${t.cls}">${t.prio}</span></td>
-          <td><span class="badge ${t.cls}">${t.sla}</span></td>
+          <td><span class="badge ${t.cls}">${t.sla}</span><br><span class="mono" style="font-size:0.68rem;color:#9AA7BD">${(window.dpElapsed?window.dpElapsed(t):'')}</span></td>
           <td style="white-space:nowrap;">
             <button type="button" class="btn-outline" style="padding:3px 7px;font-size:0.7rem;" onclick="window.toggleTicket(${idx})">${t.sla === 'RESOLVIDO' ? 'Reabrir' : 'Resolver'}</button>
             <button type="button" class="btn-outline" style="padding:3px 7px;font-size:0.7rem;margin-left:4px;" onclick="window.deleteTicket(${idx})">✕</button>
@@ -182,16 +222,18 @@
       renderQueue(activeQueue);
     };
 
-    function addTicket(canal, assunto, prio) {
+    function addTicket(canal, assunto, prio, label) {
       const cleanAssunto = sanitizePii(assunto).trim();
       if (!cleanAssunto) return;
       if (!ticketsDb[activeQueue]) ticketsDb[activeQueue] = [];
       const num = Math.floor(1000 + Math.random() * 8999);
       ticketsDb[activeQueue].unshift({
         p: `OMNI-2026-${num}`,
+        createdAt: Date.now(),
         c: (canal || 'WEB').toUpperCase(),
         a: cleanAssunto,
         prio: prio || 'NORMAL',
+        lbl: label || '',
         sla: 'DENTRO SLA',
         cls: prio === 'ALTA' ? 'b-warn' : 'b-ok'
       });
@@ -204,7 +246,8 @@
       addTicket(
         document.getElementById('tCanal').value,
         document.getElementById('tAssunto').value,
-        document.getElementById('tPrio').value
+        document.getElementById('tPrio').value,
+        document.getElementById('tLabel').value
       );
       document.getElementById('tAssunto').value = '';
     });
@@ -235,6 +278,33 @@
   </script>
   <script src="/js/dpcorp-local-auth.js"></script>
 <!-- MANUAL_DPCORP -->
-<button id="dpManualBtn" type="button" style="position:fixed;left:12px;bottom:12px;z-index:30;background:#0A1220;color:#00F2FE;border:1px solid #00F2FE;border-radius:999px;padding:10px 14px;font-weight:700;font-size:13px;box-shadow:0 4px 18px rgba(0,0,0,.5);cursor:pointer">Manual</button><div id="dpManualModal" style="position:fixed;inset:0;z-index:40;background:rgba(3,6,13,.9);display:none;align-items:flex-end;justify-content:center"><div style="width:100%;max-width:560px;max-height:82vh;overflow:auto;margin:0 12px 24px;background:#03060D;border:1px solid #00F2FE;border-radius:14px;padding:16px"><h3 style="color:#00F2FE;margin:0 0 8px;font-size:16px">Manual — como usar</h3><p style="font-size:14px;line-height:1.5;color:#D7DEE6">Central de atendimento: filas isoladas por frente, tickets sanitizados e copiloto de redação com redator de PII. O app funciona sem login; este guia está sempre disponível aqui.</p><h4 style="color:#00F2FE;margin:14px 0 6px;font-size:14px">Primeiros passos</h4><ol style="font-size:14px;line-height:1.5;color:#D7DEE6;padding-left:20px"><li style="margin-bottom:8px">Abra o app: ele já funciona, sem conta e sem internet.</li><li style="margin-bottom:8px">Use as abas e os botões da tela para navegar entre as funções.</li></ol><h4 style="color:#00F2FE;margin:14px 0 6px;font-size:14px">Fluxos principais</h4><ol style="font-size:14px;line-height:1.5;color:#D7DEE6;padding-left:20px"><li style="margin-bottom:8px"><b>Escolher a fila:</b> selecione a fila certa antes de atender: <b>dpcorp-ops</b> (DPCorp), <b>look-beer</b> (Look Beer) ou <b>rbctc</b> (RBCTC). As filas são isoladas — um ticket não aparece na fila errada.</li><li style="margin-bottom:8px"><b>Abrir um ticket:</b> registre o atendimento com título, frente e descrição. Dados pessoais são tratados pelo redator de PII antes de qualquer uso no copiloto.</li><li style="margin-bottom:8px"><b>Usar o copiloto de redação:</b> peça ajuda para redigir a resposta; revise o texto sugerido antes de enviar — a decisão final é sempre humana.</li><li style="margin-bottom:8px"><b>Acompanhar tickets:</b> filtre por fila e status para ver o que está aberto, em atendimento ou resolvido.</li></ol><h4 style="color:#00F2FE;margin:14px 0 6px;font-size:14px">Perfil local (opcional)</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">O app funciona <b>sem login</b>. O botão <b>“Perfil local”</b> no canto inferior direito cria uma conta só neste aparelho (hash SHA-256 com salt, sem nuvem). Não existe conta padrão.</p><h4 style="color:#00F2FE;margin:14px 0 6px;font-size:14px">Seus dados e exportação</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">Os tickets ficam só neste aparelho (armazenamento local), sem servidor e sem sincronização. Exporte os dados quando precisar de backup.</p><h4 style="color:#00F2FE;margin:14px 0 6px;font-size:14px">Solução de problemas</h4><ul style="font-size:14px;line-height:1.5;color:#D7DEE6;padding-left:20px"><li style="margin-bottom:8px"><b>Ticket na fila errada?</b> Confira a fila selecionada antes de criar o ticket; as filas são isoladas por desenho.</li><li style="margin-bottom:8px"><b>Copiloto sem sugestão?</b> Ele é um auxílio local de redação — escreva o rascunho e use o copiloto para revisar, não para gerar do zero.</li><li style="margin-bottom:8px"><b>Os dados sumiram?</b> Tudo fica no armazenamento interno do app. Limpar os dados do app nas configurações do Android apaga tudo — exporte antes (abaixo).</li><li style="margin-bottom:8px"><b>Um botão não responde?</b> Feche o app e abra novamente. O app não precisa de internet para funcionar.</li><li style="margin-bottom:8px"><b>O app pediu login?</b> Não deve pedir. O login é opcional: use o botão “Perfil local” só se quiser identificar a sessão.</li><li style="margin-bottom:8px"><b>Exportação não baixou?</b> Confira a pasta Downloads do aparelho e permita o armazenamento ao navegador do app, se solicitado.</li></ul><h4 style="color:#00F2FE;margin:14px 0 6px;font-size:14px">Privacidade</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">Sem conta Google, sem rastreamento e sem telemetria. Nenhum dado sai do aparelho, exceto quando <b>você</b> exporta ou partilha manualmente. O manual é acessível sem login.</p><h4 style="color:#00F2FE;margin:14px 0 6px;font-size:14px">Limitação honesta</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">O “Copiloto Gemini” <b>não chama nenhuma API</b> (sem fetch, sem chave, sem endpoint): é um auxílio local/manual de redação, <b>não IA real</b>. O link “Discar Ramal 200” não tem destino dentro do app.</p><button type="button" onclick="document.getElementById('dpManualModal').style.display='none'" style="width:100%;margin-top:12px;background:#0A1220;color:#00F2FE;border:1px solid #00F2FE;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:700;cursor:pointer">Fechar</button></div></div><script>(function(){var b=document.getElementById("dpManualBtn"),m=document.getElementById("dpManualModal");if(!b||!m)return;b.addEventListener("click",function(){m.style.display="flex"});m.addEventListener("click",function(e){if(e.target===m)m.style.display="none"})})();</script>
+<button id="dpManualBtn" type="button" style="position:fixed;left:12px;bottom:12px;z-index:30;background:#0A1220;color:#6366F1;border:1px solid #6366F1;border-radius:999px;padding:10px 14px;font-weight:700;font-size:13px;box-shadow:0 4px 18px rgba(0,0,0,.5);cursor:pointer">Manual</button><div id="dpManualModal" style="position:fixed;inset:0;z-index:40;background:rgba(3,6,13,.9);display:none;align-items:flex-end;justify-content:center"><div style="width:100%;max-width:560px;max-height:82vh;overflow:auto;margin:0 12px 24px;background:#0B0F1E;border:1px solid #6366F1;border-radius:14px;padding:16px"><h3 style="color:#6366F1;margin:0 0 8px;font-size:16px">Manual — como usar</h3><p style="font-size:14px;line-height:1.5;color:#D7DEE6">Central de atendimento: filas isoladas por frente, tickets sanitizados e copiloto de redação com redator de PII. O app funciona sem login; este guia está sempre disponível aqui.</p><h4 style="color:#6366F1;margin:14px 0 6px;font-size:14px">Primeiros passos</h4><ol style="font-size:14px;line-height:1.5;color:#D7DEE6;padding-left:20px"><li style="margin-bottom:8px">Abra o app: ele já funciona, sem conta e sem internet.</li><li style="margin-bottom:8px">Use as abas e os botões da tela para navegar entre as funções.</li></ol><h4 style="color:#6366F1;margin:14px 0 6px;font-size:14px">Fluxos principais</h4><ol style="font-size:14px;line-height:1.5;color:#D7DEE6;padding-left:20px"><li style="margin-bottom:8px"><b>Escolher a fila:</b> selecione a fila certa antes de atender: <b>dpcorp-ops</b> (DPCorp), <b>look-beer</b> (Look Beer) ou <b>rbctc</b> (RBCTC). As filas são isoladas — um ticket não aparece na fila errada.</li><li style="margin-bottom:8px"><b>Abrir um ticket:</b> registre o atendimento com título, frente e descrição. Dados pessoais são tratados pelo redator de PII antes de qualquer uso no copiloto.</li><li style="margin-bottom:8px"><b>Usar o copiloto de redação:</b> peça ajuda para redigir a resposta; revise o texto sugerido antes de enviar — a decisão final é sempre humana.</li><li style="margin-bottom:8px"><b>Acompanhar tickets:</b> filtre por fila e status para ver o que está aberto, em atendimento ou resolvido.</li></ol><h4 style="color:#6366F1;margin:14px 0 6px;font-size:14px">Perfil local (opcional)</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">O app funciona <b>sem login</b>. O botão <b>“Perfil local”</b> no canto inferior direito cria uma conta só neste aparelho (hash SHA-256 com salt, sem nuvem). Não existe conta padrão.</p><h4 style="color:#6366F1;margin:14px 0 6px;font-size:14px">Seus dados e exportação</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">Os tickets ficam só neste aparelho (armazenamento local), sem servidor e sem sincronização. Exporte os dados quando precisar de backup.</p><h4 style="color:#6366F1;margin:14px 0 6px;font-size:14px">Solução de problemas</h4><ul style="font-size:14px;line-height:1.5;color:#D7DEE6;padding-left:20px"><li style="margin-bottom:8px"><b>Ticket na fila errada?</b> Confira a fila selecionada antes de criar o ticket; as filas são isoladas por desenho.</li><li style="margin-bottom:8px"><b>Copiloto sem sugestão?</b> Ele é um auxílio local de redação — escreva o rascunho e use o copiloto para revisar, não para gerar do zero.</li><li style="margin-bottom:8px"><b>Os dados sumiram?</b> Tudo fica no armazenamento interno do app. Limpar os dados do app nas configurações do Android apaga tudo — exporte antes (abaixo).</li><li style="margin-bottom:8px"><b>Um botão não responde?</b> Feche o app e abra novamente. O app não precisa de internet para funcionar.</li><li style="margin-bottom:8px"><b>O app pediu login?</b> Não deve pedir. O login é opcional: use o botão “Perfil local” só se quiser identificar a sessão.</li><li style="margin-bottom:8px"><b>Exportação não baixou?</b> Confira a pasta Downloads do aparelho e permita o armazenamento ao navegador do app, se solicitado.</li></ul>
+<h4 style="color:#6366F1;margin:14px 0 6px;font-size:14px">Configurações — como usar</h4><ol style="font-size:14px;line-height:1.5;color:#D7DEE6;padding-left:20px"><li style="margin-bottom:8px">Toque no botão <b>“⚙ Configurações”</b> no topo da tela (ao lado de “← Portal”).</li><li style="margin-bottom:8px"><b>Aparência (tema):</b> escolha <b>Escuro</b> (índigo escuro) ou <b>Claro</b> (fundo claro com o índigo do app). A escolha fica salva e vale ao reabrir.</li><li style="margin-bottom:8px"><b>Idioma:</b> escolha Português, English ou Español. Títulos, filas e botões principais mudam na hora e a escolha fica salva no aparelho. O manual e os textos longos continuam em português.</li><li style="margin-bottom:8px"><b>Atualizações:</b> toque em <b>“Verificar atualizações”</b>. O app consulta a página do projeto no portal e compara a versão. Se aparecer uma versão maior, atualize manualmente pelo portal ou pelo Drive — o app não baixa nem instala nada sozinho. Sem internet, ele avisa que não conseguiu verificar.</li><li style="margin-bottom:8px">Se a versão instalada for <b>mais recente que a do portal</b>, o app avisa isso — significa que a página do projeto ainda não foi atualizada, não que haja algo errado no app.</li><li style="margin-bottom:8px"><b>Fila padrão:</b> escolha qual fila abre por padrão (dpcorp-ops, look-beer ou rbctc).</li><li style="margin-bottom:8px"><b>Alerta de SLA:</b> escolha em quantas horas um ticket passa a ser sinalizado como acima do limite (4, 8 ou 24 h).</li><li style="margin-bottom:8px"><b>Limpar dados locais:</b> apaga TODOS os tickets deste aparelho, após confirmação. Exporte antes se quiser guardar.</li><li style="margin-bottom:8px"><b>Sobre / versão:</b> mostra a versão instalada. <b>Redefinir preferências</b> volta tema, idioma, fila e alerta para o padrão, sem apagar tickets.</li></ol>
+<h4 style="color:#6366F1;margin:14px 0 6px;font-size:14px">Novidades da v1.0.3</h4><ul style="font-size:14px;line-height:1.5;color:#D7DEE6;padding-left:20px"><li style="margin-bottom:8px"><b>Busca e filtro:</b> o campo de busca filtra tickets por protocolo, assunto ou canal; o filtro de status mostra só “Dentro do SLA”, “Atenção” ou “Resolvido”.</li><li style="margin-bottom:8px"><b>Tempo de SLA por ticket:</b> cada ticket mostra há quanto tempo foi criado (ex.: “2h 15min”). Passado o limite escolhido nas Configurações, ele é sinalizado.</li><li style="margin-bottom:8px"><b>Respostas prontas:</b> os botões Saudação, Pedido de dados e Encerramento inserem um texto-base no campo do copiloto — revise antes de usar.</li><li style="margin-bottom:8px"><b>Etiquetas (labels):</b> ao criar um ticket, escolha uma etiqueta (suporte, vendas, financeiro, técnico ou elogio). A etiqueta aparece ao lado do assunto na lista e entra na busca — técnica inspirada no Chatwoot (núcleo open-source, licença MIT).</li><li style="margin-bottom:8px"><b>Exportar tickets:</b> salva todos os tickets das três filas em um arquivo JSON.</li><li style="margin-bottom:8px"><b>Identidade própria:</b> paleta índigo de atendimento, com o mesmo padrão de qualidade DPCorp.</li></ul>
+<h4 style="color:#6366F1;margin:14px 0 6px;font-size:14px">Glossário</h4><ul style="font-size:14px;line-height:1.5;color:#D7DEE6;padding-left:20px"><li style="margin-bottom:8px"><b>Ticket (protocolo):</b> o registro de um atendimento, com número, canal, assunto, prioridade e status.</li><li style="margin-bottom:8px"><b>Etiqueta (label):</b> uma marca curta no ticket (ex.: “vendas”, “técnico”) para agrupar e encontrar atendimentos do mesmo tipo.</li><li style="margin-bottom:8px"><b>Fila:</b> a separação por frente (dpcorp-ops, look-beer ou rbctc). As filas são isoladas: um ticket de uma fila não aparece nas outras.</li><li style="margin-bottom:8px"><b>SLA:</b> o prazo combinado de atendimento. “Dentro do SLA” = no prazo; “Atenção” = perto do limite ou com prioridade alta.</li><li style="margin-bottom:8px"><b>PII:</b> dados pessoais identificáveis (CPF, CNPJ, e-mail). O redator de PII mascara esses dados antes de qualquer uso no copiloto.</li><li style="margin-bottom:8px"><b>Copiloto:</b> o auxílio de redação que sugere textos para a resposta. Ele <b>não é IA real</b>: não chama nenhuma API, e a decisão final é sempre humana (human-in-the-loop).</li><li style="margin-bottom:8px"><b>Tema claro/escuro:</b> o esquema de cores da tela. O claro usa fundo claro; o escuro, fundo escuro.</li></ul>
+<h4 style="color:#6366F1;margin:14px 0 6px;font-size:14px">Créditos de código aberto</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">As etiquetas (labels) dos tickets foram inspiradas no <b>Chatwoot</b> (núcleo open-source, licença MIT), que usa etiquetas para organizar e encontrar conversas. Nenhum código do Chatwoot foi copiado: só a ideia das etiquetas foi implementada, localmente. O app continua 100% offline: nada é enviado a servidores.</p><h4 style="color:#6366F1;margin:14px 0 6px;font-size:14px">Privacidade</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">Sem conta Google, sem rastreamento e sem telemetria. Nenhum dado sai do aparelho, exceto quando <b>você</b> exporta ou partilha manualmente. O manual é acessível sem login.</p><h4 style="color:#6366F1;margin:14px 0 6px;font-size:14px">Limitação honesta</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">O “Copiloto Gemini” <b>não chama nenhuma API</b> (sem fetch, sem chave, sem endpoint): é um auxílio local/manual de redação, <b>não IA real</b>. O link “Discar Ramal 200” não tem destino dentro do app.</p><button type="button" onclick="document.getElementById('dpManualModal').style.display='none'" style="width:100%;margin-top:12px;background:#0A1220;color:#6366F1;border:1px solid #6366F1;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:700;cursor:pointer">Fechar</button></div></div><script>(function(){var b=document.getElementById("dpManualBtn"),m=document.getElementById("dpManualModal");if(!b||!m)return;b.addEventListener("click",function(){m.style.display="flex"});m.addEventListener("click",function(e){if(e.target===m)m.style.display="none"})})();</script>
+<script>try{var _p=JSON.parse(localStorage.getItem('omni_prefs'))||{};document.documentElement.setAttribute('data-theme',_p.theme==='light'?'light':'dark');document.documentElement.setAttribute('lang',(_p.lang||'pt-BR'))}catch(e){}</script>
+
+<script>
+/* === DPCorp Configuracoes + i18n — DP Desk IA (Lote C, v1.0.3) === */
+var APP_SLUG='DPOmniDeskIA';var APP_VERSION='1.0.3';var APP_PORTAL_URL='https://danilobeer.github.io/projetos/dp-omnidesk-ia.html';var PREF_KEY='omni_prefs';
+var I18N={"pt": {"settings": "Configurações", "manual": "Manual", "theme": "Aparência (tema)", "theme_dark": "Escuro", "theme_light": "Claro", "language": "Idioma", "upd": "Atualizações", "upd_check": "Verificar atualizações", "upd_checking": "Verificando…", "upd_ok": "Você está na versão mais recente confirmada no portal ({v}).", "upd_ahead": "A versão instalada ({i}) é mais recente que a publicada no portal ({v}). O portal ainda não foi atualizado para esta versão.", "upd_new": "Nova versão disponível no portal: {v}. Atualize manualmente pelo portal ou pelo Drive — o app não atualiza sozinho.", "upd_unknown": "Não foi possível confirmar a versão na página do projeto. Atualize manualmente pelo portal ou pelo Drive.", "upd_offline": "Sem conexão ou página indisponível — não foi possível verificar agora. Atualize manualmente pelo portal ou pelo Drive.", "clear": "Dados locais", "clear_data": "Limpar dados locais", "clear_confirm": "Apagar TODOS os dados deste app neste aparelho?", "cleared": "Dados apagados.", "about": "Sobre / versão", "reset": "Redefinir preferências", "reset_done": "Preferências redefinidas.", "close": "Fechar", "h_sobre": "Sobre", "h_manual": "Manual — como usar", "b_export": "Exportar JSON", "b_delete": "Apagar dados", "b_savenotes": "Salvar notas", "about_text": "Versão instalada: {v} · Offline-first · Sem Firebase · Sem login", "footer": "Offline-first · Sem Firebase · Sem login", "subtitle": "Central de Atendimento & Copiloto", "q_ops": "Fila: dpcorp-ops (Operações Internas)", "q_beer": "Fila: look-beer (Look Beer® · Isolada)", "q_rbctc": "Fila: rbctc (Editorial Científico · Isolada)", "h_tickets": "1. Painel de Protocolos Priorizados por SLA", "h_copilot": "2. Copiloto Gemini (Human-in-the-Loop + Redator PII)", "b_create": "+ Criar", "b_sanitize": "Executar Triagem Segura (0 PII)", "b_create_pii": "+ Abrir Ticket Sanitizado", "search_ph": "Buscar por protocolo, assunto ou canal…", "all_status": "Todos os status", "b_export_t": "Exportar tickets (JSON)", "macros": "Respostas prontas:", "about_new": "Novidades da v1.0.3: identidade própria (índigo de atendimento), Configurações (tema claro/escuro, idioma, verificação de atualização), busca e filtro de tickets, tempo de SLA por ticket, respostas prontas e exportação de tickets.", "def_queue": "Fila padrão ao abrir", "sla_limit": "Alerta de SLA (horas por ticket)"}, "en": {"settings": "Settings", "manual": "Manual", "theme": "Appearance (theme)", "theme_dark": "Dark", "theme_light": "Light", "language": "Language", "upd": "Updates", "upd_check": "Check for updates", "upd_checking": "Checking…", "upd_ok": "You are on the latest version confirmed on the portal ({v}).", "upd_ahead": "The installed version ({i}) is newer than the one published on the portal ({v}). The portal page has not been updated to this version yet.", "upd_new": "A new version is available on the portal: {v}. Update manually via the portal or Drive — the app does not update itself.", "upd_unknown": "Could not confirm the version on the project page. Update manually via the portal or Drive.", "upd_offline": "No connection or page unavailable — could not check now. Update manually via the portal or Drive.", "clear": "Local data", "clear_data": "Clear local data", "clear_confirm": "Erase ALL data of this app on this device?", "cleared": "Data erased.", "about": "About / version", "reset": "Reset preferences", "reset_done": "Preferences reset.", "close": "Close", "h_sobre": "About", "h_manual": "Manual — how to use", "b_export": "Export JSON", "b_delete": "Erase data", "b_savenotes": "Save notes", "about_text": "Installed version: {v} · Offline-first · No Firebase · No login", "footer": "Offline-first · No Firebase · No login", "subtitle": "Support Center & Copilot", "q_ops": "Queue: dpcorp-ops (Internal Operations)", "q_beer": "Queue: look-beer (Look Beer® · Isolated)", "q_rbctc": "Queue: rbctc (Scientific Editorial · Isolated)", "h_tickets": "1. SLA-Prioritized Ticket Board", "h_copilot": "2. Gemini Copilot (Human-in-the-Loop + PII Redactor)", "b_create": "+ Create", "b_sanitize": "Run Safe Triage (0 PII)", "b_create_pii": "+ Open Sanitized Ticket", "search_ph": "Search by ticket, subject or channel…", "all_status": "All statuses", "b_export_t": "Export tickets (JSON)", "macros": "Canned responses:", "about_new": "New in v1.0.3: own identity (support indigo), Settings (light/dark theme, language, update check), ticket search and filter, per-ticket SLA time, canned responses, and ticket export.", "def_queue": "Default queue on open", "sla_limit": "SLA alert (hours per ticket)"}, "es": {"settings": "Ajustes", "manual": "Manual", "theme": "Apariencia (tema)", "theme_dark": "Oscuro", "theme_light": "Claro", "language": "Idioma", "upd": "Actualizaciones", "upd_check": "Buscar actualizaciones", "upd_checking": "Comprobando…", "upd_ok": "Tienes la versión más reciente confirmada en el portal ({v}).", "upd_ahead": "La versión instalada ({i}) es más reciente que la publicada en el portal ({v}). La página del portal aún no se actualizó a esta versión.", "upd_new": "Hay una versión nueva en el portal: {v}. Actualiza manualmente desde el portal o Drive — la app no se actualiza sola.", "upd_unknown": "No se pudo confirmar la versión en la página del proyecto. Actualiza manualmente desde el portal o Drive.", "upd_offline": "Sin conexión o página no disponible — no se pudo comprobar ahora. Actualiza manualmente desde el portal o Drive.", "clear": "Datos locales", "clear_data": "Borrar datos locales", "clear_confirm": "¿Borrar TODOS los datos de esta app en este dispositivo?", "cleared": "Datos borrados.", "about": "Acerca de / versión", "reset": "Restablecer preferencias", "reset_done": "Preferencias restablecidas.", "close": "Cerrar", "h_sobre": "Acerca de", "h_manual": "Manual — cómo usar", "b_export": "Exportar JSON", "b_delete": "Borrar datos", "b_savenotes": "Guardar notas", "about_text": "Versión instalada: {v} · Offline-first · Sin Firebase · Sin inicio de sesión", "footer": "Offline-first · Sin Firebase · Sin inicio de sesión", "subtitle": "Central de Atención y Copiloto", "q_ops": "Cola: dpcorp-ops (Operaciones Internas)", "q_beer": "Cola: look-beer (Look Beer® · Aislada)", "q_rbctc": "Cola: rbctc (Editorial Científica · Aislada)", "h_tickets": "1. Panel de Protocolos Priorizados por SLA", "h_copilot": "2. Copiloto Gemini (Human-in-the-Loop + Redactor de PII)", "b_create": "+ Crear", "b_sanitize": "Ejecutar Triaje Seguro (0 PII)", "b_create_pii": "+ Abrir Ticket Sanitizado", "search_ph": "Buscar por protocolo, asunto o canal…", "all_status": "Todos los estados", "b_export_t": "Exportar tickets (JSON)", "macros": "Respuestas listas:", "about_new": "Novedades de la v1.0.3: identidad propia (índigo de atención), Ajustes (tema claro/oscuro, idioma, comprobación de actualizaciones), búsqueda y filtro de tickets, tiempo de SLA por ticket, respuestas listas y exportación de tickets.", "def_queue": "Cola predeterminada al abrir", "sla_limit": "Alerta de SLA (horas por ticket)"}};
+var TOAST_I18N={};
+function dpPrefs(){try{var p=JSON.parse(localStorage.getItem(PREF_KEY));return p||{}}catch(e){return{}}}
+function dpSavePrefs(p){try{localStorage.setItem(PREF_KEY,JSON.stringify(p))}catch(e){}}
+function dpLang(){var l=dpPrefs().lang||'pt-BR';return (l==='en'||l==='es')?l:'pt'}
+function dpT(k){var d=I18N[dpLang()]||I18N.pt;var v=d[k];if(v==null)v=(I18N.pt[k]||k);return v}
+function dpApplyTheme(){var p=dpPrefs();document.documentElement.setAttribute('data-theme',(p.theme==='light')?'light':'dark')}
+function dpApplyLang(){var l=dpLang();document.documentElement.setAttribute('lang',l==='pt'?'pt-BR':l);var els=document.querySelectorAll('[data-i18n]');for(var i=0;i<els.length;i++){var k=els[i].getAttribute('data-i18n');els[i].textContent=dpT(k)}var ph=document.getElementById('dpSearch');if(ph)ph.placeholder=dpT('search_ph')}
+function dpCmpVer(a,b){var pa=String(a).split('.').map(Number),pb=String(b).split('.').map(Number);for(var i=0;i<3;i++){var d=(pa[i]||0)-(pb[i]||0);if(d)return d>0?1:-1}return 0}
+function dpCheckUpdates(){var out=document.getElementById('dpUpdResult');if(!out)return;out.textContent=dpT('upd_checking');var done=false;var to=setTimeout(function(){if(!done){done=true;out.textContent=dpT('upd_offline')}},9000);fetch(APP_PORTAL_URL,{method:'GET'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(function(html){if(done)return;done=true;clearTimeout(to);var tm=html.match(/<title[^>]*>[^<]*?\(v?(\d+\.\d+\.\d+)/i);var best=tm?tm[1]:((html.match(/\d+\.\d+\.\d+/g)||[])[0]||null);if(!best){out.textContent=dpT('upd_unknown');return}var c=dpCmpVer(best,APP_VERSION);if(c>0){out.textContent=dpT('upd_new').replace('{v}',best)}else if(c<0){out.textContent=dpT('upd_ahead').replace('{v}',best).replace('{i}',APP_VERSION)}else{out.textContent=dpT('upd_ok').replace('{v}',best)}}).catch(function(){if(done)return;done=true;clearTimeout(to);out.textContent=dpT('upd_offline')})}
+function dpElapsed(t){if(!t||!t.createdAt)return '';var ms=Date.now()-t.createdAt;var m=Math.floor(ms/60000);var h=Math.floor(m/60);var lim=dpPrefs().slaHours||8;var warn=(t.sla!=='RESOLVIDO'&&h>=lim)?' ⚠':'';
+if(h>0)return ' · '+(h+'h '+((m%60)+'min'))+warn;return ' · '+m+'min'+warn}
+function dpMacro(i){var texts=['Olá! Obrigado pelo contato. Pode me contar mais detalhes sobre o que precisa?','Para agilizar o atendimento, pode confirmar os dados do pedido/protocolo (sem enviar documentos ou senhas por aqui)?','Agradecemos o contato! O ticket segue registrado e retornaremos com a atualização.'];var el=document.getElementById('rawInput');if(!el)return;el.value=texts[i]||'';el.focus()}
+function dpFillSettings(){var m=document.getElementById('dpSettingsModal');if(!m)return;var q=function(s){return m.querySelector(s)};var set=function(sel,txt){var el=q(sel);if(el)el.textContent=txt};set('[data-dps="settings"]',dpT('settings'));set('[data-dps="theme"]',dpT('theme'));set('[data-dps="language"]',dpT('language'));set('[data-dps="upd"]',dpT('upd'));set('[data-dps="clear"]',dpT('clear'));set('[data-dps="about"]',dpT('about'));var ab=q('#dpAboutText');if(ab)ab.textContent=dpT('about_text').replace('{v}',APP_VERSION);var ub=q('#dpUpdBtn');if(ub)ub.textContent=dpT('upd_check');var cb=q('#dpClearBtn');if(cb)cb.textContent=dpT('clear_data');var rb=q('#dpResetBtn');if(rb)rb.textContent=dpT('reset');var xb=q('#dpCloseBtn');if(xb)xb.textContent=dpT('close');var dps=m.querySelectorAll('[data-dps]');for(var k=0;k<dps.length;k++){var kk=dps[k].getAttribute('data-dps');if((I18N[dpLang()]||{})[kk]||(I18N.pt||{})[kk])dps[k].textContent=dpT(kk)}var p=dpPrefs();var th=p.theme==='light'?'light':'dark';var seg=m.querySelectorAll('[data-theme-val]');for(var i=0;i<seg.length;i++){seg[i].classList.toggle('on',seg[i].getAttribute('data-theme-val')===th);seg[i].textContent=dpT(seg[i].getAttribute('data-theme-val')==='dark'?'theme_dark':'theme_light')}var lg=p.lang||'pt-BR';var lgBtns=m.querySelectorAll('[data-lang-val]');for(var j=0;j<lgBtns.length;j++){lgBtns[j].classList.toggle('on',lgBtns[j].getAttribute('data-lang-val')===lg)}var qs=m.querySelectorAll('[data-queue]');for(var a=0;a<qs.length;a++){var qb=qs[a];qb.classList.toggle('on',qb.getAttribute('data-queue')===(p.defQueue||'dpcorp-ops'));qb.addEventListener('click',function(){var pp=dpPrefs();pp.defQueue=this.getAttribute('data-queue');dpSavePrefs(pp);dpFillSettings()})}var sl=m.querySelectorAll('[data-sla]');for(var b=0;b<sl.length;b++){var sb=sl[b];sb.classList.toggle('on',sb.getAttribute('data-sla')===String(p.slaHours||8));sb.addEventListener('click',function(){var pp=dpPrefs();pp.slaHours=parseInt(this.getAttribute('data-sla'),10);dpSavePrefs(pp);dpFillSettings();if(typeof renderQueue==='function')renderQueue(activeQueue)})}}
+function dpOpenSettings(){var m=document.getElementById('dpSettingsModal');if(!m){m=document.createElement('div');m.id='dpSettingsModal';m.className='dp-modal';m.innerHTML='<div class="dp-modal-card"><h2 data-dps="settings"></h2><label data-dps="theme"></label><div class="dp-seg"><button type="button" data-theme-val="dark"></button><button type="button" data-theme-val="light"></button></div><label data-dps="language"></label><div class="dp-seg"><button type="button" data-lang-val="pt-BR">Português</button><button type="button" data-lang-val="en">English</button><button type="button" data-lang-val="es">Español</button></div><label data-dps="def_queue"></label><div class="dp-seg"><button type="button" data-queue="dpcorp-ops">dpcorp-ops</button><button type="button" data-queue="look-beer">look-beer</button><button type="button" data-queue="rbctc">rbctc</button></div><label data-dps="sla_limit"></label><div class="dp-seg"><button type="button" data-sla="4">4 h</button><button type="button" data-sla="8">8 h</button><button type="button" data-sla="24">24 h</button></div><label data-dps="upd"></label><button type="button" class="btn-cyan" id="dpUpdBtn"></button><p style="font-size:0.8rem;color:#9AA7BD" id="dpUpdResult"></p><label data-dps="clear"></label><button type="button" class="btn-outline" id="dpClearBtn"></button><label data-dps="about"></label><p style="font-size:0.8rem;color:#9AA7BD" id="dpAboutText"></p><div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="btn-outline" id="dpResetBtn"></button><button type="button" class="btn-outline" id="dpCloseBtn"></button></div></div>';document.body.appendChild(m);m.addEventListener('click',function(e){if(e.target===m)m.style.display='none'});m.querySelectorAll('[data-theme-val]').forEach(function(b){b.addEventListener('click',function(){var p=dpPrefs();p.theme=b.getAttribute('data-theme-val');dpSavePrefs(p);dpApplyTheme();dpFillSettings()})});m.querySelectorAll('[data-lang-val]').forEach(function(b){b.addEventListener('click',function(){var p=dpPrefs();p.lang=b.getAttribute('data-lang-val');dpSavePrefs(p);dpApplyLang();dpFillSettings()})});m.querySelector('#dpUpdBtn').addEventListener('click',dpCheckUpdates);m.querySelector('#dpClearBtn').addEventListener('click',function(){if(confirm(dpT('clear_confirm'))){localStorage.clear();location.reload()}});m.querySelector('#dpResetBtn').addEventListener('click',function(){localStorage.removeItem(PREF_KEY);dpApplyTheme();dpApplyLang();dpFillSettings()});m.querySelector('#dpCloseBtn').addEventListener('click',function(){m.style.display='none'})}dpFillSettings();m.style.display='flex'}
+document.addEventListener('DOMContentLoaded',function(){dpApplyTheme();dpApplyLang();try{Object.keys(ticketsDb||{}).forEach(function(q){(ticketsDb[q]||[]).forEach(function(t){if(!t.createdAt)t.createdAt=Date.now()})});saveTickets(ticketsDb);var dq=dpPrefs().defQueue;if(dq&&dq!==activeQueue){document.querySelectorAll('.q-btn').forEach(function(x){x.classList.toggle('active',x.dataset.q===dq)});renderQueue(dq)}else{renderQueue(activeQueue)}}catch(e){}var sb=document.getElementById('dpSettingsBtnTop');if(sb)sb.addEventListener('click',dpOpenSettings);var s=document.getElementById('dpSearch');if(s)s.addEventListener('input',function(){renderQueue(activeQueue)});var f=document.getElementById('dpStatusFilter');if(f)f.addEventListener('change',function(){renderQueue(activeQueue)});var eb=document.getElementById('dpExportBtn');if(eb)eb.addEventListener('click',function(){var b=new Blob([JSON.stringify(ticketsDb,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='omnidesk-tickets.json';a.click()})});
+</script>
+
 </body>
 </html>

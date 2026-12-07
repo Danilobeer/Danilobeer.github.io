@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DPMultiTela — Ecossistema DP Corp</title>
-  <meta name="description" content="Extensão e espelhamento de telas com baixa latência em rede local para produtividade e estações de trabalho." />
+  <title>DPMultiTela (v2.3.3) — Ecossistema DP Corp</title>
+  <meta name="description" content="Planejador de setups multi-tela com identidade índigo: telas, layouts e ordem — agora com modelos prontos, duplicação, modo apresentação e reordenação arrastando. É um planejador local: sem cast re…" />
   <meta name="theme-color" content="#03060d" />
   <link rel="canonical" href="https://danilobeer.github.io/projetos/dpmultitela" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -12,7 +12,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="DPCorp · Grupo DP" />
   <meta property="og:title" content="DPMultiTela — DPCorp" />
-  <meta property="og:description" content="Extensão e espelhamento de telas com baixa latência em rede local para produtividade e estações de trabalho." />
+  <meta property="og:description" content="Planejador de setups multi-tela com identidade índigo: telas, layouts e ordem — agora com modelos prontos, duplicação, modo apresentação e reordenação arrastando. É um planejador local: sem cast re…" />
   <meta property="og:url" content="https://danilobeer.github.io/projetos/dpmultitela" />
   <meta property="og:image" content="https://danilobeer.github.io/assets/dpmultitela.webp" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -302,7 +302,7 @@
         <summary>Segurança &amp; Rede (4)</summary>
         <div class="mob-sub">
           <a href="/projetos/dpcorp-command-center">DPCorp Command Center</a>
-          <a href="/projetos/aegis-core">AEGIS CORE &amp; AdSilence</a>
+          <a href="/projetos/aegis-core">DP Escudo &amp; DP Silêncio</a>
           <a href="/projetos/dpnetcontrol">DPNetControl</a>
           <a href="/projetos/dpsysdoctor">DPSysDoctor</a>
         </div>
@@ -312,9 +312,9 @@
         <div class="mob-sub">
           <a href="/projetos/dp-files">DP Files</a>
           <a href="/projetos/dpradar">DPRadar</a>
-          <a href="/projetos/auracast-tv">AuraCast TV</a>
+          <a href="/projetos/auracast-tv">DP CastTV</a>
           <a href="/projetos/dpmultitela">DPMultiTela</a>
-          <a href="/projetos/dpsmarthome">DPSmartHome</a>
+          <a href="/projetos/dpsmarthome">DPCorp Casa Inteligente</a>
         </div>
       </details>
       <details class="mob-acc">
@@ -322,7 +322,7 @@
         <div class="mob-sub">
           <a href="/projetos/dp-creator">DP Creator Hub</a>
           <a href="/projetos/dpstudioia">DPStudioIA</a>
-          <a href="/projetos/toklive">TokLiveAssistantApp</a>
+          <a href="/projetos/toklive">DP Live Assistant</a>
         </div>
       </details>
       <details class="mob-acc">
@@ -360,9 +360,10 @@
         </div>
         <div class="proj-pills">
           <span class="pill" style="color:#34d399;border-color:rgba(16,185,129,0.38);">● Em Produção</span>
+          <span class="pill" style="color:#00f2fe;border-color:color-mix(in srgb, #00f2fe 45%, transparent);">v2.3.3</span>
           <span class="pill" style="color:#ec4899;border-color:color-mix(in srgb, #ec4899 45%, transparent);">Ecossistema DPCorp</span>
         </div>
-        <p class="proj-lead">Extensão e espelhamento de telas com baixa latência em rede local para produtividade e estações de trabalho.</p>
+        <p class="proj-lead">Planejador de setups multi-tela com identidade índigo: telas, layouts e ordem — agora com modelos prontos, duplicação, modo apresentação e reordenação arrastando. É um planejador local: sem cast real para TVs ou monitores.</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px;">
           <a href="/#ecossistema" class="btn btn-outline" data-i18n="proj.back">← Todos os <span class="dp-public-count">30</span> Projetos</a>
           <a href="/engenharia" class="btn btn-outline" data-i18n="proj.eng">Padrão de Engenharia</a>
@@ -381,11 +382,11 @@
       <div class="two-col">
         <div class="card">
           <h3>O que é o DPMultiTela</h3>
-          <p>O DPMultiTela transforma smartphones, tablets e displays secundários em extensões sincronizadas da sua estação de trabalho, operando diretamente na rede local.</p>
+          <p>O DPMultiTela é um planejador de setups multi-tela: cadastre telas, defina tipo, conteúdo, layout e ordem, use modelos prontos, visualize a grade planejada e apresente em tela cheia. Exporte o plano em JSON ou partilhe o texto — tudo local, sem conta.</p>
         </div>
         <div class="card">
           <h3>Qual problema resolve</h3>
-          <p>Expandir área de trabalho ou espelhar painéis entre dispositivos geralmente exige cabos dedicados ou assinaturas recorrentes em nuvem. O DPMultiTela entrega sincronização local ágil e limpa.</p>
+          <p>Montar um conjunto de telas (TV + monitor + tablet, por exemplo) exige planejar qual tela mostra o quê e em qual ordem. O app organiza esse plano — com honestidade: ele planeja, mas não transmite; o envio de conteúdo para TVs e monitores precisa ser feito pelos recursos do próprio aparelho ou do dispositivo de destino (Chromecast, Miracast ou cabo).</p>
         </div>
       </div>
     </section>
@@ -418,127 +419,154 @@
     <section class="sec" id="manual">
       <span class="tag" data-i18n="proj.sec.man.tag">// Documentação</span>
       <h2 data-i18n="proj.sec.man.h2">Manual de Uso &amp; Guia Operacional</h2>
-            <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">Manual completo do DPMultiTela em 10 passos: planeje setups de várias telas — telas, layouts e ordem — e visualize tudo em grade. É um planejador local: não faz cast nem espelhamento real.</p>
+            <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">O DPMultiTela é um planejador de setups multi-tela: cadastre telas, defina tipo, conteúdo, layout e ordem, use modelos prontos, visualize a grade planejada e apresente em tela cheia. Exporte o plano em JSON ou partilhe o texto. O app funciona sem login; este guia está sempre disponível aqui.</p>
       <div class="manual-steps">
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 01</span>
-            <h3>Requisitos e instalação</h3>
+            <h3>Novidades desta versão (v2.3.3)</h3>
           </div>
-          <p>Android 10 ou superior (API 29+). Os aparelhos do setup planejado devem estar na mesma rede Wi-Fi local. Instalação manual pelo canal controlado da DPCorp.</p>
           <ul>
-            <li>O app planeja o setup; a execução depende dos aparelhos e da rede local.</li>
-            <li>Não há link público de download nesta página.</li>
+            <li>Nova identidade visual índigo, própria do DPMultiTela.</li>
+            <li>Modelos prontos: Sala de estar, Escritório e Apresentação, com um toque.</li>
+            <li>Duplicar tela: copie uma tela cadastrada e ajuste só o que mudar.</li>
+            <li>Modo apresentação: grade em tela cheia para mostrar o plano.</li>
+            <li>Partilhar plano: envia o resumo do setup por qualquer app do aparelho.</li>
+            <li>Configurações: tema escuro/claro, idioma (pt-BR, inglês, espanhol), verificação de atualização, limpar dados e redefinir preferências.</li>
+            <li>Reordenar telas arrastando (SortableJS, MIT): segure o ⋮⋮ de uma tela e arraste para mudar a ordem.</li>
+            <li>Código aberto incorporado (ver a aba Sobre): SortableJS, com aviso de licença no app.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 02</span>
-            <h3>Primeiro uso</h3>
+            <h3>Primeiros passos</h3>
           </div>
-          <p>Na primeira abertura, crie o seu primeiro setup: dê um nome ao conjunto de telas que você quer organizar.</p>
           <ul>
-            <li>Não há cadastro nem login obrigatório.</li>
-            <li>Um setup pode ser um posto de trabalho, um painel de live ou uma apresentação.</li>
+            <li>Abra o app: ele já funciona, sem conta e sem internet.</li>
+            <li>Use as abas no topo para navegar entre as funções.</li>
+            <li>Leia a aba <strong>Sobre</strong> para conhecer as limitações honestas do app.</li>
+            <li>Toque em <strong>⚙ Configurações</strong> para ajustar tema e idioma.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 03</span>
-            <h3>Cadastrar telas</h3>
+            <h3>Cadastrar uma tela</h3>
           </div>
-          <p>Cadastre cada tela com nome, tipo, conteúdo e layout. Cada tela é um elemento do setup, com papel definido.</p>
           <ul>
-            <li>Descreva o conteúdo de cada tela para não confundir na hora de montar.</li>
-            <li>Edite ou remova telas quando o setup mudar.</li>
+            <li>Na aba <strong>Telas</strong>, informe o nome (ex.: TV da sala, Monitor 2), o tipo (TV, Monitor, Tablet, Celular ou Projetor), o conteúdo (ex.: vídeos, dashboard, slides), o layout e a ordem.</li>
+            <li><strong>Layout</strong> é o papel da tela no conjunto: <strong>Principal</strong> (a tela central), <strong>Espelhada</strong> (mostra o mesmo que outra), <strong>Estendida</strong> (continua a área de trabalho) ou <strong>Secundária</strong> (apoio).</li>
+            <li>A <strong>ordem</strong> define a posição da tela na grade: 1 é a primeira.</li>
+            <li>Toque em <strong>Salvar tela</strong>. Para mudar uma tela, toque em <strong>Editar</strong>; para copiar, <strong>Duplicar</strong>; para remover, <strong>Excluir</strong>.</li>
+            <li>Para reordenar as telas sem digitar a ordem, <strong>segure o ⋮⋮</strong> ao lado do nome de uma tela e arraste para cima ou para baixo (na tela de toque, segure por um instante antes de arrastar).</li>
+            <li>Ao soltar, a ordem é salva automaticamente e a grade de pré-visualização é atualizada.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 04</span>
-            <h3>Ordenar o setup</h3>
+            <h3>Usar um modelo pronto</h3>
           </div>
-          <p>Defina a ordem das telas conforme a disposição real — qual fica à esquerda, qual fica à direita, qual é a principal.</p>
           <ul>
-            <li>A ordem salva é a ordem usada na pré-visualização em grade.</li>
-            <li>Reordene sempre que trocar a posição física dos aparelhos.</li>
+            <li>Na aba <strong>Telas</strong>, em <strong>Modelos prontos</strong>, escolha <strong>Sala de estar</strong>, <strong>Escritório</strong> ou <strong>Apresentação</strong>.</li>
+            <li>Carregar um modelo <strong>substitui o plano atual</strong> — o app pede confirmação antes.</li>
+            <li>Depois de carregar, edite nomes, conteúdos e ordens normalmente.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 05</span>
-            <h3>Pré-visualizar em grade</h3>
+            <h3>Pré-visualizar e apresentar</h3>
           </div>
-          <p>Confira o setup na pré-visualização em grade antes de montar: ela mostra como as telas se distribuem e se a ordem faz sentido.</p>
           <ul>
-            <li>Ajuste layouts e ordem até a grade refletir a disposição real.</li>
-            <li>A pré-visualização é um plano — não é a transmissão da tela.</li>
+            <li>Na aba <strong>Pré-visualização</strong>, veja o conjunto em grade, ordenado pela ordem que você definiu.</li>
+            <li>Toque em <strong>Modo apresentação (tela cheia)</strong> para mostrar a grade ocupando toda a tela — útil para apresentar o plano a alguém.</li>
+            <li>Toque em <strong>Fechar</strong> para sair do modo apresentação.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 06</span>
-            <h3>Perfis de produtividade</h3>
+            <h3>Backup e partilha do plano</h3>
           </div>
-          <p>Monte perfis para cada uso — dashboards, lives, estudo e apresentações — e alterne entre eles sem recadastrar as telas.</p>
           <ul>
-            <li>Um perfil por finalidade evita reconfigurar tudo a cada uso.</li>
-            <li>Nomeie os perfis com clareza (ex.: “Live — estúdio”, “Estudo — mesa”).</li>
+            <li>Use <strong>Exportar JSON</strong> para salvar e <strong>Importar JSON</strong> para restaurar o planejamento. O arquivo <strong>dpmultitela.json</strong> é salvo na pasta Downloads.</li>
+            <li>Use <strong>Partilhar plano</strong> para enviar um resumo em texto do setup (telas, tipos, layouts e conteúdos) por qualquer app do aparelho — mensagem, e-mail ou anotação.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 07</span>
-            <h3>Perfil local (DPCorpLocalAuth)</h3>
+            <h3>Configurações</h3>
           </div>
-          <p>Toque no botão “Perfil local” para criar uma conta local, entrar ou sair. O perfil é opcional e fica só no aparelho.</p>
           <ul>
-            <li>Conta e sessão ficam no aparelho, sem servidor externo.</li>
-            <li>O perfil não sincroniza setups com outros aparelhos.</li>
+            <li>Toque em <strong>⚙ Configurações</strong> na barra de abas.</li>
+            <li><strong>Aparência:</strong> escolha <strong>Escuro</strong> ou <strong>Claro</strong>. O tema claro é um tema claro de verdade, com fundo claro e o índigo do DPMultiTela adaptado. A escolha fica salva e vale ao reabrir o app.</li>
+            <li><strong>Idioma:</strong> escolha <strong>Português (Brasil)</strong>, <strong>English</strong> ou <strong>Español</strong>. Navegação, botões, títulos e rótulos principais passam para o idioma escolhido e a escolha fica salva no aparelho. O texto do manual e os nomes das suas telas continuam como estão.</li>
+            <li><strong>Verificar atualizações:</strong> o app tenta consultar a página do projeto no portal (danilobeer.github.io/projetos/dpmultitela) e comparar a versão publicada com a instalada. Se estiver offline ou a página não informar a versão, o app diz isso claramente e orienta a atualização manual pelo portal ou pelo Drive — nunca finge que atualizou sozinho.</li>
+            <li><strong>Limpar dados locais:</strong> apaga todos os dados do app neste aparelho (telas, preferências e perfil local), com confirmação. Exporte antes se precisar de backup.</li>
+            <li><strong>Redefinir preferências:</strong> volta tema e idioma ao padrão (escuro, português).</li>
+            <li>A <strong>versão instalada</strong> aparece na própria tela de Configurações.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 08</span>
-            <h3>Exportar e importar</h3>
+            <h3>Glossário</h3>
           </div>
-          <p>Exporte os setups em JSON como backup; importe o arquivo depois para restaurar tudo no mesmo aparelho.</p>
           <ul>
-            <li>Guarde o arquivo exportado num local seguro.</li>
-            <li>Confira o setup após importar, antes de apagar o arquivo antigo.</li>
+            <li><strong>Multi-tela:</strong> uso de duas ou mais telas ao mesmo tempo (TV + monitor, por exemplo).</li>
+            <li><strong>Layout Principal:</strong> a tela central do conjunto.</li>
+            <li><strong>Espelhada:</strong> a tela mostra exatamente o mesmo conteúdo de outra.</li>
+            <li><strong>Estendida:</strong> a tela continua a área de trabalho, como uma mesa maior.</li>
+            <li><strong>Secundária:</strong> tela de apoio, para conteúdo complementar.</li>
+            <li><strong>Cast / espelhamento:</strong> transmitir a imagem do aparelho para outra tela sem fio. Este app planeja, mas não transmite.</li>
+            <li><strong>Grade (grid):</strong> a pré-visualização com as telas organizadas em blocos.</li>
           </ul>
-
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 09</span>
-            <h3>Solução de problemas</h3>
+            <h3>Perfil local (opcional)</h3>
           </div>
-          <p>Setup sem aparecer: confira se ele foi salvo e reabra o app; setups ficam guardados localmente.</p>
-          <ul>
-            <li>Ordem diferente da esperada: revise a ordem cadastrada e a pré-visualização em grade.</li>
-            <li>Grade confusa: reduza o número de telas por setup ou divida em dois perfis.</li>
-          </ul>
-
+          <p>O app funciona <strong>sem login</strong> — nenhuma função exige conta. Se quiser, toque no botão <strong>“Perfil local”</strong> no canto inferior direito para criar uma conta só neste aparelho (usuário + senha guardados com hash SHA-256 e salt, sem nuvem, sem envio externo). Ela serve apenas para identificar a sessão local. Não existe conta padrão.</p>
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 10</span>
-            <h3>Privacidade e limites honestos</h3>
+            <h3>Seus dados e exportação</h3>
           </div>
-          <p>O planejamento é local; nada é enviado para servidores externos e nenhum vídeo trafega por nuvem.</p>
+          <p>Todos os dados ficam <strong>só neste aparelho</strong> (armazenamento local), sem servidor e sem sincronização automática. Os botões de exportação e importação ficam no fim da aba Telas. Para backup, use <strong>Exportar JSON</strong> — o arquivo <strong>dpmultitela.json</strong> é salvo na pasta Downloads. Para restaurar, use <strong>Importar JSON</strong> com o mesmo arquivo.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 11</span>
+            <h3>Solução de problemas</h3>
+          </div>
           <ul>
-            <li>Limite: SEM cast real — o app planeja e organiza setups; não espelha nem transmite telas de verdade.</li>
-            <li>O app não captura telas em segundo plano.</li>
+            <li><strong>Pré-visualização vazia?</strong> Cadastre ao menos uma tela na aba Telas antes de abrir a pré-visualização.</li>
+            <li><strong>Ordem não salva?</strong> A ordem é guardada ao sair do campo; se fechar o app no meio da edição, reordene e aguarde um instante.</li>
+            <li><strong>Modelo apagou meu plano?</strong> Carregar um modelo substitui o plano atual. Exporte o plano em JSON antes, para poder restaurar.</li>
+            <li><strong>Os dados sumiram?</strong> Tudo fica no armazenamento interno do app. Limpar os dados do app nas configurações do Android apaga tudo — exporte antes.</li>
+            <li><strong>Um botão não responde?</strong> Feche o app e abra novamente. O app não precisa de internet para funcionar.</li>
+            <li><strong>O app pediu login?</strong> Não deve pedir. O login é opcional: use o botão “Perfil local” só se quiser identificar a sessão.</li>
+            <li><strong>Exportação não baixou?</strong> Confira a pasta Downloads do aparelho e permita o armazenamento ao navegador do app, se solicitado.</li>
           </ul>
-
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 12</span>
+            <h3>Privacidade</h3>
+          </div>
+          <p>Sem Firebase, sem conta Google, sem rastreamento e sem telemetria. Nenhum dado sai do aparelho, exceto quando <strong>você</strong> exporta um arquivo ou partilha algo manualmente. O manual é acessível sem login.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 13</span>
+            <h3>Limitação honesta</h3>
+          </div>
+          <p>Sem cast real: o app é um <strong>planejador local</strong> — ele não espelha nem transmite a tela para outros monitores ou TVs. O envio de conteúdo para TVs e monitores precisa ser feito pelos recursos do próprio aparelho ou do dispositivo de destino (ex.: Chromecast, Miracast ou cabo).</p>
         </div>
       </div>
       <div class="dist-box" role="note" aria-label="Status de distribuição">
@@ -578,14 +606,17 @@
       <h2 data-i18n="proj.sec.spec.h2">Identidade visual, ficha técnica &amp; privacidade</h2>
       <div class="card">
         <h3>Identidade Visual &amp; Posicionamento</h3>
-        <p>Telas sobrepostas em vidro translúcido ligadas por feixe luminoso magenta e índigo — representando extensão visual sem fios e baixa latência.</p>
-        <div class="swatches"><div class="swatch"><span class="swatch-dot" style="background:#070B14;"></span><div><strong class="mono">#070B14</strong><small>Estúdio Escuro</small></div></div><div class="swatch"><span class="swatch-dot" style="background:#EC4899;"></span><div><strong class="mono">#EC4899</strong><small>Magenta Display</small></div></div><div class="swatch"><span class="swatch-dot" style="background:#6366F1;"></span><div><strong class="mono">#6366F1</strong><small>Índigo Conexão</small></div></div></div>
+        <p>Nova identidade própria índigo (#6366F1) com apoio teal, grade de pré-visualização e cantos arredondados — a cara de um planejador de telas, distinta do ciano padrão do portal.</p>
+        <div class="swatches">
+<div class="swatch"><span class="swatch-dot" style="background:#6366F1;"></span><div><strong class="mono">#6366F1</strong><small>Índigo</small></div></div><div class="swatch"><span class="swatch-dot" style="background:#14B8A6;"></span><div><strong class="mono">#14B8A6</strong><small>Teal apoio</small></div></div><div class="swatch"><span class="swatch-dot" style="background:#0A0A1C;"></span><div><strong class="mono">#0A0A1C</strong><small>Fundo escuro</small></div></div>
+      </div>
       </div>
       <div class="spec-grid">
         <div class="card">
           <h3>Especificações</h3>
           <div class="spec-list">
             <div class="spec-row"><span>Status</span><strong style="color:#34d399;">● Em Produção</strong></div>
+            <div class="spec-row"><span>Versão</span><strong>v2.3.3</strong></div>
             <div class="spec-row"><span>Plataforma</span><strong>Android (Kotlin / MediaProjection)</strong></div>
             <div class="spec-row"><span>Regime / Licença</span><strong>Proprietário Fechado</strong></div>
             <div class="spec-row"><span>Grupo Controlador</span><strong>DPCorp · Grupo DP</strong></div>
@@ -608,17 +639,17 @@
       <h2 data-i18n="proj.sec.rel.h2">Outros projetos desta frente</h2>
       <div class="rel-grid">
         <a href="/projetos/dp-files" class="rel-card"><div class="rel-thumb"><img src="/assets/dp-files.webp" alt="Capa de DP Files" loading="lazy" /><img src="/assets/logos/dp-files.webp" alt="Logo oficial DP Files" class="rel-logo" loading="lazy" /></div><div class="rel-body"><span class="mono" style="font-size:.7rem;color:#38bdf8;">Produtividade · Arquivos</span><strong>DP Files</strong><span>Gerenciador de arquivos corporativo para Android com Storage Access Framework, cofre local e navegação instantânea.</span></div></a>
-<a href="/projetos/auracast-tv" class="rel-card"><div class="rel-thumb"><img src="/assets/auracast-tv.webp" alt="Capa de AuraCast TV" loading="lazy" /><img src="/assets/logos/auracast-tv.webp" alt="Logo oficial AuraCast TV" class="rel-logo" loading="lazy" /></div><div class="rel-body"><span class="mono" style="font-size:.7rem;color:#a855f7;">Streaming · Smart TV</span><strong>AuraCast TV</strong><span>Central de streaming e mídia construída nativamente para controle remoto (D-Pad) em Android TV e Amazon Fire TV.</span></div></a>
-<a href="/projetos/dpsmarthome" class="rel-card"><div class="rel-thumb"><img src="/assets/dpsmarthome.webp" alt="Capa de DPSmartHome" loading="lazy" /><img src="/assets/logos/dpsmarthome.webp" alt="Logo oficial DPSmartHome" class="rel-logo" loading="lazy" /></div><div class="rel-body"><span class="mono" style="font-size:.7rem;color:#14b8a6;">IoT · Automação Residencial</span><strong>DPSmartHome</strong><span>Central unificada para controle de dispositivos inteligentes, rotinas automatizadas e comunicação prioritária na rede local.</span></div></a>
+<a href="/projetos/auracast-tv" class="rel-card"><div class="rel-thumb"><img src="/assets/auracast-tv.webp" alt="Capa de DP CastTV" loading="lazy" /><img src="/assets/logos/auracast-tv.webp" alt="Logo oficial DP CastTV" class="rel-logo" loading="lazy" /></div><div class="rel-body"><span class="mono" style="font-size:.7rem;color:#a855f7;">Streaming · Smart TV</span><strong>DP CastTV</strong><span>Central de streaming e mídia construída nativamente para controle remoto (D-Pad) em Android TV e Amazon Fire TV.</span></div></a>
+<a href="/projetos/dpsmarthome" class="rel-card"><div class="rel-thumb"><img src="/assets/dpsmarthome.webp" alt="Capa de DPCorp Casa Inteligente" loading="lazy" /><img src="/assets/logos/dpsmarthome.webp" alt="Logo oficial DPCorp Casa Inteligente" class="rel-logo" loading="lazy" /></div><div class="rel-body"><span class="mono" style="font-size:.7rem;color:#14b8a6;">IoT · Automação Residencial</span><strong>DPCorp Casa Inteligente</strong><span>Central unificada para controle de dispositivos inteligentes, rotinas automatizadas e comunicação prioritária na rede local.</span></div></a>
       </div>
       <div class="pager" aria-label="Navegação entre projetos">
         <a href="/projetos/auracast-tv" class="pager-link prev">
-          <img src="/assets/logos/auracast-tv.webp" alt="Logo AuraCast TV" loading="lazy" />
-          <div><small data-i18n="proj.prev">← Projeto Anterior</small><strong>AuraCast TV</strong></div>
+          <img src="/assets/logos/auracast-tv.webp" alt="Logo DP CastTV" loading="lazy" />
+          <div><small data-i18n="proj.prev">← Projeto Anterior</small><strong>DP CastTV</strong></div>
         </a>
         <a href="/projetos/dpsmarthome" class="pager-link next">
-          <div><small data-i18n="proj.next">Próximo Projeto →</small><strong>DPSmartHome</strong></div>
-          <img src="/assets/logos/dpsmarthome.webp" alt="Logo DPSmartHome" loading="lazy" />
+          <div><small data-i18n="proj.next">Próximo Projeto →</small><strong>DPCorp Casa Inteligente</strong></div>
+          <img src="/assets/logos/dpsmarthome.webp" alt="Logo DPCorp Casa Inteligente" loading="lazy" />
         </a>
       </div>
     </section>

@@ -6,110 +6,144 @@
   <title>Look BrewLab 4.0 — Console de Brassagem, APPCC &amp; SHA-256 | DPCorp</title>
   <meta name="description" content="Console operacional offline-first do Look BrewLab 4.0: gestão de lotes de brassagem, calculadora OG/FG/ABV, monitoramento APPCC e rastreabilidade SHA-256." />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#03060D" />
+  <meta name="theme-color" content="#140D06" />
   <link rel="icon" type="image/webp" href="/assets/logos/look-brewlab.webp" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/css/main.css?v=2" />
   <style>
-    :root { --ok: #00E676; --warn: #F59E0B; --crit: #FF2A5F; --cyan: #00F2FE; --surface: #0A111F; --input-bg: #0F172A; }
+    :root { --ok: #00E676; --warn: #F59E0B; --crit: #FF2A5F; --cyan: #D97B29; --surface: #221507; --input-bg: #2E1D0C; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: #03060D; color: #F3F5F8; font-family: 'Inter', sans-serif; min-height: 100vh; }
-    .mono { font-family: 'JetBrains Mono', monospace; }
+    body { background: #140D06; color: #F3F5F8; font-family: system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; min-height: 100vh; }
+    .mono { font-family: ui-monospace,'Cascadia Mono',Consolas,monospace; }
     .shell { max-width: 1260px; margin: 0 auto; padding: 24px; }
     .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 22px; }
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; margin-bottom: 20px; }
     .card { background: var(--surface); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 20px; margin-bottom: 18px; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
-    .label { display: block; font-size: 0.7rem; color: #8A99AD; text-transform: uppercase; margin-bottom: 5px; font-family: 'JetBrains Mono', monospace; }
-    .input, select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(0,242,254,0.25); background: var(--input-bg); color: #F3F5F8; font-size: 0.86rem; }
+    .label { display: block; font-size: 0.7rem; color: #8A99AD; text-transform: uppercase; margin-bottom: 5px; font-family: ui-monospace,'Cascadia Mono',Consolas,monospace; }
+    .input, select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(217,123,41,0.25); background: var(--input-bg); color: #F3F5F8; font-size: 0.86rem; }
     .input:focus, select:focus { outline: none; border-color: var(--cyan); }
-    .btn-cyan { padding: 10px 16px; border-radius: 10px; border: none; background: var(--cyan); color: #03060D; font-weight: 800; cursor: pointer; font-size: 0.84rem; }
+    .btn-cyan { padding: 10px 16px; border-radius: 10px; border: none; background: var(--cyan); color: #140D06; font-weight: 800; cursor: pointer; font-size: 0.84rem; }
     .btn-ok { padding: 9px 14px; border-radius: 10px; border: 1px solid rgba(0,230,118,0.45); background: rgba(0,230,118,0.14); color: var(--ok); font-weight: 700; cursor: pointer; font-size: 0.82rem; }
-    .btn-outline { padding: 9px 14px; border-radius: 10px; border: 1px solid rgba(0,242,254,0.35); background: transparent; color: var(--cyan); font-weight: 600; cursor: pointer; text-decoration: none; font-size: 0.82rem; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-outline { padding: 9px 14px; border-radius: 10px; border: 1px solid rgba(217,123,41,0.35); background: transparent; color: var(--cyan); font-weight: 600; cursor: pointer; text-decoration: none; font-size: 0.82rem; display: inline-flex; align-items: center; gap: 6px; }
     .btn-crit { padding: 9px 14px; border-radius: 10px; border: 1px solid rgba(255,42,95,0.45); background: rgba(255,42,95,0.14); color: var(--crit); font-weight: 700; cursor: pointer; font-size: 0.82rem; }
-    .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; font-family: 'JetBrains Mono', monospace; cursor: pointer; border: 1px solid transparent; }
+    .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; font-family: ui-monospace,'Cascadia Mono',Consolas,monospace; cursor: pointer; border: 1px solid transparent; }
     .pill-ok { background: rgba(0,230,118,0.14); color: var(--ok); border-color: rgba(0,230,118,0.35); }
     .pill-warn { background: rgba(245,158,11,0.16); color: var(--warn); border-color: rgba(245,158,11,0.4); }
     .pill-crit { background: rgba(255,42,95,0.16); color: var(--crit); border-color: rgba(255,42,95,0.4); }
     table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
     th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.06); vertical-align: middle; }
-    th { color: #8A99AD; font-size: 0.7rem; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; }
-    .toast { position: fixed; bottom: 18px; right: 18px; background: #0A111F; border: 1px solid var(--ok); color: var(--ok); padding: 10px 16px; border-radius: 12px; font-size: 0.8rem; font-weight: 700; z-index: 60; box-shadow: 0 12px 30px rgba(0,0,0,0.5); }
+    th { color: #8A99AD; font-size: 0.7rem; text-transform: uppercase; font-family: ui-monospace,'Cascadia Mono',Consolas,monospace; }
+    .toast { position: fixed; bottom: 18px; right: 18px; background: #221507; border: 1px solid var(--ok); color: var(--ok); padding: 10px 16px; border-radius: 12px; font-size: 0.8rem; font-weight: 700; z-index: 60; box-shadow: 0 12px 30px rgba(0,0,0,0.5); }
   </style>
   <link rel="stylesheet" href="/assets/css/dp-consoles.css" />
-</head>
+
+<style>
+body.dp-light{background:#FBF3E7;color:#2A1A08}
+body.dp-light .card{background:#fff;border-color:#E8D9BE}
+body.dp-light .shell{color:#2A1A08}
+body.dp-light .input,body.dp-light select{background:#fff;color:#2A1A08;border-color:#D8CDB2}
+body.dp-light .label,body.dp-light th{color:#6E5B3E}
+body.dp-light th,body.dp-light td{border-bottom-color:#EDE3CC}
+body.dp-light .topbar{border-bottom-color:#E8D9BE}
+body.dp-light .toast{background:#fff;color:#8A4D12;border-color:#8A4D12}
+body.dp-light .btn-outline{color:#8A4D12;border-color:#8A4D12}
+body.dp-light .btn-cyan{background:#D97B29;color:#1A1206}
+body.dp-light [style*="color:#8A99AD"]{color:#6E5B3E!important}
+</style>
+<style>
+.dp-set-overlay{position:fixed;inset:0;z-index:50;background:rgba(3,6,13,.88);display:none;align-items:flex-end;justify-content:center}
+.dp-set-card{width:100%;max-width:460px;max-height:86vh;overflow:auto;margin:0 12px 24px;background:#221507;border:1px solid #D97B29;border-radius:16px;padding:18px}
+.dp-set-card h2{color:#D97B29;margin:0 0 4px;font-size:18px}
+.dp-set-card h3{color:#D97B29;margin:16px 0 6px;font-size:14px}
+.dp-set-card p{font-size:14px;line-height:1.5}
+.dp-set-seg{display:flex;gap:8px}
+.dp-set-seg button{flex:1;padding:11px;border-radius:10px;border:1px solid #D97B29;background:transparent;color:#D97B29;font-weight:700;cursor:pointer;font-size:14px}
+.dp-set-seg button.sel{background:#D97B29;color:#101010}
+.dp-set-status{font-size:13px;color:#9AA7B4;margin-top:8px;line-height:1.5}
+.dp-set-btn{display:block;width:100%;padding:12px 16px;border-radius:10px;border:0;background:#D97B29;color:#101010;font-weight:700;font-size:15px;cursor:pointer;margin-top:10px}
+.dp-set-btn2{display:block;width:100%;padding:10px 14px;border-radius:10px;background:transparent;color:#D97B29;border:1px solid #D97B29;font-weight:700;font-size:14px;cursor:pointer;margin-top:8px}
+.dp-set-danger{display:block;width:100%;padding:10px 14px;border-radius:10px;background:#3A0D0D;color:#FF9A9A;border:1px solid #7A1F1F;font-size:14px;cursor:pointer;margin-top:8px}
+.dp-set-card select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #4A2E12;background:#140D06;color:inherit;font-size:15px}
+body.dp-light .dp-set-overlay{background:rgba(60,45,10,.45)}
+body.dp-light .dp-set-card{background:#fff;border-color:#8A4D12}
+body.dp-light .dp-set-card h2,body.dp-light .dp-set-card h3{color:#8A4D12}
+body.dp-light .dp-set-status{color:#6E5B3E}
+body.dp-light .dp-set-seg button{color:#8A4D12;border-color:#8A4D12}
+body.dp-light .dp-set-seg button.sel{background:#D97B29;color:#101010}
+body.dp-light .dp-set-btn2{color:#8A4D12;border-color:#8A4D12}
+body.dp-light .dp-set-card select{background:#fff!important;color:#2A1A08!important}
+</style><style>.logo-hero{display:flex;align-items:center;gap:12px;padding:14px 16px 4px;animation:logoIn .7s ease both}.logo-hero img{width:64px;height:64px;object-fit:contain;background:transparent;filter:drop-shadow(0 0 14px rgba(217,123,41,.45));animation:logoFloat 4s ease-in-out 1s infinite}.logo-hero .lg-t{font-size:13px;color:#8A99AD}.logo-hero .lg-t b{display:block;font-size:17px;color:#F3F5F8}@keyframes logoIn{from{opacity:0;transform:translateY(-10px) scale(.96)}to{opacity:1;transform:none}}@keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@media (prefers-reduced-motion:reduce){.logo-hero,.logo-hero img{animation:none}}body.dp-light .logo-hero .lg-t{color:#6E5B3E}body.dp-light .logo-hero .lg-t b{color:#2A1A08}</style></head>
 <body>
+  <div class="logo-hero"><img src="/assets/logos/look-brewlab.webp" alt="Logo Look BrewLab 4.0"><div class="lg-t"><b>Look BrewLab 4.0</b>Offline-first · Sem login</div></div>
   <main class="shell">
     <div class="topbar">
       <div style="display:flex;align-items:center;gap:12px;">
-        <img src="/assets/logos/look-brewlab.webp" alt="Look BrewLab 4.0" style="width:48px;height:48px;border-radius:12px;border:1px solid #00F2FE;object-fit:cover;" />
+        <img src="/assets/logos/look-brewlab.webp" alt="Look BrewLab 4.0" style="width:48px;height:48px;border-radius:12px;border:1px solid #D97B29;object-fit:cover;" />
         <div>
-          <span class="mono" style="font-size:0.72rem;color:#00F2FE;">LOOK BEER · CERVEJARIA INDUSTRIAL (MODO LOCAL OFFLINE-FIRST)</span>
-          <h1 style="font-size:1.45rem;font-weight:800;">Look BrewLab 4.0 — Console de Brassagem &amp; APPCC</h1>
+          <span class="mono" style="font-size:0.72rem;color:#D97B29;">LOOK BEER · CERVEJARIA INDUSTRIAL (MODO LOCAL OFFLINE-FIRST)</span>
+          <h1 data-i18n="blTitle" style="font-size:1.45rem;font-weight:800;">Look BrewLab 4.0 — Console de Brassagem &amp; APPCC</h1>
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <a href="/projetos/look-brewlab" class="btn-outline">📘 Vitrine</a>
         <a href="/admin/" class="btn-outline">Admin SOC</a>
-        <a href="/" class="btn-outline">← Portal</a>
+        <a href="/" class="btn-outline">← Portal</a><button type="button" id="dpSettingsTopBtn" class="btn-outline" data-i18n="settings">⚙ Configurações</button>
       </div>
     </div>
 
     <div class="grid-4">
       <div class="card" style="margin-bottom:0;">
-        <div class="mono" style="font-size:0.7rem;color:#8A99AD;">LOTES REGISTRADOS</div>
-        <div id="kpiBatches" class="mono" style="font-size:1.75rem;font-weight:800;color:#00F2FE;margin-top:4px;">0</div>
+        <div class="mono" data-i18n="blKpiBatches" style="font-size:0.7rem;color:#8A99AD;">LOTES REGISTRADOS</div>
+        <div id="kpiBatches" class="mono" style="font-size:1.75rem;font-weight:800;color:#D97B29;margin-top:4px;">0</div>
       </div>
       <div class="card" style="margin-bottom:0;">
-        <div class="mono" style="font-size:0.7rem;color:#8A99AD;">VOLUME TOTAL (LITROS)</div>
+        <div class="mono" data-i18n="blKpiVolume" style="font-size:0.7rem;color:#8A99AD;">VOLUME TOTAL (LITROS)</div>
         <div id="kpiVolume" class="mono" style="font-size:1.75rem;font-weight:800;color:#00E676;margin-top:4px;">0 L</div>
       </div>
       <div class="card" style="margin-bottom:0;">
-        <div class="mono" style="font-size:0.7rem;color:#8A99AD;">ABV MÉDIO DA PRODUÇÃO</div>
+        <div class="mono" data-i18n="blKpiAbv" style="font-size:0.7rem;color:#8A99AD;">ABV MÉDIO DA PRODUÇÃO</div>
         <div id="kpiAbv" class="mono" style="font-size:1.75rem;font-weight:800;color:#F59E0B;margin-top:4px;">0.0%</div>
       </div>
       <div class="card" style="margin-bottom:0;">
-        <div class="mono" style="font-size:0.7rem;color:#8A99AD;">CONFORMIDADE APPCC</div>
+        <div class="mono" data-i18n="blKpiAppcc" style="font-size:0.7rem;color:#8A99AD;">CONFORMIDADE APPCC</div>
         <div id="kpiAppcc" class="mono" style="font-size:1.75rem;font-weight:800;color:#00E676;margin-top:4px;">100%</div>
       </div>
     </div>
 
     <div class="grid-2">
       <section class="card" style="margin-bottom:0;">
-        <h2 style="font-size:1rem;margin-bottom:12px;">Registrar Novo Lote de Brassagem</h2>
+        <h2 data-i18n="blNewBatch" style="font-size:1rem;margin-bottom:12px;">Registrar Novo Lote de Brassagem</h2>
         <form id="batchForm" style="display:flex;flex-direction:column;gap:12px;">
           <div class="form-grid">
             <div>
-              <label class="label">Código do Lote</label>
+              <label class="label" data-i18n="blCode">Código do Lote</label>
               <input id="fCode" class="input mono" required placeholder="LB-2026-045" />
             </div>
             <div>
-              <label class="label">Estilo / Receita</label>
+              <label class="label" data-i18n="blStyle">Estilo / Receita</label>
               <input id="fStyle" class="input" required placeholder="Pilsen Puro Malte" />
             </div>
             <div>
-              <label class="label">Volume (L)</label>
+              <label class="label" data-i18n="blVolume">Volume (L)</label>
               <input id="fVol" type="number" min="1" step="1" class="input mono" required value="500" />
             </div>
           </div>
           <div class="form-grid">
             <div>
-              <label class="label">OG (Densidade Inicial)</label>
+              <label class="label" data-i18n="blOg">OG (Densidade Inicial)</label>
               <input id="fOg" type="number" step="0.001" min="1.000" max="1.200" class="input mono" required value="1.052" />
             </div>
             <div>
-              <label class="label">FG (Densidade Final)</label>
+              <label class="label" data-i18n="blFg">FG (Densidade Final)</label>
               <input id="fFg" type="number" step="0.001" min="0.990" max="1.100" class="input mono" required value="1.011" />
             </div>
             <div>
-              <label class="label">Temp. Fermentação (°C)</label>
+              <label class="label" data-i18n="blFermTemp">Temp. Fermentação (°C)</label>
               <input id="fTemp" type="number" step="0.1" class="input mono" required value="12.5" />
             </div>
             <div>
-              <label class="label">Status APPCC</label>
+              <label class="label" data-i18n="blAppcc">Status APPCC</label>
               <select id="fAppcc">
                 <option value="Conforme">Conforme</option>
                 <option value="Alerta">Alerta</option>
@@ -118,11 +152,11 @@
             </div>
           </div>
           <div>
-            <label class="label">Observações Técnicas / Lúpulos / Fermento</label>
+            <label class="label" data-i18n="blNotes">Observações Técnicas / Lúpulos / Fermento</label>
             <input id="fNotes" class="input" placeholder="ex: Dry-hopping Citra 4g/L, maturação a 1°C por 14 dias" />
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-            <button type="submit" class="btn-cyan">+ Salvar Lote &amp; Gerar Hash SHA-256</button>
+            <button type="submit" class="btn-cyan" data-i18n="blSaveBatch">+ Salvar Lote &amp; Gerar Hash SHA-256</button>
             <span id="liveCalc" class="mono" style="font-size:0.78rem;color:#00E676;">ABV est.: 5.38% · Atenuação: 78.8%</span>
           </div>
         </form>
@@ -130,21 +164,21 @@
 
       <section class="card" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
         <div>
-          <h2 style="font-size:1rem;margin-bottom:8px;">Exportação, Backup &amp; Rastreabilidade</h2>
+          <h2 data-i18n="blExport" style="font-size:1rem;margin-bottom:8px;">Exportação, Backup &amp; Rastreabilidade</h2>
           <p style="font-size:0.84rem;color:#94A3B8;line-height:1.55;">
-            Todos os lotes ficam salvos localmente em <code class="mono" style="color:#00F2FE;">dpcorp_brewlab_local</code> e são assinados com <strong>SHA-256</strong> via Web Crypto API para trilha de auditoria MAPA / APPCC. Clique no status APPCC de qualquer lote na tabela para alternar o estado.
+            Todos os lotes ficam salvos localmente em <code class="mono" style="color:#D97B29;">dpcorp_brewlab_local</code> e são assinados com <strong>SHA-256</strong> via Web Crypto API para trilha de auditoria MAPA / APPCC. Clique no status APPCC de qualquer lote na tabela para alternar o estado.
           </p>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <button id="btnExportCsv" type="button" class="btn-outline">⬇ Exportar CSV</button>
-          <button id="btnExportJson" type="button" class="btn-ok">⬇ Backup JSON</button>
+          <button id="btnExportCsv" type="button" class="btn-outline" data-i18n="blExpCsv">⬇ Exportar CSV</button>
+          <button id="btnExportJson" type="button" class="btn-ok" data-i18n="blExpJson">⬇ Backup JSON</button>
           <label class="btn-outline" style="cursor:pointer;">
             ⬆ Importar JSON
             <input id="inpImportJson" type="file" accept=".json" style="display:none;" />
           </label>
-          <button id="btnResetDemo" type="button" class="btn-crit">↺ Restaurar Lotes Demo</button>
+          <button id="btnResetDemo" type="button" class="btn-crit" data-i18n="blResetDemo">↺ Restaurar Lotes Demo</button>
         </div>
-        <div style="padding:12px;border-radius:12px;background:#03060D;border:1px solid rgba(0,242,254,0.2);font-size:0.76rem;color:#94A3B8;" class="mono">
+        <div style="padding:12px;border-radius:12px;background:#140D06;border:1px solid rgba(217,123,41,0.2);font-size:0.76rem;color:#94A3B8;" class="mono">
           Fórmula ABV: (OG − FG) × 131.25 · Atenuação Aparente: ((OG − FG) / (OG − 1)) × 100
         </div>
       </section>
@@ -152,7 +186,7 @@
 
     <section class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-        <h2 style="font-size:1rem;">Lotes de Brassagem &amp; Assinatura SHA-256</h2>
+        <h2 data-i18n="blBatches" style="font-size:1rem;">Lotes de Brassagem &amp; Assinatura SHA-256</h2>
         <input id="searchBatch" class="input" style="max-width:280px;" placeholder="Filtrar por código, estilo ou status…" />
       </div>
       <div style="overflow-x:auto;">
@@ -174,8 +208,83 @@
         </table>
       </div>
     </section>
+
+    <div class="grid-2">
+      <section class="card" style="margin-bottom:0;">
+        <h2 data-i18n="blCalcs" style="font-size:1rem;margin-bottom:8px;">Calculadoras de brassagem</h2>
+        <div class="form-grid">
+          <div><label class="label" data-i18n="blPrimCo2">Açúcar priming — CO₂ alvo (vol)</label><input id="blCo2" type="number" step="0.1" min="1" max="4" class="input mono" value="2.4" oninput="blCalcPriming()" /></div>
+          <div><label class="label" data-i18n="blPrimTemp">Temperatura da cerveja (°C)</label><input id="blPrimTemp" type="number" step="0.5" min="0" max="30" class="input mono" value="20" oninput="blCalcPriming()" /></div>
+        </div>
+        <p id="blPrimOut" class="mono" style="font-size:0.82rem;color:#00E676;margin-top:10px;">—</p>
+        <div class="form-grid" style="margin-top:12px;">
+          <div><label class="label" data-i18n="blHydroSg">Densímetro lido (SG)</label><input id="blHydroSg" type="number" step="0.001" min="0.990" max="1.120" class="input mono" value="1.012" oninput="blCalcHydro()" /></div>
+          <div><label class="label" data-i18n="blHydroTemp">Temp. da amostra (°C)</label><input id="blHydroTemp" type="number" step="0.5" min="0" max="40" class="input mono" value="25" oninput="blCalcHydro()" /></div>
+        </div>
+        <p id="blHydroOut" class="mono" style="font-size:0.82rem;color:#00E676;margin-top:10px;">—</p>
+        <p style="font-size:0.76rem;color:#94A3B8;margin-top:8px;">Priming: açúcar (sacarose) g/L = (CO₂ alvo − CO₂ residual da temperatura) × 2. Correção do densímetro para 20 °C pela fórmula padrão de densidade da água.</p>
+      </section>
+      <section class="card" style="margin-bottom:0;">
+        <h2 data-i18n="blTimer" style="font-size:1rem;margin-bottom:8px;">Timer de brassagem</h2>
+        <div class="form-grid">
+          <div><label class="label" data-i18n="blMinutes">Minutos</label><input id="blTimerMin" type="number" min="1" max="600" class="input mono" value="60" /></div>
+          <div><label class="label" data-i18n="blStepLabel">Rótulo da etapa</label><input id="blTimerLbl" class="input" value="Mostura" /></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          <button type="button" class="btn-cyan" onclick="blTimerStart()" data-i18n="blStart">▶ Iniciar</button>
+          <button type="button" class="btn-outline" onclick="blTimerPause()" data-i18n="blPause">⏸ Pausar</button>
+          <button type="button" class="btn-crit" onclick="blTimerReset()" data-i18n="blReset">↺ Zerar</button>
+        </div>
+        <p id="blTimerOut" class="mono" style="font-size:1.4rem;font-weight:800;color:#00E676;margin-top:12px;">60:00</p>
+        <p style="font-size:0.76rem;color:#94A3B8;">Contagem local no aparelho. O timer só corre com o app aberto.</p>
+      </section>
+    </div>
+    <div class="grid-2">
+      <section class="card" style="margin-bottom:0;">
+        <h2 data-i18n="blIbu" style="font-size:1rem;margin-bottom:8px;">Amargor (IBU) — Tinseth / Rager</h2>
+        <div class="form-grid">
+          <div><label class="label" data-i18n="blIbuW">Lúpulo (g)</label><input id="blIbuW" type="number" step="1" min="1" max="500" class="input mono" value="30" oninput="blCalcIbu()" /></div>
+          <div><label class="label" data-i18n="blIbuAa">Alfa-ácido (%)</label><input id="blIbuAa" type="number" step="0.1" min="1" max="20" class="input mono" value="5" oninput="blCalcIbu()" /></div>
+          <div><label class="label" data-i18n="blIbuTime">Fervura (min)</label><input id="blIbuTime" type="number" step="1" min="0" max="120" class="input mono" value="60" oninput="blCalcIbu()" /></div>
+          <div><label class="label" data-i18n="blIbuOg">OG da fervura</label><input id="blIbuOg" type="number" step="0.001" min="1.000" max="1.120" class="input mono" value="1.052" oninput="blCalcIbu()" /></div>
+          <div><label class="label" data-i18n="blIbuVol">Volume do lote (L)</label><input id="blIbuVol" type="number" step="1" min="1" max="500" class="input mono" value="20" oninput="blCalcIbu()" /></div>
+        </div>
+        <p id="blIbuOut" class="mono" style="font-size:0.82rem;color:#00E676;margin-top:10px;">—</p>
+        <p style="font-size:0.76rem;color:#94A3B8;margin-top:8px;">IBU calculado pela biblioteca Brauhaus.js (fórmulas de Glenn Tinseth e Rager). Some as adições de lúpulo para o IBU total da receita.</p>
+      </section>
+      <section class="card" style="margin-bottom:0;">
+        <h2 data-i18n="blSrm" style="font-size:1rem;margin-bottom:8px;">Cor da cerveja (SRM)</h2>
+        <div class="form-grid">
+          <div><label class="label" data-i18n="blSrmVal">SRM (1–40)</label><input id="blSrmIn" type="number" step="0.5" min="1" max="40" class="input mono" value="10" oninput="blCalcSrm()" /></div>
+        </div>
+        <div id="blSrmSw" style="height:44px;border-radius:10px;margin-top:12px;background:#C64406;border:1px solid rgba(255,255,255,0.15)"></div>
+        <p id="blSrmOut" class="mono" style="font-size:0.82rem;color:#00E676;margin-top:10px;">—</p>
+        <p style="font-size:0.76rem;color:#94A3B8;margin-top:8px;">Cor estimada pela escala SRM (Standard Reference Method) via Brauhaus.js, com nome e equivalente EBC.</p>
+      </section>
+    </div>
+    <section class="card">
+      <h2 data-i18n="blReadings" style="font-size:1rem;margin-bottom:8px;">Leituras de fermentação por lote</h2>
+      <p style="font-size:0.84rem;color:#94A3B8;">Registre leituras de densidade (SG) ao longo da fermentação e acompanhe a atenuação real do lote. As leituras ficam salvas no lote, com backup no JSON.</p>
+      <div class="form-grid" style="margin-top:10px;">
+        <div><label class="label" data-i18n="blBatch">Lote</label><select id="blReadBatch"></select></div>
+        <div><label class="label" data-i18n="blDate">Data</label><input id="blReadDate" type="date" class="input mono" /></div>
+        <div><label class="label" data-i18n="blSgRead">SG lida</label><input id="blReadSg" type="number" step="0.001" min="0.990" max="1.120" class="input mono" value="1.020" /></div>
+      </div>
+      <div style="margin-top:10px;"><button type="button" class="btn-cyan" onclick="blAddReading()" data-i18n="blAddReading">+ Registrar leitura</button></div>
+      <div id="blReadList" style="margin-top:12px;"></div>
+    </section>
   </main>
 
+  <script>
+/* Brauhaus.js 1.1.1 — Copyright 2014 Daniel G. Taylor, MIT License — homebrewing/brauhausjs — vendored, offline (URLs do GitHub removidas dos comentários, regra DPCorp) */
+/*
+@preserve
+Brauhaus.js Beer Calculator
+Copyright 2014 Daniel G. Taylor <danielgtaylor@gmail.com>
+homebrewing/brauhausjs
+ */
+var Brauhaus,tanh,__hasProp={}.hasOwnProperty,__indexOf=[].indexOf||function(t){for(var e=0,i=this.length;i>e;e++)if(e in this&&this[e]===t)return e;return-1},__extends=function(t,e){function i(){this.constructor=t}for(var r in e)__hasProp.call(e,r)&&(t[r]=e[r]);return i.prototype=e.prototype,t.prototype=new i,t.__super__=e.prototype,t};tanh=function(t){return(Math.exp(t)-Math.exp(-t))/(Math.exp(t)+Math.exp(-t))},Brauhaus="undefined"!=typeof exports&&null!==exports&&exports||(this.Brauhaus={}),Brauhaus.ROOM_TEMP=23,Brauhaus.BURNER_ENERGY=9e3,Brauhaus.MASH_HEAT_LOSS=5,Brauhaus.COLOR_NAMES=[[2,"pale straw"],[3,"straw"],[4,"yellow"],[6,"gold"],[9,"amber"],[14,"deep amber"],[17,"copper"],[18,"deep copper"],[22,"brown"],[30,"dark brown"],[35,"very dark brown"],[40,"black"]],Brauhaus.RELATIVE_SUGAR_DENSITY={cornSugar:1,dme:1.62,honey:.71,sugar:.88},Brauhaus.parseDuration=function(t){var e,i,r,a,s,o,n,h,u,p,l,c;if(i=0,!isNaN(t))return t;for(u=t.match(/(\d+)\s*w/i),e=t.match(/(\d+)\s*d/i),s=t.match(/(\d+)\s*h/i),o=t.match(/(\d+)\s*m/i),n=t.match(/(\d+)\s*s/i),a=[[u,10080],[e,1440],[s,60],[o,1],[n,1/60]],p=0,l=a.length;l>p;p++)c=a[p],h=c[0],r=c[1],h&&(i+=parseInt(h[1])*r);return i},Brauhaus.displayDuration=function(t,e){var i,r,a,s,o,n,h,u,p,l;for(a=[],o=[["month",43200],["week",10080],["day",1440],["hour",60],["minute",1]],r=0,h=0,u=o.length;u>h&&(p=o[h],n=p[0],s=p[1],i=1===s||null!=e&&r===e-1?Math.round(t/s):Math.floor(t/s),t%=s,(i>0||r>0)&&r++,!(null!=e&&r>e));h++)i>0&&a.push(""+i+" "+n+(null!=(l=1!==i?"s":void 0)?l:""));return a.length||(a=["start"]),a.join(" ")},Brauhaus.kgToLb=function(t){return 2.20462*t},Brauhaus.lbToKg=function(t){return t/2.20462},Brauhaus.kgToLbOz=function(t){var e;return e=Brauhaus.kgToLb(t),{lb:Math.floor(e),oz:16*(e-Math.floor(e))}},Brauhaus.lbOzToKg=function(t,e){return Brauhaus.lbToKg(t+e/16)},Brauhaus.litersToGallons=function(t){return.264172*t},Brauhaus.gallonsToLiters=function(t){return t/.264172},Brauhaus.litersPerKgToQuartsPerLb=function(t){return.479305709*t},Brauhaus.quartsPerLbToLitersPerKg=function(t){return t/.479305709},Brauhaus.cToF=function(t){return 1.8*t+32},Brauhaus.fToC=function(t){return(t-32)/1.8},Brauhaus.yieldToPpg=function(t){return.46214*t},Brauhaus.ppgToYield=function(t){return 2.16385*t},Brauhaus.srmToEbc=function(t){return 1.97*t},Brauhaus.ebcToSrm=function(t){return.508*t},Brauhaus.srmToLovibond=function(t){return(t+.76)/1.3546},Brauhaus.lovibondToSrm=function(t){return 1.3546*t-.76},Brauhaus.srmToRgb=function(t){var e,i,r;return r=Math.round(Math.min(255,Math.max(0,255*Math.pow(.975,t)))),i=Math.round(Math.min(255,Math.max(0,245*Math.pow(.88,t)))),e=Math.round(Math.min(255,Math.max(0,220*Math.pow(.7,t)))),[r,i,e]},Brauhaus.srmToCss=function(t){var e,i,r,a;return a=Brauhaus.srmToRgb(t),r=a[0],i=a[1],e=a[2],"rgb("+r+", "+i+", "+e+")"},Brauhaus.srmToName=function(t){var e,i,r,a,s;for(e=Brauhaus.COLOR_NAMES[0][1],s=Brauhaus.COLOR_NAMES,r=0,a=s.length;a>r;r++)i=s[r],i[0]<=t&&(e=i[1]);return e},Brauhaus.timeToHeat=function(t,e){var i,r;return null==e&&(e=80),i=4.19*t*e,r=i/Brauhaus.BURNER_ENERGY*60},Brauhaus.OptionConstructor=function(){function t(t){var e,i,r;"string"==typeof t&&(t=JSON.parse(t)),i=Object.keys(this._paramMap);for(r in t)if(__hasProp.call(t,r))if(__indexOf.call(i,r)>=0){if(null===t[r])continue;this[r]=t[r]instanceof Array?function(){var i,a,s,o;for(s=t[r],o=[],i=0,a=s.length;a>i;i++)e=s[i],o.push(e instanceof this._paramMap[r]?e:new this._paramMap[r](e));return o}.call(this):t[r]instanceof this._paramMap[r]?t[r]:new this._paramMap[r](t[r])}else this[r]=t[r]}return t.prototype._paramMap={},t}(),Brauhaus.Ingredient=function(t){function e(t){this.name="New "+this.constructor.name,e.__super__.constructor.call(this,t)}return __extends(e,t),e.prototype.nameRegex=function(t){var e,i,r,a;if(i=!1,"string"==typeof t)i=t.exec(this.name);else for(r=0,a=t.length;a>r;r++)if(e=t[r],Array.isArray(e)&&2===e.length){if(e[0].exec(this.name)){i=e[1];break}}else{if("string"!=typeof e)throw new Error("Invalid regex input!");i=e.exec(this.name)}return i},e}(Brauhaus.OptionConstructor),Brauhaus.Fermentable=function(t){function e(){return e.__super__.constructor.apply(this,arguments)}return __extends(e,t),e.STEEP=/biscuit|black|cara|chocolate|crystal|munich|roast|special ?b|toast|victory|vienna/i,e.BOIL=/candi|candy|dme|dry|extract|honey|lme|liquid|sugar|syrup|turbinado/i,e.prototype.weight=1,e.prototype["yield"]=75,e.prototype.color=2,e.prototype.late=!1,e.prototype.toJSON=function(){var t;return t={name:this.name,weight:this.weight,"yield":this["yield"],color:this.color,late:this.late}},e.prototype.type=function(){return this.nameRegex([[Brauhaus.Fermentable.BOIL,"extract"],[/.*/,"grain"]])},e.prototype.addition=function(){return this.nameRegex([[/mash/i,"mash"],[/steep/i,"steep"],[/boil/i,"boil"],[Brauhaus.Fermentable.BOIL,"boil"],[Brauhaus.Fermentable.STEEP,"steep"],[/.*/,"mash"]])},e.prototype.weightLb=function(){return Brauhaus.kgToLb(this.weight)},e.prototype.weightLbOz=function(){return Brauhaus.kgToLbOz(this.weight)},e.prototype.ppg=function(){return Brauhaus.yieldToPpg(this["yield"])},e.prototype.plato=function(t){return null==t&&(t=1),259-259/(1+this.gu(t)/1e3)},e.prototype.gu=function(t){return null==t&&(t=1),this.ppg()*this.weightLb()/Brauhaus.litersToGallons(t)},e.prototype.colorRgb=function(){return Brauhaus.srmToRgb(this.color)},e.prototype.colorCss=function(){return Brauhaus.srmToCss(this.color)},e.prototype.colorName=function(){return Brauhaus.srmToName(this.color)},e.prototype.price=function(){var t;return t=this.nameRegex([[/dry|dme/i,8.8],[/liquid|lme/i,6.6],[/.*/i,4.4]]),this.weight*t},e}(Brauhaus.Ingredient),Brauhaus.Spice=function(t){function e(){return e.__super__.constructor.apply(this,arguments)}return __extends(e,t),e.DRY_SPICE=/primary|secondary|dry/i,e.prototype.weight=.025,e.prototype.aa=0,e.prototype.use="boil",e.prototype.time=60,e.prototype.form="pellet",e.prototype.toJSON=function(){var t;return t={name:this.name,weight:this.weight,aa:this.aa,use:this.use,time:this.time,form:this.form}},e.prototype.dry=function(){return Brauhaus.Spice.DRY_SPICE.exec(this.use)||!1},e.prototype.utilizationFactor=function(){return"pellet"===this.form?1.15:1},e.prototype.bitterness=function(t,e,i){var r,a,s;if("tinseth"===t)a=1.65*Math.pow(125e-6,e-1)*((1-Math.pow(Math.E,-.04*this.time))/4.15)*(this.aa/100*this.weight*1e6/i)*this.utilizationFactor();else{if("rager"!==t)throw new Error("Unknown IBU method '"+t+"'!");s=18.11+13.86*tanh((this.time-31.32)/18.27),r=Math.max(0,(e-1.05)/.2),a=100*this.weight*s*this.utilizationFactor()*this.aa/(i*(1+r))}return a},e.prototype.weightLb=function(){return Brauhaus.kgToLb(this.weight)},e.prototype.weightLbOz=function(){return Brauhaus.kgToLbOz(this.weight)},e.prototype.price=function(){var t;return t=this.nameRegex([[/.*/i,17.64]]),this.weight*t},e}(Brauhaus.Ingredient),Brauhaus.Yeast=function(t){function e(){return e.__super__.constructor.apply(this,arguments)}return __extends(e,t),e.prototype.type="ale",e.prototype.form="liquid",e.prototype.attenuation=75,e.prototype.toJSON=function(){var t;return t={name:this.name,type:this.type,form:this.form,attenuation:this.attenuation}},e.prototype.price=function(){return this.nameRegex([[/wyeast|white labs|wlp/i,7],[/.*/i,3.5]])},e}(Brauhaus.Ingredient),Brauhaus.MashStep=function(t){function e(){return e.__super__.constructor.apply(this,arguments)}return __extends(e,t),e.types=["Infusion","Temperature","Decoction"],e.prototype.name="Saccharification",e.prototype.type="Infusion",e.prototype.waterRatio=3,e.prototype.temp=68,e.prototype.endTemp=null,e.prototype.time=60,e.prototype.rampTime=null,e.prototype.toJSON=function(){var t;return t={name:this.name,type:this.type,waterRatio:this.waterRatio,temp:this.temp,endTemp:this.endTemp,time:this.time,rampTime:this.rampTime}},e.prototype.description=function(t,e){var i,r,a,s,o,n;switch(null==t&&(t=!0),r="",t?(i="l",a="l per kg",s=""+this.temp+"C",n=this.waterRatio):(i="qt",a="qt per lb",s=""+this.tempF()+"F",n=this.waterRatioQtPerLb()),null!=e?(t||(e=Brauhaus.kgToLb(e)),o=""+(n*e).toFixed(1)+i):o=""+n.toFixed(1)+a+" of grain",this.type){case"Infusion":r="Infuse "+o+" for "+this.time+" minutes at "+s;break;case"Temperature":r="Stop heating and hold for "+this.time+" minutes at "+s;break;case"Decoction":r="Add "+o+" boiled water to reach "+s+" and hold for "+this.time+" minutes";break;default:r="Unknown mash step type '"+this.type+"'!"}return r},e.prototype.waterRatioQtPerLb=function(){return Brauhaus.litersPerKgToQuartsPerLb(this.waterRatio)},e.prototype.tempF=function(){return Brauhaus.cToF(this.temp)},e.prototype.endTempF=function(){return Brauhaus.cToF(this.endTemp)},e}(Brauhaus.OptionConstructor),Brauhaus.Mash=function(t){function e(t){this.steps=[],e.__super__.constructor.call(this,t)}return __extends(e,t),e.prototype._paramMap={steps:Brauhaus.MashStep},e.prototype.name="",e.prototype.grainTemp=Brauhaus.ROOM_TEMP,e.prototype.spargeTemp=76,e.prototype.ph=null,e.prototype.notes="",e.prototype.steps=null,e.prototype.toJSON=function(){var t;return t={name:this.name,grainTemp:this.grainTemp,spargeTemp:this.spargeTemp,ph:this.ph,notes:this.notes,steps:this.steps}},e.prototype.grainTempF=function(){return Brauhaus.cToF(this.grainTemp)},e.prototype.spargeTempF=function(){return Brauhaus.cToF(this.spargeTemp)},e.prototype.addStep=function(t){return this.steps.push(new Brauhaus.MashStep(t))},e}(Brauhaus.OptionConstructor),Brauhaus.Recipe=function(t){function e(t){this.fermentables=[],this.spices=[],this.yeast=[],e.__super__.constructor.call(this,t)}return __extends(e,t),e.prototype.name="New Recipe",e.prototype.description="Recipe description",e.prototype.author="Anonymous Brewer",e.prototype.boilSize=10,e.prototype.batchSize=20,e.prototype.servingSize=.355,e.prototype.steepEfficiency=50,e.prototype.steepTime=20,e.prototype.mashEfficiency=75,e.prototype.style=null,e.prototype.ibuMethod="tinseth",e.prototype.fermentables=null,e.prototype.spices=null,e.prototype.yeast=null,e.prototype.mash=null,e.prototype.og=0,e.prototype.fg=0,e.prototype.color=0,e.prototype.ibu=0,e.prototype.abv=0,e.prototype.price=0,e.prototype.buToGu=0,e.prototype.bv=0,e.prototype.ogPlato=0,e.prototype.fgPlato=0,e.prototype.abw=0,e.prototype.realExtract=0,e.prototype.calories=0,e.prototype.bottlingTemp=0,e.prototype.bottlingPressure=0,e.prototype.primingCornSugar=0,e.prototype.primingSugar=0,e.prototype.primingHoney=0,e.prototype.primingDme=0,e.prototype.primaryDays=14,e.prototype.primaryTemp=20,e.prototype.secondaryDays=0,e.prototype.secondaryTemp=0,e.prototype.tertiaryDays=0,e.prototype.tertiaryTemp=0,e.prototype.agingDays=14,e.prototype.agingTemp=20,e.prototype.brewDayDuration=null,e.prototype.boilStartTime=null,e.prototype.boilEndTime=null,e.prototype.timelineMap=null,e.prototype._paramMap={fermentables:Brauhaus.Fermentable,spices:Brauhaus.Spice,yeast:Brauhaus.Yeast,mash:Brauhaus.Mash},e.prototype.toJSON=function(){var t;return t={name:this.name,description:this.description,author:this.author,boilSize:this.boilSize,batchSize:this.batchSize,servingSize:this.servingSize,steepEfficiency:this.steepEfficiency,steepTime:this.steepTime,mashEfficiency:this.mashEfficiency,style:this.style,ibuMethod:this.ibuMethod,fermentables:this.fermentables,spices:this.spices,yeast:this.yeast,mash:this.mash,bottlingTemp:this.bottlingTemp,bottlingPressure:this.bottlingPressure,primaryDays:this.primaryDays,primaryTemp:this.primaryTemp,secondaryDays:this.secondaryDays,secondaryTemp:this.secondaryTemp,tertiaryDays:this.tertiaryDays,tertiaryTemp:this.tertiaryTemp,agingDays:this.agingDays,agingTemp:this.agingTemp}},e.prototype.batchSizeGallons=function(){return Brauhaus.litersToGallons(this.batchSize)},e.prototype.boilSizeGallons=function(){return Brauhaus.litersToGallons(this.boilSize)},e.prototype.add=function(t,e){switch(t){case"fermentable":return this.fermentables.push(new Brauhaus.Fermentable(e));case"spice":case"hop":return this.spices.push(new Brauhaus.Spice(e));case"yeast":return this.yeast.push(new Brauhaus.Yeast(e))}},e.prototype.grainWeight=function(){var t,e,i,r,a;for(e=0,a=this.fermentables,i=0,r=a.length;r>i;i++)t=a[i],"grain"===t.type()&&(e+=t.weight);return e},e.prototype.bottleCount=function(){return Math.floor(this.batchSize/this.servingSize)},e.prototype.colorName=function(){return Brauhaus.srmToName(this.color)},e.prototype.scale=function(t,e){var i,r,a,s,o,n,h,u,p,l,c,m,y,f;for(a=1,n=1,y=this.fermentables,p=0,c=y.length;c>p;p++)o=y[p],s=function(){switch(o.addition()){case"steep":return this.steepEfficiency/100;case"mash":return this.mashEfficiency/100;default:return 1}}.call(this),o.late||(a+=o.gu(this.boilSize)*s/1e3),o.weight*=t/this.batchSize,o.late||(n+=o.gu(e)*s/1e3);for(f=this.spices,l=0,m=f.length;m>l;l++)if(h=f[l],h.aa&&h.time)switch(r=h.bitterness(this.ibuMethod,a,this.batchSize),this.ibuMethod){case"tinseth":h.weight=r*t/(1.65*Math.pow(125e-6,n-1)*((1-Math.pow(2.718,-.04*h.time))/4.15)*(h.aa/100)*1e6*h.utilizationFactor());break;case"rager":u=18.11+13.86*tanh((h.time-31.32)/18.27),i=Math.max(0,(n-1.05)/.2),h.weight=r/(100*u*h.utilizationFactor()*h.aa/(t*(1+i)))}else h.weight*=t/this.batchSize;return this.batchSize=t,this.boilSize=e},e.prototype.grade=function(){var t,e,i,r,a,s,o,n,h;for(e=0,""!==(s=this.name.toLowerCase())&&"new recipe"!==s&&"untitled"!==s&&(e+=1),""!==(o=this.description.toLowerCase())&&"recipe description"!==o&&(e+=1),""!==(n=this.author.toLowerCase())&&"anonymous brewer"!==n&&(e+=1),this.style&&(e+=.5),h=[this.fermentables,this.spices,this.yeast],r=0,a=h.length;a>r;r++)i=h[r],i.length&&(e+=1,t=function(t){var e;return""===(e=t.name.toLowerCase())||"new fermentable"===e||"new spice"===e||"new yeast"===e},i.filter(t).length||(e+=.5));return e},e.prototype.calculate=function(){var t,e,i,r,a,s,o,n,h,u,p,l,c,m,y,f,g,b,d,T,B,w,M,_,S;for(this.og=1,this.fg=0,this.ibu=0,this.price=0,i=1,n=0,t=0,this.timelineMap={fermentables:{mash:[],steep:[],boil:[],boilEnd:[]},times:{},drySpice:{},yeast:[]},M=this.fermentables,g=0,T=M.length;T>g;g++)switch(a=M[g],r=function(){switch(a.addition()){case"steep":return this.steepEfficiency/100;case"mash":return this.mashEfficiency/100;default:return 1}}.call(this),n+=a.color*a.weightLb()/this.batchSizeGallons(),o=a.gu(this.batchSize)*r,s=o/1e3,this.og+=s,a.late||(i+=a.gu(this.boilSize)*r/1e3),this.price+=a.price(),a.addition()){case"boil":a.late?this.timelineMap.fermentables.boilEnd.push([a,o]):this.timelineMap.fermentables.boil.push([a,o]);break;case"steep":this.timelineMap.fermentables.steep.push([a,o]);break;case"mash":this.timelineMap.fermentables.mash.push([a,o])}for(this.color=1.4922*Math.pow(n,.6859),_=this.yeast,b=0,B=_.length;B>b;b++)m=_[b],m.attenuation>t&&(t=m.attenuation),this.price+=m.price(),this.timelineMap.yeast.push(m);for(0===t&&(t=75),this.fg=this.og-(this.og-1)*t/100,this.abv=1.05*(this.og-this.fg)/this.fg/.79*100,this.ogPlato=-463.37+668.72*this.og-205.35*this.og*this.og,this.fgPlato=-463.37+668.72*this.fg-205.35*this.fg*this.fg,this.realExtract=.1808*this.ogPlato+.8192*this.fgPlato,this.abw=.79*this.abv/this.fg,this.calories=Math.max(0,(6.9*this.abw+4*(this.realExtract-.1))*this.fg*this.servingSize*10),c=this.bottlingPressure||2.5,p=Brauhaus.cToF(this.bottlingTemp||Brauhaus.ROOM_TEMP),this.primingCornSugar=.075975*(c-3.0378+.050062*p-26555e-8*p*p),this.primingSugar=.90995*this.primingCornSugar,this.primingHoney=1.22496*this.primingCornSugar,this.primingDme=1.33249*this.primingCornSugar,S=this.spices,d=0,w=S.length;w>d;d++)u=S[d],e=0,l=u.time,u.aa&&"boil"===u.use.toLowerCase()&&(this.ibu+=u.bitterness(this.ibuMethod,i,this.batchSize)),this.price+=u.price(),u.dry()?(null==(y=this.timelineMap.drySpice)[l]&&(y[l]=[]),this.timelineMap.drySpice[l].push([u,e])):(null==(f=this.timelineMap.times)[l]&&(f[l]=[]),this.timelineMap.times[l].push([u,e]));return this.buToGu=this.ibu/(this.og-1)/1e3,h=1e3*(.82*(this.fg-1)+.18*(this.og-1)),this.bv=.8*this.ibu/h},e.prototype.timeline=function(t){var e,i,r,a,s,o,n,h,u,p,l,c,m,y,f,g,b,d,T,B,w,M,_,S,v,x,E,z,F,O,D,R,L,P,C,k,I,N,A,G,H,Y,U,q;if(null==t&&(t=!0),R=[],r="water",P=0,n=Brauhaus.ROOM_TEMP,f=0,u=function(e){var i,r,a,s,o,n,h,u,p;for(a=[],u=e||[],n=0,h=u.length;h>n;n++)p=u[n],i=p[0],r=p[1],t?o=""+i.weight.toFixed(1)+"kg":(s=i.weightLbOz(),o=""+parseInt(s.lb)+"lb "+parseInt(s.oz)+"oz"),a.push(""+o+" of "+i.name+" ("+r.toFixed(1)+" GU)");return a},T=function(e){var i,r,a,s,o,n,h,u,p;for(a=[],u=e||[],n=0,h=u.length;h>n;n++)p=u[n],s=p[0],r=p[1],o=t?""+parseInt(1e3*s.weight)+"g":""+(16*s.weightLb()).toFixed(2)+"oz",i="",r&&(i=" ("+r.toFixed(1)+" IBU)"),a.push(""+o+" of "+s.name+i);return a},this.timelineMap.fermentables.mash.length){for(r="wort",g=this.mash,null==g&&(g=new Brauhaus.Mash),m=u(this.timelineMap.fermentables.mash),R.push([P,"Begin "+g.name+" mash. Add "+m.join(", ")+"."]),v=(null!=(U=this.mash)?U.steps:void 0)||[new Brauhaus.MashStep({name:"Saccharification",type:"Infusion",time:60,rampTime:Brauhaus.timeToHeat(this.grainWeight(),68-n),temp:68,waterRatio:2.75})],A=0,H=v.length;H>A;A++)S=v[A],z=S.waterRatio*this.grainWeight()-f,S.temp!==n&&z>0?(x=.4184*(S.temp-n)*this.grainWeight()/z+S.temp,D=Brauhaus.timeToHeat(z,x-n),t?(F=""+z.toFixed(1)+"l",E=""+Math.round(x)+"°C"):(F=""+(4*Brauhaus.litersToGallons(z)).toFixed(1)+"qts",E=""+Math.round(Brauhaus.cToF(x))+"°F"),R.push([P,"Heat "+F+" to "+E+" (about "+Math.round(D)+" minutes)"]),f+=z,P+=D):S.temp!==n&&(D=Brauhaus.timeToHeat(f,S.temp-n),l=t?""+Math.round(S.temp)+"°C":""+Math.round(Brauhaus.cToF(S.temp))+"°F",R.push([P,"Heat the mash to "+l+" (about "+Math.round(D)+" minutes)"]),P+=D),R.push([P,""+S.name+": "+S.description(t,this.grainWeight())+"."]),P+=S.time,n=S.temp-S.time*Brauhaus.MASH_HEAT_LOSS/60;R.push([P,"Remove grains from mash. This is now your wort."]),P+=5}for(this.timelineMap.fermentables.steep.length&&(r="wort",_=function(){var t,e,i,r,a;for(i=this.timelineMap.fermentables.steep,a=[],t=0,e=i.length;e>t;t++)r=i[t],h=r[0],p=r[1],a.push(h.weight);return a}.call(this).reduce(function(t,e){return t+e}),B=Brauhaus.timeToHeat(2.75*_,68-n),n=68,f+=2.75*_,t?(M=""+(2.75*_).toFixed(1)+"l",w="68°C"):(M=""+Brauhaus.litersToGallons(2.75*_).toFixed(1)+"gal",w=""+Brauhaus.cToF(68).toFixed(1)+"°F"),R.push([P,"Heat "+M+" to "+w+" (about "+Math.round(B)+" minutes)"]),P+=B,m=u(this.timelineMap.fermentables.steep),R.push([P,"Add "+m.join(", ")+" and steep for "+this.steepTime+" minutes."]),P+=20),k=Math.min(1,f/this.boilSize),n=n*k+Brauhaus.ROOM_TEMP*(1-k),s=t?""+this.boilSize.toFixed(1)+"l":""+this.boilSizeGallons().toFixed(1)+"gal",e=this.boilSize-f<this.boilSize?"Top up the "+r+" to "+s+" and heat to a rolling boil":"Bring "+s+" to a rolling boil",a=parseInt(Brauhaus.timeToHeat(this.boilSize,100-n)),R.push([P,""+e+" (about "+a+" minutes)."]),P+=a,this.boilStartTime=P,L=function(){var t,e;t=this.timelineMap.times,e=[];for(y in t)__hasProp.call(t,y)&&(C=t[y],e.push(parseInt(y)));return e}.call(this),this.timelineMap.fermentables.boilEnd.length&&__indexOf.call(L,5)<0&&(this.timelineMap.times[5]=[],L.push(5)),b=0,q=L.sort(function(t,e){return e-t}),c=G=0,Y=q.length;Y>G;c=++G)O=q[c],m=T(this.timelineMap.times[O]),0===c&&(m=u(this.timelineMap.fermentables.boil).concat(m),b=O),P+=b-O,b=O,5===O&&this.timelineMap.fermentables.boilEnd.length&&(m=u(this.timelineMap.fermentables.boilEnd).concat(m)),R.push([P,"Add "+m.join(", ")]);return P+=b,this.boilEndTime=P,o=t?""+this.primaryTemp+"°C":""+Brauhaus.cToF(this.primaryTemp)+"°F",R.push([P,"Flame out. Begin chilling to "+o+" and aerate the cooled wort (about 20 minutes)."]),P+=20,N=function(){var t,e,i,r;for(i=this.yeast,r=[],t=0,e=i.length;e>t;t++)I=i[t],r.push(I.name);return r}.call(this),!N.length&&this.primaryDays&&(N=["yeast"]),N.length&&R.push([P,"Pitch "+N.join(", ")+" and seal the fermenter. You should see bubbles in the airlock within 24 hours."]),this.brewDayDuration=P,this.primaryDays||this.secondaryDays||this.tertiaryDays?(P+=1440*this.primaryDays,this.secondaryDays?(R.push([P,"Move to secondary fermenter for "+Brauhaus.displayDuration(1440*this.secondaryDays,2)+"."]),P+=1440*this.secondaryDays):this.tertiaryDays&&(R.push([P,"Move to tertiary fermenter for "+Brauhaus.displayDuration(1440*this.tertiaryDays,2)+"."]),P+=1440*this.tertiaryDays),d="Prime and bottle about "+this.bottleCount()+" bottles.",this.agingDays&&(i=t?""+this.agingTemp+"C":""+Brauhaus.cToF(this.agingTemp)+"F",d+=" Age at "+i+" for "+this.agingDays+" days."),R.push([P,d]),P+=1440*this.agingDays,R.push([P,"Relax, don't worry and have a homebrew!"]),R):(R.push([P,"Drink immediately (about "+this.bottleCount()+" bottles)."]),R)},e}(Brauhaus.OptionConstructor);
+  </script>
   <script>
     const STORAGE_KEY = 'dpcorp_brewlab_local';
     const APPCC_CYCLE = ['Conforme', 'Alerta', 'Crítico'];
@@ -279,7 +388,7 @@
         const abv = calcAbv(b.og, b.fg).toFixed(2);
         return `
           <tr>
-            <td class="mono" style="color:#00F2FE;font-weight:700;">${esc(b.code)}</td>
+            <td class="mono" style="color:#D97B29;font-weight:700;">${esc(b.code)}</td>
             <td><strong>${esc(b.style)}</strong><div style="font-size:0.74rem;color:#8A99AD;">${esc(b.notes || '—')}</div></td>
             <td class="mono">${Number(b.volume).toLocaleString('pt-BR')} L</td>
             <td class="mono">${Number(b.og).toFixed(3)} → ${Number(b.fg).toFixed(3)}</td>
@@ -368,7 +477,7 @@
       a.href = URL.createObjectURL(blob);
       a.download = `look-brewlab-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
-      toast('Backup JSON do BrewLab exportado!');
+      toast('Backup JSON do Look BrewLab 4.0 exportado!');
     });
 
     document.getElementById('inpImportJson').addEventListener('change', e => {
@@ -401,9 +510,102 @@
 
     updateLiveCalc();
     render();
+    try{if(window.blPopulateReadBatch)blPopulateReadBatch();if(window.blRenderReadings)blRenderReadings()}catch(e){}
   </script>
   <script src="/js/dpcorp-local-auth.js"></script>
 <!-- MANUAL_DPCORP -->
-<button id="dpManualBtn" type="button" style="position:fixed;left:12px;bottom:12px;z-index:30;background:#0A1220;color:#00F2FE;border:1px solid #00F2FE;border-radius:999px;padding:10px 14px;font-weight:700;font-size:13px;box-shadow:0 4px 18px rgba(0,0,0,.5);cursor:pointer">Manual</button><div id="dpManualModal" style="position:fixed;inset:0;z-index:40;background:rgba(3,6,13,.9);display:none;align-items:flex-end;justify-content:center"><div style="width:100%;max-width:560px;max-height:82vh;overflow:auto;margin:0 12px 24px;background:#03060D;border:1px solid #00F2FE;border-radius:14px;padding:16px"><h3 style="color:#00F2FE;margin:0 0 8px;font-size:16px">Manual — como usar</h3><p style="font-size:14px;line-height:1.5;color:#D7DEE6">Console de brassagem Look BrewLab 4.0: registro de lotes, OG/FG, ABV estimado, atenuação, APPCC e assinatura SHA-256 por lote. O app funciona sem login; este guia está sempre disponível aqui.</p><h4 style="color:#00F2FE;margin:14px 0 6px;font-size:14px">Primeiros passos</h4><ol style="font-size:14px;line-height:1.5;color:#D7DEE6;padding-left:20px"><li style="margin-bottom:8px">Abra o app: ele já funciona, sem conta e sem internet.</li><li style="margin-bottom:8px">Use as abas e os botões da tela para navegar entre as funções.</li></ol><h4 style="color:#00F2FE;margin:14px 0 6px;font-size:14px">Fluxos principais</h4><ol style="font-size:14px;line-height:1.5;color:#D7DEE6;padding-left:20px"><li style="margin-bottom:8px"><b>Registrar um lote:</b> preencha os dados da brassagem: nome do lote, receita, OG (densidade inicial) e FG (densidade final).</li><li style="margin-bottom:8px"><b>Conferir os cálculos:</b> o app estima o ABV com a fórmula (OG − FG) × 131,25 e calcula a atenuação automaticamente.</li><li style="margin-bottom:8px"><b>APPCC:</b> preencha os pontos de controle do APPCC do lote para manter a rastreabilidade.</li><li style="margin-bottom:8px"><b>Assinar o lote:</b> cada lote recebe uma assinatura SHA-256, que comprova que o registro não foi alterado depois.</li><li style="margin-bottom:8px"><b>Exportar e backup:</b> use a exportação/backup para guardar os lotes e restaurar em outro aparelho.</li></ol><h4 style="color:#00F2FE;margin:14px 0 6px;font-size:14px">Perfil local (opcional)</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">O app funciona <b>sem login</b>. O botão <b>“Perfil local”</b> no canto inferior direito cria uma conta só neste aparelho (hash SHA-256 com salt, sem nuvem). Não existe conta padrão.</p><h4 style="color:#00F2FE;margin:14px 0 6px;font-size:14px">Seus dados e exportação</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">Os lotes ficam só neste aparelho (armazenamento local). Use a exportação/backup para não perder o histórico de brassagem.</p><h4 style="color:#00F2FE;margin:14px 0 6px;font-size:14px">Solução de problemas</h4><ul style="font-size:14px;line-height:1.5;color:#D7DEE6;padding-left:20px"><li style="margin-bottom:8px"><b>ABV estranho?</b> Confira OG e FG: a OG deve ser maior que a FG; valores invertidos geram ABV negativo.</li><li style="margin-bottom:8px"><b>Assinatura não confere?</b> Qualquer edição no lote muda a assinatura — é o comportamento esperado da trilha de auditoria.</li><li style="margin-bottom:8px"><b>Os dados sumiram?</b> Tudo fica no armazenamento interno do app. Limpar os dados do app nas configurações do Android apaga tudo — exporte antes (abaixo).</li><li style="margin-bottom:8px"><b>Um botão não responde?</b> Feche o app e abra novamente. O app não precisa de internet para funcionar.</li><li style="margin-bottom:8px"><b>O app pediu login?</b> Não deve pedir. O login é opcional: use o botão “Perfil local” só se quiser identificar a sessão.</li><li style="margin-bottom:8px"><b>Exportação não baixou?</b> Confira a pasta Downloads do aparelho e permita o armazenamento ao navegador do app, se solicitado.</li></ul><h4 style="color:#00F2FE;margin:14px 0 6px;font-size:14px">Privacidade</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">Sem conta Google, sem rastreamento e sem telemetria. Nenhum dado sai do aparelho, exceto quando <b>você</b> exporta ou partilha manualmente. O manual é acessível sem login.</p><h4 style="color:#00F2FE;margin:14px 0 6px;font-size:14px">Limitação honesta</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">Sem endereço ou localização divulgados, por decisão da Look Beer®. As fontes vêm de CDN (Google Fonts): sem internet, cai para a fonte do sistema. O link “← Portal” não tem destino dentro do app.</p><button type="button" onclick="document.getElementById('dpManualModal').style.display='none'" style="width:100%;margin-top:12px;background:#0A1220;color:#00F2FE;border:1px solid #00F2FE;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:700;cursor:pointer">Fechar</button></div></div><script>(function(){var b=document.getElementById("dpManualBtn"),m=document.getElementById("dpManualModal");if(!b||!m)return;b.addEventListener("click",function(){m.style.display="flex"});m.addEventListener("click",function(e){if(e.target===m)m.style.display="none"})})();</script>
+<button id="dpManualBtn" type="button" style="position:fixed;left:12px;bottom:12px;z-index:30;background:#0A1220;color:#D97B29;border:1px solid #D97B29;border-radius:999px;padding:10px 14px;font-weight:700;font-size:13px;box-shadow:0 4px 18px rgba(0,0,0,.5);cursor:pointer">Manual</button><div id="dpManualModal" style="position:fixed;inset:0;z-index:40;background:rgba(3,6,13,.9);display:none;align-items:flex-end;justify-content:center"><div style="width:100%;max-width:560px;max-height:82vh;overflow:auto;margin:0 12px 24px;background:#140D06;border:1px solid #D97B29;border-radius:14px;padding:16px"><h3 style="color:#D97B29;margin:0 0 8px;font-size:16px">Manual — como usar</h3><p style="font-size:14px;line-height:1.5;color:#D7DEE6">Console de brassagem Look BrewLab 4.0: registro de lotes, OG/FG, ABV estimado, atenuação, APPCC e assinatura SHA-256 por lote. O app funciona sem login; este guia está sempre disponível aqui.</p><h4 style="color:#D97B29;margin:14px 0 6px;font-size:14px">Primeiros passos</h4><ol style="font-size:14px;line-height:1.5;color:#D7DEE6;padding-left:20px"><li style="margin-bottom:8px">Abra o app: ele já funciona, sem conta e sem internet.</li><li style="margin-bottom:8px">Use as abas e os botões da tela para navegar entre as funções.</li></ol><h4 style="color:#D97B29;margin:14px 0 6px;font-size:14px">Fluxos principais</h4><ol style="font-size:14px;line-height:1.5;color:#D7DEE6;padding-left:20px"><li style="margin-bottom:8px"><b>Registrar um lote:</b> preencha os dados da brassagem: nome do lote, receita, OG (densidade inicial) e FG (densidade final).</li><li style="margin-bottom:8px"><b>Calcular o amargor (IBU):</b> na seção “Amargor (IBU)”, informe lúpulo, alfa-ácido, tempo de fervura, OG e volume — o app mostra o IBU por Tinseth e por Rager. Some as adições para o IBU total.</li><li style="margin-bottom:8px"><b>Ver a cor (SRM):</b> na seção “Cor da cerveja”, informe o SRM e veja a amostra da cor, o nome (ex.: âmbar) e o equivalente EBC.</li><li style="margin-bottom:8px"><b>Conferir os cálculos:</b> o app estima o ABV com a fórmula (OG − FG) × 131,25 e calcula a atenuação automaticamente.</li><li style="margin-bottom:8px"><b>APPCC:</b> preencha os pontos de controle do APPCC do lote para manter a rastreabilidade.</li><li style="margin-bottom:8px"><b>Assinar o lote:</b> cada lote recebe uma assinatura SHA-256, que comprova que o registro não foi alterado depois.</li><li style="margin-bottom:8px"><b>Exportar e backup:</b> use a exportação/backup para guardar os lotes e restaurar em outro aparelho.</li></ol><h4 style="color:#D97B29;margin:14px 0 6px;font-size:14px">Perfil local (opcional)</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">O app funciona <b>sem login</b>. O botão <b>“Perfil local”</b> no canto inferior direito cria uma conta só neste aparelho (hash SHA-256 com salt, sem nuvem). Não existe conta padrão.</p><h4 style="color:#D97B29;margin:14px 0 6px;font-size:14px">Seus dados e exportação</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">Os lotes ficam só neste aparelho (armazenamento local). Use a exportação/backup para não perder o histórico de brassagem.</p><h4 style="color:#D97B29;margin:14px 0 6px;font-size:14px">Solução de problemas</h4><ul style="font-size:14px;line-height:1.5;color:#D7DEE6;padding-left:20px"><li style="margin-bottom:8px"><b>ABV estranho?</b> Confira OG e FG: a OG deve ser maior que a FG; valores invertidos geram ABV negativo.</li><li style="margin-bottom:8px"><b>Assinatura não confere?</b> Qualquer edição no lote muda a assinatura — é o comportamento esperado da trilha de auditoria.</li><li style="margin-bottom:8px"><b>Os dados sumiram?</b> Tudo fica no armazenamento interno do app. Limpar os dados do app nas configurações do Android apaga tudo — exporte antes (abaixo).</li><li style="margin-bottom:8px"><b>Um botão não responde?</b> Feche o app e abra novamente. O app não precisa de internet para funcionar.</li><li style="margin-bottom:8px"><b>O app pediu login?</b> Não deve pedir. O login é opcional: use o botão “Perfil local” só se quiser identificar a sessão.</li><li style="margin-bottom:8px"><b>Exportação não baixou?</b> Confira a pasta Downloads do aparelho e permita o armazenamento ao navegador do app, se solicitado.</li></ul><h4 style="color:#D97B29;margin:14px 0 6px;font-size:14px">Privacidade</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">Sem conta Google, sem rastreamento e sem telemetria. Nenhum dado sai do aparelho, exceto quando <b>você</b> exporta ou partilha manualmente. O manual é acessível sem login.</p><h4 style="color:#D97B29;margin:14px 0 6px;font-size:14px">Licenças open-source</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">Este app embute <b>Brauhaus.js 1.1.1</b> © Daniel G. Taylor, licenciado sob <b>MIT</b> (homebrewing/brauhausjs), para os cálculos de IBU (Tinseth/Rager) e cor SRM. O código foi incluído sem modificação no app e funciona 100% offline. Projetos GPL avaliados (Brewtarget e Brew-libre, ambos GPL-3.0) <b>não</b> foram incorporados: a GPL exigiria abrir o código do app inteiro.</p><h4 style="color:#D97B29;margin:14px 0 6px;font-size:14px">Limitação honesta</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">Sem endereço ou localização divulgados, por decisão da Look Beer®. As fontes são as do sistema: o app funciona igual com ou sem internet. O link “← Portal” não tem destino dentro do app.</p><h4 style="color:#D97B29;margin:14px 0 6px;font-size:14px">Configurações</h4><ol style="font-size:14px;line-height:1.5;color:#D7DEE6;padding-left:20px"><li style="margin-bottom:8px"><b>Aparência:</b> toque em <b>⚙ Configurações</b> no topo e escolha <b>Escuro</b> ou <b>Claro</b>. O modo claro é um tema claro de verdade, cobre sobre fundo creme. A escolha fica salva e vale ao reabrir.</li><li style="margin-bottom:8px"><b>Idioma:</b> Português, English ou Español. As telas principais e as Configurações mudam de idioma; a escolha fica salva. Os nomes dos lotes e as notas não são traduzidos.</li><li style="margin-bottom:8px"><b>Verificar atualizações:</b> o app consulta a página do projeto no portal. Se houver versão mais nova, ele avisa; se estiver atualizado, diz isso; sem internet, avisa que não conseguiu verificar e orienta a atualização manual pelo portal ou pelo Drive. Nada é baixado ou instalado sozinho.</li><li style="margin-bottom:8px"><b>Limpar dados locais:</b> apaga lotes, leituras e preferências de brassagem deste aparelho, após confirmação. Exporte antes.</li><li style="margin-bottom:8px"><b>Redefinir preferências:</b> volta tema escuro e português, sem apagar os lotes.</li></ol><h4 style="color:#D97B29;margin:14px 0 6px;font-size:14px">Novidades desta versão</h4><ol style="font-size:14px;line-height:1.5;color:#D7DEE6;padding-left:20px"><li style="margin-bottom:8px"><b>Amargor IBU (Brauhaus.js):</b> nova calculadora de IBU pelas fórmulas de Tinseth e Rager — informe peso do lúpulo, alfa-ácido, tempo de fervura, OG e volume do lote.</li><li style="margin-bottom:8px"><b>Cor SRM:</b> novo estimador de cor da cerveja (escala SRM, com nome e equivalente EBC) com amostra visual da cor.</li><li style="margin-bottom:8px"><b>Calculadoras:</b> priming (açúcar por litro conforme o CO₂ alvo e a temperatura) e correção do densímetro para 20 °C.</li><li style="margin-bottom:8px"><b>Timer de brassagem:</b> defina os minutos e o nome da etapa (mostura, fervura…), inicie e pause. Só corre com o app aberto.</li><li style="margin-bottom:8px"><b>Leituras de fermentação:</b> registre a SG de cada dia por lote e acompanhe a atenuação aparente ao longo da fermentação.</li></ol><h4 style="color:#D97B29;margin:14px 0 6px;font-size:14px">Glossário</h4><ul style="font-size:14px;line-height:1.5;color:#D7DEE6;padding-left:20px"><li style="margin-bottom:8px"><b>OG (Original Gravity):</b> densidade do mosto antes da fermentação (ex.: 1,052). Quanto maior, mais açúcar para o fermento.</li><li style="margin-bottom:8px"><b>FG (Final Gravity):</b> densidade depois da fermentação (ex.: 1,011). A diferença OG − FG vira álcool.</li><li style="margin-bottom:8px"><b>ABV:</b> teor alcoólico (% do volume), estimado por (OG − FG) × 131,25.</li><li style="margin-bottom:8px"><b>Atenuação:</b> % do açúcar consumido pelo fermento: ((OG − FG) / (OG − 1)) × 100.</li><li style="margin-bottom:8px"><b>APPCC:</b> Análise de Perigos e Pontos Críticos de Controle — o plano de segurança do alimento da brassagem.</li><li style="margin-bottom:8px"><b>Priming:</b> açúcar adicionado antes do envase para gerar o gás (CO₂) da cerveja na garrafa.</li><li style="margin-bottom:8px"><b>SHA-256:</b> assinatura digital do lote: qualquer mudança no registro muda a assinatura, provando adulteração.</li><li style="margin-bottom:8px"><b>IBU (International Bitterness Units):</b> unidade de amargor da cerveja. Tinseth e Rager são duas fórmulas clássicas para estimá-lo a partir do lúpulo, do tempo de fervura e da OG.</li><li style="margin-bottom:8px"><b>SRM (Standard Reference Method):</b> escala de cor da cerveja (1 = palha clara, 40 = quase preta). EBC é a escala europeia equivalente (EBC ≈ SRM × 1,97).</li><li style="margin-bottom:8px"><b>Densímetro / hidrômetro:</b> instrumento que mede a densidade (SG) do mosto/cerveja; a leitura muda com a temperatura, por isso existe a correção para 20 °C.</li></ul><button type="button" onclick="document.getElementById('dpManualModal').style.display='none'" style="width:100%;margin-top:12px;background:#0A1220;color:#D97B29;border:1px solid #D97B29;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:700;cursor:pointer">Fechar</button></div></div><script>(function(){var b=document.getElementById("dpManualBtn"),m=document.getElementById("dpManualModal");if(!b||!m)return;b.addEventListener("click",function(){m.style.display="flex"});m.addEventListener("click",function(e){if(e.target===m)m.style.display="none"})})();</script>
+
+<div class="dp-set-overlay" id="dpSettingsModal"><div class="dp-set-card">
+<h2 data-i18n="settings">⚙ Configurações</h2>
+<p class="muted" data-i18n="settingsSub">Ajustes deste app, salvos só neste aparelho.</p>
+<h3 data-i18n="theme">Aparência</h3>
+<div class="dp-set-seg"><button type="button" id="dpThemeDark" data-i18n="themeDark">🌙 Escuro</button><button type="button" id="dpThemeLight" data-i18n="themeLight">☀️ Claro</button></div>
+<h3 data-i18n="language">Idioma</h3>
+<select id="dpLangSel"><option value="pt">Português (Brasil)</option><option value="en">English</option><option value="es">Español</option></select>
+<h3 data-i18n="updates">Atualizações</h3>
+<button class="dp-set-btn2" type="button" id="dpCheckUpd" data-i18n="checkUpd">Verificar atualizações</button>
+<p class="dp-set-status" id="dpUpdStatus"></p>
+<h3 data-i18n="data">Dados locais</h3>
+<button class="dp-set-danger" type="button" id="dpClearData" data-i18n="clearData">Limpar dados locais</button>
+<h3 data-i18n="about">Sobre</h3>
+<p id="dpAboutLine" class="muted"></p><p class="muted" style="font-size:11px">Licenças open-source: Brauhaus.js 1.1.1 © Daniel G. Taylor (MIT) — homebrewing/brauhausjs — IBU (Tinseth/Rager) e cor SRM, embutido e offline.</p>
+<h3 data-i18n="prefs">Preferências</h3>
+<button class="dp-set-btn2" type="button" id="dpResetPrefs" data-i18n="resetPrefs">Redefinir preferências</button>
+<button class="dp-set-btn" type="button" onclick="document.getElementById('dpSettingsModal').style.display='none'" data-i18n="close">Fechar</button>
+</div></div>
+
+<script>
+(function(){
+var DP_PREFS_KEY='bl_prefs';var DP_APP_VERSION='1.1.3';var DP_APP_PKG='br.com.lookbeer.brewlab40';var DP_UPD_URL='https://danilobeer.github.io/projetos/look-brewlab';
+var DP_DATA_KEYS=["dpcorp_brewlab_local", "bl_readings", "bl_timer"];
+var DP_I18N={"pt": {"settings": "⚙ Configurações", "settingsSub": "Ajustes deste app, salvos só neste aparelho.", "theme": "Aparência", "themeDark": "🌙 Escuro", "themeLight": "☀️ Claro", "language": "Idioma", "updates": "Atualizações", "checkUpd": "Verificar atualizações", "checking": "Verificando… (consultando a página do projeto no portal)", "updateAvailable": "Nova versão disponível no portal: {v}. Versão instalada: {cur}. Atualize manualmente pelo portal ou pelo Drive.", "updateOk": "Você está com a versão mais recente publicada no portal ({cur}).", "updateUnknown": "A página do projeto abriu, mas não foi possível confirmar a versão publicada. Versão instalada: {cur}. Se houver novidade, atualize manualmente pelo portal ou pelo Drive.", "updateOffline": "Não foi possível verificar agora (sem conexão ou página indisponível). Versão instalada: {cur}. Atualize manualmente pelo portal ou pelo Drive quando houver internet.", "data": "Dados locais", "clearData": "Limpar dados locais", "clearConfirm": "Apagar todos os dados deste app neste aparelho? Faça backup (Exportar JSON) antes, se precisar. Esta ação não pode ser desfeita.", "dataCleared": "Dados locais apagados.", "about": "Sobre", "aboutLine": "Versão instalada: {v} · Pacote: {pkg} · Offline-first · Sem Firebase · Sem login obrigatório", "prefs": "Preferências", "resetPrefs": "Redefinir preferências", "prefsReset": "Preferências redefinidas (tema escuro, português).", "blTitle": "Look BrewLab 4.0 — Console de Brassagem & APPCC", "blKpiBatches": "LOTES REGISTRADOS", "blKpiVolume": "VOLUME TOTAL (LITROS)", "blKpiAbv": "ABV MÉDIO DA PRODUÇÃO", "blKpiAppcc": "CONFORMIDADE APPCC", "blNewBatch": "Registrar Novo Lote de Brassagem", "blSaveBatch": "+ Salvar Lote & Gerar Hash SHA-256", "blExport": "Exportação, Backup & Rastreabilidade", "blExpCsv": "⬇ Exportar CSV", "blExpJson": "⬇ Backup JSON", "blResetDemo": "↺ Restaurar Lotes Demo", "blBatches": "Lotes de Brassagem & Assinatura SHA-256", "blCalcs": "Calculadoras de brassagem", "blTimer": "Timer de brassagem", "blStart": "▶ Iniciar", "blPause": "⏸ Pausar", "blReset": "↺ Zerar", "blReadings": "Leituras de fermentação por lote", "blAddReading": "+ Registrar leitura", "blCode": "Código do Lote", "blStyle": "Estilo / Receita", "blVolume": "Volume (L)", "blOg": "OG (Densidade Inicial)", "blFg": "FG (Densidade Final)", "blFermTemp": "Temp. Fermentação (°C)", "blAppcc": "Status APPCC", "blNotes": "Observações Técnicas / Lúpulos / Fermento", "blPrimCo2": "Açúcar priming — CO₂ alvo (vol)", "blPrimTemp": "Temperatura da cerveja (°C)", "blHydroSg": "Densímetro lido (SG)", "blHydroTemp": "Temp. da amostra (°C)", "blMinutes": "Minutos", "blStepLabel": "Rótulo da etapa", "blBatch": "Lote", "blDate": "Data", "blSgRead": "SG lida", "blIbu": "Amargor (IBU) — Tinseth / Rager", "blIbuW": "Lúpulo (g)", "blIbuAa": "Alfa-ácido (%)", "blIbuTime": "Fervura (min)", "blIbuOg": "OG da fervura", "blIbuVol": "Volume do lote (L)", "blSrm": "Cor da cerveja (SRM)", "blSrmVal": "SRM (1–40)", "close": "Fechar"}, "en": {"settings": "⚙ Settings", "settingsSub": "Settings for this app, saved only on this device.", "theme": "Appearance", "themeDark": "🌙 Dark", "themeLight": "☀️ Light", "language": "Language", "updates": "Updates", "checkUpd": "Check for updates", "checking": "Checking… (querying the project page on the portal)", "updateAvailable": "A newer version is available on the portal: {v}. Installed version: {cur}. Update manually via the portal or Drive.", "updateOk": "You are on the latest version published on the portal ({cur}).", "updateUnknown": "The project page opened, but the published version could not be confirmed. Installed version: {cur}. If there is an update, install it manually via the portal or Drive.", "updateOffline": "Could not check right now (offline or page unavailable). Installed version: {cur}. Update manually via the portal or Drive when you are online.", "data": "Local data", "clearData": "Clear local data", "clearConfirm": "Delete all data of this app on this device? Back up (Export JSON) first if needed. This cannot be undone.", "dataCleared": "Local data cleared.", "about": "About", "aboutLine": "Installed version: {v} · Package: {pkg} · Offline-first · No Firebase · No mandatory login", "prefs": "Preferences", "resetPrefs": "Reset preferences", "prefsReset": "Preferences reset (dark theme, Portuguese).", "blTitle": "Look BrewLab 4.0 — Brewing Console & HACCP", "blKpiBatches": "REGISTERED BATCHES", "blKpiVolume": "TOTAL VOLUME (LITERS)", "blKpiAbv": "AVERAGE ABV", "blKpiAppcc": "HACCP COMPLIANCE", "blNewBatch": "Register New Brew Batch", "blSaveBatch": "+ Save Batch & Generate SHA-256 Hash", "blExport": "Export, Backup & Traceability", "blExpCsv": "⬇ Export CSV", "blExpJson": "⬇ Backup JSON", "blResetDemo": "↺ Restore Demo Batches", "blBatches": "Brew Batches & SHA-256 Signature", "blCalcs": "Brewing calculators", "blTimer": "Brewing timer", "blStart": "▶ Start", "blPause": "⏸ Pause", "blReset": "↺ Reset", "blReadings": "Fermentation readings per batch", "blAddReading": "+ Record reading", "blCode": "Batch Code", "blStyle": "Style / Recipe", "blVolume": "Volume (L)", "blOg": "OG (Original Gravity)", "blFg": "FG (Final Gravity)", "blFermTemp": "Fermentation Temp. (°C)", "blAppcc": "HACCP Status", "blNotes": "Technical Notes / Hops / Yeast", "blPrimCo2": "Priming sugar — target CO₂ (vol)", "blPrimTemp": "Beer temperature (°C)", "blHydroSg": "Hydrometer reading (SG)", "blHydroTemp": "Sample temp. (°C)", "blMinutes": "Minutes", "blStepLabel": "Step label", "blBatch": "Batch", "blDate": "Date", "blSgRead": "SG reading", "blIbu": "Bitterness (IBU) — Tinseth / Rager", "blIbuW": "Hops (g)", "blIbuAa": "Alpha acid (%)", "blIbuTime": "Boil (min)", "blIbuOg": "Boil OG", "blIbuVol": "Batch volume (L)", "blSrm": "Beer color (SRM)", "blSrmVal": "SRM (1–40)", "close": "Close"}, "es": {"settings": "⚙ Ajustes", "settingsSub": "Ajustes de esta app, guardados solo en este dispositivo.", "theme": "Apariencia", "themeDark": "🌙 Oscuro", "themeLight": "☀️ Claro", "language": "Idioma", "updates": "Actualizaciones", "checkUpd": "Buscar actualizaciones", "checking": "Comprobando… (consultando la página del proyecto en el portal)", "updateAvailable": "Hay una versión nueva en el portal: {v}. Versión instalada: {cur}. Actualiza manualmente desde el portal o Drive.", "updateOk": "Tienes la versión más reciente publicada en el portal ({cur}).", "updateUnknown": "La página del proyecto se abrió, pero no se pudo confirmar la versión publicada. Versión instalada: {cur}. Si hay una novedad, actualiza manualmente desde el portal o Drive.", "updateOffline": "No se pudo verificar ahora (sin conexión o página no disponible). Versión instalada: {cur}. Actualiza manualmente desde el portal o Drive cuando tengas internet.", "data": "Datos locales", "clearData": "Borrar datos locales", "clearConfirm": "¿Borrar todos los datos de esta app en este dispositivo? Haz una copia (Exportar JSON) antes si la necesitas. Esta acción no se puede deshacer.", "dataCleared": "Datos locales borrados.", "about": "Acerca de", "aboutLine": "Versión instalada: {v} · Paquete: {pkg} · Offline-first · Sin Firebase · Sin inicio de sesión obligatorio", "prefs": "Preferencias", "resetPrefs": "Restablecer preferencias", "prefsReset": "Preferencias restablecidas (tema oscuro, portugués).", "blTitle": "Look BrewLab 4.0 — Consola de Elaboración y APPCC", "blKpiBatches": "LOTES REGISTRADOS", "blKpiVolume": "VOLUMEN TOTAL (LITROS)", "blKpiAbv": "ABV PROMEDIO", "blKpiAppcc": "CONFORMIDAD APPCC", "blNewBatch": "Registrar Nuevo Lote de Elaboración", "blSaveBatch": "+ Guardar Lote y Generar Hash SHA-256", "blExport": "Exportación, Copia y Trazabilidad", "blExpCsv": "⬇ Exportar CSV", "blExpJson": "⬇ Copia JSON", "blResetDemo": "↺ Restaurar Lotes Demo", "blBatches": "Lotes de Elaboración y Firma SHA-256", "blCalcs": "Calculadoras de elaboración", "blTimer": "Temporizador de elaboración", "blStart": "▶ Iniciar", "blPause": "⏸ Pausar", "blReset": "↺ Reiniciar", "blReadings": "Lecturas de fermentación por lote", "blAddReading": "+ Registrar lectura", "blCode": "Código del Lote", "blStyle": "Estilo / Receta", "blVolume": "Volumen (L)", "blOg": "OG (Densidad Inicial)", "blFg": "FG (Densidad Final)", "blFermTemp": "Temp. Fermentación (°C)", "blAppcc": "Estado APPCC", "blNotes": "Notas Técnicas / Lúpulos / Levadura", "blPrimCo2": "Azúcar de priming — CO₂ objetivo (vol)", "blPrimTemp": "Temperatura de la cerveja (°C)", "blHydroSg": "Densímetro leído (SG)", "blHydroTemp": "Temp. de la muestra (°C)", "blMinutes": "Minutos", "blStepLabel": "Etiqueta de la etapa", "blBatch": "Lote", "blDate": "Fecha", "blSgRead": "SG leída", "blIbu": "Amargor (IBU) — Tinseth / Rager", "blIbuW": "Lúpulo (g)", "blIbuAa": "Ácido alfa (%)", "blIbuTime": "Hervor (min)", "blIbuOg": "OG del hervor", "blIbuVol": "Volumen del lote (L)", "blSrm": "Color de la cerveza (SRM)", "blSrmVal": "SRM (1–40)", "close": "Cerrar"}};
+function dpPrefs(){try{var p=JSON.parse(localStorage.getItem(DP_PREFS_KEY)||'null');if(p&&p.theme&&p.lang)return p}catch(e){}return{theme:'dark',lang:'pt'}}
+function dpSavePrefs(p){try{localStorage.setItem(DP_PREFS_KEY,JSON.stringify(p))}catch(e){}}
+var dpCur=dpPrefs();
+function dpT(k){var l=dpCur.lang||'pt';return (DP_I18N[l]&&DP_I18N[l][k])||DP_I18N.pt[k]||k}
+window.dpT=dpT;
+function dpToast(m){try{if(window.toast)toast(m);else if(window.notify)notify(m);else alert(m)}catch(e){alert(m)}}
+function dpApplyTheme(){document.body.classList.toggle('dp-light',dpCur.theme==='light');var d=document.getElementById('dpThemeDark'),l=document.getElementById('dpThemeLight');if(d)d.classList.toggle('sel',dpCur.theme!=='light');if(l)l.classList.toggle('sel',dpCur.theme==='light')}
+function dpApplyI18n(){
+document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(k==='settings'&&el.id==='dpSettingsNavBtn'){el.textContent=dpT(k);return}el.textContent=dpT(k)});
+document.querySelectorAll('[data-i18n-ph]').forEach(function(el){el.setAttribute('placeholder',dpT(el.getAttribute('data-i18n-ph')))});
+
+try{render();blPopulateReadBatch();blRenderReadings()}catch(e){}
+}
+function dpOpenSettings(){dpApplyI18n();var m=document.getElementById('dpSettingsModal');if(m)m.style.display='flex';var a=document.getElementById('dpAboutLine');if(a)a.textContent=dpT('aboutLine').replace('{v}',DP_APP_VERSION).replace('{pkg}',DP_APP_PKG);var s=document.getElementById('dpLangSel');if(s)s.value=dpCur.lang||'pt'}
+window.dpOpenSettings=dpOpenSettings;
+function dpVerCmp(a,b){var pa=a.split('.').map(Number),pb=b.split('.').map(Number);for(var i=0;i<3;i++){if((pa[i]||0)>(pb[i]||0))return 1;if((pa[i]||0)<(pb[i]||0))return -1}return 0}
+function dpCheckUpdate(){
+var st=document.getElementById('dpUpdStatus');if(!st)return;
+st.textContent=dpT('checking');
+var done=false;
+var to=setTimeout(function(){if(!done){done=true;st.textContent=dpT('updateOffline').replace('{cur}',DP_APP_VERSION)}},9000);
+try{
+fetch(DP_UPD_URL).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.text()}).then(function(html){
+if(done)return;done=true;clearTimeout(to);
+var found=(html.match(/\d+\.\d+\.\d+/g)||[]);var best=null;
+found.forEach(function(v){if(dpVerCmp(v,DP_APP_VERSION)>0&&(!best||dpVerCmp(v,best)>0))best=v});
+if(best){st.textContent=dpT('updateAvailable').replace('{v}',best).replace('{cur}',DP_APP_VERSION)}
+else if(found.length){st.textContent=dpT('updateOk').replace('{cur}',DP_APP_VERSION)}
+else{st.textContent=dpT('updateUnknown').replace('{cur}',DP_APP_VERSION)}
+}).catch(function(){if(done)return;done=true;clearTimeout(to);st.textContent=dpT('updateOffline').replace('{cur}',DP_APP_VERSION)});
+}catch(e){if(!done){done=true;clearTimeout(to);st.textContent=dpT('updateOffline').replace('{cur}',DP_APP_VERSION)}}
+}
+function dpInitSettings(){
+var d=document.getElementById('dpThemeDark');if(d)d.onclick=function(){dpCur.theme='dark';dpSavePrefs(dpCur);dpApplyTheme()};
+var l=document.getElementById('dpThemeLight');if(l)l.onclick=function(){dpCur.theme='light';dpSavePrefs(dpCur);dpApplyTheme()};
+var s=document.getElementById('dpLangSel');if(s)s.onchange=function(){dpCur.lang=s.value;dpSavePrefs(dpCur);dpApplyI18n()};
+var u=document.getElementById('dpCheckUpd');if(u)u.onclick=dpCheckUpdate;
+var cd=document.getElementById('dpClearData');if(cd)cd.onclick=function(){if(!confirm(dpT('clearConfirm')))return;DP_DATA_KEYS.forEach(function(k){localStorage.removeItem(k)});batches=JSON.parse(JSON.stringify(DEMO_BATCHES));saveBatches();render();blPopulateReadBatch();blRenderReadings();;dpToast(dpT('dataCleared'))};
+var rp=document.getElementById('dpResetPrefs');if(rp)rp.onclick=function(){localStorage.removeItem(DP_PREFS_KEY);dpCur={theme:'dark',lang:'pt'};dpApplyTheme();dpApplyI18n();dpToast(dpT('prefsReset'))};
+var m=document.getElementById('dpSettingsModal');if(m)m.addEventListener('click',function(e){if(e.target===m)m.style.display='none'});
+var sb=document.getElementById('dpSettingsTopBtn');if(sb)sb.onclick=function(){dpOpenSettings()};
+}
+dpApplyTheme();dpApplyI18n();dpInitSettings();
+})();
+</script>
+
+<script>
+function blCalcPriming(){var co2=parseFloat(document.getElementById('blCo2').value)||2.4;var t=parseFloat(document.getElementById('blPrimTemp').value)||20;var residual=3.0378-0.050062*t+0.00026555*t*t;var g=Math.max(0,(co2-residual)*2.0);document.getElementById('blPrimOut').textContent='Açúcar priming (sacarose): '+g.toFixed(1)+' g/L  ·  CO₂ residual a '+t+' °C: '+residual.toFixed(2)+' vol';}
+function blCalcIbu(){var o=document.getElementById('blIbuOut');if(!o||!window.Brauhaus)return;var w=parseFloat(document.getElementById('blIbuW').value)||0,aa=parseFloat(document.getElementById('blIbuAa').value)||0,tm=parseFloat(document.getElementById('blIbuTime').value)||0,og=parseFloat(document.getElementById('blIbuOg').value)||1.05,vol=parseFloat(document.getElementById('blIbuVol').value)||20;try{var s=new Brauhaus.Spice({name:'lupulo',weight:w/1000,aa:aa,use:'boil',time:tm,form:'pellet'});var ti=s.bitterness('tinseth',og,vol),ra=s.bitterness('rager',og,vol);o.textContent='Tinseth: '+ti.toFixed(1)+' IBU · Rager: '+ra.toFixed(1)+' IBU'}catch(e){o.textContent='—'}}
+function blCalcSrm(){var o=document.getElementById('blSrmOut'),sw=document.getElementById('blSrmSw');if(!o||!window.Brauhaus)return;var v=parseFloat(document.getElementById('blSrmIn').value)||10;if(v<1)v=1;if(v>40)v=40;try{o.textContent=Brauhaus.srmToName(v)+' · '+v.toFixed(1)+' SRM · '+Brauhaus.srmToEbc(v).toFixed(1)+' EBC';if(sw)sw.style.background=Brauhaus.srmToCss(v)}catch(e){o.textContent='—'}}
+
+function blCorr(t){return 1.00130346-0.000134722124*t+0.00000204052596*t*t-0.00000000232820948*t*t*t}
+function blCalcHydro(){var sg=parseFloat(document.getElementById('blHydroSg').value)||1.012;var t=parseFloat(document.getElementById('blHydroTemp').value)||20;var corr=sg*blCorr(t)/blCorr(20);document.getElementById('blHydroOut').textContent='SG corrigida para 20 °C: '+corr.toFixed(3)+'  (lida '+sg.toFixed(3)+' a '+t+' °C)';}
+var blTimerInt=null,blTimerLeft=3600,blTimerRun=false;
+function blTimerShow(){var m=Math.floor(blTimerLeft/60),s=blTimerLeft%60;document.getElementById('blTimerOut').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+function blTimerStart(){var mins=parseInt(document.getElementById('blTimerMin').value)||60;if(!blTimerRun&&blTimerLeft<=0)blTimerLeft=mins*60;if(!blTimerRun&&blTimerLeft===3600)blTimerLeft=mins*60;blTimerRun=true;if(blTimerInt)clearInterval(blTimerInt);blTimerInt=setInterval(function(){if(blTimerLeft>0){blTimerLeft--;blTimerShow()}else{clearInterval(blTimerInt);blTimerRun=false;toast('Timer concluído: '+(document.getElementById('blTimerLbl').value||'etapa'));if(window.AndroidBridge&&AndroidBridge.vibrate)AndroidBridge.vibrate(300)}},1000);toast('Timer iniciado: '+(document.getElementById('blTimerLbl').value||'etapa'))}
+function blTimerPause(){blTimerRun=false;if(blTimerInt)clearInterval(blTimerInt);toast('Timer pausado em '+document.getElementById('blTimerOut').textContent)}
+function blTimerReset(){blTimerRun=false;if(blTimerInt)clearInterval(blTimerInt);blTimerLeft=(parseInt(document.getElementById('blTimerMin').value)||60)*60;blTimerShow()}
+function blPopulateReadBatch(){var sel=document.getElementById('blReadBatch');if(!sel||typeof batches==='undefined')return;var cur=sel.value;sel.innerHTML=batches.map(function(b){return '<option value="'+b.id+'">'+b.code+' — '+b.style+'</option>'}).join('');if(cur)sel.value=cur}
+function blRenderReadings(){var sel=document.getElementById('blReadBatch');var list=document.getElementById('blReadList');if(!sel||!list||typeof batches==='undefined')return;blPopulateReadBatch();var b=null;batches.forEach(function(x){if(x.id===sel.value)b=x});if(!b){list.innerHTML='<p class="mono" style="color:#8A99AD;font-size:0.8rem;">Selecione um lote.</p>';return}var rd=b.readings||[];if(!rd.length){list.innerHTML='<p class="mono" style="color:#8A99AD;font-size:0.8rem;">Nenhuma leitura registrada para '+b.code+'.</p>';return}list.innerHTML=rd.map(function(r,i){var att=b.og?Math.max(0,((b.og-r.sg)/(b.og-1))*100):0;return '<div class="mono" style="font-size:0.82rem;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);">'+r.date+' · SG '+Number(r.sg).toFixed(3)+' · atenuação aparente '+att.toFixed(1)+'% <button type="button" class="btn-crit" style="padding:3px 8px;font-size:0.72rem;margin-left:8px;" onclick="blDelReading('+i+')">Excluir</button></div>'}).join('')}
+function blAddReading(){var sel=document.getElementById('blReadBatch');var b=null;batches.forEach(function(x){if(x.id===sel.value)b=x});if(!b)return;var sg=parseFloat(document.getElementById('blReadSg').value);if(!sg){toast('Informe a SG lida');return}if(!b.readings)b.readings=[];b.readings.push({date:document.getElementById('blReadDate').value||new Date().toISOString().slice(0,10),sg:sg});saveBatches();blRenderReadings();toast('Leitura registrada em '+b.code)}
+function blDelReading(i){var sel=document.getElementById('blReadBatch');var b=null;batches.forEach(function(x){if(x.id===sel.value)b=x});if(!b||!b.readings)return;b.readings.splice(i,1);saveBatches();blRenderReadings()}
+document.getElementById('blReadBatch').addEventListener('change',blRenderReadings);
+document.getElementById('blReadDate').value=new Date().toISOString().slice(0,10);
+blCalcPriming();blCalcHydro();blCalcIbu();blCalcSrm();blTimerShow();blPopulateReadBatch();blRenderReadings();
+</script>
+<footer style="max-width:1260px;margin:24px auto 0;padding:16px 24px;text-align:center;font-size:12px;color:#8A99AD;border-top:1px solid rgba(255,255,255,0.08)">Look Beer® · Look BrewLab 4.0 v1.1.3 · DPCorp · Offline-first · Sem Firebase · Sem login</footer>
 </body>
 </html>

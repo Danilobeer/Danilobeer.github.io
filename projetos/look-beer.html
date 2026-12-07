@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Look Beer® — Ecossistema DP Corp</title>
-  <meta name="description" content="&quot;Beba com os olhos&quot; — marca independente de cultura cervejeira artesanal, estética autoral e vínculo social ao Projeto Olhar Atento." />
+  <title>Look Beer® (v1.0.3) — Ecossistema DP Corp</title>
+  <meta name="description" content="“Beba com os olhos” — catálogo da Look Beer® com identidade dourada: as cervejas da casa, notas de degustação por dimensão, lista Quero provar e o gráfico de radar do paladar (Chart.js), além das a…" />
   <meta name="theme-color" content="#03060d" />
   <link rel="canonical" href="https://danilobeer.github.io/projetos/look-beer" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -12,7 +12,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="DPCorp · Grupo DP" />
   <meta property="og:title" content="Look Beer® — DPCorp" />
-  <meta property="og:description" content="&quot;Beba com os olhos&quot; — marca independente de cultura cervejeira artesanal, estética autoral e vínculo social ao Projeto Olhar Atento." />
+  <meta property="og:description" content="“Beba com os olhos” — catálogo da Look Beer® com identidade dourada: as cervejas da casa, notas de degustação por dimensão, lista Quero provar e o gráfico de radar do paladar (Chart.js), além das a…" />
   <meta property="og:url" content="https://danilobeer.github.io/projetos/look-beer" />
   <meta property="og:image" content="https://danilobeer.github.io/assets/look-beer.webp" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -264,6 +264,15 @@
     .label-card-body h3 { font-size: 1.04rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
     .label-card-body p { font-size: 0.88rem; color: var(--text-secondary); }
     @media (max-width: 768px) { .seal-card { grid-template-columns: 1fr; } }
+      /* Manual completo — passos numerados (padrão do portal: #03060D / #00F2FE) */
+    .manual-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .manual-step { background: linear-gradient(180deg, rgba(0,242,254,0.06) 0%, rgba(12,18,32,0.98) 100%); border: 1px solid rgba(0,242,254,0.22); border-radius: 16px; padding: 22px 24px; }
+    .manual-step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .manual-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 8px; background: rgba(0,242,254,0.14); border: 1px solid rgba(0,242,254,0.36); color: #00F2FE; flex-shrink: 0; }
+    .manual-step h3 { font-size: 1rem; }
+    .manual-step p { font-size: 0.9rem; color: var(--text-secondary, #94a3b8); }
+    .manual-step ul { margin-top: 8px; padding-left: 18px; color: var(--text-secondary, #94a3b8); font-size: 0.87rem; display: grid; gap: 4px; }
+    @media (max-width: 720px) { .manual-steps { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -304,7 +313,7 @@
         <summary>Segurança &amp; Rede (4)</summary>
         <div class="mob-sub">
           <a href="/projetos/dpcorp-command-center">DPCorp Command Center</a>
-          <a href="/projetos/aegis-core">AEGIS CORE &amp; AdSilence</a>
+          <a href="/projetos/aegis-core">DP Escudo &amp; DP Silêncio</a>
           <a href="/projetos/dpnetcontrol">DPNetControl</a>
           <a href="/projetos/dpsysdoctor">DPSysDoctor</a>
         </div>
@@ -314,9 +323,9 @@
         <div class="mob-sub">
           <a href="/projetos/dp-files">DP Files</a>
           <a href="/projetos/dpradar">DPRadar</a>
-          <a href="/projetos/auracast-tv">AuraCast TV</a>
+          <a href="/projetos/auracast-tv">DP CastTV</a>
           <a href="/projetos/dpmultitela">DPMultiTela</a>
-          <a href="/projetos/dpsmarthome">DPSmartHome</a>
+          <a href="/projetos/dpsmarthome">DPCorp Casa Inteligente</a>
         </div>
       </details>
       <details class="mob-acc">
@@ -324,7 +333,7 @@
         <div class="mob-sub">
           <a href="/projetos/dp-creator">DP Creator Hub</a>
           <a href="/projetos/dpstudioia">DPStudioIA</a>
-          <a href="/projetos/toklive">TokLiveAssistantApp</a>
+          <a href="/projetos/toklive">DP Live Assistant</a>
         </div>
       </details>
       <details class="mob-acc">
@@ -362,9 +371,10 @@
         </div>
         <div class="proj-pills">
           <span class="pill" style="color:#34d399;border-color:rgba(16,185,129,0.38);">● Marca Ativa</span>
+          <span class="pill" style="color:#00f2fe;border-color:color-mix(in srgb, #00f2fe 45%, transparent);">v1.0.3</span>
           <span class="pill" style="color:#d4af37;border-color:color-mix(in srgb, #d4af37 45%, transparent);">Ecossistema DPCorp</span>
         </div>
-        <p class="proj-lead">&quot;Beba com os olhos&quot; — marca independente de cultura cervejeira artesanal, estética autoral e vínculo social ao Projeto Olhar Atento.</p>
+        <p class="proj-lead">“Beba com os olhos” — catálogo da Look Beer® com identidade dourada: as cervejas da casa, notas de degustação por dimensão, lista Quero provar e o gráfico de radar do paladar (Chart.js), além das ações do Projeto Olhar Atento. Sem endereço e sem valores de repasse divulgados; totalmente separada da RBCTC.</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px;">
           <a href="/#ecossistema" class="btn btn-outline" data-i18n="proj.back">← Todos os <span class="dp-public-count">30</span> Projetos</a>
           <a href="/engenharia" class="btn btn-outline" data-i18n="proj.eng">Padrão de Engenharia</a>
@@ -525,22 +535,127 @@
     <section class="sec" id="manual">
       <span class="tag" data-i18n="proj.sec.man.tag">// Documentação</span>
       <h2 data-i18n="proj.sec.man.h2">Manual de Uso &amp; Guia Operacional</h2>
-      <div class="manual-grid">
-        <div class="card">
-          <h3 data-i18n="proj.man.req">Requisitos de Sistema</h3>
-          <p>Acesso institucional via navegador moderno (público adulto — +18).</p>
+      <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">Catálogo da Look Beer®: as cervejas da casa, notas de degustação e as ações do Projeto Olhar Atento. O app funciona sem login; este guia está sempre disponível aqui.</p>
+            <div class="manual-steps">
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 01</span>
+            <h3>Primeiros passos</h3>
+          </div>
+          <ul>
+            <li>Abra o app: ele já funciona, sem conta e sem internet.</li>
+            <li>Use as abas no topo para navegar entre as funções.</li>
+            <li>Leia a aba Sobre para conhecer as limitações honestas do app.</li>
+            <li>Abra ⚙ Configurações (último botão da barra de abas) para ajustar aparência, idioma e atualizações.</li>
+          </ul>
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.setup">Ativação &amp; Configuração Inicial</h3>
-          <p>Explore a identidade visual &quot;Beba com os olhos&quot;, o símbolo L♾K e as diretrizes da marca e do Projeto Olhar Atento.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 02</span>
+            <h3>Fluxos principais</h3>
+          </div>
+          <ul>
+            <li>Ver o catálogo: na aba Catálogo, navegue pelas 8 cervejas-semente (First Look, Look Deeper, Golden Look, New Look, Secret Look, L.IVRE Brisa, Aurora e Sombra). Use a busca para filtrar por nome, estilo ou nota.</li>
+            <li>Quero provar: no card de uma cerveja, toque em ＋ Quero provar para guardar na sua lista. A aba Quero provar reúne tudo o que você quer experimentar depois.</li>
+            <li>Registrar degustação: na aba Degustação, escolha a cerveja, dê notas de 0 a 5 para aparência, aroma, sabor e impressão geral, marque o perfil de sabor (Cítrico, Floral, Frutado, Maltado, Torrado, Especiado, Herbal, Amargo) e escreva seus comentários.</li>
+            <li>Meu paladar: no fim da aba Degustação, o card “Meu paladar” calcula suas médias por dimensão, seu estilo favorito (maior média geral) e o descritor de sabor mais marcado — tudo a partir das suas notas, só neste aparelho. O gráfico de radar desenha as 4 médias para você ver seu perfil de um relance.</li>
+            <li>Projeto Olhar Atento: na aba Olhar Atento, veja as ações do projeto — parte da venda apoia a causa autista — e registre participações e ações de apoio.</li>
+            <li>Exportar e compartilhar: salve o catálogo e as notas de degustação em JSON, ou compartilhe uma cerveja ou o catálogo inteiro.</li>
+          </ul>
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.ops">Fluxos Principais de Operação</h3>
-          <p>Acompanhe curadoria estética, experiências da marca e ações sociais vinculadas ao Projeto Olhar Atento.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 03</span>
+            <h3>Configurações</h3>
+          </div>
+          <ul>
+            <li>Aparência (modo escuro / modo claro): em Configurações, toque em Escuro ou Claro. O modo claro é um tema claro de verdade, dourado sobre fundo creme, com a identidade da Look Beer. A escolha fica salva e vale ao reabrir o app.</li>
+            <li>Idioma: escolha Português (Brasil), English ou Español. As telas principais (abas, títulos, botões e Configurações) passam para o idioma escolhido e a escolha fica salva no aparelho. Os nomes das cervejas e as notas que você escreveu não são traduzidos.</li>
+            <li>Verificar atualizações: toca no botão e o app consulta a página do projeto no portal. Se houver versão mais nova, ele avisa; se você já estiver atualizado, ele diz isso; se estiver sem internet ou a página não responder, ele avisa que não conseguiu verificar e orienta a atualização manual pelo portal ou pelo Drive. O app nunca baixa nem instala nada sozinho.</li>
+            <li>Limpar dados locais: apaga catálogo personalizado, degustações, ações e a lista Quero provar deste aparelho, após confirmação. Faça backup antes (Exportar JSON).</li>
+            <li>Sobre / versão: mostra a versão instalada e o pacote do app.</li>
+            <li>Redefinir preferências: volta tema escuro e português, apagando só as preferências (seu catálogo e suas notas continuam).</li>
+          </ul>
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.priv">Permissões &amp; Garantias de Privacidade</h3>
-          <p>Sem coleta invasiva de dados e com separação institucional absoluta em relação à revista científica RBCTC.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 04</span>
+            <h3>Perfil local (opcional)</h3>
+          </div>
+          <p>O app funciona sem login — nenhuma função exige conta. Se quiser, toque no botão “Perfil local” no canto inferior direito para criar uma conta só neste aparelho (usuário + senha guardados com hash SHA-256 e salt, sem nuvem, sem envio externo). Ela serve apenas para identificar a sessão local. Não existe conta padrão.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 05</span>
+            <h3>Seus dados e exportação</h3>
+          </div>
+          <p>Todos os dados ficam só neste aparelho (armazenamento local), sem servidor e sem sincronização automática. O botão de exportação fica na aba Sobre. Para backup, use Exportar JSON — o arquivo lookbeer.json é salvo na pasta Downloads. Para restaurar, use Importar JSON com o mesmo arquivo.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 06</span>
+            <h3>Solução de problemas</h3>
+          </div>
+          <ul>
+            <li>Nota não salvou? Toque em salvar antes de trocar de aba; notas não salvas se perdem ao sair da tela.</li>
+            <li>Cerveja sem foto? O catálogo usa as informações do portal; imagens dependem da conexão na primeira carga.</li>
+            <li>Os dados sumiram? Tudo fica no armazenamento interno do app. Limpar os dados do app nas configurações do Android apaga tudo — exporte antes.</li>
+            <li>Um botão não responde? Feche o app e abra novamente. O app não precisa de internet para funcionar.</li>
+            <li>O app pediu login? Não deve pedir. O login é opcional: use o botão “Perfil local” só se quiser identificar a sessão.</li>
+            <li>Exportação não baixou? Confira a pasta Downloads do aparelho e permita o armazenamento ao navegador do app, se solicitado.</li>
+          </ul>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 07</span>
+            <h3>Privacidade</h3>
+          </div>
+          <p>Sem Firebase, sem conta Google, sem rastreamento e sem telemetria. Nenhum dado sai do aparelho, exceto quando você exporta um arquivo ou partilha algo manualmente. O manual é acessível sem login.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 08</span>
+            <h3>Novidades desta versão</h3>
+          </div>
+          <ul>
+            <li>Identidade visual própria nova: dourado #F2A900 (a cor da cerveja) sobre marrom escuro, tipografia serifada e ícone de caneca — a cara de cervejaria artesanal, inspirada no que há de melhor em Untappd, BeerAdvocate e Crumble (catálogo, notas de degustação por dimensão e lista de desejos), sem copiar marca ou arte de ninguém. A Look Beer continua totalmente separada da RBCTC.</li>
+            <li>Configurações (⚙): novo botão na barra de abas com aparência (escuro/claro), idioma (português, inglês ou espanhol), verificação honesta de atualização, limpar dados locais, sobre/versão e redefinir preferências — tudo salvo só neste aparelho.</li>
+            <li>Modo claro de verdade: o tema claro é legível e mantém a identidade do app sobre fundo claro. A escolha fica salva e vale ao reabrir.</li>
+            <li>Idioma: as telas principais (abas, títulos, botões e Configurações) passam para o idioma escolhido. Nomes e conteúdos criados por você não são traduzidos.</li>
+            <li>Verificação de atualização: o app consulta a página do projeto no portal. Se houver versão mais nova, ele avisa; se você já estiver atualizado, ele diz isso; sem internet ou sem confirmação, ele avisa que não conseguiu verificar e orienta a atualização manual pelo portal ou pelo Drive. O app nunca baixa nem instala nada sozinho.</li>
+            <li>Manual ampliado: este guia agora explica cada recurso passo a passo, com glossário e solução de problemas.</li>
+            <li>Gráfico de radar do paladar (Chart.js): o card “Meu paladar” agora desenha um gráfico de radar com suas 4 médias (aparência, aroma, sabor e impressão geral), atualizado a cada degustação salva — tudo local, sem internet.</li>
+            <li>Meu paladar em destaque: o card que calcula suas médias por dimensão, seu estilo favorito e seu descritor de sabor mais marcado agora está explicado nos fluxos principais e no glossário.</li>
+          </ul>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 09</span>
+            <h3>Licenças open-source</h3>
+          </div>
+          <p>Este app embute Chart.js 4.4.1, licenciado sob MIT (chartjs/Chart.js), para desenhar o gráfico de radar do paladar. O código foi incluído sem modificação no app e funciona 100% offline.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 10</span>
+            <h3>Glossário</h3>
+          </div>
+          <ul>
+            <li>ABV: “Alcohol By Volume” — o teor alcoólico da cerveja, em % do volume. Ex.: 4,8% ABV. Cervejas da linha L.IVRE têm 0% (sem álcool).</li>
+            <li>Estilo: a família da cerveja (Pilsen, IPA, Stout, Witbier, NEIPA…), que define cor, amargor, aroma e corpo esperados.</li>
+            <li>Degustação: a prova comentada de uma cerveja, com notas de aparência, aroma, sabor e impressão geral, de 0 a 5.</li>
+            <li>Gráfico de radar: gráfico em forma de teia que mostra várias notas ao mesmo tempo — cada ponta é uma dimensão (aparência, aroma, sabor, geral) e quanto mais longe do centro, maior a nota.</li>
+            <li>Perfil de sabor: os descritores que você percebe na cerveja (cítrico, floral, torrado…), usados para montar seu perfil de paladar.</li>
+            <li>Quero provar: sua lista pessoal de cervejas para experimentar depois — não é pedido nem compra.</li>
+            <li>Projeto Olhar Atento: iniciativa social da Look Beer® de apoio à causa autista (TEA), com divulgação e ações de inclusão.</li>
+          </ul>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 11</span>
+            <h3>Limitação honesta</h3>
+          </div>
+          <p>Sem endereço e sem valores de repasse divulgados, por decisão da Look Beer®. O app é um catálogo e diário de degustação — não vende cerveja nem recebe pedidos. A Look Beer® é totalmente separada da RBCTC.</p>
         </div>
       </div>
       <div class="dist-box" role="note" aria-label="Status de distribuição">
@@ -580,14 +695,17 @@
       <h2 data-i18n="proj.sec.spec.h2">Identidade visual, ficha técnica &amp; privacidade</h2>
       <div class="card">
         <h3>Identidade Visual &amp; Posicionamento</h3>
-        <p>Slogan oficial &quot;Beba com os olhos&quot; e símbolo L♾K — fusão entre o olhar atento e o infinito / gota de cerveja — sobre paleta Preto Fosco (#0A0A0A) e Dourado Metálico (#D4AF37).</p>
-        <div class="swatches"><div class="swatch"><span class="swatch-dot" style="background:#0A0A0A;"></span><div><strong class="mono">#0A0A0A</strong><small>Preto Fosco</small></div></div><div class="swatch"><span class="swatch-dot" style="background:#D4AF37;"></span><div><strong class="mono">#D4AF37</strong><small>Dourado Metálico</small></div></div><div class="swatch"><span class="swatch-dot" style="background:#F59E0B;"></span><div><strong class="mono">#F59E0B</strong><small>Âmbar Cervejeiro</small></div></div></div>
+        <p>Nova identidade própria dourada (#F2A900, a cor da cerveja) sobre marrom escuro, tipografia serifada e ícone de caneca — a cara de cervejaria artesanal, inspirada no melhor de Untappd e BeerTasting, sem copiar marca ou arte de ninguém. A Look Beer continua totalmente separada da RBCTC.</p>
+        <div class="swatches">
+<div class="swatch"><span class="swatch-dot" style="background:#F2A900;"></span><div><strong class="mono">#F2A900</strong><small>Dourado</small></div></div><div class="swatch"><span class="swatch-dot" style="background:#3B2314;"></span><div><strong class="mono">#3B2314</strong><small>Marrom escuro</small></div></div><div class="swatch"><span class="swatch-dot" style="background:#F5EDD8;"></span><div><strong class="mono">#F5EDD8</strong><small>Fundo claro</small></div></div>
+      </div>
       </div>
       <div class="spec-grid">
         <div class="card">
           <h3>Especificações</h3>
           <div class="spec-list">
             <div class="spec-row"><span>Status</span><strong style="color:#34d399;">● Marca Ativa</strong></div>
+            <div class="spec-row"><span>Versão</span><strong>v1.0.3</strong></div>
             <div class="spec-row"><span>Plataforma</span><strong>Marca Registrada · Experiência Digital &amp; Editorial</strong></div>
             <div class="spec-row"><span>Regime / Licença</span><strong>Marca Própria · Grupo DP</strong></div>
             <div class="spec-row"><span>Grupo Controlador</span><strong>DPCorp · Grupo DP</strong></div>

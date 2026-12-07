@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DP Shift & Ops (v1.0.0-OPS) — Ecossistema DP Corp</title>
-  <meta name="description" content="DP Shift & Ops (br.com.dpcorp.shiftops) — Orquestração inteligente de força de trabalho, escalas 5x2 sem conflito de interjornada (11h), radar de pausas ao vivo e modo Direito ao Desligamento." />
+  <title>DP TurnoCerto (v1.0.3) — Ecossistema DP Corp</title>
+  <meta name="description" content="Escalas 5x2 em rodízio com identidade laranja: colaboradores, folgas semanais recorrentes (RRULE), trocas de turno com aprovação do gestor, validação de interjornada de 11 h e resumo de horas. A es…" />
   <meta name="theme-color" content="#03060d" />
   <link rel="canonical" href="https://danilobeer.github.io/projetos/dp-shift-ops" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="DPCorp · Grupo DP" />
-  <meta property="og:title" content="DP Shift & Ops — DP Corp" />
-  <meta property="og:description" content="DP Shift & Ops (br.com.dpcorp.shiftops) — Orquestração inteligente de força de trabalho, escalas 5x2 sem conflito de interjornada (11h), radar de pausas ao vivo e modo Direito ao Desligamento." />
+  <meta property="og:title" content="DP TurnoCerto — DPCorp" />
+  <meta property="og:description" content="Escalas 5x2 em rodízio com identidade laranja: colaboradores, folgas semanais recorrentes (RRULE), trocas de turno com aprovação do gestor, validação de interjornada de 11 h e resumo de horas. A es…" />
   <meta property="og:url" content="https://danilobeer.github.io/projetos/dp-shift-ops" />
   <meta property="og:image" content="https://danilobeer.github.io/assets/og/og-dp-shift-ops.webp" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -20,7 +20,7 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "DP Shift & Ops",
+    "name": "DP TurnoCerto",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Web Console, Android 10+ (Kotlin/Compose)",
     "softwareVersion": "v1.0.0-OPS",
@@ -192,24 +192,25 @@
     <nav class="breadcrumb" aria-label="Caminho de navegação">
       <a href="/">Início</a> <span>›</span>
       <a href="/#ecossistema">Projetos</a> <span>›</span>
-      <span style="color:var(--text-primary);">DP Shift & Ops</span>
+      <span style="color:var(--text-primary);">DP TurnoCerto</span>
     </nav>
 
     <section class="proj-hero">
       <div>
         <div class="proj-id-row">
-          <img src="/assets/logos/dp-shift-ops.webp" alt="Logo oficial DP Shift & Ops" class="proj-emblem-img" style="width:66px;height:66px;" />
+          <img src="/assets/logos/dp-shift-ops.webp" alt="Logo oficial DP TurnoCerto" class="proj-emblem-img" style="width:66px;height:66px;" />
           <div>
             <div class="mono" style="font-size:0.74rem;color:#00F2FE;text-transform:uppercase;letter-spacing:0.08em;">Gestão de Força de Trabalho · Motor Combinatório 5x2 & CLT</div>
-            <h1>DP Shift & Ops</h1>
+            <h1>DP TurnoCerto</h1>
           </div>
         </div>
         <div class="proj-pills">
           <span class="pill" style="color:#34d399;border-color:#34d39955;">● Em Produção (v1.0.0-OPS)</span>
+          <span class="pill" style="color:#00f2fe;border-color:color-mix(in srgb, #00f2fe 45%, transparent);">v1.0.3</span>
           <span class="pill" style="color:#00f2fe;border-color:#00f2fe55;">br.com.dpcorp.shiftops</span>
           <span class="pill" style="color:#f59e0b;border-color:#f59e0b55;">Interjornada >= 11h · Silêncio de Folga</span>
         </div>
-        <p class="proj-lead">Núcleo corporativo de orquestração de força de trabalho, alocação combinatória de turnos <strong>5x2</strong> e conformidade trabalhista para operações 7 dias por semana (lojas, centros de distribuição e Tap Houses): bloqueia automaticamente violações de interjornada (&lt; 11h), escalona pausas de almoço sem desfalcar setores e garante o <strong>Direito ao Desligamento</strong> nos dias de folga.</p>
+        <p class="proj-lead">Escalas 5x2 em rodízio com identidade laranja: colaboradores, folgas semanais recorrentes (RRULE), trocas de turno com aprovação do gestor, validação de interjornada de 11 h e resumo de horas. A escala gerada é uma sugestão operacional — não considera horas extras nem acordos coletivos.</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px;">
           <a href="/modulos/escalaflow/" class="btn btn-cyan">▶ Abrir Simulador & Matriz Shift Ops →</a>
           <a href="#manual" class="btn btn-outline">📘 Manual de Uso Operacional</a>
@@ -217,7 +218,7 @@
         </div>
       </div>
       <div class="proj-cover">
-        <img src="/assets/dp-shift-ops.webp" alt="Interface DP Shift & Ops" />
+        <img src="/assets/dp-shift-ops.webp" alt="Interface DP TurnoCerto" />
       </div>
     </section>
 
@@ -301,44 +302,93 @@
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 01</span>
-            <h3>Requisitos & Parametrização da Unidade</h3>
+            <h3>Primeiros passos</h3>
           </div>
-          <p>Acesse via navegador moderno ou app Android homologado; defina horários de abertura, fechamento, janelas de pico e cobertura mínima por cargo.</p>
+          <ul>
+            <li>Abra o app: ele já funciona, sem conta e sem internet.</li>
+            <li>Use as abas no topo para navegar entre as funções: <strong>Colaboradores</strong>, <strong>Escala 5x2</strong>, <strong>Folgas</strong>, <strong>Trocas</strong> e <strong>Sobre</strong>.</li>
+            <li>Leia a aba <strong>Sobre</strong> para conhecer as limitações honestas do app.</li>
+          </ul>
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 02</span>
-            <h3>Geração Automática do Ciclo 5x2</h3>
+            <h3>Configurações (botão no canto inferior esquerdo)</h3>
           </div>
-          <p>Acione o motor combinatório para distribuir 5 dias de trabalho e 2 folgas (incluindo rodízio regulamentar de domingos) para toda a equipe.</p>
+          <ul>
+            <li>Toque em <strong>⚙ Configurações</strong> no canto inferior esquerdo da tela principal para abrir os ajustes do app.</li>
+            <li><strong>Modo escuro / modo claro:</strong> escolha o tema. O modo claro é um tema claro de verdade — fundo claro, texto escuro e o laranja do DP TurnoCerto como acento. A escolha fica salva e vale ao reabrir o app.</li>
+            <li><strong>Idioma:</strong> escolha Português, English ou Español. Navegação, botões, títulos e rótulos principais passam para o idioma escolhido e a escolha fica salva no aparelho. O texto deste manual continua em português.</li>
+            <li><strong>Verificar atualizações:</strong> o app consulta a página do projeto no portal e compara com a versão instalada. Se houver versão nova, ele avisa — mas não baixa nem instala sozinho: baixe a versão nova no portal ou no Drive e instale por cima desta. Sem internet ou sem versão legível na página, ele diz que não foi possível confirmar.</li>
+            <li><strong>Limpar dados locais:</strong> apaga todos os dados do app neste aparelho (colaboradores, folgas, trocas e a sessão do perfil local) depois de confirmar. Exporte antes, se precisar.</li>
+            <li><strong>Redefinir preferências:</strong> volta tema e idioma para o padrão do app.</li>
+            <li><strong>Sobre / versão:</strong> mostra a versão instalada, o pacote e a página do projeto no portal.</li>
+          </ul>
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 03</span>
-            <h3>Otimização de Pausas Intrajornada</h3>
+            <h3>Fluxos principais</h3>
           </div>
-          <p>Execute o cálculo automático de janelas de almoço/jantar (entre a 3ª e a 6ª hora) garantindo que o piso mínimo por setor jamais seja rompido.</p>
+          <ul>
+            <li><strong>Cadastrar colaboradores:</strong> na aba <strong>Colaboradores</strong>, cadastre nome, cargo, início do turno e jornada diária de cada pessoa da equipe.</li>
+            <li><strong>Gerar a escala:</strong> na aba <strong>Escala 5x2</strong>, escolha o primeiro dia e o período (7, 14 ou 28 dias) e gere a escala em rodízio. O app valida o intervalo mínimo de 11 horas entre jornadas.</li>
+            <li><strong>Quem trabalha hoje:</strong> depois de gerar a escala, o painel <strong>Quem trabalha hoje</strong> mostra quem está de serviço no dia atual e quem está de folga.</li>
+            <li><strong>Horas no período:</strong> o resumo <strong>Horas no período</strong> soma, por colaborador, os dias de trabalho gerados vezes a jornada diária — útil para conferir a carga de cada um antes de publicar a escala.</li>
+            <li><strong>Registrar folgas:</strong> na aba <strong>Folgas</strong>, registre folgas e afastamentos para que a escala os respeite na próxima geração. Para uma folga que se repete toda semana (por exemplo, toda segunda-feira), escolha <strong>Repetir: Toda semana</strong> e informe <strong>Repetir até</strong> — o app cria uma folga em cada semana até essa data (marcadas com o selo “semanal”), usando a regra de recorrência RRULE.</li>
+            <li><strong>Troca de turno:</strong> na aba <strong>Trocas</strong>, escolha quem troca, a data e com quem troca. A troca fica <strong>Pendente</strong> até o gestor <strong>Aprovar</strong> ou <strong>Recusar</strong>. Ao aprovar, o app inverte o status de trabalho dos dois colaboradores naquela data, na escala gerada.</li>
+            <li><strong>Exportar:</strong> salve a escala e os cadastros em JSON, ou a escala em CSV (para abrir no Excel ou no Planilhas), na aba <strong>Escala 5x2</strong>.</li>
+          </ul>
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 04</span>
-            <h3>Ajustes Manuais com Pré-Validação CLT</h3>
+            <h3>Glossário</h3>
           </div>
-          <p>Ao alterar turnos manualmente, confira o semáforo de conformidade: conflitos de interjornada (&lt; 11h) ficam travados até regularização.</p>
+          <p><strong>Escala 5x2:</strong> regime de trabalho com 5 dias de trabalho e 2 dias de folga por semana, em rodízio (a folga muda de dia conforme o rodízio). <strong>Interjornada:</strong> o descanso entre o fim de uma jornada e o início da próxima; a CLT (art. 66) exige no mínimo 11 horas. O app calcula 24h menos a jornada diária. <strong>Rodízio:</strong> o revezamento das folgas entre os colaboradores, para que ninguém fique sempre com a mesma folga. <strong>Troca de turno:</strong> quando dois colaboradores combinam de trocar o dia de trabalho entre si, com aprovação do gestor. <strong>RRULE:</strong> regra de recorrência (padrão RFC 5545) — aqui, “toda semana, no mesmo dia da semana, até uma data”; o app usa a biblioteca aberta rrule.js para gerar as datas.</p>
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 05</span>
-            <h3>Monitoramento no Radar ao Vivo</h3>
+            <h3>Perfil local (opcional)</h3>
           </div>
-          <p>Durante o expediente, acompanhe início/retorno de intervalos e acione convocação elegível caso ocorra ausência imprevista.</p>
+          <p>O app funciona <strong>sem login</strong> — nenhuma função exige conta. Se quiser, toque no botão <strong>“Perfil local”</strong> no canto inferior direito para criar uma conta só neste aparelho (usuário + senha guardados com hash SHA-256 e salt, sem nuvem, sem envio externo). Ela serve apenas para identificar a sessão local. Não existe conta padrão.</p>
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 06</span>
-            <h3>Publicação Assinada & Silêncio de Folga</h3>
+            <h3>Seus dados e exportação</h3>
           </div>
-          <p>Congele a escala emitindo o hash SHA-256 de auditoria; mantenha o modo Direito ao Desligamento ativo para proteger colaboradores em descanso.</p>
+          <p>Todos os dados ficam <strong>só neste aparelho</strong> (armazenamento local), sem servidor e sem sincronização automática. O botão de exportação fica no fim da aba Escala 5x2. Para backup, use <strong>Exportar JSON</strong> — o arquivo <strong>dpshiftops.json</strong> é salvo na pasta Downloads. Para restaurar, use <strong>Importar JSON</strong> com o mesmo arquivo.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 07</span>
+            <h3>Solução de problemas</h3>
+          </div>
+          <ul>
+            <li><strong>Escala com conflito de horário?</strong> Revise as folgas registradas e o intervalo de 11 h entre jornadas; ajuste o colaborador e gere novamente.</li>
+            <li><strong>Colaborador sem escala?</strong> Confira se ele está cadastrado e sem afastamento cobrindo todo o período.</li>
+            <li><strong>Troca aprovada não mudou nada?</strong> A troca só altera a escala já gerada naquela data. Gere a escala primeiro e depois aprove a troca.</li>
+            <li><strong>Os dados sumiram?</strong> Tudo fica no armazenamento interno do app. Limpar os dados do app nas configurações do Android apaga tudo — exporte antes (abaixo).</li>
+            <li><strong>Um botão não responde?</strong> Feche o app e abra novamente. O app não precisa de internet para funcionar.</li>
+            <li><strong>O app pediu login?</strong> Não deve pedir. O login é opcional: use o botão “Perfil local” só se quiser identificar a sessão.</li>
+            <li><strong>Exportação não baixou?</strong> Confira a pasta Downloads do aparelho e permita o armazenamento ao navegador do app, se solicitado.</li>
+          </ul>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 08</span>
+            <h3>Privacidade</h3>
+          </div>
+          <p>Sem Firebase, sem conta Google, sem rastreamento e sem telemetria. Nenhum dado sai do aparelho, exceto quando <strong>você</strong> exporta um arquivo ou partilha algo manualmente. O manual é acessível sem login.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 09</span>
+            <h3>Limitação honesta</h3>
+          </div>
+          <p>A escala gerada é uma <strong>sugestão operacional</strong>: não considera horas extras, banco de horas ou acordos coletivos. Confira as regras da sua operação antes de aplicar. As trocas aprovadas valem só dentro do app — não avisam ninguém automaticamente.</p>
         </div>
       </div>
       <div class="dist-box" role="note" aria-label="Distribuição e Acesso Controlado">
@@ -360,6 +410,7 @@
           <h3>Especificações de Produção</h3>
           <div class="spec-list">
             <div class="spec-row"><span>Status Operacional</span><strong class="">● Em Produção (v1.0.0-OPS)</strong></div>
+            <div class="spec-row"><span>Versão</span><strong>v1.0.3</strong></div>
             <div class="spec-row"><span>Package ID Oficial</span><strong class="mono">br.com.dpcorp.shiftops</strong></div>
             <div class="spec-row"><span>Rota Operacional</span><strong class="mono">/shift-ops + /projetos/dp-shift-ops</strong></div>
             <div class="spec-row"><span>Regras Embarcadas</span><strong class="">Ciclo 5x2 · Interjornada >= 11h · Rodízio Domingo</strong></div>
@@ -413,12 +464,12 @@
         </a>
         <a href="/projetos/fiscal-margem" class="rel-card">
           <div class="rel-thumb">
-            <img src="/assets/fiscal-margem.webp" alt="DP Fiscal & Margem Express" loading="lazy" />
-            <img src="/assets/logos/fiscal-margem.webp" alt="Logo DP Fiscal & Margem Express" class="rel-logo" loading="lazy" />
+            <img src="/assets/fiscal-margem.webp" alt="DP Fiscal Margem" loading="lazy" />
+            <img src="/assets/logos/fiscal-margem.webp" alt="Logo DP Fiscal Margem" class="rel-logo" loading="lazy" />
           </div>
           <div class="rel-body">
             <span class="mono" style="font-size:0.72rem;color:var(--cyan);">Operações · Custeio & Margem</span>
-            <strong>DP Fiscal & Margem Express</strong>
+            <strong>DP Fiscal Margem</strong>
             <span>Rateio de horas operacionais integrado ao cálculo de margem líquida por SKU.</span>
           </div>
         </a>

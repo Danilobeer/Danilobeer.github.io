@@ -75,8 +75,53 @@
     }
   </style>
   <link rel="stylesheet" href="/assets/css/dp-consoles.css" />
-</head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<!-- DPMOD-START --><style>
+
+/* Identidade EscalaFlow 5x2 — Lote B (teal + areia) */
+body.bg-slate-50{background-color:#F7F4EC !important}
+#mainNav .tab-btn.active{background:#0D9488 !important;color:#fff !important}
+.btn-brand{background:linear-gradient(135deg,#0D9488,#0F766E) !important}
+body.dark-ui{background-color:#07211E !important}
+body.dark-ui header,body.dark-ui [class*="bg-white"]{background-color:#0C2E29 !important;border-color:#1C4A41 !important}
+body.dark-ui [class*="bg-slate-50"]{background-color:#07211E !important}
+body.dark-ui input,body.dark-ui select,body.dark-ui textarea{background-color:#0C2E29 !important;border-color:#1C4A41 !important}
+body:not(.dark-ui) #dpcfgModal .dpcfg-card{background:#fff !important;color:#1E2B27 !important;border-color:#0D9488 !important}
+body:not(.dark-ui) #dpcfgModal p{color:#1E2B27 !important}
+body:not(.dark-ui) #dpcfgModal .dpcfg-note{color:#6B7A72 !important}
+body:not(.dark-ui) #dpcfgModal .dpcfg-seg button{color:#1E2B27 !important;border-color:#E3DCC8 !important}
+#dpHoursCard{background:#fff;border:1px solid #E3DCC8;border-radius:14px;padding:14px;margin-bottom:12px}
+body.dark-ui #dpHoursCard{background:#0C2E29 !important;border-color:#1C4A41 !important}
+#dpHoursCard h3{color:#0F766E;margin:0 0 8px;font-size:15px}
+body.dark-ui #dpHoursCard h3{color:#5EEAD4 !important}
+#dpHoursCard table{width:100%;border-collapse:collapse;font-size:13px}
+#dpHoursCard td,#dpHoursCard th{padding:6px 4px;border-bottom:1px solid #E3DCC8;text-align:left}
+body.dark-ui #dpHoursCard td,body.dark-ui #dpHoursCard th{border-color:#1C4A41 !important}
+
+</style><!-- DPMOD-END --><!-- DPCFG-START --><style>
+
+/* DPCorp Configuracoes — Lote B (identidade EscalaFlow 5x2) */
+#dpcfgBtn{position:fixed;left:12px;bottom:12px;z-index:31;background:#0D9488;color:#fff;border:0;border-radius:999px;padding:11px 15px;font-weight:800;font-size:13px;box-shadow:0 4px 18px rgba(0,0,0,.5);cursor:pointer;font-family:inherit}
+#dpcfgModal{position:fixed;inset:0;z-index:60;background:rgba(3,6,13,.82);display:none;align-items:flex-end;justify-content:center}
+#dpcfgModal .dpcfg-card{width:100%;max-width:480px;max-height:86vh;overflow:auto;margin:0 12px 24px;background:#0C2E29;color:#EAF7F3;border:1px solid #0D9488;border-radius:16px;padding:18px}
+#dpcfgModal h2{margin:0 0 4px;font-size:18px;color:#0D9488}
+#dpcfgModal h3{margin:16px 0 8px;font-size:14px;color:#0D9488}
+#dpcfgModal p{font-size:13.5px;line-height:1.5;color:#EAF7F3;margin:6px 0}
+#dpcfgModal .dpcfg-note{color:#9DBFB4;font-size:12.5px}
+#dpcfgModal .dpcfg-seg{display:flex;gap:8px;flex-wrap:wrap}
+#dpcfgModal .dpcfg-seg button{flex:1;background:transparent;color:#EAF7F3;border:1px solid #1C4A41;border-radius:10px;padding:10px 8px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;min-width:90px}
+#dpcfgModal .dpcfg-seg button.on{background:#0D9488;color:#fff;border-color:#0D9488}
+#dpcfgModal .dpcfg-act{width:100%;margin-top:8px;background:#0D9488;color:#fff;border:0;border-radius:10px;padding:12px 14px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit}
+#dpcfgModal .dpcfg-act2{width:100%;margin-top:8px;background:transparent;color:#0D9488;border:1px solid #0D9488;border-radius:10px;padding:11px 14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+#dpcfgModal .dpcfg-danger{width:100%;margin-top:8px;background:#3A0D0D;color:#FF9A9A;border:1px solid #7A1F1F;border-radius:10px;padding:11px 14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+#dpcfgModal .dpcfg-status{font-size:13px;line-height:1.5;background:rgba(13,148,136,.10);border:1px solid #1C4A41;border-radius:10px;padding:10px 12px;margin-top:8px}
+body.dp-light #dpcfgModal .dpcfg-card{background:#FFFFFF;color:#1E2B27;border-color:#0D9488}
+body.dp-light #dpcfgModal p{color:#1E2B27}
+body.dp-light #dpcfgModal .dpcfg-note{color:#6B7A72}
+body.dp-light #dpcfgModal .dpcfg-seg button{color:#1E2B27;border-color:#E3DCC8}
+body.dp-light #dpcfgModal .dpcfg-status{background:rgba(13,148,136,.08)}
+
+</style><!-- DPCFG-END --></head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col"><script>(function(){try{var t=localStorage.getItem('dpcfg_escalaflow5x2_theme');if(t==='dark')document.body.classList.add('dark-ui');}catch(e){}})();</script>
 <div class="dp-demo-note" role="note">Ambiente de demonstração — os dados exibidos são fictícios e nada aqui é enviado a servidores.</div>
 
   <!-- Barra Superior Portal DPCorp (Modo Local Offline-First) -->
@@ -644,14 +689,14 @@
               <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
                 <div>
                   <div class="font-bold text-slate-800">Versão Atual: <span class="text-teal-600">v1.3.0-commercial</span></div>
-                  <div class="text-[11px] text-slate-500" id="updateStatusText">Aplicativo atualizado e pronto para uso offline/online.</div>
+                  <div class="text-[11px] text-slate-500" id="updateStatusText">Versão deste módulo: v1.3.0-commercial. Use “Buscar Atualização” para verificar.</div>
                 </div>
                 <button id="btnCheckUpdates" type="button" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-semibold transition">Buscar Atualização</button>
               </div>
               <label class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
                 <div>
                   <div class="font-bold text-slate-800">Puxar Atualizações Automaticamente</div>
-                  <div class="text-[11px] text-slate-500">Verifica e aplica novas versões do módulo PWA ao abrir.</div>
+                  <div class="text-[11px] text-slate-500">No portal web, verifica e aplica novas versões do módulo PWA ao abrir. No app, sem efeito — use ⚙ Configurações → Verificar atualizações.</div>
                 </div>
                 <input type="checkbox" id="cfgAutoUpdate" checked class="w-4 h-4 accent-teal-600" />
               </label>
@@ -689,8 +734,8 @@
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-              <div class="font-extrabold text-teal-700">1. Acesso Gestor &amp; Janela Auth-Gate (90 min)</div>
-              <p class="text-slate-600 leading-relaxed">Ao abrir o módulo, clique em <strong>Entrar com Google</strong> usando a conta de gestor homologada. O topo exibe o cronômetro de 90 minutos (<code class="text-[10px]">AUTH-GATE ATIVO</code>); use o botão <strong>+90m</strong> para renovar sem perder o trabalho.</p>
+              <div class="font-extrabold text-teal-700">1. Acesso aberto — sem login e sem janela de 90 minutos</div>
+              <p class="text-slate-600 leading-relaxed">Ao abrir o módulo, você já está no <strong>Modo Aberto</strong>: não há login nem janela de 90 minutos no app — o trabalho fica salvo neste aparelho. Se quiser identificar a sessão, use o botão <strong>“Perfil local”</strong> no canto inferior direito (conta só local, opcional).</p>
             </div>
             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
               <div class="font-extrabold text-teal-700">2. Configurar Loja, Semana &amp; Regime EC 141/2026</div>
@@ -723,7 +768,7 @@
           </div>
         </div>
       <!-- MANUAL_DPCORP -->
-<div id="manual-app-complemento" style="margin-top:14px;padding:16px;border-radius:14px;background:#03060D;border:1px solid #00F2FE;color:#F3F5F8"><h3 style="color:#00F2FE;margin:0 0 8px;font-size:16px">Manual no app — o que muda aqui</h3><p style="font-size:14px;line-height:1.5;color:#D7DEE6">No app, <b>não há “Entrar com Google” nem janela de 90 minutos</b> (o passo 1 do manual acima é do portal): o app funciona aberto, sem login. O botão <b>“Perfil local”</b> no canto inferior direito é opcional e só guarda uma conta neste aparelho.</p><h4 style="color:#00F2FE;margin:12px 0 6px;font-size:14px">Perfil local (opcional)</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">O app funciona <b>sem login</b>. O botão <b>“Perfil local”</b> no canto inferior direito cria uma conta só neste aparelho (hash SHA-256 com salt, sem nuvem). Não existe conta padrão.</p><h4 style="color:#00F2FE;margin:12px 0 6px;font-size:14px">Seus dados e exportação</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">Todos os dados ficam <b>só neste aparelho</b> (armazenamento local), sem servidor e sem sincronização automática. Use os botões de exportação do módulo (JSON/CSV) para backup antes de limpar os dados do app — limpar os dados apaga tudo.</p><h4 style="color:#00F2FE;margin:12px 0 6px;font-size:14px">Solução de problemas</h4><ul style="font-size:14px;line-height:1.5;color:#D7DEE6;padding-left:20px"><li style="margin-bottom:6px"><b>Os dados sumiram?</b> Tudo fica no armazenamento interno do app. Limpar os dados do app nas configurações do Android apaga tudo — exporte antes (abaixo).</li><li style="margin-bottom:6px"><b>Um botão não responde?</b> Feche o app e abra novamente. O app não precisa de internet para funcionar.</li><li style="margin-bottom:6px"><b>O app pediu login?</b> Não deve pedir. O login é opcional: use o botão “Perfil local” só se quiser identificar a sessão.</li><li style="margin-bottom:6px"><b>Exportação não baixou?</b> Confira a pasta Downloads do aparelho e permita o armazenamento ao navegador do app, se solicitado.</li></ul><h4 style="color:#00F2FE;margin:12px 0 6px;font-size:14px">Privacidade e limitação honesta</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">Sem conta Google, sem rastreamento e sem telemetria. Nenhum dado sai do aparelho, exceto quando <b>você</b> exporta ou partilha manualmente. O módulo indica “Modo Aberto, sem Serviço Externo Auth”. Links wa.me e o link “Ver Página Oficial no Portal” precisam de internet e não abrem nada dentro do app.</p><p style="font-size:12px;color:#9AA7B4">DPCorp · Manual dentro do app · Offline-first · Sem login</p></div>
+<div id="manual-app-complemento" style="margin-top:14px;padding:16px;border-radius:14px;background:#03060D;border:1px solid #00F2FE;color:#F3F5F8"><h3 style="color:#00F2FE;margin:0 0 8px;font-size:16px">Manual no app — o que muda aqui</h3><p style="font-size:14px;line-height:1.5;color:#D7DEE6">No app, <b>não há “Entrar com Google” nem janela de 90 minutos</b> (o passo 1 do manual acima é do portal): o app funciona aberto, sem login. O botão <b>“Perfil local”</b> no canto inferior direito é opcional e só guarda uma conta neste aparelho.</p><h4 style="color:#00F2FE;margin:12px 0 6px;font-size:14px">Perfil local (opcional)</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">O app funciona <b>sem login</b>. O botão <b>“Perfil local”</b> no canto inferior direito cria uma conta só neste aparelho (hash SHA-256 com salt, sem nuvem). Não existe conta padrão.</p><h4 style="color:#00F2FE;margin:12px 0 6px;font-size:14px">Seus dados e exportação</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">Todos os dados ficam <b>só neste aparelho</b> (armazenamento local), sem servidor e sem sincronização automática. Use os botões de exportação do módulo (JSON/CSV) para backup antes de limpar os dados do app — limpar os dados apaga tudo.</p><h4 style="color:#00F2FE;margin:12px 0 6px;font-size:14px">Solução de problemas</h4><ul style="font-size:14px;line-height:1.5;color:#D7DEE6;padding-left:20px"><li style="margin-bottom:6px"><b>Os dados sumiram?</b> Tudo fica no armazenamento interno do app. Limpar os dados do app nas configurações do Android apaga tudo — exporte antes (abaixo).</li><li style="margin-bottom:6px"><b>Um botão não responde?</b> Feche o app e abra novamente. O app não precisa de internet para funcionar.</li><li style="margin-bottom:6px"><b>O app pediu login?</b> Não deve pedir. O login é opcional: use o botão “Perfil local” só se quiser identificar a sessão.</li><li style="margin-bottom:6px"><b>Exportação não baixou?</b> Confira a pasta Downloads do aparelho e permita o armazenamento ao navegador do app, se solicitado.</li></ul><h4 style="color:#00F2FE;margin:12px 0 6px;font-size:14px">Privacidade e limitação honesta</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">Sem conta Google, sem rastreamento e sem telemetria. Nenhum dado sai do aparelho, exceto quando <b>você</b> exporta ou partilha manualmente. O módulo indica “Modo Aberto, sem Serviço Externo Auth”. Links wa.me e o link “Ver Página Oficial no Portal” precisam de internet e não abrem nada dentro do app.</p><h4 style="color:#00F2FE;margin:12px 0 6px;font-size:14px">Configurações do app (novidade)</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">O botão <b>“⚙ Configurações”</b> no canto inferior esquerdo abre os ajustes do app: <b>modo escuro / modo claro</b> (o claro é o tema areia do EscalaFlow; o escuro usa o tema escuro próprio do módulo), <b>idioma</b> (português, inglês ou espanhol — navegação, botões e rótulos principais), <b>verificar atualizações</b> (consulta a página do projeto no portal; se houver versão nova, avisa, mas não baixa nem instala sozinho), <b>limpar dados locais</b> (com confirmação), <b>sobre/versão</b> e <b>redefinir preferências</b>. Tudo fica salvo no aparelho. O botão “Buscar Atualização” da aba Config do módulo abre a mesma verificação honesta das Configurações do app; o interruptor “Puxar Atualizações Automaticamente” não tem efeito dentro do app.</p><h4 style="color:#00F2FE;margin:12px 0 6px;font-size:14px">Horas no período (novidade)</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">Abaixo dos indicadores, o cartão <b>Horas no período</b> soma, por colaborador, os dias de trabalho na escala gerada vezes a duração do turno — uma estimativa local para conferir a carga de cada um antes de publicar. Não conta horas extras nem banco de horas.</p><h4 style="color:#00F2FE;margin:12px 0 6px;font-size:14px">Folga fixa semanal (novidade)</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">Na edição do colaborador, o campo <b>Folga fixa semanal (RRULE)</b> fixa um dia da semana como folga toda semana (por exemplo, toda segunda-feira). O gerador automático respeita essa folga e ajusta o rodízio para manter 2 dias de folga por semana; o cartão <b>Horas no período</b> reflete a mudança automaticamente. A recorrência segue o padrão RRULE (FREQ=WEEKLY), gerada localmente pela biblioteca aberta rrule.js.</p><h4 style="color:#00F2FE;margin:12px 0 6px;font-size:14px">Glossário</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6"><b>Escala 5x2:</b> 5 dias de trabalho e 2 de folga por semana, em rodízio. <b>Interjornada:</b> descanso mínimo de 11h entre jornadas (CLT, art. 66). <b>Rodízio:</b> revezamento das folgas entre a equipe. <b>Ciente (✓):</b> confirmação de leitura do comunicado pelo colaborador. <b>Open shift (vaga aberta):</b> turno sem dono fixo, que qualquer colaborador pode assumir. <b>RRULE:</b> regra de recorrência (padrão RFC 5545) — aqui, “toda semana, no mesmo dia da semana”; o app usa a biblioteca aberta rrule.js para gerar as datas.</p><h4 style="color:#00F2FE;margin:12px 0 6px;font-size:14px">Código aberto usado</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">A folga fixa semanal usa o <b>rrule.js v2.8.1</b> (BSD 3-Clause — Copyright 2010, Jakub Roztocil and Lars Schöning — jkbrzt/rrule), embutido no módulo para funcionar offline.</p><p style="font-size:12px;color:#9AA7B4">DPCorp · Manual dentro do app · Offline-first · Sem login</p></div>
 </section>
 
     </main>
@@ -802,6 +847,20 @@
             <label class="block font-medium text-slate-600 mb-1" for="editEmpPhone">WhatsApp</label>
             <input type="text" id="editEmpPhone" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" />
           </div>
+        </div>
+        <div>
+          <label class="block font-medium text-slate-600 mb-1" for="editEmpFixedOff">Folga fixa semanal (RRULE)</label>
+          <select id="editEmpFixedOff" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5">
+            <option value="">Sem folga fixa (rodízio 5x2)</option>
+            <option value="0">Segunda-feira</option>
+            <option value="1">Terça-feira</option>
+            <option value="2">Quarta-feira</option>
+            <option value="3">Quinta-feira</option>
+            <option value="4">Sexta-feira</option>
+            <option value="5">Sábado</option>
+            <option value="6">Domingo</option>
+          </select>
+          <p class="text-[11px] text-slate-500 mt-1">Com folga fixa, o gerador automático fixa esse dia como folga toda semana (FREQ=WEEKLY) e ajusta o rodízio para manter 2 dias de folga.</p>
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-2">
@@ -908,6 +967,13 @@
 
   <!-- Core Application Logic -->
   <script>
+/*! rrule.js v2.8.1 - Library for working with recurrence rules for calendar dates. jkbrzt/rrule
+ * Copyright 2010, Jakub Roztocil and Lars Schöning. Licenced under the BSD 3-Clause licence.
+ * Based on python-dateutil (Copyright (c) 2003-2011 Gustavo Niemeyer; Copyright (c) 2012 Tomi Pievilainen). */
+!function(t,e){"object"==typeof exports&&"object"==typeof module?module.exports=e():"function"==typeof define&&define.amd?define([],e):"object"==typeof exports?exports.rrule=e():t.rrule=e()}("undefined"!=typeof self?self:this,(()=>(()=>{"use strict";var t={d:(e,n)=>{for(var r in n)t.o(n,r)&&!t.o(e,r)&&Object.defineProperty(e,r,{enumerable:!0,get:n[r]})},o:(t,e)=>Object.prototype.hasOwnProperty.call(t,e),r:t=>{"undefined"!=typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(t,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(t,"__esModule",{value:!0})}},e={};t.r(e),t.d(e,{ALL_WEEKDAYS:()=>n,Frequency:()=>Z,RRule:()=>Pt,RRuleSet:()=>Gt,Weekday:()=>r,datetime:()=>b,rrulestr:()=>Kt});var n=["MO","TU","WE","TH","FR","SA","SU"],r=function(){function t(t,e){if(0===e)throw new Error("Can't create weekday with n == 0");this.weekday=t,this.n=e}return t.fromStr=function(e){return new t(n.indexOf(e))},t.prototype.nth=function(e){return this.n===e?this:new t(this.weekday,e)},t.prototype.equals=function(t){return this.weekday===t.weekday&&this.n===t.n},t.prototype.toString=function(){var t=n[this.weekday];return this.n&&(t=(this.n>0?"+":"")+String(this.n)+t),t},t.prototype.getJsWeekday=function(){return 6===this.weekday?0:this.weekday+1},t}(),i=function(t){return null!=t},o=function(t){return"number"==typeof t},a=function(t){return"string"==typeof t&&n.includes(t)},s=Array.isArray,u=function(t,e){void 0===e&&(e=t),1===arguments.length&&(e=t,t=0);for(var n=[],r=t;r<e;r++)n.push(r);return n},h=function(t,e){var n=0,r=[];if(s(t))for(;n<e;n++)r[n]=[].concat(t);else for(;n<e;n++)r[n]=t;return r};function y(t,e,n){void 0===n&&(n=" ");var r=String(t);return e>>=0,r.length>e?String(r):((e-=r.length)>n.length&&(n+=h(n,e/n.length)),n.slice(0,e)+String(r))}var c=function(t,e){var n=t%e;return n*e<0?n+e:n},d=function(t,e){return{div:Math.floor(t/e),mod:c(t,e)}},l=function(t){return!i(t)||0===t.length},f=function(t){return!l(t)},p=function(t,e){return f(t)&&-1!==t.indexOf(e)},b=function(t,e,n,r,i,o){return void 0===r&&(r=0),void 0===i&&(i=0),void 0===o&&(o=0),new Date(Date.UTC(t,e-1,n,r,i,o))},m=[31,28,31,30,31,30,31,31,30,31,30,31],w=864e5,v=b(1970,1,1),g=[6,0,1,2,3,4,5],k=function(t){return t%4==0&&t%100!=0||t%400==0},E=function(t){return t instanceof Date},T=function(t){return E(t)&&!isNaN(t.getTime())},x=function(t){return e=v,n=t.getTime()-e.getTime(),Math.round(n/w);var e,n},D=function(t){return new Date(v.getTime()+t*w)},O=function(t){var e=t.getUTCMonth();return 1===e&&k(t.getUTCFullYear())?29:m[e]},S=function(t){return g[t.getUTCDay()]},U=function(t,e){var n=b(t,e+1,1);return[S(n),O(n)]},Y=function(t,e){return e=e||t,new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate(),e.getHours(),e.getMinutes(),e.getSeconds(),e.getMilliseconds()))},L=function(t){return new Date(t.getTime())},M=function(t){for(var e=[],n=0;n<t.length;n++)e.push(L(t[n]));return e},_=function(t){t.sort((function(t,e){return t.getTime()-e.getTime()}))},R=function(t,e){void 0===e&&(e=!0);var n=new Date(t);return[y(n.getUTCFullYear().toString(),4,"0"),y(n.getUTCMonth()+1,2,"0"),y(n.getUTCDate(),2,"0"),"T",y(n.getUTCHours(),2,"0"),y(n.getUTCMinutes(),2,"0"),y(n.getUTCSeconds(),2,"0"),e?"Z":""].join("")},N=function(t){var e=/^(\d{4})(\d{2})(\d{2})(T(\d{2})(\d{2})(\d{2})Z?)?$/.exec(t);if(!e)throw new Error("Invalid UNTIL value: ".concat(t));return new Date(Date.UTC(parseInt(e[1],10),parseInt(e[2],10)-1,parseInt(e[3],10),parseInt(e[5],10)||0,parseInt(e[6],10)||0,parseInt(e[7],10)||0))},A=function(t,e){return t.toLocaleString("sv-SE",{timeZone:e}).replace(" ","T")+"Z"};const C=function(){function t(t,e){this.minDate=null,this.maxDate=null,this._result=[],this.total=0,this.method=t,this.args=e,"between"===t?(this.maxDate=e.inc?e.before:new Date(e.before.getTime()-1),this.minDate=e.inc?e.after:new Date(e.after.getTime()+1)):"before"===t?this.maxDate=e.inc?e.dt:new Date(e.dt.getTime()-1):"after"===t&&(this.minDate=e.inc?e.dt:new Date(e.dt.getTime()+1))}return t.prototype.accept=function(t){++this.total;var e=this.minDate&&t<this.minDate,n=this.maxDate&&t>this.maxDate;if("between"===this.method){if(e)return!0;if(n)return!1}else if("before"===this.method){if(n)return!1}else if("after"===this.method)return!!e||(this.add(t),!1);return this.add(t)},t.prototype.add=function(t){return this._result.push(t),!0},t.prototype.getValue=function(){var t=this._result;switch(this.method){case"all":case"between":return t;default:return t.length?t[t.length-1]:null}},t.prototype.clone=function(){return new t(this.method,this.args)},t}();var I=function(t,e){return I=Object.setPrototypeOf||{__proto__:[]}instanceof Array&&function(t,e){t.__proto__=e}||function(t,e){for(var n in e)Object.prototype.hasOwnProperty.call(e,n)&&(t[n]=e[n])},I(t,e)};function j(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Class extends value "+String(e)+" is not a constructor or null");function n(){this.constructor=t}I(t,e),t.prototype=null===e?Object.create(e):(n.prototype=e.prototype,new n)}var W=function(){return W=Object.assign||function(t){for(var e,n=1,r=arguments.length;n<r;n++)for(var i in e=arguments[n])Object.prototype.hasOwnProperty.call(e,i)&&(t[i]=e[i]);return t},W.apply(this,arguments)};Object.create;function H(t,e,n){if(n||2===arguments.length)for(var r,i=0,o=e.length;i<o;i++)!r&&i in e||(r||(r=Array.prototype.slice.call(e,0,i)),r[i]=e[i]);return t.concat(r||Array.prototype.slice.call(e))}Object.create;const q=function(t){function e(e,n,r){var i=t.call(this,e,n)||this;return i.iterator=r,i}return j(e,t),e.prototype.add=function(t){return!!this.iterator(t,this._result.length)&&(this._result.push(t),!0)},e}(C);const P={dayNames:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],monthNames:["January","February","March","April","May","June","July","August","September","October","November","December"],tokens:{SKIP:/^[ \r\n\t]+|^\.$/,number:/^[1-9][0-9]*/,numberAsText:/^(one|two|three)/i,every:/^every/i,"day(s)":/^days?/i,"weekday(s)":/^weekdays?/i,"week(s)":/^weeks?/i,"hour(s)":/^hours?/i,"minute(s)":/^minutes?/i,"month(s)":/^months?/i,"year(s)":/^years?/i,on:/^(on|in)/i,at:/^(at)/i,the:/^the/i,first:/^first/i,second:/^second/i,third:/^third/i,nth:/^([1-9][0-9]*)(\.|th|nd|rd|st)/i,last:/^last/i,for:/^for/i,"time(s)":/^times?/i,until:/^(un)?til/i,monday:/^mo(n(day)?)?/i,tuesday:/^tu(e(s(day)?)?)?/i,wednesday:/^we(d(n(esday)?)?)?/i,thursday:/^th(u(r(sday)?)?)?/i,friday:/^fr(i(day)?)?/i,saturday:/^sa(t(urday)?)?/i,sunday:/^su(n(day)?)?/i,january:/^jan(uary)?/i,february:/^feb(ruary)?/i,march:/^mar(ch)?/i,april:/^apr(il)?/i,may:/^may/i,june:/^june?/i,july:/^july?/i,august:/^aug(ust)?/i,september:/^sep(t(ember)?)?/i,october:/^oct(ober)?/i,november:/^nov(ember)?/i,december:/^dec(ember)?/i,comma:/^(,\s*|(and|or)\s*)+/i}};var F=function(t,e){return-1!==t.indexOf(e)},z=function(t){return t.toString()},K=function(t,e,n){return"".concat(e," ").concat(n,", ").concat(t)};const B=function(){function t(t,e,n,r){if(void 0===e&&(e=z),void 0===n&&(n=P),void 0===r&&(r=K),this.text=[],this.language=n||P,this.gettext=e,this.dateFormatter=r,this.rrule=t,this.options=t.options,this.origOptions=t.origOptions,this.origOptions.bymonthday){var o=[].concat(this.options.bymonthday),a=[].concat(this.options.bynmonthday);o.sort((function(t,e){return t-e})),a.sort((function(t,e){return e-t})),this.bymonthday=o.concat(a),this.bymonthday.length||(this.bymonthday=null)}if(i(this.origOptions.byweekday)){var u=s(this.origOptions.byweekday)?this.origOptions.byweekday:[this.origOptions.byweekday],h=String(u);this.byweekday={allWeeks:u.filter((function(t){return!t.n})),someWeeks:u.filter((function(t){return Boolean(t.n)})),isWeekdays:-1!==h.indexOf("MO")&&-1!==h.indexOf("TU")&&-1!==h.indexOf("WE")&&-1!==h.indexOf("TH")&&-1!==h.indexOf("FR")&&-1===h.indexOf("SA")&&-1===h.indexOf("SU"),isEveryDay:-1!==h.indexOf("MO")&&-1!==h.indexOf("TU")&&-1!==h.indexOf("WE")&&-1!==h.indexOf("TH")&&-1!==h.indexOf("FR")&&-1!==h.indexOf("SA")&&-1!==h.indexOf("SU")};var y=function(t,e){return t.weekday-e.weekday};this.byweekday.allWeeks.sort(y),this.byweekday.someWeeks.sort(y),this.byweekday.allWeeks.length||(this.byweekday.allWeeks=null),this.byweekday.someWeeks.length||(this.byweekday.someWeeks=null)}else this.byweekday=null}return t.isFullyConvertible=function(e){if(!(e.options.freq in t.IMPLEMENTED))return!1;if(e.origOptions.until&&e.origOptions.count)return!1;for(var n in e.origOptions){if(F(["dtstart","tzid","wkst","freq"],n))return!0;if(!F(t.IMPLEMENTED[e.options.freq],n))return!1}return!0},t.prototype.isFullyConvertible=function(){return t.isFullyConvertible(this.rrule)},t.prototype.toString=function(){var e=this.gettext;if(!(this.options.freq in t.IMPLEMENTED))return e("RRule error: Unable to fully convert this rrule to text");if(this.text=[e("every")],this[Pt.FREQUENCIES[this.options.freq]](),this.options.until){this.add(e("until"));var n=this.options.until;this.add(this.dateFormatter(n.getUTCFullYear(),this.language.monthNames[n.getUTCMonth()],n.getUTCDate()))}else this.options.count&&this.add(e("for")).add(this.options.count.toString()).add(this.plural(this.options.count)?e("times"):e("time"));return this.isFullyConvertible()||this.add(e("(~ approximate)")),this.text.join("")},t.prototype.HOURLY=function(){var t=this.gettext;1!==this.options.interval&&this.add(this.options.interval.toString()),this.add(this.plural(this.options.interval)?t("hours"):t("hour"))},t.prototype.MINUTELY=function(){var t=this.gettext;1!==this.options.interval&&this.add(this.options.interval.toString()),this.add(this.plural(this.options.interval)?t("minutes"):t("minute"))},t.prototype.DAILY=function(){var t=this.gettext;1!==this.options.interval&&this.add(this.options.interval.toString()),this.byweekday&&this.byweekday.isWeekdays?this.add(this.plural(this.options.interval)?t("weekdays"):t("weekday")):this.add(this.plural(this.options.interval)?t("days"):t("day")),this.origOptions.bymonth&&(this.add(t("in")),this._bymonth()),this.bymonthday?this._bymonthday():this.byweekday?this._byweekday():this.origOptions.byhour&&this._byhour()},t.prototype.WEEKLY=function(){var t=this.gettext;1!==this.options.interval&&this.add(this.options.interval.toString()).add(this.plural(this.options.interval)?t("weeks"):t("week")),this.byweekday&&this.byweekday.isWeekdays?1===this.options.interval?this.add(this.plural(this.options.interval)?t("weekdays"):t("weekday")):this.add(t("on")).add(t("weekdays")):this.byweekday&&this.byweekday.isEveryDay?this.add(this.plural(this.options.interval)?t("days"):t("day")):(1===this.options.interval&&this.add(t("week")),this.origOptions.bymonth&&(this.add(t("in")),this._bymonth()),this.bymonthday?this._bymonthday():this.byweekday&&this._byweekday(),this.origOptions.byhour&&this._byhour())},t.prototype.MONTHLY=function(){var t=this.gettext;this.origOptions.bymonth?(1!==this.options.interval&&(this.add(this.options.interval.toString()).add(t("months")),this.plural(this.options.interval)&&this.add(t("in"))),this._bymonth()):(1!==this.options.interval&&this.add(this.options.interval.toString()),this.add(this.plural(this.options.interval)?t("months"):t("month"))),this.bymonthday?this._bymonthday():this.byweekday&&this.byweekday.isWeekdays?this.add(t("on")).add(t("weekdays")):this.byweekday&&this._byweekday()},t.prototype.YEARLY=function(){var t=this.gettext;this.origOptions.bymonth?(1!==this.options.interval&&(this.add(this.options.interval.toString()),this.add(t("years"))),this._bymonth()):(1!==this.options.interval&&this.add(this.options.interval.toString()),this.add(this.plural(this.options.interval)?t("years"):t("year"))),this.bymonthday?this._bymonthday():this.byweekday&&this._byweekday(),this.options.byyearday&&this.add(t("on the")).add(this.list(this.options.byyearday,this.nth,t("and"))).add(t("day")),this.options.byweekno&&this.add(t("in")).add(this.plural(this.options.byweekno.length)?t("weeks"):t("week")).add(this.list(this.options.byweekno,void 0,t("and")))},t.prototype._bymonthday=function(){var t=this.gettext;this.byweekday&&this.byweekday.allWeeks?this.add(t("on")).add(this.list(this.byweekday.allWeeks,this.weekdaytext,t("or"))).add(t("the")).add(this.list(this.bymonthday,this.nth,t("or"))):this.add(t("on the")).add(this.list(this.bymonthday,this.nth,t("and")))},t.prototype._byweekday=function(){var t=this.gettext;this.byweekday.allWeeks&&!this.byweekday.isWeekdays&&this.add(t("on")).add(this.list(this.byweekday.allWeeks,this.weekdaytext)),this.byweekday.someWeeks&&(this.byweekday.allWeeks&&this.add(t("and")),this.add(t("on the")).add(this.list(this.byweekday.someWeeks,this.weekdaytext,t("and"))))},t.prototype._byhour=function(){var t=this.gettext;this.add(t("at")).add(this.list(this.origOptions.byhour,void 0,t("and")))},t.prototype._bymonth=function(){this.add(this.list(this.options.bymonth,this.monthtext,this.gettext("and")))},t.prototype.nth=function(t){var e;t=parseInt(t.toString(),10);var n=this.gettext;if(-1===t)return n("last");var r=Math.abs(t);switch(r){case 1:case 21:case 31:e=r+n("st");break;case 2:case 22:e=r+n("nd");break;case 3:case 23:e=r+n("rd");break;default:e=r+n("th")}return t<0?e+" "+n("last"):e},t.prototype.monthtext=function(t){return this.language.monthNames[t-1]},t.prototype.weekdaytext=function(t){var e=o(t)?(t+1)%7:t.getJsWeekday();return(t.n?this.nth(t.n)+" ":"")+this.language.dayNames[e]},t.prototype.plural=function(t){return t%100!=1},t.prototype.add=function(t){return this.text.push(" "),this.text.push(t),this},t.prototype.list=function(t,e,n,r){var i=this;void 0===r&&(r=","),s(t)||(t=[t]);e=e||function(t){return t.toString()};var o=function(t){return e&&e.call(i,t)};return n?function(t,e,n){for(var r="",i=0;i<t.length;i++)0!==i&&(i===t.length-1?r+=" "+n+" ":r+=e+" "),r+=t[i];return r}(t.map(o),r,n):t.map(o).join(r+" ")},t}();var Z,X=function(){function t(t){this.done=!0,this.rules=t}return t.prototype.start=function(t){return this.text=t,this.done=!1,this.nextSymbol()},t.prototype.isDone=function(){return this.done&&null===this.symbol},t.prototype.nextSymbol=function(){var t,e;this.symbol=null,this.value=null;do{if(this.done)return!1;for(var n in t=null,this.rules){var r=this.rules[n].exec(this.text);r&&(null===t||r[0].length>t[0].length)&&(t=r,e=n)}if(null!=t&&(this.text=this.text.substr(t[0].length),""===this.text&&(this.done=!0)),null==t)return this.done=!0,this.symbol=null,void(this.value=null)}while("SKIP"===e);return this.symbol=e,this.value=t,!0},t.prototype.accept=function(t){if(this.symbol===t){if(this.value){var e=this.value;return this.nextSymbol(),e}return this.nextSymbol(),!0}return!1},t.prototype.acceptNumber=function(){return this.accept("number")},t.prototype.expect=function(t){if(this.accept(t))return!0;throw new Error("expected "+t+" but found "+this.symbol)},t}();function G(t,e){void 0===e&&(e=P);var n={},r=new X(e.tokens);return r.start(t)?(function(){r.expect("every");var t=r.acceptNumber();t&&(n.interval=parseInt(t[0],10));if(r.isDone())throw new Error("Unexpected end");switch(r.symbol){case"day(s)":n.freq=Pt.DAILY,r.nextSymbol()&&(o(),h());break;case"weekday(s)":n.freq=Pt.WEEKLY,n.byweekday=[Pt.MO,Pt.TU,Pt.WE,Pt.TH,Pt.FR],r.nextSymbol(),o(),h();break;case"week(s)":n.freq=Pt.WEEKLY,r.nextSymbol()&&(i(),o(),h());break;case"hour(s)":n.freq=Pt.HOURLY,r.nextSymbol()&&(i(),h());break;case"minute(s)":n.freq=Pt.MINUTELY,r.nextSymbol()&&(i(),h());break;case"month(s)":n.freq=Pt.MONTHLY,r.nextSymbol()&&(i(),h());break;case"year(s)":n.freq=Pt.YEARLY,r.nextSymbol()&&(i(),h());break;case"monday":case"tuesday":case"wednesday":case"thursday":case"friday":case"saturday":case"sunday":n.freq=Pt.WEEKLY;var e=r.symbol.substr(0,2).toUpperCase();if(n.byweekday=[Pt[e]],!r.nextSymbol())return;for(;r.accept("comma");){if(r.isDone())throw new Error("Unexpected end");var y=s();if(!y)throw new Error("Unexpected symbol "+r.symbol+", expected weekday");n.byweekday.push(Pt[y]),r.nextSymbol()}o(),function(){r.accept("on"),r.accept("the");var t=u();if(!t)return;n.bymonthday=[t],r.nextSymbol();for(;r.accept("comma");){if(!(t=u()))throw new Error("Unexpected symbol "+r.symbol+"; expected monthday");n.bymonthday.push(t),r.nextSymbol()}}(),h();break;case"january":case"february":case"march":case"april":case"may":case"june":case"july":case"august":case"september":case"october":case"november":case"december":if(n.freq=Pt.YEARLY,n.bymonth=[a()],!r.nextSymbol())return;for(;r.accept("comma");){if(r.isDone())throw new Error("Unexpected end");var c=a();if(!c)throw new Error("Unexpected symbol "+r.symbol+", expected month");n.bymonth.push(c),r.nextSymbol()}i(),h();break;default:throw new Error("Unknown symbol")}}(),n):null;function i(){var t=r.accept("on"),e=r.accept("the");if(t||e)do{var i=u(),o=s(),h=a();if(i)o?(r.nextSymbol(),n.byweekday||(n.byweekday=[]),n.byweekday.push(Pt[o].nth(i))):(n.bymonthday||(n.bymonthday=[]),n.bymonthday.push(i),r.accept("day(s)"));else if(o)r.nextSymbol(),n.byweekday||(n.byweekday=[]),n.byweekday.push(Pt[o]);else if("weekday(s)"===r.symbol)r.nextSymbol(),n.byweekday||(n.byweekday=[Pt.MO,Pt.TU,Pt.WE,Pt.TH,Pt.FR]);else if("week(s)"===r.symbol){r.nextSymbol();var y=r.acceptNumber();if(!y)throw new Error("Unexpected symbol "+r.symbol+", expected week number");for(n.byweekno=[parseInt(y[0],10)];r.accept("comma");){if(!(y=r.acceptNumber()))throw new Error("Unexpected symbol "+r.symbol+"; expected monthday");n.byweekno.push(parseInt(y[0],10))}}else{if(!h)return;r.nextSymbol(),n.bymonth||(n.bymonth=[]),n.bymonth.push(h)}}while(r.accept("comma")||r.accept("the")||r.accept("on"))}function o(){if(r.accept("at"))do{var t=r.acceptNumber();if(!t)throw new Error("Unexpected symbol "+r.symbol+", expected hour");for(n.byhour=[parseInt(t[0],10)];r.accept("comma");){if(!(t=r.acceptNumber()))throw new Error("Unexpected symbol "+r.symbol+"; expected hour");n.byhour.push(parseInt(t[0],10))}}while(r.accept("comma")||r.accept("at"))}function a(){switch(r.symbol){case"january":return 1;case"february":return 2;case"march":return 3;case"april":return 4;case"may":return 5;case"june":return 6;case"july":return 7;case"august":return 8;case"september":return 9;case"october":return 10;case"november":return 11;case"december":return 12;default:return!1}}function s(){switch(r.symbol){case"monday":case"tuesday":case"wednesday":case"thursday":case"friday":case"saturday":case"sunday":return r.symbol.substr(0,2).toUpperCase();default:return!1}}function u(){switch(r.symbol){case"last":return r.nextSymbol(),-1;case"first":return r.nextSymbol(),1;case"second":return r.nextSymbol(),r.accept("last")?-2:2;case"third":return r.nextSymbol(),r.accept("last")?-3:3;case"nth":var t=parseInt(r.value[1],10);if(t<-366||t>366)throw new Error("Nth out of range: "+t);return r.nextSymbol(),r.accept("last")?-t:t;default:return!1}}function h(){if("until"===r.symbol){var t=Date.parse(r.text);if(!t)throw new Error("Cannot parse until date:"+r.text);n.until=new Date(t)}else r.accept("for")&&(n.count=parseInt(r.value[0],10),r.expect("number"))}}function Q(t){return t<Z.HOURLY}!function(t){t[t.YEARLY=0]="YEARLY",t[t.MONTHLY=1]="MONTHLY",t[t.WEEKLY=2]="WEEKLY",t[t.DAILY=3]="DAILY",t[t.HOURLY=4]="HOURLY",t[t.MINUTELY=5]="MINUTELY",t[t.SECONDLY=6]="SECONDLY"}(Z||(Z={}));var $=function(t,e){return void 0===e&&(e=P),new Pt(G(t,e)||void 0)},J=["count","until","interval","byweekday","bymonthday","bymonth"];B.IMPLEMENTED=[],B.IMPLEMENTED[Z.HOURLY]=J,B.IMPLEMENTED[Z.MINUTELY]=J,B.IMPLEMENTED[Z.DAILY]=["byhour"].concat(J),B.IMPLEMENTED[Z.WEEKLY]=J,B.IMPLEMENTED[Z.MONTHLY]=J,B.IMPLEMENTED[Z.YEARLY]=["byweekno","byyearday"].concat(J);var V=B.isFullyConvertible,tt=function(){function t(t,e,n,r){this.hour=t,this.minute=e,this.second=n,this.millisecond=r||0}return t.prototype.getHours=function(){return this.hour},t.prototype.getMinutes=function(){return this.minute},t.prototype.getSeconds=function(){return this.second},t.prototype.getMilliseconds=function(){return this.millisecond},t.prototype.getTime=function(){return 1e3*(60*this.hour*60+60*this.minute+this.second)+this.millisecond},t}(),et=function(t){function e(e,n,r,i,o,a,s){var u=t.call(this,i,o,a,s)||this;return u.year=e,u.month=n,u.day=r,u}return j(e,t),e.fromDate=function(t){return new this(t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate(),t.getUTCHours(),t.getUTCMinutes(),t.getUTCSeconds(),t.valueOf()%1e3)},e.prototype.getWeekday=function(){return S(new Date(this.getTime()))},e.prototype.getTime=function(){return new Date(Date.UTC(this.year,this.month-1,this.day,this.hour,this.minute,this.second,this.millisecond)).getTime()},e.prototype.getDay=function(){return this.day},e.prototype.getMonth=function(){return this.month},e.prototype.getYear=function(){return this.year},e.prototype.addYears=function(t){this.year+=t},e.prototype.addMonths=function(t){if(this.month+=t,this.month>12){var e=Math.floor(this.month/12),n=c(this.month,12);this.month=n,this.year+=e,0===this.month&&(this.month=12,--this.year)}},e.prototype.addWeekly=function(t,e){e>this.getWeekday()?this.day+=-(this.getWeekday()+1+(6-e))+7*t:this.day+=-(this.getWeekday()-e)+7*t,this.fixDay()},e.prototype.addDaily=function(t){this.day+=t,this.fixDay()},e.prototype.addHours=function(t,e,n){for(e&&(this.hour+=Math.floor((23-this.hour)/t)*t);;){this.hour+=t;var r=d(this.hour,24),i=r.div,o=r.mod;if(i&&(this.hour=o,this.addDaily(i)),l(n)||p(n,this.hour))break}},e.prototype.addMinutes=function(t,e,n,r){for(e&&(this.minute+=Math.floor((1439-(60*this.hour+this.minute))/t)*t);;){this.minute+=t;var i=d(this.minute,60),o=i.div,a=i.mod;if(o&&(this.minute=a,this.addHours(o,!1,n)),(l(n)||p(n,this.hour))&&(l(r)||p(r,this.minute)))break}},e.prototype.addSeconds=function(t,e,n,r,i){for(e&&(this.second+=Math.floor((86399-(3600*this.hour+60*this.minute+this.second))/t)*t);;){this.second+=t;var o=d(this.second,60),a=o.div,s=o.mod;if(a&&(this.second=s,this.addMinutes(a,!1,n,r)),(l(n)||p(n,this.hour))&&(l(r)||p(r,this.minute))&&(l(i)||p(i,this.second)))break}},e.prototype.fixDay=function(){if(!(this.day<=28)){var t=U(this.year,this.month-1)[1];if(!(this.day<=t))for(;this.day>t;){if(this.day-=t,++this.month,13===this.month&&(this.month=1,++this.year,this.year>9999))return;t=U(this.year,this.month-1)[1]}}},e.prototype.add=function(t,e){var n=t.freq,r=t.interval,i=t.wkst,o=t.byhour,a=t.byminute,s=t.bysecond;switch(n){case Z.YEARLY:return this.addYears(r);case Z.MONTHLY:return this.addMonths(r);case Z.WEEKLY:return this.addWeekly(r,i);case Z.DAILY:return this.addDaily(r);case Z.HOURLY:return this.addHours(r,e,o);case Z.MINUTELY:return this.addMinutes(r,e,o,a);case Z.SECONDLY:return this.addSeconds(r,e,o,a,s)}},e}(tt);function nt(t){for(var e=[],n=0,r=Object.keys(t);n<r.length;n++){var i=r[n];p(qt,i)||e.push(i),E(t[i])&&!T(t[i])&&e.push(i)}if(e.length)throw new Error("Invalid options: "+e.join(", "));return W({},t)}function rt(t){var e=W(W({},Ht),nt(t));if(i(e.byeaster)&&(e.freq=Pt.YEARLY),!i(e.freq)||!Pt.FREQUENCIES[e.freq])throw new Error("Invalid frequency: ".concat(e.freq," ").concat(t.freq));if(e.dtstart||(e.dtstart=new Date((new Date).setMilliseconds(0))),i(e.wkst)?o(e.wkst)||(e.wkst=e.wkst.weekday):e.wkst=Pt.MO.weekday,i(e.bysetpos)){o(e.bysetpos)&&(e.bysetpos=[e.bysetpos]);for(var n=0;n<e.bysetpos.length;n++){if(0===(y=e.bysetpos[n])||!(y>=-366&&y<=366))throw new Error("bysetpos must be between 1 and 366, or between -366 and -1")}}if(!(Boolean(e.byweekno)||f(e.byweekno)||f(e.byyearday)||Boolean(e.bymonthday)||f(e.bymonthday)||i(e.byweekday)||i(e.byeaster)))switch(e.freq){case Pt.YEARLY:e.bymonth||(e.bymonth=e.dtstart.getUTCMonth()+1),e.bymonthday=e.dtstart.getUTCDate();break;case Pt.MONTHLY:e.bymonthday=e.dtstart.getUTCDate();break;case Pt.WEEKLY:e.byweekday=[S(e.dtstart)]}if(i(e.bymonth)&&!s(e.bymonth)&&(e.bymonth=[e.bymonth]),i(e.byyearday)&&!s(e.byyearday)&&o(e.byyearday)&&(e.byyearday=[e.byyearday]),i(e.bymonthday))if(s(e.bymonthday)){var u=[],h=[];for(n=0;n<e.bymonthday.length;n++){var y;(y=e.bymonthday[n])>0?u.push(y):y<0&&h.push(y)}e.bymonthday=u,e.bynmonthday=h}else e.bymonthday<0?(e.bynmonthday=[e.bymonthday],e.bymonthday=[]):(e.bynmonthday=[],e.bymonthday=[e.bymonthday]);else e.bymonthday=[],e.bynmonthday=[];if(i(e.byweekno)&&!s(e.byweekno)&&(e.byweekno=[e.byweekno]),i(e.byweekday))if(o(e.byweekday))e.byweekday=[e.byweekday],e.bynweekday=null;else if(a(e.byweekday))e.byweekday=[r.fromStr(e.byweekday).weekday],e.bynweekday=null;else if(e.byweekday instanceof r)!e.byweekday.n||e.freq>Pt.MONTHLY?(e.byweekday=[e.byweekday.weekday],e.bynweekday=null):(e.bynweekday=[[e.byweekday.weekday,e.byweekday.n]],e.byweekday=null);else{var c=[],d=[];for(n=0;n<e.byweekday.length;n++){var l=e.byweekday[n];o(l)?c.push(l):a(l)?c.push(r.fromStr(l).weekday):!l.n||e.freq>Pt.MONTHLY?c.push(l.weekday):d.push([l.weekday,l.n])}e.byweekday=f(c)?c:null,e.bynweekday=f(d)?d:null}else e.bynweekday=null;return i(e.byhour)?o(e.byhour)&&(e.byhour=[e.byhour]):e.byhour=e.freq<Pt.HOURLY?[e.dtstart.getUTCHours()]:null,i(e.byminute)?o(e.byminute)&&(e.byminute=[e.byminute]):e.byminute=e.freq<Pt.MINUTELY?[e.dtstart.getUTCMinutes()]:null,i(e.bysecond)?o(e.bysecond)&&(e.bysecond=[e.bysecond]):e.bysecond=e.freq<Pt.SECONDLY?[e.dtstart.getUTCSeconds()]:null,{parsedOptions:e}}function it(t){var e=t.split("\n").map(at).filter((function(t){return null!==t}));return W(W({},e[0]),e[1])}function ot(t){var e={},n=/DTSTART(?:;TZID=([^:=]+?))?(?::|=)([^;\s]+)/i.exec(t);if(!n)return e;var r=n[1],i=n[2];return r&&(e.tzid=r),e.dtstart=N(i),e}function at(t){if(!(t=t.replace(/^\s+|\s+$/,"")).length)return null;var e=/^([A-Z]+?)[:;]/.exec(t.toUpperCase());if(!e)return st(t);var n=e[1];switch(n.toUpperCase()){case"RRULE":case"EXRULE":return st(t);case"DTSTART":return ot(t);default:throw new Error("Unsupported RFC prop ".concat(n," in ").concat(t))}}function st(t){var e=ot(t.replace(/^RRULE:/i,""));return t.replace(/^(?:RRULE|EXRULE):/i,"").split(";").forEach((function(n){var i=n.split("="),o=i[0],a=i[1];switch(o.toUpperCase()){case"FREQ":e.freq=Z[a.toUpperCase()];break;case"WKST":e.wkst=Wt[a.toUpperCase()];break;case"COUNT":case"INTERVAL":case"BYSETPOS":case"BYMONTH":case"BYMONTHDAY":case"BYYEARDAY":case"BYWEEKNO":case"BYHOUR":case"BYMINUTE":case"BYSECOND":var s=function(t){if(-1!==t.indexOf(",")){return t.split(",").map(ut)}return ut(t)}(a),u=o.toLowerCase();e[u]=s;break;case"BYWEEKDAY":case"BYDAY":e.byweekday=function(t){return t.split(",").map((function(t){if(2===t.length)return Wt[t];var e=t.match(/^([+-]?\d{1,2})([A-Z]{2})$/);if(!e||e.length<3)throw new SyntaxError("Invalid weekday string: ".concat(t));var n=Number(e[1]),i=e[2],o=Wt[i].weekday;return new r(o,n)}))}(a);break;case"DTSTART":case"TZID":var h=ot(t);e.tzid=h.tzid,e.dtstart=h.dtstart;break;case"UNTIL":e.until=N(a);break;case"BYEASTER":e.byeaster=Number(a);break;default:throw new Error("Unknown RRULE property '"+o+"'")}})),e}function ut(t){return/^[+-]?\d+$/.test(t)?Number(t):t}var ht=function(){function t(t,e){if(isNaN(t.getTime()))throw new RangeError("Invalid date passed to DateWithZone");this.date=t,this.tzid=e}return Object.defineProperty(t.prototype,"isUTC",{get:function(){return!this.tzid||"UTC"===this.tzid.toUpperCase()},enumerable:!1,configurable:!0}),t.prototype.toString=function(){var t=R(this.date.getTime(),this.isUTC);return this.isUTC?":".concat(t):";TZID=".concat(this.tzid,":").concat(t)},t.prototype.getTime=function(){return this.date.getTime()},t.prototype.rezonedDate=function(){return this.isUTC?this.date:function(t,e){var n=Intl.DateTimeFormat().resolvedOptions().timeZone,r=new Date(A(t,n)),i=new Date(A(t,null!=e?e:"UTC")).getTime()-r.getTime();return new Date(t.getTime()-i)}(this.date,this.tzid)},t}();function yt(t){for(var e,n=[],a="",u=Object.keys(t),h=Object.keys(Ht),y=0;y<u.length;y++)if("tzid"!==u[y]&&p(h,u[y])){var c=u[y].toUpperCase(),d=t[u[y]],l="";if(i(d)&&(!s(d)||d.length)){switch(c){case"FREQ":l=Pt.FREQUENCIES[t.freq];break;case"WKST":l=o(d)?new r(d).toString():d.toString();break;case"BYWEEKDAY":c="BYDAY",l=(e=d,s(e)?e:[e]).map((function(t){return t instanceof r?t:s(t)?new r(t[0],t[1]):new r(t)})).toString();break;case"DTSTART":a=ct(d,t.tzid);break;case"UNTIL":l=R(d,!t.tzid);break;default:if(s(d)){for(var f=[],b=0;b<d.length;b++)f[b]=String(d[b]);l=f.toString()}else l=String(d)}l&&n.push([c,l])}}var m=n.map((function(t){var e=t[0],n=t[1];return"".concat(e,"=").concat(n.toString())})).join(";"),w="";return""!==m&&(w="RRULE:".concat(m)),[a,w].filter((function(t){return!!t})).join("\n")}function ct(t,e){return t?"DTSTART"+new ht(new Date(t),e).toString():""}function dt(t,e){return Array.isArray(t)?!!Array.isArray(e)&&(t.length===e.length&&t.every((function(t,n){return t.getTime()===e[n].getTime()}))):t instanceof Date?e instanceof Date&&t.getTime()===e.getTime():t===e}var lt=function(){function t(){this.all=!1,this.before=[],this.after=[],this.between=[]}return t.prototype._cacheAdd=function(t,e,n){e&&(e=e instanceof Date?L(e):M(e)),"all"===t?this.all=e:(n._value=e,this[t].push(n))},t.prototype._cacheGet=function(t,e){var n=!1,r=e?Object.keys(e):[],i=function(t){for(var n=0;n<r.length;n++){var i=r[n];if(!dt(e[i],t[i]))return!0}return!1},o=this[t];if("all"===t)n=this.all;else if(s(o))for(var a=0;a<o.length;a++){var u=o[a];if(!r.length||!i(u)){n=u._value;break}}if(!n&&this.all){var h=new C(t,e);for(a=0;a<this.all.length&&h.accept(this.all[a]);a++);n=h.getValue(),this._cacheAdd(t,n,e)}return s(n)?M(n):n instanceof Date?L(n):n},t}(),ft=H(H(H(H(H(H(H(H(H(H(H(H(H([],h(1,31),!0),h(2,28),!0),h(3,31),!0),h(4,30),!0),h(5,31),!0),h(6,30),!0),h(7,31),!0),h(8,31),!0),h(9,30),!0),h(10,31),!0),h(11,30),!0),h(12,31),!0),h(1,7),!0),pt=H(H(H(H(H(H(H(H(H(H(H(H(H([],h(1,31),!0),h(2,29),!0),h(3,31),!0),h(4,30),!0),h(5,31),!0),h(6,30),!0),h(7,31),!0),h(8,31),!0),h(9,30),!0),h(10,31),!0),h(11,30),!0),h(12,31),!0),h(1,7),!0),bt=u(1,29),mt=u(1,30),wt=u(1,31),vt=u(1,32),gt=H(H(H(H(H(H(H(H(H(H(H(H(H([],vt,!0),mt,!0),vt,!0),wt,!0),vt,!0),wt,!0),vt,!0),vt,!0),wt,!0),vt,!0),wt,!0),vt,!0),vt.slice(0,7),!0),kt=H(H(H(H(H(H(H(H(H(H(H(H(H([],vt,!0),bt,!0),vt,!0),wt,!0),vt,!0),wt,!0),vt,!0),vt,!0),wt,!0),vt,!0),wt,!0),vt,!0),vt.slice(0,7),!0),Et=u(-28,0),Tt=u(-29,0),xt=u(-30,0),Dt=u(-31,0),Ot=H(H(H(H(H(H(H(H(H(H(H(H(H([],Dt,!0),Tt,!0),Dt,!0),xt,!0),Dt,!0),xt,!0),Dt,!0),Dt,!0),xt,!0),Dt,!0),xt,!0),Dt,!0),Dt.slice(0,7),!0),St=H(H(H(H(H(H(H(H(H(H(H(H(H([],Dt,!0),Et,!0),Dt,!0),xt,!0),Dt,!0),xt,!0),Dt,!0),Dt,!0),xt,!0),Dt,!0),xt,!0),Dt,!0),Dt.slice(0,7),!0),Ut=[0,31,60,91,121,152,182,213,244,274,305,335,366],Yt=[0,31,59,90,120,151,181,212,243,273,304,334,365],Lt=function(){for(var t=[],e=0;e<55;e++)t=t.concat(u(7));return t}();function Mt(t,e){var n,r,i=b(t,1,1),o=k(t)?366:365,a=k(t+1)?366:365,s=x(i),u=S(i),y=W(W({yearlen:o,nextyearlen:a,yearordinal:s,yearweekday:u},function(t){var e=k(t)?366:365,n=b(t,1,1),r=S(n);if(365===e)return{mmask:ft,mdaymask:kt,nmdaymask:St,wdaymask:Lt.slice(r),mrange:Yt};return{mmask:pt,mdaymask:gt,nmdaymask:Ot,wdaymask:Lt.slice(r),mrange:Ut}}(t)),{wnomask:null});if(l(e.byweekno))return y;y.wnomask=h(0,o+7);var d=n=c(7-u+e.wkst,7);d>=4?(d=0,r=y.yearlen+c(u-e.wkst,7)):r=o-d;for(var f=Math.floor(r/7),m=c(r,7),w=Math.floor(f+m/4),v=0;v<e.byweekno.length;v++){var g=e.byweekno[v];if(g<0&&(g+=w+1),g>0&&g<=w){var E=void 0;g>1?(E=d+7*(g-1),d!==n&&(E-=7-n)):E=d;for(var T=0;T<7&&(y.wnomask[E]=1,E++,y.wdaymask[E]!==e.wkst);T++);}}if(p(e.byweekno,1)){E=d+7*w;if(d!==n&&(E-=7-n),E<o)for(v=0;v<7&&(y.wnomask[E]=1,E+=1,y.wdaymask[E]!==e.wkst);v++);}if(d){var D=void 0;if(p(e.byweekno,-1))D=-1;else{var O=S(b(t-1,1,1)),U=c(7-O.valueOf()+e.wkst,7),Y=k(t-1)?366:365,L=void 0;U>=4?(U=0,L=Y+c(O-e.wkst,7)):L=o-d,D=Math.floor(52+c(L,7)/4)}if(p(e.byweekno,D))for(E=0;E<d;E++)y.wnomask[E]=1}return y}const _t=function(){function t(t){this.options=t}return t.prototype.rebuild=function(t,e){var n=this.options;if(t!==this.lastyear&&(this.yearinfo=Mt(t,n)),f(n.bynweekday)&&(e!==this.lastmonth||t!==this.lastyear)){var r=this.yearinfo,o=r.yearlen,a=r.mrange,s=r.wdaymask;this.monthinfo=function(t,e,n,r,i,o){var a={lastyear:t,lastmonth:e,nwdaymask:[]},s=[];if(o.freq===Pt.YEARLY)if(l(o.bymonth))s=[[0,n]];else for(var u=0;u<o.bymonth.length;u++)e=o.bymonth[u],s.push(r.slice(e-1,e+1));else o.freq===Pt.MONTHLY&&(s=[r.slice(e-1,e+1)]);if(l(s))return a;for(a.nwdaymask=h(0,n),u=0;u<s.length;u++)for(var y=s[u],d=y[0],f=y[1]-1,p=0;p<o.bynweekday.length;p++){var b=void 0,m=o.bynweekday[p],w=m[0],v=m[1];v<0?(b=f+7*(v+1),b-=c(i[b]-w,7)):(b=d+7*(v-1),b+=c(7-i[b]+w,7)),d<=b&&b<=f&&(a.nwdaymask[b]=1)}return a}(t,e,o,a,s,n)}i(n.byeaster)&&(this.eastermask=function(t,e){void 0===e&&(e=0);var n=t%19,r=Math.floor(t/100),i=t%100,o=Math.floor(r/4),a=r%4,s=Math.floor((r+8)/25),u=Math.floor((r-s+1)/3),h=Math.floor(19*n+r-o-u+15)%30,y=Math.floor(i/4),c=i%4,d=Math.floor(32+2*a+2*y-h-c)%7,l=Math.floor((n+11*h+22*d)/451),f=Math.floor((h+d-7*l+114)/31),p=(h+d-7*l+114)%31+1,b=Date.UTC(t,f-1,p+e),m=Date.UTC(t,0,1);return[Math.ceil((b-m)/864e5)]}(t,n.byeaster))},Object.defineProperty(t.prototype,"lastyear",{get:function(){return this.monthinfo?this.monthinfo.lastyear:null},enumerable:!1,configurable:!0}),Object.defineProperty(t.prototype,"lastmonth",{get:function(){return this.monthinfo?this.monthinfo.lastmonth:null},enumerable:!1,configurable:!0}),Object.defineProperty(t.prototype,"yearlen",{get:function(){return this.yearinfo.yearlen},enumerable:!1,configurable:!0}),Object.defineProperty(t.prototype,"yearordinal",{get:function(){return this.yearinfo.yearordinal},enumerable:!1,configurable:!0}),Object.defineProperty(t.prototype,"mrange",{get:function(){return this.yearinfo.mrange},enumerable:!1,configurable:!0}),Object.defineProperty(t.prototype,"wdaymask",{get:function(){return this.yearinfo.wdaymask},enumerable:!1,configurable:!0}),Object.defineProperty(t.prototype,"mmask",{get:function(){return this.yearinfo.mmask},enumerable:!1,configurable:!0}),Object.defineProperty(t.prototype,"wnomask",{get:function(){return this.yearinfo.wnomask},enumerable:!1,configurable:!0}),Object.defineProperty(t.prototype,"nwdaymask",{get:function(){return this.monthinfo?this.monthinfo.nwdaymask:[]},enumerable:!1,configurable:!0}),Object.defineProperty(t.prototype,"nextyearlen",{get:function(){return this.yearinfo.nextyearlen},enumerable:!1,configurable:!0}),Object.defineProperty(t.prototype,"mdaymask",{get:function(){return this.yearinfo.mdaymask},enumerable:!1,configurable:!0}),Object.defineProperty(t.prototype,"nmdaymask",{get:function(){return this.yearinfo.nmdaymask},enumerable:!1,configurable:!0}),t.prototype.ydayset=function(){return[u(this.yearlen),0,this.yearlen]},t.prototype.mdayset=function(t,e){for(var n=this.mrange[e-1],r=this.mrange[e],i=h(null,this.yearlen),o=n;o<r;o++)i[o]=o;return[i,n,r]},t.prototype.wdayset=function(t,e,n){for(var r=h(null,this.yearlen+7),i=x(b(t,e,n))-this.yearordinal,o=i,a=0;a<7&&(r[i]=i,++i,this.wdaymask[i]!==this.options.wkst);a++);return[r,o,i]},t.prototype.ddayset=function(t,e,n){var r=h(null,this.yearlen),i=x(b(t,e,n))-this.yearordinal;return r[i]=i,[r,i,i+1]},t.prototype.htimeset=function(t,e,n,r){var i=this,o=[];return this.options.byminute.forEach((function(e){o=o.concat(i.mtimeset(t,e,n,r))})),_(o),o},t.prototype.mtimeset=function(t,e,n,r){var i=this.options.bysecond.map((function(n){return new tt(t,e,n,r)}));return _(i),i},t.prototype.stimeset=function(t,e,n,r){return[new tt(t,e,n,r)]},t.prototype.getdayset=function(t){switch(t){case Z.YEARLY:return this.ydayset.bind(this);case Z.MONTHLY:return this.mdayset.bind(this);case Z.WEEKLY:return this.wdayset.bind(this);case Z.DAILY:default:return this.ddayset.bind(this)}},t.prototype.gettimeset=function(t){switch(t){case Z.HOURLY:return this.htimeset.bind(this);case Z.MINUTELY:return this.mtimeset.bind(this);case Z.SECONDLY:return this.stimeset.bind(this)}},t}();function Rt(t,e,n,r,o,a){for(var s=[],u=0;u<t.length;u++){var h=void 0,y=void 0,d=t[u];d<0?(h=Math.floor(d/e.length),y=c(d,e.length)):(h=Math.floor((d-1)/e.length),y=c(d-1,e.length));for(var l=[],f=n;f<r;f++){var b=a[f];i(b)&&l.push(b)}var m=void 0;m=h<0?l.slice(h)[0]:l[h];var w=e[y],v=D(o.yearordinal+m),g=Y(v,w);p(s,g)||s.push(g)}return _(s),s}function Nt(t,e){var n=e.dtstart,r=e.freq,o=e.interval,a=e.until,s=e.bysetpos,u=e.count;if(0===u||0===o)return It(t);var h=et.fromDate(n),y=new _t(e);y.rebuild(h.year,h.month);for(var c=function(t,e,n){var r=n.freq,i=n.byhour,o=n.byminute,a=n.bysecond;if(Q(r))return function(t){var e=t.dtstart.getTime()%1e3;if(!Q(t.freq))return[];var n=[];return t.byhour.forEach((function(r){t.byminute.forEach((function(i){t.bysecond.forEach((function(t){n.push(new tt(r,i,t,e))}))}))})),n}(n);if(r>=Pt.HOURLY&&f(i)&&!p(i,e.hour)||r>=Pt.MINUTELY&&f(o)&&!p(o,e.minute)||r>=Pt.SECONDLY&&f(a)&&!p(a,e.second))return[];return t.gettimeset(r)(e.hour,e.minute,e.second,e.millisecond)}(y,h,e);;){var d=y.getdayset(r)(h.year,h.month,h.day),l=d[0],b=d[1],m=d[2],w=jt(l,b,m,y,e);if(f(s))for(var v=Rt(s,c,b,m,y,l),g=0;g<v.length;g++){var k=v[g];if(a&&k>a)return It(t);if(k>=n){var E=Ct(k,e);if(!t.accept(E))return It(t);if(u&&!--u)return It(t)}}else for(g=b;g<m;g++){var T=l[g];if(i(T))for(var x=D(y.yearordinal+T),O=0;O<c.length;O++){var S=c[O];k=Y(x,S);if(a&&k>a)return It(t);if(k>=n){E=Ct(k,e);if(!t.accept(E))return It(t);if(u&&!--u)return It(t)}}}if(0===e.interval)return It(t);if(h.add(e,w),h.year>9999)return It(t);Q(r)||(c=y.gettimeset(r)(h.hour,h.minute,h.second,0)),y.rebuild(h.year,h.month)}}function At(t,e,n){var r=n.bymonth,i=n.byweekno,o=n.byweekday,a=n.byeaster,s=n.bymonthday,u=n.bynmonthday,h=n.byyearday;return f(r)&&!p(r,t.mmask[e])||f(i)&&!t.wnomask[e]||f(o)&&!p(o,t.wdaymask[e])||f(t.nwdaymask)&&!t.nwdaymask[e]||null!==a&&!p(t.eastermask,e)||(f(s)||f(u))&&!p(s,t.mdaymask[e])&&!p(u,t.nmdaymask[e])||f(h)&&(e<t.yearlen&&!p(h,e+1)&&!p(h,-t.yearlen+e)||e>=t.yearlen&&!p(h,e+1-t.yearlen)&&!p(h,-t.nextyearlen+e-t.yearlen))}function Ct(t,e){return new ht(t,e.tzid).rezonedDate()}function It(t){return t.getValue()}function jt(t,e,n,r,i){for(var o=!1,a=e;a<n;a++){var s=t[a];(o=At(r,s,i))&&(t[s]=null)}return o}var Wt={MO:new r(0),TU:new r(1),WE:new r(2),TH:new r(3),FR:new r(4),SA:new r(5),SU:new r(6)},Ht={freq:Z.YEARLY,dtstart:null,interval:1,wkst:Wt.MO,count:null,until:null,tzid:null,bysetpos:null,bymonth:null,bymonthday:null,bynmonthday:null,byyearday:null,byweekno:null,byweekday:null,bynweekday:null,byhour:null,byminute:null,bysecond:null,byeaster:null},qt=Object.keys(Ht),Pt=function(){function t(t,e){void 0===t&&(t={}),void 0===e&&(e=!1),this._cache=e?null:new lt,this.origOptions=nt(t);var n=rt(t).parsedOptions;this.options=n}return t.parseText=function(t,e){return G(t,e)},t.fromText=function(t,e){return $(t,e)},t.fromString=function(e){return new t(t.parseString(e)||void 0)},t.prototype._iter=function(t){return Nt(t,this.options)},t.prototype._cacheGet=function(t,e){return!!this._cache&&this._cache._cacheGet(t,e)},t.prototype._cacheAdd=function(t,e,n){if(this._cache)return this._cache._cacheAdd(t,e,n)},t.prototype.all=function(t){if(t)return this._iter(new q("all",{},t));var e=this._cacheGet("all");return!1===e&&(e=this._iter(new C("all",{})),this._cacheAdd("all",e)),e},t.prototype.between=function(t,e,n,r){if(void 0===n&&(n=!1),!T(t)||!T(e))throw new Error("Invalid date passed in to RRule.between");var i={before:e,after:t,inc:n};if(r)return this._iter(new q("between",i,r));var o=this._cacheGet("between",i);return!1===o&&(o=this._iter(new C("between",i)),this._cacheAdd("between",o,i)),o},t.prototype.before=function(t,e){if(void 0===e&&(e=!1),!T(t))throw new Error("Invalid date passed in to RRule.before");var n={dt:t,inc:e},r=this._cacheGet("before",n);return!1===r&&(r=this._iter(new C("before",n)),this._cacheAdd("before",r,n)),r},t.prototype.after=function(t,e){if(void 0===e&&(e=!1),!T(t))throw new Error("Invalid date passed in to RRule.after");var n={dt:t,inc:e},r=this._cacheGet("after",n);return!1===r&&(r=this._iter(new C("after",n)),this._cacheAdd("after",r,n)),r},t.prototype.count=function(){return this.all().length},t.prototype.toString=function(){return yt(this.origOptions)},t.prototype.toText=function(t,e,n){return function(t,e,n,r){return new B(t,e,n,r).toString()}(this,t,e,n)},t.prototype.isFullyConvertibleToText=function(){return V(this)},t.prototype.clone=function(){return new t(this.origOptions)},t.FREQUENCIES=["YEARLY","MONTHLY","WEEKLY","DAILY","HOURLY","MINUTELY","SECONDLY"],t.YEARLY=Z.YEARLY,t.MONTHLY=Z.MONTHLY,t.WEEKLY=Z.WEEKLY,t.DAILY=Z.DAILY,t.HOURLY=Z.HOURLY,t.MINUTELY=Z.MINUTELY,t.SECONDLY=Z.SECONDLY,t.MO=Wt.MO,t.TU=Wt.TU,t.WE=Wt.WE,t.TH=Wt.TH,t.FR=Wt.FR,t.SA=Wt.SA,t.SU=Wt.SU,t.parseString=it,t.optionsToString=yt,t}();var Ft={dtstart:null,cache:!1,unfold:!1,forceset:!1,compatible:!1,tzid:null};function zt(t,e){var n=[],r=[],i=[],o=[],a=ot(t),s=a.dtstart,u=a.tzid,h=function(t,e){void 0===e&&(e=!1);if(!(t=t&&t.trim()))throw new Error("Invalid empty string");if(!e)return t.split(/\s/);var n=t.split("\n"),r=0;for(;r<n.length;){var i=n[r]=n[r].replace(/\s+$/g,"");i?r>0&&" "===i[0]?(n[r-1]+=i.slice(1),n.splice(r,1)):r+=1:n.splice(r,1)}return n}(t,e.unfold);return h.forEach((function(t){var e;if(t){var a=function(t){var e=function(t){if(-1===t.indexOf(":"))return{name:"RRULE",value:t};var e=(i=t,o=":",a=1,s=i.split(o),a?s.slice(0,a).concat([s.slice(a).join(o)]):s),n=e[0],r=e[1];var i,o,a,s;return{name:n,value:r}}(t),n=e.name,r=e.value,i=n.split(";");if(!i)throw new Error("empty property name");return{name:i[0].toUpperCase(),parms:i.slice(1),value:r}}(t),s=a.name,h=a.parms,y=a.value;switch(s.toUpperCase()){case"RRULE":if(h.length)throw new Error("unsupported RRULE parm: ".concat(h.join(",")));n.push(it(t));break;case"RDATE":var c=(null!==(e=/RDATE(?:;TZID=([^:=]+))?/i.exec(t))&&void 0!==e?e:[])[1];c&&!u&&(u=c),r=r.concat(Zt(y,h));break;case"EXRULE":if(h.length)throw new Error("unsupported EXRULE parm: ".concat(h.join(",")));i.push(it(y));break;case"EXDATE":o=o.concat(Zt(y,h));break;case"DTSTART":break;default:throw new Error("unsupported property: "+s)}}})),{dtstart:s,tzid:u,rrulevals:n,rdatevals:r,exrulevals:i,exdatevals:o}}function Kt(t,e){return void 0===e&&(e={}),function(t,e){var n=zt(t,e),r=n.rrulevals,i=n.rdatevals,o=n.exrulevals,a=n.exdatevals,s=n.dtstart,u=n.tzid,h=!1===e.cache;if(e.compatible&&(e.forceset=!0,e.unfold=!0),e.forceset||r.length>1||i.length||o.length||a.length){var y=new Gt(h);return y.dtstart(s),y.tzid(u||void 0),r.forEach((function(t){y.rrule(new Pt(Bt(t,s,u),h))})),i.forEach((function(t){y.rdate(t)})),o.forEach((function(t){y.exrule(new Pt(Bt(t,s,u),h))})),a.forEach((function(t){y.exdate(t)})),e.compatible&&e.dtstart&&y.rdate(s),y}var c=r[0]||{};return new Pt(Bt(c,c.dtstart||e.dtstart||s,c.tzid||e.tzid||u),h)}(t,function(t){var e=[],n=Object.keys(t),r=Object.keys(Ft);if(n.forEach((function(t){p(r,t)||e.push(t)})),e.length)throw new Error("Invalid options: "+e.join(", "));return W(W({},Ft),t)}(e))}function Bt(t,e,n){return W(W({},t),{dtstart:e,tzid:n})}function Zt(t,e){return function(t){t.forEach((function(t){if(!/(VALUE=DATE(-TIME)?)|(TZID=)/.test(t))throw new Error("unsupported RDATE/EXDATE parm: "+t)}))}(e),t.split(",").map((function(t){return N(t)}))}function Xt(t){var e=this;return function(n){if(void 0!==n&&(e["_".concat(t)]=n),void 0!==e["_".concat(t)])return e["_".concat(t)];for(var r=0;r<e._rrule.length;r++){var i=e._rrule[r].origOptions[t];if(i)return i}}}var Gt=function(t){function e(e){void 0===e&&(e=!1);var n=t.call(this,{},e)||this;return n.dtstart=Xt.apply(n,["dtstart"]),n.tzid=Xt.apply(n,["tzid"]),n._rrule=[],n._rdate=[],n._exrule=[],n._exdate=[],n}return j(e,t),e.prototype._iter=function(t){return function(t,e,n,r,i,o){var a={},s=t.accept;function u(t,e){n.forEach((function(n){n.between(t,e,!0).forEach((function(t){a[Number(t)]=!0}))}))}i.forEach((function(t){var e=new ht(t,o).rezonedDate();a[Number(e)]=!0})),t.accept=function(t){var e=Number(t);return isNaN(e)?s.call(this,t):!(!a[e]&&(u(new Date(e-1),new Date(e+1)),!a[e]))||(a[e]=!0,s.call(this,t))},"between"===t.method&&(u(t.args.after,t.args.before),t.accept=function(t){var e=Number(t);return!!a[e]||(a[e]=!0,s.call(this,t))});for(var h=0;h<r.length;h++){var y=new ht(r[h],o).rezonedDate();if(!t.accept(new Date(y.getTime())))break}e.forEach((function(e){Nt(t,e.options)}));var c=t._result;switch(_(c),t.method){case"all":case"between":return c;case"before":return c.length&&c[c.length-1]||null;default:return c.length&&c[0]||null}}(t,this._rrule,this._exrule,this._rdate,this._exdate,this.tzid())},e.prototype.rrule=function(t){Qt(t,this._rrule)},e.prototype.exrule=function(t){Qt(t,this._exrule)},e.prototype.rdate=function(t){$t(t,this._rdate)},e.prototype.exdate=function(t){$t(t,this._exdate)},e.prototype.rrules=function(){return this._rrule.map((function(t){return Kt(t.toString())}))},e.prototype.exrules=function(){return this._exrule.map((function(t){return Kt(t.toString())}))},e.prototype.rdates=function(){return this._rdate.map((function(t){return new Date(t.getTime())}))},e.prototype.exdates=function(){return this._exdate.map((function(t){return new Date(t.getTime())}))},e.prototype.valueOf=function(){var t=[];return!this._rrule.length&&this._dtstart&&(t=t.concat(yt({dtstart:this._dtstart}))),this._rrule.forEach((function(e){t=t.concat(e.toString().split("\n"))})),this._exrule.forEach((function(e){t=t.concat(e.toString().split("\n").map((function(t){return t.replace(/^RRULE:/,"EXRULE:")})).filter((function(t){return!/^DTSTART/.test(t)})))})),this._rdate.length&&t.push(Jt("RDATE",this._rdate,this.tzid())),this._exdate.length&&t.push(Jt("EXDATE",this._exdate,this.tzid())),t},e.prototype.toString=function(){return this.valueOf().join("\n")},e.prototype.clone=function(){var t=new e(!!this._cache);return this._rrule.forEach((function(e){return t.rrule(e.clone())})),this._exrule.forEach((function(e){return t.exrule(e.clone())})),this._rdate.forEach((function(e){return t.rdate(new Date(e.getTime()))})),this._exdate.forEach((function(e){return t.exdate(new Date(e.getTime()))})),t},e}(Pt);function Qt(t,e){if(!(t instanceof Pt))throw new TypeError(String(t)+" is not RRule instance");p(e.map(String),String(t))||e.push(t)}function $t(t,e){if(!(t instanceof Date))throw new TypeError(String(t)+" is not Date instance");p(e.map(Number),Number(t))||(e.push(t),_(e))}function Jt(t,e,n){var r=!n||"UTC"===n.toUpperCase(),i=r?"".concat(t,":"):"".concat(t,";TZID=").concat(n,":"),o=e.map((function(t){return R(t.valueOf(),r)})).join(",");return"".concat(i).concat(o)}return e})()));
+//# sourceMappingURL=rrule.min.js.map
+</script>
+<script>
     const DAYS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
     const TODAY_IDX = (new Date().getDay() + 6) % 7; // Seg=0 .. Dom=6
     const ROLES = [
@@ -1109,6 +1175,24 @@
         const rolePos = rolePeers.findIndex((e) => e.id === emp.id);
         const worksHoliday = rolePos % 2 === 0;
 
+        // Folga fixa semanal (RRULE): expande FREQ=WEEKLY para a semana atual e fixa esse dia como folga.
+        var offDays = pair.slice();
+        if (emp.fixedOff !== undefined && emp.fixedOff !== null && emp.fixedOff !== '') {
+          var fixedD = Number(emp.fixedOff);
+          var fixedFromRule = -1;
+          try {
+            if (window.rrule && window.rrule.RRule && emp.fixedOffRule) {
+              var _R = window.rrule.RRule;
+              var _codes = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'];
+              var _ws = new Date(state.weekStartDate + 'T12:00:00Z');
+              var _we = new Date(_ws); _we.setDate(_we.getDate() + 6);
+              var _occ = new _R({ freq: _R.WEEKLY, dtstart: _ws, byweekday: [_R[_codes[fixedD]]], until: _we }).all();
+              if (_occ.length) { fixedFromRule = (_occ[0].getUTCDay() + 6) % 7; }
+            }
+          } catch (e) { fixedFromRule = -1; }
+          if (fixedFromRule < 0) fixedFromRule = fixedD;
+          if (offDays.indexOf(fixedFromRule) < 0) { offDays[1] = fixedFromRule; }
+        }
         state.schedule[emp.id] = DAYS.map((_, d) => {
           const dayH = getDayStoreHours(d);
           if (d === hDay) {
@@ -1117,7 +1201,7 @@
             }
             return { status: 'HOLIDAY_OFF', start: dayH.open, end: dayH.close, lunchStart: hLunch, isHoliday: true };
           }
-          if (pair.includes(d)) {
+          if (offDays.includes(d)) {
             return { status: 'OFF', start: adjStart, end: adjEnd, lunchStart };
           }
           if (d === 6) {
@@ -1833,6 +1917,7 @@
       }
       selShift.value = emp.shift;
       document.getElementById('editEmpPhone').value = emp.phone;
+      document.getElementById('editEmpFixedOff').value = (emp.fixedOff === undefined || emp.fixedOff === null) ? '' : String(emp.fixedOff);
       document.getElementById('empModal').classList.remove('hidden');
       document.getElementById('empModal').classList.add('flex');
     }
@@ -2084,6 +2169,9 @@
       emp.role = document.getElementById('editEmpRole').value;
       emp.shift = document.getElementById('editEmpShift').value;
       emp.phone = document.getElementById('editEmpPhone').value.trim() || emp.phone;
+      var _fo = document.getElementById('editEmpFixedOff').value;
+      emp.fixedOff = _fo === '' ? '' : Number(_fo);
+      emp.fixedOffRule = _fo === '' ? '' : ('FREQ=WEEKLY;BYDAY=' + ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'][Number(_fo)]);
       document.getElementById('empModal').classList.add('hidden');
       generateAuto5x2Schedule();
       renderAll();
@@ -2130,6 +2218,12 @@
 
     document.getElementById('btnCheckUpdates').addEventListener('click', async () => {
       const lbl = document.getElementById('updateStatusText');
+      if (window.AndroidBridge) {
+        if (lbl) lbl.textContent = 'Abrindo a verificação honesta em ⚙ Configurações…';
+        var _b = document.getElementById('dpcfgBtn'); if (_b) _b.click();
+        setTimeout(function(){ var _c = document.getElementById('dpcfgCheckBtn'); if (_c) _c.click(); }, 200);
+        return;
+      }
       lbl.textContent = 'Verificando servidor de atualizações...';
       if ('serviceWorker' in navigator) {
         try {
@@ -2138,8 +2232,7 @@
         } catch (e) {}
       }
       setTimeout(() => {
-        lbl.textContent = 'Versão mais recente ativa (v1.3.0-commercial) • ' + new Date().toLocaleTimeString('pt-BR');
-        showToast('Módulo EscalaFlow 5x2 verificado e atualizado!');
+        lbl.textContent = 'Módulo verificado (PWA). Versão deste módulo: v1.3.0-commercial • ' + new Date().toLocaleTimeString('pt-BR');
       }, 500);
     });
 
@@ -2335,5 +2428,257 @@
     })();
   </script>
   <script src="/js/dpcorp-local-auth.js"></script>
-</body>
+<!-- DPMODJS-START --><script>
+
+/* EscalaFlow — Resumo de horas por colaborador (local, a partir do state do modulo) */
+(function(){
+  function shiftHours(emp){
+    var m=String(emp.shift||'').match(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/);
+    if(!m)return 8;
+    var a=(+m[1])*60+(+m[2]), b=(+m[3])*60+(+m[4]);
+    var d=b-a; if(d<=0)d+=24*60;
+    return Math.round((d/60)*10)/10;
+  }
+  function renderHours(){
+    try{
+      if(typeof state==='undefined'||!state.employees||!state.schedule)return;
+      var rows=state.employees.map(function(emp){
+        var days=state.schedule[emp.id]||[];
+        var work=days.filter(function(d){return d&&d.status==='WORK'}).length;
+        var h=shiftHours(emp);
+        return {name:emp.name,role:emp.role||'',days:work,hours:Math.round(work*h*10)/10};
+      });
+      var card=document.getElementById('dpHoursCard');
+      if(!card){
+        var kpi=document.getElementById('kpiStrip');
+        if(!kpi)return;
+        card=document.createElement('div');
+        card.id='dpHoursCard';
+        kpi.insertAdjacentElement('afterend',card);
+      }
+      card.innerHTML='<h3>Horas no período</h3><p style="font-size:12.5px;color:#6B7A72;margin:0 0 8px">Dias de trabalho na escala gerada × duração do turno de cada colaborador (estimativa local, sem horas extras).</p>'
+        +'<table><tr><th>Colaborador</th><th>Cargo</th><th>Dias de trabalho</th><th>Horas no período</th></tr>'
+        +rows.map(function(r){return '<tr><td>'+r.name+'</td><td>'+r.role+'</td><td>'+r.days+'</td><td>'+r.hours+'h</td></tr>'}).join('')+'</table>';
+    }catch(e){}
+  }
+  var t=null;
+  function schedule(){if(t)clearTimeout(t);t=setTimeout(renderHours,300);}
+  document.addEventListener('DOMContentLoaded',function(){
+    renderHours();
+    var tb=document.getElementById('scheduleTableBody');
+    if(tb&&window.MutationObserver){new MutationObserver(schedule).observe(tb,{childList:true,subtree:true});}
+    document.querySelectorAll('#mainNav .tab-btn').forEach(function(b){b.addEventListener('click',schedule);});
+    var bg=document.getElementById('btnAutoGenerate'); if(bg)bg.addEventListener('click',schedule);
+  });
+  if(document.readyState!=='loading'){renderHours();}
+})();
+
+</script><!-- DPMODJS-END --><!-- DPCFG-START -->
+<script>
+/* DPCorp Configuracoes — Lote B (tema, idioma, atualizacao, dados, sobre) */
+(function(){
+var CFG={slug:'escalaflow5x2',label:'EscalaFlow 5x2',pkg:'br.com.dpcorp.escalaflow',version:'1.3.3',portal:'escalaflow.html',themeMode:'dark-ui',themeDefault:'light',accent:'#0D9488'};
+var P='dpcfg_'+CFG.slug+'_';
+var STR={"settings": {"pt": "Configurações", "en": "Settings", "es": "Ajustes"}, "appearance": {"pt": "Aparência", "en": "Appearance", "es": "Apariencia"}, "theme_dark": {"pt": "Modo escuro", "en": "Dark mode", "es": "Modo oscuro"}, "theme_light": {"pt": "Modo claro", "en": "Light mode", "es": "Modo claro"}, "language": {"pt": "Idioma", "en": "Language", "es": "Idioma"}, "updates": {"pt": "Atualizações", "en": "Updates", "es": "Actualizaciones"}, "installed": {"pt": "Versão instalada", "en": "Installed version", "es": "Versión instalada"}, "check": {"pt": "Verificar atualizações", "en": "Check for updates", "es": "Buscar actualizaciones"}, "checking": {"pt": "Verificando…", "en": "Checking…", "es": "Comprobando…"}, "upd_current": {"pt": "Você já está com a versão mais recente publicada no portal.", "en": "You already have the latest version published on the portal.", "es": "Ya tienes la versión más reciente publicada en el portal."}, "upd_avail": {"pt": "Nova versão disponível no portal: {v}. O app não atualiza sozinho — baixe a versão nova no portal ou no Drive e instale por cima desta.", "en": "New version available on the portal: {v}. The app does not update itself — download the new version from the portal or Drive and install it over this one.", "es": "Nueva versión disponible en el portal: {v}. La app no se actualiza sola — descarga la versión nueva en el portal o en Drive e instálala sobre esta."}, "upd_unknown": {"pt": "Não foi possível confirmar a versão publicada (página sem versão legível). Para atualizar, baixe a versão mais recente no portal ou no Drive e instale por cima desta.", "en": "Could not confirm the published version (page has no readable version). To update, download the latest version from the portal or Drive and install it over this one.", "es": "No se pudo confirmar la versión publicada (la página no muestra una versión legible). Para actualizar, descarga la versión más reciente en el portal o en Drive e instálala sobre esta."}, "upd_offline": {"pt": "Sem conexão ou página inacessível — não foi possível verificar agora. Tente de novo com internet, ou atualize manualmente pelo portal ou pelo Drive.", "en": "No connection or page unreachable — could not check now. Try again online, or update manually from the portal or Drive.", "es": "Sin conexión o página inaccesible — no se pudo comprobar ahora. Inténtalo de nuevo con internet, o actualiza manualmente desde el portal o Drive."}, "upd_note": {"pt": "A verificação consulta a página do projeto no portal. Este app não baixa nem instala atualizações sozinho.", "en": "This check reads the project page on the portal. This app does not download or install updates by itself.", "es": "La comprobación consulta la página del proyecto en el portal. Esta app no descarga ni instala actualizaciones por sí sola."}, "localdata": {"pt": "Dados locais", "en": "Local data", "es": "Datos locales"}, "clear": {"pt": "Limpar dados locais", "en": "Clear local data", "es": "Borrar datos locales"}, "clear_note": {"pt": "Apaga todos os dados do app neste aparelho (cadastros, listas, notas e a sessão do perfil local). Faça backup (exportar) antes, se precisar.", "en": "Erases all app data on this device (records, lists, notes and the local profile session). Back up (export) first if needed.", "es": "Borra todos los datos de la app en este aparato (registros, listas, notas y la sesión del perfil local). Haz una copia (exportar) antes si la necesitas."}, "clear_confirm": {"pt": "Apagar TODOS os dados locais deste app neste aparelho? Essa ação não pode ser desfeita.", "en": "Erase ALL local data of this app on this device? This cannot be undone.", "es": "¿Borrar TODOS los datos locales de esta app en este aparato? Esta acción no se puede deshacer."}, "cleared": {"pt": "Dados locais apagados.", "en": "Local data erased.", "es": "Datos locales borrados."}, "reset": {"pt": "Redefinir preferências", "en": "Reset preferences", "es": "Restablecer preferencias"}, "reset_done": {"pt": "Preferências redefinidas (tema e idioma voltaram ao padrão).", "en": "Preferences reset (theme and language back to defaults).", "es": "Preferencias restablecidas (tema e idioma volvieron a los valores por defecto)."}, "about": {"pt": "Sobre", "en": "About", "es": "Acerca de"}, "close": {"pt": "Fechar", "en": "Close", "es": "Cerrar"}, "saved": {"pt": "Preferência salva.", "en": "Preference saved.", "es": "Preferencia guardada."}, "offline_first": {"pt": "Offline-first · Sem Firebase · Sem login", "en": "Offline-first · No Firebase · No login", "es": "Offline-first · Sin Firebase · Sin inicio de sesión"}, "portal_page": {"pt": "Página do projeto", "en": "Project page", "es": "Página del proyecto"}};
+var I18N_TEXT={"Folga fixa semanal (RRULE)": {"en": "Fixed weekly day off (RRULE)", "es": "Día libre fijo semanal (RRULE)"}, "Sem folga fixa (rodízio 5x2)": {"en": "No fixed day off (5x2 rotation)", "es": "Sin día libre fijo (rotación 5x2)"}, "Segunda-feira": {"en": "Monday", "es": "Lunes"}, "Terça-feira": {"en": "Tuesday", "es": "Martes"}, "Quarta-feira": {"en": "Wednesday", "es": "Miércoles"}, "Quinta-feira": {"en": "Thursday", "es": "Jueves"}, "Sexta-feira": {"en": "Friday", "es": "Viernes"}, "Sábado": {"en": "Saturday", "es": "Sábado"}, "Domingo": {"en": "Sunday", "es": "Domingo"}, "Escala": {"en": "Roster", "es": "Escala"}, "Comunicados": {"en": "Announcements", "es": "Comunicados"}, "Trocas": {"en": "Swaps", "es": "Cambios"}, "Equipe": {"en": "Team", "es": "Equipo"}, "Config": {"en": "Settings", "es": "Ajustes"}, "Manual": {"en": "Manual", "es": "Manual"}, "Mercado": {"en": "Market", "es": "Mercado"}, "Colaboradores Ativos": {"en": "Active team members", "es": "Colaboradores activos"}, "Folgas Hoje": {"en": "Off today", "es": "Libres hoy"}, "Alertas de Cobertura / CLT": {"en": "Coverage / labor-law alerts", "es": "Alertas de cobertura / CLT"}, "Taxa de Leitura (Ciente)": {"en": "Read rate (acknowledged)", "es": "Tasa de lectura (enterado)"}, "Gerar Escala 5x2 Automática": {"en": "Auto-generate 5x2 roster", "es": "Generar escala 5x2 automática"}, "Publicar Vaga Aberta (Open Shift)": {"en": "Publish open shift", "es": "Publicar vacante abierta (open shift)"}, "Publicar Vaga": {"en": "Publish opening", "es": "Publicar vacante"}, "Exportar CSV": {"en": "Export CSV", "es": "Exportar CSV"}, "Imprimir A4": {"en": "Print A4", "es": "Imprimir A4"}, "Planilha Oficial de Escala 5x2": {"en": "Official 5x2 roster sheet", "es": "Planilla oficial de escala 5x2"}, "Semana (Seg):": {"en": "Week (Mon):", "es": "Semana (lun):"}, "Abertura da Loja": {"en": "Store opening", "es": "Apertura de la tienda"}, "Fechamento da Loja": {"en": "Store closing", "es": "Cierre de la tienda"}, "Duração do Almoço": {"en": "Lunch break", "es": "Duración del almuerzo"}, "Horas no período": {"en": "Hours in the period", "es": "Horas en el período"}, "Dias de trabalho": {"en": "Work days", "es": "Días de trabajo"}, "Ver todos": {"en": "See all", "es": "Ver todos"}};
+var I18N_PH={"Buscar colaborador...": {"en": "Search team member...", "es": "Buscar colaborador..."}};
+var I18N_REV={};(function(){var _k,_d;for(_k in I18N_TEXT){_d=I18N_TEXT[_k];if(_d.en)I18N_REV[_d.en]=_k;if(_d.es)I18N_REV[_d.es]=_k;}if(typeof I18N_PH!=='undefined'){for(_k in I18N_PH){_d=I18N_PH[_k];if(_d.en)I18N_REV[_d.en]=_k;if(_d.es)I18N_REV[_d.es]=_k;}}})();
+function ls(k,d){try{var v=localStorage.getItem(P+k);return v==null?d:v}catch(e){return d}}
+function ss(k,v){try{localStorage.setItem(P+k,v)}catch(e){}}
+function lang(){var l=ls('lang','pt-BR');return (l==='en'||l==='es')?l:'pt';}
+function st(key){var d=STR[key];if(!d)return key;return d[lang()]||d.pt;}
+function tx(s){var d=I18N_TEXT[s];if(!d)return s;return d[lang()]||d.pt||s;}
+function toast2(m){try{if(window.toast)toast(m);else if(window.AndroidBridge)AndroidBridge.toast(m)}catch(e){}}
+function applyTheme(){
+  var th=ls('theme',CFG.themeDefault); var b=document.body;
+  if(CFG.themeMode==='class-light'){ b.classList.toggle('dp-light',th==='light'); }
+  else if(CFG.themeMode==='class-dark'){ b.classList.toggle('dp-dark',th==='dark'); }
+  else if(CFG.themeMode==='dark-ui'){ b.classList.toggle('dark-ui',th==='dark'); }
+  else if(CFG.themeMode==='giro'){
+    var dark=th==='dark'; b.classList.toggle('dark-mode',dark);
+    var cb=document.getElementById('cfg-darkmode'); if(cb)cb.checked=dark;
+    try{if(typeof state!=='undefined'&&state.data&&state.data.settings){state.data.settings.darkMode=dark;if(typeof saveData==='function')saveData();}}catch(e){}
+  }
+  var bs=document.querySelectorAll('#dpcfgModal [data-theme-btn]');
+  for(var i=0;i<bs.length;i++){bs[i].classList.toggle('on',bs[i].getAttribute('data-theme-btn')===th);}
+}
+function applyLang(){
+  var l=ls('lang','pt-BR'); var code=lang();
+  try{document.documentElement.lang=l;}catch(e){}
+  if(CFG.slug==='girosync'){
+    var sel=document.getElementById('hdr-lang');
+    if(sel){sel.value=code; try{sel.dispatchEvent(new Event('change'));}catch(e){}}
+  }
+  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null);
+  var nodes=[]; var n;
+  while((n=walker.nextNode())){nodes.push(n);}
+  for(var i=0;i<nodes.length;i++){
+    var tn=nodes[i]; var v=tn.nodeValue; var t2=v.trim();
+    if(!t2)continue;
+    var par=tn.parentElement; if(!par)continue;
+    var tag=par.tagName;
+    if(tag==='SCRIPT'||tag==='STYLE'||tag==='TEXTAREA')continue;
+    if(par.closest&&par.closest('#dpcfgModal'))continue;
+    var d=I18N_TEXT[I18N_REV[t2]||t2];
+    if(d){var nv=d[code]||d.pt; if(nv&&nv!==t2){tn.nodeValue=v.replace(t2,nv);}}
+  }
+  var inputs=document.querySelectorAll('input[placeholder],textarea[placeholder]');
+  for(var j=0;j<inputs.length;j++){
+    var ph=inputs[j].getAttribute('placeholder'); var dp=I18N_PH[I18N_REV[ph]||ph];
+    if(dp){inputs[j].setAttribute('placeholder',dp[code]||dp.pt||ph);}
+  }
+  var lb=document.querySelectorAll('#dpcfgModal [data-lang-btn]');
+  for(var k=0;k<lb.length;k++){lb[k].classList.toggle('on',lb[k].getAttribute('data-lang-btn')===l);}
+  buildModalText();
+}
+var _obsTimer=null;
+function watchI18n(){
+  try{
+    var mo=new MutationObserver(function(){
+      if(_obsTimer)return;
+      _obsTimer=setTimeout(function(){_obsTimer=null;applyLangTextOnly();},400);
+    });
+    mo.observe(document.body,{childList:true,subtree:true,characterData:false});
+  }catch(e){}
+}
+function applyLangTextOnly(){
+  var code=lang();
+  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null);
+  var nodes=[]; var n;
+  while((n=walker.nextNode())){nodes.push(n);}
+  for(var i=0;i<nodes.length;i++){
+    var tn=nodes[i]; var v=tn.nodeValue; var t2=v.trim();
+    if(!t2)continue;
+    var par=tn.parentElement; if(!par)continue;
+    var tag=par.tagName;
+    if(tag==='SCRIPT'||tag==='STYLE'||tag==='TEXTAREA')continue;
+    if(par.closest&&par.closest('#dpcfgModal'))continue;
+    var d=I18N_TEXT[I18N_REV[t2]||t2];
+    if(d){var nv=d[code]||d.pt; if(nv&&nv!==t2){tn.nodeValue=v.replace(t2,nv);}}
+  }
+}
+function cmpVer(a,b){
+  var pa=a.split('.').map(function(x){return parseInt(x,10)||0});
+  var pb=b.split('.').map(function(x){return parseInt(x,10)||0});
+  for(var i=0;i<3;i++){if(pa[i]>pb[i])return 1;if(pa[i]<pb[i])return -1;}
+  return 0;
+}
+function checkUpdate(){
+  var stEl=document.getElementById('dpcfgUpdStatus');
+  if(stEl)stEl.textContent=st('checking');
+  var url='https://danilobeer.github.io/projetos/'+CFG.portal;
+  var done=false;
+  var to=setTimeout(function(){if(!done){done=true;if(stEl)stEl.textContent=st('upd_offline');}},12000);
+  try{
+    fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.text();}).then(function(html){
+      if(done)return; done=true; clearTimeout(to);
+      var found=null;
+      var li=html.toLowerCase().indexOf(CFG.label.toLowerCase());
+      var hay=li>=0?html.slice(Math.max(0,li-200),li+1500):html;
+      var m=hay.match(/v?\s?(\d+\.\d+\.\d+)/);
+      if(m)found=m[1];
+      if(!found){var _all=html.match(/\d+\.\d+\.\d+/g)||[];for(var _i=0;_i<_all.length;_i++){if(!found||cmpVer(_all[_i],found)>0)found=_all[_i];}}
+      if(!found){if(stEl)stEl.textContent=st('upd_unknown');return;}
+      var c=cmpVer(found,CFG.version);
+      if(c>0){if(stEl)stEl.textContent=st('upd_avail').replace('{v}','v'+found);}
+      else if(c===0){if(stEl)stEl.textContent=st('upd_current');}
+      else{if(stEl)stEl.textContent=st('upd_current');}
+    }).catch(function(){if(done)return;done=true;clearTimeout(to);if(stEl)stEl.textContent=st('upd_offline');});
+  }catch(e){clearTimeout(to);if(stEl)stEl.textContent=st('upd_offline');}
+}
+function buildModalText(){
+  var m=document.getElementById('dpcfgModal'); if(!m)return;
+  var setTxt=function(id,txt){var el=document.getElementById(id);if(el)el.textContent=txt;};
+  setTxt('dpcfgTitle',st('settings'));
+  setTxt('dpcfgHAppear',st('appearance'));
+  setTxt('dpcfgHLang',st('language'));
+  setTxt('dpcfgHUpd',st('updates'));
+  setTxt('dpcfgHData',st('localdata'));
+  setTxt('dpcfgHAbout',st('about'));
+  setTxt('dpcfgThemeDark',st('theme_dark'));
+  setTxt('dpcfgThemeLight',st('theme_light'));
+  setTxt('dpcfgCheckBtn',st('check'));
+  setTxt('dpcfgUpdNote',st('upd_note'));
+  setTxt('dpcfgClearBtn',st('clear'));
+  setTxt('dpcfgClearNote',st('clear_note'));
+  setTxt('dpcfgResetBtn',st('reset'));
+  setTxt('dpcfgCloseBtn',st('close'));
+  setTxt('dpcfgAboutTxt',CFG.label+' v'+CFG.version+' · '+CFG.pkg+' · '+st('offline_first'));
+  setTxt('dpcfgPortalTxt',st('portal_page')+': https://danilobeer.github.io/projetos/'+CFG.portal);
+  setTxt('dpcfgInstalledTxt',st('installed')+': v'+CFG.version);
+}
+function buildModal(){
+  if(document.getElementById('dpcfgModal'))return;
+  var btn=document.createElement('button');
+  btn.id='dpcfgBtn'; btn.type='button'; btn.textContent='\u2699\uFE0F '+st('settings');
+  btn.addEventListener('click',function(){buildModalText();applyTheme();var m=document.getElementById('dpcfgModal');if(m)m.style.display='flex';});
+  document.body.appendChild(btn);
+  var wrap=document.createElement('div');
+  wrap.id='dpcfgModal';
+  wrap.innerHTML='<div class="dpcfg-card">'
+    +'<h2 id="dpcfgTitle"></h2>'
+    +'<p class="dpcfg-note" id="dpcfgInstalledTxt"></p>'
+    +'<h3 id="dpcfgHAppear"></h3>'
+    +'<div class="dpcfg-seg"><button type="button" data-theme-btn="dark" id="dpcfgThemeDark"></button>'
+    +'<button type="button" data-theme-btn="light" id="dpcfgThemeLight"></button></div>'
+    +'<h3 id="dpcfgHLang"></h3>'
+    +'<div class="dpcfg-seg"><button type="button" data-lang-btn="pt-BR">Portugu\u00eas</button>'
+    +'<button type="button" data-lang-btn="en">English</button>'
+    +'<button type="button" data-lang-btn="es">Espa\u00f1ol</button></div>'
+    +'<h3 id="dpcfgHUpd"></h3>'
+    +'<p class="dpcfg-note" id="dpcfgUpdNote"></p>'
+    +'<button type="button" class="dpcfg-act" id="dpcfgCheckBtn"></button>'
+    +'<p class="dpcfg-status" id="dpcfgUpdStatus" style="display:none"></p>'
+    +'<h3 id="dpcfgHData"></h3>'
+    +'<p class="dpcfg-note" id="dpcfgClearNote"></p>'
+    +'<button type="button" class="dpcfg-danger" id="dpcfgClearBtn"></button>'
+    +'<button type="button" class="dpcfg-act2" id="dpcfgResetBtn"></button>'
+    +'<h3 id="dpcfgHAbout"></h3>'
+    +'<p id="dpcfgAboutTxt"></p>'
+    +'<p class="dpcfg-note" id="dpcfgPortalTxt"></p>'
+    +'<button type="button" class="dpcfg-act2" id="dpcfgCloseBtn"></button>'
+    +'</div>';
+  document.body.appendChild(wrap);
+  wrap.addEventListener('click',function(e){if(e.target===wrap)wrap.style.display='none';});
+  wrap.querySelectorAll('[data-theme-btn]').forEach(function(b){
+    b.addEventListener('click',function(){ss('theme',b.getAttribute('data-theme-btn'));applyTheme();toast2(st('saved'));});
+  });
+  wrap.querySelectorAll('[data-lang-btn]').forEach(function(b){
+    b.addEventListener('click',function(){
+      ss('lang',b.getAttribute('data-lang-btn'));
+      var lbl=document.getElementById('dpcfgBtn'); if(lbl)lbl.textContent='\u2699\uFE0F '+st('settings');
+      applyLang(); toast2(st('saved'));
+    });
+  });
+  document.getElementById('dpcfgCheckBtn').addEventListener('click',function(){
+    var s=document.getElementById('dpcfgUpdStatus'); if(s)s.style.display='block'; checkUpdate();
+  });
+  document.getElementById('dpcfgClearBtn').addEventListener('click',function(){
+    if(confirm(st('clear_confirm'))){try{localStorage.clear();}catch(e){} toast2(st('cleared')); setTimeout(function(){location.reload();},600);}
+  });
+  document.getElementById('dpcfgResetBtn').addEventListener('click',function(){
+    try{var keys=[];for(var i=0;i<localStorage.length;i++){keys.push(localStorage.key(i));}
+      keys.forEach(function(k){if(k&&k.indexOf(P)===0)localStorage.removeItem(k);});}catch(e){}
+    applyTheme(); applyLang(); toast2(st('reset_done'));
+  });
+  document.getElementById('dpcfgCloseBtn').addEventListener('click',function(){wrap.style.display='none';});
+  buildModalText();
+}
+function initCfg(){
+  applyTheme();
+  buildModal();
+  applyLang();
+  watchI18n();
+  try{
+    var _t=window.toast;
+    if(typeof _t==='function'){
+      window.toast=function(m){try{_t(tx(m));}catch(e){_t(m);}};
+    }
+  }catch(e){}
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initCfg);}
+else{initCfg();}
+})();
+</script>
+<!-- DPCFG-END --></body>
 </html>
