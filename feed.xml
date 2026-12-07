@@ -5,7 +5,15 @@
     <link>https://danilobeer.github.io/</link>
     <description>Lançamentos, engenharia de software Zero-Trust, IA, ciência aberta (RBCTC) e inovação do Grupo DP.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Mon, 07 Dec 2026 16:30:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 16:47:00 +0000</lastBuildDate>
+    <item>
+      <title>DPCurta v1.0.0 — editor de vídeo offline do ecossistema DPCorp</title>
+      <link>https://danilobeer.github.io/projetos/dp-curta</link>
+      <guid>https://danilobeer.github.io/projetos/dp-curta#v100</guid>
+      <pubDate>Mon, 07 Dec 2026 16:47:00 +0000</pubDate>
+      <category>Android &amp; Mídia</category>
+      <description>DPCurta v1.0.0: editor de vídeo 100% offline — linha do tempo com vídeos e fotos, cortes por clipe, filtros, textos sobre o vídeo, formatos 16:9/9:16/1:1 e exportação WebM em tempo real (Canvas + MediaRecorder). Clipe de demonstração gerado no aparelho, projetos salvos localmente e manual interno em 10 passos. Nome próprio DPCurta adotado após verificação de conflito: “VideoStudio” é marca registrada da Corel para editor de vídeo e “DPCena” era próximo demais do app brasileiro SetCena — ver relatório em workspace/dpcorp/reports/relatorio_dpcurta_2026-12-07.md. Sem Firebase, sem login e sem telemetria — e o contador público do portal passa de 31 para 32 ativos.</description>
+    </item>
     <item>
       <title>DP Anselmo v1.0.0 — assistente pessoal do ecossistema DPCorp</title>
       <link>https://danilobeer.github.io/projetos/dp-anselmo</link>

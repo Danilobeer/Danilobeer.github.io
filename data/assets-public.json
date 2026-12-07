@@ -583,12 +583,32 @@
       "summary": "Controle financeiro pessoal offline: Safe-to-Spend semanal, patrimônio líquido, planejador de dívidas avalanche/bola de neve, contas fixas, metas e valores emprestados — em reais, sem conta e sem Firebase.",
       "version": "v1.0.0",
       "visibility": "public"
+    },
+    {
+      "apk_file": "DPCurta-v1.0.0-SemAuth.apk",
+      "apk_min_sdk": 24,
+      "apk_size_mb": 2.2,
+      "apk_target_sdk": 34,
+      "apk_version": "v1.0.0",
+      "brand": "DPCorp",
+      "cat_key": "android",
+      "category": "Android · Edição de Vídeo",
+      "cover": "/assets/dp-curta.webp",
+      "id": "34",
+      "logo": "/assets/logos/dp-curta.webp",
+      "name": "DPCurta",
+      "package": "br.com.dpcorp.dpcurta",
+      "route": "/projetos/dp-curta",
+      "slug": "dp-curta",
+      "summary": "Editor de vídeo offline no aparelho: linha do tempo, cortes, filtros, textos sobre o vídeo e exportação WebM — sem conta, sem nuvem e sem Firebase.",
+      "version": "v1.0.0",
+      "visibility": "public"
     }
   ],
   "canonical_origin": "https://danilobeer.github.io/",
   "generated_at": "2026-12-07T16:30:00Z",
-  "public_assets": 31,
+  "public_assets": 32,
   "schema_version": "6.5-public",
-  "total_assets": 33,
+  "total_assets": 32,
   "vault_only_assets": 2
 }
