@@ -5,7 +5,39 @@
     <link>https://danilobeer.github.io/</link>
     <description>Lançamentos, engenharia de software Zero-Trust, IA, ciência aberta (RBCTC) e inovação do Grupo DP.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Mon, 07 Dec 2026 17:38:03 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 18:13:44 +0000</lastBuildDate>
+    <item>
+      <title>DP2048 v1.0.0 — O clássico 2048 offline: some as peças, chegue ao 2048 e continue além — desfazer, recorde salvo e partida retomada.</title>
+      <link>https://danilobeer.github.io/projetos/dp2048</link>
+      <guid>https://danilobeer.github.io/projetos/dp2048#v100</guid>
+      <pubDate>Mon, 07 Dec 2026 18:13:44 +0000</pubDate>
+      <category>Android &amp; Jogos</category>
+      <description>DP2048 v1.0.0: o clássico jogo de somar peças até o 2048 com identidade própria DPCorp — tabuleiro 4×4 com deslize, teclado e botões de direção, desfazer de até 20 jogadas, recorde salvo e partida retomada ao reabrir. Manual interno, Configurações (tema claro/escuro, idioma pt/en/es, verificação de atualização) e galeria com prints reais. Sem Firebase, sem login e sem telemetria.</description>
+    </item>
+    <item>
+      <title>DPSudoku v1.0.0 — Sudoku 9×9 com gerador próprio e solução única: 3 dificuldades, modo notas, dicas e recordes por dificuldade.</title>
+      <link>https://danilobeer.github.io/projetos/dpsudoku</link>
+      <guid>https://danilobeer.github.io/projetos/dpsudoku#v100</guid>
+      <pubDate>Mon, 07 Dec 2026 18:13:44 +0000</pubDate>
+      <category>Android &amp; Jogos</category>
+      <description>DPSudoku v1.0.0: sudoku 9×9 do ecossistema DPCorp — gerador próprio com solução única garantida, 3 dificuldades (Fácil, Médio e Difícil), modo notas, 3 dicas por jogo, desfazer de até 50 jogadas e recordes de tempo por dificuldade. Manual interno, Configurações (tema claro/escuro, idioma pt/en/es, verificação de atualização) e galeria com prints reais. Sem Firebase, sem login e sem telemetria.</description>
+    </item>
+    <item>
+      <title>DPMemória v1.0.0 — Jogo da memória offline: vire as cartas e encontre todos os pares — 3 tamanhos de tabuleiro, timer e recordes por nível.</title>
+      <link>https://danilobeer.github.io/projetos/dpmemoria</link>
+      <guid>https://danilobeer.github.io/projetos/dpmemoria#v100</guid>
+      <pubDate>Mon, 07 Dec 2026 18:13:44 +0000</pubDate>
+      <category>Android &amp; Jogos</category>
+      <description>DPMemória v1.0.0: o clássico jogo da memória com identidade própria DPCorp — 3 tamanhos de tabuleiro (4×4, 6×5 e 8×5), cartas com figuras, contador de jogadas, temporizador e recordes por nível. Manual interno, Configurações (tema claro/escuro, idioma pt/en/es, verificação de atualização) e galeria com prints reais. Sem Firebase, sem login e sem telemetria.</description>
+    </item>
+    <item>
+      <title>DPDesliza v1.0.0 — Quebra-cabeça deslizante: o clássico jogo do 15 em 3×3, 4×4 e 5×5, sempre solucionável, com desfazer e recordes.</title>
+      <link>https://danilobeer.github.io/projetos/dpdesliza</link>
+      <guid>https://danilobeer.github.io/projetos/dpdesliza#v100</guid>
+      <pubDate>Mon, 07 Dec 2026 18:13:44 +0000</pubDate>
+      <category>Android &amp; Jogos</category>
+      <description>DPDesliza v1.0.0: quebra-cabeça deslizante do ecossistema DPCorp — o clássico jogo do 15 em 3×3, 4×4 e 5×5, com embaralhamento por movimentos válidos (sempre solucionável), desfazer de até 100 movimentos, temporizador e recordes por tamanho. Manual interno, Configurações (tema claro/escuro, idioma pt/en/es, verificação de atualização) e galeria com prints reais. Sem Firebase, sem login e sem telemetria.</description>
+    </item>
     <item>
       <title>DPCobra v1.0.0 — Jogo da cobrinha offline: coma, cresça e desvie — grade 20×20, 3 velocidades, sons sintetizados e recorde local.</title>
       <link>https://danilobeer.github.io/projetos/dp-cobra</link>

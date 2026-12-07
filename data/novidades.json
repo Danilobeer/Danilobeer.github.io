@@ -3,6 +3,46 @@
  "items": [
   {
    "badge": "NOVO",
+   "cover": "/assets/dp2048.webp",
+   "date": "2026-12-07",
+   "route": "/projetos/dp2048",
+   "summary": "Clássico 2048 offline: some as peças, chegue ao 2048 e continue além — desfazer, recorde salvo e partida retomada.",
+   "title": "DP2048",
+   "type": "app",
+   "version": "v1.0.0"
+  },
+  {
+   "badge": "NOVO",
+   "cover": "/assets/dpsudoku.webp",
+   "date": "2026-12-07",
+   "route": "/projetos/dpsudoku",
+   "summary": "Sudoku 9×9 com gerador próprio e solução única: 3 dificuldades, modo notas, dicas e recordes por dificuldade.",
+   "title": "DPSudoku",
+   "type": "app",
+   "version": "v1.0.0"
+  },
+  {
+   "badge": "NOVO",
+   "cover": "/assets/dpmemoria.webp",
+   "date": "2026-12-07",
+   "route": "/projetos/dpmemoria",
+   "summary": "Jogo da memória offline: vire as cartas e encontre todos os pares — 3 tamanhos de tabuleiro, timer e recordes por nível.",
+   "title": "DPMemória",
+   "type": "app",
+   "version": "v1.0.0"
+  },
+  {
+   "badge": "NOVO",
+   "cover": "/assets/dpdesliza.webp",
+   "date": "2026-12-07",
+   "route": "/projetos/dpdesliza",
+   "summary": "Quebra-cabeça deslizante: o clássico jogo do 15 em 3×3, 4×4 e 5×5, sempre solucionável — desfazer, timer e recordes.",
+   "title": "DPDesliza",
+   "type": "app",
+   "version": "v1.0.0"
+  },
+  {
+   "badge": "NOVO",
    "cover": "/assets/dp-cobra.webp",
    "date": "2026-12-07",
    "route": "/projetos/dp-cobra",

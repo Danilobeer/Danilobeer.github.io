@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DPCorp DPSudoku (v1.0.0) — DP Corp</title>
+  <meta name="description" content="Sudoku 9×9 do DPCorp para Android: gerador próprio com solução única, 3 dificuldades, modo notas, dicas e recordes por dificuldade — 100% offline, sem conta." />
+  <meta name="theme-color" content="#03060d" />
+  <link rel="canonical" href="https://danilobeer.github.io/projetos/dpsudoku" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=2" />
+  <style>
+    .proj-wrap { max-width: 1040px; margin: 0 auto; padding: 112px 20px 80px; }
+    .proj-hero { background: #0a111f; border: 1px solid rgba(0,242,254,0.2); border-radius: 20px; padding: 32px; margin-bottom: 28px; }
+    .proj-head { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 18px; }
+    .proj-head img { width: 64px; height: 64px; border-radius: 16px; border: 1px solid rgba(0,242,254,0.35); object-fit: cover; }
+    .proj-badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.74rem; font-family: 'JetBrains Mono', monospace; color: #00f2fe; background: rgba(0,242,254,0.1); border: 1px solid rgba(0,242,254,0.3); margin-bottom: 8px; }
+    .proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 28px; }
+    .proj-card { background: #0a111f; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; }
+    .proj-card h2 { font-size: 1.08rem; color: #00f2fe; margin-bottom: 12px; }
+    .proj-list { list-style: none; display: grid; gap: 10px; color: #cbd5e1; font-size: 0.92rem; }
+    .proj-list li::before { content: "▹ "; color: #00f2fe; font-weight: 700; }
+    .stack-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .stack-pill { padding: 5px 11px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #e2e8f0; }
+    .proj-cover-box { margin-top: 22px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(0,242,254,0.25); box-shadow: 0 20px 50px rgba(0,0,0,0.45); background: #050a14; }
+    .proj-cover-box img { width: 100%; height: auto; display: block; object-fit: cover; }
+    .manual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 16px; }
+    .manual-step { background: #050a14; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 16px; }
+    .manual-step strong { display: block; color: #00f2fe; font-size: 0.78rem; margin-bottom: 6px; font-family: 'JetBrains Mono', monospace; }
+    .manual-step p { font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; margin: 0; }
+  </style>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="DPCorp DPSudoku (v1.0.0) — DP Corp" />
+  <meta property="og:description" content="Sudoku 9×9 do DPCorp para Android: gerador próprio com solução única, 3 dificuldades, modo notas, dicas e recordes por dificuldade — 100% offline, sem conta." />
+  <meta property="og:url" content="https://danilobeer.github.io/projetos/dpsudoku" />
+  <meta property="og:image" content="https://danilobeer.github.io/assets/galeria/dpsudoku/01.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DPCorp DPSudoku (v1.0.0) — DP Corp" />
+  <meta name="twitter:description" content="Sudoku 9×9 do DPCorp para Android: gerador próprio com solução única, 3 dificuldades, modo notas, dicas e recordes por dificuldade — 100% offline, sem conta." />
+  <meta name="twitter:image" content="https://danilobeer.github.io/assets/galeria/dpsudoku/01.webp" />
+</head>
+<body>
+  <main class="proj-wrap">
+    <div style="margin-bottom: 18px;">
+      <a href="/#ecossistema" class="mono" style="color:#00f2fe;text-decoration:none;font-size:0.84rem;">← Voltar ao Ecossistema (<span class="dp-public-count">40</span> projetos)</a>
+    </div>
+
+    <section class="proj-hero">
+      <div class="proj-head">
+        <img src="/assets/logos/dpsudoku.webp" alt="Logo DPCorp DPSudoku" decoding="async" />
+        <div>
+          <span class="proj-badge">ATIVO #44 · DPCorp · v1.0.0</span>
+          <h1 style="font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;line-height:1.15;">DPCorp DPSudoku</h1>
+          <div class="mono" style="font-size:0.82rem;color:#94a3b8;margin-top:4px;">Android · Jogos &amp; Lógica</div>
+        </div>
+      </div>
+      <p style="font-size:1rem;color:#cbd5e1;line-height:1.7;margin-bottom:20px;">O clássico 9×9 com gerador próprio e solução única garantida. Três dificuldades, modo notas, dicas, desfazer e recordes por dificuldade — tudo gerado e guardado só no aparelho, 100% offline, sem conta e sem Firebase.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="#manual" class="btn btn-cyan">📘 Manual de Uso Operacional</a>
+        <span class="btn btn-outline" aria-disabled="true" title="Download em homologação interna" style="opacity:.65;cursor:not-allowed;">APK em homologação</span>
+        <a href="/status" class="btn btn-outline">Matriz de Status</a>
+        <a href="/contato" class="btn btn-outline">Falar com a DPCorp</a>
+      </div>
+
+      <div class="proj-cover-box proj-cover">
+        <img src="/assets/galeria/dpsudoku/01.webp" alt="DPSudoku — grade 9×9 em jogo" decoding="async" />
+      </div>
+    </section>
+
+    <section class="proj-card" style="margin-bottom:28px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// O QUE É &amp; POR QUE FOI CRIADO</span>
+      <h2 style="margin-top:6px;">O que é o DPCorp DPSudoku</h2>
+      <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;">O DPSudoku gera puzzles 9×9 com solução única garantida, direto no aparelho: o gerador monta a grade por backtracking e confere a unicidade casa por casa antes de entregar o puzzle. Nada de pacotes prontos nem internet — cada puzzle é novo e tem exatamente uma solução.</p>
+      <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;margin-top:12px;">O jogo foi feito para treinar lógica e concentração em qualquer nível: no Fácil são 44 pistas, no Médio 34, e no Difícil o tabuleiro fica bem mais vazio. O modo notas anota candidatos dentro da casa, as dicas revelam o número certo e o timer registra seu melhor tempo em cada dificuldade.</p>
+      <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:12px;">Ativo #38 de 36 do ecossistema DPCorp · Android · Jogos &amp; Lógica · <a href="/status" style="color:#00f2fe;">ver na matriz de status</a>.</p>
+    </section>
+
+    <div class="proj-grid">
+      <section class="proj-card">
+        <h2>Principais Recursos &amp; Diferenciais</h2>
+        <ul class="proj-list">
+          <li>Gerador próprio 9×9 com solução única garantida (backtracking + verificação)</li>
+          <li>3 dificuldades: Fácil (44 pistas), Médio (34 pistas) e Difícil</li>
+          <li>Modo Notas para anotar candidatos dentro de cada casa</li>
+          <li>Desfazer até 50 jogadas; 3 dicas por jogo; verificação manual ou automática</li>
+          <li>3 erros encerram o jogo; vitória registra o tempo no recorde da dificuldade</li>
+          <li>Configurações: tema claro/escuro, idioma (pt-BR/en/es) e verificação honesta de atualização</li>
+          <li>Perfil local opcional (SHA-256 com salt, só no aparelho) — nenhuma função exige conta</li>
+        </ul>
+      </section>
+
+      <section class="proj-card">
+        <h2>Especificações Técnicas</h2>
+        <p style="font-size:0.88rem;color:#94a3b8;margin-bottom:10px;">Artefato oficial registrado no Google Drive do Grupo DP:</p>
+        <div class="mono" style="padding:10px 12px;border-radius:10px;background:#050a14;border:1px solid rgba(0,242,254,0.2);color:#00f2fe;font-size:0.8rem;word-break:break-all;margin-bottom:16px;">DPSudoku-v1.0.0-SemAuth.apk</div>
+        <div class="mono" style="font-size:0.74rem;color:#94a3b8;text-transform:uppercase;">Stack &amp; Arquitetura</div>
+        <div class="stack-row">
+          <span class="stack-pill">JavaScript puro</span>
+          <span class="stack-pill">WebView + AndroidBridge</span>
+          <span class="stack-pill">Offline-First</span>
+          <span class="stack-pill">localStorage</span>
+          <span class="stack-pill">APK Assinado</span>
+        </div>
+      </section>
+    </div>
+
+    <section id="galeria" class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// GALERIA &amp; TELAS EM FUNCIONAMENTO (CLIQUE PARA AMPLIAR)</span>
+      <h2 style="margin-top:6px;">Telas &amp; Vitrine Visual</h2>
+      <div class="galeria-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px;">
+        <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/dpsudoku/01.webp" alt="DPSudoku — grade 9×9 em jogo" loading="lazy" decoding="async" style="width:100%;display:block;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">DPSudoku — grade 9×9 em jogo</figcaption></figure>
+        <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/dpsudoku/02.webp" alt="DPSudoku — manual interno com o passo a passo" loading="lazy" decoding="async" style="width:100%;display:block;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">Manual interno, com o passo a passo do jogo</figcaption></figure>
+      </div>
+    </section>
+    <section id="manual" class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// MANUAL DE USO OPERACIONAL</span>
+      <h2 style="margin-top:6px;">Como Utilizar na Prática</h2>
+      <div class="manual-grid">
+        <div class="manual-step"><strong>01 · Escolher a dificuldade</strong><p>Toque em Fácil, Médio ou Difícil no topo. Cada dificuldade gera um puzzle novo com solução única. Um puzzle já está na tela ao abrir o app, sem conta e sem internet.</p></div>
+        <div class="manual-step"><strong>02 · Jogar</strong><p>Toque numa casa vazia e depois num número do teclado (1–9). O número fica na casa. Casas com número em negrito são as pistas do puzzle e não mudam.</p></div>
+        <div class="manual-step"><strong>03 · Modo Notas</strong><p>Ligue “✎ Notas” e toque nos números para anotar candidatos dentro da casa — útil para eliminar possibilidades antes de decidir o número final.</p></div>
+        <div class="manual-step"><strong>04 · Dicas e verificação</strong><p>“Dica” revela a casa selecionada (ou uma aleatória) com o número certo — são 3 por jogo. “Verificar” marca em vermelho as casas erradas, sem contar erro.</p></div>
+        <div class="manual-step"><strong>05 · Erros e vitória</strong><p>Com a verificação automática ligada (Configurações), o erro é marcado na hora e conta no placar: com 3 erros o jogo termina. Complete tudo certo para vencer e registrar o tempo.</p></div>
+        <div class="manual-step"><strong>06 · Configurações</strong><p>Em Configurações (⚙), ajuste tema claro/escuro, idioma e verifique atualizações — o app nunca baixa nem instala nada sozinho.</p></div>
+      </div>
+    </section>
+    <section class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// MÓDULOS, DIFERENCIAIS E LIMITES</span>
+      <h2 style="margin-top:6px;">Módulos, diferenciais e limites</h2>
+      <div class="manual-grid">
+        <div class="manual-step"><strong>DIFERENCIAL 01</strong><p>Escrito do zero no padrão DPCorp: gerador por backtracking com verificação de solução única</p></div>
+        <div class="manual-step"><strong>DIFERENCIAL 02</strong><p>Sem base externa — nenhuma licença de terceiros se aplica ao código do jogo</p></div>
+        <div class="manual-step"><strong>DIFERENCIAL 03</strong><p>Modo notas, dicas e verificação automática no mesmo app, sem conta</p></div>
+        <div class="manual-step"><strong>DIFERENCIAL 04</strong><p>Recordes de tempo por dificuldade, guardados só no aparelho</p></div>
+      </div>
+      <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:16px;">Limites honestos: o gerador verifica unicidade por busca (backtracking) no aparelho; puzzles “Difícil” podem levar alguns segundos para gerar em aparelhos de entrada. Não há puzzles diários nem multijogador: os recordes são só seus, neste aparelho. O APK está em homologação interna e não tem download público.</p>
+    </section>
+    <section class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// FICHA TÉCNICA</span>
+      <h2 style="margin-top:6px;">Ficha técnica</h2>
+      <table style="width:100%;border-collapse:collapse;font-size:0.9rem;color:#cbd5e1;">
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Versão</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">v1.0.0</span></td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Pacote</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">br.com.dpcorp.dpsudoku</span></td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Categoria</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);">Android · Jogos &amp; Lógica</td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Status</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);">Em produção · <a href="/status" style="color:#00f2fe;">matriz de status</a></td></tr>
+<tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">APK oficial</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">DPSudoku-v1.0.0-SemAuth.apk</span> · 2.20 MB · Android 24+ (alvo 34)</td></tr>
+        <tr><td style="padding:10px 14px;color:#94a3b8;">Download</td><td style="padding:10px 14px;">Em homologação interna — sem link público. O manual de uso está nesta página.</td></tr>
+      </table>
+    </section>
+    <section class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// OUTROS PROJETOS DESTA FRENTE</span>
+      <h2 style="margin-top:6px;">Outros projetos desta frente</h2>
+      <div class="manual-grid">
+        <div class="manual-step"><strong><a href="/projetos/dp2048" style="color:#00f2fe;text-decoration:none;">DP2048 →</a></strong><p>O clássico 2048: some as peças no tabuleiro 4×4, chegue ao 2048 e continue além.</p></div>
+        <div class="manual-step"><strong><a href="/projetos/dpmemoria" style="color:#00f2fe;text-decoration:none;">DPMemória →</a></strong><p>Jogo da memória com 3 tamanhos de tabuleiro, timer e recordes por nível — 100% offline.</p></div>
+        <div class="manual-step"><strong><a href="/projetos/dpdesliza" style="color:#00f2fe;text-decoration:none;">DPDesliza →</a></strong><p>Quebra-cabeça deslizante 3×3, 4×4 e 5×5, sempre solucionável, com desfazer e recordes.</p></div>
+        <div class="manual-step"><strong><a href="/projetos/dp-quiz" style="color:#00f2fe;text-decoration:none;">DPQuiz →</a></strong><p>Quiz de conhecimentos gerais em português: 8 categorias, 3 dificuldades, timer e recordes.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/logo-mark.webp" alt="Emblema DPCorp" decoding="async" />
+        <div><strong style="color:var(--text-primary);">DPCorp</strong> · Grupo DP. Todos os direitos reservados.</div>
+      </div>
+      <div class="footer-links">
+        <a href="/">Início</a>
+        <a href="/sobre">Sobre</a>
+        <a href="/#ecossistema">Projetos</a>
+        <a href="/engenharia">Engenharia</a>
+        <a href="/status">Status</a>
+        <a href="/contato">Contato</a>
+        <a href="/privacidade">Privacidade</a>
+        <a href="/termos">Termos</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/nav.js?v=10" defer></script>
+  <script src="/assets/js/i18n.js?v=10" defer></script>
+  <script src="/assets/js/portal-ux.js?v=2" defer></script>
+  <script src="/assets/js/portal-dynamic-loader.js?v=2" defer></script>
+  <script src="/js/dpcorp-local-auth.js"></script>
+</body>
+</html>

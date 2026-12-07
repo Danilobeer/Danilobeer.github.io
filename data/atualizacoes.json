@@ -144,6 +144,38 @@
    "route": "/projetos/dp-blocos",
    "title": "DPBlocos",
    "version": "v1.0.0"
+  },
+  {
+   "changes": "Clássico 2048 offline: tabuleiro 4×4, desfazer de até 20 jogadas, recorde salvo, partida retomada e manual interno.",
+   "date": "2026-12-07",
+   "kind": "novo",
+   "route": "/projetos/dp2048",
+   "title": "DP2048",
+   "version": "v1.0.0"
+  },
+  {
+   "changes": "Sudoku 9×9 com gerador próprio e solução única garantida: 3 dificuldades, modo notas, dicas, desfazer e recordes por dificuldade.",
+   "date": "2026-12-07",
+   "kind": "novo",
+   "route": "/projetos/dpsudoku",
+   "title": "DPSudoku",
+   "version": "v1.0.0"
+  },
+  {
+   "changes": "Jogo da memória offline: 3 tamanhos de tabuleiro (4×4, 6×5 e 8×5), timer e recordes por nível.",
+   "date": "2026-12-07",
+   "kind": "novo",
+   "route": "/projetos/dpmemoria",
+   "title": "DPMemória",
+   "version": "v1.0.0"
+  },
+  {
+   "changes": "Quebra-cabeça deslizante: o clássico jogo do 15 em 3×3, 4×4 e 5×5, sempre solucionável, com desfazer de até 100 movimentos e recordes por tamanho.",
+   "date": "2026-12-07",
+   "kind": "novo",
+   "route": "/projetos/dpdesliza",
+   "title": "DPDesliza",
+   "version": "v1.0.0"
   }
  ]
 }
