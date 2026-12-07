@@ -30,6 +30,16 @@
     .mod-card p { margin-top:8px; color:var(--text); font-size:0.94rem; }
     .notice { background:#070d19; border:1px dashed var(--accent); border-radius:16px; padding:22px 26px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; }
     .btn { display:inline-block; padding:11px 18px; border-radius:10px; background:var(--accent); color:#03060d; font-weight:700; text-decoration:none; font-size:0.9rem; }
+  
+    /* Manual completo — passos numerados (padrão do portal: #03060D / #00F2FE) */
+    .manual-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .manual-step { background: linear-gradient(180deg, rgba(0,242,254,0.06) 0%, rgba(12,18,32,0.98) 100%); border: 1px solid rgba(0,242,254,0.22); border-radius: 16px; padding: 22px 24px; }
+    .manual-step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .manual-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 8px; background: rgba(0,242,254,0.14); border: 1px solid rgba(0,242,254,0.36); color: #00F2FE; flex-shrink: 0; }
+    .manual-step h3 { font-size: 1rem; }
+    .manual-step p { font-size: 0.9rem; color: var(--text-secondary, #94a3b8); }
+    .manual-step ul { margin-top: 8px; padding-left: 18px; color: var(--text-secondary, #94a3b8); font-size: 0.87rem; display: grid; gap: 4px; }
+    @media (max-width: 720px) { .manual-steps { grid-template-columns: 1fr; } }
   </style>
   <link rel="stylesheet" href="/assets/css/main.css?v=2" />
 </head>
@@ -76,12 +86,154 @@
     </div>
 
     <h2 id="manual" style="font-size:1.35rem;margin-bottom:16px;">Manual de uso</h2>
-    <div class="grid">
-      <div class="mod-card"><span class="mono" style="color:var(--accent);font-size:0.75rem;">01 · Mapear a frota</span><p style="color:var(--muted);font-size:0.9rem;margin-top:8px;">Cadastre os dispositivos Android da frota e aplique o perfil de proteção do AEGIS CORE + DPNetControl.</p></div>
-      <div class="mod-card"><span class="mono" style="color:var(--accent);font-size:0.75rem;">02 · Aplicar políticas de perímetro</span><p style="color:var(--muted);font-size:0.9rem;margin-top:8px;">Defina whitelist e políticas no DPCorp Command Center; o filtro DNS/VPN roda 100% on-device.</p></div>
-      <div class="mod-card"><span class="mono" style="color:var(--accent);font-size:0.75rem;">03 · Auditar integridade</span><p style="color:var(--muted);font-size:0.9rem;margin-top:8px;">Revise a auditoria de integridade de pacotes e o bloqueio de domínios maliciosos.</p></div>
-      <div class="mod-card"><span class="mono" style="color:var(--accent);font-size:0.75rem;">04 · Ativar o modo Kiosk</span><p style="color:var(--muted);font-size:0.9rem;margin-top:8px;">Em coletores e smartphones corporativos, ative o modo Kiosk e foco operacional para a jornada de trabalho.</p></div>
-    </div>
+      <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">Manual completo do DP Shield Enterprise em 12 passos: proteja frotas de dispositivos Android com auditoria local, listas de domínios, políticas de perímetro e modo Kiosk — com governança central no Command Center.</p>
+      <div class="manual-steps">
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 01</span>
+            <h3>Requisitos e acesso</h3>
+          </div>
+          <p>Dispositivos Android 9 ou superior (API 28+) na frota, e acesso ao DPCorp Command Center para a governança central. A suíte é B2B, de distribuição controlada.</p>
+          <ul>
+            <li>Cada dispositivo precisa estar cadastrado antes de receber o perfil de proteção.</li>
+            <li>O acesso ao Command Center exige conta de operador homologada.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 02</span>
+            <h3>Primeiro uso: mapear a frota</h3>
+          </div>
+          <p>Cadastre os dispositivos Android da frota — coletores e smartphones corporativos — com identificação por aparelho e responsável.</p>
+          <ul>
+            <li>Um cadastro por aparelho evita confusão na hora de aplicar políticas.</li>
+            <li>Revise o cadastro sempre que entrar ou sair um aparelho da frota.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 03</span>
+            <h3>Aplicar o perfil de proteção</h3>
+          </div>
+          <p>Aplique o perfil de proteção do AEGIS CORE + DPNetControl em cada dispositivo cadastrado, conforme o papel dele na operação.</p>
+          <ul>
+            <li>Coletores e smartphones corporativos podem ter perfis diferentes.</li>
+            <li>Confira se o perfil foi aplicado antes de liberar o aparelho para uso.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 04</span>
+            <h3>Auditoria de higiene (AEGIS CORE)</h3>
+          </div>
+          <p>Em cada dispositivo, rode a auditoria de higiene do AEGIS CORE: checklist de 10 itens, dados do aparelho e teste de rede com ping, tudo registrado localmente.</p>
+          <ul>
+            <li>Auditorias periódicas mostram a evolução da frota.</li>
+            <li>Itens pendentes na auditoria viram tarefas de correção.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 05</span>
+            <h3>Listas de domínios (AdSilence)</h3>
+          </div>
+          <p>Gerencie as listas locais de bloqueio e permissão de domínios por dispositivo ou por perfil, e teste um domínio para ver o ping real e em qual lista ele está.</p>
+          <ul>
+            <li>Listas por perfil evitam configurar aparelho por aparelho.</li>
+            <li>Revise as listas quando surgir um novo domínio indesejado.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 06</span>
+            <h3>Políticas de perímetro no Command Center</h3>
+          </div>
+          <p>Defina whitelist e políticas no DPCorp Command Center e distribua o perfil para a frota. As políticas valem como perfil de auditoria e de listas em cada aparelho.</p>
+          <ul>
+            <li>Mudança de política deve ser registrada com data e responsável.</li>
+            <li>Confira em ao menos um aparelho se o perfil atualizado foi aplicado.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 07</span>
+            <h3>Monitorar a rede (DPNetControl)</h3>
+          </div>
+          <p>Use o DPNetControl para informações reais da rede, ping (8.8.8.8, 1.1.1.1, gateway) e varredura da LAN (.1–.30) nos aparelhos da frota.</p>
+          <ul>
+            <li>Varreduras periódicas revelam dispositivos desconhecidos na rede.</li>
+            <li>Copie o IP de um host para investigar no roteador.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 08</span>
+            <h3>Ativar o modo Kiosk</h3>
+          </div>
+          <p>Em coletores e smartphones corporativos, ative o modo Kiosk e o foco operacional para a jornada de trabalho, limitando o aparelho às funções da operação.</p>
+          <ul>
+            <li>Ative o Kiosk somente em aparelhos corporativos, nunca em aparelhos pessoais.</li>
+            <li>Teste a saída do Kiosk com o responsável antes de entregar o aparelho.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 09</span>
+            <h3>Governança e perfil local</h3>
+          </div>
+          <p>A governança central fica no Command Center (janela Auth-Gate com MONITORING_ACTIVE e encerramento auditável). Nos aparelhos, o botão “Perfil local” (DPCorpLocalAuth) é opcional e fica só no aparelho.</p>
+          <ul>
+            <li>Encerre a janela do Command Center ao fim do trabalho.</li>
+            <li>O perfil local não substitui a conta de operador.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 10</span>
+            <h3>Exportar e importar</h3>
+          </div>
+          <p>Exporte auditorias, listas e políticas em JSON como backup da frota; importe os arquivos para restaurar ou replicar um perfil.</p>
+          <ul>
+            <li>Guarde as exportações com a data no nome do arquivo.</li>
+            <li>Confira o perfil após importar, antes de aplicar na frota.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 11</span>
+            <h3>Solução de problemas</h3>
+          </div>
+          <p>Dispositivo fora do perfil: confira o cadastro na frota e reaplique o perfil de proteção.</p>
+          <ul>
+            <li>Varredura vazia: confira se o aparelho está na rede certa.</li>
+            <li>Kiosk travado: use o procedimento de saída definido com o responsável; não force a remoção.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 12</span>
+            <h3>Privacidade e limites honestos</h3>
+          </div>
+          <p>Todo o processamento é local, no aparelho; nada é enviado para fora, e não há leitura de mensagens, fotos, contatos ou SMS.</p>
+          <ul>
+            <li>Limite: o AdSilence gerencia listas — ele NÃO bloqueia o tráfego de outros aplicativos, pois não há serviço de VPN.</li>
+            <li>O AEGIS CORE faz auditoria de higiene por checklist; não há detecção real de vulnerabilidades (CVE).</li>
+          </ul>
+
+        </div>
+      </div>
+    <div class="notice" style="margin-bottom:36px;"><div><strong>Distribuição &amp; Acesso Controlado</strong><p style="color:var(--muted);font-size:0.86rem;">Esta suíte opera sob regime proprietário fechado. Não há links públicos de download ou instalação externa nesta página — a distribuição oficial ocorre exclusivamente por canais controlados.</p></div><span class="badge mono">Disponibilização em breve / Acesso controlado</span></div>
 
     <h2 style="font-size:1.35rem;margin-bottom:16px;">Galeria</h2>
     <div class="grid">

@@ -253,6 +253,16 @@
       }
       main, .wrap { padding-left: 16px !important; padding-right: 16px !important; }
     }
+  
+    /* Manual completo — passos numerados (padrão do portal: #03060D / #00F2FE) */
+    .manual-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .manual-step { background: linear-gradient(180deg, rgba(0,242,254,0.06) 0%, rgba(12,18,32,0.98) 100%); border: 1px solid rgba(0,242,254,0.22); border-radius: 16px; padding: 22px 24px; }
+    .manual-step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .manual-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 8px; background: rgba(0,242,254,0.14); border: 1px solid rgba(0,242,254,0.36); color: #00F2FE; flex-shrink: 0; }
+    .manual-step h3 { font-size: 1rem; }
+    .manual-step p { font-size: 0.9rem; color: var(--text-secondary, #94a3b8); }
+    .manual-step ul { margin-top: 8px; padding-left: 18px; color: var(--text-secondary, #94a3b8); font-size: 0.87rem; display: grid; gap: 4px; }
+    @media (max-width: 720px) { .manual-steps { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -408,22 +418,115 @@
     <section class="sec" id="manual">
       <span class="tag" data-i18n="proj.sec.man.tag">// Documentação</span>
       <h2 data-i18n="proj.sec.man.h2">Manual de Uso &amp; Guia Operacional</h2>
-      <div class="manual-grid">
-        <div class="card">
-          <h3 data-i18n="proj.man.req">Requisitos de Sistema</h3>
-          <p>Ambiente criativo multiplataforma + automações em Google Workspace / Cloud (uso interno).</p>
+            <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">Manual completo do Core Studios &amp; Automação em 9 passos: como acompanhar os canais autorais e usar as automações Drive Guardian e Daily Pulse v2. O Core Studios é um estúdio, não um aplicativo instalável.</p>
+      <div class="manual-steps">
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 01</span>
+            <h3>Requisitos e acesso</h3>
+          </div>
+          <p>Navegador moderno para acompanhar os canais e o portal; as automações rodam no ambiente interno do Grupo DP (Google Workspace / Cloud), em janela autorizada.</p>
+          <ul>
+            <li>Não há aplicativo para instalar nem cadastro obrigatório para acompanhar os canais.</li>
+            <li>O acesso às automações é interno e restrito à infraestrutura privada do Grupo DP.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.setup">Ativação &amp; Configuração Inicial</h3>
-          <p>Acompanhe os canais autorais (@dparquivooculto e E Se Fosse Verdade?); pipelines Drive Guardian operam sob janela autorizada.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 02</span>
+            <h3>Primeiro uso: acompanhar os canais</h3>
+          </div>
+          <p>Comece pelos canais autorais: Arquivo Oculto (@dparquivooculto) e E Se Fosse Verdade? — é por eles que o estúdio publica suas produções.</p>
+          <ul>
+            <li>Siga os canais para receber as novas produções.</li>
+            <li>Cada produção vai da pesquisa histórica/científica até a edição final.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.ops">Fluxos Principais de Operação</h3>
-          <p>Produção audiovisual investigativa/científica no estúdio aliada à higiene de links (Drive Guardian) e relatórios Daily Pulse v2.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 03</span>
+            <h3>Produção audiovisual</h3>
+          </div>
+          <p>O estúdio produz propriedades digitais autorais: mistérios documentados e dossiês históricos no Arquivo Oculto; ciência, paradoxos físicos e hipóteses extremas no E Se Fosse Verdade?</p>
+          <ul>
+            <li>A produção é independente e não usa o prefixo DP no nome comercial.</li>
+            <li>Temas, roteiros e edição passam por revisão antes da publicação.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.priv">Permissões &amp; Garantias de Privacidade</h3>
-          <p>Automações restritas à infraestrutura privada do Grupo DP, com trilha de auditoria e quarentena segura.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 04</span>
+            <h3>Drive Guardian (quarentena de links)</h3>
+          </div>
+          <p>O Drive Guardian organiza os arquivos do ecossistema e preserva caminhos críticos — como notebooks, keystores e pacotes de deploy — por meio de atalhos seguros, sem quebrar integrações.</p>
+          <ul>
+            <li>Arquivos movidos ou substituídos vão para quarentena, nunca são apagados de imediato.</li>
+            <li>Se um link quebrar após uma reorganização, o Drive Guardian é o primeiro lugar a verificar.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 05</span>
+            <h3>Daily Pulse v2 (relatórios diários)</h3>
+          </div>
+          <p>O Daily Pulse v2 consolida diariamente a saúde operacional, a latência dos serviços e a priorização técnica do ecossistema.</p>
+          <ul>
+            <li>Leia o relatório do dia antes de priorizar tarefas técnicas.</li>
+            <li>Itens críticos do relatório valem mais do que a ordem de chegada das demandas.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 06</span>
+            <h3>Perfil local no portal (DPCorpLocalAuth)</h3>
+          </div>
+          <p>No portal DPCorp, o botão “Perfil local” cria uma conta só no seu navegador — opcional, sem servidor externo e sem conta padrão.</p>
+          <ul>
+            <li>O perfil local não libera acesso às automações internas.</li>
+            <li>Use-o apenas para personalizar a sua navegação no portal.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 07</span>
+            <h3>Consultar e guardar relatórios</h3>
+          </div>
+          <p>Os relatórios do Daily Pulse e os registros do Drive Guardian ficam no ambiente interno do Grupo DP; guarde uma cópia dos relatórios que precisar consultar depois.</p>
+          <ul>
+            <li>Anote a data de cada relatório ao arquivar, para não confundir versões.</li>
+            <li>Relatórios antigos servem para comparar a evolução da saúde operacional.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 08</span>
+            <h3>Solução de problemas</h3>
+          </div>
+          <p>Link quebrado após reorganização de arquivos: confira a quarentena do Drive Guardian e os atalhos preservados antes de recriar o arquivo.</p>
+          <ul>
+            <li>Relatório do dia ausente: confira se a janela autorizada de execução foi cumprida.</li>
+            <li>Vídeo ou produção sem aparecer no canal: confira se a publicação foi concluída e revisada.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 09</span>
+            <h3>Privacidade e limites</h3>
+          </div>
+          <p>As automações operam restritas à infraestrutura privada do Grupo DP, com trilha de auditoria e quarentena segura; nada é publicado sem revisão.</p>
+          <ul>
+            <li>O estúdio não vende bases de contatos nem expõe credenciais.</li>
+            <li>O Core Studios atua como estúdio independente; a governança técnica do ecossistema fica com a DPCorp.</li>
+          </ul>
+
         </div>
       </div>
       <div class="dist-box" role="note" aria-label="Status de distribuição">

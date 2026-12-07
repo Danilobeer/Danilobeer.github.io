@@ -253,6 +253,16 @@
       }
       main, .wrap { padding-left: 16px !important; padding-right: 16px !important; }
     }
+  
+    /* Manual completo — passos numerados (padrão do portal: #03060D / #00F2FE) */
+    .manual-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .manual-step { background: linear-gradient(180deg, rgba(0,242,254,0.06) 0%, rgba(12,18,32,0.98) 100%); border: 1px solid rgba(0,242,254,0.22); border-radius: 16px; padding: 22px 24px; }
+    .manual-step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .manual-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 8px; background: rgba(0,242,254,0.14); border: 1px solid rgba(0,242,254,0.36); color: #00F2FE; flex-shrink: 0; }
+    .manual-step h3 { font-size: 1rem; }
+    .manual-step p { font-size: 0.9rem; color: var(--text-secondary, #94a3b8); }
+    .manual-step ul { margin-top: 8px; padding-left: 18px; color: var(--text-secondary, #94a3b8); font-size: 0.87rem; display: grid; gap: 4px; }
+    @media (max-width: 720px) { .manual-steps { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -406,22 +416,127 @@
     <section class="sec" id="manual">
       <span class="tag" data-i18n="proj.sec.man.tag">// Documentação</span>
       <h2 data-i18n="proj.sec.man.h2">Manual de Uso &amp; Guia Operacional</h2>
-      <div class="manual-grid">
-        <div class="card">
-          <h3 data-i18n="proj.man.req">Requisitos de Sistema</h3>
-          <p>Android 9+ (API 28+) sem necessidade de root; biometria opcional para trava de aplicativos.</p>
+            <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">Manual completo do AEGIS CORE &amp; AdSilence em 10 passos: da auditoria local de higiene do aparelho à gestão das listas de domínios. Tudo funciona 100% no aparelho, sem conta obrigatória e sem envio de dados para fora.</p>
+      <div class="manual-steps">
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 01</span>
+            <h3>Requisitos e instalação</h3>
+          </div>
+          <p>Android 9 ou superior (API 28+), sem necessidade de root. A instalação é manual, pelo canal controlado da DPCorp — não há link público de download nesta página.</p>
+          <ul>
+            <li>Confira o modelo e a versão do Android em Ajustes → Sobre o telefone antes de instalar.</li>
+            <li>Mantenha o app atualizado pelo mesmo canal controlado; não instale cópias de origem desconhecida.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.setup">Ativação &amp; Configuração Inicial</h3>
-          <p>Ative o escudo local na tela inicial, conceda a permissão padrão do Android VpnService (modo 100% local) e escolha o perfil DNS.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 02</span>
+            <h3>Primeiro uso</h3>
+          </div>
+          <p>Na primeira abertura, o app lê os dados reais do aparelho e da rede: modelo, versão do Android e nível de bateria, além do estado da conexão. Nenhum cadastro é pedido para começar.</p>
+          <ul>
+            <li>A leitura inicial aparece no painel principal; não há login obrigatório.</li>
+            <li>Se algum dado aparecer vazio, feche e reabra o app com a rede ativa.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.ops">Fluxos Principais de Operação</h3>
-          <p>Acompanhe bloqueios NXDOMAIN em tempo real, execute a auditoria de rede LAN no Wi-Fi e ative o bloqueio biométrico nos apps desejados.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 03</span>
+            <h3>Fazer a auditoria de higiene (AEGIS CORE)</h3>
+          </div>
+          <p>O núcleo do AEGIS CORE é um checklist de 10 itens de higiene do aparelho. Percorra cada item, marque o que já foi verificado e deixe pendente o que ainda precisa de ação.</p>
+          <ul>
+            <li>O registro da auditoria fica salvo localmente e pode ser revisto depois.</li>
+            <li>Refaça a auditoria periodicamente, por exemplo após trocar de rede Wi-Fi ou instalar aplicativos novos.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.priv">Permissões &amp; Garantias de Privacidade</h3>
-          <p>Usa apenas VpnService local, estado Wi-Fi e Biometric API oficial. Zero coleta de mensagens, fotos, contatos ou tráfego externo.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 04</span>
+            <h3>Verificar a rede com ping</h3>
+          </div>
+          <p>Na área de rede, o app mostra as informações da conexão e permite testar a latência com ping real.</p>
+          <ul>
+            <li>Um ping alto ou sem resposta indica problema na rede, não no app — teste outra rede antes de concluir.</li>
+            <li>Guarde os resultados se quiser comparar a rede em dias diferentes.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 05</span>
+            <h3>Gerenciar as listas do AdSilence</h3>
+          </div>
+          <p>O AdSilence gerencia listas locais de bloqueio e de permissão de domínios: crie, edite e remova entradas conforme a sua necessidade.</p>
+          <ul>
+            <li>Adicione um domínio à lista de bloqueio para registrá-lo como indesejado; use a lista de permissão para as exceções.</li>
+            <li>As listas valem dentro do app e ficam guardadas só no aparelho.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 06</span>
+            <h3>Testar um domínio</h3>
+          </div>
+          <p>Digite um domínio no teste do AdSilence para ver o ping real e em qual lista ele está, caso esteja em alguma.</p>
+          <ul>
+            <li>O histórico guarda os testes feitos, para consulta posterior.</li>
+            <li>O teste verifica o domínio, não o conteúdo do site.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 07</span>
+            <h3>Perfil local (DPCorpLocalAuth)</h3>
+          </div>
+          <p>Toque no botão flutuante “Perfil local” para criar uma conta local, entrar ou sair. O perfil é opcional: o app funciona sem login.</p>
+          <ul>
+            <li>Conta e sessão ficam só no aparelho, sem servidor externo e sem conta padrão.</li>
+            <li>O perfil local não sincroniza listas nem auditorias com outros aparelhos.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 08</span>
+            <h3>Exportar os dados</h3>
+          </div>
+          <p>Exporte a auditoria, as listas e o histórico em JSON para guardar um backup.</p>
+          <ul>
+            <li>Guarde o arquivo exportado num local seguro; ele é a sua cópia de segurança.</li>
+            <li>A exportação contém apenas os seus registros locais.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 09</span>
+            <h3>Importar e restaurar</h3>
+          </div>
+          <p>Importe um arquivo JSON exportado antes para restaurar listas, auditoria e histórico no mesmo aparelho.</p>
+          <ul>
+            <li>Confira o conteúdo após importar, antes de apagar o arquivo antigo.</li>
+            <li>Não importe arquivos de origem desconhecida.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 10</span>
+            <h3>Privacidade e limites honestos</h3>
+          </div>
+          <p>Todo o processamento acontece no aparelho. O app não lê mensagens, fotos, contatos ou SMS, e nada é enviado para fora.</p>
+          <ul>
+            <li>Limite importante: o AdSilence gerencia listas — ele NÃO bloqueia o tráfego de outros aplicativos, pois não há serviço de VPN.</li>
+            <li>O AEGIS CORE faz uma auditoria de higiene por checklist; ele não detecta vulnerabilidades (CVE) reais do sistema.</li>
+          </ul>
+
         </div>
       </div>
       <div class="dist-box" role="note" aria-label="Status de distribuição">

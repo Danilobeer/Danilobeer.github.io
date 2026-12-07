@@ -30,6 +30,16 @@
     .mod-card p { margin-top:8px; color:var(--text); font-size:0.94rem; }
     .notice { background:#070d19; border:1px dashed var(--accent); border-radius:16px; padding:22px 26px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; }
     .btn { display:inline-block; padding:11px 18px; border-radius:10px; background:var(--accent); color:#03060d; font-weight:700; text-decoration:none; font-size:0.9rem; }
+  
+    /* Manual completo — passos numerados (padrão do portal: #03060D / #00F2FE) */
+    .manual-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .manual-step { background: linear-gradient(180deg, rgba(0,242,254,0.06) 0%, rgba(12,18,32,0.98) 100%); border: 1px solid rgba(0,242,254,0.22); border-radius: 16px; padding: 22px 24px; }
+    .manual-step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .manual-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 8px; background: rgba(0,242,254,0.14); border: 1px solid rgba(0,242,254,0.36); color: #00F2FE; flex-shrink: 0; }
+    .manual-step h3 { font-size: 1rem; }
+    .manual-step p { font-size: 0.9rem; color: var(--text-secondary, #94a3b8); }
+    .manual-step ul { margin-top: 8px; padding-left: 18px; color: var(--text-secondary, #94a3b8); font-size: 0.87rem; display: grid; gap: 4px; }
+    @media (max-width: 720px) { .manual-steps { grid-template-columns: 1fr; } }
   </style>
   <link rel="stylesheet" href="/assets/css/main.css?v=2" />
 </head>
@@ -76,12 +86,142 @@
     </div>
 
     <h2 id="manual" style="font-size:1.35rem;margin-bottom:16px;">Manual de uso</h2>
-    <div class="grid">
-      <div class="mod-card"><span class="mono" style="color:var(--accent);font-size:0.75rem;">01 · Conectar os módulos</span><p style="color:var(--muted);font-size:0.9rem;margin-top:8px;">Ative EscalaFlow 5x2 e GiroSync no Hub Interno e confirme que o turno ativo e o inventário estão sincronizados.</p></div>
-      <div class="mod-card"><span class="mono" style="color:var(--accent);font-size:0.75rem;">02 · Configurar o gatilho FEFO</span><p style="color:var(--muted);font-size:0.9rem;margin-top:8px;">Defina a janela de vencimento: lotes próximos do vencimento criam tarefa imediata no turno ativo.</p></div>
-      <div class="mod-card"><span class="mono" style="color:var(--accent);font-size:0.75rem;">03 · Ativar o alerta Ramal 200</span><p style="color:var(--muted);font-size:0.9rem;margin-top:8px;">O alerta crítico chega aos líderes de seção via DP VoIP &amp; Cloud Comm quando há risco de ruptura ou vencimento.</p></div>
-      <div class="mod-card"><span class="mono" style="color:var(--accent);font-size:0.75rem;">04 · Revisar o relatório preditivo</span><p style="color:var(--muted);font-size:0.9rem;margin-top:8px;">Confira o relatório de ruptura e quebra operacional antes de fechar o turno e ajuste a próxima escala.</p></div>
-    </div>
+      <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">Manual completo da DP Retail Suite em 11 passos: EscalaFlow 5x2, GiroSync e DP VoIP &amp; Cloud Comm trabalhando juntos — escala, giro FEFO, alerta Ramal 200 e relatório preditivo de ruptura antes de fechar o turno.</p>
+      <div class="manual-steps">
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 01</span>
+            <h3>Requisitos e acesso</h3>
+          </div>
+          <p>Acesso ao Hub Interno da DPCorp, com os módulos componentes ativos: EscalaFlow 5x2 (v1.3.0), GiroSync Global (v2.0.0) e DP VoIP &amp; Cloud Comm (v1.0.0).</p>
+          <ul>
+            <li>A suíte é uma composição de módulos — cada módulo tem o seu próprio manual completo nesta mesma seção do portal.</li>
+            <li>Sem os módulos ativos, a suíte não tem o que integrar.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 02</span>
+            <h3>Primeiro uso: conectar os módulos</h3>
+          </div>
+          <p>Ative o EscalaFlow 5x2 e o GiroSync no Hub Interno e confirme que o turno ativo e o inventário estão sincronizados antes de operar.</p>
+          <ul>
+            <li>Turno ativo sem inventário sincronizado gera alertas errados.</li>
+            <li>Confira a sincronização sempre no início do turno.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 03</span>
+            <h3>Montar e revisar a escala 5x2</h3>
+          </div>
+          <p>No EscalaFlow 5x2, gere e revise a escala em rodízio, com horários de pico, revezamento de almoço e feriados, conforme a jornada (EC 141/2026 · 42h/40h).</p>
+          <ul>
+            <li>Confira a cobertura dos horários de pico antes de fechar a escala.</li>
+            <li>Ajuste folgas e revezamento de almoço antes de publicar a escala do turno.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 04</span>
+            <h3>Fechamento e giro no GiroSync</h3>
+          </div>
+          <p>No GiroSync, faça a contagem e o fechamento do inventário, com captura de validade e giro dos lotes. Os dados de fechamento ficam no aparelho.</p>
+          <ul>
+            <li>Faça o fechamento com o inventário sincronizado ao turno ativo.</li>
+            <li>Divergências no fechamento devem ser resolvidas antes do relatório preditivo.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 05</span>
+            <h3>Configurar o gatilho FEFO</h3>
+          </div>
+          <p>Defina a janela de vencimento: lotes próximos do vencimento criam tarefa imediata no turno ativo, para priorizar a venda ou a reposição.</p>
+          <ul>
+            <li>Janela muito curta gera tarefas demais; ajuste conforme o giro da loja.</li>
+            <li>Tarefas FEFO têm prioridade sobre tarefas de rotina do turno.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 06</span>
+            <h3>Ativar o alerta Ramal 200</h3>
+          </div>
+          <p>O alerta crítico chega aos líderes de seção via DP VoIP &amp; Cloud Comm quando há risco de ruptura ou vencimento. O alerta é registrado no console do DP VoIP.</p>
+          <ul>
+            <li>Defina quem são os líderes de seção que recebem o alerta.</li>
+            <li>Teste o alerta antes do primeiro turno real.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 07</span>
+            <h3>Revisar o relatório preditivo</h3>
+          </div>
+          <p>Confira o relatório de ruptura e quebra operacional antes de fechar o turno e ajuste a próxima escala conforme o que o relatório mostrar.</p>
+          <ul>
+            <li>Relatório com ruptura prevista pede ajuste de escala ou de pedido.</li>
+            <li>Guarde o relatório do turno para comparar com os próximos.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 08</span>
+            <h3>Perfil local (DPCorpLocalAuth)</h3>
+          </div>
+          <p>No portal DPCorp, o botão “Perfil local” guarda um perfil só no seu navegador — opcional e sem servidor externo. O acesso aos módulos usa as contas próprias de cada módulo.</p>
+          <ul>
+            <li>O perfil local do portal não substitui as contas dos módulos.</li>
+            <li>Nunca compartilhe contas de operação.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 09</span>
+            <h3>Exportar e importar</h3>
+          </div>
+          <p>Exporte escalas, fechamentos e relatórios (JSON/CSV, conforme o módulo) como backup e para análise fora da suíte; importe os arquivos para restaurar.</p>
+          <ul>
+            <li>Guarde as exportações com a data do turno no nome do arquivo.</li>
+            <li>Confira os dados após importar, antes de apagar o arquivo antigo.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 10</span>
+            <h3>Solução de problemas</h3>
+          </div>
+          <p>Turno sem sincronizar com o inventário: confira se EscalaFlow e GiroSync estão ativos no Hub Interno e sincronize de novo.</p>
+          <ul>
+            <li>Alerta Ramal 200 sem chegar: confira os líderes cadastrados e o console do DP VoIP.</li>
+            <li>Relatório divergente do fechamento: refaça o fechamento antes de confiar no relatório.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 11</span>
+            <h3>Privacidade e limites honestos</h3>
+          </div>
+          <p>Os dados operacionais da suíte ficam locais; o fechamento fica no aparelho e nenhum envio externo acontece sem confirmação do responsável.</p>
+          <ul>
+            <li>Limite: o DP VoIP &amp; Cloud Comm é um console local — as chamadas são simuladas, sem servidor SIP real.</li>
+            <li>A suíte não substitui o ERP da loja: ela organiza escala, giro e alertas sobre os dados operacionais.</li>
+          </ul>
+
+        </div>
+      </div>
+    <div class="notice" style="margin-bottom:36px;"><div><strong>Distribuição &amp; Acesso Controlado</strong><p style="color:var(--muted);font-size:0.86rem;">Esta suíte opera sob regime proprietário fechado. Não há links públicos de download ou instalação externa nesta página — a distribuição oficial ocorre exclusivamente por canais controlados.</p></div><span class="badge mono">Disponibilização em breve / Acesso controlado</span></div>
 
     <h2 style="font-size:1.35rem;margin-bottom:16px;">Galeria</h2>
     <div class="grid">

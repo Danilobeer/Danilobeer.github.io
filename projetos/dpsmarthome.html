@@ -253,6 +253,16 @@
       }
       main, .wrap { padding-left: 16px !important; padding-right: 16px !important; }
     }
+  
+    /* Manual completo — passos numerados (padrão do portal: #03060D / #00F2FE) */
+    .manual-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .manual-step { background: linear-gradient(180deg, rgba(0,242,254,0.06) 0%, rgba(12,18,32,0.98) 100%); border: 1px solid rgba(0,242,254,0.22); border-radius: 16px; padding: 22px 24px; }
+    .manual-step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .manual-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 8px; background: rgba(0,242,254,0.14); border: 1px solid rgba(0,242,254,0.36); color: #00F2FE; flex-shrink: 0; }
+    .manual-step h3 { font-size: 1rem; }
+    .manual-step p { font-size: 0.9rem; color: var(--text-secondary, #94a3b8); }
+    .manual-step ul { margin-top: 8px; padding-left: 18px; color: var(--text-secondary, #94a3b8); font-size: 0.87rem; display: grid; gap: 4px; }
+    @media (max-width: 720px) { .manual-steps { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -406,22 +416,127 @@
     <section class="sec" id="manual">
       <span class="tag" data-i18n="proj.sec.man.tag">// Documentação</span>
       <h2 data-i18n="proj.sec.man.h2">Manual de Uso &amp; Guia Operacional</h2>
-      <div class="manual-grid">
-        <div class="card">
-          <h3 data-i18n="proj.man.req">Requisitos de Sistema</h3>
-          <p>Android 9+ (API 28+) na mesma rede LAN dos dispositivos IoT ou broker MQTT local.</p>
+            <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">Manual completo do DPSmartHome em 10 passos: organize cômodos e dispositivos, crie cenas e agendamentos — tudo local. Limite honesto: sem integração real com hardware; os agendamentos só disparam com o app aberto.</p>
+      <div class="manual-steps">
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 01</span>
+            <h3>Requisitos e instalação</h3>
+          </div>
+          <p>Android 9 ou superior (API 28+). O painel é local: organize os cômodos e dispositivos no próprio aparelho. Instalação manual pelo canal controlado da DPCorp.</p>
+          <ul>
+            <li>Não há login obrigatório.</li>
+            <li>O app é um gerenciador local — ele não se conecta a hardwares reais.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.setup">Ativação &amp; Configuração Inicial</h3>
-          <p>Adicione seus dispositivos compatíveis, agrupe por cômodo/estúdio e configure suas primeiras cenas rápidas.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 02</span>
+            <h3>Primeiro uso</h3>
+          </div>
+          <p>Na primeira abertura, crie o seu primeiro cômodo — por exemplo, Sala ou Estúdio — antes de cadastrar dispositivos.</p>
+          <ul>
+            <li>Um cômodo por ambiente facilita achar cada dispositivo depois.</li>
+            <li>Você pode renomear e reorganizar os cômodos quando quiser.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.ops">Fluxos Principais de Operação</h3>
-          <p>Acione luzes e tomadas com um toque, ative modos Estúdio/Trabalho e agende rotinas automáticas locais.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 03</span>
+            <h3>Cadastrar dispositivos</h3>
+          </div>
+          <p>Cadastre cada dispositivo com nome e tipo: Luz, Tomada, Ar, Ventilador, TV, Câmera, Sensor ou Outro. Ligue e desligue com um toque no card.</p>
+          <ul>
+            <li>Os indicadores (KPIs) resumem quantos dispositivos há por cômodo e quantos estão ligados.</li>
+            <li>O cadastro é o registro local do dispositivo; não há pareamento com hardware real.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.priv">Permissões &amp; Garantias de Privacidade</h3>
-          <p>Comunicação prioritária em rede local (LAN/MQTT). Zero venda ou perfilamento de rotinas residenciais.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 04</span>
+            <h3>Organizar por cômodo</h3>
+          </div>
+          <p>Agrupe lâmpadas, tomadas e sensores por cômodo em cards táteis de acionamento imediato, para controlar o ambiente sem procurar em listas longas.</p>
+          <ul>
+            <li>Mova dispositivos entre cômodos quando mudar a disposição.</li>
+            <li>Cômodos vazios podem ser removidos sem afetar os demais.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 05</span>
+            <h3>Criar cenas</h3>
+          </div>
+          <p>Combine vários dispositivos numa cena — Estúdio, Trabalho, Cinema ou Economia — e ative tudo com um toque.</p>
+          <ul>
+            <li>Uma cena guarda o estado desejado de cada dispositivo incluído.</li>
+            <li>Edite a cena para incluir ou tirar dispositivos.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 06</span>
+            <h3>Agendamentos</h3>
+          </div>
+          <p>Crie agendamentos para ligar ou desligar dispositivos em horários definidos. O app verifica os agendamentos a cada 30 segundos e também oferece “aplicar agora”.</p>
+          <ul>
+            <li>Confira o agendamento na lista antes do horário, para não errar o dispositivo.</li>
+            <li>Use “aplicar agora” para testar o agendamento sem esperar o horário.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 07</span>
+            <h3>Perfil local (DPCorpLocalAuth)</h3>
+          </div>
+          <p>Toque no botão “Perfil local” para criar uma conta local, entrar ou sair. O perfil é opcional e fica só no aparelho.</p>
+          <ul>
+            <li>Conta e sessão ficam no aparelho, sem servidor externo.</li>
+            <li>O perfil não sincroniza cômodos nem cenas com outros aparelhos.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 08</span>
+            <h3>Exportar e importar</h3>
+          </div>
+          <p>Exporte cômodos, dispositivos, cenas e agendamentos em JSON como backup; importe o arquivo depois para restaurar tudo no mesmo aparelho.</p>
+          <ul>
+            <li>Guarde o arquivo exportado num local seguro.</li>
+            <li>Confira os cômodos após importar, antes de apagar o arquivo antigo.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 09</span>
+            <h3>Solução de problemas</h3>
+          </div>
+          <p>Agendamento não disparou: lembre-se de que os agendamentos só disparam com o app aberto — se o app estava fechado no horário, nada aconteceu.</p>
+          <ul>
+            <li>Dispositivo sem responder no painel: revise o cadastro (nome e tipo) e o estado salvo.</li>
+            <li>Cena sem efeito: confira se os dispositivos ainda estão na cena.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 10</span>
+            <h3>Privacidade e limites honestos</h3>
+          </div>
+          <p>Estados e rotinas da residência permanecem sob o seu controle local, sem perfilamento comportamental e sem venda de padrões de rotina.</p>
+          <ul>
+            <li>Limite: SEM integração real com hardware — sem Wi-Fi, Zigbee, Bluetooth, hub ou conta de fabricante; o app gerencia registros e estados locais.</li>
+            <li>Agendamentos só disparam com o app aberto; o app não exige câmeras em nuvem de terceiros.</li>
+          </ul>
+
         </div>
       </div>
       <div class="dist-box" role="note" aria-label="Status de distribuição">

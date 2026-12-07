@@ -264,6 +264,16 @@
     .label-card-body h3 { font-size: 1.04rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
     .label-card-body p { font-size: 0.88rem; color: var(--text-secondary); }
     @media (max-width: 768px) { .seal-card { grid-template-columns: 1fr; } }
+  
+    /* Manual completo — passos numerados (padrão do portal: #03060D / #00F2FE) */
+    .manual-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .manual-step { background: linear-gradient(180deg, rgba(0,242,254,0.06) 0%, rgba(12,18,32,0.98) 100%); border: 1px solid rgba(0,242,254,0.22); border-radius: 16px; padding: 22px 24px; }
+    .manual-step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .manual-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 8px; background: rgba(0,242,254,0.14); border: 1px solid rgba(0,242,254,0.36); color: #00F2FE; flex-shrink: 0; }
+    .manual-step h3 { font-size: 1rem; }
+    .manual-step p { font-size: 0.9rem; color: var(--text-secondary, #94a3b8); }
+    .manual-step ul { margin-top: 8px; padding-left: 18px; color: var(--text-secondary, #94a3b8); font-size: 0.87rem; display: grid; gap: 4px; }
+    @media (max-width: 720px) { .manual-steps { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -417,22 +427,127 @@
     <section class="sec" id="manual">
       <span class="tag" data-i18n="proj.sec.man.tag">// Documentação Oficial · Manual Operacional</span>
       <h2 data-i18n="proj.sec.man.h2">Manual de Uso &amp; Guia Operacional</h2>
-      <div class="manual-grid">
-        <div class="card">
-          <h3 data-i18n="proj.man.req">Requisitos de Sistema &amp; Capacidade</h3>
-          <p>Android 7.0 ou superior (SDK 24+), pacote ultraleve (~280 KB), compatível com câmera traseira (Lanterna + <strong>Modo Rajada</strong> contínuo) e leitores ópticos Bluetooth/USB. Opera via Wi-Fi local (ERP), Online (consulta pública de demonstração) ou <strong>100% Offline</strong> com banco SQLite interno para <strong>50.000+ SKUs</strong> importados via <span class="mono">.CSV</span>.</p>
+            <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">Manual completo do DPRadar em 10 passos: monitor real de rede e dispositivo — atualização automática a cada 30 segundos, gráfico de latência, alertas por limite e log de eventos. Correção: a versão anterior deste manual descrevia um scanner de ponto de venda; o app atual é um monitor de rede.</p>
+      <div class="manual-steps">
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 01</span>
+            <h3>Requisitos e instalação</h3>
+          </div>
+          <p>Android 9 ou superior (API 28+), conectado a rede Wi-Fi ou dados móveis. Instalação manual pelo canal controlado da DPCorp.</p>
+          <ul>
+            <li>O app monitora a rede à qual o aparelho está conectado.</li>
+            <li>Não há login obrigatório.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.setup">Ativação &amp; Configuração da Loja (Aba Operação)</h3>
-          <p>Na aba <strong>Operação</strong>, defina a identificação White-Label (Nome da Loja/Filial e Operador, refletidos no topo e nos relatórios), informe o endereço do servidor ERP na LAN local (testando a conexão) ou importe a planilha <span class="mono">.CSV</span> para operação sem Wi-Fi.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 02</span>
+            <h3>Primeiro uso</h3>
+          </div>
+          <p>Na primeira abertura, o app faz a leitura inicial de rede e dispositivo. Toque em atualizar para a primeira medição manual de latência.</p>
+          <ul>
+            <li>A primeira amostra já aparece no gráfico.</li>
+            <li>Se a leitura vier vazia, confira a conexão e atualize de novo.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.ops">Fluxos Principais: Consultar, Etiquetas &amp; Modo Escuro</h3>
-          <p><strong>1. Consultar:</strong> bipe pela câmera/leitor, compare preço físico vs. referência, registre auditoria de gôndola ou amplie o código em Tela Cheia (brilho 100%, sempre preto sobre fundo branco puro <span class="mono">#FFFFFF</span> mesmo no Modo Escuro).<br/><strong>2. Etiquetas:</strong> agrupe itens por setor/corredor via Modo Rajada e exporte lotes prontos em <span class="mono">.CSV</span> / <span class="mono">.TXT</span>.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 03</span>
+            <h3>Atualização manual e automática</h3>
+          </div>
+          <p>Alterne entre atualização manual e automática: no modo automático, o app atualiza as medições a cada 30 segundos sozinho.</p>
+          <ul>
+            <li>Use o modo automático para acompanhar uma instabilidade ao longo do tempo.</li>
+            <li>No modo manual, cada atualização é feita por você.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.priv">Privacidade &amp; Isenção de Vínculo Comercial</h3>
-          <p>Dados de estoque e preços da loja permanecem no aparelho e na rede interna (zero exposição em nuvem). <strong>Aviso Legal:</strong> o DPRadar é uma solução proprietária independente da DPCorp e <strong>não possui qualquer vínculo oficial, parceria comercial, endosso ou afiliação</strong> com marcas varejistas eventualmente exibidas em protótipos de demonstração; em produção opera exclusivamente com o ERP ou catálogo próprio de cada contratante.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 04</span>
+            <h3>Ler o gráfico de latência</h3>
+          </div>
+          <p>O gráfico mostra o ping para 8.8.8.8 nas últimas 24 amostras. Subidas sustentadas indicam instabilidade; picos isolados podem ser momentâneos.</p>
+          <ul>
+            <li>Compare a amostra atual com as anteriores antes de concluir.</li>
+            <li>Um gráfico vazio significa que ainda não há amostras suficientes.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 05</span>
+            <h3>Configurar alertas por limite</h3>
+          </div>
+          <p>Defina o limite de latência que considera aceitável. Quando a medição ultrapassar o limite, o app registra um alerta.</p>
+          <ul>
+            <li>Limite muito baixo gera alertas demais; ajuste conforme a sua rede.</li>
+            <li>Revise o limite ao trocar de rede ou de plano.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 06</span>
+            <h3>Consultar o log de eventos</h3>
+          </div>
+          <p>O log de eventos registra as medições relevantes e os alertas disparados, com data e hora, para consulta posterior.</p>
+          <ul>
+            <li>Use o log para mostrar a evolução de um problema à operadora ou ao técnico.</li>
+            <li>Eventos antigos ajudam a separar falha pontual de falha recorrente.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 07</span>
+            <h3>Perfil local (DPCorpLocalAuth)</h3>
+          </div>
+          <p>Toque no botão “Perfil local” para criar uma conta local, entrar ou sair. O perfil é opcional e fica só no aparelho.</p>
+          <ul>
+            <li>Conta e sessão ficam no aparelho, sem servidor externo.</li>
+            <li>O perfil não sincroniza amostras nem alertas com outros aparelhos.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 08</span>
+            <h3>Exportar os dados</h3>
+          </div>
+          <p>Exporte amostras, alertas e o log de eventos em JSON para guardar registros e analisar a rede fora do app.</p>
+          <ul>
+            <li>Guarde o arquivo exportado com a data no nome.</li>
+            <li>A exportação contém apenas as suas medições locais.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 09</span>
+            <h3>Solução de problemas</h3>
+          </div>
+          <p>Sem amostras no gráfico: confira a conexão e aguarde o próximo ciclo de 30 segundos no modo automático.</p>
+          <ul>
+            <li>Ping sempre alto: teste outra rede para separar problema local de problema do link.</li>
+            <li>Alertas demais: suba o limite configurado e observe por um período.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 10</span>
+            <h3>Privacidade e limites</h3>
+          </div>
+          <p>Monitor local: nada é enviado para nuvem e nenhum dado de rede sai do aparelho.</p>
+          <ul>
+            <li>O app monitora rede e dispositivo — não é scanner de código de barras nem consulta de preços.</li>
+            <li>O DPRadar não acessa dados de lojas, estoques ou sistemas de terceiros.</li>
+          </ul>
+
         </div>
       </div>
       <div class="dist-box" role="note" aria-label="Status de distribuição">

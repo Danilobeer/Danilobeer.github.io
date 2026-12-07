@@ -253,6 +253,16 @@
       }
       main, .wrap { padding-left: 16px !important; padding-right: 16px !important; }
     }
+  
+    /* Manual completo — passos numerados (padrão do portal: #03060D / #00F2FE) */
+    .manual-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .manual-step { background: linear-gradient(180deg, rgba(0,242,254,0.06) 0%, rgba(12,18,32,0.98) 100%); border: 1px solid rgba(0,242,254,0.22); border-radius: 16px; padding: 22px 24px; }
+    .manual-step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .manual-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 8px; background: rgba(0,242,254,0.14); border: 1px solid rgba(0,242,254,0.36); color: #00F2FE; flex-shrink: 0; }
+    .manual-step h3 { font-size: 1rem; }
+    .manual-step p { font-size: 0.9rem; color: var(--text-secondary, #94a3b8); }
+    .manual-step ul { margin-top: 8px; padding-left: 18px; color: var(--text-secondary, #94a3b8); font-size: 0.87rem; display: grid; gap: 4px; }
+    @media (max-width: 720px) { .manual-steps { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -407,22 +417,127 @@
     <section class="sec" id="manual">
       <span class="tag" data-i18n="proj.sec.man.tag">// Documentação</span>
       <h2 data-i18n="proj.sec.man.h2">Manual de Uso &amp; Guia Operacional</h2>
-      <div class="manual-grid">
-        <div class="card">
-          <h3 data-i18n="proj.man.req">Requisitos de Sistema</h3>
-          <p>Android 9+ (API 28+) conectado a rede Wi-Fi ou dados móveis.</p>
+            <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">Manual completo do DPNetControl em 10 passos: informações reais da rede, ping, varredura da LAN e histórico — tudo no aparelho, com ferramentas de rede de verdade.</p>
+      <div class="manual-steps">
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 01</span>
+            <h3>Requisitos e instalação</h3>
+          </div>
+          <p>Android 9 ou superior (API 28+), conectado a rede Wi-Fi ou dados móveis. Instalação manual pelo canal controlado da DPCorp.</p>
+          <ul>
+            <li>O app lê apenas a rede à qual o aparelho está conectado.</li>
+            <li>Não há login obrigatório.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.setup">Ativação &amp; Configuração Inicial</h3>
-          <p>Abra o console, permita a leitura de estado de rede do Android e inicie a primeira varredura na sua LAN.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 02</span>
+            <h3>Primeiro uso</h3>
+          </div>
+          <p>Abra o console e permita a leitura do estado de rede do Android. O app mostra as informações da conexão (networkInfo): rede atual, gateway, sub-rede e servidores DNS.</p>
+          <ul>
+            <li>Confira se a rede exibida é a rede que você quer diagnosticar.</li>
+            <li>Sem permissão de leitura de rede, o console fica sem dados.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.ops">Fluxos Principais de Operação</h3>
-          <p>Consulte hosts descobertos no radar, execute testes de latência/DNS e acompanhe alertas de mudança de link.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 03</span>
+            <h3>Testar a latência (ping)</h3>
+          </div>
+          <p>Execute o ping para 8.8.8.8, 1.1.1.1, o gateway ou um host livre, e leia o tempo de resposta em milissegundos.</p>
+          <ul>
+            <li>Ping baixo e estável indica link saudável; ping alto ou oscilando indica gargalo.</li>
+            <li>Compare o ping do gateway com o da internet para separar problema local de problema externo.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.priv">Permissões &amp; Garantias de Privacidade</h3>
-          <p>Apenas APIs oficiais de rede (ConnectivityManager / Wi-Fi). Nenhum mapa de rede é enviado para a nuvem.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 04</span>
+            <h3>Varrer a rede local (scan LAN)</h3>
+          </div>
+          <p>Inicie a varredura da LAN (.1 a .30): o app testa cada endereço e lista os hosts que respondem, com ping por host.</p>
+          <ul>
+            <li>A varredura cobre a faixa .1–.30 da sua sub-rede.</li>
+            <li>Hosts que não respondem ao ping não aparecem na lista.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 05</span>
+            <h3>Identificar os hosts</h3>
+          </div>
+          <p>Na lista de hosts, veja gateway, DNS e dispositivos ativos; toque num host para copiar o IP dele.</p>
+          <ul>
+            <li>Copie o IP para usar em outras ferramentas ou no roteador.</li>
+            <li>Dispositivo desconhecido na lista: confira o que está conectado à sua rede antes de concluir qualquer coisa.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 06</span>
+            <h3>Abrir os ajustes do sistema</h3>
+          </div>
+          <p>Use o atalho do app para abrir os ajustes de Wi-Fi e do sistema quando precisar trocar de rede, esquecer uma rede ou revisar configurações.</p>
+          <ul>
+            <li>O app abre os ajustes; a alteração é feita por você, no sistema.</li>
+            <li>Após trocar de rede, refaça a varredura: os hosts são da rede anterior.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 07</span>
+            <h3>Perfil local (DPCorpLocalAuth)</h3>
+          </div>
+          <p>Toque no botão “Perfil local” para criar uma conta local, entrar ou sair. O perfil é opcional e fica só no aparelho.</p>
+          <ul>
+            <li>Conta e sessão ficam no aparelho, sem servidor externo.</li>
+            <li>O perfil não sincroniza medições com outros aparelhos.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 08</span>
+            <h3>Exportar o histórico</h3>
+          </div>
+          <p>Exporte o histórico de medições e varreduras em JSON para guardar registros e comparar a rede ao longo do tempo.</p>
+          <ul>
+            <li>Guarde o arquivo exportado com a data no nome.</li>
+            <li>O histórico exportado contém apenas as suas medições.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 09</span>
+            <h3>Solução de problemas</h3>
+          </div>
+          <p>Ping sem resposta: confira se o aparelho está conectado e se o destino está acessível; teste o gateway antes da internet.</p>
+          <ul>
+            <li>Varredura vazia: confira se está no Wi-Fi certo e se a sub-rede é a esperada.</li>
+            <li>Troca de rede no meio do diagnóstico: os resultados passam a valer para a rede nova — refaça os testes.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 10</span>
+            <h3>Privacidade e limites</h3>
+          </div>
+          <p>Análise 100% local no aparelho, sem armazenamento remoto de endereços ou histórico de redes; nenhum mapa da sua LAN é enviado para a nuvem.</p>
+          <ul>
+            <li>O app usa apenas as APIs oficiais de rede do Android.</li>
+            <li>O app não invade redes de terceiros: ele só enxerga a rede à qual o aparelho está conectado.</li>
+          </ul>
+
         </div>
       </div>
       <div class="dist-box" role="note" aria-label="Status de distribuição">

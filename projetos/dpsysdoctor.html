@@ -253,6 +253,16 @@
       }
       main, .wrap { padding-left: 16px !important; padding-right: 16px !important; }
     }
+  
+    /* Manual completo — passos numerados (padrão do portal: #03060D / #00F2FE) */
+    .manual-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .manual-step { background: linear-gradient(180deg, rgba(0,242,254,0.06) 0%, rgba(12,18,32,0.98) 100%); border: 1px solid rgba(0,242,254,0.22); border-radius: 16px; padding: 22px 24px; }
+    .manual-step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .manual-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 8px; background: rgba(0,242,254,0.14); border: 1px solid rgba(0,242,254,0.36); color: #00F2FE; flex-shrink: 0; }
+    .manual-step h3 { font-size: 1rem; }
+    .manual-step p { font-size: 0.9rem; color: var(--text-secondary, #94a3b8); }
+    .manual-step ul { margin-top: 8px; padding-left: 18px; color: var(--text-secondary, #94a3b8); font-size: 0.87rem; display: grid; gap: 4px; }
+    @media (max-width: 720px) { .manual-steps { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -406,22 +416,127 @@
     <section class="sec" id="manual">
       <span class="tag" data-i18n="proj.sec.man.tag">// Documentação</span>
       <h2 data-i18n="proj.sec.man.h2">Manual de Uso &amp; Guia Operacional</h2>
-      <div class="manual-grid">
-        <div class="card">
-          <h3 data-i18n="proj.man.req">Requisitos de Sistema</h3>
-          <p>Android 8.1+ (API 27+); funciona 100% offline.</p>
+            <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">Manual completo do DPSysDoctor em 10 passos: diagnóstico honesto de hardware, bateria, sensores e armazenamento, lendo as APIs oficiais do Android. Funciona 100% offline e não promete “otimização milagrosa”.</p>
+      <div class="manual-steps">
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 01</span>
+            <h3>Requisitos e instalação</h3>
+          </div>
+          <p>Android 8.1 ou superior (API 27+). Funciona 100% offline, sem root e sem cadastro. Instalação manual pelo canal controlado da DPCorp.</p>
+          <ul>
+            <li>O app é leve e não exibe propagandas nem notificações invasivas.</li>
+            <li>Não há link público de download nesta página.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.setup">Ativação &amp; Configuração Inicial</h3>
-          <p>Abra o aplicativo — a leitura dos sensores, bateria, CPU e armazenamento inicia automaticamente sem cadastro.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 02</span>
+            <h3>Primeiro uso</h3>
+          </div>
+          <p>Abra o aplicativo: a leitura de sensores, bateria, CPU e armazenamento inicia automaticamente, sem cadastro e sem nenhuma configuração.</p>
+          <ul>
+            <li>A primeira leitura leva poucos segundos.</li>
+            <li>Se algum valor aparecer vazio, o sensor pode não existir neste aparelho.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.ops">Fluxos Principais de Operação</h3>
-          <p>Alterne entre as abas Bateria, Hardware e Sensores para verificar temperatura, voltagem e integridade dos componentes.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 03</span>
+            <h3>Aba Bateria</h3>
+          </div>
+          <p>Na aba Bateria, veja temperatura, voltagem, tecnologia da célula e o comportamento durante o carregamento.</p>
+          <ul>
+            <li>Temperatura alta durante o carregamento merece atenção — retire a capa e confira o carregador.</li>
+            <li>Compare a voltagem em repouso e em carga para avaliar a saúde da bateria.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.priv">Permissões &amp; Garantias de Privacidade</h3>
-          <p>Leitura exclusiva de BatteryManager e SensorManager oficiais. Zero acesso a arquivos, contatos ou localização.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 04</span>
+            <h3>Aba Hardware</h3>
+          </div>
+          <p>Na aba Hardware, acompanhe CPU, memória RAM e partições de armazenamento em uso, com leitura fiel dos recursos.</p>
+          <ul>
+            <li>O app mostra o uso real — não há “boost” nem promessa de acelerar o aparelho.</li>
+            <li>Armazenamento quase cheio explica lentidão melhor do que qualquer “limpeza”.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 05</span>
+            <h3>Aba Sensores</h3>
+          </div>
+          <p>Na aba Sensores, teste rapidamente acelerômetro, giroscópio, proximidade e conectividade, e veja os valores ao vivo.</p>
+          <ul>
+            <li>Mexa o aparelho durante o teste do acelerômetro e do giroscópio para ver os valores mudarem.</li>
+            <li>Sensor sem resposta pode indicar defeito de hardware — útil na compra de aparelhos usados.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 06</span>
+            <h3>Interpretar os indicadores</h3>
+          </div>
+          <p>O painel traduz voltagem, temperatura, ciclos estimados e carga do sistema em indicadores claros, sem alertas falsos.</p>
+          <ul>
+            <li>Um valor fora do comum uma vez pode ser pontual; repita a leitura antes de concluir.</li>
+            <li>Use as três abas juntas para um diagnóstico completo, não um valor isolado.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 07</span>
+            <h3>Perfil local (DPCorpLocalAuth)</h3>
+          </div>
+          <p>Toque no botão “Perfil local” para criar uma conta local, entrar ou sair. O perfil é opcional e fica só no aparelho.</p>
+          <ul>
+            <li>Conta e sessão ficam no aparelho, sem servidor externo.</li>
+            <li>O diagnóstico funciona sem perfil; o perfil não altera as leituras.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 08</span>
+            <h3>Registrar e comparar leituras</h3>
+          </div>
+          <p>O app não envia nem sincroniza leituras. Para acompanhar a evolução da bateria ou de um sensor, anote os valores com a data e compare nas próximas leituras.</p>
+          <ul>
+            <li>Anote temperatura e voltagem da bateria sempre nas mesmas condições (ex.: em repouso).</li>
+            <li>Leituras comparáveis valem mais do que uma única medição.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 09</span>
+            <h3>Solução de problemas</h3>
+          </div>
+          <p>Sensor sem leitura: o aparelho pode não ter esse sensor; confira a lista de sensores da aba correspondente.</p>
+          <ul>
+            <li>Temperatura alta persistente: feche apps pesados e confira o carregador antes de concluir defeito.</li>
+            <li>Valores que não mudam durante o teste: reinicie o app e repita o teste do sensor.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 10</span>
+            <h3>Privacidade e limites</h3>
+          </div>
+          <p>Leitura exclusiva das APIs oficiais BatteryManager e SensorManager. Zero acesso a arquivos, contatos ou localização, e zero coleta de dados.</p>
+          <ul>
+            <li>O app não encerra processos do sistema à força.</li>
+            <li>O app não exibe falsos alertas de segurança nem de “vírus”.</li>
+          </ul>
+
         </div>
       </div>
       <div class="dist-box" role="note" aria-label="Status de distribuição">

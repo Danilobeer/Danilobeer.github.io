@@ -264,6 +264,16 @@
     .label-card-body h3 { font-size: 1.04rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
     .label-card-body p { font-size: 0.88rem; color: var(--text-secondary); }
     @media (max-width: 768px) { .seal-card { grid-template-columns: 1fr; } }
+  
+    /* Manual completo — passos numerados (padrão do portal: #03060D / #00F2FE) */
+    .manual-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .manual-step { background: linear-gradient(180deg, rgba(0,242,254,0.06) 0%, rgba(12,18,32,0.98) 100%); border: 1px solid rgba(0,242,254,0.22); border-radius: 16px; padding: 22px 24px; }
+    .manual-step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .manual-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 8px; background: rgba(0,242,254,0.14); border: 1px solid rgba(0,242,254,0.36); color: #00F2FE; flex-shrink: 0; }
+    .manual-step h3 { font-size: 1rem; }
+    .manual-step p { font-size: 0.9rem; color: var(--text-secondary, #94a3b8); }
+    .manual-step ul { margin-top: 8px; padding-left: 18px; color: var(--text-secondary, #94a3b8); font-size: 0.87rem; display: grid; gap: 4px; }
+    @media (max-width: 720px) { .manual-steps { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -436,22 +446,127 @@
     <section class="sec" id="manual">
       <span class="tag" data-i18n="proj.sec.man.tag">// Documentação</span>
       <h2 data-i18n="proj.sec.man.h2">Manual de Uso &amp; Guia Operacional</h2>
-      <div class="manual-grid">
-        <div class="card">
-          <h3 data-i18n="proj.man.req">Requisitos de Sistema</h3>
-          <p>Qualquer navegador moderno (Portal Web) ou Android 9+ para leitura offline no aplicativo.</p>
+            <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">Manual completo da RBCTC — Revista Brasileira de Ciência e Tecnologia Cervejeira em 10 passos: acesso aberto e gratuito, leitura no portal web e no app, organização local e citação em CC-BY 4.0. A RBCTC é editorialmente independente da Look Beer®.</p>
+      <div class="manual-steps">
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 01</span>
+            <h3>Requisitos e acesso</h3>
+          </div>
+          <p>Qualquer navegador moderno para o portal web, ou Android 9 ou superior para leitura no aplicativo. Acesso aberto, sem cadastro obrigatório e sem taxa.</p>
+          <ul>
+            <li>A RBCTC é Diamond Open Access: zero taxa de submissão ou publicação (zero APC).</li>
+            <li>Não há link público de download de aplicativo nesta página; a distribuição é controlada.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.setup">Ativação &amp; Configuração Inicial</h3>
-          <p>Acesse a edição contínua sem necessidade de cadastro ou taxa; no app Android, salve artigos para leitura offline via Room.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 02</span>
+            <h3>Primeiro acesso</h3>
+          </div>
+          <p>Acesse a edição contínua no portal web ou no app, sem necessidade de cadastro. No app Android, os artigos ficam disponíveis para leitura offline.</p>
+          <ul>
+            <li>Comece pela edição atual e pelas linhas temáticas.</li>
+            <li>A publicação é contínua: novos artigos entram sem esperar o fechamento de um número.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.ops">Fluxos Principais de Operação</h3>
-          <p>Pesquise por linha temática (Bioprocessos, Indústria 4.0, Agronomia, Bioeconomia), leia em PT/EN/ES e cite sob licença CC-BY 4.0.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 03</span>
+            <h3>Pesquisar por linha temática</h3>
+          </div>
+          <p>Pesquise por linha temática — Bioprocessos, Indústria 4.0, Agronomia de matérias-primas ou Bioeconomia — para achar o que procura.</p>
+          <ul>
+            <li>Use os termos da sua área para refinar a busca.</li>
+            <li>Os artigos são publicados em Português, Inglês e Espanhol.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.priv">Permissões &amp; Garantias de Privacidade</h3>
-          <p>Acesso aberto sem rastreadores publicitários (Diamond Open Access). Separação editorial total da Look Beer®.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 04</span>
+            <h3>Ler artigos</h3>
+          </div>
+          <p>Leia os artigos e resumos editoriais no portal ou no app. No app, os conteúdos são resumos editoriais locais, organizados para leitura offline.</p>
+          <ul>
+            <li>Leia com calma: o texto científico pede atenção aos métodos e aos resultados.</li>
+            <li>Marque os artigos que quer reler depois.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 05</span>
+            <h3>Organizar a leitura no app</h3>
+          </div>
+          <p>No app, organize os artigos salvos para leitura offline e retome de onde parou, sem depender de conexão.</p>
+          <ul>
+            <li>A organização é local, no seu aparelho.</li>
+            <li>Remova da lista os artigos já lidos para manter a organização.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 06</span>
+            <h3>Citar corretamente</h3>
+          </div>
+          <p>Cite os artigos sob licença Creative Commons CC-BY 4.0, com autoria e fonte, conforme as normas da sua instituição.</p>
+          <ul>
+            <li>A licença aberta permite o reuso com atribuição.</li>
+            <li>Confira os metadados do artigo (autores, ano, título) antes de citar.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 07</span>
+            <h3>Perfil local no app (DPCorpLocalAuth)</h3>
+          </div>
+          <p>No app, toque no botão “Perfil local” para criar uma conta local, entrar ou sair. O perfil é opcional, fica só no aparelho e não é exigido para ler.</p>
+          <ul>
+            <li>Conta e sessão ficam no aparelho, sem servidor externo.</li>
+            <li>O perfil não sincroniza a sua organização de leitura com outros aparelhos.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 08</span>
+            <h3>Exportar os dados</h3>
+          </div>
+          <p>No app, exporte a sua organização de leitura em JSON como backup dos artigos salvos e das suas anotações de leitura.</p>
+          <ul>
+            <li>Guarde o arquivo exportado num local seguro.</li>
+            <li>A exportação guarda a sua organização, não os textos dos artigos.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 09</span>
+            <h3>Solução de problemas</h3>
+          </div>
+          <p>Artigo sem abrir no portal: confira a conexão e recarregue a página; no app, confira se o conteúdo foi salvo para leitura offline.</p>
+          <ul>
+            <li>Leitura offline indisponível: abra o artigo com conexão pelo menos uma vez para salvá-lo.</li>
+            <li>Busca sem resultado: tente outro termo da mesma linha temática.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 10</span>
+            <h3>Privacidade e independência editorial</h3>
+          </div>
+          <p>Acesso aberto sem rastreadores publicitários. A RBCTC opera com revisão por pares e diretrizes COPE, sem cobrança de taxas e sem interferência comercial no conselho editorial.</p>
+          <ul>
+            <li>Separação total da Look Beer®: a DPCorp assina apenas a infraestrutura tecnológica; a linha editorial é independente.</li>
+            <li>Limite do app: resumos editoriais locais — sem download de PDF nem sincronização com o portal.</li>
+          </ul>
+
         </div>
       </div>
       <div class="dist-box" role="note" aria-label="Status de distribuição">

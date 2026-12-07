@@ -253,6 +253,16 @@
       }
       main, .wrap { padding-left: 16px !important; padding-right: 16px !important; }
     }
+  
+    /* Manual completo — passos numerados (padrão do portal: #03060D / #00F2FE) */
+    .manual-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .manual-step { background: linear-gradient(180deg, rgba(0,242,254,0.06) 0%, rgba(12,18,32,0.98) 100%); border: 1px solid rgba(0,242,254,0.22); border-radius: 16px; padding: 22px 24px; }
+    .manual-step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .manual-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 8px; background: rgba(0,242,254,0.14); border: 1px solid rgba(0,242,254,0.36); color: #00F2FE; flex-shrink: 0; }
+    .manual-step h3 { font-size: 1rem; }
+    .manual-step p { font-size: 0.9rem; color: var(--text-secondary, #94a3b8); }
+    .manual-step ul { margin-top: 8px; padding-left: 18px; color: var(--text-secondary, #94a3b8); font-size: 0.87rem; display: grid; gap: 4px; }
+    @media (max-width: 720px) { .manual-steps { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -407,22 +417,127 @@
     <section class="sec" id="manual">
       <span class="tag" data-i18n="proj.sec.man.tag">// Documentação</span>
       <h2 data-i18n="proj.sec.man.h2">Manual de Uso &amp; Guia Operacional</h2>
-      <div class="manual-grid">
-        <div class="card">
-          <h3 data-i18n="proj.man.req">Requisitos de Sistema</h3>
-          <p>Navegador moderno (Chrome, Edge, Safari, Firefox) com conexão HTTPS.</p>
+            <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">Manual completo do DP Creator Hub em 10 passos: acesso segregado para criadores e administradores, matchmaking entre marcas e talentos, campanhas e entregas. Plataforma SaaS do Grupo DP, conforme documentado nesta página.</p>
+      <div class="manual-steps">
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 01</span>
+            <h3>Requisitos e acesso</h3>
+          </div>
+          <p>Navegador moderno (Chrome, Edge, Safari ou Firefox) com conexão HTTPS. O acesso exige conta credenciada de Criador ou de Administrador.</p>
+          <ul>
+            <li>Não há aplicativo para instalar: o DP Creator Hub é uma plataforma web.</li>
+            <li>Sem conta credenciada não há acesso aos painéis.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.setup">Ativação &amp; Configuração Inicial</h3>
-          <p>Acesse com conta credenciada de Criador ou Administrador; o sistema direciona automaticamente para o painel segregado.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 02</span>
+            <h3>Primeiro acesso</h3>
+          </div>
+          <p>Entre com a sua conta credenciada. O sistema direciona automaticamente para o painel segregado do seu papel — Criador ou Administrador.</p>
+          <ul>
+            <li>Confira no topo do painel se você está no ambiente certo antes de operar.</li>
+            <li>Se cair no painel errado, saia e entre novamente com a conta correta.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.ops">Fluxos Principais de Operação</h3>
-          <p>Cadastre métricas, utilize o motor IA Matchmaking para campanhas compatíveis e acompanhe entregas em tempo real.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 03</span>
+            <h3>Painel do Criador: perfil e métricas</h3>
+          </div>
+          <p>No painel do Criador, mantenha o perfil atualizado e cadastre as suas métricas: nicho, formatos, audiência e resultados anteriores.</p>
+          <ul>
+            <li>Métricas desatualizadas pioram o cruzamento com as marcas.</li>
+            <li>Revise o perfil sempre que mudar de nicho ou de formato principal.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.priv">Permissões &amp; Garantias de Privacidade</h3>
-          <p>Autenticação isolada e segredos protegidos no Google Secret Manager. Dados comerciais estritamente segregados.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 04</span>
+            <h3>Painel do Administrador: elenco e briefings</h3>
+          </div>
+          <p>No painel do Administrador, gerencie o elenco de criadores e os briefings das marcas, mantendo cada operação separada.</p>
+          <ul>
+            <li>Dados comerciais de cada operação ficam estritamente segregados.</li>
+            <li>Não misture briefings de marcas diferentes no mesmo fluxo.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 05</span>
+            <h3>Motor de matchmaking</h3>
+          </div>
+          <p>O motor de matchmaking cruza perfil de criadores com briefings de marcas por afinidade real de audiência e conteúdo, e sugere as campanhas compatíveis.</p>
+          <ul>
+            <li>A sugestão é um ponto de partida: a decisão final de cada cruzamento é humana.</li>
+            <li>Quanto mais completo o cadastro, melhor a compatibilidade sugerida.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 06</span>
+            <h3>Campanhas e entregas</h3>
+          </div>
+          <p>Acompanhe campanhas e entregáveis em tempo real, do aceite à entrega final, com o processamento assíncrono cuidando das análises pesadas sem travar a interface.</p>
+          <ul>
+            <li>Confira o status de cada entrega antes de cobrar ou de aprovar.</li>
+            <li>Registre atrasos e ajustes no próprio fluxo da campanha.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 07</span>
+            <h3>Perfil local no portal (DPCorpLocalAuth)</h3>
+          </div>
+          <p>No portal DPCorp, o botão “Perfil local” guarda um perfil só no seu navegador — opcional e sem servidor externo. Ele não substitui a conta credenciada do DP Creator Hub.</p>
+          <ul>
+            <li>A conta do Hub e o perfil local do portal são coisas diferentes.</li>
+            <li>Nunca compartilhe a sua conta credenciada do Hub.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 08</span>
+            <h3>Exportar dados e relatórios</h3>
+          </div>
+          <p>Exporte métricas, campanhas e relatórios do seu painel para acompanhar resultados fora da plataforma e guardar histórico.</p>
+          <ul>
+            <li>Guarde as exportações com a data no nome do arquivo.</li>
+            <li>Exporte apenas os dados do seu papel; dados de outras operações não devem circular.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 09</span>
+            <h3>Solução de problemas</h3>
+          </div>
+          <p>Acesso negado: confira se a conta é do papel certo (Criador ou Administrador) e se a credencial está ativa.</p>
+          <ul>
+            <li>Painel lento em análises pesadas: aguarde o processamento assíncrono concluir antes de repetir a ação.</li>
+            <li>Campanha sem sugestão de match: revise o briefing e o cadastro de métricas.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 10</span>
+            <h3>Privacidade e limites</h3>
+          </div>
+          <p>Autenticação isolada por papel e segredos protegidos; dados comerciais estritamente segregados entre operações.</p>
+          <ul>
+            <li>O Hub não vende bases de contatos de criadores.</li>
+            <li>Nenhuma chave de API é exposta no navegador.</li>
+          </ul>
+
         </div>
       </div>
       <div class="dist-box" role="note" aria-label="Status de distribuição">

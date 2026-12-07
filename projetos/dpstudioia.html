@@ -253,6 +253,16 @@
       }
       main, .wrap { padding-left: 16px !important; padding-right: 16px !important; }
     }
+  
+    /* Manual completo — passos numerados (padrão do portal: #03060D / #00F2FE) */
+    .manual-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .manual-step { background: linear-gradient(180deg, rgba(0,242,254,0.06) 0%, rgba(12,18,32,0.98) 100%); border: 1px solid rgba(0,242,254,0.22); border-radius: 16px; padding: 22px 24px; }
+    .manual-step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .manual-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 8px; background: rgba(0,242,254,0.14); border: 1px solid rgba(0,242,254,0.36); color: #00F2FE; flex-shrink: 0; }
+    .manual-step h3 { font-size: 1rem; }
+    .manual-step p { font-size: 0.9rem; color: var(--text-secondary, #94a3b8); }
+    .manual-step ul { margin-top: 8px; padding-left: 18px; color: var(--text-secondary, #94a3b8); font-size: 0.87rem; display: grid; gap: 4px; }
+    @media (max-width: 720px) { .manual-steps { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -406,22 +416,127 @@
     <section class="sec" id="manual">
       <span class="tag" data-i18n="proj.sec.man.tag">// Documentação</span>
       <h2 data-i18n="proj.sec.man.h2">Manual de Uso &amp; Guia Operacional</h2>
-      <div class="manual-grid">
-        <div class="card">
-          <h3 data-i18n="proj.man.req">Requisitos de Sistema</h3>
-          <p>Navegador moderno ou ambiente Android compatível com conexão HTTPS.</p>
+            <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">Manual completo do DPStudioIA em 10 passos: banco de ideias com triagem manual, roteiros com histórico de revisões numeradas e presets de formato. Limite honesto: sem IA real — nada é gerado automaticamente; você escreve e revisa tudo.</p>
+      <div class="manual-steps">
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 01</span>
+            <h3>Requisitos e acesso</h3>
+          </div>
+          <p>Navegador moderno ou ambiente Android compatível, com conexão HTTPS. Não há aplicativo com geração automática: o estúdio é um organizador de criação manual.</p>
+          <ul>
+            <li>Não há login obrigatório para começar.</li>
+            <li>O acesso é local; os seus roteiros ficam no seu ambiente.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.setup">Ativação &amp; Configuração Inicial</h3>
-          <p>Selecione o formato de produção (vídeo curto, roteiro investigativo, pauta de live) e escolha o preset de voz editorial.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 02</span>
+            <h3>Primeiro uso</h3>
+          </div>
+          <p>Na primeira abertura, crie a sua primeira ideia: um título curto e uma frase sobre o que ela pode virar — vídeo curto, roteiro investigativo, pauta de live ou peça editorial.</p>
+          <ul>
+            <li>Comece pelas ideias soltas; a triagem vem depois.</li>
+            <li>Ideias sem formato definido podem ficar como rascunho.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.ops">Fluxos Principais de Operação</h3>
-          <p>Gere rascunhos estruturados, refine ganchos e salve versões organizadas na biblioteca privada do projeto.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 03</span>
+            <h3>Banco de ideias</h3>
+          </div>
+          <p>Cadastre ideias e faça a triagem manual: aprove, descarte ou deixe em espera. A triagem é sempre feita por você — o app não classifica sozinho.</p>
+          <ul>
+            <li>Revise a lista de ideias antes de cada sessão de produção.</li>
+            <li>Ideias descartadas podem ser recuperadas se você mudar de ideia.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.priv">Permissões &amp; Garantias de Privacidade</h3>
-          <p>Roteiros pertencem exclusivamente ao autor, com isolamento rigoroso de credenciais de IA.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 04</span>
+            <h3>Escrever roteiros</h3>
+          </div>
+          <p>Transforme uma ideia aprovada em roteiro. Cada roteiro guarda um histórico de revisões numeradas, para você voltar a uma versão anterior quando precisar.</p>
+          <ul>
+            <li>Salve uma nova revisão a cada mudança relevante, com uma nota do que mudou.</li>
+            <li>O histórico numerado evita perder uma boa versão no meio dos ajustes.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 05</span>
+            <h3>Usar presets de formato</h3>
+          </div>
+          <p>Escolha o formato (vídeo curto, documentário, pauta de live ou editorial) e o preset de voz editorial antes de escrever, para manter a consistência de tom.</p>
+          <ul>
+            <li>O preset organiza a estrutura; o texto é sempre escrito por você.</li>
+            <li>Crie presets próprios para os formatos que você mais usa.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 06</span>
+            <h3>Acompanhar os indicadores</h3>
+          </div>
+          <p>Os indicadores (KPIs) resumem quantas ideias há por status, quantos roteiros estão em andamento e quantas revisões foram feitas.</p>
+          <ul>
+            <li>Use os KPIs para planejar a semana de produção.</li>
+            <li>Roteiros parados há muito tempo merecem uma revisão de prioridade.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 07</span>
+            <h3>Perfil local (DPCorpLocalAuth)</h3>
+          </div>
+          <p>Toque no botão “Perfil local” para criar uma conta local, entrar ou sair. O perfil é opcional e fica só no aparelho.</p>
+          <ul>
+            <li>Conta e sessão ficam no aparelho, sem servidor externo.</li>
+            <li>O perfil não sincroniza ideias nem roteiros com outros aparelhos.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 08</span>
+            <h3>Exportar os dados</h3>
+          </div>
+          <p>Exporte ideias, roteiros, revisões e presets em JSON como backup do seu trabalho criativo.</p>
+          <ul>
+            <li>Guarde o arquivo exportado num local seguro.</li>
+            <li>Exporte antes de qualquer limpeza ou troca de aparelho.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 09</span>
+            <h3>Solução de problemas</h3>
+          </div>
+          <p>Revisão perdida: confira o histórico numerado do roteiro — a versão anterior pode estar lá.</p>
+          <ul>
+            <li>Ideia duplicada: una as duas numa só e descarte a cópia.</li>
+            <li>Preset sem aplicar: confira se o formato escolhido corresponde ao roteiro aberto.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 10</span>
+            <h3>Privacidade e limites honestos</h3>
+          </div>
+          <p>Roteiros e projetos criativos pertencem exclusivamente ao autor, com isolamento rigoroso de credenciais; nada é publicado automaticamente sem revisão humana.</p>
+          <ul>
+            <li>Limite: SEM IA real — nada é gerado automaticamente; não há geração de rascunhos por modelo.</li>
+            <li>O app organiza a sua criação; a autoria e a revisão são sempre humanas.</li>
+          </ul>
+
         </div>
       </div>
       <div class="dist-box" role="note" aria-label="Status de distribuição">

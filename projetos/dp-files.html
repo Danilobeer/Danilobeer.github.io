@@ -253,6 +253,16 @@
       }
       main, .wrap { padding-left: 16px !important; padding-right: 16px !important; }
     }
+  
+    /* Manual completo — passos numerados (padrão do portal: #03060D / #00F2FE) */
+    .manual-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .manual-step { background: linear-gradient(180deg, rgba(0,242,254,0.06) 0%, rgba(12,18,32,0.98) 100%); border: 1px solid rgba(0,242,254,0.22); border-radius: 16px; padding: 22px 24px; }
+    .manual-step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .manual-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 8px; background: rgba(0,242,254,0.14); border: 1px solid rgba(0,242,254,0.36); color: #00F2FE; flex-shrink: 0; }
+    .manual-step h3 { font-size: 1rem; }
+    .manual-step p { font-size: 0.9rem; color: var(--text-secondary, #94a3b8); }
+    .manual-step ul { margin-top: 8px; padding-left: 18px; color: var(--text-secondary, #94a3b8); font-size: 0.87rem; display: grid; gap: 4px; }
+    @media (max-width: 720px) { .manual-steps { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -407,22 +417,127 @@
     <section class="sec" id="manual">
       <span class="tag" data-i18n="proj.sec.man.tag">// Documentação</span>
       <h2 data-i18n="proj.sec.man.h2">Manual de Uso &amp; Guia Operacional</h2>
-      <div class="manual-grid">
-        <div class="card">
-          <h3 data-i18n="proj.man.req">Requisitos de Sistema</h3>
-          <p>Android 9+ (API 28+) com suporte ao Storage Access Framework (SAF).</p>
+            <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">Manual completo do DP Files em 10 passos: liste e organize os arquivos do aparelho com rapidez, sem anúncios e sem nuvem. O app só lista arquivos — não apaga, não renomeia, não move e não edita nada.</p>
+      <div class="manual-steps">
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 01</span>
+            <h3>Requisitos e instalação</h3>
+          </div>
+          <p>Android 9 ou superior (API 28+), com suporte ao Storage Access Framework (SAF) oficial do Android. Instalação manual pelo canal controlado da DPCorp.</p>
+          <ul>
+            <li>Não é necessário root nem permissão ampla de arquivos.</li>
+            <li>O app trabalha sobre o SAF oficial; fora dele, não há acesso a arquivos.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.setup">Ativação &amp; Configuração Inicial</h3>
-          <p>Na primeira abertura, selecione as pastas autorizadas pelo seletor nativo do Android e configure o cofre local se desejar.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 02</span>
+            <h3>Primeiro uso</h3>
+          </div>
+          <p>Na primeira abertura, o DP Files já lista as pastas principais do aparelho — Downloads, Documentos e Imagens — com nome, tamanho e data de cada arquivo.</p>
+          <ul>
+            <li>Não há cadastro nem login obrigatório.</li>
+            <li>Se uma pasta aparecer vazia, confira se há arquivos nela pelo gerenciador do sistema.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.ops">Fluxos Principais de Operação</h3>
-          <p>Navegue por categorias, mova ou renomeie arquivos, inspecione metadados e proteja documentos sensíveis localmente.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 03</span>
+            <h3>Navegar por categorias</h3>
+          </div>
+          <p>Navegue por categorias — documentos, imagens, vídeos, áudios, downloads e pacotes — para localizar arquivos em segundos.</p>
+          <ul>
+            <li>Alterne entre memória interna, diretórios de projeto e unidades externas.</li>
+            <li>Use a categoria certa antes de buscar: a busca é mais rápida num conjunto menor.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.priv">Permissões &amp; Garantias de Privacidade</h3>
-          <p>Opera estritamente sobre o Storage Access Framework oficial. Nenhum arquivo é indexado em nuvens de terceiros.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 04</span>
+            <h3>Buscar um arquivo</h3>
+          </div>
+          <p>Digite parte do nome na busca para filtrar a listagem atual sem percorrer pasta por pasta.</p>
+          <ul>
+            <li>A busca filtra pelo nome do arquivo na pasta ou categoria aberta.</li>
+            <li>Se não encontrar, confira a grafia e a pasta selecionada.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 05</span>
+            <h3>Inspecionar detalhes</h3>
+          </div>
+          <p>Toque num arquivo para ver seus detalhes — nome, tamanho, data e tipo — e copiar o nome quando precisar dele em outro lugar.</p>
+          <ul>
+            <li>Os indicadores (KPIs) resumem quantos arquivos e quanto espaço há por pasta.</li>
+            <li>A inspeção é só leitura: nada é alterado no arquivo.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 06</span>
+            <h3>Perfil local (DPCorpLocalAuth)</h3>
+          </div>
+          <p>Toque no botão “Perfil local” para criar uma conta local, entrar ou sair. O perfil é opcional e não bloqueia o uso do app.</p>
+          <ul>
+            <li>Conta e sessão ficam só no aparelho, sem servidor externo.</li>
+            <li>O perfil não sincroniza a listagem com outros aparelhos.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 07</span>
+            <h3>Exportar a listagem</h3>
+          </div>
+          <p>Exporte a listagem em JSON — nome, tamanho e data dos arquivos — para guardar um registro ou conferir depois.</p>
+          <ul>
+            <li>Guarde o arquivo exportado num local seguro.</li>
+            <li>A exportação registra a listagem, não copia os arquivos em si.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 08</span>
+            <h3>Guardar a exportação como backup</h3>
+          </div>
+          <p>O arquivo JSON exportado é o seu backup da listagem. A listagem em si é sempre relida ao vivo do aparelho, por isso não há importação de arquivos de volta para o app.</p>
+          <ul>
+            <li>Para comparar duas épocas, exporte de novo e compare os arquivos JSON.</li>
+            <li>Não apague arquivos do aparelho confiando só na exportação: ela não contém o conteúdo deles.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 09</span>
+            <h3>Solução de problemas</h3>
+          </div>
+          <p>Arquivo que não aparece: confira se ele está na pasta aberta e se o nome está correto; a listagem é relida a cada abertura.</p>
+          <ul>
+            <li>Pasta vazia no app mas cheia no sistema: feche e reabra o app para reler a pasta.</li>
+            <li>Detalhes incompletos: o app só mostra o que o SAF oficial disponibiliza.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 10</span>
+            <h3>Privacidade e limites honestos</h3>
+          </div>
+          <p>Seus documentos permanecem 100% sob o seu controle local; zero telemetria sobre nomes ou conteúdos de arquivos, e nada é indexado em nuvens de terceiros.</p>
+          <ul>
+            <li>Limite: o app só lista arquivos — NÃO apaga, renomeia, move ou edita arquivos externos.</li>
+            <li>Para mover, renomear ou apagar, use o gerenciador de arquivos do sistema.</li>
+          </ul>
+
         </div>
       </div>
       <div class="dist-box" role="note" aria-label="Status de distribuição">

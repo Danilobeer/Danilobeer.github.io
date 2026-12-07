@@ -253,6 +253,16 @@
       }
       main, .wrap { padding-left: 16px !important; padding-right: 16px !important; }
     }
+  
+    /* Manual completo — passos numerados (padrão do portal: #03060D / #00F2FE) */
+    .manual-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .manual-step { background: linear-gradient(180deg, rgba(0,242,254,0.06) 0%, rgba(12,18,32,0.98) 100%); border: 1px solid rgba(0,242,254,0.22); border-radius: 16px; padding: 22px 24px; }
+    .manual-step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .manual-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 8px; background: rgba(0,242,254,0.14); border: 1px solid rgba(0,242,254,0.36); color: #00F2FE; flex-shrink: 0; }
+    .manual-step h3 { font-size: 1rem; }
+    .manual-step p { font-size: 0.9rem; color: var(--text-secondary, #94a3b8); }
+    .manual-step ul { margin-top: 8px; padding-left: 18px; color: var(--text-secondary, #94a3b8); font-size: 0.87rem; display: grid; gap: 4px; }
+    @media (max-width: 720px) { .manual-steps { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -406,22 +416,127 @@
     <section class="sec" id="manual">
       <span class="tag" data-i18n="proj.sec.man.tag">// Documentação</span>
       <h2 data-i18n="proj.sec.man.h2">Manual de Uso &amp; Guia Operacional</h2>
-      <div class="manual-grid">
-        <div class="card">
-          <h3 data-i18n="proj.man.req">Requisitos de Sistema</h3>
-          <p>Android TV 9+ ou Amazon Fire TV (Fire OS 7+) com controle remoto D-Pad.</p>
+            <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">Manual completo do AuraCast TV em 10 passos: monte sua biblioteca local, organize a fila e use o Modo TV na tela grande. O app reproduz mídia local; não faz transmissão (cast) para outros aparelhos.</p>
+      <div class="manual-steps">
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 01</span>
+            <h3>Requisitos e instalação</h3>
+          </div>
+          <p>Android TV 9 ou superior, ou Amazon Fire TV (Fire OS 7+), com controle remoto D-Pad. Instalação manual pelo canal controlado da DPCorp — não há link público de download nesta página.</p>
+          <ul>
+            <li>Use o controle remoto: a interface foi desenhada para navegação D-Pad, sem precisar de mouse.</li>
+            <li>Confira se a TV ou o dongle tem espaço livre antes de instalar.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.setup">Ativação &amp; Configuração Inicial</h3>
-          <p>Abra o aplicativo na tela inicial da TV, ajuste preferências de áudio/legenda e organize seus favoritos pelo controle remoto.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 02</span>
+            <h3>Primeiro uso</h3>
+          </div>
+          <p>Abra o app na tela inicial da TV. Ajuste as preferências de áudio e legenda e conheça a navegação por fileiras com as setas do controle remoto.</p>
+          <ul>
+            <li>Cada botão e card responde com destaque luminoso ao foco do D-Pad.</li>
+            <li>Não há login obrigatório: a biblioteca é local.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.ops">Fluxos Principais de Operação</h3>
-          <p>Navegue pelas fileiras com as setas D-Pad, inicie reprodução acelerada por hardware e retome do ponto exato onde parou.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 03</span>
+            <h3>Montar a biblioteca</h3>
+          </div>
+          <p>Cadastre cada item com título, tipo, endereço (URL ou arquivo) e duração. Edite ou remova itens quando quiser.</p>
+          <ul>
+            <li>Organize por tipo e marque favoritos para acesso rápido.</li>
+            <li>Os indicadores (KPIs) resumem o tamanho da biblioteca e da fila.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.priv">Permissões &amp; Garantias de Privacidade</h3>
-          <p>Apenas conectividade de mídia local/rede e decodificação Media3. Zero rastreamento publicitário.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 04</span>
+            <h3>Organizar a fila</h3>
+          </div>
+          <p>Monte a fila de reprodução na ordem desejada e ajuste a sequência antes de começar a assistir.</p>
+          <ul>
+            <li>A fila é salva no aparelho e pode ser retomada depois.</li>
+            <li>Remova itens da fila sem apagar da biblioteca.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 05</span>
+            <h3>Reproduzir</h3>
+          </div>
+          <p>O player HTML5 oferece reproduzir, pausar, parar e avançar para o próximo item da fila.</p>
+          <ul>
+            <li>Retome do ponto onde parou quando o item permitir.</li>
+            <li>Ajuste áudio e legenda durante a reprodução, pelo controle remoto.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 06</span>
+            <h3>Modo TV</h3>
+          </div>
+          <p>Ative o Modo TV para tela cheia com letras grandes, pensado para a sala de estar e para leitura à distância.</p>
+          <ul>
+            <li>O Modo TV mantém o alto contraste e a tipografia legível no escuro.</li>
+            <li>Saia do Modo TV com o botão voltar do controle.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 07</span>
+            <h3>Perfil local (DPCorpLocalAuth)</h3>
+          </div>
+          <p>Toque no botão “Perfil local” para criar uma conta local, entrar ou sair. O perfil é opcional e não bloqueia o uso do app.</p>
+          <ul>
+            <li>Conta e sessão ficam só no aparelho, sem servidor externo.</li>
+            <li>O perfil não sincroniza a biblioteca com outros aparelhos.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 08</span>
+            <h3>Exportar e importar</h3>
+          </div>
+          <p>Exporte a biblioteca e a fila em JSON como backup; importe o arquivo depois para restaurar tudo no mesmo aparelho.</p>
+          <ul>
+            <li>Guarde o arquivo exportado num local seguro.</li>
+            <li>Confira a biblioteca após importar, antes de apagar o arquivo antigo.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 09</span>
+            <h3>Solução de problemas</h3>
+          </div>
+          <p>Se um item não tocar, confira primeiro se o arquivo ou o endereço está acessível: sem arquivo real acessível, não há reprodução.</p>
+          <ul>
+            <li>Controle sem resposta: confira as pilhas e o pareamento do controle com a TV.</li>
+            <li>Imagem sem som: revise a faixa de áudio selecionada no player.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 10</span>
+            <h3>Privacidade e limites honestos</h3>
+          </div>
+          <p>Preferências e histórico ficam sob controle do dispositivo, sem perfilamento publicitário e sem envio de dados para fora.</p>
+          <ul>
+            <li>Limite: sem cast real (Chromecast/DLNA) — o app reproduz na própria TV.</li>
+            <li>O app não é um serviço de venda de assinaturas.</li>
+          </ul>
+
         </div>
       </div>
       <div class="dist-box" role="note" aria-label="Status de distribuição">

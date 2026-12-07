@@ -253,6 +253,16 @@
       }
       main, .wrap { padding-left: 16px !important; padding-right: 16px !important; }
     }
+  
+    /* Manual completo — passos numerados (padrão do portal: #03060D / #00F2FE) */
+    .manual-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .manual-step { background: linear-gradient(180deg, rgba(0,242,254,0.06) 0%, rgba(12,18,32,0.98) 100%); border: 1px solid rgba(0,242,254,0.22); border-radius: 16px; padding: 22px 24px; }
+    .manual-step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .manual-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 8px; background: rgba(0,242,254,0.14); border: 1px solid rgba(0,242,254,0.36); color: #00F2FE; flex-shrink: 0; }
+    .manual-step h3 { font-size: 1rem; }
+    .manual-step p { font-size: 0.9rem; color: var(--text-secondary, #94a3b8); }
+    .manual-step ul { margin-top: 8px; padding-left: 18px; color: var(--text-secondary, #94a3b8); font-size: 0.87rem; display: grid; gap: 4px; }
+    @media (max-width: 720px) { .manual-steps { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -406,22 +416,127 @@
     <section class="sec" id="manual">
       <span class="tag" data-i18n="proj.sec.man.tag">// Documentação</span>
       <h2 data-i18n="proj.sec.man.h2">Manual de Uso &amp; Guia Operacional</h2>
-      <div class="manual-grid">
-        <div class="card">
-          <h3 data-i18n="proj.man.req">Requisitos de Sistema</h3>
-          <p>Android 10+ (API 29+) nos dispositivos conectados à mesma rede Wi-Fi local.</p>
+            <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">Manual completo do DPMultiTela em 10 passos: planeje setups de várias telas — telas, layouts e ordem — e visualize tudo em grade. É um planejador local: não faz cast nem espelhamento real.</p>
+      <div class="manual-steps">
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 01</span>
+            <h3>Requisitos e instalação</h3>
+          </div>
+          <p>Android 10 ou superior (API 29+). Os aparelhos do setup planejado devem estar na mesma rede Wi-Fi local. Instalação manual pelo canal controlado da DPCorp.</p>
+          <ul>
+            <li>O app planeja o setup; a execução depende dos aparelhos e da rede local.</li>
+            <li>Não há link público de download nesta página.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.setup">Ativação &amp; Configuração Inicial</h3>
-          <p>Inicie o modo transmissor ou receptor, pareie os aparelhos na mesma LAN e confirme o diálogo nativo MediaProjection do Android.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 02</span>
+            <h3>Primeiro uso</h3>
+          </div>
+          <p>Na primeira abertura, crie o seu primeiro setup: dê um nome ao conjunto de telas que você quer organizar.</p>
+          <ul>
+            <li>Não há cadastro nem login obrigatório.</li>
+            <li>Um setup pode ser um posto de trabalho, um painel de live ou uma apresentação.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.ops">Fluxos Principais de Operação</h3>
-          <p>Escolha entre Espelhamento, Painel Auxiliar ou Apresentação e ajuste qualidade/latência conforme a rede Wi-Fi.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 03</span>
+            <h3>Cadastrar telas</h3>
+          </div>
+          <p>Cadastre cada tela com nome, tipo, conteúdo e layout. Cada tela é um elemento do setup, com papel definido.</p>
+          <ul>
+            <li>Descreva o conteúdo de cada tela para não confundir na hora de montar.</li>
+            <li>Edite ou remova telas quando o setup mudar.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.priv">Permissões &amp; Garantias de Privacidade</h3>
-          <p>Usa apenas MediaProjection (com consentimento explícito a cada sessão) e rede local. Zero servidores externos de vídeo.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 04</span>
+            <h3>Ordenar o setup</h3>
+          </div>
+          <p>Defina a ordem das telas conforme a disposição real — qual fica à esquerda, qual fica à direita, qual é a principal.</p>
+          <ul>
+            <li>A ordem salva é a ordem usada na pré-visualização em grade.</li>
+            <li>Reordene sempre que trocar a posição física dos aparelhos.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 05</span>
+            <h3>Pré-visualizar em grade</h3>
+          </div>
+          <p>Confira o setup na pré-visualização em grade antes de montar: ela mostra como as telas se distribuem e se a ordem faz sentido.</p>
+          <ul>
+            <li>Ajuste layouts e ordem até a grade refletir a disposição real.</li>
+            <li>A pré-visualização é um plano — não é a transmissão da tela.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 06</span>
+            <h3>Perfis de produtividade</h3>
+          </div>
+          <p>Monte perfis para cada uso — dashboards, lives, estudo e apresentações — e alterne entre eles sem recadastrar as telas.</p>
+          <ul>
+            <li>Um perfil por finalidade evita reconfigurar tudo a cada uso.</li>
+            <li>Nomeie os perfis com clareza (ex.: “Live — estúdio”, “Estudo — mesa”).</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 07</span>
+            <h3>Perfil local (DPCorpLocalAuth)</h3>
+          </div>
+          <p>Toque no botão “Perfil local” para criar uma conta local, entrar ou sair. O perfil é opcional e fica só no aparelho.</p>
+          <ul>
+            <li>Conta e sessão ficam no aparelho, sem servidor externo.</li>
+            <li>O perfil não sincroniza setups com outros aparelhos.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 08</span>
+            <h3>Exportar e importar</h3>
+          </div>
+          <p>Exporte os setups em JSON como backup; importe o arquivo depois para restaurar tudo no mesmo aparelho.</p>
+          <ul>
+            <li>Guarde o arquivo exportado num local seguro.</li>
+            <li>Confira o setup após importar, antes de apagar o arquivo antigo.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 09</span>
+            <h3>Solução de problemas</h3>
+          </div>
+          <p>Setup sem aparecer: confira se ele foi salvo e reabra o app; setups ficam guardados localmente.</p>
+          <ul>
+            <li>Ordem diferente da esperada: revise a ordem cadastrada e a pré-visualização em grade.</li>
+            <li>Grade confusa: reduza o número de telas por setup ou divida em dois perfis.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 10</span>
+            <h3>Privacidade e limites honestos</h3>
+          </div>
+          <p>O planejamento é local; nada é enviado para servidores externos e nenhum vídeo trafega por nuvem.</p>
+          <ul>
+            <li>Limite: SEM cast real — o app planeja e organiza setups; não espelha nem transmite telas de verdade.</li>
+            <li>O app não captura telas em segundo plano.</li>
+          </ul>
+
         </div>
       </div>
       <div class="dist-box" role="note" aria-label="Status de distribuição">

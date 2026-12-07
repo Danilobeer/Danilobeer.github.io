@@ -253,6 +253,16 @@
       }
       main, .wrap { padding-left: 16px !important; padding-right: 16px !important; }
     }
+  
+    /* Manual completo — passos numerados (padrão do portal: #03060D / #00F2FE) */
+    .manual-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .manual-step { background: linear-gradient(180deg, rgba(0,242,254,0.06) 0%, rgba(12,18,32,0.98) 100%); border: 1px solid rgba(0,242,254,0.22); border-radius: 16px; padding: 22px 24px; }
+    .manual-step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .manual-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 8px; background: rgba(0,242,254,0.14); border: 1px solid rgba(0,242,254,0.36); color: #00F2FE; flex-shrink: 0; }
+    .manual-step h3 { font-size: 1rem; }
+    .manual-step p { font-size: 0.9rem; color: var(--text-secondary, #94a3b8); }
+    .manual-step ul { margin-top: 8px; padding-left: 18px; color: var(--text-secondary, #94a3b8); font-size: 0.87rem; display: grid; gap: 4px; }
+    @media (max-width: 720px) { .manual-steps { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -406,22 +416,139 @@
     <section class="sec" id="manual">
       <span class="tag" data-i18n="proj.sec.man.tag">// Documentação</span>
       <h2 data-i18n="proj.sec.man.h2">Manual de Uso &amp; Guia Operacional</h2>
-      <div class="manual-grid">
-        <div class="card">
-          <h3 data-i18n="proj.man.req">Requisitos de Sistema</h3>
-          <p>Android 10+ (API 29+), fone Bluetooth pareado e conector WebSocket ativo.</p>
+            <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">Manual completo do TokLiveAssistantApp em 11 passos: teleprompter com rolagem automática, cronômetro de live, cues, checklist pré-live e notas. Limite honesto: sem transmissão real — sem streaming nem conexão com TikTok, Instagram ou YouTube.</p>
+      <div class="manual-steps">
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 01</span>
+            <h3>Requisitos e instalação</h3>
+          </div>
+          <p>Android 10 ou superior (API 29+). Instalação manual pelo canal controlado da DPCorp — não há link público de download nesta página.</p>
+          <ul>
+            <li>O app é um assistente de live, não um app de transmissão.</li>
+            <li>Não há login obrigatório.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.setup">Ativação &amp; Configuração Inicial</h3>
-          <p>Conecte o fone Bluetooth, ative o perfil de transmissão e conceda permissão de sobreposição apenas para o widget flutuante.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 02</span>
+            <h3>Primeiro uso</h3>
+          </div>
+          <p>Na primeira abertura, crie o roteiro da sua próxima live no teleprompter e revise o checklist pré-live antes de começar.</p>
+          <ul>
+            <li>Prepare o roteiro com antecedência; na hora da live não há tempo para escrever.</li>
+            <li>Confira o checklist com calma na primeira vez.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.ops">Fluxos Principais de Operação</h3>
-          <p>Inicie a live — comentários prioritários são narrados no fone enquanto o widget permite pausar ou silenciar em um toque.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 03</span>
+            <h3>Teleprompter</h3>
+          </div>
+          <p>Escreva ou cole o texto do roteiro no teleprompter e inicie a rolagem automática. São 3 velocidades; um toque na tela pausa a rolagem.</p>
+          <ul>
+            <li>Escolha a velocidade conforme o seu ritmo de fala.</li>
+            <li>Toque para pausar quando precisar improvisar ou responder o chat.</li>
+          </ul>
+
         </div>
-        <div class="card">
-          <h3 data-i18n="proj.man.priv">Permissões &amp; Garantias de Privacidade</h3>
-          <p>Permissão restrita a áudio Bluetooth e overlay local. Processamento efêmero sem armazenamento de dados de espectadores.</p>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 04</span>
+            <h3>Cronômetro de live</h3>
+          </div>
+          <p>Inicie o cronômetro junto com a live para acompanhar o tempo decorrido e controlar a duração de cada bloco.</p>
+          <ul>
+            <li>Use o tempo para não estourar a duração planejada.</li>
+            <li>Pause o cronômetro nas pausas programadas.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 05</span>
+            <h3>Cues: marcar os momentos</h3>
+          </div>
+          <p>Use os cues para marcar os pontos importantes da live — abertura, oferta, perguntas, encerramento — e não perder nenhum.</p>
+          <ul>
+            <li>Marque o cue quando chegar no momento, não antes.</li>
+            <li>Revise a ordem dos cues no roteiro antes de entrar ao vivo.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 06</span>
+            <h3>Checklist pré-live</h3>
+          </div>
+          <p>Confira o checklist pré-live antes de entrar ao vivo: são 7 itens padrão, e você pode adicionar os seus próprios. O checklist fica salvo no aparelho.</p>
+          <ul>
+            <li>Marque cada item conferido; itens pendentes ficam visíveis.</li>
+            <li>Adicione itens próprios para o seu formato de live.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 07</span>
+            <h3>Notas</h3>
+          </div>
+          <p>Anote durante ou depois da live: perguntas que ficaram sem resposta, ideias para a próxima e ajustes de roteiro.</p>
+          <ul>
+            <li>Notas feitas na hora evitam esquecer os ajustes.</li>
+            <li>Revise as notas antes de preparar a próxima live.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 08</span>
+            <h3>Perfil local (DPCorpLocalAuth)</h3>
+          </div>
+          <p>Toque no botão “Perfil local” para criar uma conta local, entrar ou sair. O perfil é opcional e fica só no aparelho.</p>
+          <ul>
+            <li>Conta e sessão ficam no aparelho, sem servidor externo.</li>
+            <li>O perfil não sincroniza roteiros nem checklists com outros aparelhos.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 09</span>
+            <h3>Exportar os dados</h3>
+          </div>
+          <p>Exporte roteiro, checklist, notas e tempos em JSON como backup do seu material de live.</p>
+          <ul>
+            <li>Guarde o arquivo exportado num local seguro.</li>
+            <li>Exporte antes de trocar de aparelho.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 10</span>
+            <h3>Solução de problemas</h3>
+          </div>
+          <p>Rolagem rápida demais: baixe uma velocidade no teleprompter e teste antes de entrar ao vivo.</p>
+          <ul>
+            <li>Rolagem lenta demais: suba uma velocidade ou pause para improvisar.</li>
+            <li>Checklist sem salvar: confira se os itens foram marcados antes de sair da tela.</li>
+          </ul>
+
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 11</span>
+            <h3>Privacidade e limites honestos</h3>
+          </div>
+          <p>Todo o material — roteiro, checklist e notas — fica no aparelho, sem envio para fora e sem armazenamento de dados de espectadores.</p>
+          <ul>
+            <li>Limite: SEM transmissão real — sem streaming nem conexão com TikTok, Instagram ou YouTube.</li>
+            <li>O app assiste você durante a live; a transmissão é feita pelo app da plataforma que você usa.</li>
+          </ul>
+
         </div>
       </div>
       <div class="dist-box" role="note" aria-label="Status de distribuição">
