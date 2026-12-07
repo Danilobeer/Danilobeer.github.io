@@ -1,3 +1,4 @@
+window.DPCORP_TOTAL_ASSETS = 22;
 /**
  * DPCorp Portal — Fase 2: UX Dinâmica, Busca Instantânea (Ctrl+K),
  * Spotlight nos Cards, Contadores Animados e Mapa Interativo do Ecossistema.
@@ -135,11 +136,11 @@
     document.body.appendChild(modal);
 
     const pages = [
-      { title: 'Início — Portal DPCorp', sub: 'Página Principal · 25 Ativos', url: '/' },
+      { title: 'Início — Portal DPCorp', sub: 'Página Principal · 22 Ativos', url: '/' },
       { title: 'Soluções & Simuladores B2B', sub: 'Simuladores de Retorno Operacional', url: '/solucoes' },
       { title: 'Sobre o Grupo DP', sub: 'Institucional & Liderança Técnica', url: '/sobre' },
       { title: 'Engenharia & Arquitetura Zero-Trust', sub: 'Stack, Criptografia & Auth-Gate', url: '/engenharia' },
-      { title: 'Status do Ecossistema (25 Ativos)', sub: 'Monitoramento & Matriz de Versões', url: '/status' },
+      { title: 'Status do Ecossistema (22 Ativos)', sub: 'Monitoramento & Matriz de Versões', url: '/status' },
       { title: 'Contato & Parcerias', sub: 'Canal Institucional Seguro', url: '/contato' },
       { title: 'DPCorp Command Center', sub: 'Governança & Telemetria Central (#01)', url: '/projetos/dpcorp-command-center' },
       { title: 'AEGIS CORE & AdSilence', sub: 'Segurança Mobile & DNS Local (#02)', url: '/projetos/aegis-core' },

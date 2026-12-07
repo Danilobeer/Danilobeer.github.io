@@ -1,36 +1,36 @@
 {
-  "projeto": "DPCorp SyncBridge v1.0.0",
-  "holding": "DPCorp — Grupo DP",
-  "criado_em": "2026-12-04T00:25:00-03:00",
-  "arquitetura": "Local-First / Zero-Trust / Zero-Cost",
-  "origem_drive": {
-    "pasta_portal": "dpcorp-portal/public",
-    "pasta_sites_seo": "DPCorp_Google_Sites_e_Indexacao_v1",
-    "pasta_syncbridge": "DPCorp_SyncBridge_v1"
+ "arquitetura": "Local-First / Zero-Trust / Zero-Cost",
+ "contagens_esperadas": {
+  "consoles_operacionais": 7,
+  "hubs_internos_zero_trust": 2,
+  "total_ativos": 31,
+  "vitrines_publicas": 29
+ },
+ "criado_em": "2026-12-04T00:25:00-03:00",
+ "destino_canonico": {
+  "base_url": "https://dpcorp.github.io/",
+  "dominio_proprio_registrado": false,
+  "feed_url": "https://dpcorp.github.io/feed.xml",
+  "sitemap_url": "https://dpcorp.github.io/sitemap.xml",
+  "super_app_url": "https://dpcorp.github.io/app/"
+ },
+ "holding": "DPCorp — Grupo DP",
+ "origem_drive": {
+  "pasta_portal": "dpcorp-portal/public",
+  "pasta_sites_seo": "DPCorp_Google_Sites_e_Indexacao_v1",
+  "pasta_syncbridge": "DPCorp_SyncBridge_v1"
+ },
+ "projeto": "DPCorp SyncBridge v1.0.0",
+ "regras_governanca": {
+  "expor_chaves_ou_segredos": false,
+  "expor_cnpj_publicamente": false,
+  "identidade_visual": {
+   "accent": "#00F2FE",
+   "bg": "#03060D",
+   "font_mono": "JetBrains Mono",
+   "font_sans": "Inter",
+   "surface": "#0B1221"
   },
-  "destino_canonico": {
-    "base_url": "https://danilobeer.github.io/",
-    "super_app_url": "https://danilobeer.github.io/app/",
-    "sitemap_url": "https://danilobeer.github.io/sitemap.xml",
-    "feed_url": "https://danilobeer.github.io/feed.xml",
-    "dominio_proprio_registrado": false
-  },
-  "contagens_esperadas": {
-    "total_ativos": 31,
-    "vitrines_publicas": 29,
-    "hubs_internos_zero_trust": 2,
-    "consoles_operacionais": 6
-  },
-  "regras_governanca": {
-    "expor_cnpj_publicamente": false,
-    "expor_chaves_ou_segredos": false,
-    "separacao_editorial": "RBCTC (Diamond Open Access, CC-BY 4.0) possui autonomia editorial independente da marca comercial Look Beer®.",
-    "identidade_visual": {
-      "bg": "#03060D",
-      "surface": "#0B1221",
-      "accent": "#00F2FE",
-      "font_sans": "Inter",
-      "font_mono": "JetBrains Mono"
-    }
-  }
+  "separacao_editorial": "RBCTC (Diamond Open Access, CC-BY 4.0) possui autonomia editorial independente da marca comercial Look Beer®."
+ }
 }

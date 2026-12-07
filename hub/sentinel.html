@@ -51,7 +51,7 @@
     </div>
 
     <div class="grid-3">
-      <div class="card"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">FROTA MONITORADA</div><div class="mono" style="font-size:1.7rem;font-weight:800;color:#00F2FE;margin-top:4px;">31 Ativos</div></div>
+      <div class="card"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">FROTA MONITORADA</div><div class="mono" style="font-size:1.7rem;font-weight:800;color:#00F2FE;margin-top:4px;">22 Ativos</div></div>
       <div class="card"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">DADOS LOCAIS (6 CONSOLES + CONTATO)</div><div id="localSummary" class="mono" style="font-size:0.92rem;font-weight:700;color:#00E676;margin-top:8px;line-height:1.45;">Carregando…</div></div>
       <div class="card"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">TRILHA AUDIT_LOGS</div><div id="auditCount" class="mono" style="font-size:1.7rem;font-weight:800;color:#00E676;margin-top:4px;">LOCAL</div></div>
     </div>
@@ -149,7 +149,7 @@
       updateSummary();
       updatePinUI();
       if (!logs.length) {
-        tbody.innerHTML = '<tr><td colspan="4" class="mono" style="color:#8A99AD;">Nenhum evento registrado ainda. Modo local ativo (sem Firebase/Auth).</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="4" class="mono" style="color:#8A99AD;">Nenhum evento registrado ainda. Modo local ativo (sem autenticação externa).</td></tr>';
         return;
       }
       tbody.innerHTML = logs.map(x =>

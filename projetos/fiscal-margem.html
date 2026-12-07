@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DP Fiscal & Margem Express (v1.0.0) — Ecossistema DPCorp (Grupo DP)</title>
+  <title>DP Fiscal & Margem Express (v1.0.0) — Ecossistema DP Corp</title>
   <meta name="description" content="DP Fiscal & Margem Express (br.com.dpcorp.fiscal) — Ingestão automatizada de NF-e/NFC-e XML, conciliação de insumos com GiroSync, custo de batelada BrewLab 4.0, rateio EscalaFlow 5x2 e margem líquida por SKU." />
   <meta name="theme-color" content="#03060d" />
-  <link rel="canonical" href="https://danilobeer.github.io/projetos/fiscal-margem" />
+  <link rel="canonical" href="https://dpcorp.github.io/projetos/fiscal-margem" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="DPCorp · Grupo DP" />
-  <meta property="og:title" content="DP Fiscal & Margem Express — DPCorp (Grupo DP)" />
+  <meta property="og:title" content="DP Fiscal & Margem Express — DP Corp" />
   <meta property="og:description" content="DP Fiscal & Margem Express (br.com.dpcorp.fiscal) — Ingestão automatizada de NF-e/NFC-e XML, conciliação de insumos com GiroSync, custo de batelada BrewLab 4.0, rateio EscalaFlow 5x2 e margem líquida por SKU." />
-  <meta property="og:url" content="https://danilobeer.github.io/projetos/fiscal-margem" />
-  <meta property="og:image" content="https://danilobeer.github.io/assets/og/og-fiscal-margem.webp" />
+  <meta property="og:url" content="https://dpcorp.github.io/projetos/fiscal-margem" />
+  <meta property="og:image" content="https://dpcorp.github.io/assets/og/og-fiscal-margem.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">
   {
@@ -27,7 +27,7 @@
     "author": {
       "@type": "Organization",
       "name": "DPCorp — Grupo DP",
-      "url": "https://danilobeer.github.io/"
+      "url": "https://dpcorp.github.io/"
     }
   }
   </script>
@@ -291,7 +291,7 @@
             <span class="manual-badge">PASSO 01</span>
             <h3>Acesso Restrito via DPCorp Auth-Gate</h3>
           </div>
-          <p>Abra /modulos/fiscal-margem/ e autentique-se com E-mail/Senha ou Google; o Cloud Firestore valida no servidor os perfis super_admin ou financeiro.</p>
+          <p>Abra /modulos/fiscal-margem/ e autentique-se com E-mail/Senha ou Google; o Armazenamento Local valida no servidor os perfis super_admin ou financeiro.</p>
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
@@ -305,7 +305,7 @@
             <span class="manual-badge">PASSO 03</span>
             <h3>Conciliação Automática de Custos</h3>
           </div>
-          <p>Confirme a gravação auditada no Firestore para atualizar o custo médio de insumos integrado ao GiroSync e às bateladas do Look BrewLab 4.0.</p>
+          <p>Confirme a gravação auditada no Armazenamento Local para atualizar o custo médio de insumos integrado ao GiroSync e às bateladas do Look BrewLab 4.0.</p>
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
@@ -360,8 +360,8 @@
           <p>Componentes oficiais de engenharia e segurança deste ativo:</p>
           <div class="stack-pills">
             <span class="stack-pill">FastAPI + lxml XML Parser</span>
-            <span class="stack-pill">Google Cloud Run</span>
-            <span class="stack-pill">Cloud Firestore Zero-Trust</span>
+            <span class="stack-pill">Execução Local</span>
+            <span class="stack-pill">Armazenamento Local Zero-Trust</span>
             <span class="stack-pill">Simulador Markup Real-Time</span>
             <span class="stack-pill">Kotlin Room Offline</span>
             <span class="stack-pill">Audit Logs Append-Only</span>
@@ -370,7 +370,7 @@
         </div>
       </div>
       <div class="privacy-box">
-        <strong>Governança Zero-Trust &amp; Privacidade:</strong> Zero PII/CNPJ/CPF em superfícies públicas, chaves fiscais protegidas por regras Zero-Trust no Cloud Firestore (southamerica-east1) e separação total em relação à RBCTC.
+        <strong>Governança Zero-Trust &amp; Privacidade:</strong> Zero PII/CNPJ/CPF em superfícies públicas, chaves fiscais protegidas por regras Zero-Trust no Armazenamento Local (southamerica-east1) e separação total em relação à RBCTC.
       </div>
     </section>
 

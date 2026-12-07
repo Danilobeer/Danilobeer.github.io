@@ -1,3 +1,4 @@
+window.DPCORP_TOTAL_ASSETS = 22;
 /**
  * DPCorp Portal — Navegação Interativa Universal (Desktop Dropdowns + Mobile Drawer + Pulso Ciano)
  * Disparo imediato com verificação de document.readyState.
@@ -239,7 +240,7 @@
         </button>
         <div class="dp-dd-panel dp-dd-sm" role="menu">
           <a href="/engenharia">Padrão de Engenharia</a>
-          <a href="/status">Status &amp; Transparência (25)</a>
+          <a href="/status">Status &amp; Transparência (22)</a>
           <a href="/.well-known/security.txt">Security Policy (RFC 9116)</a>
         </div>
       </div>
@@ -293,7 +294,7 @@
     drawer.className = "mobile-drawer";
     drawer.innerHTML = `
       <div class="mob-top-row">
-        <span class="mono" style="font-size:0.72rem;color:#76859b;text-transform:uppercase;letter-spacing:0.08em;">Navegação · <span class="dp-asset-count">25</span> Ativos</span>
+        <span class="mono" style="font-size:0.72rem;color:#76859b;text-transform:uppercase;letter-spacing:0.08em;">Navegação · <span class="dp-asset-count">22</span> Ativos</span>
         <a href="/#portal-restrito" class="btn btn-outline" style="padding:6px 12px;font-size:0.78rem;" data-i18n="nav.internal">Acesso Interno</a>
       </div>
       <a href="/" class="mob-link" data-i18n="nav.home">Início</a>
@@ -425,22 +426,23 @@
     document.addEventListener("DOMContentLoaded", initNav);
   }
 
-  // Carregamento dinâmico oficial V6.4 — atualiza .dp-asset-count (25) e .dp-public-count (23)
+  // Carregamento dinâmico oficial V6.4 — atualiza .dp-asset-count (22) e .dp-public-count (22)
   (async function syncDynamicAssetCount() {
     try {
       const res = await fetch('/data/assets-registry.json', { cache: 'no-store' });
       if (!res.ok) return;
       const data = await res.json();
-      const total = data.total_assets || (Array.isArray(data.assets) ? data.assets.length : 25);
-      const pub = data.public_assets || 23;
+      const total = data.total_assets || (Array.isArray(data.assets) ? data.assets.length : 22);
+      const pub = data.public_assets || 22;
       window.__DPCORP_TOTAL_ASSETS__ = total;
+      window.DPCORP_TOTAL_ASSETS = total;
       window.__DPCORP_PUBLIC_ASSETS__ = pub;
       document.querySelectorAll('.dp-asset-count').forEach(el => { el.textContent = String(total); });
       document.querySelectorAll('.dp-public-count').forEach(el => { el.textContent = String(pub); });
       document.querySelectorAll('#asset-counter, #dpcorp-total-assets').forEach(el => { el.textContent = total + ' Ativos'; });
     } catch (e) {
-      document.querySelectorAll('.dp-asset-count').forEach(el => { if (el.textContent === '--') el.textContent = '25'; });
-      document.querySelectorAll('.dp-public-count').forEach(el => { if (el.textContent === '--') el.textContent = '23'; });
+      document.querySelectorAll('.dp-asset-count').forEach(el => { if (el.textContent === '--') el.textContent = '22'; });
+      document.querySelectorAll('.dp-public-count').forEach(el => { if (el.textContent === '--') el.textContent = '22'; });
     }
   })();
 

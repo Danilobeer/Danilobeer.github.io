@@ -3,54 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DPCorp — Grupo DP · Tecnologia, Segurança Mobile, IA &amp; Mídia</title>
-  <meta name="description" content="DPCorp (Grupo DP) — Holding de engenharia de software, segurança mobile, inteligência artificial, automação em nuvem e mídia independente com 25+ ativos proprietários em produção." />
+  <title>DP Corp · Tecnologia, Segurança Mobile, IA &amp; Mídia (22 Ativos)</title>
+  <meta name="description" content="DP Corp — Holding de engenharia de software, segurança mobile, inteligência artificial, ciência aberta e mídia independente com 22 ativos proprietários em produção." />
   <meta name="theme-color" content="#03060d" />
-  <link rel="canonical" href="https://danilobeer.github.io/" />
+  <link rel="canonical" href="https://dpcorp.github.io/" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-  <!-- Pré-visualização ao compartilhar (WhatsApp, LinkedIn, Facebook, X) -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_BR" />
-  <meta property="og:site_name" content="DPCorp · Grupo DP" />
-  <meta property="og:title" content="DPCorp — Engenharia de Software, Segurança Mobile, IA &amp; Mídia" />
-  <meta property="og:description" content="Ecossistema Grupo DP: 25+ ativos próprios em produção — Command Center, AEGIS CORE, DP Files, DPNetControl, DP Creators, RBCTC, Core Studios e mais." />
-  <meta property="og:url" content="https://danilobeer.github.io/" />
-  <meta property="og:image" content="https://danilobeer.github.io/og-image.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="DPCorp — Grupo DP · Ecossistema de Tecnologia, Inovação e Mídia" />
+  <meta property="og:site_name" content="DP Corp" />
+  <meta property="og:title" content="DP Corp — Engenharia de Software, Segurança Mobile, IA &amp; Mídia" />
+  <meta property="og:description" content="Ecossistema DP Corp: 22 ativos próprios em produção e consoles operacionais." />
+  <meta property="og:url" content="https://dpcorp.github.io/" />
+  <meta property="og:image" content="https://dpcorp.github.io/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="DPCorp — Engenharia de Software, Segurança Mobile &amp; IA" />
-  <meta name="twitter:description" content="Ecossistema Grupo DP com 25+ soluções proprietárias em Android, segurança, nuvem, IA e mídia." />
-  <meta name="twitter:image" content="https://danilobeer.github.io/og-image.png" />
+  <meta name="twitter:title" content="DP Corp — Engenharia de Software, Segurança Mobile &amp; IA" />
+  <meta name="twitter:description" content="Ecossistema DP Corp com 31 soluções proprietárias em Android, segurança, operações, IA, ciência aberta e mídia." />
+  <meta name="twitter:image" content="https://dpcorp.github.io/og-image.png" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "DPCorp — Grupo DP",
-    "url": "https://danilobeer.github.io/",
-    "logo": "https://danilobeer.github.io/assets/logo-dpcorp.webp",
+    "name": "DP Corp",
+    "url": "https://dpcorp.github.io/",
+    "logo": "https://dpcorp.github.io/assets/logo-dpcorp.webp",
     "description": "Holding independente de engenharia de software, segurança mobile, inteligência artificial, ciência aberta e mídia digital.",
     "sameAs": [
-      "https://github.com/Danilobeer"
+      "#"
     ]
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-
   <link rel="stylesheet" href="/assets/css/main.css?v=2" />
+  <link rel="manifest" href="/manifest.webmanifest" />
   <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; }
     body {
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
+      background-color: var(--bg-primary, #03060d);
+      color: var(--text-primary, #f3f5f8);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.6;
       overflow-x: hidden;
@@ -59,1917 +55,421 @@
     .mono { font-family: 'JetBrains Mono', monospace; }
     a { color: inherit; }
 
-    /* ---------- Header ---------- */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      background: rgba(3, 6, 13, 0.82);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-subtle);
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(3, 6, 13, 0.84);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
     }
     .nav-container {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 0 24px;
-      height: 74px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
+      max-width: 1240px; margin: 0 auto; padding: 0 24px; height: 74px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      flex-shrink: 0;
-    }
-    .brand-logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 11px;
-      object-fit: cover;
-      border: none;
-      box-shadow: 0 0 16px rgba(0, 242, 254, 0.22);
-    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
+    .brand-logo { width: 42px; height: 42px; border-radius: 11px; object-fit: cover; box-shadow: 0 0 16px rgba(0, 242, 254, 0.22); }
     .brand-text { display: flex; flex-direction: column; }
     .brand-name { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; line-height: 1.1; }
-    .brand-name span { color: var(--cyan); }
-    .brand-sub { font-size: 0.68rem; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
-
+    .brand-name span { color: #00f2fe; }
+    .brand-sub { font-size: 0.68rem; color: #64748b; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
     .nav-links { display: flex; align-items: center; gap: 16px; }
-    .nav-links a {
-      text-decoration: none;
-      white-space: nowrap;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--cyan); }
+    .nav-links a { text-decoration: none; white-space: nowrap; font-size: 0.85rem; font-weight: 500; color: #9aa7bd; transition: color 0.2s; }
+    .nav-links a:hover { color: #00f2fe; }
 
-    .nav-right { display: flex; align-items: center; gap: 12px; }
     .btn {
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 22px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 10px; font-size: 0.88rem; font-weight: 600;
+      text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: all 0.2s ease;
     }
-    .btn-cyan {
-      background: linear-gradient(135deg, #00f2fe 0%, #38bdf8 100%);
-      color: #03060d;
-      box-shadow: 0 0 24px rgba(0, 242, 254, 0.25);
-    }
+    .btn-cyan { background: linear-gradient(135deg, #00f2fe 0%, #38bdf8 100%); color: #03060d; font-weight: 700; box-shadow: 0 0 24px rgba(0, 242, 254, 0.25); }
     .btn-cyan:hover { transform: translateY(-1px); box-shadow: 0 6px 30px rgba(0, 242, 254, 0.42); }
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--text-primary);
-      border-color: var(--border-subtle);
-    }
-    .btn-outline:hover { border-color: var(--cyan-border); background: var(--cyan-dim); color: var(--cyan); }
-    .btn-sm { padding: 8px 16px; font-size: 0.84rem; }
-    .btn-danger { background: rgba(255, 77, 109, 0.12); color: #ff6b86; border-color: rgba(255, 77, 109, 0.35); }
-    .btn-danger:hover { background: rgba(255, 77, 109, 0.22); }
+    .btn-outline { background: rgba(255, 255, 255, 0.03); color: #f3f5f8; border-color: rgba(255,255,255,0.1); }
+    .btn-outline:hover { border-color: rgba(0,242,254,0.35); background: rgba(0,242,254,0.1); color: #00f2fe; }
+    .btn-sm { padding: 8px 15px; font-size: 0.83rem; }
 
-    .menu-toggle {
-      display: none;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      border-radius: 9px;
-      width: 40px;
-      height: 40px;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 1.2rem;
-    }
-    .mobile-drawer {
-      display: none;
-      flex-direction: column;
-      gap: 14px;
-      padding: 18px 24px 24px;
-      background: #060a14;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .mobile-drawer.open { display: flex; }
-    .mobile-drawer a { text-decoration: none; color: var(--text-secondary); font-weight: 500; padding: 6px 0; }
-
-    /* ---------- Hero ---------- */
     .hero-wrap {
-      position: relative;
-      overflow: hidden;
-      border-bottom: 1px solid var(--border-subtle);
-      background:
-        radial-gradient(circle at 75% 30%, rgba(0, 242, 254, 0.14), transparent 48%),
-        radial-gradient(circle at 20% 80%, rgba(99, 102, 241, 0.12), transparent 50%),
-        var(--bg-primary);
+      position: relative; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: radial-gradient(circle at 75% 30%, rgba(0, 242, 254, 0.14), transparent 48%), #03060d;
     }
     .hero-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: right center;
-      opacity: 0.38;
-      pointer-events: none;
-      mask-image: linear-gradient(90deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.85) 55%, rgba(0,0,0,0.95) 100%);
-      -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.85) 55%, rgba(0,0,0,0.95) 100%);
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.32; pointer-events: none;
     }
     .hero {
-      position: relative;
-      z-index: 2;
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 84px 24px 72px;
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 48px;
-      align-items: center;
+      position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 78px 24px 64px;
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 44px; align-items: center;
     }
     .hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(0, 242, 254, 0.08);
-      border: 1px solid var(--cyan-border);
-      color: var(--cyan);
-      font-size: 0.76rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 22px;
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+      background: rgba(0, 242, 254, 0.08); border: 1px solid rgba(0, 242, 254, 0.28);
+      color: #00f2fe; font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 20px;
     }
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 10px var(--cyan);
-    }
-    .hero h1 {
-      font-size: clamp(2.25rem, 4.4vw, 3.6rem);
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      margin-bottom: 20px;
-    }
-    .hero h1 .grad {
-      background: linear-gradient(90deg, #00f2fe 0%, #60a5fa 55%, #818cf8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero-lead {
-      color: var(--text-secondary);
-      font-size: 1.08rem;
-      max-width: 600px;
-      margin-bottom: 30px;
-    }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #00f2fe; box-shadow: 0 0 10px #00f2fe; }
+    .hero h1 { font-size: clamp(2.15rem, 4.3vw, 3.45rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 18px; }
+    .hero h1 .grad { background: linear-gradient(90deg, #00f2fe 0%, #60a5fa 55%, #818cf8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-lead { color: #9aa7bd; font-size: 1.05rem; max-width: 610px; margin-bottom: 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-emblem-card { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .hero-emblem-card img { width: 100%; max-width: 290px; aspect-ratio: 1 / 1; object-fit: cover; mix-blend-mode: screen; filter: drop-shadow(0 0 28px rgba(0, 242, 254, 0.25)); }
 
-    .hero-emblem-card {
-      position: relative;
-      background: transparent;
-      border: none;
-      box-shadow: none;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-    .hero-emblem-card::before {
-      content: "";
-      position: absolute;
-      inset: 10% 12%;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(0, 242, 254, 0.24) 0%, rgba(99, 102, 241, 0.12) 48%, transparent 74%);
-      filter: blur(36px);
-      pointer-events: none;
-      z-index: 0;
-    }
-    .hero-emblem-card img {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 310px;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      border: none;
-      background: transparent;
-      mix-blend-mode: screen;
-      filter: drop-shadow(0 0 28px rgba(0, 242, 254, 0.22));
-      margin-bottom: 10px;
-    }
-    .emblem-caption {
-      position: relative;
-      z-index: 1;
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      letter-spacing: 0.14em;
-    }
+    .kpi-strip { max-width: 1240px; margin: 0 auto; padding: 0 24px 44px; position: relative; z-index: 2; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .kpi { background: rgba(11, 18, 33, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 18px 20px; }
+    .kpi-val { font-size: 1.55rem; font-weight: 800; color: #f3f5f8; }
+    .kpi-val span { color: #00f2fe; }
+    .kpi-label { font-size: 0.8rem; color: #64748b; margin-top: 2px; }
 
-    /* ---------- KPI Strip ---------- */
-    .kpi-strip {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 0 24px 48px;
-      position: relative;
-      z-index: 2;
-    }
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-    .kpi {
-      background: rgba(12, 18, 32, 0.78);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 18px 20px;
-    }
-    .kpi-val { font-size: 1.55rem; font-weight: 800; color: var(--text-primary); letter-spacing: -0.02em; }
-    .kpi-val span { color: var(--cyan); }
-    .kpi-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
-
-    /* ---------- Sections ---------- */
     main { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
-    .section { padding: 80px 0 24px; }
-    .section-tag {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--cyan);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    .section-title {
-      font-size: clamp(1.7rem, 3vw, 2.35rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      margin-bottom: 10px;
-    }
-    .section-desc { color: var(--text-secondary); max-width: 680px; font-size: 1rem; margin-bottom: 32px; }
+    .section { padding: 72px 0 24px; }
+    .section-tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #00f2fe; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+    .section-title { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 10px; }
+    .section-desc { color: #9aa7bd; max-width: 680px; font-size: 0.98rem; margin-bottom: 28px; }
 
-    /* ---------- About ---------- */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 28px;
-      align-items: stretch;
-    }
-    .about-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 32px;
-    }
-    .about-card p { color: var(--text-secondary); margin-bottom: 16px; font-size: 0.98rem; }
-    .about-card p:last-child { margin-bottom: 0; }
-    .about-card strong { color: var(--text-primary); }
-
+    .about-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; }
+    .about-card, .pillar { background: #0b1221; border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 26px; }
+    .about-card p { color: #9aa7bd; margin-bottom: 14px; font-size: 0.96rem; }
     .pillars { display: flex; flex-direction: column; gap: 14px; }
-    .pillar {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 20px 22px;
-      flex: 1;
-    }
     .pillar h3 { font-size: 1rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
-    .pillar h3 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); flex-shrink: 0; }
-    .pillar p { font-size: 0.88rem; color: var(--text-secondary); }
+    .pillar p { font-size: 0.88rem; color: #9aa7bd; }
 
-    /* ---------- Filters & Projects Grid ---------- */
-    .search-wrap { margin-bottom: 16px; max-width: 440px; }
-    .search-input {
-      width: 100%; padding: 11px 16px; border-radius: 12px;
-      background: var(--bg-card); border: 1px solid var(--border-subtle);
-      color: var(--text-primary); font-family: inherit; font-size: 0.92rem;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    .search-input::placeholder { color: var(--text-muted); }
-    .search-input:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0,242,254,0.12); }
-    .empty-search { grid-column: 1 / -1; text-align: center; padding: 36px 20px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.88rem; }
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 28px;
-    }
-    .filter-btn {
-      padding: 9px 16px;
-      border-radius: 999px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-    .filter-btn:hover { border-color: var(--cyan-border); color: var(--text-primary); }
-    .filter-btn.active {
-      background: var(--cyan-dim);
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
+    .search-wrap { margin-bottom: 16px; max-width: 460px; }
+    .search-input { width: 100%; padding: 11px 16px; border-radius: 12px; background: #0b1221; border: 1px solid rgba(255,255,255,0.1); color: #f3f5f8; font-size: 0.92rem; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .filter-btn { padding: 8px 15px; border-radius: 999px; background: #0b1221; border: 1px solid rgba(255,255,255,0.09); color: #9aa7bd; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+    .filter-btn.active { background: rgba(0,242,254,0.12); border-color: #00f2fe; color: #00f2fe; }
 
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
+    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .project-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      background: #0b1221; border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; overflow: hidden;
+      display: flex; flex-direction: column; text-decoration: none; transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .project-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent, var(--cyan-border));
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-    }
-    .project-thumb {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      background: #060912;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .project-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.4s ease;
-      display: block;
-    }
-    .project-card:hover .project-thumb img { transform: scale(1.04); }
-    .thumb-emblem {
-      position: absolute;
-      bottom: 12px;
-      left: 12px;
-      width: 42px;
-      height: 42px;
-      border-radius: 11px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(6, 10, 20, 0.9);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
-      display: grid;
-      place-items: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 800;
-      font-size: 0.78rem;
-      color: #f3f5f8;
-    }
+    .project-card:hover { transform: translateY(-4px); border-color: #00f2fe; }
+    .project-thumb { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #060912; border-bottom: 1px solid rgba(255,255,255,0.08); overflow: hidden; }
+    .project-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-emblem { position: absolute; bottom: 12px; left: 12px; width: 42px; height: 42px; border-radius: 11px; overflow: hidden; border: 1px solid rgba(255,255,255,0.22); background: #060a14; }
     .thumb-emblem img { width: 100%; height: 100%; object-fit: cover; }
-    .thumb-version {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: rgba(3, 6, 13, 0.82);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--text-primary);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      padding: 4px 9px;
-      border-radius: 7px;
-    }
-    .project-body {
-      padding: 20px 22px 22px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .project-cat {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent, var(--cyan));
-      margin-bottom: 8px;
-    }
-    .project-body h3 {
-      font-size: 1.12rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      letter-spacing: -0.015em;
-    }
-    .project-body p {
-      font-size: 0.89rem;
-      color: var(--text-secondary);
-      margin-bottom: 18px;
-      flex: 1;
-    }
-    .project-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border-subtle);
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-    .project-foot > span:first-child {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .project-cta {
-      color: var(--accent, var(--cyan));
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
+    .thumb-version { position: absolute; top: 12px; right: 12px; background: rgba(3, 6, 13, 0.85); border: 1px solid rgba(16,185,129,0.35); color: #34d399; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; padding: 4px 9px; border-radius: 7px; }
+    .project-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+    .project-cat { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; text-transform: uppercase; color: #00f2fe; margin-bottom: 6px; }
+    .project-body h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+    .project-body p { font-size: 0.88rem; color: #9aa7bd; margin-bottom: 16px; flex: 1; }
+    .project-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.07); font-size: 0.78rem; color: #64748b; }
 
-    /* ---------- Engineering Cards ---------- */
-    .eng-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-    .eng-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 24px;
-    }
-    .eng-badge {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      padding: 4px 9px;
-      border-radius: 6px;
-      background: var(--cyan-dim);
-      color: var(--cyan);
-      border: 1px solid var(--cyan-border);
-      margin-bottom: 14px;
-    }
-    .eng-card h3 { font-size: 1.02rem; margin-bottom: 8px; }
-    .eng-card p { font-size: 0.86rem; color: var(--text-secondary); }
-
-    /* ---------- Operações & Gestão Comercial (Micro-Apps Auth-Gate) ---------- */
-    .ops-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
-    .dpcorp-module-card {
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      align-items: center;
-      gap: 24px;
-      padding: 26px 28px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, rgba(13, 148, 136, 0.12) 0%, rgba(2, 132, 199, 0.08) 52%, rgba(9, 14, 26, 0.96) 100%);
-      border: 1px solid rgba(13, 148, 136, 0.42);
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
-      text-decoration: none;
-      color: var(--text-primary);
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-    }
-    .dpcorp-module-card:hover {
-      transform: translateY(-3px);
-      border-color: #0d9488;
-      box-shadow: 0 22px 54px rgba(13, 148, 136, 0.24);
-    }
-    .dpcorp-module-card > img {
-      width: 84px;
-      height: 84px;
-      border-radius: 20px;
-      object-fit: cover;
-      background: #ffffff;
-      padding: 3px;
-      border: 2px solid rgba(13, 148, 136, 0.55);
-      box-shadow: 0 10px 26px rgba(2, 132, 199, 0.28);
-      flex-shrink: 0;
-    }
-    .dpcorp-module-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
-    .dpcorp-module-pill {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(13, 148, 136, 0.16);
-      border: 1px solid rgba(20, 184, 166, 0.42);
-      color: #5eead4;
-    }
-    .dpcorp-module-pill.sky {
-      background: rgba(2, 132, 199, 0.16);
-      border-color: rgba(56, 189, 248, 0.42);
-      color: #7dd3fc;
-    }
-    .dpcorp-module-card h3 { font-size: 1.28rem; font-weight: 800; margin-bottom: 6px; color: #f8fafc; }
-    .dpcorp-module-card p { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.55; max-width: 720px; }
-    .dpcorp-module-cta {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-    .dpcorp-module-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 18px;
-      border-radius: 12px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: #ffffff;
-      background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
-      box-shadow: 0 8px 22px rgba(13, 148, 136, 0.35);
-      white-space: nowrap;
-    }
-    @media (max-width: 820px) {
-      .dpcorp-module-card { grid-template-columns: 1fr; padding: 20px; gap: 16px; }
-      .dpcorp-module-cta { align-items: flex-start; }
-    }
-
-    /* ---------- Restricted Portal ---------- */
-    .portal-panel {
-      background: linear-gradient(180deg, rgba(12, 18, 32, 0.96), rgba(7, 11, 20, 0.98));
-      border: 1px solid var(--cyan-border);
-      border-radius: 22px;
-      padding: 42px 32px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    }
-    .portal-locked { text-align: center; max-width: 540px; margin: 0 auto; }
-    .lock-icon {
-      width: 58px;
-      height: 58px;
-      margin: 0 auto 18px;
-      border-radius: 16px;
-      background: var(--cyan-dim);
-      border: 1px solid var(--cyan-border);
-      display: grid;
-      place-items: center;
-      font-size: 1.5rem;
-    }
-    .portal-locked h3 { font-size: 1.35rem; margin-bottom: 10px; }
-    .portal-locked p { color: var(--text-secondary); font-size: 0.94rem; margin-bottom: 24px; }
-    .auth-alert { margin-top: 16px; font-size: 0.86rem; min-height: 22px; }
-    .auth-alert.error { color: #ff6b86; }
-    .auth-alert.info { color: var(--cyan); }
-
-    .portal-unlocked { display: none; }
-    .user-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 24px;
-      margin-bottom: 24px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .user-info { display: flex; align-items: center; gap: 14px; }
-    .user-avatar { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--cyan); object-fit: cover; }
     .internal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .internal-link {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding: 20px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid var(--border-subtle);
-      text-decoration: none;
-      transition: all 0.2s ease;
+      display: flex; flex-direction: column; gap: 6px; padding: 20px; border-radius: 14px;
+      background: #0b1221; border: 1px solid rgba(255,255,255,0.08); text-decoration: none; transition: all 0.2s ease;
     }
-    .internal-link:hover { border-color: var(--cyan-border); background: var(--cyan-dim); transform: translateY(-2px); }
-    .internal-link strong { font-size: 0.96rem; color: var(--text-primary); }
-    .internal-link span { font-size: 0.83rem; color: var(--text-secondary); }
+    .internal-link:hover { border-color: #00f2fe; background: rgba(0,242,254,0.08); transform: translateY(-2px); }
+    .internal-link strong { font-size: 0.96rem; color: #f3f5f8; }
+    .internal-link span { font-size: 0.83rem; color: #9aa7bd; }
 
-    /* ---------- Footer ---------- */
-    footer {
-      margin-top: 84px;
-      border-top: 1px solid var(--border-subtle);
-      background: #02040a;
-    }
-    .footer-inner {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 36px 24px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      color: var(--text-muted);
-      font-size: 0.86rem;
-    }
+    footer { margin-top: 84px; border-top: 1px solid rgba(255,255,255,0.08); background: #02040a; }
+    .footer-inner { max-width: 1240px; margin: 0 auto; padding: 36px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; color: #64748b; font-size: 0.86rem; }
     .footer-brand { display: flex; align-items: center; gap: 12px; }
-    .footer-brand img { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--cyan-border); }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
-    .footer-links a { text-decoration: none; color: var(--text-secondary); transition: color 0.2s; }
-    .footer-links a:hover { color: var(--cyan); }
+    .footer-brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { text-decoration: none; color: #9aa7bd; }
+    .footer-links a:hover { color: #00f2fe; }
 
-    /* ---------- Responsive ---------- */
-    @media (max-width: 1024px) {
-      .hero { grid-template-columns: 1fr; padding: 64px 24px 48px; }
-      .hero-emblem-card { max-width: 340px; }
-      .kpi-grid, .eng-grid { grid-template-columns: repeat(2, 1fr); }
-      .about-grid { grid-template-columns: 1fr; }
-      .projects-grid, .internal-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 680px) {
-      .nav-links, .nav-right .btn { display: none; }
-      .menu-toggle { display: inline-flex; }
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; }
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .projects-grid, .eng-grid, .internal-grid { grid-template-columns: 1fr; }
-      .portal-panel { padding: 28px 20px; }
-      .modal-content { padding: 22px 20px 26px; }
+      .about-grid, .projects-grid, .internal-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
     }
+  
+    /* Redes sociais — DPCorp e RBCTC (perfis em criacao: links 'em breve') */
+    .dp-social { margin-top: 64px; }
+    .dp-social h2 { font-size: 1.5rem; margin: 0 0 6px; }
+    .dp-social .lead { color: #9aa7bd; max-width: 720px; }
+    .dp-social-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 22px; }
+    .dp-social-card { background: #0a101d; border: 1px solid rgba(0,242,254,0.22); border-radius: 16px; padding: 20px; }
+    .dp-social-card h3 { margin: 0 0 4px; font-size: 1.05rem; color: #f3f5f8; display: flex; align-items: center; gap: 10px; }
+    .dp-social-card h3 img { width: 34px; height: 34px; border-radius: 9px; }
+    .dp-social-card p { margin: 0 0 14px; color: #9aa7bd; font-size: 0.9rem; }
+    .dp-social-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .dp-social-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(0,242,254,0.35); background: #03060d; color: #00f2fe; font-size: 0.86rem; text-decoration: none; }
+    .dp-social-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .dp-social-btn .soon { color: #76859b; font-size: 0.75rem; }
+    .dp-social-btn[aria-disabled="true"] { opacity: 0.75; cursor: default; }
 
-    /* Responsividade Mobile Estática & Anti-Overflow (Viewport <= 768px) */
-    html, body { max-width: 100%; overflow-x: hidden; }
-    h1, h2, h3 { overflow-wrap: break-word; word-wrap: break-word; }
-    .dp-burger {
-      display: none; align-items: center; justify-content: center;
-      width: 40px; height: 40px; border-radius: 10px;
-      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12);
-      color: #f3f5f8; cursor: pointer; flex-shrink: 0;
-    }
-    .mobile-drawer {
-      display: none; flex-direction: column; gap: 8px;
-      padding: 16px 20px 24px; background: #050913;
-      border-bottom: 1px solid rgba(0,242,254,0.22);
-    }
-    .mobile-drawer.open { display: flex; }
-    @media (max-width: 768px) {
-      .nav-links, .nav-right > .btn, .menu-toggle { display: none !important; }
-      .dp-burger { display: inline-flex !important; }
-      .nav-container { padding: 0 16px !important; height: 66px !important; gap: 10px !important; }
-      .brand-sub { display: none !important; }
-      .hero { grid-template-columns: 1fr !important; padding: 40px 16px 32px !important; gap: 26px !important; }
-      .hero h1, .proj-hero h1, .hero-about h1, .hero-eng h1, main h1 {
-        font-size: clamp(1.6rem, 7vw, 2.2rem) !important; line-height: 1.16 !important;
-      }
-      .kpi-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
-      .projects-grid, .eng-grid, .internal-grid, .feats-grid, .steps-grid, .rel-grid, .manual-grid {
-        grid-template-columns: 1fr !important; gap: 16px !important;
-      }
-      main, .wrap { padding-left: 16px !important; padding-right: 16px !important; }
-    }
-    @keyframes dpFadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
   </style>
-  <link rel="manifest" href="/manifest.webmanifest" />
 </head>
 <body>
-
-  <!-- Header -->
   <header>
     <div class="nav-container">
       <a href="/" class="brand">
-        <img src="/assets/logo-mark.webp" alt="Logo oficial DPCorp" class="brand-logo" style="border:none;box-shadow:0 0 14px rgba(0,242,254,0.22);" decoding="async" />
+        <img src="/assets/logo-mark.webp" alt="Logo oficial DP Corp" class="brand-logo" decoding="async" />
         <div class="brand-text">
           <span class="brand-name">DP<span>Corp</span></span>
-          <span class="brand-sub">Grupo DP · Holding &amp; Tech</span>
+          <span class="brand-sub">DP Corp · Holding &amp; Tech</span>
         </div>
       </a>
       <nav class="nav-links" aria-label="Navegação principal">
-        <a href="/" data-i18n="nav.home">Início</a>
-        <a href="/sobre" data-i18n="nav.about">Sobre</a>
-        <a href="/#ecossistema" data-i18n="nav.projects">Projetos (<span class="dp-asset-count">25</span>)</a>
-        <a href="/engenharia" data-i18n="nav.engineering">Engenharia</a>
-        <a href="/status" data-i18n="nav.status">Status</a>
-        <a href="/contato" data-i18n="nav.contact">Contato</a>
-        <a href="/privacidade" data-i18n="nav.privacy">Privacidade</a>
-        <a href="/termos" data-i18n="nav.terms">Termos</a>
+        <a href="/">Início</a>
+        <a href="/sobre">Sobre</a>
+        <a href="/#ecossistema">Projetos (<span class="dp-asset-count">31</span>)</a>
+        <a href="/engenharia">Engenharia</a>
+        <a href="/status">Status</a>
+        <a href="/contato">Contato</a>
+        <a href="/privacidade">Privacidade</a>
+        <a href="/termos">Termos</a>
       </nav>
-      <div class="nav-right" style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
-        <a href="#portal-restrito" class="btn btn-outline btn-sm" id="headerAuthBtn" onclick="scrollToPortal()">Acesso Interno</a>
-        <button type="button" class="dp-burger" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobileDrawer">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        </button>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <a href="/app/" class="btn btn-cyan btn-sm">⚡ Super App</a>
+        <a href="#portal-restrito" class="btn btn-outline btn-sm">Hub Interno</a>
       </div>
     </div>
-    <nav id="mobileDrawer" class="mobile-drawer" aria-label="Menu móvel">
-      <div class="mob-top-row">
-        <span class="mono" style="font-size:0.72rem;color:#76859b;text-transform:uppercase;letter-spacing:0.08em;">Navegação · <span class="dp-asset-count">25</span> Ativos</span>
-        <a href="/#portal-restrito" class="btn btn-outline" style="padding:6px 12px;font-size:0.78rem;" data-i18n="nav.internal">Acesso Interno</a>
-      </div>
-      <a href="/" class="mob-link" data-i18n="nav.home">Início</a>
-      <details class="mob-acc">
-        <summary>Segurança &amp; Rede (4)</summary>
-        <div class="mob-sub">
-          <a href="/projetos/dpcorp-command-center">DPCorp Command Center</a>
-          <a href="/projetos/aegis-core">AEGIS CORE &amp; AdSilence</a>
-          <a href="/projetos/dpnetcontrol">DPNetControl</a>
-          <a href="/projetos/dpsysdoctor">DPSysDoctor</a>
-        </div>
-      </details>
-      <details class="mob-acc">
-        <summary>Android &amp; Casa Conectada (7)</summary>
-        <div class="mob-sub">
-          <a href="/projetos/dp-files">DP Files</a>
-          <a href="/projetos/dpradar">DPRadar</a>
-          <a href="/projetos/auracast-tv">AuraCast TV</a>
-          <a href="/projetos/dpmultitela">DPMultiTela</a>
-          <a href="/projetos/dpsmarthome">DPSmartHome</a>
-        </div>
-      </details>
-      <details class="mob-acc">
-        <summary>IA &amp; Criadores (3)</summary>
-        <div class="mob-sub">
-          <a href="/projetos/dp-creator">DP Creator Hub</a>
-          <a href="/projetos/dpstudioia">DPStudioIA</a>
-          <a href="/projetos/toklive">TokLiveAssistantApp</a>
-        </div>
-      </details>
-      <details class="mob-acc">
-        <summary>Mídia, Ciência &amp; Marcas (3)</summary>
-        <div class="mob-sub">
-          <a href="/projetos/rbctc">RBCTC — Revista Científica</a>
-          <a href="/projetos/look-beer">Look Beer®</a>
-          <a href="/projetos/core-studios">Core Studios &amp; Automação</a>
-        </div>
-      </details>
-      <a href="/sobre" class="mob-link" data-i18n="nav.about">Sobre</a>
-      <a href="/engenharia" class="mob-link" data-i18n="nav.engineering">Engenharia</a>
-      <a href="/status" class="mob-link" data-i18n="nav.status">Status</a>
-      <a href="/contato" class="mob-link" data-i18n="nav.contact">Contato</a>
-      <a href="/privacidade" class="mob-link" data-i18n="nav.privacy">Privacidade</a>
-      <a href="/termos" class="mob-link" data-i18n="nav.terms">Termos</a>
-    </nav>
   </header>
 
-  <!-- Hero -->
   <section class="hero-wrap">
-    <img src="/assets/hero.webp" alt="Ecossistema DPCorp — Tecnologia, Segurança Mobile e IA" class="hero-bg" aria-hidden="true" decoding="async" />
-    <canvas id="dpHeroCanvas" class="dp-hero-canvas" aria-hidden="true"></canvas>
+    <img src="/assets/hero.webp" alt="Ecossistema DP Corp" class="hero-bg" aria-hidden="true" decoding="async" />
     <div class="hero">
       <div>
         <div class="hero-pill mono">
           <span class="pulse-dot"></span>
-          Ecossistema Ativo · Offline-First · Privacy-First
+          Ecossistema Ativo · 22 Ativos · Local-First &amp; Zero-Trust
         </div>
         <h1>
           Engenharia de Software,<br />
           <span class="grad">Segurança Mobile, IA &amp; Mídia</span>
         </h1>
         <p class="hero-lead">
-          A <strong>DPCorp (Grupo DP)</strong> desenvolve e opera um portfólio próprio de aplicações Android, suítes de privacidade, plataformas de inteligência artificial, publicação científica e estúdios digitais sob arquitetura fechada e governança unificada.
+          A <strong>DP Corp</strong> reúne <strong>22 ativos</strong> — vitrines públicas e hubs internos Zero-Trust — além de consoles operacionais com foco em privacidade, desempenho e independência editorial.
         </p>
         <div class="hero-actions">
-          <a href="/app/" class="btn btn-cyan">📱 Abrir Super App</a>
-          <a href="#ecossistema" class="btn btn-outline" data-i18n="hero.cta1">Explorar os <span class="dp-public-count">29</span> Projetos</a>
-          <a href="/sobre" class="btn btn-outline" data-i18n="hero.cta2">Conheça a DPCorp</a>
-          <a href="#portal-restrito" class="btn btn-outline">Hub Interno <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;flex-shrink:0;" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></a>
+          <a href="/app/" class="btn btn-cyan">📱 Abrir Super App v2.0</a>
+          <a href="#ecossistema" class="btn btn-outline">Explorar os <span class="dp-public-count">29</span> Projetos</a>
+          <a href="/sobre" class="btn btn-outline">Conheça a DP Corp</a>
+          <a href="/modulos/syncbridge/" class="btn btn-outline">🔄 SyncBridge SEO</a>
         </div>
       </div>
-
       <div class="hero-emblem-card">
-        <img src="/assets/logo-dpcorp-alpha.webp" alt="Emblema oficial DPCorp — Grupo DP" decoding="async" />
-        <div class="emblem-caption mono" data-i18n="hero.emblem">IDENTIDADE OFICIAL · GRUPO DP</div>
+        <img src="/assets/logo-dpcorp-alpha.webp" alt="Emblema oficial DP Corp" decoding="async" />
+        <div class="mono" style="font-size:0.74rem;color:#64748b;letter-spacing:0.14em;">IDENTIDADE OFICIAL · GRUPO DP</div>
       </div>
     </div>
 
     <div class="kpi-strip">
       <div class="kpi-grid">
         <div class="kpi">
-          <div class="kpi-val"><span class="dp-asset-count">31</span><span>+</span></div>
-          <div class="kpi-label" data-i18n="kpi.1">Ativos proprietários no ecossistema</div>
+          <div class="kpi-val"><span class="dp-asset-count">31</span><span> Ativos</span></div>
+          <div class="kpi-label"><span class="dp-asset-count">22</span> ativos · vitrines públicas + hubs internos Zero-Trust</div>
         </div>
         <div class="kpi">
           <div class="kpi-val">100<span>%</span></div>
-          <div class="kpi-label" data-i18n="kpi.2">Offline-First &amp; zero coleta invasiva</div>
+          <div class="kpi-label">Local-First &amp; zero exposição pública de CNPJ</div>
         </div>
         <div class="kpi">
-          <div class="kpi-val">6 <span>Consoles</span></div>
-          <div class="kpi-label" data-i18n="kpi.3">Operação local + Super App &amp; APK</div>
+          <div class="kpi-val">7 <span>Consoles</span></div>
+          <div class="kpi-label">Operação local + Super App &amp; SyncBridge</div>
         </div>
         <div class="kpi">
           <div class="kpi-val">5 <span>Frentes</span></div>
-          <div class="kpi-label" data-i18n="kpi.4">Segurança, Android, Operações, IA e Mídia</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Faixa Marquee Infinita do Ecossistema -->
-  <div class="dp-marquee-wrap" aria-label="Ativos do Ecossistema DPCorp">
-    <div class="dp-marquee-track">
-      <a href="/app/" class="dp-marquee-chip"><img src="/assets/logo-mark.webp" alt="Super App" decoding="async" />Super App v2.0</a>
-      <a href="/projetos/aegis-core" class="dp-marquee-chip"><img src="/assets/logos/aegis-core.webp" alt="AEGIS CORE" decoding="async" />AEGIS CORE</a>
-      <a href="/projetos/escalaflow" class="dp-marquee-chip"><img src="/assets/logos/escalaflow.webp" alt="EscalaFlow" decoding="async" />EscalaFlow 5x2</a>
-      <a href="/projetos/girosync" class="dp-marquee-chip"><img src="/assets/logos/girosync.webp" alt="GiroSync" decoding="async" />GiroSync Global</a>
-      <a href="/projetos/look-brewlab" class="dp-marquee-chip"><img src="/assets/logos/look-brewlab.webp" alt="BrewLab" decoding="async" />Look BrewLab 4.0</a>
-      <a href="/projetos/dp-cloudcomm" class="dp-marquee-chip"><img src="/assets/logos/dp-cloudcomm.webp" alt="CloudComm" decoding="async" />CloudComm ZTV</a>
-      <a href="/projetos/fiscal-margem" class="dp-marquee-chip"><img src="/assets/logos/fiscal-margem.webp" alt="Fiscal" decoding="async" />Fiscal &amp; Margem</a>
-      <a href="/projetos/dp-omnidesk-ia" class="dp-marquee-chip"><img src="/assets/logos/dp-omnidesk-ia.webp" alt="OmniDesk" decoding="async" />OmniDesk IA</a>
-      <a href="/projetos/levante-se" class="dp-marquee-chip"><img src="/assets/logos/levante-se.webp" alt="LEVANTE-SE" decoding="async" />LEVANTE-SE 3D</a>
-      <a href="/projetos/omniloja" class="dp-marquee-chip"><img src="/assets/logos/omniloja.webp" alt="OmniLoja" decoding="async" />OmniLoja</a>
-      <a href="/projetos/kinetic-pulse" class="dp-marquee-chip"><img src="/assets/logos/kinetic-pulse.webp" alt="KineticPulse" decoding="async" />KineticPulse</a>
-      <a href="/projetos/preco-certo-pro" class="dp-marquee-chip"><img src="/assets/logos/preco-certo-pro.webp" alt="Preço Certo" decoding="async" />Preço Certo Pro</a>
-      <a href="/projetos/dpcorp-command-center" class="dp-marquee-chip"><img src="/assets/logos/dpcorp-command-center.webp" alt="Command Center" decoding="async" />Command Center</a>
-      <a href="/projetos/rbctc" class="dp-marquee-chip"><img src="/assets/logos/rbctc.webp" alt="RBCTC" decoding="async" />RBCTC Ciência</a>
-      <!-- Duplicação para loop infinito suave -->
-      <a href="/app/" class="dp-marquee-chip" aria-hidden="true"><img src="/assets/logo-mark.webp" alt="" decoding="async" />Super App v2.0</a>
-      <a href="/projetos/aegis-core" class="dp-marquee-chip" aria-hidden="true"><img src="/assets/logos/aegis-core.webp" alt="" decoding="async" />AEGIS CORE</a>
-      <a href="/projetos/escalaflow" class="dp-marquee-chip" aria-hidden="true"><img src="/assets/logos/escalaflow.webp" alt="" decoding="async" />EscalaFlow 5x2</a>
-      <a href="/projetos/girosync" class="dp-marquee-chip" aria-hidden="true"><img src="/assets/logos/girosync.webp" alt="" decoding="async" />GiroSync Global</a>
-      <a href="/projetos/look-brewlab" class="dp-marquee-chip" aria-hidden="true"><img src="/assets/logos/look-brewlab.webp" alt="" decoding="async" />Look BrewLab 4.0</a>
-      <a href="/projetos/dp-cloudcomm" class="dp-marquee-chip" aria-hidden="true"><img src="/assets/logos/dp-cloudcomm.webp" alt="" decoding="async" />CloudComm ZTV</a>
-      <a href="/projetos/fiscal-margem" class="dp-marquee-chip" aria-hidden="true"><img src="/assets/logos/fiscal-margem.webp" alt="" decoding="async" />Fiscal &amp; Margem</a>
-      <a href="/projetos/dp-omnidesk-ia" class="dp-marquee-chip" aria-hidden="true"><img src="/assets/logos/dp-omnidesk-ia.webp" alt="" decoding="async" />OmniDesk IA</a>
-      <a href="/projetos/levante-se" class="dp-marquee-chip" aria-hidden="true"><img src="/assets/logos/levante-se.webp" alt="" decoding="async" />LEVANTE-SE 3D</a>
-      <a href="/projetos/omniloja" class="dp-marquee-chip" aria-hidden="true"><img src="/assets/logos/omniloja.webp" alt="" decoding="async" />OmniLoja</a>
-      <a href="/projetos/kinetic-pulse" class="dp-marquee-chip" aria-hidden="true"><img src="/assets/logos/kinetic-pulse.webp" alt="" decoding="async" />KineticPulse</a>
-      <a href="/projetos/preco-certo-pro" class="dp-marquee-chip" aria-hidden="true"><img src="/assets/logos/preco-certo-pro.webp" alt="" decoding="async" />Preço Certo Pro</a>
-      <a href="/projetos/dpcorp-command-center" class="dp-marquee-chip" aria-hidden="true"><img src="/assets/logos/dpcorp-command-center.webp" alt="" decoding="async" />Command Center</a>
-      <a href="/projetos/rbctc" class="dp-marquee-chip" aria-hidden="true"><img src="/assets/logos/rbctc.webp" alt="" decoding="async" />RBCTC Ciência</a>
-    </div>
-  </div>
-
-  <!-- Banner Showcase Animado (Carros-Chefe DPCorp) -->
-  <section class="dp-showcase" aria-label="Destaques em Rotação">
-    <div id="dpShowcaseBox" class="dp-showcase-box">
-      <div class="dp-showcase-slide active">
-        <div>
-          <span class="mono" style="font-size:0.72rem;color:#00F2FE;letter-spacing:0.08em;">// NOVIDADE · PWA &amp; APK v1.2.0</span>
-          <h2 style="font-size:1.55rem;margin:8px 0 10px;line-height:1.2;">Super App DPCorp v2.0 — Vertical, Horizontal &amp; Tela Dividida</h2>
-          <p style="color:#94a3b8;font-size:0.9rem;line-height:1.6;margin-bottom:18px;">Todos os 6 consoles operacionais, catálogo dos 31 ativos, gráficos SVG, PIN local SHA-256 e backup geral em um único aplicativo adaptativo.</p>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <a href="/app/" class="btn btn-cyan">📱 Abrir Super App Agora →</a>
-            <a href="/projetos/nosso-portal-app" class="btn btn-outline">Ver Detalhes &amp; Manual</a>
-          </div>
-        </div>
-        <div class="dp-showcase-media"><img src="/assets/nosso-portal-app.webp" alt="Super App DPCorp v2.0" decoding="async" /></div>
-      </div>
-
-      <div class="dp-showcase-slide">
-        <div>
-          <span class="mono" style="font-size:0.72rem;color:#00E676;letter-spacing:0.08em;">// SEGURANÇA MOBILE · BLINDAGEM</span>
-          <h2 style="font-size:1.55rem;margin:8px 0 10px;line-height:1.2;">AEGIS CORE — Defesa de Dispositivos &amp; Telemetria Local</h2>
-          <p style="color:#94a3b8;font-size:0.9rem;line-height:1.6;margin-bottom:18px;">Auditoria contínua de integridade, detecção de ameaças e proteção proativa sem coleta invasiva para dispositivos Android corporativos.</p>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <a href="/projetos/aegis-core" class="btn btn-cyan">Explorar AEGIS CORE →</a>
-            <a href="/projetos/aegis-core#manual" class="btn btn-outline">📘 Manual &amp; Telas</a>
-          </div>
-        </div>
-        <div class="dp-showcase-media"><img src="/assets/aegis-core.webp" alt="Interface AEGIS CORE" decoding="async" /></div>
-      </div>
-
-      <div class="dp-showcase-slide">
-        <div>
-          <span class="mono" style="font-size:0.72rem;color:#F59E0B;letter-spacing:0.08em;">// CERVEJARIA INDUSTRIAL · LOOK BEER</span>
-          <h2 style="font-size:1.55rem;margin:8px 0 10px;line-height:1.2;">Look BrewLab 4.0 — Brassagem, APPCC &amp; Hash SHA-256</h2>
-          <p style="color:#94a3b8;font-size:0.9rem;line-height:1.6;margin-bottom:18px;">Console operacional offline-first para gestão de lotes, cálculo OG/FG/ABV em tempo real, monitoramento APPCC e assinatura criptográfica por lote.</p>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <a href="/modulos/brewlab/" class="btn btn-cyan">🍺 Abrir Console BrewLab →</a>
-            <a href="/projetos/look-brewlab" class="btn btn-outline">Vitrine &amp; Manual</a>
-          </div>
-        </div>
-        <div class="dp-showcase-media"><img src="/assets/look-brewlab.webp" alt="Interface Look BrewLab 4.0" decoding="async" /></div>
-      </div>
-
-      <div class="dp-showcase-slide">
-        <div>
-          <span class="mono" style="font-size:0.72rem;color:#A855F7;letter-spacing:0.08em;">// DPGAMES · AÇÃO 3D MOBILE</span>
-          <h2 style="font-size:1.55rem;margin:8px 0 10px;line-height:1.2;">LEVANTE-SE (v3.3.0) — Arena Cyberpunk 3D Autoral</h2>
-          <p style="color:#94a3b8;font-size:0.9rem;line-height:1.6;margin-bottom:18px;">Título 3D mobile da divisão DPGames com combate fluido, habilidades especiais, progressão offline e otimização para smartphones Android.</p>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <a href="/projetos/levante-se" class="btn btn-cyan">Ver Projeto LEVANTE-SE →</a>
-            <a href="/projetos/levante-se#manual" class="btn btn-outline">📘 Guia de Controles</a>
-          </div>
-        </div>
-        <div class="dp-showcase-media"><img src="/assets/levante-se.webp" alt="Jogo 3D LEVANTE-SE" decoding="async" /></div>
-      </div>
-
-      <div class="dp-showcase-controls">
-        <div class="dp-showcase-dots" role="tablist" aria-label="Slides em destaque">
-          <button type="button" class="dp-showcase-dot active" aria-label="Slide 1"></button>
-          <button type="button" class="dp-showcase-dot" aria-label="Slide 2"></button>
-          <button type="button" class="dp-showcase-dot" aria-label="Slide 3"></button>
-          <button type="button" class="dp-showcase-dot" aria-label="Slide 4"></button>
-        </div>
-        <div style="display:flex;gap:8px;">
-          <button type="button" class="dp-lb-btn" data-sc-prev aria-label="Anterior">←</button>
-          <button type="button" class="dp-lb-btn" data-sc-next aria-label="Próximo">→</button>
+          <div class="kpi-label">Segurança, Android, Operações, IA e Mídia</div>
         </div>
       </div>
     </div>
   </section>
 
   <main>
-    <!-- Sobre a DPCorp -->
     <section id="sobre" class="section">
-      <span class="section-tag" data-i18n="home.about.tag">// Institucional</span>
-      <h2 class="section-title" data-i18n="home.about.title">Sobre a DPCorp — Grupo DP</h2>
+      <span class="section-tag">// Institucional &amp; Governança</span>
+      <h2 class="section-title">Sobre a DP Corp</h2>
       <p class="section-desc">
-        Holding independente de tecnologia, inovação e mídia dedicada a construir software útil, resiliente e livre de telemetria invasiva.
+        Holding independente de tecnologia, inovação e mídia dedicada a construir software resiliente, offline-first e livre de telemetria invasiva.
       </p>
-
       <div class="about-grid">
         <div class="about-card">
           <p>
-            A <strong>DPCorp (Grupo DP)</strong> é uma holding independente de engenharia de software, segurança mobile, operações comerciais, inteligência artificial, ciência aberta e produção audiovisual. Projetamos e operamos <span class="dp-asset-count">25</span> ativos próprios sob uma premissa inegociável: <strong>tecnologia de alto desempenho com privacidade absoluta e código proprietário fechado</strong>.
+            A <strong>DP Corp</strong> projeta e opera <strong>22 ativos proprietários</strong> sob arquitetura <strong>Local-First e Zero-Trust</strong>, mantendo <code class="mono">https://dpcorp.github.io/</code> como endereço canônico oficial e proibindo qualquer exposição pública de CNPJs ou credenciais.
           </p>
           <p>
-            Enquanto o mercado tradicional fragmenta ferramentas e monetiza dados pessoais, o ecossistema DPCorp entrega aplicativos nativos, pipelines em nuvem e plataformas editoriais onde cada marca preserva sua identidade visual e autonomia, sustentadas por uma espinha dorsal única de governança <strong>Zero-Trust</strong> e padrão <strong>Dark Mode Classe A</strong>.
+            Preservamos rigorosa separação institucional e editorial: a <strong>RBCTC — Revista Brasileira de Ciência e Tecnologia Cervejeira</strong> (<em>Diamond Open Access</em>, CC-BY 4.0) opera com autonomia científica total em relação à marca comercial <strong>Look Beer®</strong>.
           </p>
-          <p>
-            Do bloqueio DNS local sem servidores terceiros (<strong>AEGIS CORE &amp; AdSilence</strong>) à IA para criadores (<strong>DP Creator Hub &amp; DPStudioIA</strong>), passando pela infraestrutura científica <em>Diamond Open Access</em> da <strong>RBCTC</strong>, pela marca autoral <strong>Look Beer®</strong> e pelo estúdio independente <strong>Core Studios</strong>, cada projeto existe para resolver um problema real.
-          </p>
-          <div style="margin-top:22px;"><a href="/sobre" class="btn btn-outline btn-sm">Ler história e estrutura completa →</a></div>
+          <div style="margin-top:18px;"><a href="/sobre" class="btn btn-outline btn-sm">Ler estrutura completa →</a></div>
         </div>
-
         <div class="pillars">
           <div class="pillar">
-            <h3><span class="dot"></span>Privacidade como Premissa</h3>
-            <p>Nossos aplicativos utilitários operam estritamente sobre APIs oficiais, sem coleta de fotos, contatos, SMS ou mensagens privadas.</p>
+            <h3><span style="width:8px;height:8px;border-radius:50%;background:#00f2fe;display:inline-block;"></span>Privacidade &amp; Zero CNPJ</h3>
+            <p>Zero exposição de documentos fiscais públicos, sem rastreamento invasivo e proteção local por hash SHA-256.</p>
           </div>
           <div class="pillar">
-            <h3><span class="dot" style="background:var(--indigo);"></span>Governança Zero-Trust</h3>
-            <p>Acesso administrativo protegido no servidor, cofre isolado de credenciais e protocolo Auth-Gate com janela controlada por heartbeat.</p>
+            <h3><span style="width:8px;height:8px;border-radius:50%;background:#6366f1;display:inline-block;"></span>Governança Zero-Trust</h3>
+            <p>Hub interno isolado, cofre em RAM e auditoria cruzada contínua via DPCorp SyncBridge.</p>
           </div>
           <div class="pillar">
-            <h3><span class="dot" style="background:var(--gold);"></span>Autonomia Criativa &amp; Editorial</h3>
-            <p>Separação clara entre infraestrutura técnica e independência editorial — como na RBCTC (Diamond Open Access) e nos estúdios Core Studios.</p>
+            <h3><span style="width:8px;height:8px;border-radius:50%;background:#f59e0b;display:inline-block;"></span>Separação RBCTC &amp; Look Beer®</h3>
+            <p>Independência editorial absoluta entre pesquisa científica aberta e operação comercial cervejeira.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Catálogo Completo dos <span class="dp-asset-count">25</span> Projetos -->
     <section id="ecossistema" class="section">
-      <span class="section-tag" data-i18n="home.eco.tag">// Portfólio Oficial · <span class="dp-asset-count">25</span> Ativos</span>
-      <h2 class="section-title" data-i18n="home.eco.title">Ecossistema Grupo DP</h2>
+      <span class="section-tag">// Portfólio Oficial · 22 Ativos</span>
+      <h2 class="section-title">Ecossistema DP Corp</h2>
       <p class="section-desc">
-        Conheça cada solução do nosso portfólio. Filtre por área ou clique em qualquer projeto para abrir sua página dedicada completa com telas reais e manual de uso.
+        Explore os 29 projetos públicos padronizados com emblemas dedicados, especificações técnicas e guias rápidos de uso.
       </p>
 
-      <div class="search-wrap"><input type="search" id="projectSearch" class="search-input" data-i18n-placeholder="home.search.ph" aria-label="Buscar projetos" placeholder="Buscar por nome, área ou tecnologia (ex.: GiroSync, Inventário, EscalaFlow, 5x2, Android, DNS, IA, RBCTC)..." /></div>
+      <div class="search-wrap">
+        <input type="search" id="projectSearch" class="search-input" aria-label="Buscar projetos" placeholder="Buscar por nome, categoria ou pacote (ex.: GiroSync, EscalaFlow, RBCTC, KineticPulse)..." />
+      </div>
       <div class="filter-bar" role="tablist" aria-label="Filtrar projetos por categoria">
-        <button class="filter-btn active" data-cat="all" role="tab" aria-selected="true" data-i18n="filter.all">Todos (<span class="dp-public-count">29</span>)</button>
-        <button class="filter-btn" data-cat="operacoes" role="tab" aria-selected="false" data-i18n="filter.ops">Operações &amp; Fiscal (6)</button>
-        <button class="filter-btn" data-cat="seguranca" role="tab" aria-selected="false" data-i18n="filter.sec">Segurança &amp; Rede (6)</button>
-        <button class="filter-btn" data-cat="android" role="tab" aria-selected="false" data-i18n="filter.and">Android &amp; Casa Conectada (7)</button>
-        <button class="filter-btn" data-cat="ia" role="tab" aria-selected="false" data-i18n="filter.ia">IA &amp; Criadores (4)</button>
-        <button class="filter-btn" data-cat="midia" role="tab" aria-selected="false" data-i18n="filter.mid">Mídia, Ciência &amp; Marcas (6)</button>
+        <button class="filter-btn active" data-cat="all">Todos (<span class="dp-public-count">29</span>)</button>
+        <button class="filter-btn" data-cat="operacoes">Operações &amp; Varejo (6)</button>
+        <button class="filter-btn" data-cat="seguranca">Segurança &amp; Ecossistema (6)</button>
+        <button class="filter-btn" data-cat="android">Android &amp; Casa Conectada (7)</button>
+        <button class="filter-btn" data-cat="ia">IA &amp; Criadores (4)</button>
+        <button class="filter-btn" data-cat="midia">Mídia, Ciência &amp; Marcas (6)</button>
       </div>
 
       <div id="projectsGrid" class="projects-grid"></div>
       <div id="projectsToggleWrap" style="text-align:center;margin-top:24px;"></div>
     </section>
 
-    <!-- Operações & Gestão Comercial (Consoles Operacionais em Acesso Direto) -->
-    <section id="operacoes-comerciais" class="section">
-      <span class="section-tag">// Operações, Varejo &amp; Equipes · Acesso Direto</span>
-      <h2 class="section-title">Operações &amp; Gestão Comercial</h2>
-      <p class="section-desc">
-        Plataformas operacionais do Grupo DP voltadas à auditoria de estoques, escalas de lojas, custeio fiscal e atendimento inteligente, equipadas com manual ilustrado passo a passo e acesso direto aos consoles web.
-      </p>
-
-      <div class="ops-grid" style="display:grid;gap:22px;">
-        <div class="dpcorp-module-card">
-          <img src="/assets/logos/girosync.webp" alt="GiroSync Global" loading="lazy" decoding="async" />
-          <div>
-            <div class="dpcorp-module-meta">
-              <span class="dpcorp-module-pill">br.com.dpcorp.girosync</span>
-              <span class="dpcorp-module-pill sky">Offline-First · AR · SOC 1</span>
-              <span class="dpcorp-module-pill" id="girosyncGateStatus">● Acesso Direto</span>
-            </div>
-            <h3>GiroSync Global</h3>
-            <p>
-              Plataforma global de inventário geral e rotativo para supermercados, farmácias e varejo: Coletor Android Offline-First (ML Kit + Multi-Scan AR + Bluetooth HID), foto associada ao EAN-13, conversor DUN-14, OCR de Lote/Validade (PVPS/FEFO), Gemini Vision, Termômetro da Equipe com Pedido de Ajuda e Ata Digital SOC 1.
-            </p>
-            <div style="margin-top:14px;border-radius:14px;overflow:hidden;border:1px solid rgba(0,242,254,0.34);max-width:660px;">
-              <a href="/projetos/girosync" title="Ver telas reais, fotos dos produtos e Manual Completo do GiroSync Global" style="display:block;">
-                <img src="/assets/girosync.webp" alt="Tela real do GiroSync Global com Coletor AR e Catálogo Visual EAN" loading="lazy" style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover;object-position:top center;" decoding="async" />
-              </a>
-            </div>
-          </div>
-          <div class="dpcorp-module-cta">
-            <a href="/modulos/girosync/" class="dpcorp-module-btn" id="girosyncGateCta" style="text-decoration:none;">Abrir Console →</a>
-            <a href="/projetos/girosync#manual" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;">📘 Manual + Fotos dos Produtos</a>
-            <span class="mono" style="font-size:0.72rem;color:#00f2fe;">Android + Modo Local Web</span>
-          </div>
-        </div>
-
-        <div class="dpcorp-module-card">
-          <img src="/modulos/escalaflow/logo.jpg" alt="EscalaFlow 5x2" loading="lazy" decoding="async" />
-          <div>
-            <div class="dpcorp-module-meta">
-              <span class="dpcorp-module-pill">br.com.dpcorp.escalaflow</span>
-              <span class="dpcorp-module-pill sky">EC 141/2026 · 42h / 40h</span>
-              <span class="dpcorp-module-pill" id="escalaflowGateStatus">● Acesso Direto</span>
-            </div>
-            <h3>EscalaFlow 5x2</h3>
-            <p>
-              Gestão de escalas 5x2 automáticas e manuais, horários de pico da loja, revezamento inteligente de almoço, feriados e domingos (12h–20h), impressão oficial A4 paisagem, backup JSON local e comunicados manuais via WhatsApp.
-            </p>
-            <div style="margin-top:14px;border-radius:14px;overflow:hidden;border:1px solid rgba(45,212,191,0.32);max-width:660px;">
-              <a href="/projetos/escalaflow" title="Ver telas reais e Manual Completo do EscalaFlow 5x2" style="display:block;">
-                <img src="/assets/escalaflow.webp" alt="Tela real do sistema EscalaFlow 5x2 mostrando a Grade Semanal 5x2" loading="lazy" style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover;object-position:top center;" decoding="async" />
-              </a>
-            </div>
-          </div>
-          <div class="dpcorp-module-cta">
-            <a href="/modulos/escalaflow/" class="dpcorp-module-btn" id="escalaflowGateCta" style="text-decoration:none;">Abrir Console →</a>
-            <a href="/projetos/escalaflow#manual" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;">📘 Manual de Como Usar &amp; Telas</a>
-            <span class="mono" style="font-size:0.72rem;color:#5eead4;">Paleta Comercial #0D9488 · #0284C7</span>
-          </div>
-        </div>
-        <div class="dpcorp-module-card">
-          <img src="/assets/logos/fiscal-margem.webp" alt="DP Fiscal & Margem Express" loading="lazy" decoding="async" />
-          <div>
-            <div class="dpcorp-module-meta">
-              <span class="dpcorp-module-pill">br.com.dpcorp.fiscal</span>
-              <span class="dpcorp-module-pill sky">NF-e XML · Custeio Real · Margem Líquida</span>
-              <span class="dpcorp-module-pill">● Acesso Direto</span>
-            </div>
-            <h3>DP Fiscal &amp; Margem Express</h3>
-            <p>
-              Ingestão automatizada de documentos fiscais (NF-e/NFC-e XML), conciliação de insumos com o GiroSync, custos de batelada do Look BrewLab 4.0, rateio operacional do EscalaFlow 5x2 e cálculo semafórico de margem líquida por SKU.
-            </p>
-          </div>
-          <div class="dpcorp-module-cta">
-            <a href="/modulos/fiscal-margem/" class="dpcorp-module-btn" style="text-decoration:none;">Abrir Console →</a>
-            <a href="/projetos/fiscal-margem#manual" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;">📘 Manual &amp; Especificações</a>
-            <span class="mono" style="font-size:0.72rem;color:#00e676;">XML NF-e + Simulador Local</span>
-          </div>
-        </div>
-
-        <div class="dpcorp-module-card">
-          <img src="/assets/logos/dp-omnidesk-ia.webp" alt="DP OmniDesk IA" loading="lazy" decoding="async" />
-          <div>
-            <div class="dpcorp-module-meta">
-              <span class="dpcorp-module-pill">br.com.dpcorp.omnidesk</span>
-              <span class="dpcorp-module-pill sky">3 Filas Isoladas · Gemini 0 PII · VoIP #200</span>
-              <span class="dpcorp-module-pill">● Acesso Direto</span>
-            </div>
-            <h3>DP OmniDesk IA</h3>
-            <p>
-              Central unificada de atendimento, protocolos com SLA em tempo real e copiloto Gemini (Human-in-the-Loop) com sanitização prévia de PII e isolamento lógico absoluto entre as filas <code>look-beer</code>, <code>dpcorp-ops</code> e <code>rbctc</code>.
-            </p>
-          </div>
-          <div class="dpcorp-module-cta">
-            <a href="/modulos/omnidesk/" class="dpcorp-module-btn" style="text-decoration:none;">Abrir Console →</a>
-            <a href="/projetos/dp-omnidesk-ia#manual" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;">📘 Manual &amp; Arquitetura</a>
-            <span class="mono" style="font-size:0.72rem;color:#00f2fe;">Multi-Tenant Logical Isolation</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Engenharia & Governança -->
-        <!-- Mapa Interativo do Ecossistema (Fase 2) -->
-    <section id="mapa-ecossistema" class="section">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow mono">ARQUITETURA DE HOLDING</span>
-          <h2>Mapa Interativo do Ecossistema Grupo DP</h2>
-          <p class="section-sub">Clique em qualquer vertical para filtrar e navegar diretamente pelos ativos conectados ao núcleo DPCorp.</p>
-        </div>
-      </div>
-      <div id="dpEcoMap" class="eco-map-grid">
-        <div class="eco-hub">
-          <div>
-            <span class="mono" style="font-size:0.74rem;color:var(--cyan);">NÚCLEO CENTRAL · ORQUESTRAÇÃO</span>
-            <h3 style="margin-top:4px;">DPCorp Command Center</h3>
-            <p style="font-size:0.86rem;color:var(--text-secondary);">Governança, telemetria, segurança Zero-Trust e automação compartilhada entre todas as verticais.</p>
-          </div>
-          <a href="/projetos/dpcorp-command-center" class="btn btn-primary btn-sm">Explorar Command Center →</a>
-        </div>
-        <button type="button" class="eco-node" data-cat="operacoes">
-          <span class="eco-tag">01 · OPERAÇÕES &amp; COMERCIAL</span>
-          <h3>Gestão &amp; Escalas</h3>
-          <p>EscalaFlow 5x2, GiroSync Global, DP Shift &amp; Ops e DP Fiscal &amp; Margem Express integrando varejo, turnos e margem líquida.</p>
-        </button>
-        <button type="button" class="eco-node" data-cat="seguranca">
-          <span class="eco-tag">02 · SEGURANÇA &amp; REDE</span>
-          <h3>Defesa &amp; Zero-Trust</h3>
-          <p>Command Center, AEGIS CORE &amp; AdSilence, DPNetControl, DPSysDoctor e DP VoIP &amp; Cloud Comm (ZTV).</p>
-        </button>
-        <button type="button" class="eco-node" data-cat="android">
-          <span class="eco-tag">03 · ANDROID &amp; CASA CONECTADA</span>
-          <h3>Ecossistema Mobile &amp; TV</h3>
-          <p>DP Files, DPRadar, AuraCast TV, DPMultiTela e DPSmartHome com foco em performance nativa.</p>
-        </button>
-        <button type="button" class="eco-node" data-cat="ia">
-          <span class="eco-tag">04 · IA &amp; CRIADORES</span>
-          <h3>Inteligência &amp; Automação</h3>
-          <p>DP Creator Hub, DPStudioIA, TokLiveAssistantApp e DP OmniDesk IA acelerando criação e atendimento.</p>
-        </button>
-        <button type="button" class="eco-node" data-cat="midia">
-          <span class="eco-tag">05 · MÍDIA, CIÊNCIA &amp; MARCAS</span>
-          <h3>Conteúdo &amp; Propriedades</h3>
-          <p>RBCTC, Look Beer®, Look BrewLab 4.0, Core Studios e Core Studio Flow unindo ciência, cerveja e audiovisual.</p>
-        </button>
-      </div>
-    </section>
-
-    <section id="arquitetura" class="section">
-      <span class="section-tag" data-i18n="home.eng.tag">// Diretrizes Técnicas</span>
-      <h2 class="section-title" data-i18n="home.eng.title">Padrão de Engenharia DPCorp</h2>
-      <p class="section-desc">
-        Os pilares técnicos que sustentam a estabilidade, a segurança e a evolução contínua de todo o ecossistema.
-      </p>
-
-      <div class="eng-grid">
-        <div class="eng-card">
-          <span class="eng-badge">PRIVACY BY DESIGN</span>
-          <h3>Isolamento &amp; Zero Coleta</h3>
-          <p>Código fechado sobre APIs oficiais do Android com proteção de memória e garantia absoluta de zero coleta de fotos, mensagens ou arquivos sensíveis.</p>
-        </div>
-        <div class="eng-card">
-          <span class="eng-badge">ZERO-TRUST</span>
-          <h3>Validação no Servidor</h3>
-          <p>Regras aplicadas no backend (Firestore &amp; Auth-Gate), com revogação imediata de sessões e exclusão de contas não autorizadas.</p>
-        </div>
-        <div class="eng-card">
-          <span class="eng-badge">CLOUD-NATIVE</span>
-          <h3>Edge CDN &amp; Cloud Run</h3>
-          <p>Criptografia de ponta a ponta (TLS 1.3 / HSTS Preload), APIs blindadas com Secret Manager e distribuição global via Edge CDN.</p>
-        </div>
-        <div class="eng-card">
-          <span class="eng-badge">AUTOMAÇÃO</span>
-          <h3>Daily Pulse &amp; CI Blindado</h3>
-          <p>Pipelines reproduzíveis, assinatura criptográfica centralizada e relatórios preditivos de saúde operacional do ecossistema.</p>
-        </div>
-      </div>
-      <div style="margin-top:22px;"><a href="/engenharia" class="btn btn-outline btn-sm">Ver arquitetura técnica e Auth-Gate →</a></div>
-    </section>
-
-    <!-- Hub Interno — Consoles e Atalhos Diretos -->
     <section id="portal-restrito" class="section">
-      <span class="section-tag" data-i18n="home.portal.tag">// Hub Interno · Acesso Direto</span>
-      <h2 class="section-title" data-i18n="home.portal.title">Nosso Portal — Hub Interno</h2>
+      <span class="section-tag">// Hub Interno · Consoles &amp; Governança</span>
+      <h2 class="section-title">Nosso Portal — Consoles Operacionais</h2>
       <p class="section-desc">
-        Central de consoles operacionais, painel administrativo e atalhos rápidos do ecossistema DPCorp em modo aberto de desenvolvimento.
+        Acesso direto aos consoles locais, ao conector SyncBridge, ao painel Sentinel Admin e ao cofre interno Zero-Trust.
       </p>
+      <div class="internal-grid">
+        <a href="/app/" class="internal-link"><strong>⚡ Super App DP Corp v2.0 →</strong><span>Central unificada adaptativa com os consoles, 22 ativos e backup geral.</span></a>
+        <a href="/modulos/syncbridge/" class="internal-link"><strong>🔄 DPCorp SyncBridge →</strong><span>Conector Drive ↔ GitHub Pages ↔ Search Console e auditoria de rotas.</span></a>
+        <a href="/modulos/girosync/" class="internal-link"><strong>📦 GiroSync Global →</strong><span>Inventário rotativo/geral, coletor AR, DUN-14 e controle FEFO.</span></a>
+        <a href="/modulos/escalaflow/" class="internal-link"><strong>📅 EscalaFlow 5x2 →</strong><span>Escalas comerciais 5x2, horários de pico, intervalos e impressão A4.</span></a>
+        <a href="/modulos/fiscal-margem/" class="internal-link"><strong>🧾 DP Fiscal &amp; Margem →</strong><span>Leitura de XML NF-e, custeio e margem líquida por SKU.</span></a>
+        <a href="/modulos/omnidesk/" class="internal-link"><strong>🎧 DP OmniDesk IA →</strong><span>Atendimento multi-fila isolado com sanitização LGPD.</span></a>
+        <a href="/modulos/cloudcomm/" class="internal-link"><strong>🎙️ DP VoIP &amp; Cloud Comm →</strong><span>Ramais criptografados DTLS-SRTP, SAS Curve25519 e PTT.</span></a>
+        <a href="/modulos/brewlab/" class="internal-link"><strong>🍺 Look BrewLab 4.0 →</strong><span>Brassagem industrial, balanço de massa, APPCC e hash SHA-256.</span></a>
+        <a href="/admin/" class="internal-link"><strong>🛡️ Sentinel Admin (#21) &amp; Cofre (#18) →</strong><span>Auditoria local, PIN SHA-256 e <a href="/hub/" style="color:#00f2fe;">Vault Hub</a>.</span></a>
+      </div>
+    </section>
 
-      <div class="portal-panel">
-        <!-- Estado Liberado (Modo Aberto — sem autenticação) -->
-        <div id="unlockedState" class="portal-unlocked" style="display:block;">
-          <div class="user-bar">
-            <div class="user-info">
-              <div>
-                <div id="userName" style="font-weight:600;font-size:0.98rem;">DPCorp · Acesso Direto</div>
-                <div id="userEmail" class="mono" style="font-size:0.78rem;color:var(--cyan);">Modo Aberto (sem autenticação)</div>
-              </div>
-            </div>
-            <a href="/admin/" class="btn btn-outline btn-sm">Painel Admin →</a>
+    <section class="dp-social" aria-label="Redes sociais">
+      <span class="section-tag">// Redes Sociais</span>
+      <h2>Siga as marcas</h2>
+      <p class="lead">Perfis oficiais em criação — separados por marca. Os links serão ativados aqui assim que cada perfil for criado.</p>
+      <div class="dp-social-grid">
+        <div class="dp-social-card">
+          <h3><img src="/assets/logo-dpcorp.webp" alt="Logotipo DPCorp" />DPCorp — Grupo DP</h3>
+          <p>Holding de tecnologia, segurança mobile, IA e mídia digital · Piracicaba/SP.</p>
+          <div class="dp-social-row">
+            <span class="dp-social-btn" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>Instagram <span class="soon">em breve</span></span>
+            <span class="dp-social-btn" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8V11H8v3h2.5v7h3z"/></svg>Facebook <span class="soon">em breve</span></span>
+            <span class="dp-social-btn" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M8.5 10.5c1.5-1.2 6.5-1.2 8 0M8.5 13.5c1.5 1.2 6.5 1.2 8 0"/></svg>Threads <span class="soon">em breve</span></span>
           </div>
-
-          <div style="margin-bottom:24px;display:grid;gap:14px;">
-            <h4 class="mono" style="font-size:0.8rem;color:#5eead4;letter-spacing:0.06em;margin-bottom:2px;">// MÓDULOS OPERACIONAIS (ACESSO DIRETO)</h4>
-            <a href="/modulos/girosync/" class="dpcorp-module-card" style="padding:18px 22px;">
-              <img src="/assets/logos/girosync.webp" alt="GiroSync Global" style="width:62px;height:62px;border-radius:15px;" decoding="async" />
-              <div>
-                <div class="dpcorp-module-meta" style="margin-bottom:4px;">
-                  <span class="dpcorp-module-pill">● CONSOLE LIBERADO</span>
-                  <span class="dpcorp-module-pill sky">br.com.dpcorp.girosync</span>
-                </div>
-                <h3 style="font-size:1.08rem;margin-bottom:3px;">GiroSync Global — Supervisor &amp; Coletor AR</h3>
-                <p style="font-size:0.85rem;">Abrir console diretamente em modo local (inventário geral, rotativo e catálogo EAN).</p>
-              </div>
-              <div class="dpcorp-module-cta">
-                <span class="dpcorp-module-btn" style="padding:9px 15px;font-size:0.82rem;">Abrir Console →</span>
-              </div>
-            </a>
-            <a href="/modulos/escalaflow/" class="dpcorp-module-card" style="padding:18px 22px;">
-              <img src="/modulos/escalaflow/logo.jpg" alt="EscalaFlow 5x2" style="width:62px;height:62px;border-radius:15px;" decoding="async" />
-              <div>
-                <div class="dpcorp-module-meta" style="margin-bottom:4px;">
-                  <span class="dpcorp-module-pill">● CONSOLE LIBERADO</span>
-                  <span class="dpcorp-module-pill sky">br.com.dpcorp.escalaflow</span>
-                </div>
-                <h3 style="font-size:1.08rem;margin-bottom:3px;">EscalaFlow 5x2 — Console Comercial</h3>
-                <p style="font-size:0.85rem;">Abrir console diretamente em modo local (escalas 5x2, picos de loja e impressão A4).</p>
-              </div>
-              <div class="dpcorp-module-cta">
-                <span class="dpcorp-module-btn" style="padding:9px 15px;font-size:0.82rem;">Abrir Console →</span>
-              </div>
-            </a>
-            <a href="/modulos/fiscal-margem/" class="dpcorp-module-card" style="padding:18px 22px;">
-              <img src="/assets/logos/fiscal-margem.webp" alt="DP Fiscal & Margem Express" style="width:62px;height:62px;border-radius:15px;" decoding="async" />
-              <div>
-                <div class="dpcorp-module-meta" style="margin-bottom:4px;">
-                  <span class="dpcorp-module-pill">● ATIVO #23 LIBERADO</span>
-                  <span class="dpcorp-module-pill sky">br.com.dpcorp.fiscal</span>
-                </div>
-                <h3 style="font-size:1.08rem;margin-bottom:3px;">DP Fiscal &amp; Margem Express — NF-e/XML &amp; Markup</h3>
-                <p style="font-size:0.85rem;">Importação de XML fiscal, conciliação GiroSync/BrewLab e matriz de margem líquida por SKU.</p>
-              </div>
-              <div class="dpcorp-module-cta"><span class="dpcorp-module-btn" style="padding:9px 15px;font-size:0.82rem;">Abrir Console →</span></div>
-            </a>
-            <a href="/modulos/omnidesk/" class="dpcorp-module-card" style="padding:18px 22px;">
-              <img src="/assets/logos/dp-omnidesk-ia.webp" alt="DP OmniDesk IA" style="width:62px;height:62px;border-radius:15px;" decoding="async" />
-              <div>
-                <div class="dpcorp-module-meta" style="margin-bottom:4px;">
-                  <span class="dpcorp-module-pill">● ATIVO #22 LIBERADO</span>
-                  <span class="dpcorp-module-pill sky">br.com.dpcorp.omnidesk</span>
-                </div>
-                <h3 style="font-size:1.08rem;margin-bottom:3px;">DP OmniDesk IA — Atendimento Multi-Fila &amp; Copiloto</h3>
-                <p style="font-size:0.85rem;">Filas isoladas (look-beer | dpcorp-ops | rbctc) com sanitização prévia de PII e integração Ramal 200.</p>
-              </div>
-              <div class="dpcorp-module-cta"><span class="dpcorp-module-btn" style="padding:9px 15px;font-size:0.82rem;">Abrir Console →</span></div>
-            </a>
-            <a href="/modulos/cloudcomm/" class="dpcorp-module-card" style="padding:18px 22px;">
-              <img src="/assets/logos/dp-cloudcomm.webp" alt="DP VoIP & Cloud Comm" style="width:62px;height:62px;border-radius:15px;" decoding="async" />
-              <div>
-                <div class="dpcorp-module-meta" style="margin-bottom:4px;">
-                  <span class="dpcorp-module-pill">● ATIVO #16 LIBERADO</span>
-                  <span class="dpcorp-module-pill sky">br.com.dpcorp.cloudcomm</span>
-                </div>
-                <h3 style="font-size:1.08rem;margin-bottom:3px;">DP VoIP &amp; Cloud Comm — Console ZTV &amp; PTT</h3>
-                <p style="font-size:0.85rem;">Ramais criptografados DTLS-SRTP (100/200/300/400), código SAS Curve25519 e Zero-Retention.</p>
-              </div>
-              <div class="dpcorp-module-cta"><span class="dpcorp-module-btn" style="padding:9px 15px;font-size:0.82rem;">Abrir Console →</span></div>
-            </a>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
-              <a href="/admin/" class="internal-link"><strong>🛡️ DPCorp Sentinel Admin (#21) →</strong><span>Console administrativo, frota monitorada e trilha local de auditoria.</span></a>
-              <a href="/hub/" class="internal-link"><strong>🔐 DPCorp Vault &amp; Internal Hub (#18) →</strong><span>Cofre AES-256-GCM local em RAM, telemetria e verificador SHA-256.</span></a>
-            </div>
-          </div>
-
-          <!-- Atalhos Rápidos do Portal -->
-          <div id="internalGrid" class="internal-grid" aria-live="polite">
-            <a href="/status" class="internal-link"><strong>📊 Status do Ecossistema →</strong><span>Painel de saúde, versões e disponibilidade dos 31 ativos.</span></a>
-            <a href="/solucoes" class="internal-link"><strong>⚡ Soluções &amp; Simuladores →</strong><span>Visão comercial integrada de varejo, fiscal, IA e operações.</span></a>
-            <a href="/engenharia" class="internal-link"><strong>⚙️ Engenharia &amp; Arquitetura →</strong><span>Especificações técnicas, padrões e diretrizes do Grupo DP.</span></a>
-            <a href="/contato" class="internal-link"><strong>✉️ Canal de Contato →</strong><span>Formulário institucional e registro local de mensagens.</span></a>
-          </div>
-
-          <div style="margin-top:32px;padding-top:24px;border-top:1px solid var(--border-subtle);">
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
-              <h4 class="mono" style="font-size:0.82rem;color:var(--cyan);letter-spacing:0.06em;">// CAIXA DE ENTRADA INSTITUCIONAL (/contato)</h4>
-              <span id="inboxCount" class="mono" style="font-size:0.75rem;color:var(--text-muted);"></span>
-            </div>
-            <div id="inboxList" style="display:grid;gap:12px;"></div>
+        </div>
+        <div class="dp-social-card">
+          <h3><img src="/assets/logos/rbctc.webp" alt="Logotipo RBCTC" />RBCTC</h3>
+          <p>Revista Brasileira de Ciência e Tecnologia Cervejeira · Diamond Open Access (CC-BY 4.0). Editorialmente independente da Look Beer®.</p>
+          <div class="dp-social-row">
+            <span class="dp-social-btn" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>Instagram <span class="soon">em breve</span></span>
+            <span class="dp-social-btn" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8V11H8v3h2.5v7h3z"/></svg>Facebook <span class="soon">em breve</span></span>
+            <span class="dp-social-btn" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M8.5 10.5c1.5-1.2 6.5-1.2 8 0M8.5 13.5c1.5 1.2 6.5 1.2 8 0"/></svg>Threads <span class="soon">em breve</span></span>
           </div>
         </div>
       </div>
     </section>
+
   </main>
 
-  <!-- Rodapé Institucional -->
   <footer>
     <div class="footer-inner">
       <div class="footer-brand">
-        <img src="/assets/logo-mark.webp" alt="Marca DPCorp" decoding="async" />
-        <div>
-          <strong style="color:var(--text-primary);">DPCorp</strong> · Grupo DP. Todos os direitos reservados.
-        </div>
+        <img src="/assets/logo-mark.webp" alt="Marca DP Corp" decoding="async" />
+        <div><strong style="color:#f3f5f8;">DP Corp</strong> · DP Corp. Todos os direitos reservados.</div>
       </div>
       <div class="footer-links">
         <a href="/sobre">Sobre</a>
-        <a href="#ecossistema">Projetos</a>
+        <a href="#ecossistema">Projetos (<span class="dp-asset-count">22</span>)</a>
         <a href="/engenharia">Engenharia</a>
         <a href="/status">Status</a>
         <a href="/contato">Contato</a>
         <a href="/privacidade">Privacidade</a>
         <a href="/termos">Termos de Uso</a>
-        <a href="https://github.com/Danilobeer" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
   </footer>
 
-  <!-- Catálogo Oficial dos 23 Projetos Públicos (+ 2 Ativos Vault-Only = 31 Ativos) -->
   <script>
-    const PROJECTS = [
-      {
-        id: "dpcorp-command-center",
-        name: "DPCorp Command Center",
-        cat: "seguranca",
-        catLabel: "Governança · Core",
-        statusBadge: "Em Produção",
-        accent: "#00f2fe",
-        img: "/assets/command-center.webp",
-        short: "Central nativa de governança, telemetria privada, controle de agentes e protocolo Auth-Gate em tempo real.",
-        summary: "O cérebro operacional da DPCorp. Unifica o acompanhamento de todos os projetos do ecossistema, controla janelas de execução autônoma via Auth-Gate com heartbeat e centraliza releases e auditoria.",
-        features: [
-          "Painel unificado de saúde operacional, progresso e latência dos serviços em nuvem",
-          "Protocolo DPCorp Auth-Gate com janela condicional (TTL + heartbeat) e revogação instantânea",
-          "Roteamento seguro de builds, manifestos e atualizações controladas (auto-update)",
-          "Trilha de auditoria e reversibilidade garantida para operações críticas"
-        ],
-        stack: ["Kotlin", "Android Nativo", "FastAPI", "Firestore", "Cloud Run"],
-        note: "Operação interna em regime proprietário fechado — eixo central de governança do Grupo DP."
-      },
-      {
-        id: "aegis-core",
-        name: "AEGIS CORE & AdSilence",
-        cat: "seguranca",
-        catLabel: "Segurança · Privacidade",
-        statusBadge: "Em Produção",
-        accent: "#7c4dff",
-        img: "/assets/aegis-core.webp",
-        short: "Suíte fechada de proteção e privacidade Android com filtragem DNS/VPN local, auditoria LAN e bloqueio de rastreadores.",
-        summary: "Dupla de proteção mobile projetada para blindar dispositivos Android contra rastreadores, anúncios invasivos e conexões suspeitas — tudo processado localmente no aparelho, sem enviar seu tráfego para servidores externos.",
-        features: [
-          "Filtragem DNS local via VpnService oficial do Android (NXDOMAIN / DNS-over-HTTPS)",
-          "Auditoria de rede LAN, detecção de trackers e bloqueio inteligente de domínios maliciosos",
-          "Bloqueio de aplicativos com autenticação biométrica nativa",
-          "Zero telemetria pessoal e compromisso social vinculado ao Projeto Olhar Atento"
-        ],
-        stack: ["Kotlin", "Android VpnService", "DoH / DNS Local", "Biometric API", "AOSP"],
-        note: "100% Privacy by Design: não lê fotos, contatos, SMS ou mensagens privadas."
-      },
-      {
-        id: "dpnetcontrol",
-        name: "DPNetControl",
-        cat: "seguranca",
-        catLabel: "Rede · Monitoramento",
-        statusBadge: "Em Produção",
-        accent: "#22c55e",
-        img: "/assets/dpnetcontrol.webp",
-        short: "Controle avançado de conectividade, inspeção de rede e diagnóstico em tempo real para dispositivos Android.",
-        summary: "Ferramenta corporativa para visibilidade e controle de tráfego e conectividade em redes Wi-Fi e móveis, oferecendo radar de dispositivos, métricas de estabilidade e regras de acesso por aplicativo.",
-        features: [
-          "Mapeamento e radar em tempo real de dispositivos conectados na rede local",
-          "Monitoramento contínuo de latência, DNS, rotas e qualidade de link",
-          "Políticas granulares de conectividade e alertas de comportamento anômalo",
-          "Interface técnica de alta leitura em Dark Mode"
-        ],
-        stack: ["Kotlin", "Jetpack Compose", "Android Network APIs", "Diagnóstico LAN"],
-        note: "Identidade visual oficial com escudo radar proprietário da DPCorp."
-      },
-      {
-        id: "dpsysdoctor",
-        name: "DPSysDoctor",
-        cat: "seguranca",
-        catLabel: "Diagnóstico · Hardware",
-        statusBadge: "Em Produção",
-        accent: "#eab308",
-        img: "/assets/dpsysdoctor.webp",
-        short: "Diagnóstico técnico de hardware, bateria, sensores, armazenamento e saúde do sistema Android.",
-        summary: "Utilitário de engenharia para inspecionar a saúde real do dispositivo Android — sem falsos alertas ou otimizadores enganosos — entregando leitura precisa de CPU, memória, temperatura, bateria e integridade.",
-        features: [
-          "Telemetria em tempo real de CPU, RAM, armazenamento e temperatura térmica",
-          "Análise de ciclos e saúde da bateria, voltagem e consumo por subsistema",
-          "Checklist completo de sensores, conectividade e integridade do sistema",
-          "Relatórios técnicos objetivos sem anúncios intrusivos"
-        ],
-        stack: ["Kotlin", "Android Hardware APIs", "BatteryManager", "Jetpack Compose"],
-        note: "Projetado sob diretriz limpa: métricas reais do hardware, zero bloatware."
-      },
-      {
-        id: "dp-files",
-        name: "DP Files",
-        cat: "android",
-        catLabel: "Produtividade · Arquivos",
-        statusBadge: "Em Produção",
-        accent: "#38bdf8",
-        img: "/assets/dp-files.webp",
-        short: "Gerenciador de arquivos seguro e rápido para Android com organização inteligente, cofre e transferência local.",
-        summary: "Gerenciador de arquivos corporativo com foco em velocidade, organização limpa e proteção de documentos sensíveis — substituindo exploradores cheios de anúncios por uma experiência rápida e confiável.",
-        features: [
-          "Navegação rápida por categorias, armazenamento interno e cartões externos",
-          "Camada de proteção para documentos sensíveis e pastas privadas",
-          "Compartilhamento ágil em rede local e inspeção de integridade de arquivos",
-          "Interface minimalista Dark Mode otimizada para uso com uma mão"
-        ],
-        stack: ["Kotlin", "Storage Access Framework", "Jetpack Compose", "Criptografia Local"],
-        note: "Logo oficial pasta-escudo do ecossistema Grupo DP."
-      },
-      {
-        id: "dpradar",
-        name: "DPRadar",
-        cat: "android",
-        catLabel: "Operações · Scanner POS",
-        statusBadge: "Em Produção",
-        accent: "#0ea5e9",
-        img: "/assets/dpradar.webp",
-        short: "Scanner POS comercial White-Label para Android com consulta instantânea, etiquetas e operação em 3 abas.",
-        summary: "Solução comercial Android com visor POS integrado, navegação Consultar/Etiquetas/Operação e temas Daylight-First Light e Dark Comfort.",
-        features: ["Scanner POS de alta velocidade", "3 abas: Consultar, Etiquetas e Operação", "Personalização White-Label", "Daylight-First Light + Dark Comfort"],
-        stack: ["Kotlin", "POS Scanner", "White-Label", "Android Nativo"],
-        note: "Operação comercial limpa, zero coleta de dados pessoais."
-      },
-      {
-        id: "escalaflow",
-        name: "EscalaFlow 5x2",
-        cat: "operacoes",
-        catLabel: "Operações · Gestão de Escalas",
-        statusBadge: "Em Produção · Auth-Gate",
-        accent: "#0d9488",
-        img: "/assets/escalaflow.webp",
-        short: "Gestão comercial amigável de escalas 5x2 (EC 141/2026 • 42h/40h), horários de pico, almoço escalonado, feriados 12h–20h, impressão A4 e comunicados via WhatsApp.",
-        summary: "Módulo comercial de gestão de escalas 5x2 com identidade clara própria (#0D9488 / #0284C7), manual passo a passo integrado, sincronização em nuvem Firestore Zero-Trust e acesso protegido pelo DPCorp Auth-Gate.",
-        features: ["Escala 5x2 automática/manual (EC 141/26 • 42h/40h)", "Picos, almoço, domingos e feriados (12h–20h)", "Impressão A4 Paisagem, CSV e Backup JSON/Firestore", "Comunicados e WhatsApp manual sem APIs"],
-        stack: ["PWA Comercial", "EC 141/2026", "Firestore Sync", "DPCorp Auth-Gate"],
-        note: "Identidade visual comercial própria (#F8FAFC + #0D9488 + #0284C7) com Modo Escuro opcional."
-      },
-      {
-        id: "girosync",
-        name: "GiroSync Global",
-        cat: "operacoes",
-        catLabel: "Operações · Inventário AR & SOC 1",
-        statusBadge: "Em Produção · Auth-Gate",
-        accent: "#00f2fe",
-        img: "/assets/girosync.webp",
-        short: "Plataforma global de inventário geral e rotativo offline-first com Coletor Android (ML Kit + Multi-Scan AR + DUN-14 + OCR FEFO), Gemini Vision, Termômetro de Equipe e trilha SOC 1.",
-        summary: "Plataforma corporativa em Android Nativo (Kotlin + Jetpack Compose) e Google Cloud (Cloud Run + Firestore + Sheets API v4) para supermercados, farmácias e varejo, protegida pelo DPCorp Auth-Gate.",
-        features: [
-          "Coletor Android Offline-First (Trava QR, Contagem Cega, Foto EAN e Multi-Scan AR)",
-          "Conversor automático de caixa DUN-14 + OCR de Lote/Validade (PVPS/FEFO) + Gemini Vision",
-          "Termômetro da Equipe em tempo real + botão Pedir Ajuda ao Supervisor",
-          "Integração Cloud Run ↔ ERP ↔ Google Sheets com Ata Digital SHA-256 SOC 1"
-        ],
-        stack: ["Kotlin / Compose", "ML Kit + AR", "Cloud Run + Sheets", "SOC 1 Auth-Gate"],
-        note: "Operação 100% resiliente em câmaras frias e depósitos sem Wi-Fi, com idempotência por UUID."
-      },
-      {
-        id: "auracast-tv",
-        name: "AuraCast TV",
-        cat: "android",
-        catLabel: "Streaming · Smart TV",
-        statusBadge: "Em Produção",
-        accent: "#a855f7",
-        img: "/assets/auracast-tv.webp",
-        short: "Experiência cinematográfica de streaming e mídia projetada especialmente para Android TV e Amazon Fire TV.",
-        summary: "Reprodutor e central de mídia para telas grandes, com navegação pensada para controle remoto (D-Pad), inicialização rápida e visual premium de sala de cinema.",
-        features: [
-          "Interface 10-foot UI otimizada para Android TV e Amazon Fire TV",
-          "Reprodução fluida de alto desempenho com decodificação por hardware",
-          "Navegação ergonômica por controle remoto com foco visual de alto contraste",
-          "Organização inteligente de catálogos, favoritos e retomada instantânea"
-        ],
-        stack: ["Kotlin", "Android TV / Leanback", "ExoPlayer / Media3", "Fire TV"],
-        note: "Paleta exclusiva Violeta & Âmbar (#A855F7 + #F59E0B) para conforto visual em ambientes escuros."
-      },
-      {
-        id: "dpmultitela",
-        name: "DPMultiTela",
-        cat: "android",
-        catLabel: "Produtividade · Display",
-        statusBadge: "Em Produção",
-        accent: "#ec4899",
-        img: "/assets/dpmultitela.webp",
-        short: "Expansão e espelhamento inteligente de múltiplas telas para produtividade móvel e estações de trabalho.",
-        summary: "Solução voltada a quem trabalha com vários dispositivos ao mesmo tempo — permitindo organizar fluxos multi-display, painéis auxiliares e espelhamento com baixa latência.",
-        features: [
-          "Sincronização de múltiplos displays e painéis secundários em rede local",
-          "Modos dedicados para produtividade, monitoramento e apresentações",
-          "Baixa latência com ajuste automático de resolução e taxa de quadros",
-          "Integração fluida com o ecossistema de apps Android da DPCorp"
-        ],
-        stack: ["Kotlin", "MediaProjection", "WebRTC / Streaming Local", "Compose"],
-        note: "Ideal para transformar tablets e smartphones extras em monitores auxiliares."
-      },
-      {
-        id: "dpsmarthome",
-        name: "DPSmartHome",
-        cat: "android",
-        catLabel: "IoT · Automação Residencial",
-        statusBadge: "Em Produção",
-        accent: "#14b8a6",
-        img: "/assets/dpsmarthome.webp",
-        short: "Central unificada para controle de dispositivos inteligentes, rotinas automatizadas e telemetria residencial.",
-        summary: "Hub móvel de automação residencial que reúne iluminação, tomadas, sensores e cenas personalizadas em um painel direto, rápido e focado em privacidade na rede local.",
-        features: [
-          "Controle centralizado de iluminação, sensores e dispositivos IoT",
-          "Criação de cenas e rotinas por horário, presença ou gatilhos personalizados",
-          "Prioridade de comunicação local para resposta instantânea",
-          "Painel limpo em Dark Mode pensado para uso diário em smartphone ou tablet de parede"
-        ],
-        stack: ["Kotlin", "IoT / LAN Discovery", "MQTT / REST", "Jetpack Compose"],
-        note: "Combina conforto residencial com a mesma disciplina de privacidade da linha AEGIS."
-      },
-      {
-        id: "dp-creator",
-        name: "DP Creator Hub",
-        cat: "ia",
-        catLabel: "SaaS · Criadores & IA",
-        statusBadge: "Em Produção",
-        accent: "#22d3ee",
-        img: "/assets/dp-creators.webp",
-        short: "Plataforma em nuvem para gestão de criadores digitais, IA Matchmaking com marcas e fluxos de monetização.",
-        summary: "Ecossistema SaaS desenvolvido para profissionalizar a operação de criadores digitais e agências: conecta criadores a marcas compatíveis via IA Matchmaking, organiza entregas e separa perfis Admin e Criador com segurança.",
-        features: [
-          "Motor de IA Matchmaking para conectar criadores e marcas por afinidade real",
-          "Segregação completa entre painel administrativo e área do criador",
-          "Gestão de campanhas, métricas, entregáveis e fluxos de monetização",
-          "Backend escalável em Google Cloud Run com Firestore"
-        ],
-        stack: ["FastAPI", "Python", "Google Cloud Run", "Firestore", "Gemini AI"],
-        note: "Identidade oficial DP Creators · Grupo DP."
-      },
-      {
-        id: "dpstudioia",
-        name: "DPStudioIA",
-        cat: "ia",
-        catLabel: "IA Generativa · Criação",
-        statusBadge: "Em Produção",
-        accent: "#f43f5e",
-        img: "/assets/dpstudioia.webp",
-        short: "Estúdio criativo potencializado por inteligência artificial para roteiros, áudio, imagem e aceleração de produção.",
-        summary: "Ambiente de criação assistida por IA voltado a produtores de conteúdo e equipes enxutas — acelera desde a concepção de roteiros e pautas até a geração e refinamento de ativos visuais e sonoros.",
-        features: [
-          "Fluxos inteligentes de roteirização, revisão e adaptação multiplataforma",
-          "Orquestração de modelos generativos com presets prontos para produção",
-          "Histórico organizado de projetos e ativos criativos",
-          "Integração direta com o ecossistema DP Creators e Core Studios"
-        ],
-        stack: ["Kotlin / Web", "Gemini API", "Python", "Cloud Storage"],
-        note: "Focado em produtividade real de estúdio, mantendo controle criativo humano."
-      },
-      {
-        id: "toklive",
-        name: "TokLiveAssistantApp",
-        cat: "ia",
-        catLabel: "Live Broadcast · Tempo Real",
-        statusBadge: "Em Produção",
-        accent: "#fb7185",
-        img: "/assets/toklive.webp",
-        short: "Assistente de transmissões ao vivo com leitura por voz (TTS Bluetooth), widget flutuante e engajamento em tempo real.",
-        summary: "Companheiro em tempo real para criadores que fazem lives: captura interações do público via WebSocket, lê mensagens prioritárias no fone Bluetooth e exibe alertas discretos sobre a tela sem atrapalhar a transmissão.",
-        features: [
-          "TTS (Text-to-Speech) prioritário com roteamento inteligente para fones Bluetooth",
-          "Widget flutuante leve em Jetpack Compose sobreposto à transmissão",
-          "Motor WebSocket em Python para captura de eventos com latência mínima",
-          "Isolamento seguro de chaves de IA e configurações por perfil de live"
-        ],
-        stack: ["Kotlin", "Jetpack Compose", "Python WebSocket", "Android TTS", "Gemini AI"],
-        note: "Projetado para máxima legibilidade em estúdio e operação sem precisar tocar na tela."
-      },
-      {
-        id: "rbctc",
-        name: "RBCTC — Revista Científica",
-        cat: "midia",
-        catLabel: "Ciência · Open Access",
-        statusBadge: "Diamond Open Access",
-        accent: "#2d7a4c",
-        img: "/assets/rbctc.webp",
-        short: "Infraestrutura digital do periódico científico Diamond Open Access — Revista Brasileira de Ciência e Tecnologia Cervejeira.",
-        summary: "Plataforma editorial e aplicativo de leitura desenvolvidos pela DPCorp para a RBCTC, garantindo acesso aberto gratuito para autores e leitores (modelo Diamond Open Access) com rigor científico e design moderno.",
-        features: [
-          "Publicação científica Diamond Open Access sob licença CC-BY 4.0",
-          "Portal web em React 19 + aplicativo Android nativo com leitura offline (Room)",
-          "Gestão estruturada de edições, artigos, metadados e busca acadêmica",
-          "Autonomia editorial total e separação institucional independente"
-        ],
-        stack: ["React 19", "Supabase", "Kotlin / Compose", "Room Offline", "CC-BY 4.0"],
-        note: "A DPCorp assina exclusivamente a infraestrutura técnica, preservando total independência editorial em relação à marca Look Beer®."
-      },
-      {
-        id: "look-beer",
-        name: "Look Beer®",
-        cat: "midia",
-        catLabel: "Marca · Cultura & Experiências",
-        statusBadge: "Marca Ativa",
-        accent: "#d4af37",
-        img: "/assets/look-beer.webp",
-        short: "\"Beba com os olhos\" — marca autoral com 5 estilos clássicos, Linha L.IVRE (sem álcool e sem glúten), Espaço L♾K, Curadoria em 16 Atos e Projeto Olhar Atento.",
-        summary: "Marca independente do Grupo DP sob o slogan \"Beba com os olhos\". Reúne 5 estilos autorais (First Look, Look Deeper, Golden Look, New Look e Secret Look), a Linha L.IVRE sem álcool e sem glúten (L.IVRE Brisa, L.IVRE Aurora e L.IVRE Sombra), o Espaço L♾K, o Clube com Curadoria em 16 Atos e o Projeto Olhar Atento.",
-        features: [
-          "5 estilos clássicos: First Look (Pilsen), Look Deeper (IPA), Golden Look (Witbier), New Look (NEIPA) e Secret Look (Stout)",
-          "Linha L.IVRE (sem álcool e sem glúten): L.IVRE Brisa, L.IVRE Aurora e L.IVRE Sombra",
-          "Espaço L♾K (Taproom & Galeria) e Clube de Assinaturas com Curadoria em 16 Atos",
-          "Projeto Olhar Atento (parcela da receita destinada a ações sociais) e total independência da RBCTC"
-        ],
-        stack: ["Look Beer®", "Linha L.IVRE", "Espaço L♾K", "16 Atos", "Projeto Olhar Atento"],
-        note: "Total independência institucional e editorial em relação à revista científica RBCTC."
-      },
-      {
-        id: "core-studios",
-        name: "Core Studios & Automação",
-        cat: "midia",
-        catLabel: "Estúdio · Mídia & Pipelines",
-        statusBadge: "Ativo",
-        accent: "#6366f1",
-        img: "/assets/core-studios.webp",
-        short: "Estúdio audiovisual independente, canais autorais (@dparquivooculto) e suíte de automação Drive Guardian & Daily Pulse.",
-        summary: "Braço audiovisual e de automação operacional do Grupo DP: produz conteúdo investigativo e propriedades digitais enquanto mantém os robôs de organização e relatórios preditivos que mantêm todo o ecossistema sincronizado.",
-        features: [
-          "Produção audiovisual, roteirização investigativa e propriedades como Arquivo Oculto",
-          "Drive Guardian: organização automática e quarentena inteligente de links críticos",
-          "Daily Pulse v2: consolidação diária de saúde operacional e priorização preditiva",
-          "Pipelines automatizados de build, backup e distribuição de mídia"
-        ],
-        stack: ["Produção Audiovisual", "Python", "Google Apps Script", "Cloud Automation"],
-        note: "Une narrativa audiovisual de estúdio com engenharia de automação nos bastidores."
-      }      ,
-      {
-        id: "dp-cloudcomm",
-        name: "DP VoIP & Cloud Comm",
-        cat: "seguranca",
-        catLabel: "Segurança · Voz Zero-Trust (ZTV)",
-        statusBadge: "Em Produção · ZTV",
-        accent: "#00f2fe",
-        img: "/assets/dp-cloudcomm.webp",
-        short: "Comunicação corporativa WebRTC soberana com criptografia DTLS-SRTP, conferência SAS Curve25519 anti-MITM, Walkie-Talkie PTT e política Zero-Retention.",
-        summary: "Barramento soberano de voz e PTT do Grupo DP com Coturn privado TLS 1.3, ramais isolados (100/200/300/400) e zero gravação de áudio em repouso.",
-        features: ["WebRTC DTLS-SRTP + SAS Curve25519", "Ramais Multi-Tenant & Walkie-Talkie PTT", "Coturn Privado TLS 1.3", "Zero-Retention & FLAG_SECURE"],
-        stack: ["Kotlin / WebRTC", "DTLS-SRTP + SAS", "Coturn TLS 1.3", "Zero-Retention"],
-        note: "16º Ativo DPCorp — Comunicação blindada sem retenção de mídia."
-      },
-      {
-        id: "look-brewlab",
-        name: "Look BrewLab 4.0",
-        cat: "midia",
-        catLabel: "Engenharia Cervejeira · IoT & IA",
-        statusBadge: "Em Produção · v1.1-LAB",
-        accent: "#ffd600",
-        img: "/assets/look-brewlab.webp",
-        short: "Plataforma Offline-First de engenharia cervejeira: balanço de massa, Digital Twin 60fps via Modbus/MQTT, contagem óptica de leveduras (NNAPI) e controle enzimático L.IVRE.",
-        summary: "17º Ativo tecnológico dedicado à precisão fabril da Look Beer®, com Stalled Fermentation AI, Smart CIP Verifier e assinatura criptográfica SHA-256 por lote.",
-        features: ["Balanço de Massa, Água & Linha L.IVRE", "Digital Twin 60fps & Stalled Fermentation AI", "Viabilidade de Levedura On-Device (NNAPI)", "Smart CIP & Rastreabilidade SHA-256"],
-        stack: ["Python Engine", "Kotlin + NNAPI", "Modbus / MQTT", "SHA-256 HACCP"],
-        note: "Segredos industriais protegidos por AES-256-GCM e separação total da RBCTC."
-      },
-      {
-        id: "dp-shift-ops",
-        name: "DP Shift & Ops",
-        cat: "operacoes",
-        catLabel: "Operações · Força de Trabalho 5x2",
-        statusBadge: "Em Produção · v1.0-OPS",
-        accent: "#00f2fe",
-        img: "/assets/dp-shift-ops.webp",
-        short: "Orquestração combinatória de turnos 5x2 com bloqueio automático de violação de interjornada (11h), radar de pausas ao vivo e modo Direito ao Desligamento.",
-        summary: "19º Ativo DPCorp projetado para zerar conflitos trabalhistas e descobertura de setores em lojas, CDs e Tap Houses operando 7 dias por semana.",
-        features: ["Motor 5x2 & Trava Interjornada >= 11h", "Intrajornada Escalonada sem Desfalque", "Radar de Cobertura em Tempo Real", "Filtro Silêncio de Folga & Hash SHA-256"],
-        stack: ["ShiftScheduler Python", "Kotlin / Compose", "Firestore Zero-Trust", "SHA-256 CLT"],
-        note: "Respeito integral ao descanso do colaborador com trilha imutável de ciência."
-      },
-      {
-        id: "core-studio-flow",
-        name: "Core Studio Flow",
-        cat: "midia",
-        catLabel: "Mídia · Esteira FFmpeg & SHA-256",
-        statusBadge: "Em Produção · v1.0-MEDIA",
-        accent: "#a855f7",
-        img: "/assets/core-studio-flow.webp",
-        short: "Esteira autônoma de produção audiovisual da Core Studios: roteirização IA, TTS neural, renderização distribuída FFmpeg/Colab GPU e prova de autoria SHA-256.",
-        summary: "20º Ativo do ecossistema, orquestrando desde roteiro e storyboard até masters 4K assinados para @dparquivooculto e campanhas dos 16 Atos da Look Beer®.",
-        features: ["Workspaces Isolados por Canal/Marca", "Estúdio Duplo de Roteiro & Word-SRT", "Fila FFmpeg GPU (16:9 & 9:16)", "Cofre de Masters com Hash SHA-256"],
-        stack: ["Python + FFmpeg GPU", "Google Colab", "TTS & Storyboard IA", "SHA-256 Ledger"],
-        note: "Marca independente Core Studios com credenciais isoladas no DPCorp Vault."
-      },
-      {
-        id: "dp-omnidesk-ia",
-        name: "DP OmniDesk IA",
-        cat: "ia",
-        catLabel: "IA · Atendimento Multi-Fila Isolado",
-        statusBadge: "Em Produção · Auth-Gate",
-        accent: "#22d3ee",
-        img: "/assets/dp-omnidesk-ia.webp",
-        short: "Central unificada de atendimento, SLA em tempo real e copiloto Gemini (Human-in-the-Loop) com sanitização prévia de PII e filas isoladas (look-beer | dpcorp-ops | rbctc).",
-        summary: "22º Ativo DPCorp unindo triagem generativa sem vazamento de PII, webhook automático do Ramal 200 (DP VoIP) e isolamento multi-tenant rigoroso no Firestore.",
-        features: ["3 Filas Multi-Tenant Isoladas", "Redator Regex 0 PII antes do Gemini", "Supervisão Obrigatória Human-in-the-Loop", "Integração SIP Ramal 200 & App FLAG_SECURE"],
-        stack: ["FastAPI Cloud Run", "Gemini Flash", "Multi-Tenant Firestore", "DP VoIP #200"],
-        note: "Independência absoluta entre o atendimento editorial da RBCTC e a operação Look Beer®."
-      },
-      {
-        id: "fiscal-margem",
-        name: "DP Fiscal & Margem Express",
-        cat: "operacoes",
-        catLabel: "Operações · Fiscal NF-e & Margem",
-        statusBadge: "Em Produção · Auth-Gate",
-        accent: "#00e676",
-        img: "/assets/fiscal-margem.webp",
-        short: "Ingestão automatizada de NF-e/XML, conciliação de insumos com GiroSync, custo de batelada BrewLab 4.0, rateio EscalaFlow 5x2 e margem líquida semafórica por SKU.",
-        summary: "23º Ativo DPCorp para inteligência de custeio e precificação real sob arquitetura Zero-Trust, com simulador de markup e trilha append-only em audit_logs.",
-        features: ["Parser Estruturado NF-e / XML (ICMS, IPI, PIS, COFINS)", "Cruzamento GiroSync + BrewLab + EscalaFlow", "Simulador Instantâneo de Preço & Markup", "Matriz Semafórica de Margem por SKU"],
-        stack: ["FastAPI + XML Parser", "Cloud Run", "Firestore Zero-Trust", "Audit Append-Only"],
-        note: "Zero PII/CNPJ público e separação institucional estrita em relação à RBCTC."
-      },
-      {
-        id: "kinetic-pulse",
-        logo: "/assets/logos/kinetic-pulse.webp",
-        name: "DPCorp KineticPulse",
-        cat: "android",
-        catLabel: "Android · Performance & Háptica",
-        statusBadge: "Em Produção",
-        accent: "#00f2fe",
-        img: "/assets/hero.webp",
-        short: "Aplicativo Android nativo de resposta tátil, métricas de interação e produtividade mobile da DPCorp.",
-        summary: "Desenvolvido em arquitetura Android nativa proprietária, o DPCorp KineticPulse entrega feedback háptico de precisão, monitoramento leve de interações e operação 100% offline-first no dispositivo.",
-        features: ["Execução nativa leve em Android sem telemetria invasiva", "Motor háptico de precisão e resposta instantânea", "Código-fonte proprietário versionado e build APK assinado (v1.0.0)", "Integração futura ao ecossistema DPCorp Command Center"],
-        stack: ["Kotlin", "Android Nativo", "Offline-First", "APK Assinado"],
-        note: "Ativo oficial do ecossistema DPCorp (Grupo DP) — v1.0.0."
-      },
-      {
-        id: "pulsetap",
-        logo: "/assets/logos/pulsetap.webp",
-        name: "PulseTap AOSP",
-        cat: "android",
-        catLabel: "Android · Utilitário AOSP",
-        statusBadge: "Em Produção",
-        accent: "#38bdf8",
-        img: "/assets/hero.webp",
-        short: "Utilitário Android ultraleve compilado em AOSP (29 KB) para automação de toques e gatilhos rápidos.",
-        summary: "O PulseTap AOSP demonstra o padrão de engenharia minimalista da DPCorp: binário enxuto compilado diretamente sobre APIs AOSP puras, sem dependências externas pesadas e com consumo mínimo de memória.",
-        features: ["APK ultraleve (~29 KB) compilado sobre AOSP puro", "Zero dependências de terceiros e zero coleta de dados", "Acionamento rápido com latência mínima em dispositivos Android", "Assinatura criptográfica oficial do Grupo DP"],
-        stack: ["AOSP", "Android SDK", "Zero Dependencies", "APK Assinado"],
-        note: "Ativo oficial do ecossistema DPCorp (Grupo DP) — v1.0.0-AOSP."
-      },
-      {
-        id: "levante-se",
-        logo: "/assets/logos/levante-se.webp",
-        name: "DPGames · LEVANTE-SE",
-        cat: "midia",
-        catLabel: "Games · 3D Android",
-        statusBadge: "Em Produção",
-        accent: "#a855f7",
-        img: "/assets/hero.webp",
-        short: "Jogo 3D mobile desenvolvido pela divisão DPGames com identidade própria, física fluida e experiência imersiva.",
-        summary: "LEVANTE-SE marca a frente de entretenimento interativo do Grupo DP (DPGames). Compilado em versão 3D v3.3.0 para Android, combina direção visual estilizada, jogabilidade responsiva e execução offline.",
-        features: ["Renderização 3D otimizada para smartphones Android (v3.3.0)", "Experiência offline sem anúncios intrusivos ou rastreadores", "Direção artística autoral da divisão DPGames / Core Studios", "Build release empacotado e arquivado com histórico de versões"],
-        stack: ["Android 3D", "DPGames Engine", "Offline Gaming", "APK v3.3.0"],
-        note: "Ativo oficial do ecossistema DPCorp (Grupo DP) — v3.3.0."
-      },
-      {
-        id: "omniloja",
-        logo: "/assets/logos/omniloja.webp",
-        name: "DPCorp OmniLoja & Store Mobile",
-        cat: "operacoes",
-        catLabel: "Varejo · Loja & Vitrine Mobile",
-        statusBadge: "Em Produção",
-        accent: "#10b981",
-        img: "/assets/hero.webp",
-        short: "Suíte mobile de operação comercial OmniLoja e vitrine interna DP Store Mobile para distribuição de soluções.",
-        summary: "Unifica a experiência de frente de loja mobile (OmniLoja v2.0.0) com a vitrine corporativa DP Store Mobile (v1.0.0), conectando operação de varejo, catálogo e distribuição controlada de aplicativos do Grupo DP.",
-        features: ["OmniLoja Mobile v2.0.0 voltada à agilidade operacional no varejo", "DP Store Mobile v1.0.0 para catálogo e distribuição interna de apps", "Arquitetura leve compatível com dispositivos de loja e coletores", "Integração estratégica com GiroSync Global e EscalaFlow 5x2"],
-        stack: ["Android", "Varejo Omnichannel", "Catálogo Mobile", "APK Assinado"],
-        note: "Ativo oficial do ecossistema DPCorp (Grupo DP) — v2.0.0."
-      },
-      {
-        id: "preco-certo-pro",
-        logo: "/assets/logos/preco-certo-pro.webp",
-        name: "Preço Certo Pro",
-        cat: "operacoes",
-        catLabel: "Varejo · Consultor de Preços",
-        statusBadge: "Em Produção",
-        accent: "#f59e0b",
-        img: "/assets/hero.webp",
-        short: "Consultor mobile de preços e auditoria de gôndola para varejo, supermercados e equipes comerciais.",
-        summary: "O Preço Certo Pro (v1.3.0) foi criado para conferir rapidamente preços na gôndola, apoiar pesquisas de mercado e eliminar divergências entre etiqueta e PDV — servindo de base direta para a suíte de varejo da DPCorp.",
-        features: ["Consulta ágil de preços e conferência de gôndola em loja", "Apoio a pesquisas de concorrência e auditoria de etiquetas", "Operação fluida em smartphones Android de equipe de campo", "Sinergia direta com DPRadar e DP Fiscal & Margem Express"],
-        stack: ["Android", "Auditoria de Preços", "Varejo", "APK v1.3.0"],
-        note: "Ativo oficial do ecossistema DPCorp (Grupo DP) — v1.3.0."
-      },
-      {
-        id: "nosso-portal-app",
-        logo: "/assets/logos/nosso-portal-app.webp",
-        name: "Nosso Portal Android",
-        cat: "seguranca",
-        catLabel: "Ecossistema · App Oficial",
-        statusBadge: "Em Produção",
-        accent: "#00f2fe",
-        img: "/assets/hero.webp",
-        short: "Aplicativo Android oficial do Portal DPCorp para acesso rápido às vitrines, consoles e status do Grupo DP.",
-        summary: "Leva toda a experiência do Portal DPCorp direto para a tela inicial do Android em um aplicativo dedicado (v1.1.0), reunindo vitrine de ativos, status operacional e acesso rápido aos consoles web.",
-        features: ["Acesso dedicado ao Portal DPCorp direto do smartphone Android", "Navegação fluida para os 31 ativos e consoles operacionais", "Build release v1.1.0 assinado com chave oficial do Grupo DP", "Sincronizado com o portal web em modo aberto"],
-        stack: ["Android", "WebView Otimizada", "Portal DPCorp", "APK v1.1.0"],
-        note: "Ativo oficial do ecossistema DPCorp (Grupo DP) — v1.1.0."
-      }
-    ];
-
     const grid = document.getElementById("projectsGrid");
     const searchInput = document.getElementById("projectSearch");
     const toggleWrap = document.getElementById("projectsToggleWrap");
+    let allAssets = [];
     let currentCat = "all";
-    let showAllProjects = false;
+    let showAll = false;
 
     function renderProjects() {
       grid.replaceChildren();
-      if (toggleWrap) toggleWrap.replaceChildren();
-      const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
-      const list = PROJECTS.filter((p) => {
-        if (currentCat !== "all" && p.cat !== currentCat) {
-          return false;
-        }
+      toggleWrap.replaceChildren();
+      const q = (searchInput.value || "").trim().toLowerCase();
+      const filtered = allAssets.filter(a => {
+        if (currentCat !== "all" && a.cat_key !== currentCat) return false;
         if (!q) return true;
-        const hay = `${p.name} ${p.catLabel} ${p.short} ${(p.stack || []).join(" ")}`.toLowerCase();
-        return hay.includes(q);
+        return `${a.name} ${a.category} ${a.package} ${a.summary || ""}`.toLowerCase().includes(q);
       });
-      if (!list.length) {
-        const empty = document.createElement("div");
-        empty.className = "empty-search";
-        empty.textContent = "Nenhum projeto encontrado para essa busca.";
-        grid.appendChild(empty);
+
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="mono" style="grid-column:1/-1;text-align:center;padding:32px;color:#64748b;">Nenhum projeto encontrado.</div>';
         return;
       }
-      const limit = (currentCat === "all" && !q && !showAllProjects) ? 6 : list.length;
-      const visible = list.slice(0, limit);
-      visible.forEach((p, idx) => {
+
+      const limit = (currentCat === "all" && !q && !showAll) ? 6 : filtered.length;
+      filtered.slice(0, limit).forEach(a => {
         const card = document.createElement("a");
         card.className = "project-card";
-        card.href = `/projetos/${p.id}`;
-        card.style.textDecoration = "none";
-        card.style.setProperty("--accent", p.accent);
-        card.style.animation = `dpFadeUp 0.28s ease ${Math.min(idx * 25, 220)}ms both`;
-        const embHtml = `<div class="thumb-emblem" style="border-color:${p.accent}66;"><img src="${p.logo || "/assets/logos/" + p.id + ".webp"}" alt="Logo oficial ${p.name}" loading="lazy" decoding="async" /></div>`;
-
+        card.href = a.route;
+        const cover = a.cover || a.logo;
         card.innerHTML = `
           <div class="project-thumb">
-            <img src="${p.img}" alt="Capa do projeto ${p.name}" loading="lazy" decoding="async" />
-            ${embHtml}
-            <span class="thumb-version" style="color:#34d399;border-color:rgba(16,185,129,0.35);">● ${p.statusBadge}</span>
+            <img src="${cover}" alt="${a.name}" loading="lazy" decoding="async" />
+            <div class="thumb-emblem"><img src="${a.logo}" alt="Logo ${a.name}" loading="lazy" decoding="async" /></div>
+            <span class="thumb-version">● ${a.version}</span>
           </div>
           <div class="project-body">
-            <div class="project-cat">${p.catLabel}</div>
-            <h3>${p.name}</h3>
-            <p>${p.short}</p>
+            <div class="project-cat">#${a.id} · ${a.category}</div>
+            <h3>${a.name}</h3>
+            <p>${a.summary || ""}</p>
             <div class="project-foot">
-              <span class="mono">${p.stack[0]} · ${p.stack[1] || ""}</span>
-              <span class="project-cta">Abrir página →</span>
+              <span class="mono">${a.package}</span>
+              <span style="color:#00f2fe;font-weight:600;">Abrir →</span>
             </div>
           </div>
         `;
         grid.appendChild(card);
       });
 
-      if (toggleWrap && currentCat === "all" && !q && list.length > 6) {
+      if (currentCat === "all" && !q && filtered.length > 6) {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "btn btn-outline";
-        btn.style.cssText = "padding:12px 24px;font-size:0.9rem;border-radius:12px;cursor:pointer;";
-        btn.textContent = showAllProjects
-          ? "↑ Recolher para 6 destaques"
-          : `+ Ver todos os ${list.length} projetos (mais ${list.length - 6})`;
-        btn.addEventListener("click", () => {
-          showAllProjects = !showAllProjects;
-          renderProjects();
-          if (!showAllProjects) {
-            const sec = document.getElementById("ecossistema");
-            if (sec) sec.scrollIntoView({ behavior: "smooth" });
-          }
-        });
+        btn.textContent = showAll ? "↑ Recolher para 6 destaques" : `+ Ver todos os ${filtered.length} projetos públicos`;
+        btn.addEventListener("click", () => { showAll = !showAll; renderProjects(); });
         toggleWrap.appendChild(btn);
       }
     }
 
-    document.querySelectorAll(".filter-btn").forEach((btn) => {
+    document.querySelectorAll(".filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach((b) => {
-          b.classList.remove("active");
-          b.setAttribute("aria-selected", "false");
-        });
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        btn.setAttribute("aria-selected", "true");
         currentCat = btn.dataset.cat;
         renderProjects();
       });
     });
+    searchInput.addEventListener("input", renderProjects);
 
-    if (searchInput) searchInput.addEventListener("input", renderProjects);
-    renderProjects();
-  </script>
-
-  <!-- Modo Aberto (sem Firebase Auth / APIs externas) -->
-  <script>
-    window.scrollToPortal = function () {
-      const el = document.getElementById("portal-restrito");
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-    };
-    (function loadLocalInbox() {
-      const box = document.getElementById("inboxList");
-      const cnt = document.getElementById("inboxCount");
-      if (!box) return;
-      let msgs = [];
-      try { msgs = JSON.parse(localStorage.getItem("dpcorp_contato_local") || "[]"); } catch (_) {}
-      if (cnt) cnt.textContent = `${msgs.length} mensagem(ns) locais`;
-      box.replaceChildren();
-      if (!msgs.length) {
-        const empty = document.createElement("div");
-        empty.className = "mono";
-        empty.style.cssText = "font-size:0.82rem;color:var(--text-muted);";
-        empty.textContent = "Nenhuma mensagem registrada localmente.";
-        box.appendChild(empty);
-        return;
-      }
-      msgs.forEach((m) => {
-        const row = document.createElement("div");
-        row.style.cssText = "padding:16px 18px;border-radius:12px;background:rgba(255,255,255,0.025);border:1px solid var(--border-subtle);";
-        const who = document.createElement("strong");
-        who.style.fontSize = "0.92rem";
-        who.textContent = `${m.nome} (${m.email}) — ${m.assunto}`;
-        const body = document.createElement("p");
-        body.style.cssText = "font-size:0.86rem;color:var(--text-secondary);white-space:pre-wrap;margin-top:6px;";
-        body.textContent = m.mensagem || "";
-        row.append(who, body);
-        box.appendChild(row);
-      });
+    (async () => {
+      try {
+        const res = await fetch("/data/assets-public.json", { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          allAssets = Array.isArray(data.assets) ? data.assets : [];
+          renderProjects();
+        }
+      } catch (_) {}
     })();
   </script>
   <script src="/assets/js/nav.js?v=10" defer></script>

@@ -1,3 +1,4 @@
+window.DPCORP_TOTAL_ASSETS = 22;
 const CACHE_NAME = 'escalaflow-commercial-v1.3';
 const PRECACHE_URLS = [
   '/modulos/escalaflow/',
@@ -26,11 +27,10 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  // Nunca intercepta autenticação Firebase / Firestore Zero-Trust
+  // Nunca intercepta autenticação Autenticação Externa
   if (
     url.hostname.includes('googleapis.com') ||
     url.hostname.includes('gstatic.com') ||
-    url.hostname.includes('firebaseapp.com') ||
     url.hostname.includes('google.com')
   ) {
     return;

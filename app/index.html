@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Super App DPCorp v2.0 — Ecossistema Unificado (Mobile &amp; Desktop)</title>
-  <meta name="description" content="Aplicativo unificado DPCorp v2.0: 31 ativos, 6 consoles operacionais offline-first com tela dividida, gráficos interativos, backup geral e configurações adaptativas." />
+  <meta name="description" content="Aplicativo unificado DPCorp v2.0: 22 ativos, consoles operacionais offline-first com tela dividida, gráficos interativos, backup geral e configurações adaptativas." />
   <meta name="theme-color" content="#03060D" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -594,7 +594,7 @@
         <div class="sb-section-title">Principal</div>
         <button type="button" class="sb-item active" data-view="home"><span class="sb-icon">🏠</span><span class="sb-label">Início &amp; Gráficos</span></button>
         <button type="button" class="sb-item" data-view="consoles"><span class="sb-icon">⚡</span><span class="sb-label">7 Consoles</span></button>
-        <button type="button" class="sb-item" data-view="assets"><span class="sb-icon">🧩</span><span class="sb-label">31 Ativos</span></button>
+        <button type="button" class="sb-item" data-view="assets"><span class="sb-icon">🧩</span><span class="sb-label">22 Ativos</span></button>
         <button type="button" class="sb-item" data-view="admin"><span class="sb-icon">🛡️</span><span class="sb-label">Admin &amp; Backup</span></button>
         <button type="button" class="sb-item" data-view="settings"><span class="sb-icon">⚙️</span><span class="sb-label">Configurações</span></button>
 
@@ -635,7 +635,7 @@
             <div>
               <div id="greetingMeta" class="mono" style="font-size:0.7rem;color:var(--accent);">DPCORP · ECOSSISTEMA OFFLINE-FIRST</div>
               <h1 id="greetingTitle" style="font-size:1.28rem;font-weight:800;margin-top:3px;">Central Unificada DPCorp</h1>
-              <p style="font-size:0.8rem;color:var(--muted);margin-top:3px;">31 ativos, 7 consoles com tela dividida e controles rápidos para mobile e desktop.</p>
+              <p style="font-size:0.8rem;color:var(--muted);margin-top:3px;">22 ativos, consoles com tela dividida e controles rápidos para mobile e desktop.</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn-primary" onclick="switchView('consoles')">⚡ Abrir Consoles</button>
@@ -657,7 +657,7 @@
           <div class="grid-2">
             <div class="card">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-                <h3 style="font-size:0.92rem;font-weight:800;">📊 Ecossistema por Categoria (31 Ativos)</h3>
+                <h3 style="font-size:0.92rem;font-weight:800;">📊 Ecossistema por Categoria (22 Ativos)</h3>
                 <button type="button" class="btn-outline" style="padding:4px 9px;font-size:0.7rem;" onclick="switchView('assets')">Ver todos</button>
               </div>
               <div id="catChartBox" style="font-size:0.78rem;color:var(--muted);">Carregando gráfico…</div>
@@ -720,7 +720,7 @@
         <!-- VIEW 3: CATÁLOGO 31 ATIVOS -->
         <section id="view-assets" class="section-wrap hidden animate-view">
           <div class="card" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
-            <input id="assetSearch" class="input" style="max-width:340px;" placeholder="Buscar entre os 31 ativos (nome, pacote, categoria)…" />
+            <input id="assetSearch" class="input" style="max-width:340px;" placeholder="Buscar entre os 22 ativos (nome, pacote, categoria)…" />
             <div id="assetCats" class="seg-group"></div>
           </div>
           <div class="grid-cards" id="assetsGrid"></div>
@@ -812,7 +812,7 @@
               <select id="selStartView" style="max-width:220px;">
                 <option value="home">Início &amp; Gráficos</option>
                 <option value="consoles">7 Consoles Operacionais</option>
-                <option value="assets">Catálogo 31 Ativos</option>
+                <option value="assets">Catálogo 22 Ativos</option>
                 <option value="admin">Admin &amp; Backup</option>
               </select>
             </div>
@@ -958,7 +958,7 @@
     const VIEW_TITLES = {
       home: 'Início · Super App DPCorp',
       consoles: 'Consoles Operacionais',
-      assets: 'Catálogo · 31 Ativos DPCorp',
+      assets: 'Catálogo · 22 Ativos DPCorp',
       admin: 'Admin & Backup Geral',
       settings: 'Configurações do Aplicativo'
     };

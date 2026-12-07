@@ -1,23 +1,32 @@
-/* Portal DPCorp — Service Worker Offline-First v4.0 */
-const CACHE_NAME = 'dpcorp-portal-v4';
+window.DPCORP_TOTAL_ASSETS = 22;
+/* Portal DPCorp — Service Worker Offline-First v5.0 */
+const CACHE_NAME = 'dpcorp-portal-v5';
 const CORE_SHELL = [
   '/',
   '/index.html',
   '/app/',
   '/app/index.html',
+  '/sobre.html',
   '/solucoes.html',
   '/status.html',
   '/contato.html',
   '/engenharia.html',
   '/privacidade.html',
+  '/termos.html',
   '/admin/index.html',
+  '/hub/index.html',
   '/hub/sentinel.html',
+  '/modulos/escalaflow/index.html',
+  '/modulos/escalaflow/logo.jpg',
+  '/modulos/girosync/index.html',
   '/modulos/fiscal-margem/index.html',
   '/modulos/omnidesk/index.html',
   '/modulos/cloudcomm/index.html',
   '/modulos/brewlab/index.html',
+  '/modulos/syncbridge/index.html',
   '/assets/css/main.css?v=2',
   '/assets/js/nav.js',
+  '/assets/js/i18n.js',
   '/assets/js/portal-ux.js',
   '/assets/js/portal-dynamic-loader.js',
   '/assets/js/local-pin-lock.js',

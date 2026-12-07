@@ -1,3 +1,4 @@
+window.DPCORP_TOTAL_ASSETS = 22;
 /**
  * DPCorp Portal — Motor Multi-Idioma (PT | EN | ES | JA | ZH)
  * Persiste preferência em localStorage ("dpcorp_lang") sem recarregar a página.
@@ -29,8 +30,8 @@
       "hero.pill": "Active Ecosystem · Zero-Trust · Privacy-First",
       "hero.h1a": "Software Engineering,",
       "hero.h1b": "Mobile Security, AI & Media",
-      "hero.lead": "DPCorp (Grupo DP) designs and operates a proprietary portfolio of Android applications, privacy suites, AI platforms, open science and independent studios under closed-source architecture and unified governance.",
-      "hero.cta1": "Explore All 23 Projects",
+      "hero.lead": "DP Corp designs and operates a proprietary portfolio of Android applications, privacy suites, AI platforms, open science and independent studios under closed-source architecture and unified governance.",
+      "hero.cta1": "Explore All 22 Projects",
       "hero.cta2": "About DPCorp",
       "hero.cta3": "Internal Hub",
       "hero.emblem": "OFFICIAL IDENTITY · GRUPO DP",
@@ -48,7 +49,7 @@
       "home.eco.title": "Grupo DP Ecosystem",
       "home.eco.desc": "Explore every solution in our portfolio. Search, filter by area, or open any project's dedicated showcase page.",
       "home.search.ph": "Search by name, area or technology (e.g. GiroSync, EscalaFlow, Android, DNS, AI, RBCTC)...",
-      "filter.all": "All (23)",
+      "filter.all": "All (22)",
       "filter.ops": "Operations & Fiscal (4)",
       "filter.sec": "Security & Network (5)",
       "filter.and": "Android & Smart Home (5)",
@@ -119,8 +120,8 @@
       "hero.pill": "Ecosistema Activo · Zero-Trust · Privacy-First",
       "hero.h1a": "Ingeniería de Software,",
       "hero.h1b": "Seguridad Móvil, IA y Medios",
-      "hero.lead": "DPCorp (Grupo DP) desarrolla y opera un portafolio propio de aplicaciones Android, suites de privacidad, plataformas de IA, ciencia abierta y estudios independientes bajo arquitectura cerrada y gobernanza unificada.",
-      "hero.cta1": "Explorar los 23 Proyectos",
+      "hero.lead": "DP Corp desarrolla y opera un portafolio propio de aplicaciones Android, suites de privacidad, plataformas de IA, ciencia abierta y estudios independientes bajo arquitectura cerrada y gobernanza unificada.",
+      "hero.cta1": "Explorar los 22 Proyectos",
       "hero.cta2": "Conoce DPCorp",
       "hero.cta3": "Hub Interno",
       "hero.emblem": "IDENTIDAD OFICIAL · GRUPO DP",
@@ -138,7 +139,7 @@
       "home.eco.title": "Ecosistema Grupo DP",
       "home.eco.desc": "Conoce cada solución de nuestro portafolio. Busca, filtra por área o abre la página dedicada de cada proyecto.",
       "home.search.ph": "Buscar por nombre, área o tecnología (ej.: GiroSync, EscalaFlow, Android, DNS, IA, RBCTC)...",
-      "filter.all": "Todos (23)",
+      "filter.all": "Todos (22)",
       "filter.ops": "Operaciones y Fiscal (4)",
       "filter.sec": "Seguridad y Red (5)",
       "filter.and": "Android y Hogar (5)",
@@ -209,8 +210,8 @@
       "hero.pill": "稼働中エコシステム · Zero-Trust · Privacy-First",
       "hero.h1a": "ソフトウェア工学、",
       "hero.h1b": "モバイルセキュリティ・AI・メディア",
-      "hero.lead": "DPCorp（Grupo DP）は、Androidアプリ、プライバシー保護スイート、業務システム、AIプラットフォーム、オープンサイエンス、独立スタジオを含む25以上の独自資産をクローズドソースと統一ガバナンスのもとで開発・運用しています。",
-      "hero.cta1": "全23プロジェクトを見る",
+      "hero.lead": "DPCorp（Grupo DP）は、Androidアプリ、プライバシー保護スイート、業務システム、AIプラットフォーム、オープンサイエンス、独立スタジオを含む22の独自資産をクローズドソースと統一ガバナンスのもとで開発・運用しています。",
+      "hero.cta1": "全22プロジェクトを見る",
       "hero.cta2": "DPCorpについて",
       "hero.cta3": "内部ハブ",
       "hero.emblem": "公式アイデンティティ · GRUPO DP",
@@ -228,7 +229,7 @@
       "home.eco.title": "Grupo DP エコシステム",
       "home.eco.desc": "ポートフォリオの各ソリューションを探索できます。検索・カテゴリ絞り込み、または各プロジェクト専用ページをご覧ください。",
       "home.search.ph": "プロジェクト名・分野・技術で検索（例：GiroSync, EscalaFlow, Android, DNS, AI）...",
-      "filter.all": "すべて (23)",
+      "filter.all": "すべて (22)",
       "filter.ops": "業務＆財務・在庫 (4)",
       "filter.sec": "セキュリティ＆ネットワーク (5)",
       "filter.and": "Android＆スマートホーム (5)",
@@ -299,8 +300,8 @@
       "hero.pill": "活跃生态 · 零信任 · 隐私优先",
       "hero.h1a": "软件工程、",
       "hero.h1b": "移动安全、人工智能与媒体",
-      "hero.lead": "DPCorp（Grupo DP）在闭源架构与统一治理下，自主研发并运营25+项数字资产，涵盖Android原生应用、隐私安全套件、商业运营平台、AI系统、开放科学期刊与独立视听工作室。",
-      "hero.cta1": "探索全部23个项目",
+      "hero.lead": "DPCorp（Grupo DP）在闭源架构与统一治理下，自主研发并运营22项数字资产，涵盖Android原生应用、隐私安全套件、商业运营平台、AI系统、开放科学期刊与独立视听工作室。",
+      "hero.cta1": "探索全部22个项目",
       "hero.cta2": "了解 DPCorp",
       "hero.cta3": "内部中心",
       "hero.emblem": "官方品牌标识 · GRUPO DP",
@@ -318,7 +319,7 @@
       "home.eco.title": "Grupo DP 生态系统",
       "home.eco.desc": "浏览全部核心解决方案。支持按名称、领域或技术快速搜索，点击进入各项目专属页面。",
       "home.search.ph": "按名称、领域或技术搜索（如 GiroSync, EscalaFlow, Android, DNS, AI）...",
-      "filter.all": "全部 (23)",
+      "filter.all": "全部 (22)",
       "filter.ops": "运营与财税 (4)",
       "filter.sec": "安全与网络 (5)",
       "filter.and": "Android 与智能家居 (5)",
@@ -388,8 +389,8 @@
       if (!ORIGINALS.has(el)) ORIGINALS.set(el, el.innerHTML);
       if (lang === "pt" || !map[key]) {
         el.innerHTML = ORIGINALS.get(el);
-        const tot = window.__DPCORP_TOTAL_ASSETS__ || 25;
-        const pub = window.__DPCORP_PUBLIC_ASSETS__ || 23;
+        const tot = window.__DPCORP_TOTAL_ASSETS__ || window.DPCORP_TOTAL_ASSETS || 22;
+        const pub = window.__DPCORP_PUBLIC_ASSETS__ || 22;
         el.querySelectorAll(".dp-asset-count").forEach(s => { s.textContent = String(tot); });
         el.querySelectorAll(".dp-public-count").forEach(s => { s.textContent = String(pub); });
       } else {
