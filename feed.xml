@@ -5,7 +5,23 @@
     <link>https://danilobeer.github.io/</link>
     <description>Lançamentos, engenharia de software Zero-Trust, IA, ciência aberta (RBCTC) e inovação do Grupo DP.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Mon, 07 Dec 2026 17:11:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 17:20:10 +0000</lastBuildDate>
+    <item>
+      <title>DPCapas v1.0.0 — design & capas offline do ecossistema DPCorp</title>
+      <link>https://danilobeer.github.io/projetos/dp-capas</link>
+      <guid>https://danilobeer.github.io/projetos/dp-capas#v100</guid>
+      <pubDate>Mon, 07 Dec 2026 17:20:10 +0000</pubDate>
+      <category>Android &amp; Mídia</category>
+      <description>DPCapas v1.0.0: Criador de capas e thumbnails offline: 12 estilos prontos, molduras de dispositivo, formatos por destino e exportação em lote. Manual interno em 10 passos, Configurações (tema claro/escuro, idioma pt/en/es, verificação de atualização) e galeria com prints reais. Nome próprio DPCapas verificado antes do lançamento — ver relatório em workspace/dpcorp/reports/relatorio_dpeditorfoto_dpcapas_2026-12-07.md. Sem Firebase, sem login e sem telemetria.</description>
+    </item>
+    <item>
+      <title>DPEditorFoto v1.0.0 — edição de fotos offline do ecossistema DPCorp</title>
+      <link>https://danilobeer.github.io/projetos/dp-editor-foto</link>
+      <guid>https://danilobeer.github.io/projetos/dp-editor-foto#v100</guid>
+      <pubDate>Mon, 07 Dec 2026 17:20:10 +0000</pubDate>
+      <category>Android &amp; Mídia</category>
+      <description>DPEditorFoto v1.0.0: Editor de fotos completo e offline: corte com proporções, girar e espelhar, desenho, formas, texto e 10 filtros — sem conta e sem Firebase. Manual interno em 10 passos, Configurações (tema claro/escuro, idioma pt/en/es, verificação de atualização) e galeria com prints reais. Nome próprio DPEditorFoto verificado antes do lançamento — ver relatório em workspace/dpcorp/reports/relatorio_dpeditorfoto_dpcapas_2026-12-07.md. Sem Firebase, sem login e sem telemetria.</description>
+    </item>
     <item>
       <title>Novidades e Atualizações — duas abas novas no portal</title>
       <link>https://danilobeer.github.io/novidades</link>
