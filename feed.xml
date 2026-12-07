@@ -5,7 +5,15 @@
     <link>https://danilobeer.github.io/</link>
     <description>Lançamentos, engenharia de software Zero-Trust, IA, ciência aberta (RBCTC) e inovação do Grupo DP.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Mon, 07 Dec 2026 16:05:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 16:30:00 +0000</lastBuildDate>
+    <item>
+      <title>DP Anselmo v1.0.0 — assistente pessoal do ecossistema DPCorp</title>
+      <link>https://danilobeer.github.io/projetos/dp-anselmo</link>
+      <guid>https://danilobeer.github.io/projetos/dp-anselmo#v100</guid>
+      <pubDate>Mon, 07 Dec 2026 16:30:00 +0000</pubDate>
+      <category>IA &amp; Assistentes</category>
+      <description>DP Anselmo v1.0.0 (pacote br.com.dpcorp.jarvis, mantido para o CommandCenter): conversa por voz e texto em português, busca web real com DuckDuckGo, notas, listas, lembretes, rascunhos e resumos salvos no aparelho, skills em JSON e hub de apps do ecossistema. Nome próprio DP Anselmo adotado após verificação de conflito: a marca JARVIS é registrada pela Marvel/Disney (EUA) para assistente pessoal por voz, e o Google Play já tem vários apps "Jarvis" — ver relatório em workspace/dpcorp/reports/relatorio_jarvis_2026-12-07.md. Sem LLM real, sem Firebase e sem login — e o contador público do portal passa de 31 para 32 ativos.</description>
+    </item>
     <item>
       <title>DPCorp Command Center v2.5.0 — redesign, Configurações e manual interno</title>
       <link>https://danilobeer.github.io/projetos/dpcorp-command-center</link>
@@ -203,6 +211,12 @@
     <link>https://danilobeer.github.io/projetos/kinetic-pulse</link>
     <guid>https://danilobeer.github.io/projetos/kinetic-pulse</guid>
     <description>Aplicativo Android nativo de resposta tátil e performance mobile da DPCorp.</description>
+  </item>
+  <item>
+    <title>DPFinanças (v1.0.0)</title>
+    <link>https://danilobeer.github.io/projetos/dp-financas</link>
+    <guid>https://danilobeer.github.io/projetos/dp-financas</guid>
+    <description>Controle financeiro pessoal offline: Safe-to-Spend semanal, patrimônio líquido, planejador de dívidas avalanche/bola de neve, contas fixas, metas e valores emprestados — em reais, sem conta e sem Firebase.</description>
   </item>
   <item>
     <title>PulseTap AOSP (v1.0.0-AOSP)</title>

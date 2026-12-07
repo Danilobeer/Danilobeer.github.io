@@ -2,13 +2,13 @@
 > Holding independente de engenharia de software proprietário, segurança mobile Zero-Trust, inteligência artificial, operações comerciais, ciência aberta e produção audiovisual.
 
 ## Páginas Institucionais
-- [Portal Principal](https://danilobeer.github.io/): Visão geral do ecossistema (31 ativos em produção, sendo 29 vitrines públicas e 2 hubs internos Zero-Trust).
+- [Portal Principal](https://danilobeer.github.io/): Visão geral do ecossistema (33 ativos em produção, sendo 31 vitrines públicas e 2 hubs internos Zero-Trust).
 - [Soluções & Simuladores B2B](https://danilobeer.github.io/solucoes): Simuladores operacionais de varejo, indústria e precificação.
 - [Sobre o Grupo DP & Fundador](https://danilobeer.github.io/sobre): História, governança Zero-Trust, formação acadêmica e liderança de Danilo.
 - [Padrão de Engenharia](https://danilobeer.github.io/engenharia): Arquitetura técnica, criptografia, protocolo Auth-Gate e isolamento de dados.
-- [Status Operacional](https://danilobeer.github.io/status): Disponibilidade e matriz de versões dos 31 ativos.
+- [Status Operacional](https://danilobeer.github.io/status): Disponibilidade e matriz de versões dos 33 ativos.
 
-## Portfólio Público de 31 ativos em Produção
+## Portfólio Público de 33 ativos em Produção
 - **#01 DPCorp Command Center** (Governança · Core · `v2.5.0 (Suite v6.0)`): `https://danilobeer.github.io/projetos/dpcorp-command-center`
 - **#02 AEGIS CORE & AdSilence** (Segurança · Privacidade Mobile · `AdSilence v1.4.0 · AEGIS v1.3.0`): `https://danilobeer.github.io/projetos/aegis-core`
 - **#03 DPNetControl** (Segurança & Rede · `v2.1.1 (build 21)`): `https://danilobeer.github.io/projetos/dpnetcontrol`
@@ -38,3 +38,5 @@
 - **#29 DPCorp OmniLoja & Store Mobile** (Varejo · Loja & Vitrine Mobile · `v2.0.0`): `https://danilobeer.github.io/projetos/omniloja`
 - **#30 Preço Certo Pro** (Varejo · Consultor de Preços · `v1.3.0`): `https://danilobeer.github.io/projetos/preco-certo-pro`
 - **#31 Nosso Portal Android** (Ecossistema · App Oficial · `v1.1.0`): `https://danilobeer.github.io/projetos/nosso-portal-app`
+- **#32 DP Anselmo** (IA · Assistente Pessoal · `v1.0.0`): `https://danilobeer.github.io/projetos/dp-anselmo`
+- **#33 DPFinanças** (Finanças · Pessoal & PME · `v1.0.0`): `https://danilobeer.github.io/projetos/dp-financas`

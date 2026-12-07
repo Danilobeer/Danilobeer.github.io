@@ -216,7 +216,7 @@ window.DPCORP_TOTAL_ASSETS = 31;
             <a href="/projetos/levante-se">DPGames · LEVANTE-SE (3D)</a>
           </div>
           <div class="dp-dd-group" style="grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px;">
-            <h5 style="color:#2dd4bf;">Operações, Varejo &amp; Fiscal (6 + Consoles)</h5>
+            <h5 style="color:#2dd4bf;">Operações, Varejo &amp; Fiscal (7 + Consoles)</h5>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;">
               <a href="/projetos/girosync">📘 <strong>GiroSync Global</strong> — Inventário AR &amp; SOC 1</a>
               <a href="/modulos/girosync/">▶ <strong>Console GiroSync</strong></a>
@@ -228,6 +228,7 @@ window.DPCORP_TOTAL_ASSETS = 31;
               <a href="/modulos/omnidesk/">▶ <strong>Console DP OmniDesk IA</strong></a>
               <a href="/projetos/omniloja">📘 <strong>DPCorp OmniLoja &amp; Store Mobile</strong></a>
               <a href="/projetos/preco-certo-pro">📘 <strong>Preço Certo Pro</strong> — Consultor de Preços</a>
+              <a href="/projetos/dp-financas">📘 <strong>DPFinanças</strong> — Controle Financeiro Pessoal</a>
             </div>
           </div>
         </div>
@@ -351,7 +352,7 @@ window.DPCORP_TOTAL_ASSETS = 31;
       </details>
 
       <details class="mob-acc">
-        <summary style="color:#5eead4;">Operações, Varejo &amp; Fiscal (6 + Consoles)</summary>
+        <summary style="color:#5eead4;">Operações, Varejo &amp; Fiscal (7 + Consoles)</summary>
         <div class="mob-sub">
           <a href="/projetos/girosync">📘 GiroSync Global (Manual &amp; Produtos)</a>
           <a href="/modulos/girosync/">▶ Console GiroSync</a>
@@ -362,6 +363,7 @@ window.DPCORP_TOTAL_ASSETS = 31;
           <a href="/projetos/dp-shift-ops">📘 DP Shift &amp; Ops (Motor CLT)</a>
           <a href="/projetos/omniloja">📘 DPCorp OmniLoja &amp; Store Mobile</a>
           <a href="/projetos/preco-certo-pro">📘 Preço Certo Pro</a>
+          <a href="/projetos/dp-financas">📘 DPFinanças</a>
         </div>
       </details>
 
