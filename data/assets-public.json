@@ -144,6 +144,21 @@
   },
   {
    "brand": "DPCorp",
+   "cat_key": "operacoes",
+   "category": "Varejo · Consultor de Preços",
+   "cover": "/assets/logos/preco-certo-pro.webp",
+   "id": "30",
+   "logo": "/assets/logos/preco-certo-pro.webp",
+   "name": "Preço Certo Pro",
+   "package": "br.com.dpcorp.precocerto",
+   "route": "/projetos/preco-certo-pro",
+   "slug": "preco-certo-pro",
+   "summary": "Consultor mobile de preços e conferência operacional para varejo e equipes comerciais.",
+   "version": "v1.3.0",
+   "visibility": "public"
+  },
+  {
+   "brand": "DPCorp",
    "cat_key": "android",
    "category": "Casa Conectada & IoT",
    "cover": "/assets/dpsmarthome.webp",
@@ -511,21 +526,6 @@
    "slug": "omniloja",
    "summary": "Suíte mobile de operação comercial OmniLoja e vitrine interna DP Store Mobile.",
    "version": "v2.0.0",
-   "visibility": "public"
-  },
-  {
-   "brand": "DPCorp",
-   "cat_key": "operacoes",
-   "category": "Varejo · Consultor de Preços",
-   "cover": "/assets/logos/preco-certo-pro.webp",
-   "id": "30",
-   "logo": "/assets/logos/preco-certo-pro.webp",
-   "name": "Preço Certo Pro",
-   "package": "br.com.dpcorp.precocerto",
-   "route": "/projetos/preco-certo-pro",
-   "slug": "preco-certo-pro",
-   "summary": "Consultor mobile de preços e conferência operacional para varejo e equipes comerciais.",
-   "version": "v1.3.0",
    "visibility": "public"
   },
   {

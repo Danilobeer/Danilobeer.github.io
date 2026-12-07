@@ -31,6 +31,15 @@
     .manual-step { background: #050a14; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 16px; }
     .manual-step strong { display: block; color: #00f2fe; font-size: 0.78rem; margin-bottom: 6px; font-family: 'JetBrains Mono', monospace; }
     .manual-step p { font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; margin: 0; }
+    /* Manual completo — passos numerados (padrão do portal: #03060D / #00F2FE) */
+    .manual-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .manual-steps .manual-step { background: linear-gradient(180deg, rgba(0,242,254,0.06) 0%, rgba(12,18,32,0.98) 100%); border: 1px solid rgba(0,242,254,0.22); border-radius: 16px; padding: 22px 24px; }
+    .manual-step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .manual-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 8px; background: rgba(0,242,254,0.14); border: 1px solid rgba(0,242,254,0.36); color: #00F2FE; flex-shrink: 0; }
+    .manual-steps .manual-step h3 { font-size: 1rem; color: #e2e8f0; margin: 0; }
+    .manual-steps .manual-step p { font-size: 0.9rem; color: #94a3b8; }
+    .manual-steps .manual-step ul { margin-top: 8px; padding-left: 18px; color: #94a3b8; font-size: 0.87rem; display: grid; gap: 4px; }
+    @media (max-width: 720px) { .manual-steps { grid-template-columns: 1fr; } }
   </style>
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Preço Certo Pro (v1.3.0) — DP Corp" />
@@ -66,7 +75,7 @@
       </div>
 
       <div class="proj-cover-box proj-cover">
-        <img src="/assets/preco-certo-pro.webp" alt="Interface oficial preco-certo-pro" decoding="async" />
+        <img src="/assets/preco-certo-pro.webp" alt="Arte conceitual Preço Certo Pro — visão da proposta" decoding="async" />
       </div>
     </section>
 
@@ -74,7 +83,7 @@
       <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// O QUE É &amp; POR QUE FOI CRIADO</span>
       <h2 style="margin-top:6px;">O que é o Preço Certo Pro</h2>
       <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;">O Preço Certo Pro (v1.3.0) foi criado para conferir rapidamente preços na gôndola, apoiar pesquisas de mercado e eliminar divergências entre etiqueta e PDV — servindo de base direta para a suíte de varejo da DPCorp.</p>
-      <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;margin-top:12px;">O Preço Certo Pro nasceu da rotina de gôndola: conferir preço, margem e concorrência no ato, antes de atualizar a etiqueta — e fechar o ciclo com o custeio líquido do DP Fiscal &amp; Margem Express.</p>
+      <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;margin-top:12px;">O Preço Certo Pro nasceu da rotina de gôndola: conferir preço e concorrência no ato, antes de atualizar a etiqueta — e fechar o ciclo com a apuração de margem do DP Fiscal &amp; Margem Express, o console integrado de custeio líquido.</p>
       <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:12px;">Ativo #30 de 31 do ecossistema DPCorp · Varejo · Consultor de Preços · <a href="/status" style="color:#00f2fe;">ver na matriz de status</a>.</p>
     </section>
 
@@ -91,7 +100,7 @@
 
       <section class="proj-card">
         <h2>Especificações Técnicas</h2>
-        <p style="font-size:0.88rem;color:#94a3b8;margin-bottom:10px;">Artefato oficial registrado no Google Drive do Grupo DP:</p>
+        <p style="font-size:0.88rem;color:#94a3b8;margin-bottom:10px;">Artefato oficial registrado no Google Drive do Grupo DP e verificado no inventário local do portal:</p>
         <div class="mono" style="padding:10px 12px;border-radius:10px;background:#050a14;border:1px solid rgba(0,242,254,0.2);color:#00f2fe;font-size:0.8rem;word-break:break-all;margin-bottom:16px;">PrecoCertoPro-v1.3.0-release.apk</div>
         <div class="mono" style="font-size:0.74rem;color:#94a3b8;text-transform:uppercase;">Stack &amp; Arquitetura</div>
         <div class="stack-row">
@@ -107,7 +116,9 @@
       <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// GALERIA &amp; TELAS EM FUNCIONAMENTO (CLIQUE PARA AMPLIAR)</span>
       <h2 style="margin-top:6px;">Telas &amp; Vitrine Visual</h2>
       <div class="galeria-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px;">
-        <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/preco-certo-pro.webp" alt="Scanner de Gôndola + Medidores de Margem e Comparativo de Preços" loading="lazy" decoding="async" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">Scanner de Gôndola + Medidores de Margem e Comparativo de Preços</figcaption></figure>
+        <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/preco-certo-pro/01.webp" alt="Preço Certo Pro — aba Consultar Preço (tela real do app)" loading="lazy" decoding="async" style="width:100%;aspect-ratio:9/16;object-fit:cover;object-position:top;display:block;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">Tela real — Consultar Preço: busca por EAN/SKU/nome, câmera laranja para bipar e prioridade Ri Happy (1P)</figcaption></figure>
+        <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/preco-certo-pro/02.webp" alt="Preço Certo Pro — aba Listas para Impressão (tela real do app)" loading="lazy" decoding="async" style="width:100%;aspect-ratio:9/16;object-fit:cover;object-position:top;display:block;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">Tela real — Listas p/ Impressão: listas de etiquetas por setor, inclusão por EAN e Modo Bipar</figcaption></figure>
+        <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/preco-certo-pro.webp" alt="Arte conceitual — visão da proposta (scanner de gôndola + painel de margem); as telas reais do app são as duas primeiras da galeria" loading="lazy" decoding="async" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">Arte conceitual — visão da proposta (scanner de gôndola + painel de margem); as telas reais do app são as duas primeiras da galeria</figcaption></figure>
         <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/logos/preco-certo-pro.webp" alt="Logotipo oficial Preço Certo Pro" loading="lazy" decoding="async" style="width:100%;aspect-ratio:16/9;object-fit:contain;padding:24px;display:block;background:#070d19;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">Identidade visual — logotipo oficial Preço Certo Pro</figcaption></figure>
         <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/fiscal-margem/04.webp" alt="Módulo DP Fiscal &amp; Margem — tela inicial (console usado na precificação)" loading="lazy" decoding="async" style="width:100%;display:block;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">Módulo DP Fiscal &amp; Margem — tela inicial (console usado na precificação do Preço Certo Pro)</figcaption></figure>
         <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/fiscal-margem/05.webp" alt="Módulo DP Fiscal &amp; Margem — continuação da tela inicial" loading="lazy" decoding="async" style="width:100%;display:block;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">Módulo DP Fiscal &amp; Margem — continuação da tela inicial</figcaption></figure>
@@ -116,11 +127,111 @@
     <section id="manual" class="proj-card" style="margin-top:20px;">
       <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// MANUAL DE USO OPERACIONAL</span>
       <h2 style="margin-top:6px;">Como Utilizar na Prática</h2>
-      <div class="manual-grid">
-        <div class="manual-step"><strong>01 · Leitura de Gôndola</strong><p>Aponte a câmera no modo Scanner para capturar o código de barras do SKU diretamente na prateleira.</p></div>
-        <div class="manual-step"><strong>02 · Auditoria de Margem</strong><p>Compare imediatamente o preço da loja com a média da concorrência e visualize o medidor de margem alvo.</p></div>
-        <div class="manual-step"><strong>03 · Tabela Comparativa</strong><p>Revise diferenças percentuais por SKU e identifique itens abaixo da meta antes de atualizar etiquetas.</p></div>
-        <div class="manual-step"><strong>04 · Integração Fiscal</strong><p>Use os dados apurados junto ao console DP Fiscal & Margem Express para precificação líquida precisa.</p></div>
+      <p style="color:#94a3b8;margin-bottom:20px;max-width:880px;">Manual completo do Preço Certo Pro em 10 passos: comparador Loja Física vs Digital com scanner nativo de código de barras, regra de cobertura Ri Happy (1P) e listas de impressão de etiquetas. Correção: a versão anterior deste manual descrevia um medidor de margem dentro do app; o app real compara os dois preços e a margem é apurada no console DP Fiscal &amp; Margem Express.</p>
+      <div class="manual-steps">
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 01</span>
+            <h3>Requisitos e instalação</h3>
+          </div>
+          <p>Android 8.0 ou superior (API 26+), com câmera traseira para o scanner. Instalação manual pelo canal controlado da DPCorp; o APK está em homologação interna, sem download público.</p>
+          <ul>
+            <li>Sem login obrigatório e sem backend em nuvem.</li>
+            <li>Na primeira abertura, autorize a câmera quando o Android pedir.</li>
+          </ul>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 02</span>
+            <h3>Conhecer as duas abas</h3>
+          </div>
+          <p>O app tem duas abas: <strong>Consultar Preço</strong> (comparar Loja Física vs Digital) e <strong>Listas p/ Impressão</strong> (listas de etiquetas). No topo, a pílula com a versão (v1.3.0) abre a tela de atualização e o indicador ao lado abre a configuração do servidor da loja.</p>
+          <ul>
+            <li>O contador laranja na aba de impressão mostra quantos itens aguardam etiqueta.</li>
+          </ul>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 03</span>
+            <h3>Consultar digitando</h3>
+          </div>
+          <p>Na aba Consultar Preço, digite o código EAN (8 a 14 dígitos), o SKU ou o nome do produto e toque em <strong>Buscar</strong>. A consulta é paralela: preço da Loja Física e preço digital da Ri Happy ao mesmo tempo.</p>
+          <ul>
+            <li>Os atalhos abaixo do campo (Hot Wheels, LEGO Classic, Barbie, Uno) fazem uma busca rápida de exemplo.</li>
+            <li>O histórico das últimas consultas fica salvo no aparelho.</li>
+          </ul>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 04</span>
+            <h3>Bipar com a câmera</h3>
+          </div>
+          <p>Toque no botão laranja da câmera para abrir o scanner nativo. Aponte para o código de barras da embalagem até o bip: o leitor decodifica EAN-13, UPC-A e EAN-8 100% offline, sem nenhum SDK externo.</p>
+          <ul>
+            <li>Use o botão de flash em gôndolas com pouca luz.</li>
+            <li>A vibração confirma a leitura; o código vai direto para a busca.</li>
+          </ul>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 05</span>
+            <h3>Ler de foto</h3>
+          </div>
+          <p>Se o código estiver danificado ou a câmera não alcançar, toque em <strong>Ler de Foto</strong> e envie uma imagem do código de barras. O app tenta decodificar o EAN a partir da foto.</p>
+          <ul>
+            <li>Prefira fotos nítidas, com o código inteiro e bem iluminado.</li>
+          </ul>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 06</span>
+            <h3>Entender o comparativo dual</h3>
+          </div>
+          <p>O resultado mostra o preço da Loja Física e o preço digital lado a lado, com nome do produto, marca, foto, preço, preço de lista, desconto e parcelamento sem juros, quando houver.</p>
+          <ul>
+            <li>O selo “Vendido e entregue por Ri Happy” marca a oferta oficial (1P).</li>
+            <li>Toque no produto para abrir a página dele no site.</li>
+          </ul>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 07</span>
+            <h3>Regra de cobertura de preço</h3>
+          </div>
+          <p>A cobertura de preço na loja física só vale para ofertas oficiais “Vendido e entregue por Ri Happy” (1P), com prioridade para as que têm estoque. Ofertas de parceiros de marketplace (3P) aparecem como referência, mas são marcadas como não elegíveis para cobertura.</p>
+          <ul>
+            <li>Sem oferta oficial ativa, o app mostra “Sem vendedor ativo” em vez de inventar um preço.</li>
+          </ul>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 08</span>
+            <h3>Ocultar ofertas de parceiros</h3>
+          </div>
+          <p>Marque <strong>Ocultar itens só de parceiros Marketplace</strong> para ver apenas ofertas oficiais da Ri Happy no resultado. Desmarque para comparar também com os parceiros antes de decidir.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 09</span>
+            <h3>Listas para impressão de etiquetas</h3>
+          </div>
+          <p>Na aba Listas p/ Impressão, crie listas por setor (ex.: Corredor A, Setor Bonecas) e inclua itens digitando o EAN da embalagem e o nome. Cada item tem quantidade de etiquetas.</p>
+          <ul>
+            <li><strong>Modo Bipar</strong> abre a lista em tela cheia para bipar item por item na gôndola.</li>
+            <li><strong>Copiar Lista</strong> copia tudo para a área de transferência; dá para renomear e excluir listas.</li>
+          </ul>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 10</span>
+            <h3>Configurar a loja física e atualizar</h3>
+          </div>
+          <p>Toque no indicador do servidor, no topo, para abrir a configuração da Loja Física: endereço do servidor interno da loja, ativar/desativar a consulta local e <strong>Testar Conexão</strong>. A consulta local só funciona dentro da rede interna da loja; fora dela, use a consulta digital.</p>
+          <ul>
+            <li>A pílula de versão abre a atualização: o app verifica o manifesto e baixa a nova versão quando disponível; autorize “instalar apps desconhecidos” se o Android pedir.</li>
+            <li>A margem por SKU não está neste app: apure no console DP Fiscal &amp; Margem Express.</li>
+          </ul>
+        </div>
       </div>
     </section>
     <section class="proj-card" style="margin-top:20px;">
@@ -132,18 +243,20 @@
         <div class="manual-step"><strong>DIFERENCIAL 03</strong><p>Operação fluida em smartphones Android de equipe de campo</p></div>
         <div class="manual-step"><strong>DIFERENCIAL 04</strong><p>Sinergia direta com DPRadar e DP Fiscal & Margem Express</p></div>
       </div>
-      <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:16px;">Limites honestos: o APK está em homologação interna e não tem download público; o app opera 100% offline-first e não envia dados a servidores externos.</p>
+      <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:16px;">Limites honestos: o APK está em homologação interna e não tem download público. O scanner de código de barras é 100% offline, mas a consulta de preços usa a rede interna da loja e o catálogo digital da Ri Happy — sem login e sem backend em nuvem. A cobertura de preço só vale para ofertas oficiais “Vendido e entregue por Ri Happy” (1P); ofertas de parceiros de marketplace não são elegíveis. O app não tem medidor de margem: a margem por SKU é apurada no console DP Fiscal &amp; Margem Express.</p>
     </section>
     <section class="proj-card" style="margin-top:20px;">
       <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// FICHA TÉCNICA</span>
       <h2 style="margin-top:6px;">Ficha técnica</h2>
       <table style="width:100%;border-collapse:collapse;font-size:0.9rem;color:#cbd5e1;">
         <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Versão</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">v1.3.0</span></td></tr>
-        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Pacote</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">br.com.dpcorp.precocerto</span></td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Pacote</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">br.com.grupoempresas.dp.consultorpreco</span></td></tr>
         <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Categoria</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);">Varejo · Consultor de Preços</td></tr>
         <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Status</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);">Em produção · <a href="/status" style="color:#00f2fe;">matriz de status</a></td></tr>
-<tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">APK oficial</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);">Sem artefato no inventário atual do portal</td></tr>
-        <tr><td style="padding:10px 14px;color:#94a3b8;">Download</td><td style="padding:10px 14px;">Em homologação interna — sem link público. O manual de uso está nesta página.</td></tr>
+<tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">APK oficial</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">PrecoCertoPro-v1.3.0-release.apk</span> — no inventário local (APKs_Finais_Sem_Auth), 62.397 bytes, verificado: assinatura v2+v3, zipalign OK, zero SDK de nuvem</td></tr>
+        <tr><td style="padding:10px 14px;color:#94a3b8;">Download</td><td style="padding:10px 14px;">Em homologação interna — sem link público. O manual de uso está nesta página.</td>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">VersionCode / SDK</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">13 · minSdk 26 · targetSdk 34</span></td></tr>
+        <tr><td style="padding:10px 14px;color:#94a3b8;">Scanner</td><td style="padding:10px 14px;">Nativo, offline — EAN-13 / UPC-A / EAN-8, com flash e vibração</td></tr></tr>
       </table>
     </section>
     <section class="proj-card" style="margin-top:20px;">
