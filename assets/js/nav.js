@@ -206,9 +206,10 @@ window.DPCORP_TOTAL_ASSETS = 22;
             <a href="/projetos/dp-omnidesk-ia">DP OmniDesk IA (Multi-Fila)</a>
           </div>
           <div class="dp-dd-group">
-            <h5>Mídia, Games, Ciência &amp; Marcas (6)</h5>
+            <h5>Mídia, Games, Ciência &amp; Marcas (7)</h5>
             <a href="/projetos/rbctc">RBCTC — Revista Científica</a>
             <a href="/projetos/look-beer">Look Beer®</a>
+            <a href="/projetos/olhar-atento">Projeto Olhar Atento — Apoio ao TEA</a>
             <a href="/projetos/look-brewlab">Look BrewLab 4.0 (IoT &amp; IA)</a>
             <a href="/projetos/core-studios">Core Studios &amp; Automação</a>
             <a href="/projetos/core-studio-flow">Core Studio Flow (FFmpeg)</a>
@@ -336,10 +337,11 @@ window.DPCORP_TOTAL_ASSETS = 22;
       </details>
 
       <details class="mob-acc">
-        <summary>Mídia, Games, Ciência &amp; Marcas (6)</summary>
+        <summary>Mídia, Games, Ciência &amp; Marcas (7)</summary>
         <div class="mob-sub">
           <a href="/projetos/rbctc">RBCTC — Revista Científica</a>
           <a href="/projetos/look-beer">Look Beer®</a>
+            <a href="/projetos/olhar-atento">Projeto Olhar Atento — Apoio ao TEA</a>
           <a href="/projetos/look-brewlab">Look BrewLab 4.0</a>
           <a href="/projetos/core-studios">Core Studios &amp; Automação</a>
           <a href="/projetos/core-studio-flow">Core Studio Flow</a>
