@@ -5,9 +5,33 @@
     <link>https://danilobeer.github.io/</link>
     <description>Lançamentos, engenharia de software Zero-Trust, IA, ciência aberta (RBCTC) e inovação do Grupo DP.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Tue, 01 Dec 2026 14:08:32 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 02:30:00 +0000</lastBuildDate>
     <item>
-      <title>DPCorp Command Center — Ecossistema DPCorp (Grupo DP)</title>
+      <title>DPCorp Command Center v2.4.6 — rebuild funcional</title>
+      <link>https://danilobeer.github.io/projetos/dpcorp-command-center</link>
+      <guid>https://danilobeer.github.io/projetos/dpcorp-command-center#v246</guid>
+      <pubDate>Mon, 07 Dec 2026 02:30:00 +0000</pubDate>
+      <category>Segurança &amp; Governança</category>
+      <description>Command Center v2.4.6: rebuild funcional com pacotes corrigidos e nova assinatura. Exporte os perfis, desinstale a v2.4.2 e instale a v2.4.6.</description>
+    </item>
+    <item>
+      <title>RBCTC — apps Android v1.0.1 (Journal e Portal)</title>
+      <link>https://danilobeer.github.io/projetos/rbctc</link>
+      <guid>https://danilobeer.github.io/projetos/rbctc#v101</guid>
+      <pubDate>Mon, 07 Dec 2026 02:30:00 +0000</pubDate>
+      <category>Ciência &amp; Open Access</category>
+      <description>RBCTC Journal e RBCTC Portal v1.0.1, com rótulos corrigidos. Revista Diamond Open Access, editorialmente independente da Look Beer®.</description>
+    </item>
+    <item>
+      <title>Portal DPCorp — 31 ativos, /sobre restaurado e contato por e-mail</title>
+      <link>https://danilobeer.github.io/sobre</link>
+      <guid>https://danilobeer.github.io/sobre#restaurado-2026-12-07</guid>
+      <pubDate>Mon, 07 Dec 2026 02:30:00 +0000</pubDate>
+      <category>Institucional</category>
+      <description>/sobre restaurado com foto, pilares, formação completa e trajetória 2012–2026; contato passa a abrir o e-mail acadêmico do fundador; contadores unificados em 31 ativos e catálogo elevado ao modelo rico.</description>
+    </item>
+    <item>
+      <title>DPCorp Command Center — Ecossistema DP Corp</title>
       <link>https://danilobeer.github.io/projetos/dpcorp-command-center?utm_source=rss_feed&amp;utm_medium=organic_feed&amp;utm_campaign=ecossistema_dpcorp&amp;utm_content=dpcorp-command-center</link>
       <guid>https://danilobeer.github.io/projetos/dpcorp-command-center</guid>
       <pubDate>Tue, 01 Dec 2026 14:08:32 +0000</pubDate>
@@ -15,7 +39,7 @@
       <description>Central de comando, governança Zero-Trust, Auth-Gate e telemetria operacional do ecossistema Grupo DP.</description>
     </item>
     <item>
-      <title>AEGIS CORE &amp; AdSilence — Ecossistema DPCorp (Grupo DP)</title>
+      <title>AEGIS CORE &amp; AdSilence — Ecossistema DP Corp</title>
       <link>https://danilobeer.github.io/projetos/aegis-core?utm_source=rss_feed&amp;utm_medium=organic_feed&amp;utm_campaign=ecossistema_dpcorp&amp;utm_content=aegis-core</link>
       <guid>https://danilobeer.github.io/projetos/aegis-core</guid>
       <pubDate>Tue, 01 Dec 2026 14:08:32 +0000</pubDate>
@@ -23,7 +47,7 @@
       <description>Blindagem mobile e bloqueio DNS/VPN 100% local sem servidores terceiros e zero coleta de dados.</description>
     </item>
     <item>
-      <title>DPNetControl — Ecossistema DPCorp (Grupo DP)</title>
+      <title>DPNetControl — Ecossistema DP Corp</title>
       <link>https://danilobeer.github.io/projetos/dpnetcontrol?utm_source=rss_feed&amp;utm_medium=organic_feed&amp;utm_campaign=ecossistema_dpcorp&amp;utm_content=dpnetcontrol</link>
       <guid>https://danilobeer.github.io/projetos/dpnetcontrol</guid>
       <pubDate>Tue, 01 Dec 2026 14:08:32 +0000</pubDate>
@@ -31,7 +55,7 @@
       <description>Controle de rede, auditoria de conexões e proteção de perímetro para dispositivos Android.</description>
     </item>
     <item>
-      <title>DPSysDoctor — Ecossistema DPCorp (Grupo DP)</title>
+      <title>DPSysDoctor — Ecossistema DP Corp</title>
       <link>https://danilobeer.github.io/projetos/dpsysdoctor?utm_source=rss_feed&amp;utm_medium=organic_feed&amp;utm_campaign=ecossistema_dpcorp&amp;utm_content=dpsysdoctor</link>
       <guid>https://danilobeer.github.io/projetos/dpsysdoctor</guid>
       <pubDate>Tue, 01 Dec 2026 14:08:32 +0000</pubDate>
@@ -39,7 +63,7 @@
       <description>Diagnóstico técnico de sistema, integridade de hardware e otimização operacional mobile.</description>
     </item>
     <item>
-      <title>DP VoIP &amp; Cloud Comm — Ecossistema DPCorp (Grupo DP)</title>
+      <title>DP VoIP &amp; Cloud Comm — Ecossistema DP Corp</title>
       <link>https://danilobeer.github.io/projetos/dp-cloudcomm?utm_source=rss_feed&amp;utm_medium=organic_feed&amp;utm_campaign=ecossistema_dpcorp&amp;utm_content=dp-cloudcomm</link>
       <guid>https://danilobeer.github.io/projetos/dp-cloudcomm</guid>
       <pubDate>Tue, 01 Dec 2026 14:08:32 +0000</pubDate>
@@ -47,7 +71,7 @@
       <description>Comunicação VoIP criptografada de baixa latência com arquitetura Zero-Retention.</description>
     </item>
     <item>
-      <title>DP Files — Ecossistema DPCorp (Grupo DP)</title>
+      <title>DP Files — Ecossistema DP Corp</title>
       <link>https://danilobeer.github.io/projetos/dp-files?utm_source=rss_feed&amp;utm_medium=organic_feed&amp;utm_campaign=ecossistema_dpcorp&amp;utm_content=dp-files</link>
       <guid>https://danilobeer.github.io/projetos/dp-files</guid>
       <pubDate>Tue, 01 Dec 2026 14:08:32 +0000</pubDate>
@@ -55,7 +79,7 @@
       <description>Gerenciador inteligente de arquivos e organização documental para produtividade mobile.</description>
     </item>
     <item>
-      <title>DPRadar — Ecossistema DPCorp (Grupo DP)</title>
+      <title>DPRadar — Ecossistema DP Corp</title>
       <link>https://danilobeer.github.io/projetos/dpradar?utm_source=rss_feed&amp;utm_medium=organic_feed&amp;utm_campaign=ecossistema_dpcorp&amp;utm_content=dpradar</link>
       <guid>https://danilobeer.github.io/projetos/dpradar</guid>
       <pubDate>Tue, 01 Dec 2026 14:08:32 +0000</pubDate>
@@ -63,7 +87,7 @@
       <description>Monitoramento ambiental, detecção de dispositivos e análise de proximidade em tempo real.</description>
     </item>
     <item>
-      <title>AuraCast TV — Ecossistema DPCorp (Grupo DP)</title>
+      <title>AuraCast TV — Ecossistema DP Corp</title>
       <link>https://danilobeer.github.io/projetos/auracast-tv?utm_source=rss_feed&amp;utm_medium=organic_feed&amp;utm_campaign=ecossistema_dpcorp&amp;utm_content=auracast-tv</link>
       <guid>https://danilobeer.github.io/projetos/auracast-tv</guid>
       <pubDate>Tue, 01 Dec 2026 14:08:32 +0000</pubDate>
@@ -71,7 +95,7 @@
       <description>Plataforma de mídia e transmissão otimizada para Amazon Fire TV e Android TV.</description>
     </item>
     <item>
-      <title>DPMultiTela — Ecossistema DPCorp (Grupo DP)</title>
+      <title>DPMultiTela — Ecossistema DP Corp</title>
       <link>https://danilobeer.github.io/projetos/dpmultitela?utm_source=rss_feed&amp;utm_medium=organic_feed&amp;utm_campaign=ecossistema_dpcorp&amp;utm_content=dpmultitela</link>
       <guid>https://danilobeer.github.io/projetos/dpmultitela</guid>
       <pubDate>Tue, 01 Dec 2026 14:08:32 +0000</pubDate>
@@ -79,7 +103,7 @@
       <description>Gestão avançada de múltiplas janelas e fluxos paralelos em dispositivos Android.</description>
     </item>
     <item>
-      <title>DPSmartHome — Ecossistema DPCorp (Grupo DP)</title>
+      <title>DPSmartHome — Ecossistema DP Corp</title>
       <link>https://danilobeer.github.io/projetos/dpsmarthome?utm_source=rss_feed&amp;utm_medium=organic_feed&amp;utm_campaign=ecossistema_dpcorp&amp;utm_content=dpsmarthome</link>
       <guid>https://danilobeer.github.io/projetos/dpsmarthome</guid>
       <pubDate>Tue, 01 Dec 2026 14:08:32 +0000</pubDate>
@@ -87,7 +111,7 @@
       <description>Automação residencial, integração de vídeo porteiros e controle inteligente de dispositivos.</description>
     </item>
     <item>
-      <title>DP Creator Hub — Ecossistema DPCorp (Grupo DP)</title>
+      <title>DP Creator Hub — Ecossistema DP Corp</title>
       <link>https://danilobeer.github.io/projetos/dp-creator?utm_source=rss_feed&amp;utm_medium=organic_feed&amp;utm_campaign=ecossistema_dpcorp&amp;utm_content=dp-creator</link>
       <guid>https://danilobeer.github.io/projetos/dp-creator</guid>
       <pubDate>Tue, 01 Dec 2026 14:08:32 +0000</pubDate>
@@ -95,7 +119,7 @@
       <description>Plataforma em nuvem com IA Matchmaking conectando marcas e criadores de conteúdo.</description>
     </item>
     <item>
-      <title>DPStudioIA — Ecossistema DPCorp (Grupo DP)</title>
+      <title>DPStudioIA — Ecossistema DP Corp</title>
       <link>https://danilobeer.github.io/projetos/dpstudioia?utm_source=rss_feed&amp;utm_medium=organic_feed&amp;utm_campaign=ecossistema_dpcorp&amp;utm_content=dpstudioia</link>
       <guid>https://danilobeer.github.io/projetos/dpstudioia</guid>
       <pubDate>Tue, 01 Dec 2026 14:08:32 +0000</pubDate>
@@ -103,7 +127,7 @@
       <description>Estúdio de geração e automação criativa assistida por inteligência artificial.</description>
     </item>
     <item>
-      <title>TokLiveAssistantApp — Ecossistema DPCorp (Grupo DP)</title>
+      <title>TokLiveAssistantApp — Ecossistema DP Corp</title>
       <link>https://danilobeer.github.io/projetos/toklive?utm_source=rss_feed&amp;utm_medium=organic_feed&amp;utm_campaign=ecossistema_dpcorp&amp;utm_content=toklive</link>
       <guid>https://danilobeer.github.io/projetos/toklive</guid>
       <pubDate>Tue, 01 Dec 2026 14:08:32 +0000</pubDate>
@@ -111,7 +135,7 @@
       <description>Assistente em tempo real para transmissões ao vivo com retorno de áudio e automação.</description>
     </item>
     <item>
-      <title>EscalaFlow 5x2 — Ecossistema DPCorp (Grupo DP)</title>
+      <title>EscalaFlow 5x2 — Ecossistema DP Corp</title>
       <link>https://danilobeer.github.io/projetos/escalaflow?utm_source=rss_feed&amp;utm_medium=organic_feed&amp;utm_campaign=ecossistema_dpcorp&amp;utm_content=escalaflow</link>
       <guid>https://danilobeer.github.io/projetos/escalaflow</guid>
       <pubDate>Tue, 01 Dec 2026 14:08:32 +0000</pubDate>
@@ -119,7 +143,7 @@
       <description>Sistema inteligente de gestão de escalas 5x2, folgas, pausas e alertas operacionais para equipes.</description>
     </item>
     <item>
-      <title>GiroSync — Ecossistema DPCorp (Grupo DP)</title>
+      <title>GiroSync — Ecossistema DP Corp</title>
       <link>https://danilobeer.github.io/projetos/girosync?utm_source=rss_feed&amp;utm_medium=organic_feed&amp;utm_campaign=ecossistema_dpcorp&amp;utm_content=girosync</link>
       <guid>https://danilobeer.github.io/projetos/girosync</guid>
       <pubDate>Tue, 01 Dec 2026 14:08:32 +0000</pubDate>
@@ -127,7 +151,7 @@
       <description>Controle inteligente de giro de estoque, validade (FEFO) e acuracidade operacional no varejo.</description>
     </item>
     <item>
-      <title>RBCTC — Revista Científica — Ecossistema DPCorp (Grupo DP)</title>
+      <title>RBCTC — Revista Científica — Ecossistema DP Corp</title>
       <link>https://danilobeer.github.io/projetos/rbctc?utm_source=rss_feed&amp;utm_medium=organic_feed&amp;utm_campaign=ecossistema_dpcorp&amp;utm_content=rbctc</link>
       <guid>https://danilobeer.github.io/projetos/rbctc</guid>
       <pubDate>Tue, 01 Dec 2026 14:08:32 +0000</pubDate>
@@ -135,7 +159,7 @@
       <description>Periódico científico Diamond Open Access (CC-BY 4.0) dedicado à pesquisa e tecnologia cervejeira.</description>
     </item>
     <item>
-      <title>Look Beer® — Ecossistema DPCorp (Grupo DP)</title>
+      <title>Look Beer® — Ecossistema DP Corp</title>
       <link>https://danilobeer.github.io/projetos/look-beer?utm_source=rss_feed&amp;utm_medium=organic_feed&amp;utm_campaign=ecossistema_dpcorp&amp;utm_content=look-beer</link>
       <guid>https://danilobeer.github.io/projetos/look-beer</guid>
       <pubDate>Tue, 01 Dec 2026 14:08:32 +0000</pubDate>
@@ -143,7 +167,7 @@
       <description>Microcervejaria artesanal com linhas especiais e zero álcool sob o conceito Beba com os olhos.</description>
     </item>
     <item>
-      <title>Core Studios &amp; Automação — Ecossistema DPCorp (Grupo DP)</title>
+      <title>Core Studios &amp; Automação — Ecossistema DP Corp</title>
       <link>https://danilobeer.github.io/projetos/core-studios?utm_source=rss_feed&amp;utm_medium=organic_feed&amp;utm_campaign=ecossistema_dpcorp&amp;utm_content=core-studios</link>
       <guid>https://danilobeer.github.io/projetos/core-studios</guid>
       <pubDate>Tue, 01 Dec 2026 14:08:32 +0000</pubDate>
@@ -151,7 +175,7 @@
       <description>Estúdio independente de produção audiovisual, design estratégico e automação de canais.</description>
     </item>
     <item>
-      <title>Look BrewLab 4.0 — Ecossistema DPCorp (Grupo DP)</title>
+      <title>Look BrewLab 4.0 — Ecossistema DP Corp</title>
       <link>https://danilobeer.github.io/projetos/look-brewlab?utm_source=rss_feed&amp;utm_medium=organic_feed&amp;utm_campaign=ecossistema_dpcorp&amp;utm_content=look-brewlab</link>
       <guid>https://danilobeer.github.io/projetos/look-brewlab</guid>
       <pubDate>Tue, 01 Dec 2026 14:08:32 +0000</pubDate>
@@ -159,7 +183,7 @@
       <description>Engenharia de brassagem, telemetria IoT, controle APPCC e rastreabilidade SHA-256 Offline-First.</description>
     </item>
     <item>
-      <title>DP Fiscal &amp; Margem Express — Ecossistema DPCorp (Grupo DP)</title>
+      <title>DP Fiscal &amp; Margem Express — Ecossistema DP Corp</title>
       <link>https://danilobeer.github.io/projetos/dp-margem-express?utm_source=rss_feed&amp;utm_medium=organic_feed&amp;utm_campaign=ecossistema_dpcorp&amp;utm_content=dp-margem-express</link>
       <guid>https://danilobeer.github.io/projetos/dp-margem-express</guid>
       <pubDate>Tue, 01 Dec 2026 14:08:32 +0000</pubDate>

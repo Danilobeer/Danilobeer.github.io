@@ -1,4 +1,4 @@
-window.DPCORP_TOTAL_ASSETS = 22;
+window.DPCORP_TOTAL_ASSETS = 31;
 const CACHE_NAME = 'girosync-pwa-v2';
 const OFFLINE_ASSETS = [
   '/modulos/girosync/',

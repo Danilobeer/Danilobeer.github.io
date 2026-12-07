@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DPCorp KineticPulse (v1.0.0) — DPCorp (Grupo DP)</title>
+  <title>DPCorp KineticPulse (v1.0.0) — DP Corp</title>
   <meta name="description" content="Aplicativo Android nativo de resposta tátil, métricas de interação e produtividade mobile da DPCorp." />
   <meta name="theme-color" content="#03060d" />
   <link rel="canonical" href="https://danilobeer.github.io/projetos/kinetic-pulse" />
@@ -33,19 +33,19 @@
     .manual-step p { font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; margin: 0; }
   </style>
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="DPCorp KineticPulse (v1.0.0) — DPCorp (Grupo DP)" />
+  <meta property="og:title" content="DPCorp KineticPulse (v1.0.0) — DP Corp" />
   <meta property="og:description" content="Aplicativo Android nativo de resposta tátil, métricas de interação e produtividade mobile da DPCorp." />
   <meta property="og:url" content="https://danilobeer.github.io/projetos/kinetic-pulse" />
   <meta property="og:image" content="https://danilobeer.github.io/assets/kinetic-pulse.webp" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="DPCorp KineticPulse (v1.0.0) — DPCorp (Grupo DP)" />
+  <meta name="twitter:title" content="DPCorp KineticPulse (v1.0.0) — DP Corp" />
   <meta name="twitter:description" content="Aplicativo Android nativo de resposta tátil, métricas de interação e produtividade mobile da DPCorp." />
   <meta name="twitter:image" content="https://danilobeer.github.io/assets/kinetic-pulse.webp" />
 </head>
 <body>
   <main class="proj-wrap">
     <div style="margin-bottom: 18px;">
-      <a href="/#ecossistema" class="mono" style="color:#00f2fe;text-decoration:none;font-size:0.84rem;">← Voltar ao Ecossistema (<span class="dp-asset-count">31</span> Ativos)</a>
+      <a href="/#ecossistema" class="mono" style="color:#00f2fe;text-decoration:none;font-size:0.84rem;">← Voltar ao Ecossistema (<span class="dp-public-count">29</span> projetos)</a>
     </div>
 
     <section class="proj-hero">
@@ -60,6 +60,7 @@
       <p style="font-size:1rem;color:#cbd5e1;line-height:1.7;margin-bottom:20px;">Desenvolvido em arquitetura Android nativa proprietária, o DPCorp KineticPulse entrega feedback háptico de precisão, monitoramento leve de interações e operação 100% offline-first no dispositivo.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;">
         <a href="#manual" class="btn btn-cyan">📘 Manual de Uso Operacional</a>
+        <span class="btn btn-outline" aria-disabled="true" title="Download em homologação interna" style="opacity:.65;cursor:not-allowed;">APK em homologação</span>
         <a href="/status" class="btn btn-outline">Matriz de Status</a>
         <a href="/contato" class="btn btn-outline">Falar com a DPCorp</a>
       </div>
@@ -67,6 +68,14 @@
       <div class="proj-cover-box proj-cover">
         <img src="/assets/kinetic-pulse.webp" alt="Interface oficial kinetic-pulse" decoding="async" />
       </div>
+    </section>
+
+    <section class="proj-card" style="margin-bottom:28px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// O QUE É &amp; POR QUE FOI CRIADO</span>
+      <h2 style="margin-top:6px;">O que é o DPCorp KineticPulse</h2>
+      <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;">Desenvolvido em arquitetura Android nativa proprietária, o DPCorp KineticPulse entrega feedback háptico de precisão, monitoramento leve de interações e operação 100% offline-first no dispositivo.</p>
+      <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;margin-top:12px;">O KineticPulse nasceu para medir o que o usuário sente mas não vê: a latência entre o toque e a resposta do aparelho. Em frotas e aparelhos de uso intenso, essa medição vira diagnóstico — e o diagnóstico vira decisão de troca, manutenção ou ajuste.</p>
+      <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:12px;">Ativo #26 de 31 do ecossistema DPCorp · Android · Performance & Háptica · <a href="/status" style="color:#00f2fe;">ver na matriz de status</a>.</p>
     </section>
 
     <div class="proj-grid">
@@ -106,10 +115,43 @@
       <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// MANUAL DE USO OPERACIONAL</span>
       <h2 style="margin-top:6px;">Como Utilizar na Prática</h2>
       <div class="manual-grid">
-        <div class="manual-step"><strong>01 · Instalação Segura</strong><p>Baixe o APK assinado `DPCorp_KineticPulse_v1.0.0.apk` no repositório interno e conclua a instalação no Android 8+.</p></div>
+        <div class="manual-step"><strong>01 · Instalação Segura</strong><p>O APK assinado `DPCorp_KineticPulse_v1.0.0.apk` é distribuído no repositório interno durante a homologação; a instalação requer Android 8+.</p></div>
         <div class="manual-step"><strong>02 · Calibração Háptica</strong><p>Na tela inicial, toque em Iniciar Teste para medir a latência tátil e de renderização do dispositivo em milissegundos.</p></div>
         <div class="manual-step"><strong>03 · Telemetria Local</strong><p>Acompanhe FPS, CPU, GPU e temperatura em tempo real sem enviar nenhum dado para servidores externos.</p></div>
         <div class="manual-step"><strong>04 · Diagnóstico Contínuo</strong><p>Use o perfilamento na aba Profiling para comparar estabilidade entre sessões e validar aparelhos da frota.</p></div>
+      </div>
+    </section>
+    <section class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// MÓDULOS, DIFERENCIAIS E LIMITES</span>
+      <h2 style="margin-top:6px;">Módulos, diferenciais e limites</h2>
+      <div class="manual-grid">
+        <div class="manual-step"><strong>DIFERENCIAL 01</strong><p>Execução nativa leve em Android sem telemetria invasiva</p></div>
+        <div class="manual-step"><strong>DIFERENCIAL 02</strong><p>Motor háptico de precisão e resposta instantânea</p></div>
+        <div class="manual-step"><strong>DIFERENCIAL 03</strong><p>Código-fonte proprietário versionado e build APK assinado (v1.0.0)</p></div>
+        <div class="manual-step"><strong>DIFERENCIAL 04</strong><p>Integração futura ao ecossistema DPCorp Command Center</p></div>
+      </div>
+      <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:16px;">Limites honestos: o APK está em homologação interna e não tem download público; o app opera 100% offline-first e não envia dados a servidores externos.</p>
+    </section>
+    <section class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// FICHA TÉCNICA</span>
+      <h2 style="margin-top:6px;">Ficha técnica</h2>
+      <table style="width:100%;border-collapse:collapse;font-size:0.9rem;color:#cbd5e1;">
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Versão</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">v1.0.0</span></td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Pacote</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">br.com.dpcorp.kineticpulse</span></td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Categoria</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);">Android · Performance & Háptica</td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Status</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);">Em produção · <a href="/status" style="color:#00f2fe;">matriz de status</a></td></tr>
+<tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">APK oficial</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">KineticPulse-v1.0.0-SemAuth.apk</span> · 2.17 MB · Android 24+ (alvo 34)</td></tr>
+        <tr><td style="padding:10px 14px;color:#94a3b8;">Download</td><td style="padding:10px 14px;">Em homologação interna — sem link público. O manual de uso está nesta página.</td></tr>
+      </table>
+    </section>
+    <section class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// OUTROS PROJETOS DESTA FRENTE</span>
+      <h2 style="margin-top:6px;">Outros projetos desta frente</h2>
+      <div class="manual-grid">
+        <div class="manual-step"><strong><a href="/projetos/dp-files" style="color:#00f2fe;text-decoration:none;">DP Files →</a></strong><p>Gerenciador de arquivos corporativo para Android com Storage Access Framework, cofre local e navegação instantânea.</p></div>
+        <div class="manual-step"><strong><a href="/projetos/dpradar" style="color:#00f2fe;text-decoration:none;">DPRadar →</a></strong><p>Scanner POS comercial White-Label para Android com consulta instantânea, gestão de etiquetas e operação em loja.</p></div>
+        <div class="manual-step"><strong><a href="/projetos/auracast-tv" style="color:#00f2fe;text-decoration:none;">AuraCast TV →</a></strong><p>Central de streaming e mídia construída nativamente para controle remoto (D-Pad) em Android TV e Amazon Fire TV.</p></div>
+        <div class="manual-step"><strong><a href="/projetos/dpmultitela" style="color:#00f2fe;text-decoration:none;">DPMultiTela →</a></strong><p>Extensão e espelhamento de telas com baixa latência em rede local para produtividade e estações de trabalho.</p></div>
       </div>
     </section>
   </main>

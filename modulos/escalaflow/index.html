@@ -74,8 +74,10 @@
       button.cell-edit { border: none !important; padding: 1px !important; background: transparent !important; }
     }
   </style>
+  <link rel="stylesheet" href="/assets/css/dp-consoles.css" />
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<div class="dp-demo-note" role="note">Ambiente de demonstração — os dados exibidos são fictícios e nada aqui é enviado a servidores.</div>
 
   <!-- Barra Superior Portal DPCorp (Modo Local Offline-First) -->
   <div class="bg-gradient-to-r from-teal-700 via-teal-600 to-sky-600 text-white text-[11px] px-4 py-1.5 no-print">
@@ -541,7 +543,7 @@
                 </div>
                 <div>
                   <label class="block font-medium text-slate-600 mb-1" for="empPhone">WhatsApp</label>
-                  <input type="text" id="empPhone" placeholder="(11) 99999-0000" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" />
+                  <input type="text" id="empPhone" placeholder="Telefone (opcional)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5" />
                 </div>
               </div>
               <button type="submit" class="w-full py-2 rounded-lg btn-brand font-semibold">Cadastrar na Escala 5x2</button>
@@ -955,19 +957,19 @@
         { id: 'clt', label: 'Alertar risco de interjornada < 11h ou falta de cobertura', active: true }
       ],
       employees: [
-        { id: 1, name: 'Ana Beatriz Silva', role: 'Gerência', shift: '09:00-18:24', phone: '(11) 99123-4401' },
-        { id: 2, name: 'Carlos Eduardo Lima', role: 'Gerência', shift: '12:36-22:00', phone: '(11) 99123-4402' },
-        { id: 3, name: 'Mariana Costa', role: 'Caixa', shift: '09:00-18:24', phone: '(11) 99123-4403' },
-        { id: 4, name: 'Rafael Oliveira', role: 'Caixa', shift: '09:00-18:24', phone: '(11) 99123-4404' },
-        { id: 5, name: 'Juliana Santos', role: 'Caixa', shift: '12:36-22:00', phone: '(11) 99123-4405' },
-        { id: 6, name: 'Bruno Almeida', role: 'Caixa', shift: '12:36-22:00', phone: '(11) 99123-4406' },
-        { id: 7, name: 'Fernanda Rocha', role: 'Vendedor', shift: '09:00-18:24', phone: '(11) 99123-4407' },
-        { id: 8, name: 'Gabriel Mendes', role: 'Vendedor', shift: '10:00-19:24', phone: '(11) 99123-4408' },
-        { id: 9, name: 'Patrícia Gomes', role: 'Vendedor', shift: '10:00-19:24', phone: '(11) 99123-4409' },
-        { id: 10, name: 'Thiago Ferreira', role: 'Vendedor', shift: '12:36-22:00', phone: '(11) 99123-4410' },
-        { id: 11, name: 'Camila Martins', role: 'Vendedor', shift: '12:36-22:00', phone: '(11) 99123-4411' },
-        { id: 12, name: 'Diego Pereira', role: 'Estoque', shift: '09:00-18:24', phone: '(11) 99123-4412' },
-        { id: 13, name: 'Lucas Nogueira', role: 'Estoque', shift: '12:36-22:00', phone: '(11) 99123-4413' }
+        { id: 1, name: 'Ana Beatriz Silva', role: 'Gerência', shift: '09:00-18:24', phone: '' },
+        { id: 2, name: 'Carlos Eduardo Lima', role: 'Gerência', shift: '12:36-22:00', phone: '' },
+        { id: 3, name: 'Mariana Costa', role: 'Caixa', shift: '09:00-18:24', phone: '' },
+        { id: 4, name: 'Rafael Oliveira', role: 'Caixa', shift: '09:00-18:24', phone: '' },
+        { id: 5, name: 'Juliana Santos', role: 'Caixa', shift: '12:36-22:00', phone: '' },
+        { id: 6, name: 'Bruno Almeida', role: 'Caixa', shift: '12:36-22:00', phone: '' },
+        { id: 7, name: 'Fernanda Rocha', role: 'Vendedor', shift: '09:00-18:24', phone: '' },
+        { id: 8, name: 'Gabriel Mendes', role: 'Vendedor', shift: '10:00-19:24', phone: '' },
+        { id: 9, name: 'Patrícia Gomes', role: 'Vendedor', shift: '10:00-19:24', phone: '' },
+        { id: 10, name: 'Thiago Ferreira', role: 'Vendedor', shift: '12:36-22:00', phone: '' },
+        { id: 11, name: 'Camila Martins', role: 'Vendedor', shift: '12:36-22:00', phone: '' },
+        { id: 12, name: 'Diego Pereira', role: 'Estoque', shift: '09:00-18:24', phone: '' },
+        { id: 13, name: 'Lucas Nogueira', role: 'Estoque', shift: '12:36-22:00', phone: '' }
       ],
       schedule: {},
       comms: [
@@ -2027,7 +2029,7 @@
       if (!name) return;
       const role = document.getElementById('empRole').value;
       const shift = document.getElementById('empShift').value;
-      const phone = document.getElementById('empPhone').value.trim() || '(11) 99999-0000';
+      const phone = document.getElementById('empPhone').value.trim() || '';
       const id = Date.now();
       state.employees.push({ id, name, role, shift, phone });
       generateAuto5x2Schedule();

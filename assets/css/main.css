@@ -474,3 +474,49 @@ footer {
 }
 
 
+
+/* ==========================================================================
+   Fase 4 (07/12/2026) — acessibilidade, contraste e breakpoints
+   ========================================================================== */
+:root { --text-muted: #8a97ad; } /* era #64748b: contraste insuficiente em #03060d */
+:focus-visible { outline: 2px solid #00f2fe; outline-offset: 2px; border-radius: 4px; }
+@media (max-width: 1024px) {
+  .wrap, main { padding-left: 20px !important; padding-right: 20px !important; }
+}
+@media (max-width: 480px) {
+  h1 { font-size: clamp(1.5rem, 7vw, 1.9rem) !important; }
+  .kpi-grid { grid-template-columns: 1fr 1fr !important; }
+}
+
+/* === Logos & movimento (07/12/2026) — animacoes sutis, so transform/filter/opacity === */
+@keyframes dp-fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes dp-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes dp-glow { 0%, 100% { filter: drop-shadow(0 0 6px rgba(0,242,254,.28)); } 50% { filter: drop-shadow(0 0 16px rgba(0,242,254,.55)); } }
+@keyframes dp-glow-blue { 0%, 100% { filter: drop-shadow(0 0 8px rgba(56,189,248,.35)); } 50% { filter: drop-shadow(0 0 20px rgba(56,189,248,.65)); } }
+@keyframes dp-brand-in { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
+@keyframes dp-glow-opacity { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+/* entrada suave do hero de cada projeto */
+.proj-hero { animation: dp-fade-up .7s ease both; }
+/* logo da marca no header: entrada + hover com brilho */
+.brand-logo { animation: dp-brand-in .6s ease both; transition: transform .3s ease, filter .3s ease; }
+.brand-logo:hover { transform: scale(1.07); filter: drop-shadow(0 0 10px rgba(0,242,254,.5)); }
+/* emblemas de projeto: flutuacao leve + brilho pulsante */
+.proj-emblem-img, .hero-emblem-card img { animation: dp-float 6s ease-in-out infinite, dp-glow 4.5s ease-in-out infinite; will-change: transform, filter; }
+/* selo Olhar Atento: mais chamativo — flutuacao + brilho azul */
+.oa-seal { animation: dp-float 5s ease-in-out infinite, dp-glow-blue 3.6s ease-in-out infinite; will-change: transform, filter; }
+/* halo pulsante atras do selo no hero do Olhar Atento */
+.oa-hero .proj-cover { position: relative; }
+.oa-hero .proj-cover::before { content: ""; position: absolute; inset: 4% 8%; background: radial-gradient(circle, rgba(56,189,248,.30), rgba(0,242,254,.10) 55%, transparent 72%); animation: dp-glow-opacity 4s ease-in-out infinite; pointer-events: none; }
+.oa-hero .proj-cover img { position: relative; z-index: 1; }
+/* secoes do Olhar Atento: entrada em cascata (delay via --oa-i) */
+.oa-reveal { animation: dp-fade-up .8s ease both; animation-delay: calc(var(--oa-i, 0) * .09s); }
+/* galerias e capas: entrada + hover com elevacao e brilho */
+.gal-card img, .thumb-emblem img, .project-thumb img, .logo-showcase img, .proj-cover img:not(.oa-seal) { animation: dp-fade-up .7s ease both; transition: transform .35s ease, filter .35s ease; }
+.gal-card img:hover, .thumb-emblem img:hover, .project-thumb img:hover, .logo-showcase img:hover, .proj-cover img:not(.oa-seal):hover { transform: translateY(-3px) scale(1.03); filter: drop-shadow(0 0 12px rgba(0,242,254,.35)); }
+/* foto do fundador e demais imagens de destaque: hover leve */
+.sobre-photo img, .footer-brand img { transition: transform .35s ease, filter .35s ease; }
+.sobre-photo img:hover, .footer-brand img:hover { transform: translateY(-2px) scale(1.02); filter: drop-shadow(0 0 12px rgba(0,242,254,.30)); }
+@media (prefers-reduced-motion: reduce) {
+  .proj-hero, .brand-logo, .proj-emblem-img, .hero-emblem-card img, .oa-seal, .oa-reveal, .gal-card img, .thumb-emblem img, .project-thumb img, .logo-showcase img, .proj-cover img, .sobre-photo img, .footer-brand img { animation: none !important; transition: none !important; }
+  .oa-hero .proj-cover::before { animation: none !important; opacity: .5; }
+}

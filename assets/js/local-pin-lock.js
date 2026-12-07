@@ -1,7 +1,7 @@
-window.DPCORP_TOTAL_ASSETS = 22;
+window.DPCORP_TOTAL_ASSETS = 31;
 /* DPCorp Local PIN Lock (Opcional · Offline-First · SHA-256)
  * - Desativado por padrão: se nenhum PIN estiver configurado no navegador, não bloqueia nada.
- * - Configurável no painel /admin/ ou /hub/sentinel.html (salvo em localStorage como hash SHA-256).
+ * - Configurável no painel /admin/ (o antigo /hub/sentinel.html redireciona para /admin/) (salvo em localStorage como hash SHA-256).
  */
 (function () {
   const HASH_KEY = 'dpcorp_local_pin_hash';

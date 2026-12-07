@@ -1,4 +1,4 @@
-window.DPCORP_TOTAL_ASSETS = 22;
+window.DPCORP_TOTAL_ASSETS = 31;
 /**
  * DPCorp Zero-Trust Vault & Internal Hub (v1.0.0-ZTVH)
  * Módulo Criptográfico do Cliente (AES-256-GCM + PBKDF2 600k + SHA-256)

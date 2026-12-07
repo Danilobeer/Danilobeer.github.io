@@ -45,7 +45,7 @@
 <body>
   <main class="proj-wrap">
     <div style="margin-bottom: 18px;">
-      <a href="/#ecossistema" class="mono" style="color:#00f2fe;text-decoration:none;font-size:0.84rem;">← Voltar ao Ecossistema (<span class="dp-asset-count">31</span> Ativos)</a>
+      <a href="/#ecossistema" class="mono" style="color:#00f2fe;text-decoration:none;font-size:0.84rem;">← Voltar ao Ecossistema (<span class="dp-public-count">29</span> projetos)</a>
     </div>
 
     <section class="proj-hero">
@@ -61,6 +61,7 @@
       <div style="display:flex;gap:12px;flex-wrap:wrap;">
         <a href="/app/" class="btn btn-cyan">📱 Abrir Super App (/app/) →</a>
         <a href="#manual" class="btn btn-cyan">📘 Manual de Uso Operacional</a>
+        <span class="btn btn-outline" aria-disabled="true" title="Download em homologação interna" style="opacity:.65;cursor:not-allowed;">APK em homologação</span>
         <a href="/status" class="btn btn-outline">Matriz de Status</a>
         <a href="/contato" class="btn btn-outline">Falar com a DPCorp</a>
       </div>
@@ -70,12 +71,20 @@
       </div>
     </section>
 
+    <section class="proj-card" style="margin-bottom:28px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// O QUE É &amp; POR QUE FOI CRIADO</span>
+      <h2 style="margin-top:6px;">O que é o Nosso Portal Android</h2>
+      <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;">Leva toda a experiência do Portal DPCorp direto para a tela inicial do Android em um aplicativo dedicado (v1.1.0), reunindo vitrine de ativos, status operacional e acesso rápido aos consoles web.</p>
+      <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;margin-top:12px;">O Nosso Portal Android é a porta de entrada do ecossistema no bolso: o portal, os consoles e o Super App reunidos em um único acesso, com PIN local e backup.</p>
+      <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:12px;">Ativo #31 de 31 do ecossistema DPCorp · Ecossistema · App Oficial · <a href="/status" style="color:#00f2fe;">ver na matriz de status</a>.</p>
+    </section>
+
     <div class="proj-grid">
       <section class="proj-card">
         <h2>Principais Recursos &amp; Diferenciais</h2>
         <ul class="proj-list">
           <li>Acesso dedicado ao Portal DPCorp direto do smartphone Android</li>
-          <li>Navegação fluida para os 22 ativos e consoles operacionais</li>
+          <li>Navegação fluida para os 31 ativos e consoles operacionais</li>
           <li>Build release v1.1.0 assinado com chave oficial do Grupo DP</li>
           <li>Sincronizado com o portal web em modo aberto</li>
         </ul>
@@ -107,10 +116,43 @@
       <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// MANUAL DE USO OPERACIONAL</span>
       <h2 style="margin-top:6px;">Como Utilizar na Prática</h2>
       <div class="manual-grid">
-        <div class="manual-step"><strong>01 · Instalação (APK ou PWA)</strong><p>Instale o `DPCorp-SuperApp-v1.2.0.apk` pelo Google Drive ou abra `/app/` no navegador e toque em Instalar App.</p></div>
+        <div class="manual-step"><strong>01 · Instalação (APK ou PWA)</strong><p>Abra `/app/` no navegador e toque em Instalar App para usar como PWA. O APK dedicado (`DPCorp-SuperApp-v1.2.0.apk`) está em homologação.</p></div>
         <div class="manual-step"><strong>02 · Vertical, Horizontal & PC</strong><p>Gire o celular livremente: em pé usa barra inferior; deitado e no desktop alterna para barra lateral retrátil.</p></div>
-        <div class="manual-step"><strong>03 · Consoles & Tela Dividida</strong><p>Alterne entre os 6 consoles integrados e use o botão Dividir (◫) na horizontal/PC para operar 2 módulos lado a lado.</p></div>
+        <div class="manual-step"><strong>03 · Consoles & Tela Dividida</strong><p>Alterne entre os 7 consoles integrados e use o botão Dividir (◫) na horizontal/PC para operar 2 módulos lado a lado.</p></div>
         <div class="manual-step"><strong>04 · Ajustes, PIN & Backup</strong><p>Na aba Configurações personalize tema, cor, fonte, ative o PIN local SHA-256 e exporte backups completos para Downloads/DPCorp.</p></div>
+      </div>
+    </section>
+    <section class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// MÓDULOS, DIFERENCIAIS E LIMITES</span>
+      <h2 style="margin-top:6px;">Módulos, diferenciais e limites</h2>
+      <div class="manual-grid">
+        <div class="manual-step"><strong>DIFERENCIAL 01</strong><p>Acesso dedicado ao Portal DPCorp direto do smartphone Android</p></div>
+        <div class="manual-step"><strong>DIFERENCIAL 02</strong><p>Navegação fluida para os 31 ativos e consoles operacionais</p></div>
+        <div class="manual-step"><strong>DIFERENCIAL 03</strong><p>Build release v1.1.0 assinado com chave oficial do Grupo DP</p></div>
+        <div class="manual-step"><strong>DIFERENCIAL 04</strong><p>Sincronizado com o portal web em modo aberto</p></div>
+      </div>
+      <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:16px;">Limites honestos: o APK está em homologação interna e não tem download público; o app opera 100% offline-first e não envia dados a servidores externos.</p>
+    </section>
+    <section class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// FICHA TÉCNICA</span>
+      <h2 style="margin-top:6px;">Ficha técnica</h2>
+      <table style="width:100%;border-collapse:collapse;font-size:0.9rem;color:#cbd5e1;">
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Versão</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">v1.1.0</span></td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Pacote</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">br.com.dpcorp.portalapp</span></td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Categoria</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);">Ecossistema · App Oficial</td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Status</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);">Em produção · <a href="/status" style="color:#00f2fe;">matriz de status</a></td></tr>
+<tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">APK oficial</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);">Sem artefato no inventário atual do portal</td></tr>
+        <tr><td style="padding:10px 14px;color:#94a3b8;">Download</td><td style="padding:10px 14px;">Em homologação interna — sem link público. O manual de uso está nesta página.</td></tr>
+      </table>
+    </section>
+    <section class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// OUTROS PROJETOS DESTA FRENTE</span>
+      <h2 style="margin-top:6px;">Outros projetos desta frente</h2>
+      <div class="manual-grid">
+        <div class="manual-step"><strong><a href="/projetos/dpcorp-command-center" style="color:#00f2fe;text-decoration:none;">DPCorp Command Center →</a></strong><p>Central nativa de governança, telemetria privada, controle de agentes e protocolo Auth-Gate em tempo real.</p></div>
+        <div class="manual-step"><strong><a href="/projetos/aegis-core" style="color:#00f2fe;text-decoration:none;">AEGIS CORE & AdSilence →</a></strong><p>Suíte fechada de proteção e privacidade Android com filtragem DNS/VPN local, auditoria LAN e bloqueio biométrico.</p></div>
+        <div class="manual-step"><strong><a href="/projetos/dpnetcontrol" style="color:#00f2fe;text-decoration:none;">DPNetControl →</a></strong><p>Controle de conectividade, radar de dispositivos na rede local e diagnóstico de latência e DNS em tempo real.</p></div>
+        <div class="manual-step"><strong><a href="/projetos/dpsysdoctor" style="color:#00f2fe;text-decoration:none;">DPSysDoctor →</a></strong><p>Diagnóstico técnico de hardware, bateria, sensores, temperatura e integridade real do sistema Android.</p></div>
       </div>
     </section>
   </main>

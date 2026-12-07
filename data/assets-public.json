@@ -12,7 +12,7 @@
    "route": "/projetos/dpcorp-command-center",
    "slug": "dpcorp-command-center",
    "summary": "Central nativa de governança, telemetria privada, controle de agentes e protocolo Auth-Gate em tempo real.",
-   "version": "v2.3.0 (Suite v6.0)",
+   "version": "v2.4.6 (Suite v6.0)",
    "visibility": "public"
   },
   {
@@ -28,7 +28,13 @@
    "slug": "aegis-core",
    "summary": "Suíte fechada de proteção e privacidade Android com filtragem DNS/VPN local, auditoria LAN e bloqueio biométrico.",
    "version": "AdSilence v1.4.0 · AEGIS v1.3.0",
-   "visibility": "public"
+   "visibility": "public",
+   "apk_version": "v1.0.0",
+   "apk_file": "AEGIS_CORE-v1.0.0-SemAuth.apk",
+   "apk_size_mb": 2.17,
+   "apk_min_sdk": 24,
+   "apk_target_sdk": 34,
+   "apk_note": "APKs AEGIS CORE e AdSilence v1.0.0 (shells WebView reconstruidos); versao de produto no registro mantida."
   },
   {
    "brand": "DPCorp",
@@ -42,8 +48,13 @@
    "route": "/projetos/dpnetcontrol",
    "slug": "dpnetcontrol",
    "summary": "Controle de conectividade, radar de dispositivos na rede local e diagnóstico de latência e DNS em tempo real.",
-   "version": "v2.1.0 (build 21)",
-   "visibility": "public"
+   "version": "v2.1.1 (build 21)",
+   "visibility": "public",
+   "apk_version": "v2.1.1",
+   "apk_file": "DPNetControl-v2.1.1-SemAuth.apk",
+   "apk_size_mb": 2.17,
+   "apk_min_sdk": 24,
+   "apk_target_sdk": 34
   },
   {
    "brand": "DPCorp",
@@ -72,8 +83,13 @@
    "route": "/projetos/dp-files",
    "slug": "dp-files",
    "summary": "Gerenciador de arquivos corporativo para Android com Storage Access Framework, cofre local e navegação instantânea.",
-   "version": "v2.4.0 (build 24)",
-   "visibility": "public"
+   "version": "v2.4.1 (build 24)",
+   "visibility": "public",
+   "apk_version": "v2.4.1",
+   "apk_file": "DPFiles-v2.4.1-SemAuth.apk",
+   "apk_size_mb": 2.17,
+   "apk_min_sdk": 24,
+   "apk_target_sdk": 34
   },
   {
    "brand": "DPCorp",
@@ -88,7 +104,13 @@
    "slug": "dpradar",
    "summary": "Scanner POS comercial White-Label para Android com consulta instantânea, gestão de etiquetas e operação em loja.",
    "version": "v1.4.0",
-   "visibility": "public"
+   "visibility": "public",
+   "apk_version": "v1.3.0",
+   "apk_file": "DPRadar-v1.3.0-SemAuth.apk",
+   "apk_size_mb": 2.17,
+   "apk_min_sdk": 24,
+   "apk_target_sdk": 34,
+   "apk_note": "APK v1.3.0; versao de produto no registro mantida."
   },
   {
    "brand": "DPCorp",
@@ -102,7 +124,7 @@
    "route": "/projetos/auracast-tv",
    "slug": "auracast-tv",
    "summary": "Central de streaming e mídia construída nativamente para controle remoto (D-Pad) em Android TV e Amazon Fire TV.",
-   "version": "v1.2.3",
+   "version": "v1.3.0",
    "visibility": "public"
   },
   {
@@ -117,7 +139,7 @@
    "route": "/projetos/dpmultitela",
    "slug": "dpmultitela",
    "summary": "Extensão e espelhamento de telas com baixa latência em rede local para produtividade e estações de trabalho.",
-   "version": "v2.2.0 (build 22)",
+   "version": "v2.3.0 (build 22)",
    "visibility": "public"
   },
   {
@@ -132,7 +154,7 @@
    "route": "/projetos/dpsmarthome",
    "slug": "dpsmarthome",
    "summary": "Central unificada para controle de dispositivos inteligentes, rotinas automatizadas e comunicação prioritária na rede local.",
-   "version": "v1.5.0 (build 16)",
+   "version": "v1.6.0 (build 16)",
    "visibility": "public"
   },
   {
@@ -163,7 +185,13 @@
    "slug": "dpstudioia",
    "summary": "Estúdio criativo multimídia assistido por IA para roteiros, pautas, ganchos e aceleração de produção.",
    "version": "v2.7.0 (build 27)",
-   "visibility": "public"
+   "visibility": "public",
+   "apk_version": "v1.0.0",
+   "apk_file": "DPStudioIA-v1.0.0-SemAuth.apk",
+   "apk_size_mb": 2.17,
+   "apk_min_sdk": 24,
+   "apk_target_sdk": 34,
+   "apk_note": "APK v1.0.0 (shell WebView reconstruido); versao de produto no registro mantida."
   },
   {
    "brand": "DPCorp",
@@ -178,7 +206,13 @@
    "slug": "toklive",
    "summary": "Assistente de transmissões ao vivo com leitura por voz (TTS Bluetooth prioritário) e widget flutuante em tempo real.",
    "version": "v1.1.0 (build 11)",
-   "visibility": "public"
+   "visibility": "public",
+   "apk_version": "v1.0.0",
+   "apk_file": "TokLiveAssistantApp-v1.0.0-SemAuth.apk",
+   "apk_size_mb": 2.17,
+   "apk_min_sdk": 24,
+   "apk_target_sdk": 34,
+   "apk_note": "APK v1.0.0; versao de produto no registro mantida."
   },
   {
    "brand": "DPCorp",
@@ -194,7 +228,12 @@
    "slug": "escalaflow",
    "summary": "Gestão comercial de escalas 5x2 (EC 141/2026 • 42h/40h), horários de pico, revezamento de almoço, feriados e impressão A4.",
    "version": "v1.3.0-commercial",
-   "visibility": "public"
+   "visibility": "public",
+   "apk_version": "v1.3.0",
+   "apk_file": "EscalaFlow5x2-v1.3.0-SemAuth.apk",
+   "apk_size_mb": 2.17,
+   "apk_min_sdk": 24,
+   "apk_target_sdk": 34
   },
   {
    "brand": "DPCorp",
@@ -210,7 +249,12 @@
    "slug": "girosync",
    "summary": "Plataforma global de inventário geral e rotativo offline-first com Coletor Android, DUN-14, OCR FEFO e trilha SOC 1.",
    "version": "v2.0.0-global",
-   "visibility": "public"
+   "visibility": "public",
+   "apk_version": "v2.0.0",
+   "apk_file": "GiroSyncGlobal-v2.0.0-SemAuth.apk",
+   "apk_size_mb": 2.17,
+   "apk_min_sdk": 24,
+   "apk_target_sdk": 34
   },
   {
    "brand": "RBCTC",
@@ -225,7 +269,17 @@
    "slug": "rbctc",
    "summary": "Revista Brasileira de Ciência e Tecnologia Cervejeira — Diamond Open Access em PT/EN/ES, independente da Look Beer®.",
    "version": "v3.2.0 (CC-BY 4.0)",
-   "visibility": "public"
+   "visibility": "public",
+   "apk_version": "v1.0.1",
+   "apk_file": "RBCTC_Journal-v1.0.1-SemAuth.apk",
+   "apk_size_mb": 2.17,
+   "apk_min_sdk": 24,
+   "apk_target_sdk": 34,
+   "apk_note": "Apps Android RBCTC Journal e RBCTC Portal v1.0.1; v3.2.0 e a edicao da revista.",
+   "apk_files": [
+    "RBCTC_Journal-v1.0.1-SemAuth.apk",
+    "RBCTC_Portal-v1.0.1-SemAuth.apk"
+   ]
   },
   {
    "brand": "DPCorp",
@@ -241,7 +295,12 @@
    "slug": "dp-cloudcomm",
    "summary": "Barramento soberano de voz criptografada Zero-Trust Voice (ZTV) e Zero-Retention com DTLS-SRTP, SAS Curve25519 e PTT.",
    "version": "v1.0.0-ZTV",
-   "visibility": "public"
+   "visibility": "public",
+   "apk_version": "v1.0.0",
+   "apk_file": "DPVoIPCloudComm-v1.0.0-SemAuth.apk",
+   "apk_size_mb": 2.17,
+   "apk_min_sdk": 24,
+   "apk_target_sdk": 34
   },
   {
    "brand": "Look Beer®",
@@ -257,7 +316,12 @@
    "slug": "look-brewlab",
    "summary": "Plataforma Offline-First de engenharia cervejeira, balanço de massa, telemetria IoT e rastreabilidade SHA-256.",
    "version": "v1.1.0-LAB",
-   "visibility": "public"
+   "visibility": "public",
+   "apk_version": "v1.1.0",
+   "apk_file": "LookBrewLab40-v1.1.0-SemAuth.apk",
+   "apk_size_mb": 2.17,
+   "apk_min_sdk": 24,
+   "apk_target_sdk": 34
   },
   {
    "brand": "DPCorp",
@@ -273,7 +337,12 @@
    "slug": "dp-shift-ops",
    "summary": "Orquestração de turnos 5x2, prevenção de conflitos de escala e cobertura operacional de equipes.",
    "version": "v1.0.0-OPS",
-   "visibility": "public"
+   "visibility": "public",
+   "apk_version": "v1.0.0",
+   "apk_file": "DPShiftOps-v1.0.0-SemAuth.apk",
+   "apk_size_mb": 2.17,
+   "apk_min_sdk": 24,
+   "apk_target_sdk": 34
   },
   {
    "brand": "Core Studios",
@@ -289,7 +358,12 @@
    "slug": "core-studio-flow",
    "summary": "Esteira de produção audiovisual, automação de mídia e verificação de integridade SHA-256.",
    "version": "v1.0.0-MEDIA",
-   "visibility": "public"
+   "visibility": "public",
+   "apk_version": "v1.0.0",
+   "apk_file": "CoreStudioFlow-v1.0.0-SemAuth.apk",
+   "apk_size_mb": 2.17,
+   "apk_min_sdk": 24,
+   "apk_target_sdk": 34
   },
   {
    "brand": "DPCorp",
@@ -305,7 +379,12 @@
    "slug": "dp-omnidesk-ia",
    "summary": "Central de atendimento multi-fila com isolamento lógico e copiloto assistido.",
    "version": "v1.0.0",
-   "visibility": "public"
+   "visibility": "public",
+   "apk_version": "v1.0.0",
+   "apk_file": "DPOmniDeskIA-v1.0.0-SemAuth.apk",
+   "apk_size_mb": 2.17,
+   "apk_min_sdk": 24,
+   "apk_target_sdk": 34
   },
   {
    "brand": "DPCorp",
@@ -321,7 +400,12 @@
    "slug": "fiscal-margem",
    "summary": "Ingestão de NF-e/XML, conciliação operacional e análise de margem por SKU.",
    "version": "v1.0.0",
-   "visibility": "public"
+   "visibility": "public",
+   "apk_version": "v1.0.0",
+   "apk_file": "DPFiscalMargem-v1.0.0-SemAuth.apk",
+   "apk_size_mb": 2.17,
+   "apk_min_sdk": 24,
+   "apk_target_sdk": 34
   },
   {
    "brand": "Look Beer®",
@@ -336,7 +420,13 @@
    "slug": "look-beer",
    "summary": "Marca independente de cultura cervejeira, estética autoral e vínculo social ao Projeto Olhar Atento.",
    "version": "v1.1.0 (build 11)",
-   "visibility": "public"
+   "visibility": "public",
+   "apk_version": "v1.0.0",
+   "apk_file": "LookBeer-v1.0.0-SemAuth.apk",
+   "apk_size_mb": 2.17,
+   "apk_min_sdk": 24,
+   "apk_target_sdk": 34,
+   "apk_note": "APK v1.0.0; versao de produto no registro mantida."
   },
   {
    "brand": "Core Studios",
@@ -366,7 +456,12 @@
    "slug": "kinetic-pulse",
    "summary": "Aplicativo Android nativo de resposta tátil, métricas de interação e produtividade mobile.",
    "version": "v1.0.0",
-   "visibility": "public"
+   "visibility": "public",
+   "apk_version": "v1.0.0",
+   "apk_file": "KineticPulse-v1.0.0-SemAuth.apk",
+   "apk_size_mb": 2.17,
+   "apk_min_sdk": 24,
+   "apk_target_sdk": 34
   },
   {
    "brand": "DPCorp",
@@ -381,7 +476,12 @@
    "slug": "pulsetap",
    "summary": "Utilitário Android ultraleve em AOSP para gatilhos rápidos e produtividade local.",
    "version": "v1.0.0-AOSP",
-   "visibility": "public"
+   "visibility": "public",
+   "apk_version": "v1.0.0",
+   "apk_file": "PulseTap_AOSP-v1.0.0-SemAuth.apk",
+   "apk_size_mb": 2.17,
+   "apk_min_sdk": 24,
+   "apk_target_sdk": 34
   },
   {
    "brand": "DPGames",
@@ -445,9 +545,9 @@
   }
  ],
  "canonical_origin": "https://danilobeer.github.io/",
- "generated_at": "2026-12-07T00:30:00+00:00",
- "public_assets": 22,
+ "generated_at": "2026-12-07T02:30:00Z",
+ "public_assets": 29,
  "schema_version": "6.5-public",
- "total_assets": 22,
+ "total_assets": 31,
  "vault_only_assets": 2
 }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PulseTap AOSP (v1.0.0-AOSP) — DPCorp (Grupo DP)</title>
+  <title>PulseTap AOSP (v1.0.0-AOSP) — DP Corp</title>
   <meta name="description" content="Utilitário Android ultraleve compilado em AOSP (29 KB) para automação de toques e gatilhos rápidos." />
   <meta name="theme-color" content="#03060d" />
   <link rel="canonical" href="https://danilobeer.github.io/projetos/pulsetap" />
@@ -33,19 +33,19 @@
     .manual-step p { font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; margin: 0; }
   </style>
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="PulseTap AOSP (v1.0.0-AOSP) — DPCorp (Grupo DP)" />
+  <meta property="og:title" content="PulseTap AOSP (v1.0.0-AOSP) — DP Corp" />
   <meta property="og:description" content="Utilitário Android ultraleve compilado em AOSP (29 KB) para automação de toques e gatilhos rápidos." />
   <meta property="og:url" content="https://danilobeer.github.io/projetos/pulsetap" />
   <meta property="og:image" content="https://danilobeer.github.io/assets/pulsetap.webp" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="PulseTap AOSP (v1.0.0-AOSP) — DPCorp (Grupo DP)" />
+  <meta name="twitter:title" content="PulseTap AOSP (v1.0.0-AOSP) — DP Corp" />
   <meta name="twitter:description" content="Utilitário Android ultraleve compilado em AOSP (29 KB) para automação de toques e gatilhos rápidos." />
   <meta name="twitter:image" content="https://danilobeer.github.io/assets/pulsetap.webp" />
 </head>
 <body>
   <main class="proj-wrap">
     <div style="margin-bottom: 18px;">
-      <a href="/#ecossistema" class="mono" style="color:#00f2fe;text-decoration:none;font-size:0.84rem;">← Voltar ao Ecossistema (<span class="dp-asset-count">31</span> Ativos)</a>
+      <a href="/#ecossistema" class="mono" style="color:#00f2fe;text-decoration:none;font-size:0.84rem;">← Voltar ao Ecossistema (<span class="dp-public-count">29</span> projetos)</a>
     </div>
 
     <section class="proj-hero">
@@ -60,6 +60,7 @@
       <p style="font-size:1rem;color:#cbd5e1;line-height:1.7;margin-bottom:20px;">O PulseTap AOSP demonstra o padrão de engenharia minimalista da DPCorp: binário enxuto compilado diretamente sobre APIs AOSP puras, sem dependências externas pesadas e com consumo mínimo de memória.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;">
         <a href="#manual" class="btn btn-cyan">📘 Manual de Uso Operacional</a>
+        <span class="btn btn-outline" aria-disabled="true" title="Download em homologação interna" style="opacity:.65;cursor:not-allowed;">APK em homologação</span>
         <a href="/status" class="btn btn-outline">Matriz de Status</a>
         <a href="/contato" class="btn btn-outline">Falar com a DPCorp</a>
       </div>
@@ -67,6 +68,14 @@
       <div class="proj-cover-box proj-cover">
         <img src="/assets/pulsetap.webp" alt="Interface oficial pulsetap" decoding="async" />
       </div>
+    </section>
+
+    <section class="proj-card" style="margin-bottom:28px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// O QUE É &amp; POR QUE FOI CRIADO</span>
+      <h2 style="margin-top:6px;">O que é o PulseTap AOSP</h2>
+      <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;">O PulseTap AOSP demonstra o padrão de engenharia minimalista da DPCorp: binário enxuto compilado diretamente sobre APIs AOSP puras, sem dependências externas pesadas e com consumo mínimo de memória.</p>
+      <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;margin-top:12px;">O PulseTap é um utilitário de aferição em AOSP puro: medir a latência de toque com o mínimo de camadas entre o dedo e o sistema, para validar aparelhos e builds customizadas.</p>
+      <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:12px;">Ativo #27 de 31 do ecossistema DPCorp · Android · Utilitário AOSP · <a href="/status" style="color:#00f2fe;">ver na matriz de status</a>.</p>
     </section>
 
     <div class="proj-grid">
@@ -106,10 +115,43 @@
       <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// MANUAL DE USO OPERACIONAL</span>
       <h2 style="margin-top:6px;">Como Utilizar na Prática</h2>
       <div class="manual-grid">
-        <div class="manual-step"><strong>01 · Instalação Ultraleve</strong><p>Instale o binário puro AOSP (`PulseTap_AOSP_v1.0.0.apk`) em dispositivos Android padrão ou builds customizadas.</p></div>
+        <div class="manual-step"><strong>01 · Instalação Ultraleve</strong><p>O binário puro AOSP (`PulseTap_AOSP_v1.0.0.apk`) é distribuído no repositório interno durante a homologação; funciona em dispositivos Android padrão ou builds customizadas.</p></div>
         <div class="manual-step"><strong>02 · Zona de Toque</strong><p>Toque nos anéis concêntricos da Tap Zone para aferir tempo de resposta de toque (Touch Latency) em milissegundos.</p></div>
         <div class="manual-step"><strong>03 · Utilitários Ativos</strong><p>Ative ou desative Pulse Rings, Tap Feedback e coordenadas de tela conforme a necessidade do teste.</p></div>
         <div class="manual-step"><strong>04 · Baixo Consumo</strong><p>O aplicativo opera 100% offline com uso mínimo de RAM (~14 MB) e sem serviços em segundo plano.</p></div>
+      </div>
+    </section>
+    <section class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// MÓDULOS, DIFERENCIAIS E LIMITES</span>
+      <h2 style="margin-top:6px;">Módulos, diferenciais e limites</h2>
+      <div class="manual-grid">
+        <div class="manual-step"><strong>DIFERENCIAL 01</strong><p>APK ultraleve (~29 KB) compilado sobre AOSP puro</p></div>
+        <div class="manual-step"><strong>DIFERENCIAL 02</strong><p>Zero dependências de terceiros e zero coleta de dados</p></div>
+        <div class="manual-step"><strong>DIFERENCIAL 03</strong><p>Acionamento rápido com latência mínima em dispositivos Android</p></div>
+        <div class="manual-step"><strong>DIFERENCIAL 04</strong><p>Assinatura criptográfica oficial do Grupo DP</p></div>
+      </div>
+      <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:16px;">Limites honestos: o APK está em homologação interna e não tem download público; o app opera 100% offline-first e não envia dados a servidores externos.</p>
+    </section>
+    <section class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// FICHA TÉCNICA</span>
+      <h2 style="margin-top:6px;">Ficha técnica</h2>
+      <table style="width:100%;border-collapse:collapse;font-size:0.9rem;color:#cbd5e1;">
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Versão</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">v1.0.0-AOSP</span></td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Pacote</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">br.com.dpcorp.pulsetap</span></td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Categoria</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);">Android · Utilitário AOSP</td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Status</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);">Em produção · <a href="/status" style="color:#00f2fe;">matriz de status</a></td></tr>
+<tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">APK oficial</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">PulseTap_AOSP-v1.0.0-SemAuth.apk</span> · 2.17 MB · Android 24+ (alvo 34)</td></tr>
+        <tr><td style="padding:10px 14px;color:#94a3b8;">Download</td><td style="padding:10px 14px;">Em homologação interna — sem link público. O manual de uso está nesta página.</td></tr>
+      </table>
+    </section>
+    <section class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// OUTROS PROJETOS DESTA FRENTE</span>
+      <h2 style="margin-top:6px;">Outros projetos desta frente</h2>
+      <div class="manual-grid">
+        <div class="manual-step"><strong><a href="/projetos/dp-files" style="color:#00f2fe;text-decoration:none;">DP Files →</a></strong><p>Gerenciador de arquivos corporativo para Android com Storage Access Framework, cofre local e navegação instantânea.</p></div>
+        <div class="manual-step"><strong><a href="/projetos/dpradar" style="color:#00f2fe;text-decoration:none;">DPRadar →</a></strong><p>Scanner POS comercial White-Label para Android com consulta instantânea, gestão de etiquetas e operação em loja.</p></div>
+        <div class="manual-step"><strong><a href="/projetos/auracast-tv" style="color:#00f2fe;text-decoration:none;">AuraCast TV →</a></strong><p>Central de streaming e mídia construída nativamente para controle remoto (D-Pad) em Android TV e Amazon Fire TV.</p></div>
+        <div class="manual-step"><strong><a href="/projetos/dpmultitela" style="color:#00f2fe;text-decoration:none;">DPMultiTela →</a></strong><p>Extensão e espelhamento de telas com baixa latência em rede local para produtividade e estações de trabalho.</p></div>
       </div>
     </section>
   </main>

@@ -1,4 +1,4 @@
-window.DPCORP_TOTAL_ASSETS = 22;
+window.DPCORP_TOTAL_ASSETS = 31;
 const CACHE_NAME = 'escalaflow-commercial-v1.3';
 const PRECACHE_URLS = [
   '/modulos/escalaflow/',

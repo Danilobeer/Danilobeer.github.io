@@ -76,6 +76,7 @@
       border-radius: 12px; padding: 14px 16px; font-size: 0.82rem; color: #CBD5E1;
     }
   </style>
+  <link rel="stylesheet" href="/assets/css/dp-consoles.css" />
 </head>
 <body>
   <main class="shell">
@@ -98,7 +99,7 @@
       <div class="card">
         <div class="kpi-label">ATIVOS MONITORADOS</div>
         <div class="kpi-val" id="kpiAssets">31</div>
-        <div class="mono" style="font-size:0.72rem;color:var(--muted);margin-top:3px;">22 ativos</div>
+        <div class="mono" style="font-size:0.72rem;color:var(--muted);margin-top:3px;">31 ativos</div>
       </div>
       <div class="card">
         <div class="kpi-label">ROTAS VERIFICADAS (HTTP 200)</div>
@@ -187,7 +188,7 @@
       { prio: 'P1 - Alta', grupo: 'Indexação XML', path: '/sitemap.xml', action: 'Enviar na aba Sitemaps do GSC' },
       { prio: 'P1 - Alta', grupo: 'Feed RSS', path: '/feed.xml', action: 'Validar leitura RSS' },
       { prio: 'P1 - Alta', grupo: 'PWA / SW', path: '/sw.js', action: 'Validar Service Worker' },
-      { prio: 'P1 - Alta', grupo: 'Catálogo JSON', path: '/data/assets-public.json', action: 'Sincronizado com 29 ativos públicos' }
+      { prio: 'P1 - Alta', grupo: 'Catálogo JSON', path: '/data/assets-public.json', action: 'Sincronizado com 31 ativos públicos' }
     ];
 
     let lastReport = null;
