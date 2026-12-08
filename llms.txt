@@ -12,49 +12,49 @@
 
 ## Portfólio Público — 46 ativos públicos (48 ativos no total)
 - **#01 DPCorp Command Center** (Governança · Core · `v2.5.0 (Suite v6.0)`): `https://danilobeer.github.io/projetos/dpcorp-command-center`
-- **#02 AEGIS CORE & AdSilence** (Segurança · Privacidade Mobile · `AdSilence v1.4.0 · AEGIS v1.3.0`): `https://danilobeer.github.io/projetos/aegis-core`
-- **#03 DPNetControl** (Segurança & Rede · `v2.1.1 (build 21)`): `https://danilobeer.github.io/projetos/dpnetcontrol`
+- **#02 Higiene Digital & Silêncio Total** (Segurança · Privacidade Mobile · `Higiene Digital v1.0.4 · Silêncio Total v1.0.4`): `https://danilobeer.github.io/projetos/aegis-core`
+- **#03 Rede em Foco** (Segurança & Rede · `v2.1.5`): `https://danilobeer.github.io/projetos/dpnetcontrol`
 - **#04 DPSysDoctor** (Diagnóstico · Hardware · `v1.3.0 (build 13)`): `https://danilobeer.github.io/projetos/dpsysdoctor`
-- **#05 DP Files** (Produtividade · Arquivos · `v2.4.1 (build 24)`): `https://danilobeer.github.io/projetos/dp-files`
-- **#06 DPRadar** (Android · Scanner POS · `v1.4.0`): `https://danilobeer.github.io/projetos/dpradar`
-- **#07 AuraCast TV** (Streaming · Smart TV · `v1.3.0`): `https://danilobeer.github.io/projetos/auracast-tv`
-- **#08 DPMultiTela** (Produtividade · Multi-Display · `v2.3.0 (build 22)`): `https://danilobeer.github.io/projetos/dpmultitela`
-- **#09 DPSmartHome** (Casa Conectada & IoT · `v1.6.0 (build 16)`): `https://danilobeer.github.io/projetos/dpsmarthome`
+- **#05 Arquivo Fácil** (Produtividade · Arquivos · `v2.4.5 (build 29)`): `https://danilobeer.github.io/projetos/dp-files`
+- **#06 PingRadar** (Android · Scanner POS · `v1.3.4`): `https://danilobeer.github.io/projetos/dpradar`
+- **#07 CineCasa** (Streaming · Smart TV · `v1.3.4`): `https://danilobeer.github.io/projetos/auracast-tv`
+- **#08 MultiTela** (Produtividade · Multi-Display · `v2.3.4`): `https://danilobeer.github.io/projetos/dpmultitela`
+- **#09 Aconchego** (Casa Conectada & IoT · `v1.6.4 (build 20)`): `https://danilobeer.github.io/projetos/aconchego`
 - **#10 DP Creator Hub** (SaaS · Criadores & IA · `v3.3.2`): `https://danilobeer.github.io/projetos/dp-creator`
-- **#11 DPStudioIA** (IA Generativa · Criação · `v2.7.0 (build 27)`): `https://danilobeer.github.io/projetos/dpstudioia`
-- **#12 TokLiveAssistantApp** (IA & Live Streaming · `v1.1.0 (build 11)`): `https://danilobeer.github.io/projetos/toklive`
-- **#13 EscalaFlow 5x2** (Operações · Escalas 5x2 · `v1.3.0-commercial`): `https://danilobeer.github.io/projetos/escalaflow`
-- **#14 GiroSync Global** (Operações · Inventário AR & SOC 1 · `v2.0.0-global`): `https://danilobeer.github.io/projetos/girosync`
-- **#15 RBCTC — Revista Científica** (Ciência · Diamond Open Access · `v3.2.0 (CC-BY 4.0)` · apps Android `v1.0.1`): `https://danilobeer.github.io/projetos/rbctc`
-- **#16 DP VoIP & Cloud Comm** (Segurança · Voz Zero-Trust (ZTV) · `v1.0.0-ZTV`): `https://danilobeer.github.io/projetos/dp-cloudcomm`
-- **#17 Look BrewLab 4.0** (Engenharia Cervejeira & IoT · `v1.1.0-LAB`): `https://danilobeer.github.io/projetos/look-brewlab`
-- **#19 DP Shift & Ops** (Operações · Força de Trabalho 5x2 · `v1.0.0-OPS`): `https://danilobeer.github.io/projetos/dp-shift-ops`
-- **#20 Core Studio Flow** (Mídia · Esteira FFmpeg & SHA-256 · `v1.0.0-MEDIA`): `https://danilobeer.github.io/projetos/core-studio-flow`
-- **#22 DP OmniDesk IA** (IA · Atendimento Multi-Fila Isolado · `v1.0.0`): `https://danilobeer.github.io/projetos/dp-omnidesk-ia`
-- **#23 DP Fiscal & Margem Express** (Operações · Fiscal NF-e & Margem · `v1.0.0`): `https://danilobeer.github.io/projetos/fiscal-margem`
-- **#24 Look Beer®** (Marca · Cultura & Experiências · `v1.1.0 (build 11)`): `https://danilobeer.github.io/projetos/look-beer`
+- **#11 Rascunho** (IA Generativa · Criação · `v1.0.4`): `https://danilobeer.github.io/projetos/rascunho`
+- **#12 NoAr** (IA & Live Streaming · `v1.0.4`): `https://danilobeer.github.io/projetos/noar`
+- **#13 EscalaFlow 5x2** (Operações · Escalas 5x2 · `v1.3.4`): `https://danilobeer.github.io/projetos/escalaflow`
+- **#14 GiroSync Global** (Operações · Inventário AR & SOC 1 · `v2.0.4`): `https://danilobeer.github.io/projetos/girosync`
+- **#15 RBCTC — Revista Científica** (Ciência · Diamond Open Access · `v3.2.0 (CC-BY 4.0)` · apps Android `v1.0.5`): `https://danilobeer.github.io/projetos/rbctc`
+- **#16 FalaPro** (Segurança · Voz Zero-Trust (ZTV) · `v1.0.4`): `https://danilobeer.github.io/projetos/falapro`
+- **#17 Look BrewLab 4.0** (Engenharia Cervejeira & IoT · `v1.1.4`): `https://danilobeer.github.io/projetos/look-brewlab`
+- **#19 TurnoCerto** (Operações · Força de Trabalho 5x2 · `v1.0.4`): `https://danilobeer.github.io/projetos/dp-shift-ops`
+- **#20 Decupagem** (Mídia · Esteira FFmpeg & SHA-256 · `v1.0.4`): `https://danilobeer.github.io/projetos/decupagem`
+- **#22 Protocolo** (IA · Atendimento Multi-Fila Isolado · `v1.0.4`): `https://danilobeer.github.io/projetos/protocolo`
+- **#23 Margem Livre** (Operações · Fiscal NF-e & Margem · `v1.0.4`): `https://danilobeer.github.io/projetos/fiscal-margem`
+- **#24 Look Beer®** (Marca · Cultura & Experiências · `v1.0.4`): `https://danilobeer.github.io/projetos/look-beer`
 - **#25 Core Studios & Automação** (Estúdio · Mídia & Pipelines DP4 · `Suite v2.1 (DP4)`): `https://danilobeer.github.io/projetos/core-studios`
-- **#26 DPCorp KineticPulse** (Android · Performance & Háptica · `v1.0.0`): `https://danilobeer.github.io/projetos/kinetic-pulse`
-- **#27 PulseTap AOSP** (Android · Utilitário AOSP · `v1.0.0-AOSP`): `https://danilobeer.github.io/projetos/pulsetap`
+- **#26 KineticPulse** (Android · Performance & Háptica · `v1.0.4`): `https://danilobeer.github.io/projetos/kinetic-pulse`
+- **#27 TouchLab** (Android · Utilitário AOSP · `v1.0.4`): `https://danilobeer.github.io/projetos/touchlab`
 - **#28 DPGames · LEVANTE-SE** (Games · 3D Android · `v3.3.0`): `https://danilobeer.github.io/projetos/levante-se`
 - **#29 DPCorp OmniLoja & Store Mobile** (Varejo · Loja & Vitrine Mobile · `v2.0.0`): `https://danilobeer.github.io/projetos/omniloja`
 - **#30 Preço Certo Pro** (Varejo · Consultor de Preços · `v1.3.0`): `https://danilobeer.github.io/projetos/preco-certo-pro`
 - **#31 Nosso Portal Android** (Ecossistema · App Oficial · `v1.1.0`): `https://danilobeer.github.io/projetos/nosso-portal-app`
-- **#32 DP Rafael** (IA · Assistente Pessoal · `v1.0.1`): `https://danilobeer.github.io/projetos/dp-rafael`
-- **#33 DPFinanças** (Finanças · Pessoal & PME · `v1.0.0`): `https://danilobeer.github.io/projetos/dp-financas`
-- **#34 DPCurta** (Android · Edição de Vídeo · `v1.0.0`): `https://danilobeer.github.io/projetos/dp-curta`
-- **#37 DPJogos** (Android · Jogos & Entretenimento · `v1.0.0`): `https://danilobeer.github.io/projetos/dp-jogos`
-- **#38 DPQuiz** (Android · Jogos & Educação · `v1.0.0`): `https://danilobeer.github.io/projetos/dp-quiz`
-- **#35 DPEditorFoto** (Android · Edição de Fotos · `v1.0.0`): `https://danilobeer.github.io/projetos/dp-editor-foto`
-- **#36 DPCapas** (Android · Design & Capas · `v1.0.0`): `https://danilobeer.github.io/projetos/dp-capas`
-- **#39 DPCobra** (Android · Jogos Arcade · `v1.0.0`): `https://danilobeer.github.io/projetos/dp-cobra`
-- **#40 DPQuebra-Blocos** (Android · Jogos Arcade · `v1.0.0`): `https://danilobeer.github.io/projetos/dp-quebra-blocos`
-- **#41 DPCampoMinado** (Android · Jogos Arcade · `v1.0.0`): `https://danilobeer.github.io/projetos/dp-campo-minado`
-- **#42 DPBlocos** (Android · Jogos Arcade · `v1.0.0`): `https://danilobeer.github.io/projetos/dp-blocos`
+- **#32 Rafael** (IA · Assistente Pessoal · `v1.0.2`): `https://danilobeer.github.io/projetos/rafael`
+- **#33 Pode Gastar** (Finanças · Pessoal & PME · `v1.0.2`): `https://danilobeer.github.io/projetos/pode-gastar`
+- **#34 CortaCena** (Android · Edição de Vídeo · `v1.0.2`): `https://danilobeer.github.io/projetos/corta-cena`
+- **#37 Mesa de Jogos** (Android · Jogos & Entretenimento · `v1.0.1`): `https://danilobeer.github.io/projetos/mesa-de-jogos`
+- **#38 Sabe Mais** (Android · Jogos & Educação · `v1.0.1`): `https://danilobeer.github.io/projetos/sabe-mais`
+- **#35 Retoca** (Android · Edição de Fotos · `v1.0.2`): `https://danilobeer.github.io/projetos/retoca`
+- **#36 CapaPronta** (Android · Design & Capas · `v1.0.2`): `https://danilobeer.github.io/projetos/capa-pronta`
+- **#39 Sucuri** (Android · Jogos Arcade · `v1.0.1`): `https://danilobeer.github.io/projetos/sucuri`
+- **#40 Rebate!** (Android · Jogos Arcade · `v1.0.1`): `https://danilobeer.github.io/projetos/rebate`
+- **#41 Desarma!** (Android · Jogos Arcade · `v1.0.1`): `https://danilobeer.github.io/projetos/desarma`
+- **#42 Linha Certa** (Android · Jogos Arcade · `v1.0.1`): `https://danilobeer.github.io/projetos/linha-certa`
 
-- **#43 DP2048** (Android · Jogos & Lógica · `v1.0.0`): `https://danilobeer.github.io/projetos/dp2048`
-- **#44 DPSudoku** (Android · Jogos & Lógica · `v1.0.0`): `https://danilobeer.github.io/projetos/dpsudoku`
-- **#45 DPMemória** (Android · Jogos & Memória · `v1.0.0`): `https://danilobeer.github.io/projetos/dpmemoria`
-- **#46 DPDesliza** (Android · Jogos & Lógica · `v1.0.0`): `https://danilobeer.github.io/projetos/dpdesliza`
-- **#47 Dpify** (Android · Produtividade · Arquivos · `v1.0.3`): `https://danilobeer.github.io/projetos/dpify`
-- **#48 DPComércio** (Comercial · Gestão & PDV · `v1.0.0`): `https://danilobeer.github.io/projetos/dp-comercio`
+- **#43 Dobra!** (Android · Jogos & Lógica · `v1.0.1`): `https://danilobeer.github.io/projetos/dobra`
+- **#44 Grade Nove** (Android · Jogos & Lógica · `v1.0.1`): `https://danilobeer.github.io/projetos/grade-nove`
+- **#45 Lembra!** (Android · Jogos & Memória · `v1.0.1`): `https://danilobeer.github.io/projetos/lembra`
+- **#46 Desliza** (Android · Jogos & Lógica · `v1.0.1`): `https://danilobeer.github.io/projetos/desliza`
+- **#47 Dpify** (Android · Produtividade · Arquivos · `v1.0.4`): `https://danilobeer.github.io/projetos/dpify`
+- **#48 CaixaPronta** (Comercial · Gestão & PDV · `v1.0.1`): `https://danilobeer.github.io/projetos/caixa-pronta`

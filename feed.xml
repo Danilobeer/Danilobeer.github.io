@@ -5,7 +5,135 @@
     <link>https://danilobeer.github.io/</link>
     <description>Lançamentos, engenharia de software Zero-Trust, IA, ciência aberta (RBCTC) e inovação do Grupo DP.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Tue, 08 Dec 2026 01:52:45 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 03:03:47 +0000</lastBuildDate>
+    <item>
+      <title>Rafael v1.0.2 — Assistente pessoal do ecossistema DPCorp: conversa por voz e texto, busca web real (DuckDuckGo), notas, listas, lembretes, rascunhos e resumos salvos no aparelho, skills em JSON e hub de apps — tudo offline, sem conta e sem Firebase.</title>
+      <link>https://danilobeer.github.io/projetos/rafael</link>
+      <guid>https://danilobeer.github.io/projetos/rafael#v102</guid>
+      <pubDate>Tue, 08 Dec 2026 03:03:47 +0000</pubDate>
+      <category>IA · Assistente Pessoal</category>
+      <description>Rafael v1.0.2: Assistente pessoal do ecossistema DPCorp: conversa por voz e texto, busca web real (DuckDuckGo), notas, listas, lembretes, rascunhos e resumos salvos no aparelho, skills em JSON e hub de apps — tudo offline, sem conta e sem Firebase. Novo nome e identidade própria na v1.0.2: antes DP Rafael, agora Rafael. Mesmo pacote Android e mesmos dados salvos — atualiza por cima. Sem Firebase, sem login e sem telemetria.</description>
+    </item>
+    <item>
+      <title>CaixaPronta v1.0.1 — Gestão comercial e PDV offline para lojas: vender no balcão, controlar estoque, fiado, orçamentos, contas e relatórios — em reais, sem conta e sem Firebase.</title>
+      <link>https://danilobeer.github.io/projetos/caixa-pronta</link>
+      <guid>https://danilobeer.github.io/projetos/caixa-pronta#v101</guid>
+      <pubDate>Tue, 08 Dec 2026 03:03:47 +0000</pubDate>
+      <category>Comercial · Gestão &amp; PDV</category>
+      <description>CaixaPronta v1.0.1: Gestão comercial e PDV offline para lojas: vender no balcão, controlar estoque, fiado, orçamentos, contas e relatórios — em reais, sem conta e sem Firebase. Novo nome e identidade própria na v1.0.1: antes DPComércio, agora CaixaPronta. Mesmo pacote Android e mesmos dados salvos — atualiza por cima. Sem Firebase, sem login e sem telemetria.</description>
+    </item>
+    <item>
+      <title>Pode Gastar v1.0.2 — Controle financeiro pessoal offline: Safe-to-Spend semanal, patrimônio líquido, planejador de dívidas avalanche/bola de neve, contas fixas, metas e valores emprestados — em reais, sem conta e sem Firebase.</title>
+      <link>https://danilobeer.github.io/projetos/pode-gastar</link>
+      <guid>https://danilobeer.github.io/projetos/pode-gastar#v102</guid>
+      <pubDate>Tue, 08 Dec 2026 03:03:47 +0000</pubDate>
+      <category>Finanças · Pessoal &amp; PME</category>
+      <description>Pode Gastar v1.0.2: Controle financeiro pessoal offline: Safe-to-Spend semanal, patrimônio líquido, planejador de dívidas avalanche/bola de neve, contas fixas, metas e valores emprestados — em reais, sem conta e sem Firebase. Novo nome e identidade própria na v1.0.2: antes DPFinanças, agora Pode Gastar. Mesmo pacote Android e mesmos dados salvos — atualiza por cima. Sem Firebase, sem login e sem telemetria.</description>
+    </item>
+    <item>
+      <title>Mesa de Jogos v1.0.1 — Hub com 7 jogos clássicos — Empurra-Caixas, Reversi, Cinco em Linha, Nonograma, Combina 3, Pingue-Pongue e Sequência de Cores — com recordes locais, sem conta e sem Firebase.</title>
+      <link>https://danilobeer.github.io/projetos/mesa-de-jogos</link>
+      <guid>https://danilobeer.github.io/projetos/mesa-de-jogos#v101</guid>
+      <pubDate>Tue, 08 Dec 2026 03:03:47 +0000</pubDate>
+      <category>Android · Jogos &amp; Entretenimento</category>
+      <description>Mesa de Jogos v1.0.1: Hub com 7 jogos clássicos — Empurra-Caixas, Reversi, Cinco em Linha, Nonograma, Combina 3, Pingue-Pongue e Sequência de Cores — com recordes locais, sem conta e sem Firebase. Novo nome e identidade própria na v1.0.1: antes DPJogos, agora Mesa de Jogos. Mesmo pacote Android e mesmos dados salvos — atualiza por cima. Sem Firebase, sem login e sem telemetria.</description>
+    </item>
+    <item>
+      <title>Sabe Mais v1.0.1 — Quiz de conhecimentos gerais em português: 8 categorias, 3 dificuldades, timer, explicações, conquistas e recordes por categoria — 100% offline, sem conta e sem Firebase.</title>
+      <link>https://danilobeer.github.io/projetos/sabe-mais</link>
+      <guid>https://danilobeer.github.io/projetos/sabe-mais#v101</guid>
+      <pubDate>Tue, 08 Dec 2026 03:03:47 +0000</pubDate>
+      <category>Android · Jogos &amp; Educação</category>
+      <description>Sabe Mais v1.0.1: Quiz de conhecimentos gerais em português: 8 categorias, 3 dificuldades, timer, explicações, conquistas e recordes por categoria — 100% offline, sem conta e sem Firebase. Novo nome e identidade própria na v1.0.1: antes DPQuiz, agora Sabe Mais. Mesmo pacote Android e mesmos dados salvos — atualiza por cima. Sem Firebase, sem login e sem telemetria.</description>
+    </item>
+    <item>
+      <title>Sucuri v1.0.1 — Jogo da cobrinha offline: coma, cresça e desvie — grade 20×20, 3 velocidades, sons sintetizados e recorde local, sem conta e sem Firebase.</title>
+      <link>https://danilobeer.github.io/projetos/sucuri</link>
+      <guid>https://danilobeer.github.io/projetos/sucuri#v101</guid>
+      <pubDate>Tue, 08 Dec 2026 03:03:47 +0000</pubDate>
+      <category>Android · Jogos Arcade</category>
+      <description>Sucuri v1.0.1: Jogo da cobrinha offline: coma, cresça e desvie — grade 20×20, 3 velocidades, sons sintetizados e recorde local, sem conta e sem Firebase. Novo nome e identidade própria na v1.0.1: antes DPCobra, agora Sucuri. Mesmo pacote Android e mesmos dados salvos — atualiza por cima. Sem Firebase, sem login e sem telemetria.</description>
+    </item>
+    <item>
+      <title>Rebate! v1.0.1 — Quebra-blocos neon: 5 fases, 8 poderes, 3 raquetes com habilidades próprias e multibola, sem conta e sem Firebase.</title>
+      <link>https://danilobeer.github.io/projetos/rebate</link>
+      <guid>https://danilobeer.github.io/projetos/rebate#v101</guid>
+      <pubDate>Tue, 08 Dec 2026 03:03:47 +0000</pubDate>
+      <category>Android · Jogos Arcade</category>
+      <description>Rebate! v1.0.1: Quebra-blocos neon: 5 fases, 8 poderes, 3 raquetes com habilidades próprias e multibola, sem conta e sem Firebase. Novo nome e identidade própria na v1.0.1: antes DPQuebra-Blocos, agora Rebate!. Mesmo pacote Android e mesmos dados salvos — atualiza por cima. Sem Firebase, sem login e sem telemetria.</description>
+    </item>
+    <item>
+      <title>Desarma! v1.0.1 — O clássico campo minado: 3 níveis, primeiro toque sempre seguro, modo bandeira e melhores tempos por nível, sem conta e sem Firebase.</title>
+      <link>https://danilobeer.github.io/projetos/desarma</link>
+      <guid>https://danilobeer.github.io/projetos/desarma#v101</guid>
+      <pubDate>Tue, 08 Dec 2026 03:03:47 +0000</pubDate>
+      <category>Android · Jogos Arcade</category>
+      <description>Desarma! v1.0.1: O clássico campo minado: 3 níveis, primeiro toque sempre seguro, modo bandeira e melhores tempos por nível, sem conta e sem Firebase. Novo nome e identidade própria na v1.0.1: antes DPCampoMinado, agora Desarma!. Mesmo pacote Android e mesmos dados salvos — atualiza por cima. Sem Firebase, sem login e sem telemetria.</description>
+    </item>
+    <item>
+      <title>Linha Certa v1.0.1 — Peças que caem: rotações com impulsos de parede, peça fantasma, guardar peça, próximas 5 peças e 4 velocidades, sem conta e sem Firebase.</title>
+      <link>https://danilobeer.github.io/projetos/linha-certa</link>
+      <guid>https://danilobeer.github.io/projetos/linha-certa#v101</guid>
+      <pubDate>Tue, 08 Dec 2026 03:03:47 +0000</pubDate>
+      <category>Android · Jogos Arcade</category>
+      <description>Linha Certa v1.0.1: Peças que caem: rotações com impulsos de parede, peça fantasma, guardar peça, próximas 5 peças e 4 velocidades, sem conta e sem Firebase. Novo nome e identidade própria na v1.0.1: antes DPBlocos, agora Linha Certa. Mesmo pacote Android e mesmos dados salvos — atualiza por cima. Sem Firebase, sem login e sem telemetria.</description>
+    </item>
+    <item>
+      <title>Dobra! v1.0.1 — Clássico 2048 offline: some as peças no tabuleiro 4×4, chegue ao 2048 e continue além — desfazer, recorde salvo e partida retomada, sem conta e sem Firebase.</title>
+      <link>https://danilobeer.github.io/projetos/dobra</link>
+      <guid>https://danilobeer.github.io/projetos/dobra#v101</guid>
+      <pubDate>Tue, 08 Dec 2026 03:03:47 +0000</pubDate>
+      <category>Android · Jogos &amp; Lógica</category>
+      <description>Dobra! v1.0.1: Clássico 2048 offline: some as peças no tabuleiro 4×4, chegue ao 2048 e continue além — desfazer, recorde salvo e partida retomada, sem conta e sem Firebase. Novo nome e identidade própria na v1.0.1: antes DP2048, agora Dobra!. Mesmo pacote Android e mesmos dados salvos — atualiza por cima. Sem Firebase, sem login e sem telemetria.</description>
+    </item>
+    <item>
+      <title>Grade Nove v1.0.1 — Sudoku 9×9 com gerador próprio e solução única garantida: 3 dificuldades, modo notas, dicas e recordes por dificuldade — 100% offline, sem conta e sem Firebase.</title>
+      <link>https://danilobeer.github.io/projetos/grade-nove</link>
+      <guid>https://danilobeer.github.io/projetos/grade-nove#v101</guid>
+      <pubDate>Tue, 08 Dec 2026 03:03:47 +0000</pubDate>
+      <category>Android · Jogos &amp; Lógica</category>
+      <description>Grade Nove v1.0.1: Sudoku 9×9 com gerador próprio e solução única garantida: 3 dificuldades, modo notas, dicas e recordes por dificuldade — 100% offline, sem conta e sem Firebase. Novo nome e identidade própria na v1.0.1: antes DPSudoku, agora Grade Nove. Mesmo pacote Android e mesmos dados salvos — atualiza por cima. Sem Firebase, sem login e sem telemetria.</description>
+    </item>
+    <item>
+      <title>Lembra! v1.0.1 — Jogo da memória offline: vire as cartas e encontre todos os pares — 3 tamanhos de tabuleiro (4×4, 6×5 e 8×5), timer e recordes por nível, sem conta e sem Firebase.</title>
+      <link>https://danilobeer.github.io/projetos/lembra</link>
+      <guid>https://danilobeer.github.io/projetos/lembra#v101</guid>
+      <pubDate>Tue, 08 Dec 2026 03:03:47 +0000</pubDate>
+      <category>Android · Jogos &amp; Memória</category>
+      <description>Lembra! v1.0.1: Jogo da memória offline: vire as cartas e encontre todos os pares — 3 tamanhos de tabuleiro (4×4, 6×5 e 8×5), timer e recordes por nível, sem conta e sem Firebase. Novo nome e identidade própria na v1.0.1: antes DPMemória, agora Lembra!. Mesmo pacote Android e mesmos dados salvos — atualiza por cima. Sem Firebase, sem login e sem telemetria.</description>
+    </item>
+    <item>
+      <title>Desliza v1.0.1 — Quebra-cabeça deslizante offline: o clássico jogo do 15 em 3×3, 4×4 e 5×5, sempre solucionável — desfazer, timer e recordes por tamanho, sem conta e sem Firebase.</title>
+      <link>https://danilobeer.github.io/projetos/desliza</link>
+      <guid>https://danilobeer.github.io/projetos/desliza#v101</guid>
+      <pubDate>Tue, 08 Dec 2026 03:03:47 +0000</pubDate>
+      <category>Android · Jogos &amp; Lógica</category>
+      <description>Desliza v1.0.1: Quebra-cabeça deslizante offline: o clássico jogo do 15 em 3×3, 4×4 e 5×5, sempre solucionável — desfazer, timer e recordes por tamanho, sem conta e sem Firebase. Novo nome e identidade própria na v1.0.1: antes DPDesliza, agora Desliza. Mesmo pacote Android e mesmos dados salvos — atualiza por cima. Sem Firebase, sem login e sem telemetria.</description>
+    </item>
+    <item>
+      <title>Retoca v1.0.2 — Editor de fotos completo e offline: corte com proporções, girar e espelhar, desenho, formas, texto e 10 filtros — sem conta e sem Firebase.</title>
+      <link>https://danilobeer.github.io/projetos/retoca</link>
+      <guid>https://danilobeer.github.io/projetos/retoca#v102</guid>
+      <pubDate>Tue, 08 Dec 2026 03:03:47 +0000</pubDate>
+      <category>Android · Edição de Fotos</category>
+      <description>Retoca v1.0.2: Editor de fotos completo e offline: corte com proporções, girar e espelhar, desenho, formas, texto e 10 filtros — sem conta e sem Firebase. Novo nome e identidade própria na v1.0.2: antes DPEditorFoto, agora Retoca. Mesmo pacote Android e mesmos dados salvos — atualiza por cima. Sem Firebase, sem login e sem telemetria.</description>
+    </item>
+    <item>
+      <title>CapaPronta v1.0.2 — Criador de capas e thumbnails offline: 12 estilos prontos, molduras de dispositivo, formatos por destino e exportação em lote.</title>
+      <link>https://danilobeer.github.io/projetos/capa-pronta</link>
+      <guid>https://danilobeer.github.io/projetos/capa-pronta#v102</guid>
+      <pubDate>Tue, 08 Dec 2026 03:03:47 +0000</pubDate>
+      <category>Android · Design &amp; Capas</category>
+      <description>CapaPronta v1.0.2: Criador de capas e thumbnails offline: 12 estilos prontos, molduras de dispositivo, formatos por destino e exportação em lote. Novo nome e identidade própria na v1.0.2: antes DPCapas, agora CapaPronta. Mesmo pacote Android e mesmos dados salvos — atualiza por cima. Sem Firebase, sem login e sem telemetria.</description>
+    </item>
+    <item>
+      <title>CortaCena v1.0.2 — Editor de vídeo offline no aparelho: linha do tempo, cortes, filtros, textos sobre o vídeo e exportação WebM — sem conta, sem nuvem e sem Firebase.</title>
+      <link>https://danilobeer.github.io/projetos/corta-cena</link>
+      <guid>https://danilobeer.github.io/projetos/corta-cena#v102</guid>
+      <pubDate>Tue, 08 Dec 2026 03:03:47 +0000</pubDate>
+      <category>Android · Edição de Vídeo</category>
+      <description>CortaCena v1.0.2: Editor de vídeo offline no aparelho: linha do tempo, cortes, filtros, textos sobre o vídeo e exportação WebM — sem conta, sem nuvem e sem Firebase. Novo nome e identidade própria na v1.0.2: antes DPCurta, agora CortaCena. Mesmo pacote Android e mesmos dados salvos — atualiza por cima. Sem Firebase, sem login e sem telemetria.</description>
+    </item>
     <item>
       <title>DP2048 v1.0.1 — O clássico 2048 offline: some as peças, chegue ao 2048 e continue além — desfazer, recorde salvo e partida retomada.</title>
       <link>https://danilobeer.github.io/projetos/dp2048</link>

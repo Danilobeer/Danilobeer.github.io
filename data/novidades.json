@@ -3,6 +3,46 @@
  "items": [
   {
    "badge": "NOVO",
+   "cover": "/assets/og-image.webp",
+   "date": "2026-12-07",
+   "route": "/#ecossistema",
+   "summary": "Mesa de Jogos, Sabe Mais, Sucuri, Rebate!, Desarma!, Linha Certa, Dobra!, Grade Nove, Lembra! e Desliza: os 10 jogos ganharam nome próprio, mundo visual próprio e identidade independente — sem o padrão do grupo; o vínculo fica só no crédito discreto “por DPCorp”. Mesmos pacotes e dados salvos; atualizam por cima.",
+   "title": "Identidades independentes — 10 jogos com nome próprio",
+   "type": "jogo",
+   "version": "novas versões"
+  },
+  {
+   "badge": "NOVO",
+   "cover": "/assets/og-image.webp",
+   "date": "2026-12-07",
+   "route": "/#ecossistema",
+   "summary": "Pode Gastar, CortaCena, Retoca, CapaPronta, CaixaPronta e Rafael: as 6 ferramentas ganharam nome próprio e identidade própria, com paleta, monograma e mundo próprios. Mesmos pacotes e dados salvos; atualizam por cima.",
+   "title": "Identidades independentes — 6 ferramentas com nome próprio",
+   "type": "app",
+   "version": "novas versões"
+  },
+  {
+   "badge": "NOVO",
+   "cover": "/assets/og-image.webp",
+   "date": "2026-12-07",
+   "route": "/#ecossistema",
+   "summary": "Higiene Digital, Silêncio Total, Rede em Foco, PingRadar, MultiTela, CineCasa, Arquivo Fácil, TurnoCerto e Margem Livre (Dpify, EscalaFlow 5x2 e GiroSync Global mantiveram o nome): identidade própria por app, tema claro como padrão e crédito discreto “por DPCorp”.",
+   "title": "Identidades independentes — 12 apps com nome próprio",
+   "type": "app",
+   "version": "novas versões"
+  },
+  {
+   "badge": "NOVO",
+   "cover": "/assets/og-image.webp",
+   "date": "2026-12-07",
+   "route": "/#ecossistema",
+   "summary": "Decupagem, Rascunho, NoAr, TouchLab, Protocolo, Aconchego e FalaPro: os 7 apps ganharam nome próprio e identidade própria; KineticPulse, Look Beer®, Look BrewLab 4.0 e RBCTC mantiveram o nome, com paleta aprofundada.",
+   "title": "Identidades independentes — 7 apps com nome próprio",
+   "type": "app",
+   "version": "novas versões"
+  },
+  {
+   "badge": "NOVO",
    "cover": "/assets/dp-comercio.webp",
    "date": "2026-12-07",
    "route": "/projetos/dp-comercio",

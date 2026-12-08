@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Super App DPCorp v2.0 — Ecossistema Unificado (Mobile &amp; Desktop)</title>
-  <meta name="description" content="Aplicativo unificado DPCorp v2.0: 31 ativos, consoles operacionais offline-first com tela dividida, gráficos interativos, backup geral e configurações adaptativas." />
+  <meta name="description" content="Aplicativo unificado DPCorp v2.0: 32 ativos, consoles operacionais offline-first com tela dividida, gráficos interativos, backup geral e configurações adaptativas." />
   <meta name="theme-color" content="#03060D" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -595,16 +595,16 @@
         <div class="sb-section-title">Principal</div>
         <button type="button" class="sb-item active" data-view="home"><span class="sb-icon">🏠</span><span class="sb-label">Início &amp; Gráficos</span></button>
         <button type="button" class="sb-item" data-view="consoles"><span class="sb-icon">⚡</span><span class="sb-label">7 Consoles</span></button>
-        <button type="button" class="sb-item" data-view="assets"><span class="sb-icon">🧩</span><span class="sb-label">31 ativos</span></button>
+        <button type="button" class="sb-item" data-view="assets"><span class="sb-icon">🧩</span><span class="sb-label">32 ativos</span></button>
         <button type="button" class="sb-item" data-view="admin"><span class="sb-icon">🛡️</span><span class="sb-label">Admin &amp; Backup</span></button>
         <button type="button" class="sb-item" data-view="settings"><span class="sb-icon">⚙️</span><span class="sb-label">Configurações</span></button>
 
         <div class="sb-section-title">Acesso Rápido</div>
         <button type="button" class="sb-item" data-open-console="escalaflow"><span class="sb-icon">📅</span><span class="sb-label">EscalaFlow 5x2</span></button>
         <button type="button" class="sb-item" data-open-console="girosync"><span class="sb-icon">📦</span><span class="sb-label">GiroSync Global</span></button>
-        <button type="button" class="sb-item" data-open-console="fiscal"><span class="sb-icon">🧾</span><span class="sb-label">Fiscal &amp; Margem</span></button>
-        <button type="button" class="sb-item" data-open-console="omnidesk"><span class="sb-icon">🎧</span><span class="sb-label">OmniDesk AI</span></button>
-        <button type="button" class="sb-item" data-open-console="cloudcomm"><span class="sb-icon">🎙️</span><span class="sb-label">CloudComm ZTV</span></button>
+        <button type="button" class="sb-item" data-open-console="fiscal"><span class="sb-icon">🧾</span><span class="sb-label">Margem Livre</span></button>
+        <button type="button" class="sb-item" data-open-console="omnidesk"><span class="sb-icon">🎧</span><span class="sb-label">Protocolo</span></button>
+        <button type="button" class="sb-item" data-open-console="cloudcomm"><span class="sb-icon">🎙️</span><span class="sb-label">FalaPro</span></button>
         <button type="button" class="sb-item" data-open-console="brewlab"><span class="sb-icon">🍺</span><span class="sb-label">Look BrewLab 4.0</span></button>
         <button type="button" class="sb-item" data-open-console="syncbridge"><span class="sb-icon">🔄</span><span class="sb-label">SyncBridge GSC</span></button>
       </nav>
@@ -636,7 +636,7 @@
             <div>
               <div id="greetingMeta" class="mono" style="font-size:0.7rem;color:var(--accent);">DPCORP · ECOSSISTEMA OFFLINE-FIRST</div>
               <h1 id="greetingTitle" style="font-size:1.28rem;font-weight:800;margin-top:3px;">Central Unificada DPCorp</h1>
-              <p style="font-size:0.8rem;color:var(--muted);margin-top:3px;">31 ativos, consoles com tela dividida e controles rápidos para mobile e desktop.</p>
+              <p style="font-size:0.8rem;color:var(--muted);margin-top:3px;">32 ativos, consoles com tela dividida e controles rápidos para mobile e desktop.</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn-primary" onclick="switchView('consoles')">⚡ Abrir Consoles</button>
@@ -658,7 +658,7 @@
           <div class="grid-2">
             <div class="card">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-                <h3 style="font-size:0.92rem;font-weight:800;">📊 Ecossistema por Categoria (31 ativos)</h3>
+                <h3 style="font-size:0.92rem;font-weight:800;">📊 Ecossistema por Categoria (32 ativos)</h3>
                 <button type="button" class="btn-outline" style="padding:4px 9px;font-size:0.7rem;" onclick="switchView('assets')">Ver todos</button>
               </div>
               <div id="catChartBox" style="font-size:0.78rem;color:var(--muted);">Carregando gráfico…</div>
@@ -689,14 +689,14 @@
           <div class="console-bar">
             <button type="button" class="ctab active" data-c="escalaflow">📅 EscalaFlow</button>
             <button type="button" class="ctab" data-c="girosync">📦 GiroSync</button>
-            <button type="button" class="ctab" data-c="fiscal">🧾 Fiscal &amp; Margem</button>
+            <button type="button" class="ctab" data-c="fiscal">🧾 Margem Livre</button>
             <button type="button" class="ctab" data-c="omnidesk">🎧 OmniDesk</button>
             <button type="button" class="ctab" data-c="cloudcomm">🎙️ CloudComm</button>
             <button type="button" class="ctab" data-c="brewlab">🍺 BrewLab 4.0</button>
             <button type="button" class="ctab" data-c="syncbridge">🔄 SyncBridge</button>
             <span style="flex:1;"></span>
             <select id="selSplitConsole" class="hidden" style="width:auto;padding:5px 8px;font-size:0.74rem;" title="2º Console na Tela Dividida">
-              <option value="fiscal">2º: Fiscal &amp; Margem</option>
+              <option value="fiscal">2º: Margem Livre</option>
               <option value="brewlab">2º: BrewLab 4.0</option>
               <option value="omnidesk">2º: OmniDesk</option>
               <option value="cloudcomm">2º: CloudComm</option>
@@ -718,10 +718,10 @@
           </div>
         </section>
 
-        <!-- VIEW 3: CATÁLOGO 31 ativos -->
+        <!-- VIEW 3: CATÁLOGO 32 ativos -->
         <section id="view-assets" class="section-wrap hidden animate-view">
           <div class="card" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
-            <input id="assetSearch" class="input" style="max-width:340px;" placeholder="Buscar entre os 31 ativos (nome, pacote, categoria)…" />
+            <input id="assetSearch" class="input" style="max-width:340px;" placeholder="Buscar entre os 32 ativos (nome, pacote, categoria)…" />
             <div id="assetCats" class="seg-group"></div>
           </div>
           <div class="grid-cards" id="assetsGrid"></div>
@@ -813,7 +813,7 @@
               <select id="selStartView" style="max-width:220px;">
                 <option value="home">Início &amp; Gráficos</option>
                 <option value="consoles">7 Consoles Operacionais</option>
-                <option value="assets">Catálogo 31 ativos</option>
+                <option value="assets">Catálogo 32 ativos</option>
                 <option value="admin">Admin &amp; Backup</option>
               </select>
             </div>
@@ -822,9 +822,9 @@
               <select id="selDefaultConsole" style="max-width:220px;">
                 <option value="escalaflow">EscalaFlow 5x2</option>
                 <option value="girosync">GiroSync Global</option>
-                <option value="fiscal">Fiscal &amp; Margem</option>
-                <option value="omnidesk">OmniDesk AI</option>
-                <option value="cloudcomm">CloudComm ZTV</option>
+                <option value="fiscal">Margem Livre</option>
+                <option value="omnidesk">Protocolo</option>
+                <option value="cloudcomm">FalaPro</option>
                 <option value="brewlab">Look BrewLab 4.0</option>
                 <option value="syncbridge">SyncBridge GSC</option>
               </select>
@@ -881,9 +881,9 @@
     const CONSOLES = [
       { id: 'escalaflow', name: 'EscalaFlow 5x2', desc: 'Escalas EC 141/26, trocas e impressão A4.', url: '/modulos/escalaflow/', logo: '/assets/logos/escalaflow.webp' },
       { id: 'girosync', name: 'GiroSync Global', desc: 'Inventário rotativo/geral e divergências.', url: '/modulos/girosync/', logo: '/assets/logos/girosync.webp' },
-      { id: 'fiscal', name: 'Fiscal & Margem', desc: 'Leitor XML NF-e, SKUs e margem líquida.', url: '/modulos/fiscal-margem/', logo: '/assets/logos/fiscal-margem.webp' },
-      { id: 'omnidesk', name: 'OmniDesk AI', desc: 'Atendimento multi-fila e redator LGPD.', url: '/modulos/omnidesk/', logo: '/assets/logos/dp-omnidesk-ia.webp' },
-      { id: 'cloudcomm', name: 'CloudComm ZTV', desc: 'Ramais multi-tenant, PTT e cofre SHA-256.', url: '/modulos/cloudcomm/', logo: '/assets/logos/dp-cloudcomm.webp' },
+      { id: 'fiscal', name: 'Margem Livre', desc: 'Leitor XML NF-e, SKUs e margem líquida.', url: '/modulos/fiscal-margem/', logo: '/assets/logos/fiscal-margem.webp' },
+      { id: 'omnidesk', name: 'Protocolo', desc: 'Atendimento multi-fila e redator LGPD.', url: '/modulos/omnidesk/', logo: '/assets/logos/protocolo.webp' },
+      { id: 'cloudcomm', name: 'FalaPro', desc: 'Ramais multi-tenant, PTT e cofre SHA-256.', url: '/modulos/cloudcomm/', logo: '/assets/logos/falapro.webp' },
       { id: 'brewlab', name: 'Look BrewLab 4.0', desc: 'Lotes, ABV/OG/FG, APPCC e SHA-256.', url: '/modulos/brewlab/', logo: '/assets/logos/look-brewlab.webp' },
       { id: 'syncbridge', name: 'SyncBridge GSC', desc: 'Auditoria de rotas, manifesto Drive e fila Search Console.', url: '/modulos/syncbridge/', logo: '/assets/logo-mark.webp' }
     ];
@@ -959,7 +959,7 @@
     const VIEW_TITLES = {
       home: 'Início · Super App DPCorp',
       consoles: 'Consoles Operacionais',
-      assets: 'Catálogo · 31 ativos DPCorp',
+      assets: 'Catálogo · 32 ativos DPCorp',
       admin: 'Admin & Backup Geral',
       settings: 'Configurações do Aplicativo'
     };

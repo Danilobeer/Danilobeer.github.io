@@ -256,6 +256,38 @@
    "route": "/projetos/dp-comercio",
    "title": "DPComércio",
    "version": "v1.0.1"
+  },
+  {
+   "changes": "10 jogos renomeados com identidade própria: Mesa de Jogos (antes DPJogos), Sabe Mais (DPQuiz), Sucuri (DPCobra), Rebate! (DPQuebra-Blocos), Desarma! (DPCampoMinado), Linha Certa (DPBlocos), Dobra! (DP2048), Grade Nove (DPSudoku), Lembra! (DPMemória) e Desliza (DPDesliza) — todos v1.0.1, mesmos pacotes, recordes e configurações preservados.",
+   "date": "2026-12-07",
+   "kind": "atualizacao",
+   "route": "/#ecossistema",
+   "title": "Identidades independentes — 10 jogos com nome próprio",
+   "version": "novas versões"
+  },
+  {
+   "changes": "6 ferramentas renomeadas com identidade própria: Pode Gastar (antes DPFinanças, v1.0.2), CortaCena (DPCurta, v1.0.2), Retoca (DPEditorFoto, v1.0.2), CapaPronta (DPCapas, v1.0.2), CaixaPronta (DPComércio, v1.0.1) e Rafael (DP Rafael, v1.0.2) — mesmos pacotes, dados salvos preservados.",
+   "date": "2026-12-07",
+   "kind": "atualizacao",
+   "route": "/#ecossistema",
+   "title": "Identidades independentes — 6 ferramentas com nome próprio",
+   "version": "novas versões"
+  },
+  {
+   "changes": "12 apps com identidade própria: Higiene Digital (antes DP Escudo, v1.0.4), Silêncio Total (DP Silêncio, v1.0.4), Rede em Foco (DPNetControl, v2.1.5), PingRadar (DPRadar, v1.3.4), MultiTela (DPMultiTela, v2.3.4), CineCasa (DP CastTV, v1.3.4), Arquivo Fácil (DP Files, v2.4.5), TurnoCerto (DP TurnoCerto, v1.0.4) e Margem Livre (DP Fiscal Margem, v1.0.4, pacote br.com.dpcorp.fiscal); Dpify (v1.0.4), EscalaFlow 5x2 (v1.3.4) e GiroSync Global (v2.0.4) mantiveram o nome.",
+   "date": "2026-12-07",
+   "kind": "atualizacao",
+   "route": "/#ecossistema",
+   "title": "Identidades independentes — 12 apps com nome próprio",
+   "version": "novas versões"
+  },
+  {
+   "changes": "7 apps renomeados com identidade própria: Decupagem (antes DP Pipeline, v1.0.4), Rascunho (DPStudioIA, v1.0.4), NoAr (DP Live Assistant, v1.0.4), TouchLab (DP TouchLab, v1.0.4), Protocolo (DP Desk IA, v1.0.4), Aconchego (DPCorp Casa Inteligente, v1.6.4) e FalaPro (DP VoIP & Cloud Comm, v1.0.4) — mesmos pacotes, dados salvos preservados; KineticPulse (v1.0.4), Look Beer® (v1.0.4), Look BrewLab 4.0 (v1.1.4) e RBCTC Journal / Portal (v1.0.5) mantiveram o nome.",
+   "date": "2026-12-07",
+   "kind": "atualizacao",
+   "route": "/#ecossistema",
+   "title": "Identidades independentes — 7 apps com nome próprio",
+   "version": "novas versões"
   }
  ]
 }

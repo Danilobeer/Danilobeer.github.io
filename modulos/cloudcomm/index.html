@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DP VoIP &amp; Cloud Comm (v1.0.3-ZTV) — Barramento Soberano DTLS-SRTP, SAS &amp; PTT</title>
-  <meta name="description" content="DP VoIP & Cloud Comm (br.com.dpcorp.cloudcomm) — Console Zero-Trust Voice & Zero-Retention com Ramais Multi-Tenant (100/200/300/400), Spectrum Meter 60fps, Código SAS Curve25519, Walkie-Talkie PTT e Cofre SHA-256." />
+  <title>FalaPro (v1.0.4-ZTV) — Barramento Soberano DTLS-SRTP, SAS &amp; PTT</title>
+  <meta name="description" content="FalaPro (br.com.dpcorp.cloudcomm) — Console Zero-Trust Voice & Zero-Retention com Ramais Multi-Tenant (100/200/300/400), Spectrum Meter 60fps, Código SAS Curve25519, Walkie-Talkie PTT e Cofre SHA-256." />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#0E0B1F" />
+  <meta name="theme-color" content="#14101F" />
   <link rel="icon" type="image/webp" href="/modulos/cloudcomm/logo.webp" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
     :root {
-      --bg-deep: #0E0B1F;
-      --card-obs: #1A1533;
-      --cyan-neon: #7C5CFF;
+      --bg-deep: #14101F;
+      --card-obs: #221B30;
+      --cyan-neon: #FF6B5E;
       --green-crypto: #00E676;
       --crimson-crit: #FF2A5F;
     }
@@ -27,9 +27,9 @@
     .mono { font-family: ui-monospace,'Cascadia Mono',Consolas,monospace; }
     .ztv-card { background-color: var(--card-obs); border: 1px solid #1E293B; }
     .tab-btn.active {
-      background: linear-gradient(135deg, rgba(124,92,255,0.22), rgba(0,230,118,0.18));
-      border-color: rgba(124,92,255,0.55);
-      color: #7C5CFF;
+      background: linear-gradient(135deg, rgba(255,107,94,0.22), rgba(0,230,118,0.18));
+      border-color: rgba(255,107,94,0.55);
+      color: #FF6B5E;
     }
     @media print {
       body { display: none !important; } /* Zero-Retention & Anti-Captura equivalente a FLAG_SECURE */
@@ -38,67 +38,82 @@
   <link rel="stylesheet" href="/assets/css/dp-consoles.css" />
 
 <style>
-body.dp-light{background:#F5F3FF!important;color:#17122B!important}
-body.dp-light header{background:#fff!important;border-color:#DDD6FE!important}
-body.dp-light .ztv-card{background:#fff!important;border-color:#DDD6FE!important}
-body.dp-light .text-white{color:#17122B!important}
+body.dp-light{background:#F5F3FF!important;color:#1E1829!important}
+body.dp-light header{background:#fff!important;border-color:#FFD9D4!important}
+body.dp-light .ztv-card{background:#fff!important;border-color:#FFD9D4!important}
+body.dp-light .text-white{color:#1E1829!important}
 body.dp-light .text-slate-300{color:#3D3A52!important}
 body.dp-light .text-slate-400{color:#55516E!important}
 body.dp-light .text-slate-500{color:#6E6A85!important}
-body.dp-light .bg-\[\#0E0B1F\]{background:#fff!important}
-body.dp-light .bg-\[\#1A1533\]{background:#fff!important}
-body.dp-light .bg-\[\#14102A\]{background:#fff!important}
+body.dp-light .bg-\[\#14101F\]{background:#fff!important}
+body.dp-light .bg-\[\#221B30\]{background:#fff!important}
+body.dp-light .bg-\[\#14101F\]{background:#fff!important}
 body.dp-light .bg-slate-900{background:#fff!important}
-body.dp-light .border-slate-800{border-color:#DDD6FE!important}
+body.dp-light .border-slate-800{border-color:#FFD9D4!important}
 body.dp-light .border-slate-700{border-color:#C4B5FD!important}
-body.dp-light input,body.dp-light select,body.dp-light textarea{background:#fff!important;color:#17122B!important}
+body.dp-light input,body.dp-light select,body.dp-light textarea{background:#fff!important;color:#1E1829!important}
 </style>
 <style>
 .dp-set-overlay{position:fixed;inset:0;z-index:50;background:rgba(3,6,13,.88);display:none;align-items:flex-end;justify-content:center}
-.dp-set-card{width:100%;max-width:460px;max-height:86vh;overflow:auto;margin:0 12px 24px;background:#1A1533;border:1px solid #7C5CFF;border-radius:16px;padding:18px}
-.dp-set-card h2{color:#7C5CFF;margin:0 0 4px;font-size:18px}
-.dp-set-card h3{color:#7C5CFF;margin:16px 0 6px;font-size:14px}
+.dp-set-card{width:100%;max-width:460px;max-height:86vh;overflow:auto;margin:0 12px 24px;background:#221B30;border:1px solid #FF6B5E;border-radius:16px;padding:18px}
+.dp-set-card h2{color:#FF6B5E;margin:0 0 4px;font-size:18px}
+.dp-set-card h3{color:#FF6B5E;margin:16px 0 6px;font-size:14px}
 .dp-set-card p{font-size:14px;line-height:1.5}
 .dp-set-seg{display:flex;gap:8px}
-.dp-set-seg button{flex:1;padding:11px;border-radius:10px;border:1px solid #7C5CFF;background:transparent;color:#7C5CFF;font-weight:700;cursor:pointer;font-size:14px}
-.dp-set-seg button.sel{background:#7C5CFF;color:#101010}
+.dp-set-seg button{flex:1;padding:11px;border-radius:10px;border:1px solid #FF6B5E;background:transparent;color:#FF6B5E;font-weight:700;cursor:pointer;font-size:14px}
+.dp-set-seg button.sel{background:#FF6B5E;color:#101010}
 .dp-set-status{font-size:13px;color:#9AA7B4;margin-top:8px;line-height:1.5}
-.dp-set-btn{display:block;width:100%;padding:12px 16px;border-radius:10px;border:0;background:#7C5CFF;color:#101010;font-weight:700;font-size:15px;cursor:pointer;margin-top:10px}
-.dp-set-btn2{display:block;width:100%;padding:10px 14px;border-radius:10px;background:transparent;color:#7C5CFF;border:1px solid #7C5CFF;font-weight:700;font-size:14px;cursor:pointer;margin-top:8px}
+.dp-set-btn{display:block;width:100%;padding:12px 16px;border-radius:10px;border:0;background:#FF6B5E;color:#101010;font-weight:700;font-size:15px;cursor:pointer;margin-top:10px}
+.dp-set-btn2{display:block;width:100%;padding:10px 14px;border-radius:10px;background:transparent;color:#FF6B5E;border:1px solid #FF6B5E;font-weight:700;font-size:14px;cursor:pointer;margin-top:8px}
 .dp-set-danger{display:block;width:100%;padding:10px 14px;border-radius:10px;background:#3A0D0D;color:#FF9A9A;border:1px solid #7A1F1F;font-size:14px;cursor:pointer;margin-top:8px}
-.dp-set-card select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #322A5E;background:#0E0B1F;color:inherit;font-size:15px}
+.dp-set-card select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #322A5E;background:#14101F;color:inherit;font-size:15px}
 body.dp-light .dp-set-overlay{background:rgba(60,45,10,.45)}
-body.dp-light .dp-set-card{background:#fff;border-color:#4A2FD6}
-body.dp-light .dp-set-card h2,body.dp-light .dp-set-card h3{color:#4A2FD6}
+body.dp-light .dp-set-card{background:#fff;border-color:#D94A3E}
+body.dp-light .dp-set-card h2,body.dp-light .dp-set-card h3{color:#D94A3E}
 body.dp-light .dp-set-status{color:#5E5878}
-body.dp-light .dp-set-seg button{color:#4A2FD6;border-color:#4A2FD6}
-body.dp-light .dp-set-seg button.sel{background:#7C5CFF;color:#101010}
-body.dp-light .dp-set-btn2{color:#4A2FD6;border-color:#4A2FD6}
-body.dp-light .dp-set-card select{background:#fff!important;color:#17122B!important}
-</style><style>.logo-hero{display:flex;align-items:center;gap:12px;padding:14px 16px 4px;animation:logoIn .7s ease both}.logo-hero img{width:64px;height:64px;object-fit:contain;background:transparent;filter:drop-shadow(0 0 14px rgba(124,92,255,.45));animation:logoFloat 4s ease-in-out 1s infinite}.logo-hero .lg-t{font-size:13px;color:#94A3B8}.logo-hero .lg-t b{display:block;font-size:17px;color:#F8FAFC}@keyframes logoIn{from{opacity:0;transform:translateY(-10px) scale(.96)}to{opacity:1;transform:none}}@keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@media (prefers-reduced-motion:reduce){.logo-hero,.logo-hero img{animation:none}}body.dp-light .logo-hero .lg-t{color:#5E5878}body.dp-light .logo-hero .lg-t b{color:#17122B}</style></head>
+body.dp-light .dp-set-seg button{color:#D94A3E;border-color:#D94A3E}
+body.dp-light .dp-set-seg button.sel{background:#FF6B5E;color:#101010}
+body.dp-light .dp-set-btn2{color:#D94A3E;border-color:#D94A3E}
+body.dp-light .dp-set-card select{background:#fff!important;color:#1E1829!important}
+</style><style>.logo-hero{display:flex;align-items:center;gap:12px;padding:14px 16px 4px;animation:logoIn .7s ease both}.logo-hero img{width:64px;height:64px;object-fit:contain;background:transparent;filter:drop-shadow(0 0 14px rgba(255,107,94,.45));animation:logoFloat 4s ease-in-out 1s infinite}.logo-hero .lg-t{font-size:13px;color:#94A3B8}.logo-hero .lg-t b{display:block;font-size:17px;color:#F8FAFC}@keyframes logoIn{from{opacity:0;transform:translateY(-10px) scale(.96)}to{opacity:1;transform:none}}@keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@media (prefers-reduced-motion:reduce){.logo-hero,.logo-hero img{animation:none}}body.dp-light .logo-hero .lg-t{color:#5E5878}body.dp-light .logo-hero .lg-t b{color:#1E1829}</style><style>
+/* Lote B — identidades independentes: interatividade moderna */
+button,.btn,.btn2,.btn-cyan,.btn-outline,.q-btn,.tab-btn,[role=button]{transition:transform .15s ease,box-shadow .2s ease,background-color .2s ease,border-color .2s ease}
+button:active,.btn:active,.btn2:active,.btn-cyan:active,.btn-outline:active,.q-btn:active,.tab-btn:active{transform:scale(.97)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #FF6B5E;outline-offset:2px}
+.card{animation:lbFadeUp .45s ease both}
+.card:nth-child(2){animation-delay:.05s}.card:nth-child(3){animation-delay:.1s}.card:nth-child(4){animation-delay:.15s}
+@keyframes lbFadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#toast,.toast{animation:lbToastIn .25s ease both}
+@keyframes lbToastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#dpcorpAuthBtn{background:#1E1829!important;color:#FF6B5E!important;border-color:#FF6B5E!important}
+.logo-hero img{filter:drop-shadow(0 0 14px rgba(255,107,94,.45))}
+@media (prefers-reduced-motion:reduce){.card,#toast,.toast{animation:none}}
+.fp-wave{display:flex;align-items:center;gap:3px;height:22px;margin-top:6px}.fp-wave i{width:3px;background:#FF6B5E;border-radius:2px;animation:fpWave 1.1s ease-in-out infinite}.fp-wave i:nth-child(1){height:8px}.fp-wave i:nth-child(2){height:16px;animation-delay:.1s}.fp-wave i:nth-child(3){height:22px;animation-delay:.2s}.fp-wave i:nth-child(4){height:12px;animation-delay:.3s}.fp-wave i:nth-child(5){height:20px;animation-delay:.4s}.fp-wave i:nth-child(6){height:10px;animation-delay:.5s}.fp-wave i:nth-child(7){height:16px;animation-delay:.6s}@keyframes fpWave{0%,100%{transform:scaleY(.6)}50%{transform:scaleY(1)}}
+</style>
+</head>
 <body class="min-h-screen flex flex-col antialiased">
-  <div class="logo-hero"><img src="/modulos/cloudcomm/logo.webp" alt="Logo DP VoIP &amp; Cloud Comm"><div class="lg-t"><b>DP VoIP &amp; Cloud Comm</b>Offline-first · Sem login</div></div>
+  <div class="logo-hero"><img src="/modulos/cloudcomm/logo.webp" alt="Logo FalaPro"><div class="lg-t"><b>FalaPro</b>Offline-first · Sem login</div></div>
   <div id="toast-box" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- =========================================================================
-       SHELL PRINCIPAL DP VOIP & CLOUD COMM (4 TELAS OFICIAIS + MANUAL)
+       SHELL PRINCIPAL FALAPRO (4 TELAS OFICIAIS + MANUAL)
        ========================================================================= -->
   <div id="appShell" class="flex-1 flex flex-col">
-    <header class="bg-[#14102A] border-b border-slate-800 sticky top-0 z-30">
+    <header class="bg-[#14101F] border-b border-slate-800 sticky top-0 z-30">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <img src="/modulos/cloudcomm/logo.webp" alt="Logo DP VoIP" class="w-10 h-10 rounded-xl border border-[#7C5CFF]/40" />
+          <img src="/modulos/cloudcomm/logo.webp" alt="Logo FalaPro" class="w-10 h-10 rounded-xl border border-[#FF6B5E]/40" />
           <div>
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">
-              DP VoIP &amp; <span class="text-[#7C5CFF]">Cloud Comm</span>
-              <span class="ml-1.5 text-[10px] px-2 py-0.5 rounded bg-[#00E676]/15 border border-[#00E676]/40 text-[#00E676] mono">v1.0.3-LOCAL</span>
-            </h1>
+              FalaPro
+              <span class="ml-1.5 text-[10px] px-2 py-0.5 rounded bg-[#00E676]/15 border border-[#00E676]/40 text-[#00E676] mono">v1.0.4-LOCAL</span>
+            </h1><div class="fp-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             <p class="text-xs text-slate-400 mono" data-i18n="vcSub">br.com.dpcorp.cloudcomm • Persistência Local (RAM/LocalStorage) • Opus 48kHz FEC</p>
           </div>
         </div>
 
         <nav class="flex items-center gap-1.5 overflow-x-auto max-w-full py-0.5">
-          <a href="/" class="px-3 py-1.5 rounded-xl border border-slate-700 hover:border-[#7C5CFF] text-[#7C5CFF] text-xs font-bold whitespace-nowrap transition">← Portal</a><button type="button" id="dpSettingsTopBtn" data-i18n="settings" class="px-3 py-1.5 rounded-xl border border-slate-700 text-[#7C5CFF] text-xs font-bold whitespace-nowrap">⚙ Configurações</button>
+          <a href="/" class="px-3 py-1.5 rounded-xl border border-slate-700 hover:border-[#FF6B5E] text-[#FF6B5E] text-xs font-bold whitespace-nowrap transition">← Portal</a><button type="button" id="dpSettingsTopBtn" data-i18n="settings" class="px-3 py-1.5 rounded-xl border border-slate-700 text-[#FF6B5E] text-xs font-bold whitespace-nowrap">⚙ Configurações</button>
           <button type="button" data-screen="gatekeeper" class="tab-btn active px-3 py-1.5 rounded-xl border border-slate-800 text-xs font-bold whitespace-nowrap transition" data-i18n="vcTabGate">1. Gatekeeper mTLS</button>
           <button type="button" data-screen="ramais" class="tab-btn px-3 py-1.5 rounded-xl border border-slate-800 text-slate-300 text-xs font-bold whitespace-nowrap transition" data-i18n="vcTabRamais">2. Console de Ramais</button>
           <button type="button" data-screen="chamada" class="tab-btn px-3 py-1.5 rounded-xl border border-slate-800 text-slate-300 text-xs font-bold whitespace-nowrap transition" data-i18n="vcTabChamada">3. Chamada Blindada (SAS/PTT)</button>
@@ -112,33 +127,33 @@ body.dp-light .dp-set-card select{background:#fff!important;color:#17122B!import
       <!-- TELA 1: AUTH-GATE & VERIFICAÇÃO DE INTEGRIDADE -->
       <section id="screen-gatekeeper" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         <div class="lg:col-span-5 flex justify-center">
-          <div class="w-full max-w-[400px] bg-[#0E0B1F] rounded-[2rem] border-[5px] border-slate-800 p-6 shadow-2xl space-y-5 text-center ztv-card">
+          <div class="w-full max-w-[400px] bg-[#14101F] rounded-[2rem] border-[5px] border-slate-800 p-6 shadow-2xl space-y-5 text-center ztv-card">
             <div class="flex justify-between items-center text-[10px] mono text-slate-400">
               <span>ANDROID 14 • FLAG_SECURE</span>
               <span class="text-[#00E676]">● mTLS 1.3 READY</span>
             </div>
-            <img src="/modulos/cloudcomm/logo.webp" alt="Brasão Vetorial Hexagonal" class="w-28 h-28 mx-auto rounded-3xl ring-2 ring-[#7C5CFF]/40 shadow-xl" />
+            <img src="/modulos/cloudcomm/logo.webp" alt="Brasão Vetorial Hexagonal" class="w-28 h-28 mx-auto rounded-3xl ring-2 ring-[#FF6B5E]/40 shadow-xl" />
             <div>
               <h2 class="text-xl font-extrabold text-white" data-i18n="vcGate">Gatekeeper Soberano ZTV</h2>
-              <p class="text-[11px] text-[#7C5CFF] mono mt-0.5">ATESTAÇÃO DE HARDWARE &amp; CHAVE EFÊMERA</p>
+              <p class="text-[11px] text-[#FF6B5E] mono mt-0.5">ATESTAÇÃO DE HARDWARE &amp; CHAVE EFÊMERA</p>
             </div>
-            <div class="text-left bg-[#0E0B1F] border border-[#00E676]/40 rounded-2xl p-3.5 space-y-2 text-xs mono">
+            <div class="text-left bg-[#14101F] border border-[#00E676]/40 rounded-2xl p-3.5 space-y-2 text-xs mono">
               <div class="flex items-center justify-between"><span class="text-slate-400">Play Integrity API</span><span class="text-[#00E676] font-bold">MEETS_STRONG</span></div>
               <div class="flex items-center justify-between"><span class="text-slate-400">Anti-Root / Frida / Xposed</span><span class="text-[#00E676] font-bold">LIMPO (0 HOOKS)</span></div>
-              <div class="flex items-center justify-between"><span class="text-slate-400">Certificado Cliente mTLS</span><span class="text-[#7C5CFF] font-bold">KEYSTORE HW</span></div>
-              <div class="flex items-center justify-between"><span class="text-slate-400">Coturn TURN HMAC-SHA1</span><span class="text-[#7C5CFF] font-bold">TTL 600s ATIVO</span></div>
+              <div class="flex items-center justify-between"><span class="text-slate-400">Certificado Cliente mTLS</span><span class="text-[#FF6B5E] font-bold">KEYSTORE HW</span></div>
+              <div class="flex items-center justify-between"><span class="text-slate-400">Coturn TURN HMAC-SHA1</span><span class="text-[#FF6B5E] font-bold">TTL 600s ATIVO</span></div>
             </div>
-            <div class="text-left bg-[#0E0B1F] border border-[#7C5CFF]/40 rounded-2xl p-3.5 space-y-2">
+            <div class="text-left bg-[#14101F] border border-[#FF6B5E]/40 rounded-2xl p-3.5 space-y-2">
               <div class="flex items-center justify-between"><span class="text-slate-400 text-xs mono" data-i18n="vcTotpTitle">Código TOTP do Gatekeeper (2º fator local)</span><span id="vcTotpCount" class="text-[#00E676] text-xs mono font-bold">30s</span></div>
-              <div id="vcTotpCode" class="text-center text-3xl font-extrabold tracking-[0.3em] text-[#7C5CFF] mono">······</div>
+              <div id="vcTotpCode" class="text-center text-3xl font-extrabold tracking-[0.3em] text-[#FF6B5E] mono">······</div>
               <p class="text-[11px] text-slate-400">Segredo local (só neste aparelho): <span id="vcTotpSecret" class="mono text-slate-300">—</span></p>
               <div class="flex gap-2">
-                <button type="button" onclick="vcTotpCopy()" data-i18n="vcTotpCopy" class="flex-1 py-2 rounded-xl bg-[#7C5CFF]/15 border border-[#7C5CFF]/40 text-[#7C5CFF] text-xs font-bold cursor-pointer">Copiar código</button>
+                <button type="button" onclick="vcTotpCopy()" data-i18n="vcTotpCopy" class="flex-1 py-2 rounded-xl bg-[#FF6B5E]/15 border border-[#FF6B5E]/40 text-[#FF6B5E] text-xs font-bold cursor-pointer">Copiar código</button>
                 <button type="button" onclick="vcTotpRegen()" data-i18n="vcTotpRegen" class="flex-1 py-2 rounded-xl bg-[#FF2A5F]/15 border border-[#FF2A5F]/40 text-[#FF2A5F] text-xs font-bold cursor-pointer">Gerar novo segredo</button>
               </div>
               <p class="text-[11px] text-slate-500">Código temporário (RFC 6238, 30 s) gerado só neste aparelho — não é validado por servidor. Use-o como segundo fator do perfil local.</p>
             </div>
-            <button type="button" id="btn-connect-bus" class="w-full py-3.5 rounded-xl bg-[#7C5CFF] hover:brightness-110 text-[#0E0B1F] font-extrabold text-sm shadow-lg transition cursor-pointer">
+            <button type="button" id="btn-connect-bus" class="w-full py-3.5 rounded-xl bg-[#FF6B5E] hover:brightness-110 text-[#14101F] font-extrabold text-sm shadow-lg transition cursor-pointer">
               Conectar ao Barramento Seguro →
             </button>
           </div>
@@ -146,21 +161,21 @@ body.dp-light .dp-set-card select{background:#fff!important;color:#17122B!import
 
         <div class="lg:col-span-7 space-y-4">
           <div class="ztv-card rounded-2xl p-6 space-y-4">
-            <span class="text-xs mono text-[#7C5CFF] uppercase tracking-widest">// Topologia Soberana em 3 Camadas</span>
+            <span class="text-xs mono text-[#FF6B5E] uppercase tracking-widest">// Topologia Soberana em 3 Camadas</span>
             <h3 class="text-xl font-extrabold text-white" data-i18n="vcArch">Arquitetura Zero-Trust Voice (ZTV) &amp; Zero-Retention (ZRA)</h3>
             <p class="text-sm text-slate-300 leading-relaxed">
-              O <strong>DP VoIP &amp; Cloud Comm</strong> elimina operadoras públicas, números de telefone pessoais e gravações em nuvem. A negociação usa <strong>WSS Efêmero + ICE Trickle (&lt; 600ms)</strong>, acordo de chaves <strong>ECDH Curve25519</strong> com verificação verbal anti-MITM (<strong>SAS</strong>) e transporte <strong>DTLS-SRTP AES-256-GCM</strong> sobre cluster privado <strong>Coturn Strict-Relay</strong>.
+              O <strong>FalaPro</strong> elimina operadoras públicas, números de telefone pessoais e gravações em nuvem. A negociação usa <strong>WSS Efêmero + ICE Trickle (&lt; 600ms)</strong>, acordo de chaves <strong>ECDH Curve25519</strong> com verificação verbal anti-MITM (<strong>SAS</strong>) e transporte <strong>DTLS-SRTP AES-256-GCM</strong> sobre cluster privado <strong>Coturn Strict-Relay</strong>.
             </p>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-              <div class="p-3.5 rounded-xl bg-[#0E0B1F] border border-slate-800">
+              <div class="p-3.5 rounded-xl bg-[#14101F] border border-slate-800">
                 <strong class="text-[#00E676] mono block mb-1">Opus 48kHz FEC + DTX</strong>
                 Suporta até 25% de perda de pacotes sem retransmissão e suspende pacotes em silêncio (&lt; 0,8% bateria/24h).
               </div>
-              <div class="p-3.5 rounded-xl bg-[#0E0B1F] border border-slate-800">
-                <strong class="text-[#7C5CFF] mono block mb-1">Edge AI NNAPI (&lt; 10ms)</strong>
+              <div class="p-3.5 rounded-xl bg-[#14101F] border border-slate-800">
+                <strong class="text-[#FF6B5E] mono block mb-1">Edge AI NNAPI (&lt; 10ms)</strong>
                 Supressão neural de ruído na NPU local + transcrição on-device processada exclusivamente na RAM.
               </div>
-              <div class="p-3.5 rounded-xl bg-[#0E0B1F] border border-slate-800">
+              <div class="p-3.5 rounded-xl bg-[#14101F] border border-slate-800">
                 <strong class="text-[#FF2A5F] mono block mb-1">Mic Guard &amp; FLAG_SECURE</strong>
                 Bloqueio de prints/gravações de tela e inspeção contínua de hardware contra interceptadores de áudio.
               </div>
@@ -173,12 +188,12 @@ body.dp-light .dp-set-card select{background:#fff!important;color:#17122B!import
       <section id="screen-ramais" class="hidden space-y-5">
         <div class="ztv-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span class="text-xs mono text-[#7C5CFF]">// TELA 2 • DIRETÓRIO OPERACIONAL MULTI-TENANT</span>
+            <span class="text-xs mono text-[#FF6B5E]">// TELA 2 • DIRETÓRIO OPERACIONAL MULTI-TENANT</span>
             <h2 class="text-lg font-extrabold text-white mt-0.5" data-i18n="vcRamais">Console Soberano de Ramais &amp; Presença em Tempo Real</h2>
             <p class="text-xs text-slate-400">Isolamento lógico estrito entre entidades: canais de um grupo jamais vazam sinalização para outro.</p>
           </div>
           <div class="flex flex-wrap gap-2" id="tenant-filter-bar">
-            <button type="button" data-tenant="100" class="tenant-btn px-3 py-1.5 rounded-xl bg-[#7C5CFF] text-[#0E0B1F] text-xs font-extrabold mono">Grupo 100 · DPCorp</button>
+            <button type="button" data-tenant="100" class="tenant-btn px-3 py-1.5 rounded-xl bg-[#FF6B5E] text-[#14101F] text-xs font-extrabold mono">Grupo 100 · DPCorp</button>
             <button type="button" data-tenant="200" class="tenant-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 text-xs font-bold mono">Grupo 200 · Look Beer</button>
             <button type="button" data-tenant="300" class="tenant-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 text-xs font-bold mono">Grupo 300 · RBCTC</button>
             <button type="button" data-tenant="400" class="tenant-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 text-xs font-bold mono">Grupo 400 · Core Studios</button><button type="button" id="vcFavFilter" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 text-xs font-bold mono">★ Favoritos</button>
@@ -188,18 +203,18 @@ body.dp-light .dp-set-card select{background:#fff!important;color:#17122B!import
         <form id="form-new-ext" class="ztv-card rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
           <div class="sm:col-span-2">
             <label class="block text-[10px] mono text-slate-400 mb-1">RAMAL #</label>
-            <input id="inp-ext-num" type="text" required maxlength="4" placeholder="ex: 105" class="w-full px-3 py-2 rounded-xl bg-[#0E0B1F] border border-slate-700 text-xs text-white mono focus:border-[#7C5CFF] outline-none" />
+            <input id="inp-ext-num" type="text" required maxlength="4" placeholder="ex: 105" class="w-full px-3 py-2 rounded-xl bg-[#14101F] border border-slate-700 text-xs text-white mono focus:border-[#FF6B5E] outline-none" />
           </div>
           <div class="sm:col-span-4">
             <label class="block text-[10px] mono text-slate-400 mb-1">SETOR / RESPONSÁVEL</label>
-            <input id="inp-ext-title" type="text" required placeholder="ex: Expedição & Estoque" class="w-full px-3 py-2 rounded-xl bg-[#0E0B1F] border border-slate-700 text-xs text-white focus:border-[#7C5CFF] outline-none" />
+            <input id="inp-ext-title" type="text" required placeholder="ex: Expedição & Estoque" class="w-full px-3 py-2 rounded-xl bg-[#14101F] border border-slate-700 text-xs text-white focus:border-[#FF6B5E] outline-none" />
           </div>
           <div class="sm:col-span-3">
             <label class="block text-[10px] mono text-slate-400 mb-1">HORÁRIO / ESCALA</label>
-            <input id="inp-ext-sched" type="text" placeholder="08:00–18:00 • Local" class="w-full px-3 py-2 rounded-xl bg-[#0E0B1F] border border-slate-700 text-xs text-white mono focus:border-[#7C5CFF] outline-none" />
+            <input id="inp-ext-sched" type="text" placeholder="08:00–18:00 • Local" class="w-full px-3 py-2 rounded-xl bg-[#14101F] border border-slate-700 text-xs text-white mono focus:border-[#FF6B5E] outline-none" />
           </div>
           <div class="sm:col-span-3 flex gap-2">
-            <button type="submit" class="flex-1 py-2 px-3 rounded-xl bg-[#7C5CFF] hover:brightness-110 text-[#0E0B1F] text-xs font-extrabold cursor-pointer">+ Adicionar Ramal</button>
+            <button type="submit" class="flex-1 py-2 px-3 rounded-xl bg-[#FF6B5E] hover:brightness-110 text-[#14101F] text-xs font-extrabold cursor-pointer">+ Adicionar Ramal</button>
           </div>
         </form>
 
@@ -211,41 +226,41 @@ body.dp-light .dp-set-card select{background:#fff!important;color:#17122B!import
         <div class="lg:col-span-6 ztv-card rounded-3xl p-6 space-y-4 border border-[#00E676]/40">
           <div class="flex items-center justify-between">
             <div>
-              <span id="call-tenant-pill" class="px-2 py-0.5 rounded bg-[#7C5CFF]/15 text-[#7C5CFF] text-[10px] font-bold mono">GRUPO 100 • DPCORP COMANDO CENTRAL</span>
+              <span id="call-tenant-pill" class="px-2 py-0.5 rounded bg-[#FF6B5E]/15 text-[#FF6B5E] text-[10px] font-bold mono">GRUPO 100 • DPCORP COMANDO CENTRAL</span>
               <h2 id="call-ext-title" class="text-xl font-extrabold text-white mt-1">Ramal 101 — Presidência &amp; Operações</h2>
               <p class="text-xs text-[#00E676] mono">● Túnel DTLS-SRTP AES-256-GCM • Coturn Strict-Relay • 24ms</p>
             </div>
             <div class="text-right">
-              <div id="call-timer" class="text-2xl font-extrabold text-[#7C5CFF] mono">02:18</div>
+              <div id="call-timer" class="text-2xl font-extrabold text-[#FF6B5E] mono">02:18</div>
               <span class="text-[10px] text-slate-400 mono">Jitter 22ms • FEC OK</span>
             </div>
           </div>
 
           <!-- Barra SAS Anti-MITM -->
-          <div class="bg-[#0E0B1F] border border-[#00E676] rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="bg-[#14101F] border border-[#00E676] rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
             <div>
               <span class="text-[10px] mono text-[#00E676] font-bold block">BARRA SAS ANTI-MITM (ECDH CURVE25519 • VERIFICAÇÃO VERBAL)</span>
               <strong id="call-sas-code" class="text-base sm:text-lg text-white mono tracking-wider">EAGLE-DELTA-77-ZERO [9F4A2C81]</strong>
             </div>
-            <button type="button" id="btn-verify-sas" class="px-3 py-1.5 rounded-xl bg-[#00E676] text-[#0E0B1F] text-xs font-extrabold mono">SAS Confirmado ✓</button>
+            <button type="button" id="btn-verify-sas" class="px-3 py-1.5 rounded-xl bg-[#00E676] text-[#14101F] text-xs font-extrabold mono">SAS Confirmado ✓</button>
           </div>
 
           <!-- Visualizador de Espectro Senoidal 60fps -->
-          <div class="bg-[#0E0B1F] border border-slate-800 rounded-2xl p-3">
+          <div class="bg-[#14101F] border border-slate-800 rounded-2xl p-3">
             <div class="flex justify-between text-[10px] mono text-slate-400 mb-1">
               <span>SPECTRUM METER 60FPS • OPUS 48KHZ FULLBAND</span>
-              <span id="call-audio-mode-lbl" class="text-[#7C5CFF]">BIDIRECIONAL FULL-DUPLEX</span>
+              <span id="call-audio-mode-lbl" class="text-[#FF6B5E]">BIDIRECIONAL FULL-DUPLEX</span>
             </div>
             <canvas id="spectrum-canvas" width="560" height="110" class="w-full h-28 block"></canvas>
           </div>
 
           <!-- Transcrição Local Estritamente em RAM -->
-          <div id="ram-stt-box" class="bg-[#0E0B1F] border border-[#7C5CFF]/40 rounded-2xl p-3 text-xs mono text-[#7C5CFF]">
+          <div id="ram-stt-box" class="bg-[#14101F] border border-[#FF6B5E]/40 rounded-2xl p-3 text-xs mono text-[#FF6B5E]">
             [STT ON-DEVICE • RAM VOLÁTIL]: "Canal 101 autenticado via chave efêmera Curve25519. Nenhum byte gravado em nuvem."
           </div>
 
           <!-- Botão Walkie-Talkie PTT -->
-          <button type="button" id="btn-ptt-hold" class="w-full py-3.5 rounded-2xl bg-[#0E0B1F] hover:bg-[#7C5CFF]/10 border-2 border-[#7C5CFF] text-[#7C5CFF] font-extrabold text-xs mono tracking-wider transition cursor-pointer">
+          <button type="button" id="btn-ptt-hold" class="w-full py-3.5 rounded-2xl bg-[#14101F] hover:bg-[#FF6B5E]/10 border-2 border-[#FF6B5E] text-[#FF6B5E] font-extrabold text-xs mono tracking-wider transition cursor-pointer">
             🎙️ PRESSIONE E SEGURE PARA TRANSMITIR (WALKIE-TALKIE PTT &lt; 150ms UDP)
           </button>
         </div>
@@ -254,20 +269,20 @@ body.dp-light .dp-set-card select{background:#fff!important;color:#17122B!import
           <div class="ztv-card rounded-3xl p-6 space-y-4">
             <h3 class="text-base font-extrabold text-white" data-i18n="vcTactical">Controles Táticos de Hardware &amp; Edge AI</h3>
             <div class="grid grid-cols-2 gap-3 text-xs font-bold">
-              <button type="button" id="ctl-mute" class="p-3.5 rounded-2xl bg-[#0E0B1F] border border-slate-700 hover:border-[#7C5CFF] text-left space-y-1">
-                <span class="text-[#7C5CFF] mono block text-[10px]">HARDWARE MUTE</span>
+              <button type="button" id="ctl-mute" class="p-3.5 rounded-2xl bg-[#14101F] border border-slate-700 hover:border-[#FF6B5E] text-left space-y-1">
+                <span class="text-[#FF6B5E] mono block text-[10px]">HARDWARE MUTE</span>
                 <span id="lbl-mute" class="text-white text-sm block">Microfone: Ativo</span>
               </button>
-              <button type="button" id="ctl-ai-noise" class="p-3.5 rounded-2xl bg-[#0E0B1F] border border-[#00E676]/60 text-left space-y-1">
+              <button type="button" id="ctl-ai-noise" class="p-3.5 rounded-2xl bg-[#14101F] border border-[#00E676]/60 text-left space-y-1">
                 <span class="text-[#00E676] mono block text-[10px]">NNAPI NPU &lt; 10ms</span>
                 <span id="lbl-ai-noise" class="text-white text-sm block">Filtro Ruído IA: ON</span>
               </button>
-              <button type="button" id="ctl-route" class="p-3.5 rounded-2xl bg-[#0E0B1F] border border-slate-700 hover:border-[#7C5CFF] text-left space-y-1">
-                <span class="text-[#7C5CFF] mono block text-[10px]">ROTEAMENTO SEGURO</span>
+              <button type="button" id="ctl-route" class="p-3.5 rounded-2xl bg-[#14101F] border border-slate-700 hover:border-[#FF6B5E] text-left space-y-1">
+                <span class="text-[#FF6B5E] mono block text-[10px]">ROTEAMENTO SEGURO</span>
                 <span id="lbl-route" class="text-white text-sm block">Saída: Auricular Cripto</span>
               </button>
-              <button type="button" id="ctl-stt" class="p-3.5 rounded-2xl bg-[#0E0B1F] border border-[#7C5CFF]/60 text-left space-y-1">
-                <span class="text-[#7C5CFF] mono block text-[10px]">SPEECH-TO-TEXT LOCAL</span>
+              <button type="button" id="ctl-stt" class="p-3.5 rounded-2xl bg-[#14101F] border border-[#FF6B5E]/60 text-left space-y-1">
+                <span class="text-[#FF6B5E] mono block text-[10px]">SPEECH-TO-TEXT LOCAL</span>
                 <span id="lbl-stt" class="text-white text-sm block">Transcrição RAM: ON</span>
               </button>
             </div>
@@ -275,15 +290,15 @@ body.dp-light .dp-set-card select{background:#fff!important;color:#17122B!import
             <!-- Modo Pânico Silencioso + Encerrar Chamada (#FF2A5F) -->
             <div class="pt-2 space-y-3">
               <button type="button" id="btn-silent-panic" class="w-full py-3 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-amber-300 font-bold text-xs mono">
-                ⚠️ ACIONAR ALERTA SILENCIOSO DE PÂNICO → COMMAND CENTER (109) &amp; AEGIS CORE
+                ⚠️ ACIONAR ALERTA SILENCIOSO DE PÂNICO → COMMAND CENTER (109) &amp; Higiene Digital
               </button>
               <button type="button" id="btn-end-call" class="w-full py-4 rounded-2xl bg-[#FF2A5F] hover:brightness-110 text-white font-extrabold text-sm tracking-wide shadow-lg transition cursor-pointer">
                 ENCERRAR CHAMADA &amp; DESTRUIR CHAVES DA MEMÓRIA RAM
               </button>
               <div class="pt-2">
                 <label class="block text-[10px] mono text-slate-400 mb-1">RECADO PARA O RAMAL (se não atender — fica só neste aparelho)</label>
-                <textarea id="vcMsgText" rows="2" placeholder="Ex.: Retornar após as 15h sobre o fechamento…" class="w-full px-3 py-2 rounded-xl bg-[#0E0B1F] border border-slate-700 text-xs text-white mono outline-none"></textarea>
-                <button type="button" id="vcMsgSave" class="mt-2 px-3 py-2 rounded-xl bg-[#7C5CFF]/15 border border-[#7C5CFF]/40 text-[#7C5CFF] text-xs font-bold mono cursor-pointer">✉ Salvar recado</button>
+                <textarea id="vcMsgText" rows="2" placeholder="Ex.: Retornar após as 15h sobre o fechamento…" class="w-full px-3 py-2 rounded-xl bg-[#14101F] border border-slate-700 text-xs text-white mono outline-none"></textarea>
+                <button type="button" id="vcMsgSave" class="mt-2 px-3 py-2 rounded-xl bg-[#FF6B5E]/15 border border-[#FF6B5E]/40 text-[#FF6B5E] text-xs font-bold mono cursor-pointer">✉ Salvar recado</button>
               </div>
             </div>
           </div>
@@ -300,7 +315,7 @@ body.dp-light .dp-set-card select{background:#fff!important;color:#17122B!import
               <p class="text-xs text-slate-400">Registra exclusivamente telemetria anônima de túnel (duração, latência, perda FEC e hash SHA-256). Zero áudio, zero transcrições, zero PII.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <button type="button" id="btn-export-csv" data-i18n="vcExpCsv" class="px-3 py-1.5 rounded-xl bg-[#7C5CFF]/15 hover:bg-[#7C5CFF]/25 border border-[#7C5CFF]/40 text-[#7C5CFF] text-xs font-bold mono cursor-pointer">⬇ Exportar CSV</button>
+              <button type="button" id="btn-export-csv" data-i18n="vcExpCsv" class="px-3 py-1.5 rounded-xl bg-[#FF6B5E]/15 hover:bg-[#FF6B5E]/25 border border-[#FF6B5E]/40 text-[#FF6B5E] text-xs font-bold mono cursor-pointer">⬇ Exportar CSV</button>
               <button type="button" id="btn-export-json" data-i18n="vcExpJson" class="px-3 py-1.5 rounded-xl bg-[#00E676]/15 hover:bg-[#00E676]/25 border border-[#00E676]/40 text-[#00E676] text-xs font-bold mono cursor-pointer">⬇ Backup JSON</button>
               <button type="button" id="btn-reset-demo" data-i18n="vcResetDemo" class="px-3 py-1.5 rounded-xl bg-[#FF2A5F]/15 hover:bg-[#FF2A5F]/25 border border-[#FF2A5F]/40 text-[#FF2A5F] text-xs font-bold mono cursor-pointer">↺ Restaurar Demo</button>
             </div>
@@ -316,28 +331,28 @@ body.dp-light .dp-set-card select{background:#fff!important;color:#17122B!import
         <div class="ztv-card rounded-2xl p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
             <div>
-              <span class="text-xs mono text-[#7C5CFF]">// GUIA RÁPIDO DO OPERADOR ZTV</span>
-              <h2 class="text-xl font-extrabold text-white mt-0.5" data-i18n="vcManualTitle">Como Operar o DP VoIP &amp; Cloud Comm com Segurança Militar</h2>
+              <span class="text-xs mono text-[#FF6B5E]">// GUIA RÁPIDO DO OPERADOR ZTV</span>
+              <h2 class="text-xl font-extrabold text-white mt-0.5" data-i18n="vcManualTitle">Como Operar o FalaPro com Segurança Militar</h2>
             </div>
-            <a href="#manual-app-complemento" class="px-4 py-2 rounded-xl bg-[#7C5CFF] text-[#0E0B1F] text-xs font-extrabold">Abrir Manual Ilustrado Completo →</a>
+            <a href="#manual-app-complemento" class="px-4 py-2 rounded-xl bg-[#FF6B5E] text-[#14101F] text-xs font-extrabold">Abrir Manual Ilustrado Completo →</a>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
-            <div class="p-4 rounded-xl bg-[#0E0B1F] border border-slate-800 space-y-1.5">
-              <span class="text-[#7C5CFF] mono font-bold">01 · GATEKEEPER</span>
+            <div class="p-4 rounded-xl bg-[#14101F] border border-slate-800 space-y-1.5">
+              <span class="text-[#FF6B5E] mono font-bold">01 · GATEKEEPER</span>
               <h3 class="font-bold text-white text-sm">Atestação &amp; mTLS</h3>
               <p class="text-slate-400">Valide o selo verde <strong>Play Integrity + mTLS 1.3</strong> na Tela 1 e clique em <em>Conectar ao Barramento Seguro</em>.</p>
             </div>
-            <div class="p-4 rounded-xl bg-[#0E0B1F] border border-slate-800 space-y-1.5">
-              <span class="text-[#7C5CFF] mono font-bold">02 · RAMAL ISOLADO</span>
+            <div class="p-4 rounded-xl bg-[#14101F] border border-slate-800 space-y-1.5">
+              <span class="text-[#FF6B5E] mono font-bold">02 · RAMAL ISOLADO</span>
               <h3 class="font-bold text-white text-sm">Seleção Multi-Tenant</h3>
               <p class="text-slate-400">Escolha seu grupo autorizado (<strong>100 DPCorp</strong>, <strong>200 Look Beer</strong>, <strong>300 RBCTC</strong> ou <strong>400 Core Studios</strong>) e disque o ramal.</p>
             </div>
-            <div class="p-4 rounded-xl bg-[#0E0B1F] border border-slate-800 space-y-1.5">
+            <div class="p-4 rounded-xl bg-[#14101F] border border-slate-800 space-y-1.5">
               <span class="text-[#00E676] mono font-bold">03 · VERIFICAÇÃO SAS</span>
               <h3 class="font-bold text-white text-sm">Anti-MITM &amp; PTT</h3>
               <p class="text-slate-400">Confira verbalmente as <strong>4 palavras SAS</strong> com o interlocutor, use o <strong>Filtro IA NNAPI</strong> ou segure o botão <strong>Walkie-Talkie PTT</strong>.</p>
             </div>
-            <div class="p-4 rounded-xl bg-[#0E0B1F] border border-slate-800 space-y-1.5">
+            <div class="p-4 rounded-xl bg-[#14101F] border border-slate-800 space-y-1.5">
               <span class="text-[#FF2A5F] mono font-bold">04 · EXPURGO RAM</span>
               <h3 class="font-bold text-white text-sm">Destruição &amp; Hash</h3>
               <p class="text-slate-400">Ao clicar no botão carmesim <strong>Encerrar</strong>, as chaves ECDH e a transcrição em RAM são zeradas, gerando apenas o recibo <strong>SHA-256</strong>.</p>
@@ -345,7 +360,7 @@ body.dp-light .dp-set-card select{background:#fff!important;color:#17122B!import
           </div>
         </div>
       </sect<!-- MANUAL_DPCORP -->
-<div id="manual-app-complemento" style="margin-top:14px;padding:16px;border-radius:14px;background:#0E0B1F;border:1px solid #7C5CFF;color:#F3F5F8"><h3 style="color:#7C5CFF;margin:0 0 8px;font-size:16px">Manual no app — o que muda aqui</h3><p style="font-size:14px;line-height:1.5;color:#D7DEE6">No app, as chamadas são <b>simuladas localmente</b> (timer e espectro na tela). O botão <b>“Perfil local”</b> no canto inferior direito é a conta DPCorp opcional — não é o ramal nem o login do módulo.</p><h4 style="color:#7C5CFF;margin:12px 0 6px;font-size:14px">Perfil local (opcional)</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">O app funciona <b>sem login</b>. O botão <b>“Perfil local”</b> no canto inferior direito cria uma conta só neste aparelho (hash SHA-256 com salt, sem nuvem). Não existe conta padrão.</p><h4 style="color:#7C5CFF;margin:12px 0 6px;font-size:14px">Seus dados e exportação</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">Todos os dados ficam <b>só neste aparelho</b> (armazenamento local), sem servidor e sem sincronização automática. Use os botões de exportação do módulo (JSON/CSV) para backup antes de limpar os dados do app — limpar os dados apaga tudo.</p><h4 style="color:#7C5CFF;margin:12px 0 6px;font-size:14px">Solução de problemas</h4><ul style="font-size:14px;line-height:1.5;color:#D7DEE6;padding-left:20px"><li style="margin-bottom:6px"><b>Os dados sumiram?</b> Tudo fica no armazenamento interno do app. Limpar os dados do app nas configurações do Android apaga tudo — exporte antes (abaixo).</li><li style="margin-bottom:6px"><b>Um botão não responde?</b> Feche o app e abra novamente. O app não precisa de internet para funcionar.</li><li style="margin-bottom:6px"><b>O app pediu login?</b> Não deve pedir. O login é opcional: use o botão “Perfil local” só se quiser identificar a sessão.</li><li style="margin-bottom:6px"><b>Exportação não baixou?</b> Confira a pasta Downloads do aparelho e permita o armazenamento ao navegador do app, se solicitado.</li></ul><h4 style="color:#7C5CFF;margin:12px 0 6px;font-size:14px">Licenças open-source</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">Este app embute <b>OTPAuth 9.6.0</b> © Héctor Molinero Fernández, licenciado sob <b>MIT</b> (hectorm/otpauth), para gerar o código TOTP do Gatekeeper (RFC 6238). O código foi incluído sem modificação no app e funciona 100% offline. Projetos avaliados e <b>não</b> incorporados: <b>PJSIP (GPL-2.0)</b> — a GPL exigiria abrir o código do app inteiro; <b>JsSIP (MIT)</b> — biblioteca SIP real, mas sem servidor SIP não há como registrar ou completar chamadas: incorporá-la seria fingir capacidade.</p><h4 style="color:#7C5CFF;margin:12px 0 6px;font-size:14px">Privacidade e limitação honesta</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">Sem conta Google, sem rastreamento e sem telemetria. Nenhum dado sai do aparelho, exceto quando <b>você</b> exporta ou partilha manualmente. Sem servidor SIP: <b>chamadas reais não são feitas</b>. Os rótulos “mTLS 1.3 READY”, “Play Integrity MEETS_STRONG” e “Opus 48kHz” são da interface do módulo, não capacidades verificadas neste aparelho. Tailwind e Lucide vêm de CDN: sem internet, o estilo pode ficar básico. O link “Abrir Manual Ilustrado Completo” apontava para o portal e não abre nada no app.</p><p style="font-size:12px;color:#9AA7B4">DPCorp · Manual dentro do app · Offline-first · Sem login</p></div><div style="margin-top:14px;padding:16px;border-radius:14px;background:#0E0B1F;border:1px solid #7C5CFF;color:#F3F5F8"><h3 style="color:#7C5CFF;margin:0 0 8px;font-size:16px">Manual atualizado — Configurações e novidades</h3><h4 style="color:#7C5CFF;margin:12px 0 6px;font-size:14px">Configurações</h4><ol style="font-size:14px;line-height:1.5;color:#D7DEE6;padding-left:20px"><li style="margin-bottom:8px"><b>Aparência:</b> toque em <b>⚙ Configurações</b> no topo e escolha <b>Escuro</b> ou <b>Claro</b>. O modo claro é um tema claro de verdade, violeta sobre fundo lilás claro. A escolha fica salva e vale ao reabrir.</li><li style="margin-bottom:8px"><b>Idioma:</b> Português, English ou Español. As telas principais e as Configurações mudam de idioma; a escolha fica salva. Os nomes dos ramais e os textos do módulo não são traduzidos.</li><li style="margin-bottom:8px"><b>Verificar atualizações:</b> o app consulta a página do projeto no portal. Se houver versão mais nova, ele avisa; se estiver atualizado, diz isso; sem internet, avisa que não conseguiu verificar e orienta a atualização manual pelo portal ou pelo Drive. Nada é baixado ou instalado sozinho.</li><li style="margin-bottom:8px"><b>Limpar dados locais:</b> apaga ramais, recibos, recados e favoritos deste aparelho, após confirmação. Exporte antes (CSV/JSON no Cofre).</li><li style="margin-bottom:8px"><b>Redefinir preferências:</b> volta tema escuro e português, sem apagar os ramais.</li></ol><h4 style="color:#7C5CFF;margin:12px 0 6px;font-size:14px">Novidades desta versão</h4><ol style="font-size:14px;line-height:1.5;color:#D7DEE6;padding-left:20px"><li style="margin-bottom:8px"><b>Código TOTP do Gatekeeper (OTPAuth):</b> a tela do Gatekeeper agora mostra um código temporário de 6 dígitos (RFC 6238, renova a cada 30 s) gerado de um segredo só deste aparelho — segundo fator local do perfil, sem servidor. Dá para copiar o código e gerar um novo segredo.</li><li style="margin-bottom:8px"><b>Ramais favoritos:</b> toque na estrela (☆/★) do card do ramal para favoritar. O botão <b>★ Favoritos</b> na barra de grupos filtra só os favoritos.</li><li style="margin-bottom:8px"><b>Não perturbe:</b> o status do ramal agora inclui “Não perturbe” — toque no status do card para girar entre Disponível, Ocupado, Em Chamada, Offline e Não perturbe.</li><li style="margin-bottom:8px"><b>Recados:</b> na tela de chamada, escreva um recado para o ramal e salve. Os recados ficam listados na tela do Cofre, só neste aparelho.</li><li style="margin-bottom:8px"><b>Estatísticas do cofre:</b> no topo do Cofre, o total de chamadas registradas e o tempo total (simulados, locais).</li></ol><h4 style="color:#7C5CFF;margin:12px 0 6px;font-size:14px">Glossário</h4><ul style="font-size:14px;line-height:1.5;color:#D7DEE6;padding-left:20px"><li style="margin-bottom:8px"><b>Ramal:</b> o número interno de um telefone/setor dentro da empresa (ex.: 101, 201). Ligar para um ramal é ligar dentro da rede interna.</li><li style="margin-bottom:8px"><b>VoIP:</b> voz pela internet — ligações transmitidas como dados, em vez de linha telefônica tradicional.</li><li style="margin-bottom:8px"><b>SIP:</b> o protocolo que estabelece chamadas VoIP de verdade. Este app não tem servidor SIP: as chamadas são simuladas localmente.</li><li style="margin-bottom:8px"><b>SAS:</b> “Short Authentication String” — um código curto (palavras) conferido em voz alta para confirmar que não há ninguém no meio da ligação (anti-MITM).</li><li style="margin-bottom:8px"><b>PTT:</b> “Push-to-Talk” — aperte para falar, como um walkie-talkie: só transmite enquanto o botão está pressionado.</li><li style="margin-bottom:8px"><b>Multi-tenant:</b> vários grupos (DPCorp, Look Beer, RBCTC, Core Studios) isolados no mesmo console, sem vazar sinalização entre eles.</li><li style="margin-bottom:8px"><b>TOTP:</b> “Time-Based One-Time Password” — código temporário de 6 dígitos que muda a cada 30 segundos, gerado de um segredo compartilhado (RFC 6238). É o mesmo mecanismo dos apps autenticadores (Google Authenticator etc.). Aqui o segredo fica só neste aparelho e o código não é validado por servidor.</li><li style="margin-bottom:8px"><b>SHA-256:</b> assinatura digital do recibo de cada chamada: qualquer mudança no registro muda a assinatura.</li></ul></div>
+<div id="manual-app-complemento" style="margin-top:14px;padding:16px;border-radius:14px;background:#14101F;border:1px solid #FF6B5E;color:#F3F5F8"><h3 style="color:#FF6B5E;margin:0 0 8px;font-size:16px">Manual no app — o que muda aqui</h3><p style="font-size:14px;line-height:1.5;color:#D7DEE6">No app, as chamadas são <b>simuladas localmente</b> (timer e espectro na tela). O botão <b>“Perfil local”</b> no canto inferior direito é a conta DPCorp opcional — não é o ramal nem o login do módulo.</p><h4 style="color:#FF6B5E;margin:12px 0 6px;font-size:14px">Perfil local (opcional)</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">O app funciona <b>sem login</b>. O botão <b>“Perfil local”</b> no canto inferior direito cria uma conta só neste aparelho (hash SHA-256 com salt, sem nuvem). Não existe conta padrão.</p><h4 style="color:#FF6B5E;margin:12px 0 6px;font-size:14px">Seus dados e exportação</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">Todos os dados ficam <b>só neste aparelho</b> (armazenamento local), sem servidor e sem sincronização automática. Use os botões de exportação do módulo (JSON/CSV) para backup antes de limpar os dados do app — limpar os dados apaga tudo.</p><h4 style="color:#FF6B5E;margin:12px 0 6px;font-size:14px">Solução de problemas</h4><ul style="font-size:14px;line-height:1.5;color:#D7DEE6;padding-left:20px"><li style="margin-bottom:6px"><b>Os dados sumiram?</b> Tudo fica no armazenamento interno do app. Limpar os dados do app nas configurações do Android apaga tudo — exporte antes (abaixo).</li><li style="margin-bottom:6px"><b>Um botão não responde?</b> Feche o app e abra novamente. O app não precisa de internet para funcionar.</li><li style="margin-bottom:6px"><b>O app pediu login?</b> Não deve pedir. O login é opcional: use o botão “Perfil local” só se quiser identificar a sessão.</li><li style="margin-bottom:6px"><b>Exportação não baixou?</b> Confira a pasta Downloads do aparelho e permita o armazenamento ao navegador do app, se solicitado.</li></ul><h4 style="color:#FF6B5E;margin:12px 0 6px;font-size:14px">Licenças open-source</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">Este app embute <b>OTPAuth 9.6.0</b> © Héctor Molinero Fernández, licenciado sob <b>MIT</b> (hectorm/otpauth), para gerar o código TOTP do Gatekeeper (RFC 6238). O código foi incluído sem modificação no app e funciona 100% offline. Projetos avaliados e <b>não</b> incorporados: <b>PJSIP (GPL-2.0)</b> — a GPL exigiria abrir o código do app inteiro; <b>JsSIP (MIT)</b> — biblioteca SIP real, mas sem servidor SIP não há como registrar ou completar chamadas: incorporá-la seria fingir capacidade.</p><h4 style="color:#FF6B5E;margin:12px 0 6px;font-size:14px">Privacidade e limitação honesta</h4><p style="font-size:14px;line-height:1.5;color:#D7DEE6">Sem conta Google, sem rastreamento e sem telemetria. Nenhum dado sai do aparelho, exceto quando <b>você</b> exporta ou partilha manualmente. Sem servidor SIP: <b>chamadas reais não são feitas</b>. Os rótulos “mTLS 1.3 READY”, “Play Integrity MEETS_STRONG” e “Opus 48kHz” são da interface do módulo, não capacidades verificadas neste aparelho. Tailwind e Lucide vêm de CDN: sem internet, o estilo pode ficar básico. O link “Abrir Manual Ilustrado Completo” apontava para o portal e não abre nada no app.</p><p style="font-size:12px;color:#9AA7B4">Manual dentro do app · Offline-first · Sem login · por DPCorp</p></div><div style="margin-top:14px;padding:16px;border-radius:14px;background:#14101F;border:1px solid #FF6B5E;color:#F3F5F8"><h3 style="color:#FF6B5E;margin:0 0 8px;font-size:16px">Manual atualizado — Configurações e novidades</h3><h4 style="color:#FF6B5E;margin:12px 0 6px;font-size:14px">Configurações</h4><ol style="font-size:14px;line-height:1.5;color:#D7DEE6;padding-left:20px"><li style="margin-bottom:8px"><b>Aparência:</b> toque em <b>⚙ Configurações</b> no topo e escolha <b>Escuro</b> ou <b>Claro</b>. O modo claro é um tema claro de verdade, coral sobre fundo claro. A escolha fica salva e vale ao reabrir.</li><li style="margin-bottom:8px"><b>Idioma:</b> Português, English ou Español. As telas principais e as Configurações mudam de idioma; a escolha fica salva. Os nomes dos ramais e os textos do módulo não são traduzidos.</li><li style="margin-bottom:8px"><b>Verificar atualizações:</b> o app consulta a página do projeto no portal. Se houver versão mais nova, ele avisa; se estiver atualizado, diz isso; sem internet, avisa que não conseguiu verificar e orienta a atualização manual pelo portal ou pelo Drive. Nada é baixado ou instalado sozinho.</li><li style="margin-bottom:8px"><b>Limpar dados locais:</b> apaga ramais, recibos, recados e favoritos deste aparelho, após confirmação. Exporte antes (CSV/JSON no Cofre).</li><li style="margin-bottom:8px"><b>Redefinir preferências:</b> volta tema escuro e português, sem apagar os ramais.</li></ol><h4 style="color:#FF6B5E;margin:12px 0 6px;font-size:14px">Novidades desta versão</h4><ol style="font-size:14px;line-height:1.5;color:#D7DEE6;padding-left:20px"><li style="margin-bottom:8px"><b>Código TOTP do Gatekeeper (OTPAuth):</b> a tela do Gatekeeper agora mostra um código temporário de 6 dígitos (RFC 6238, renova a cada 30 s) gerado de um segredo só deste aparelho — segundo fator local do perfil, sem servidor. Dá para copiar o código e gerar um novo segredo.</li><li style="margin-bottom:8px"><b>Ramais favoritos:</b> toque na estrela (☆/★) do card do ramal para favoritar. O botão <b>★ Favoritos</b> na barra de grupos filtra só os favoritos.</li><li style="margin-bottom:8px"><b>Não perturbe:</b> o status do ramal agora inclui “Não perturbe” — toque no status do card para girar entre Disponível, Ocupado, Em Chamada, Offline e Não perturbe.</li><li style="margin-bottom:8px"><b>Recados:</b> na tela de chamada, escreva um recado para o ramal e salve. Os recados ficam listados na tela do Cofre, só neste aparelho.</li><li style="margin-bottom:8px"><b>Estatísticas do cofre:</b> no topo do Cofre, o total de chamadas registradas e o tempo total (simulados, locais).</li></ol><h4 style="color:#FF6B5E;margin:12px 0 6px;font-size:14px">Glossário</h4><ul style="font-size:14px;line-height:1.5;color:#D7DEE6;padding-left:20px"><li style="margin-bottom:8px"><b>Ramal:</b> o número interno de um telefone/setor dentro da empresa (ex.: 101, 201). Ligar para um ramal é ligar dentro da rede interna.</li><li style="margin-bottom:8px"><b>VoIP:</b> voz pela internet — ligações transmitidas como dados, em vez de linha telefônica tradicional.</li><li style="margin-bottom:8px"><b>SIP:</b> o protocolo que estabelece chamadas VoIP de verdade. Este app não tem servidor SIP: as chamadas são simuladas localmente.</li><li style="margin-bottom:8px"><b>SAS:</b> “Short Authentication String” — um código curto (palavras) conferido em voz alta para confirmar que não há ninguém no meio da ligação (anti-MITM).</li><li style="margin-bottom:8px"><b>PTT:</b> “Push-to-Talk” — aperte para falar, como um walkie-talkie: só transmite enquanto o botão está pressionado.</li><li style="margin-bottom:8px"><b>Multi-tenant:</b> vários grupos (DPCorp, Look Beer, RBCTC, Core Studios) isolados no mesmo console, sem vazar sinalização entre eles.</li><li style="margin-bottom:8px"><b>TOTP:</b> “Time-Based One-Time Password” — código temporário de 6 dígitos que muda a cada 30 segundos, gerado de um segredo compartilhado (RFC 6238). É o mesmo mecanismo dos apps autenticadores (Google Authenticator etc.). Aqui o segredo fica só neste aparelho e o código não é validado por servidor.</li><li style="margin-bottom:8px"><b>SHA-256:</b> assinatura digital do recibo de cada chamada: qualquer mudança no registro muda a assinatura.</li></ul></div>
 ion>
     </main>
   </div>
@@ -384,14 +399,14 @@ const Kt=/^otpauth:\/\/([ht]otp)\/(.+)\?([A-Z0-9.~_-]+=[^?&]*(?:&[A-Z0-9.~_-]+=[
     const STATUS_CYCLE = [
       { status: 'Disponível', color: '#00E676' },
       { status: 'Ocupado', color: '#F59E0B' },
-      { status: 'Em Chamada', color: '#7C5CFF' },
+      { status: 'Em Chamada', color: '#FF6B5E' },
       { status: 'Offline', color: '#64748B' },
       { status: 'Não perturbe', color: '#FF2A5F' }
     ];
     const DEFAULT_EXTENSIONS = [
       { ext: '101', group: '100', groupName: TENANT_NAMES['100'], title: 'Presidência & Operações', status: 'Disponível', color: '#00E676', schedule: 'Prioridade Contínua 24x7', sas: 'EAGLE-DELTA-77-ZERO [9F4A2C81]' },
       { ext: '102', group: '100', groupName: TENANT_NAMES['100'], title: 'Segurança da Informação (AppSec)', status: 'Disponível', color: '#00E676', schedule: 'Plantão Zero-Trust 24x7', sas: 'AEGIS-COBALT-42-OMEGA [3B91E04C]' },
-      { ext: '109', group: '100', groupName: TENANT_NAMES['100'], title: 'Sala de Situação Global', status: 'Em Chamada', color: '#7C5CFF', schedule: 'Monitoramento Crítico / Pânico', sas: 'TITAN-VECTOR-19-SHIELD [7C2088FA]' },
+      { ext: '109', group: '100', groupName: TENANT_NAMES['100'], title: 'Sala de Situação Global', status: 'Em Chamada', color: '#FF6B5E', schedule: 'Monitoramento Crítico / Pânico', sas: 'TITAN-VECTOR-19-SHIELD [7C2088FA]' },
       { ext: '201', group: '200', groupName: TENANT_NAMES['200'], title: 'Diretoria Executiva', status: 'Disponível', color: '#00E676', schedule: '09:00–22:00 • Tenant 200 Isolado', sas: 'FALCON-JADE-64-PRISM [51D390AA]' },
       { ext: '205', group: '200', groupName: TENANT_NAMES['200'], title: 'Logística de Suprimentos', status: 'Ocupado', color: '#F59E0B', schedule: '08:00–19:00 • Tenant 200 Isolado', sas: 'RADAR-LUMEN-08-ONYX [88E14209]' },
       { ext: '301', group: '300', groupName: TENANT_NAMES['300'], title: 'Redação Central', status: 'Disponível', color: '#00E676', schedule: '09:00–18:00 • Tenant 300 Isolado', sas: 'CIPHER-SIGMA-31-ZENITH [64A90F12]' },
@@ -450,10 +465,10 @@ const Kt=/^otpauth:\/\/([ht]otp)\/(.+)\?([A-Z0-9.~_-]+=[^?&]*(?:&[A-Z0-9.~_-]+=[
       return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
 
-    function notify(msg, color = '#7C5CFF') {
+    function notify(msg, color = '#FF6B5E') {
       const box = document.getElementById('toast-box');
       const el = document.createElement('div');
-      el.className = 'px-4 py-2.5 rounded-xl bg-[#1A1533] border text-xs font-bold mono shadow-xl';
+      el.className = 'px-4 py-2.5 rounded-xl bg-[#221B30] border text-xs font-bold mono shadow-xl';
       el.style.borderColor = color;
       el.style.color = color;
       el.textContent = msg;
@@ -514,10 +529,10 @@ const Kt=/^otpauth:\/\/([ht]otp)\/(.+)\?([A-Z0-9.~_-]+=[^?&]*(?:&[A-Z0-9.~_-]+=[
         return;
       }
       grid.innerHTML = list.map(e => `
-        <div class="ztv-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[#7C5CFF]/60 transition">
+        <div class="ztv-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[#FF6B5E]/60 transition">
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-0.5 rounded-lg bg-[#7C5CFF]/15 text-[#7C5CFF] text-xs font-extrabold mono">RAMAL ${esc(e.ext)}</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-[#FF6B5E]/15 text-[#FF6B5E] text-xs font-extrabold mono">RAMAL ${esc(e.ext)}</span>
               <div class="flex items-center gap-2">
                 <button type="button" data-toggle-status="${esc(e.ext)}" title="Alternar status" class="inline-flex items-center gap-1.5 text-xs font-bold mono cursor-pointer hover:underline" style="color:${esc(e.color)}">
                   <span class="w-2 h-2 rounded-full" style="background:${esc(e.color)}"></span>${esc(e.status)}
@@ -530,10 +545,10 @@ const Kt=/^otpauth:\/\/([ht]otp)\/(.+)\?([A-Z0-9.~_-]+=[^?&]*(?:&[A-Z0-9.~_-]+=[
             <p class="text-[11px] text-slate-500 mono">${esc(e.schedule)}</p>
           </div>
           <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800/80">
-            <button type="button" data-dial="${esc(e.ext)}" class="py-2.5 rounded-xl bg-[#00E676] hover:brightness-110 text-[#0E0B1F] text-xs font-extrabold cursor-pointer">
+            <button type="button" data-dial="${esc(e.ext)}" class="py-2.5 rounded-xl bg-[#00E676] hover:brightness-110 text-[#14101F] text-xs font-extrabold cursor-pointer">
               🔒 Chamar ZTV
             </button>
-            <button type="button" data-ptt-dial="${esc(e.ext)}" class="py-2.5 rounded-xl bg-[#0E0B1F] hover:bg-[#7C5CFF]/15 border border-[#7C5CFF]/50 text-[#7C5CFF] text-xs font-bold mono cursor-pointer">
+            <button type="button" data-ptt-dial="${esc(e.ext)}" class="py-2.5 rounded-xl bg-[#14101F] hover:bg-[#FF6B5E]/15 border border-[#FF6B5E]/50 text-[#FF6B5E] text-xs font-bold mono cursor-pointer">
               🎙️ PTT Direto
             </button>
           </div>
@@ -548,9 +563,9 @@ const Kt=/^otpauth:\/\/([ht]otp)\/(.+)\?([A-Z0-9.~_-]+=[^?&]*(?:&[A-Z0-9.~_-]+=[
         return;
       }
       box.innerHTML = ztvState.audits.map(a => `
-        <div class="p-4 rounded-2xl bg-[#0E0B1F] border border-slate-800 space-y-1.5">
+        <div class="p-4 rounded-2xl bg-[#14101F] border border-slate-800 space-y-1.5">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs mono">
-            <span class="text-[#7C5CFF] font-bold">${esc(a.ts)} • Tenant Grupo ${esc(a.group)}${a.ext ? ` • Ramal ${esc(a.ext)}` : ''}</span>
+            <span class="text-[#FF6B5E] font-bold">${esc(a.ts)} • Tenant Grupo ${esc(a.group)}${a.ext ? ` • Ramal ${esc(a.ext)}` : ''}</span>
             <span class="px-2 py-0.5 rounded bg-[#00E676]/15 text-[#00E676] font-bold">SAS ${esc(a.sas)}</span>
           </div>
           <p class="text-xs text-slate-300">Duração: <strong>${esc(a.dur)}</strong> • Latência Média: <strong>${esc(a.lat)}</strong> • Perda Pacotes: <strong>${esc(a.loss)}</strong></p>
@@ -571,7 +586,7 @@ const Kt=/^otpauth:\/\/([ht]otp)\/(.+)\?([A-Z0-9.~_-]+=[^?&]*(?:&[A-Z0-9.~_-]+=[
 
         [
           { color: 'rgba(0, 230, 118, 0.75)', freq: 0.042, mult: 0.62, width: 2 },
-          { color: '#7C5CFF', freq: 0.028, mult: 1.0, width: 3.2 }
+          { color: '#FF6B5E', freq: 0.028, mult: 1.0, width: 3.2 }
         ].forEach(layer => {
           ctx.beginPath();
           ctx.strokeStyle = layer.color;
@@ -632,7 +647,7 @@ const Kt=/^otpauth:\/\/([ht]otp)\/(.+)\?([A-Z0-9.~_-]+=[^?&]*(?:&[A-Z0-9.~_-]+=[
       document.querySelectorAll('.tenant-btn').forEach(b => {
         const active = b.dataset.tenant === ztvState.tenant;
         b.className = active
-          ? 'tenant-btn px-3 py-1.5 rounded-xl bg-[#7C5CFF] text-[#0E0B1F] text-xs font-extrabold mono'
+          ? 'tenant-btn px-3 py-1.5 rounded-xl bg-[#FF6B5E] text-[#14101F] text-xs font-extrabold mono'
           : 'tenant-btn px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 text-xs font-bold mono';
       });
       renderExtensions();
@@ -715,18 +730,18 @@ const Kt=/^otpauth:\/\/([ht]otp)\/(.+)\?([A-Z0-9.~_-]+=[^?&]*(?:&[A-Z0-9.~_-]+=[
     const pttBtn = document.getElementById('btn-ptt-hold');
     ['mousedown', 'touchstart'].forEach(ev => pttBtn.addEventListener(ev, () => {
       ztvState.pttTransmitting = true;
-      pttBtn.className = 'w-full py-3.5 rounded-2xl bg-[#00E676] text-[#0E0B1F] font-extrabold text-xs mono tracking-wider transition';
+      pttBtn.className = 'w-full py-3.5 rounded-2xl bg-[#00E676] text-[#14101F] font-extrabold text-xs mono tracking-wider transition';
       pttBtn.textContent = '📡 TRANSMITINDO VOZ CRIPTOGRAFADA PTT (< 150ms UDP)...';
     }));
     ['mouseup', 'mouseleave', 'touchend'].forEach(ev => pttBtn.addEventListener(ev, () => {
       if (!ztvState.pttTransmitting) return;
       ztvState.pttTransmitting = false;
-      pttBtn.className = 'w-full py-3.5 rounded-2xl bg-[#0E0B1F] hover:bg-[#7C5CFF]/10 border-2 border-[#7C5CFF] text-[#7C5CFF] font-extrabold text-xs mono tracking-wider transition cursor-pointer';
+      pttBtn.className = 'w-full py-3.5 rounded-2xl bg-[#14101F] hover:bg-[#FF6B5E]/10 border-2 border-[#FF6B5E] text-[#FF6B5E] font-extrabold text-xs mono tracking-wider transition cursor-pointer';
       pttBtn.textContent = '🎙️ PRESSIONE E SEGURE PARA TRANSMITIR (WALKIE-TALKIE PTT < 150ms UDP)';
     }));
 
     document.getElementById('btn-silent-panic').addEventListener('click', () => {
-      notify('Alerta Silencioso criptografado enviado ao Ramal 109 (Command Center & AEGIS CORE)!', '#F59E0B');
+      notify('Alerta Silencioso criptografado enviado ao Ramal 109 (Command Center & Higiene Digital)!', '#F59E0B');
     });
 
     document.getElementById('btn-end-call').addEventListener('click', () => {
@@ -758,7 +773,7 @@ const Kt=/^otpauth:\/\/([ht]otp)\/(.+)\?([A-Z0-9.~_-]+=[^?&]*(?:&[A-Z0-9.~_-]+=[
       a.href = URL.createObjectURL(blob);
       a.download = `dpcorp-cloudcomm-auditoria-${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
-      notify('Auditoria CSV exportada!', '#7C5CFF');
+      notify('Auditoria CSV exportada!', '#FF6B5E');
     });
 
     document.getElementById('btn-export-json').addEventListener('click', () => {
@@ -767,11 +782,11 @@ const Kt=/^otpauth:\/\/([ht]otp)\/(.+)\?([A-Z0-9.~_-]+=[^?&]*(?:&[A-Z0-9.~_-]+=[
       a.href = URL.createObjectURL(blob);
       a.download = `dpcorp-cloudcomm-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
-      notify('Backup JSON do DP VoIP & Cloud Comm exportado!', '#00E676');
+      notify('Backup JSON do FalaPro exportado!', '#00E676');
     });
 
     document.getElementById('btn-reset-demo').addEventListener('click', () => {
-      if (!confirm('Restaurar ramais e logs de demonstração do DP VoIP & Cloud Comm?')) return;
+      if (!confirm('Restaurar ramais e logs de demonstração do FalaPro?')) return;
       EXTENSIONS = JSON.parse(JSON.stringify(DEFAULT_EXTENSIONS));
       ztvState.audits = JSON.parse(JSON.stringify(DEFAULT_AUDITS));
       savePersisted();
@@ -810,9 +825,9 @@ const Kt=/^otpauth:\/\/([ht]otp)\/(.+)\?([A-Z0-9.~_-]+=[^?&]*(?:&[A-Z0-9.~_-]+=[
 
 <script>
 (function(){
-var DP_PREFS_KEY='vc_prefs';var DP_APP_VERSION='1.0.3';var DP_APP_PKG='br.com.dpcorp.cloudcomm';var DP_UPD_URL='https://danilobeer.github.io/projetos/dp-cloudcomm';
+var DP_PREFS_KEY='vc_prefs';var DP_APP_VERSION='1.0.4';var DP_APP_PKG='br.com.dpcorp.cloudcomm';var DP_UPD_URL='https://danilobeer.github.io/projetos/falapro';
 var DP_DATA_KEYS=["dpcorp_cloudcomm_local", "vc_msgs", "vc_favs", "vc_totp_secret"];
-var DP_I18N={"pt": {"settings": "⚙ Configurações", "settingsSub": "Ajustes deste app, salvos só neste aparelho.", "theme": "Aparência", "themeDark": "🌙 Escuro", "themeLight": "☀️ Claro", "language": "Idioma", "updates": "Atualizações", "checkUpd": "Verificar atualizações", "checking": "Verificando… (consultando a página do projeto no portal)", "updateAvailable": "Nova versão disponível no portal: {v}. Versão instalada: {cur}. Atualize manualmente pelo portal ou pelo Drive.", "updateOk": "Você está com a versão mais recente publicada no portal ({cur}).", "updateUnknown": "A página do projeto abriu, mas não foi possível confirmar a versão publicada. Versão instalada: {cur}. Se houver novidade, atualize manualmente pelo portal ou pelo Drive.", "updateOffline": "Não foi possível verificar agora (sem conexão ou página indisponível). Versão instalada: {cur}. Atualize manualmente pelo portal ou pelo Drive quando houver internet.", "data": "Dados locais", "clearData": "Limpar dados locais", "clearConfirm": "Apagar todos os dados deste app neste aparelho? Faça backup (Exportar JSON) antes, se precisar. Esta ação não pode ser desfeita.", "dataCleared": "Dados locais apagados.", "about": "Sobre", "aboutLine": "Versão instalada: {v} · Pacote: {pkg} · Offline-first · Sem Firebase · Sem login obrigatório", "prefs": "Preferências", "resetPrefs": "Redefinir preferências", "prefsReset": "Preferências redefinidas (tema escuro, português).", "vcSub": "br.com.dpcorp.cloudcomm • Persistência Local (RAM/LocalStorage) • Opus 48kHz FEC", "vcTabGate": "1. Gatekeeper mTLS", "vcTabRamais": "2. Console de Ramais", "vcTabChamada": "3. Chamada Blindada (SAS/PTT)", "vcTabCofre": "4. Cofre SHA-256", "vcTabManual": "5. Manual Operacional", "vcGate": "Gatekeeper Soberano ZTV", "vcArch": "Arquitetura Zero-Trust Voice (ZTV) & Zero-Retention (ZRA)", "vcRamais": "Console Soberano de Ramais & Presença em Tempo Real", "vcTactical": "Controles Táticos de Hardware & Edge AI", "vcCofre": "Cofre de Auditoria Imutável SHA-256", "vcExpCsv": "⬇ Exportar CSV", "vcExpJson": "⬇ Backup JSON", "vcResetDemo": "↺ Restaurar Demo", "vcMsgs": "Recados deixados", "vcManualTitle": "Como Operar o DP VoIP & Cloud Comm com Segurança Militar", "vcTotpTitle": "Código TOTP do Gatekeeper (2º fator local)", "vcTotpCopy": "Copiar código", "vcTotpRegen": "Gerar novo segredo", "close": "Fechar"}, "en": {"settings": "⚙ Settings", "settingsSub": "Settings for this app, saved only on this device.", "theme": "Appearance", "themeDark": "🌙 Dark", "themeLight": "☀️ Light", "language": "Language", "updates": "Updates", "checkUpd": "Check for updates", "checking": "Checking… (querying the project page on the portal)", "updateAvailable": "A newer version is available on the portal: {v}. Installed version: {cur}. Update manually via the portal or Drive.", "updateOk": "You are on the latest version published on the portal ({cur}).", "updateUnknown": "The project page opened, but the published version could not be confirmed. Installed version: {cur}. If there is an update, install it manually via the portal or Drive.", "updateOffline": "Could not check right now (offline or page unavailable). Installed version: {cur}. Update manually via the portal or Drive when you are online.", "data": "Local data", "clearData": "Clear local data", "clearConfirm": "Delete all data of this app on this device? Back up (Export JSON) first if needed. This cannot be undone.", "dataCleared": "Local data cleared.", "about": "About", "aboutLine": "Installed version: {v} · Package: {pkg} · Offline-first · No Firebase · No mandatory login", "prefs": "Preferences", "resetPrefs": "Reset preferences", "prefsReset": "Preferences reset (dark theme, Portuguese).", "vcSub": "br.com.dpcorp.cloudcomm • Local Persistence (RAM/LocalStorage) • Opus 48kHz FEC", "vcTabGate": "1. Gatekeeper mTLS", "vcTabRamais": "2. Extension Console", "vcTabChamada": "3. Shielded Call (SAS/PTT)", "vcTabCofre": "4. SHA-256 Vault", "vcTabManual": "5. Operations Manual", "vcGate": "Sovereign ZTV Gatekeeper", "vcArch": "Zero-Trust Voice (ZTV) & Zero-Retention (ZRA) Architecture", "vcRamais": "Sovereign Extension Console & Real-Time Presence", "vcTactical": "Hardware & Edge AI Tactical Controls", "vcCofre": "Immutable SHA-256 Audit Vault", "vcExpCsv": "⬇ Export CSV", "vcExpJson": "⬇ Backup JSON", "vcResetDemo": "↺ Restore Demo", "vcMsgs": "Messages left", "vcManualTitle": "How to Operate DP VoIP & Cloud Comm with Military-Grade Security", "vcTotpTitle": "Gatekeeper TOTP code (local 2nd factor)", "vcTotpCopy": "Copy code", "vcTotpRegen": "Generate new secret", "close": "Close"}, "es": {"settings": "⚙ Ajustes", "settingsSub": "Ajustes de esta app, guardados solo en este dispositivo.", "theme": "Apariencia", "themeDark": "🌙 Oscuro", "themeLight": "☀️ Claro", "language": "Idioma", "updates": "Actualizaciones", "checkUpd": "Buscar actualizaciones", "checking": "Comprobando… (consultando la página del proyecto en el portal)", "updateAvailable": "Hay una versión nueva en el portal: {v}. Versión instalada: {cur}. Actualiza manualmente desde el portal o Drive.", "updateOk": "Tienes la versión más reciente publicada en el portal ({cur}).", "updateUnknown": "La página del proyecto se abrió, pero no se pudo confirmar la versión publicada. Versión instalada: {cur}. Si hay una novedad, actualiza manualmente desde el portal o Drive.", "updateOffline": "No se pudo verificar ahora (sin conexión o página no disponible). Versión instalada: {cur}. Actualiza manualmente desde el portal o Drive cuando tengas internet.", "data": "Datos locales", "clearData": "Borrar datos locales", "clearConfirm": "¿Borrar todos los datos de esta app en este dispositivo? Haz una copia (Exportar JSON) antes si la necesitas. Esta acción no se puede deshacer.", "dataCleared": "Datos locales borrados.", "about": "Acerca de", "aboutLine": "Versión instalada: {v} · Paquete: {pkg} · Offline-first · Sin Firebase · Sin inicio de sesión obligatorio", "prefs": "Preferencias", "resetPrefs": "Restablecer preferencias", "prefsReset": "Preferencias restablecidas (tema oscuro, portugués).", "vcSub": "br.com.dpcorp.cloudcomm • Persistencia Local (RAM/LocalStorage) • Opus 48kHz FEC", "vcTabGate": "1. Gatekeeper mTLS", "vcTabRamais": "2. Consola de Extensiones", "vcTabChamada": "3. Llamada Blindada (SAS/PTT)", "vcTabCofre": "4. Bóveda SHA-256", "vcTabManual": "5. Manual Operativo", "vcGate": "Gatekeeper Soberano ZTV", "vcArch": "Arquitectura Zero-Trust Voice (ZTV) y Zero-Retention (ZRA)", "vcRamais": "Consola Soberana de Extensiones y Presencia en Tiempo Real", "vcTactical": "Controles Tácticos de Hardware y Edge AI", "vcCofre": "Bóveda de Auditoría Inmutable SHA-256", "vcExpCsv": "⬇ Exportar CSV", "vcExpJson": "⬇ Copia JSON", "vcResetDemo": "↺ Restaurar Demo", "vcMsgs": "Mensajes dejados", "vcManualTitle": "Cómo Operar DP VoIP & Cloud Comm con Seguridad de Grado Militar", "vcTotpTitle": "Código TOTP del Gatekeeper (2.º factor local)", "vcTotpCopy": "Copiar código", "vcTotpRegen": "Generar nuevo secreto", "close": "Cerrar"}};
+var DP_I18N={"pt": {"settings": "⚙ Configurações", "settingsSub": "Ajustes deste app, salvos só neste aparelho.", "theme": "Aparência", "themeDark": "🌙 Escuro", "themeLight": "☀️ Claro", "language": "Idioma", "updates": "Atualizações", "checkUpd": "Verificar atualizações", "checking": "Verificando… (consultando a página do projeto no portal)", "updateAvailable": "Nova versão disponível no portal: {v}. Versão instalada: {cur}. Atualize manualmente pelo portal ou pelo Drive.", "updateOk": "Você está com a versão mais recente publicada no portal ({cur}).", "updateUnknown": "A página do projeto abriu, mas não foi possível confirmar a versão publicada. Versão instalada: {cur}. Se houver novidade, atualize manualmente pelo portal ou pelo Drive.", "updateOffline": "Não foi possível verificar agora (sem conexão ou página indisponível). Versão instalada: {cur}. Atualize manualmente pelo portal ou pelo Drive quando houver internet.", "data": "Dados locais", "clearData": "Limpar dados locais", "clearConfirm": "Apagar todos os dados deste app neste aparelho? Faça backup (Exportar JSON) antes, se precisar. Esta ação não pode ser desfeita.", "dataCleared": "Dados locais apagados.", "about": "Sobre", "aboutLine": "Versão instalada: {v} · Pacote: {pkg} · Offline-first · Sem Firebase · Sem login obrigatório", "prefs": "Preferências", "resetPrefs": "Redefinir preferências", "prefsReset": "Preferências redefinidas (tema escuro, português).", "vcSub": "br.com.dpcorp.cloudcomm • Persistência Local (RAM/LocalStorage) • Opus 48kHz FEC", "vcTabGate": "1. Gatekeeper mTLS", "vcTabRamais": "2. Console de Ramais", "vcTabChamada": "3. Chamada Blindada (SAS/PTT)", "vcTabCofre": "4. Cofre SHA-256", "vcTabManual": "5. Manual Operacional", "vcGate": "Gatekeeper Soberano ZTV", "vcArch": "Arquitetura Zero-Trust Voice (ZTV) & Zero-Retention (ZRA)", "vcRamais": "Console Soberano de Ramais & Presença em Tempo Real", "vcTactical": "Controles Táticos de Hardware & Edge AI", "vcCofre": "Cofre de Auditoria Imutável SHA-256", "vcExpCsv": "⬇ Exportar CSV", "vcExpJson": "⬇ Backup JSON", "vcResetDemo": "↺ Restaurar Demo", "vcMsgs": "Recados deixados", "vcManualTitle": "Como Operar o FalaPro com Segurança Militar", "vcTotpTitle": "Código TOTP do Gatekeeper (2º fator local)", "vcTotpCopy": "Copiar código", "vcTotpRegen": "Gerar novo segredo", "close": "Fechar"}, "en": {"settings": "⚙ Settings", "settingsSub": "Settings for this app, saved only on this device.", "theme": "Appearance", "themeDark": "🌙 Dark", "themeLight": "☀️ Light", "language": "Language", "updates": "Updates", "checkUpd": "Check for updates", "checking": "Checking… (querying the project page on the portal)", "updateAvailable": "A newer version is available on the portal: {v}. Installed version: {cur}. Update manually via the portal or Drive.", "updateOk": "You are on the latest version published on the portal ({cur}).", "updateUnknown": "The project page opened, but the published version could not be confirmed. Installed version: {cur}. If there is an update, install it manually via the portal or Drive.", "updateOffline": "Could not check right now (offline or page unavailable). Installed version: {cur}. Update manually via the portal or Drive when you are online.", "data": "Local data", "clearData": "Clear local data", "clearConfirm": "Delete all data of this app on this device? Back up (Export JSON) first if needed. This cannot be undone.", "dataCleared": "Local data cleared.", "about": "About", "aboutLine": "Installed version: {v} · Package: {pkg} · Offline-first · No Firebase · No mandatory login", "prefs": "Preferences", "resetPrefs": "Reset preferences", "prefsReset": "Preferences reset (dark theme, Portuguese).", "vcSub": "br.com.dpcorp.cloudcomm • Local Persistence (RAM/LocalStorage) • Opus 48kHz FEC", "vcTabGate": "1. Gatekeeper mTLS", "vcTabRamais": "2. Extension Console", "vcTabChamada": "3. Shielded Call (SAS/PTT)", "vcTabCofre": "4. SHA-256 Vault", "vcTabManual": "5. Operations Manual", "vcGate": "Sovereign ZTV Gatekeeper", "vcArch": "Zero-Trust Voice (ZTV) & Zero-Retention (ZRA) Architecture", "vcRamais": "Sovereign Extension Console & Real-Time Presence", "vcTactical": "Hardware & Edge AI Tactical Controls", "vcCofre": "Immutable SHA-256 Audit Vault", "vcExpCsv": "⬇ Export CSV", "vcExpJson": "⬇ Backup JSON", "vcResetDemo": "↺ Restore Demo", "vcMsgs": "Messages left", "vcManualTitle": "How to Operate FalaPro with Military-Grade Security", "vcTotpTitle": "Gatekeeper TOTP code (local 2nd factor)", "vcTotpCopy": "Copy code", "vcTotpRegen": "Generate new secret", "close": "Close"}, "es": {"settings": "⚙ Ajustes", "settingsSub": "Ajustes de esta app, guardados solo en este dispositivo.", "theme": "Apariencia", "themeDark": "🌙 Oscuro", "themeLight": "☀️ Claro", "language": "Idioma", "updates": "Actualizaciones", "checkUpd": "Buscar actualizaciones", "checking": "Comprobando… (consultando la página del proyecto en el portal)", "updateAvailable": "Hay una versión nueva en el portal: {v}. Versión instalada: {cur}. Actualiza manualmente desde el portal o Drive.", "updateOk": "Tienes la versión más reciente publicada en el portal ({cur}).", "updateUnknown": "La página del proyecto se abrió, pero no se pudo confirmar la versión publicada. Versión instalada: {cur}. Si hay una novedad, actualiza manualmente desde el portal o Drive.", "updateOffline": "No se pudo verificar ahora (sin conexión o página no disponible). Versión instalada: {cur}. Actualiza manualmente desde el portal o Drive cuando tengas internet.", "data": "Datos locales", "clearData": "Borrar datos locales", "clearConfirm": "¿Borrar todos los datos de esta app en este dispositivo? Haz una copia (Exportar JSON) antes si la necesitas. Esta acción no se puede deshacer.", "dataCleared": "Datos locales borrados.", "about": "Acerca de", "aboutLine": "Versión instalada: {v} · Paquete: {pkg} · Offline-first · Sin Firebase · Sin inicio de sesión obligatorio", "prefs": "Preferencias", "resetPrefs": "Restablecer preferencias", "prefsReset": "Preferencias restablecidas (tema oscuro, portugués).", "vcSub": "br.com.dpcorp.cloudcomm • Persistencia Local (RAM/LocalStorage) • Opus 48kHz FEC", "vcTabGate": "1. Gatekeeper mTLS", "vcTabRamais": "2. Consola de Extensiones", "vcTabChamada": "3. Llamada Blindada (SAS/PTT)", "vcTabCofre": "4. Bóveda SHA-256", "vcTabManual": "5. Manual Operativo", "vcGate": "Gatekeeper Soberano ZTV", "vcArch": "Arquitectura Zero-Trust Voice (ZTV) y Zero-Retention (ZRA)", "vcRamais": "Consola Soberana de Extensiones y Presencia en Tiempo Real", "vcTactical": "Controles Tácticos de Hardware y Edge AI", "vcCofre": "Bóveda de Auditoría Inmutable SHA-256", "vcExpCsv": "⬇ Exportar CSV", "vcExpJson": "⬇ Copia JSON", "vcResetDemo": "↺ Restaurar Demo", "vcMsgs": "Mensajes dejados", "vcManualTitle": "Cómo Operar FalaPro con Seguridad de Grado Militar", "vcTotpTitle": "Código TOTP del Gatekeeper (2.º factor local)", "vcTotpCopy": "Copiar código", "vcTotpRegen": "Generar nuevo secreto", "close": "Cerrar"}};
 function dpPrefs(){try{var p=JSON.parse(localStorage.getItem(DP_PREFS_KEY)||'null');if(p&&p.theme&&p.lang)return p}catch(e){}return{theme:'dark',lang:'pt'}}
 function dpSavePrefs(p){try{localStorage.setItem(DP_PREFS_KEY,JSON.stringify(p))}catch(e){}}
 var dpCur=dpPrefs();
@@ -863,7 +878,7 @@ dpApplyTheme();dpApplyI18n();dpInitSettings();
 window.vcFavOnly = false;
 function vcMsgs(){try{return JSON.parse(localStorage.getItem('vc_msgs')||'[]')}catch(e){return[]}}
 function vcSaveMsgs(m){try{localStorage.setItem('vc_msgs',JSON.stringify(m))}catch(e){}}
-function vcRenderMsgs(){var el=document.getElementById('vcMsgsList');if(!el)return;var m=vcMsgs();el.innerHTML=m.length?m.map(function(x,i){return '<div class="p-3 rounded-xl bg-[#0E0B1F] border border-slate-800 text-xs"><b class="text-white">Ramal '+x.ext+'</b> <span class="text-slate-500 mono">'+x.at+'</span><p class="text-slate-300 mt-1">'+x.text+'</p><button type="button" class="text-[#FF2A5F] mono text-[11px] mt-1" onclick="vcDelMsg('+i+')">Excluir recado</button></div>'}).join(''):'<p class="text-xs text-slate-500 mono">Nenhum recado salvo.</p>'}
+function vcRenderMsgs(){var el=document.getElementById('vcMsgsList');if(!el)return;var m=vcMsgs();el.innerHTML=m.length?m.map(function(x,i){return '<div class="p-3 rounded-xl bg-[#14101F] border border-slate-800 text-xs"><b class="text-white">Ramal '+x.ext+'</b> <span class="text-slate-500 mono">'+x.at+'</span><p class="text-slate-300 mt-1">'+x.text+'</p><button type="button" class="text-[#FF2A5F] mono text-[11px] mt-1" onclick="vcDelMsg('+i+')">Excluir recado</button></div>'}).join(''):'<p class="text-xs text-slate-500 mono">Nenhum recado salvo.</p>'}
 function vcDelMsg(i){var m=vcMsgs();m.splice(i,1);vcSaveMsgs(m);vcRenderMsgs()}
 function vcUpdateStats(){var el=document.getElementById('vcCallStats');if(!el)return;var tot=ztvState.audits.length;var secs=0;ztvState.audits.forEach(function(a){var n=parseInt(String(a.dur).replace(/[^0-9]/g,''))||0;secs+=n});var mm=Math.floor(secs/60);el.textContent='Chamadas registradas no cofre: '+tot+' · Tempo total: '+mm+' min '+(secs%60)+' s (simuladas, locais)';}
 document.getElementById('vcMsgSave').addEventListener('click',function(){var t=document.getElementById('vcMsgText').value.trim();if(!t){notify('Escreva o recado primeiro.','#F59E0B');return}var m=vcMsgs();m.unshift({ext:ztvState.activeExt,text:t.replace(/</g,'&lt;'),at:new Date().toLocaleString('pt-BR')});vcSaveMsgs(m);document.getElementById('vcMsgText').value='';vcRenderMsgs();notify('Recado salvo localmente para o ramal '+ztvState.activeExt,'#00E676')});
@@ -873,12 +888,12 @@ vcUpdateStats();vcRenderMsgs();
 /* TOTP do Gatekeeper — OTPAuth (MIT), RFC 6238. Segredo gerado e guardado só neste aparelho. */
 function vcB32(bytes){var A='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567',out='',bits=0,val=0;for(var i=0;i<bytes.length;i++){val=(val<<8)|bytes[i];bits+=8;while(bits>=5){out+=A[(val>>>(bits-5))&31];bits-=5}}if(bits>0)out+=A[(val<<(5-bits))&31];while(out.length%8)out+='=';return out}
 function vcTotpSecret(){var s=null;try{s=localStorage.getItem('vc_totp_secret')}catch(e){}if(!s){var b=new Uint8Array(20);if(window.crypto&&crypto.getRandomValues){crypto.getRandomValues(b)}else{for(var i=0;i<20;i++)b[i]=Math.floor(Math.random()*256)}s=vcB32(b);try{localStorage.setItem('vc_totp_secret',s)}catch(e){}}return s}
-function vcTotpShow(){var c=document.getElementById('vcTotpCode');if(!c||!window.OTPAuth)return;try{var t=new OTPAuth.TOTP({issuer:'DPCorp',label:'DP VoIP Gatekeeper',algorithm:'SHA1',digits:6,period:30,secret:OTPAuth.Secret.fromBase32(vcTotpSecret())});c.textContent=t.generate();var s=document.getElementById('vcTotpSecret');if(s)s.textContent=vcTotpSecret();var n=document.getElementById('vcTotpCount');if(n)n.textContent=(30-(Math.floor(Date.now()/1000)%30))+'s'}catch(e){c.textContent='······'}}
+function vcTotpShow(){var c=document.getElementById('vcTotpCode');if(!c||!window.OTPAuth)return;try{var t=new OTPAuth.TOTP({issuer:'FalaPro',label:'FalaPro Gatekeeper',algorithm:'SHA1',digits:6,period:30,secret:OTPAuth.Secret.fromBase32(vcTotpSecret())});c.textContent=t.generate();var s=document.getElementById('vcTotpSecret');if(s)s.textContent=vcTotpSecret();var n=document.getElementById('vcTotpCount');if(n)n.textContent=(30-(Math.floor(Date.now()/1000)%30))+'s'}catch(e){c.textContent='······'}}
 function vcTotpCopy(){var c=document.getElementById('vcTotpCode');var v=c?c.textContent:'';if(!v||v.indexOf('·')>=0)return;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v);notify('Código TOTP copiado','#00E676')}else{notify('Código: '+v,'#00E676')}}
 function vcTotpRegen(){if(!confirm('Gerar um novo segredo TOTP? O código atual deixará de valer.'))return;try{localStorage.removeItem('vc_totp_secret')}catch(e){}vcTotpShow();notify('Novo segredo TOTP gerado','#00E676')}
 vcTotpShow();setInterval(vcTotpShow,1000);
 
 </script>
-<footer style="max-width:80rem;margin:0 auto;padding:16px 24px 24px;text-align:center;font-size:12px;color:#9AA7B4">DPCorp · DP VoIP &amp; Cloud Comm v1.0.3 · Offline-first · Sem Firebase · Sem login · Sem servidor SIP: chamadas simuladas</footer>
+<footer style="max-width:80rem;margin:0 auto;padding:16px 24px 24px;text-align:center;font-size:12px;color:#9AA7B4">FalaPro v1.0.4 · Offline-first · Sem Firebase · Sem login · Sem servidor SIP: chamadas simuladas · por DPCorp</footer>
 </body>
 </html>

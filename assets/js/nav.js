@@ -182,28 +182,28 @@ window.DPCORP_TOTAL_ASSETS = 31;
           <div class="dp-dd-group">
             <h5>Segurança &amp; Core (6)</h5>
             <a href="/projetos/dpcorp-command-center">DPCorp Command Center</a>
-            <a href="/projetos/aegis-core">AEGIS CORE &amp; AdSilence</a>
-            <a href="/projetos/dpnetcontrol">DPNetControl</a>
+            <a href="/projetos/aegis-core">Higiene Digital &amp; Silêncio Total</a>
+            <a href="/projetos/dpnetcontrol">Rede em Foco</a>
             <a href="/projetos/dpsysdoctor">DPSysDoctor</a>
-            <a href="/projetos/dp-cloudcomm">DP VoIP &amp; Cloud Comm (ZTV)</a>
+            <a href="/projetos/falapro">FalaPro (ZTV)</a>
             <a href="/projetos/nosso-portal-app">Nosso Portal Android</a>
           </div>
           <div class="dp-dd-group">
             <h5>Android &amp; Casa Conectada (7)</h5>
-            <a href="/projetos/dp-files">DP Files</a>
-            <a href="/projetos/dpradar">DPRadar (Scanner POS)</a>
-            <a href="/projetos/auracast-tv">AuraCast TV</a>
-            <a href="/projetos/dpmultitela">DPMultiTela</a>
-            <a href="/projetos/dpsmarthome">DPSmartHome</a>
-            <a href="/projetos/kinetic-pulse">DPCorp KineticPulse</a>
-            <a href="/projetos/pulsetap">PulseTap AOSP</a>
+            <a href="/projetos/dp-files">Arquivo Fácil</a>
+            <a href="/projetos/dpradar">PingRadar (Scanner POS)</a>
+            <a href="/projetos/auracast-tv">CineCasa</a>
+            <a href="/projetos/dpmultitela">MultiTela</a>
+            <a href="/projetos/aconchego">Aconchego</a>
+            <a href="/projetos/kinetic-pulse">KineticPulse</a>
+            <a href="/projetos/touchlab">TouchLab</a>
           </div>
           <div class="dp-dd-group">
             <h5>IA &amp; Criadores (4)</h5>
             <a href="/projetos/dp-creator">DP Creator Hub</a>
-            <a href="/projetos/dpstudioia">DPStudioIA</a>
-            <a href="/projetos/toklive">TokLiveAssistantApp</a>
-            <a href="/projetos/dp-omnidesk-ia">DP OmniDesk IA (Multi-Fila)</a>
+            <a href="/projetos/rascunho">Rascunho</a>
+            <a href="/projetos/noar">NoAr</a>
+            <a href="/projetos/protocolo">Protocolo (Multi-Fila)</a>
           </div>
           <div class="dp-dd-group">
             <h5>Mídia, Games, Ciência &amp; Marcas (7)</h5>
@@ -212,7 +212,7 @@ window.DPCORP_TOTAL_ASSETS = 31;
             <a href="/projetos/olhar-atento">Projeto Olhar Atento — Apoio ao TEA</a>
             <a href="/projetos/look-brewlab">Look BrewLab 4.0 (IoT &amp; IA)</a>
             <a href="/projetos/core-studios">Core Studios &amp; Automação</a>
-            <a href="/projetos/core-studio-flow">Core Studio Flow (FFmpeg)</a>
+            <a href="/projetos/decupagem">Decupagem (FFmpeg)</a>
             <a href="/projetos/levante-se">DPGames · LEVANTE-SE (3D)</a>
           </div>
           <div class="dp-dd-group" style="grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px;">
@@ -222,13 +222,13 @@ window.DPCORP_TOTAL_ASSETS = 31;
               <a href="/modulos/girosync/">▶ <strong>Console GiroSync</strong></a>
               <a href="/projetos/escalaflow">📘 <strong>EscalaFlow 5x2</strong> — Escalas EC 141/2026</a>
               <a href="/modulos/escalaflow/">▶ <strong>Console EscalaFlow 5x2</strong></a>
-              <a href="/projetos/fiscal-margem">📘 <strong>DP Fiscal &amp; Margem Express</strong> — NF-e &amp; Custeio</a>
-              <a href="/modulos/fiscal-margem/">▶ <strong>Console Fiscal &amp; Margem</strong></a>
-              <a href="/projetos/dp-shift-ops">📘 <strong>DP Shift &amp; Ops</strong> — Motor CLT &amp; Pausas</a>
-              <a href="/modulos/omnidesk/">▶ <strong>Console DP OmniDesk IA</strong></a>
+              <a href="/projetos/fiscal-margem">📘 <strong>Margem Livre</strong> — NF-e &amp; Custeio</a>
+              <a href="/modulos/fiscal-margem/">▶ <strong>Console Margem Livre</strong></a>
+              <a href="/projetos/dp-shift-ops">📘 <strong>TurnoCerto</strong> — Motor CLT &amp; Pausas</a>
+              <a href="/modulos/omnidesk/">▶ <strong>Console Protocolo</strong></a>
               <a href="/projetos/omniloja">📘 <strong>DPCorp OmniLoja &amp; Store Mobile</strong></a>
               <a href="/projetos/preco-certo-pro">📘 <strong>Preço Certo Pro</strong> — Consultor de Preços</a>
-              <a href="/projetos/dp-financas">📘 <strong>DPFinanças</strong> — Controle Financeiro Pessoal</a>
+              <a href="/projetos/pode-gastar">📘 <strong>Pode Gastar</strong> — Controle Financeiro Pessoal</a>
             </div>
           </div>
         </div>
@@ -310,10 +310,10 @@ window.DPCORP_TOTAL_ASSETS = 31;
         <summary>Segurança &amp; Core (6)</summary>
         <div class="mob-sub">
           <a href="/projetos/dpcorp-command-center">DPCorp Command Center</a>
-          <a href="/projetos/aegis-core">AEGIS CORE &amp; AdSilence</a>
-          <a href="/projetos/dpnetcontrol">DPNetControl</a>
+          <a href="/projetos/aegis-core">Higiene Digital &amp; Silêncio Total</a>
+          <a href="/projetos/dpnetcontrol">Rede em Foco</a>
           <a href="/projetos/dpsysdoctor">DPSysDoctor</a>
-          <a href="/projetos/dp-cloudcomm">DP VoIP &amp; Cloud Comm (ZTV)</a>
+          <a href="/projetos/falapro">FalaPro (ZTV)</a>
           <a href="/projetos/nosso-portal-app">Nosso Portal Android</a>
         </div>
       </details>
@@ -321,13 +321,13 @@ window.DPCORP_TOTAL_ASSETS = 31;
       <details class="mob-acc">
         <summary>Android &amp; Casa Conectada (7)</summary>
         <div class="mob-sub">
-          <a href="/projetos/dp-files">DP Files</a>
-          <a href="/projetos/dpradar">DPRadar (Scanner POS)</a>
-          <a href="/projetos/auracast-tv">AuraCast TV</a>
-          <a href="/projetos/dpmultitela">DPMultiTela</a>
-          <a href="/projetos/dpsmarthome">DPSmartHome</a>
-          <a href="/projetos/kinetic-pulse">DPCorp KineticPulse</a>
-          <a href="/projetos/pulsetap">PulseTap AOSP</a>
+          <a href="/projetos/dp-files">Arquivo Fácil</a>
+          <a href="/projetos/dpradar">PingRadar (Scanner POS)</a>
+          <a href="/projetos/auracast-tv">CineCasa</a>
+          <a href="/projetos/dpmultitela">MultiTela</a>
+          <a href="/projetos/aconchego">Aconchego</a>
+          <a href="/projetos/kinetic-pulse">KineticPulse</a>
+          <a href="/projetos/touchlab">TouchLab</a>
         </div>
       </details>
 
@@ -335,9 +335,9 @@ window.DPCORP_TOTAL_ASSETS = 31;
         <summary>IA &amp; Criadores (4)</summary>
         <div class="mob-sub">
           <a href="/projetos/dp-creator">DP Creator Hub</a>
-          <a href="/projetos/dpstudioia">DPStudioIA</a>
-          <a href="/projetos/toklive">TokLiveAssistantApp</a>
-          <a href="/projetos/dp-omnidesk-ia">DP OmniDesk IA</a>
+          <a href="/projetos/rascunho">Rascunho</a>
+          <a href="/projetos/noar">NoAr</a>
+          <a href="/projetos/protocolo">Protocolo</a>
           <a href="/modulos/omnidesk/">▶ Console OmniDesk IA</a>
         </div>
       </details>
@@ -350,7 +350,7 @@ window.DPCORP_TOTAL_ASSETS = 31;
             <a href="/projetos/olhar-atento">Projeto Olhar Atento — Apoio ao TEA</a>
           <a href="/projetos/look-brewlab">Look BrewLab 4.0</a>
           <a href="/projetos/core-studios">Core Studios &amp; Automação</a>
-          <a href="/projetos/core-studio-flow">Core Studio Flow</a>
+          <a href="/projetos/decupagem">Decupagem</a>
           <a href="/projetos/levante-se">DPGames · LEVANTE-SE (3D)</a>
         </div>
       </details>
@@ -362,12 +362,12 @@ window.DPCORP_TOTAL_ASSETS = 31;
           <a href="/modulos/girosync/">▶ Console GiroSync</a>
           <a href="/projetos/escalaflow">📘 EscalaFlow 5x2 (Página &amp; Manual)</a>
           <a href="/modulos/escalaflow/">▶ Console EscalaFlow</a>
-          <a href="/projetos/fiscal-margem">📘 DP Fiscal &amp; Margem Express</a>
-          <a href="/modulos/fiscal-margem/">▶ Console Fiscal &amp; Margem</a>
-          <a href="/projetos/dp-shift-ops">📘 DP Shift &amp; Ops (Motor CLT)</a>
+          <a href="/projetos/fiscal-margem">📘 Margem Livre</a>
+          <a href="/modulos/fiscal-margem/">▶ Console Margem Livre</a>
+          <a href="/projetos/dp-shift-ops">📘 TurnoCerto (Motor CLT)</a>
           <a href="/projetos/omniloja">📘 DPCorp OmniLoja &amp; Store Mobile</a>
           <a href="/projetos/preco-certo-pro">📘 Preço Certo Pro</a>
-          <a href="/projetos/dp-financas">📘 DPFinanças</a>
+          <a href="/projetos/pode-gastar">📘 Pode Gastar</a>
         </div>
       </details>
 
