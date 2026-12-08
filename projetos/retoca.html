@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Retoca (v1.0.2) — DP Corp</title>
-  <meta name="description" content="Editor de fotos Android offline da DPCorp: corte, gire, desenhe, escreva e aplique filtros em qualquer foto — sem conta, sem nuvem e sem Firebase." />
+  <title>Retoca (v1.0.5) — DP Corp</title>
+  <meta name="description" content="Editor de fotos Android offline da DPCorp: corte, gire, desenhe, escreva, aplique filtros e troque rostos (fotomontagem guiada, só com o próprio rosto) em qualquer foto — sem conta, sem nuvem e sem Firebase." />
   <meta name="theme-color" content="#03060d" />
   <link rel="canonical" href="https://danilobeer.github.io/projetos/retoca" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -33,13 +33,13 @@
     .manual-step p { font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; margin: 0; }
   </style>
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Retoca (v1.0.2) — DP Corp" />
-  <meta property="og:description" content="Editor de fotos Android offline da DPCorp: corte, gire, desenhe, escreva e aplique filtros em qualquer foto — sem conta, sem nuvem e sem Firebase." />
+  <meta property="og:title" content="Retoca (v1.0.5) — DP Corp" />
+  <meta property="og:description" content="Editor de fotos Android offline da DPCorp: corte, gire, desenhe, escreva, aplique filtros e troque rostos (fotomontagem guiada, só com o próprio rosto) em qualquer foto — sem conta, sem nuvem e sem Firebase." />
   <meta property="og:url" content="https://danilobeer.github.io/projetos/retoca" />
   <meta property="og:image" content="https://danilobeer.github.io/assets/retoca.webp" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Retoca (v1.0.2) — DP Corp" />
-  <meta name="twitter:description" content="Editor de fotos Android offline da DPCorp: corte, gire, desenhe, escreva e aplique filtros em qualquer foto — sem conta, sem nuvem e sem Firebase." />
+  <meta name="twitter:title" content="Retoca (v1.0.5) — DP Corp" />
+  <meta name="twitter:description" content="Editor de fotos Android offline da DPCorp: corte, gire, desenhe, escreva, aplique filtros e troque rostos (fotomontagem guiada, só com o próprio rosto) em qualquer foto — sem conta, sem nuvem e sem Firebase." />
   <meta name="twitter:image" content="https://danilobeer.github.io/assets/retoca.webp" />
 
   <script type="application/ld+json">
@@ -47,7 +47,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Retoca",
-  "description": "Editor de fotos Android offline da DPCorp: corte, gire, desenhe, escreva e aplique filtros em qualquer foto — sem conta, sem nuvem e sem Firebase.",
+  "description": "Editor de fotos Android offline da DPCorp: corte, gire, desenhe, escreva, aplique filtros e troque rostos (fotomontagem guiada, só com o próprio rosto) em qualquer foto — sem conta, sem nuvem e sem Firebase.",
   "url": "https://danilobeer.github.io/projetos/retoca",
   "applicationCategory": "Edição de Fotos",
   "operatingSystem": "Android",
@@ -80,13 +80,13 @@
       <div class="proj-head">
         <img src="/assets/logos/retoca.webp" alt="Logo Retoca" decoding="async" />
         <div>
-          <span class="proj-badge">ATIVO #35 · DPCorp · v1.0.2</span>
+          <span class="proj-badge">ATIVO #35 · DPCorp · v1.0.5</span>
           <h1 style="font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;line-height:1.15;">Retoca</h1>
       <p class="mono" style="margin:0 0 14px;font-size:0.8rem;color:#fbbf24;">✦ Novo nome: antes DPEditorFoto, agora Retoca — mesmo app, mesmas funções.</p>
           <div class="mono" style="font-size:0.82rem;color:#94a3b8;margin-top:4px;">Android · Edição de Fotos</div>
         </div>
       </div>
-      <p style="font-size:1rem;color:#cbd5e1;line-height:1.7;margin-bottom:20px;">Editor de fotos de bolso, 100% offline: corte com proporções prontas, gire e espelhe, desenhe à mão livre, adicione formas e textos e aplique 10 filtros — tudo no aparelho, sem conta, sem nuvem, sem assinatura e sem Firebase. Da foto do produto ao post da semana: abrir, editar e baixar, em minutos.</p>
+      <p style="font-size:1rem;color:#cbd5e1;line-height:1.7;margin-bottom:20px;">Editor de fotos de bolso, 100% offline: corte com proporções prontas, gire e espelhe, desenhe à mão livre, adicione formas e textos e aplique 10 filtros — tudo no aparelho, sem conta, sem nuvem, sem assinatura e sem Firebase. Da foto do produto ao post da semana: abrir, editar e baixar, em minutos. Novo na v1.0.5: a aba “Troca de Rosto Simples” troca o rosto entre duas fotos suas, 100% offline — fotomontagem guiada, não é deepfake.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;">
         <a href="#manual" class="btn btn-cyan">📘 Manual de Uso Operacional</a>
         <span class="btn btn-outline" aria-disabled="true" title="Download em homologação interna" style="opacity:.65;cursor:not-allowed;">APK em homologação</span>
@@ -118,6 +118,7 @@
           <li>10 filtros: preto e branco, inverter, sépia, vintage, desfoque, nitidez, relevo, brilho, ruído e pixelização</li>
           <li>Desfazer/refazer com histórico da sessão e foto de exemplo gerada no aparelho</li>
           <li>Projetos salvos no aparelho (até 3) e exportação em PNG ou JPG</li>
+          <li>Troca de Rosto Simples (novo na v1.0.5): detecção de rostos no aparelho, alinhamento pelos olhos e ajuste fino — só com o próprio rosto ou com consentimento; toda exportação sai com a marca d'água “Feito com IA · Retoca”. Não é deepfake: é fotomontagem guiada</li>
           <li>100% offline, sem conta, sem Firebase e sem telemetria</li>
         </ul>
       </section>
@@ -125,7 +126,7 @@
       <section class="proj-card">
         <h2>Especificações Técnicas</h2>
         <p style="font-size:0.88rem;color:#94a3b8;margin-bottom:10px;">Artefato oficial registrado no inventário do Grupo DP:</p>
-        <div class="mono" style="padding:10px 12px;border-radius:10px;background:#050a14;border:1px solid rgba(0,242,254,0.2);color:#00f2fe;font-size:0.8rem;word-break:break-all;margin-bottom:16px;">DPEditorFoto-v1.0.2-SemAuth.apk</div>
+        <div class="mono" style="padding:10px 12px;border-radius:10px;background:#050a14;border:1px solid rgba(0,242,254,0.2);color:#00f2fe;font-size:0.8rem;word-break:break-all;margin-bottom:16px;">DPEditorFoto-v1.0.5-SemAuth.apk</div>
         <div class="mono" style="font-size:0.74rem;color:#94a3b8;text-transform:uppercase;">Stack &amp; Arquitetura</div>
         <div class="stack-row">
           <span class="stack-pill">Kotlin</span>
@@ -155,18 +156,19 @@
       <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// MANUAL DE USO OPERACIONAL</span>
       <h2 style="margin-top:6px;">Como Utilizar na Prática</h2>
       <div class="manual-grid">
-        <div class="manual-step"><strong>01 · Abrir uma foto</strong><p>Toque em “Abrir foto” e escolha uma imagem da galeria, ou em “Foto de exemplo” para treinar com uma imagem gerada no app.</p></div>
-        <div class="manual-step"><strong>02 · Cortar</strong><p>Toque em “Cortar”, escolha a proporção (quadrado 1:1, retrato 5:4, retrato 4:5, paisagem 16:9, paisagem 3:2 ou livre), arraste a moldura e toque em “Aplicar corte”.</p></div>
-        <div class="manual-step"><strong>03 · Girar e espelhar</strong><p>Use “Girar −90° / +90°”, o controle de ângulo fino e “Espelhar H/V” para inverter a foto.</p></div>
-        <div class="manual-step"><strong>04 · Desenhar</strong><p>Escolha cor e espessura, toque em “Desenho livre” ou “Linha reta” e desenhe com o dedo. “Parar desenho” volta a mover objetos.</p></div>
-        <div class="manual-step"><strong>05 · Formas e texto</strong><p>Toque em Retângulo, Círculo ou Triângulo e arraste na foto; escreva no campo de texto e toque em “Adicionar”. Toque no objeto para mover, girar ou redimensionar.</p></div>
-        <div class="manual-step"><strong>06 · Filtros — os 7 de um toque</strong><p>Na aba Filtros, toque num filtro para aplicar e toque de novo para remover: Preto e branco (tira todas as cores), Inverter cores (negativo), Sépia (tons marrons de foto antiga), Vintage (tons desbotados de época), Desfoque (suaviza), Nitidez (bordas mais marcadas) e Relevo (bordas esculpidas). Dá para combinar vários ao mesmo tempo.</p></div>
-        <div class="manual-step"><strong>07 · Ajustes deslizantes</strong><p>Ainda na aba Filtros, use os controles deslizantes: Brilho (clareia ou escurece), Desfoque (quanto maior, mais suave), Ruído (granulado fino, como filme antigo) e Pixelização (foto em blocos grandes). Arraste para 0 para desligar. “Remover todos os filtros” limpa tudo de uma vez. No total, são 10 efeitos.</p></div>
-        <div class="manual-step"><strong>08 · Desfazer</strong><p>“Desfazer” e “Refazer” no topo da aba Editor voltam ou avançam um passo no histórico da sessão.</p></div>
-        <div class="manual-step"><strong>09 · Baixar</strong><p>Toque em “Baixar PNG” (melhor qualidade) ou “Baixar JPG” (arquivo menor). O arquivo vai para a pasta Downloads.</p></div>
-        <div class="manual-step"><strong>10 · Salvar o projeto</strong><p>Na aba Projetos, dê um nome e toque em “Salvar edição atual” para guardar a foto com todas as edições. Cabem até 3 projetos no aparelho; toque em “Abrir” para continuar depois e em “Excluir” para apagar. Na aba Sobre, “Exportar lista (JSON)” baixa a lista dos projetos como backup.</p></div>
-        <div class="manual-step"><strong>11 · Apagar e limpar objetos</strong><p>Com um desenho, forma ou texto selecionado, toque em “Apagar selecionado” para remover só ele. “Limpar objetos” remove todos os desenhos, formas e textos de uma vez (a foto e os filtros ficam).</p></div>
-        <div class="manual-step"><strong>12 · Configurações</strong><p>Em “⚙ Configurações”: tema claro/escuro, idioma (pt/en/es), verificação de atualização pelo portal, limpar dados e sobre/versão.</p></div>
+        <div class="manual-step" data-i18n-html="proj.man.retoca.01"><strong>01 · Abrir uma foto</strong><p>Toque em “Abrir foto” e escolha uma imagem da galeria, ou em “Foto de exemplo” para treinar com uma imagem gerada no app.</p></div>
+        <div class="manual-step" data-i18n-html="proj.man.retoca.02"><strong>02 · Cortar</strong><p>Toque em “Cortar”, escolha a proporção (quadrado 1:1, retrato 5:4, retrato 4:5, paisagem 16:9, paisagem 3:2 ou livre), arraste a moldura e toque em “Aplicar corte”.</p></div>
+        <div class="manual-step" data-i18n-html="proj.man.retoca.03"><strong>03 · Girar e espelhar</strong><p>Use “Girar −90° / +90°”, o controle de ângulo fino e “Espelhar H/V” para inverter a foto.</p></div>
+        <div class="manual-step" data-i18n-html="proj.man.retoca.04"><strong>04 · Desenhar</strong><p>Escolha cor e espessura, toque em “Desenho livre” ou “Linha reta” e desenhe com o dedo. “Parar desenho” volta a mover objetos.</p></div>
+        <div class="manual-step" data-i18n-html="proj.man.retoca.05"><strong>05 · Formas e texto</strong><p>Toque em Retângulo, Círculo ou Triângulo e arraste na foto; escreva no campo de texto e toque em “Adicionar”. Toque no objeto para mover, girar ou redimensionar.</p></div>
+        <div class="manual-step" data-i18n-html="proj.man.retoca.06"><strong>06 · Filtros — os 7 de um toque</strong><p>Na aba Filtros, toque num filtro para aplicar e toque de novo para remover: Preto e branco (tira todas as cores), Inverter cores (negativo), Sépia (tons marrons de foto antiga), Vintage (tons desbotados de época), Desfoque (suaviza), Nitidez (bordas mais marcadas) e Relevo (bordas esculpidas). Dá para combinar vários ao mesmo tempo.</p></div>
+        <div class="manual-step" data-i18n-html="proj.man.retoca.07"><strong>07 · Ajustes deslizantes</strong><p>Ainda na aba Filtros, use os controles deslizantes: Brilho (clareia ou escurece), Desfoque (quanto maior, mais suave), Ruído (granulado fino, como filme antigo) e Pixelização (foto em blocos grandes). Arraste para 0 para desligar. “Remover todos os filtros” limpa tudo de uma vez. No total, são 10 efeitos.</p></div>
+        <div class="manual-step" data-i18n-html="proj.man.retoca.08"><strong>08 · Desfazer</strong><p>“Desfazer” e “Refazer” no topo da aba Editor voltam ou avançam um passo no histórico da sessão.</p></div>
+        <div class="manual-step" data-i18n-html="proj.man.retoca.09"><strong>09 · Baixar</strong><p>Toque em “Baixar PNG” (melhor qualidade) ou “Baixar JPG” (arquivo menor). O arquivo vai para a pasta Downloads.</p></div>
+        <div class="manual-step" data-i18n-html="proj.man.retoca.10"><strong>10 · Salvar o projeto</strong><p>Na aba Projetos, dê um nome e toque em “Salvar edição atual” para guardar a foto com todas as edições. Cabem até 3 projetos no aparelho; toque em “Abrir” para continuar depois e em “Excluir” para apagar. Na aba Sobre, “Exportar lista (JSON)” baixa a lista dos projetos como backup.</p></div>
+        <div class="manual-step" data-i18n-html="proj.man.retoca.11"><strong>11 · Apagar e limpar objetos</strong><p>Com um desenho, forma ou texto selecionado, toque em “Apagar selecionado” para remover só ele. “Limpar objetos” remove todos os desenhos, formas e textos de uma vez (a foto e os filtros ficam).</p></div>
+        <div class="manual-step" data-i18n-html="proj.man.retoca.12"><strong>12 · Configurações</strong><p>Em “⚙ Configurações”: tema claro/escuro, idioma (pt/en/es), verificação de atualização pelo portal, limpar dados e sobre/versão.</p></div>
+        <div class="manual-step" data-i18n-html="proj.man.retoca.13"><strong>13 · Troca de Rosto (novo na v1.0.5)</strong><p>Na aba “Troca de Rosto”, escolha a foto com o rosto (origem) e a foto de destino, confirme que as fotos são suas ou que você tem consentimento de quem aparece e toque em “Detectar rostos”. Arraste o rosto na prévia e ajuste posição, tamanho, rotação, suavidade da borda, opacidade e cor/luz; toque em “Aplicar troca” e baixe em PNG/JPG ou envie ao Editor. Limite honesto: não é deepfake — é fotomontagem guiada, funciona melhor com rostos de frente e luz parecida.</p></div>
 
       <h3 style="margin-top:22px;">Glossário — o que cada termo significa</h3>
       <div>
@@ -183,7 +185,7 @@
         <div class="manual-step"><strong>DIFERENCIAL 03</strong><p>Foto de exemplo gerada no aparelho: dá para aprender sem abrir nenhuma foto</p></div>
         <div class="manual-step"><strong>DIFERENCIAL 04</strong><p>Manual completo dentro do app e nesta página, com glossário e solução de problemas</p></div>
       </div>
-      <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:16px;">Limites honestos: o editor trabalha com a foto carregada na memória do app — fotos muito grandes (acima de ~12 MP) podem ficar lentas em aparelhos simples; nesse caso, prefira abrir uma cópia menor. Não há remoção automática de fundo, retoque por IA nem restauração de foto antiga — só edição manual.</p>
+      <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:16px;">Limites honestos: o editor trabalha com a foto carregada na memória do app — fotos muito grandes (acima de ~12 MP) podem ficar lentas em aparelhos simples; nesse caso, prefira abrir uma cópia menor. Não há remoção automática de fundo nem restauração de foto antiga. A Troca de Rosto é fotomontagem guiada (não é deepfake): funciona melhor com rostos de frente e luz parecida, e pode deixar uma leve costura quando as fotos têm tons muito diferentes.</p>
     </section>
     <section class="proj-card" style="margin-top:20px;">
       <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// DPEDITORFOTO COMO SERVIÇO</span>
@@ -194,11 +196,11 @@
       <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// FICHA TÉCNICA</span>
       <h2 style="margin-top:6px;">Ficha técnica</h2>
       <table style="width:100%;border-collapse:collapse;font-size:0.9rem;color:#cbd5e1;">
-        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Versão</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">v1.0.2</span></td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Versão</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">v1.0.5</span></td></tr>
         <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Pacote</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">br.com.dpcorp.dpeditorfoto</span></td></tr>
         <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Categoria</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);">Android · Edição de Fotos</td></tr>
         <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Status</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);">Em produção · <a href="/status" style="color:#00f2fe;">matriz de status</a></td></tr>
-        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">APK oficial</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">DPEditorFoto-v1.0.2-SemAuth.apk</span> · 2.39 MB · Android 24+ (alvo 34)</td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">APK oficial</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">DPEditorFoto-v1.0.5-SemAuth.apk</span> · 6.68 MB · Android 24+ (alvo 34)</td></tr>
         <tr><td style="padding:10px 14px;color:#94a3b8;">Download</td><td style="padding:10px 14px;">Em homologação interna — sem link público. O manual de uso está nesta página.</td></tr>
       </table>
     </section>
@@ -234,7 +236,7 @@
   </footer>
 
   <script src="/assets/js/nav.js?v=10" defer></script>
-  <script src="/assets/js/i18n.js?v=10" defer></script>
+  <script src="/assets/js/i18n.js?v=11" defer></script>
   <script src="/assets/js/portal-ux.js?v=2" defer></script>
   <script src="/assets/js/portal-dynamic-loader.js?v=2" defer></script>
   <script src="/js/dpcorp-local-auth.js"></script>
