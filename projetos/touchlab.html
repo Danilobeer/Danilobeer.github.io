@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TouchLab (v1.0.4) — DP Corp</title>
+  <meta name="description" content="Teste de toque minimalista com identidade verde-água estilo AOSP: latência por toque, estatísticas da sessão, gráfico das últimas 10 medições e multitoque ao vivo (Pointer location). Mede a respost…" />
+  <meta name="theme-color" content="#03060d" />
+  <link rel="canonical" href="https://danilobeer.github.io/projetos/touchlab" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=2" />
+  <style>
+    .proj-wrap { max-width: 1040px; margin: 0 auto; padding: 112px 20px 80px; }
+    .proj-hero { background: #0a111f; border: 1px solid rgba(0,242,254,0.2); border-radius: 20px; padding: 32px; margin-bottom: 28px; }
+    .proj-head { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 18px; }
+    .proj-head img { width: 64px; height: 64px; border-radius: 16px; border: 1px solid rgba(0,242,254,0.35); object-fit: cover; }
+    .proj-badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.74rem; font-family: 'JetBrains Mono', monospace; color: #00f2fe; background: rgba(0,242,254,0.1); border: 1px solid rgba(0,242,254,0.3); margin-bottom: 8px; }
+    .proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 28px; }
+    .proj-card { background: #0a111f; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; }
+    .proj-card h2 { font-size: 1.08rem; color: #00f2fe; margin-bottom: 12px; }
+    .proj-list { list-style: none; display: grid; gap: 10px; color: #cbd5e1; font-size: 0.92rem; }
+    .proj-list li::before { content: "▹ "; color: #00f2fe; font-weight: 700; }
+    .stack-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .stack-pill { padding: 5px 11px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #e2e8f0; }
+    .proj-cover-box { margin-top: 22px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(0,242,254,0.25); box-shadow: 0 20px 50px rgba(0,0,0,0.45); background: #050a14; }
+    .proj-cover-box img { width: 100%; height: auto; display: block; object-fit: cover; }
+    .manual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 16px; }
+    .manual-step { background: #050a14; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 16px; }
+    .manual-step strong { display: block; color: #00f2fe; font-size: 0.78rem; margin-bottom: 6px; font-family: 'JetBrains Mono', monospace; }
+    .manual-step p { font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; margin: 0; }
+  </style>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TouchLab — DPCorp" />
+  <meta property="og:description" content="Utilitário Android ultraleve compilado em AOSP (29 KB) para automação de toques e gatilhos rápidos." />
+  <meta property="og:url" content="https://danilobeer.github.io/projetos/touchlab" />
+  <meta property="og:image" content="https://danilobeer.github.io/assets/touchlab.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TouchLab (v1.0.4) — DP Corp" />
+  <meta name="twitter:description" content="Utilitário Android ultraleve compilado em AOSP (29 KB) para automação de toques e gatilhos rápidos." />
+  <meta name="twitter:image" content="https://danilobeer.github.io/assets/touchlab.webp" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "TouchLab",
+  "description": "Teste de toque minimalista com identidade verde-água estilo AOSP: latência por toque, estatísticas da sessão, gráfico das últimas 10 medições e multitoque ao vivo (Pointer location). Mede a respost…",
+  "url": "https://danilobeer.github.io/projetos/touchlab",
+  "applicationCategory": "Utilitário AOSP",
+  "operatingSystem": "Android",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Danilo"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DPCorp — Grupo DP",
+    "url": "https://danilobeer.github.io/"
+  },
+  "softwareVersion": "1.0.3"
+}
+  </script>
+</head>
+<body>
+  <main class="proj-wrap">
+    <div style="margin-bottom: 18px;">
+      <a href="/#ecossistema" class="mono" style="color:#00f2fe;text-decoration:none;font-size:0.84rem;">← Voltar ao Ecossistema (<span class="dp-public-count">30</span> projetos)</a>
+    </div>
+
+    <section class="proj-hero">
+      <div class="proj-head">
+        <img src="/assets/logos/touchlab.webp" alt="Logo TouchLab" decoding="async" />
+        <div>
+          <span class="proj-badge">ATIVO #27 · DPCorp · v1.0.4</span>
+          <h1 style="font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;line-height:1.15;">TouchLab</h1>
+          <div class="mono" style="font-size:0.82rem;color:#94a3b8;margin-top:4px;">Android · Utilitário AOSP</div>
+        </div>
+      </div>
+      <p style="font-size:1rem;color:#cbd5e1;line-height:1.7;margin-bottom:20px;">Teste de toque minimalista com identidade verde-água estilo AOSP: latência por toque, estatísticas da sessão, gráfico das últimas 10 medições e multitoque ao vivo (Pointer location). Mede a resposta percebida na tela — não calibra hardware.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="#manual" class="btn btn-cyan">📘 Manual de Uso Operacional</a>
+        <span class="btn btn-outline" aria-disabled="true" title="Download em homologação interna" style="opacity:.65;cursor:not-allowed;">APK em homologação</span>
+        <a href="/status" class="btn btn-outline">Matriz de Status</a>
+        <a href="/contato" class="btn btn-outline">Falar com a DPCorp</a>
+      </div>
+
+      <div class="proj-cover-box proj-cover">
+        <img src="/assets/touchlab.webp" alt="Interface oficial TouchLab" decoding="async" />
+      </div>
+    </section>
+
+    <section class="proj-card" style="margin-bottom:28px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// O QUE É &amp; POR QUE FOI CRIADO</span>
+      <h2 style="margin-top:6px;">O que é o TouchLab</h2>
+      <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;">O TouchLab é um teste de toque minimalista: mede a latência de cada toque, mostra estatísticas da sessão (média, mediana, desvio) e agora também o multitoque ao vivo — quantos dedos estão na tela e a posição de cada um, como o “Pointer location” das opções de desenvolvedor do Android. Tudo local, sem conta e sem internet.</p>
+      <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;margin-top:12px;">O TouchLab é um utilitário de aferição em AOSP puro: medir a latência de toque com o mínimo de camadas entre o dedo e o sistema, para validar aparelhos e builds customizadas.</p>
+      <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:12px;">Ativo #27 de 31 do ecossistema DPCorp · Android · Utilitário AOSP · <a href="/status" style="color:#00f2fe;">ver na matriz de status</a>.</p>
+    </section>
+
+    <div class="proj-grid">
+      <section class="proj-card">
+        <h2>Principais Recursos &amp; Diferenciais</h2>
+        <ul class="proj-list">
+          <li>Medição local em JavaScript no WebView — resposta percebida na tela, sem telemetria</li>
+          <li>Multitoque ao vivo (Pointer location): dedos simultâneos e X/Y por dedo</li>
+          <li>Histórico de sessões salvas com mediana e desvio, para comparar aparelhos</li>
+          <li>Tema claro/escuro, idiomas pt-BR/en/es e verificação honesta de atualização</li>
+        </ul>
+      </section>
+
+      <section class="proj-card">
+        <h2>Especificações Técnicas</h2>
+        <p style="font-size:0.88rem;color:#94a3b8;margin-bottom:10px;">Artefato oficial registrado no Google Drive do Grupo DP:</p>
+        <div class="mono" style="padding:10px 12px;border-radius:10px;background:#050a14;border:1px solid rgba(0,242,254,0.2);color:#00f2fe;font-size:0.8rem;word-break:break-all;margin-bottom:16px;">PulseTap_AOSP-v1.0.4-SemAuth.apk</div>
+        <div class="mono" style="font-size:0.74rem;color:#94a3b8;text-transform:uppercase;">Stack &amp; Arquitetura</div>
+        <div class="stack-row">
+          <span class="stack-pill">AOSP</span>
+          <span class="stack-pill">Android SDK</span>
+          <span class="stack-pill">Zero Dependencies</span>
+          <span class="stack-pill">APK Assinado</span>
+        </div>
+      </section>
+    </div>
+
+    <section id="galeria" class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// GALERIA &amp; TELAS EM FUNCIONAMENTO (CLIQUE PARA AMPLIAR)</span>
+      <h2 style="margin-top:6px;">Telas &amp; Vitrine Visual</h2>
+      <div class="galeria-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px;">
+        <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/touchlab.webp" alt="Tela Principal TouchLab — Anéis Concêntricos e Latência de Toque" loading="lazy" decoding="async" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">Tela Principal TouchLab — Anéis Concêntricos e Latência de Toque</figcaption></figure>
+        <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/pulsetap/01.webp" alt="Diagnóstico ao Vivo 240Hz — Matriz X/Y de Coordenadas e Chaves AOSP" loading="lazy" decoding="async" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">Diagnóstico ao Vivo 240Hz — Matriz X/Y de Coordenadas e Chaves AOSP</figcaption></figure>
+        <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/touchlab/01.webp" alt="TouchLab — tela inicial" loading="lazy" decoding="async" style="width:100%;display:block;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">TouchLab — tela inicial do app</figcaption></figure>
+        <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/touchlab/02.webp" alt="TouchLab — aba Manual (manual de uso dentro do app)" loading="lazy" decoding="async" style="width:100%;display:block;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">TouchLab — aba Manual (manual de uso dentro do app)</figcaption></figure>
+      </div>
+    </section>
+    <section id="manual" class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// MANUAL DE USO OPERACIONAL</span>
+      <h2 style="margin-top:6px;">Como Utilizar na Prática</h2>
+      <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;margin-bottom:18px;">Teste de toque minimalista: latência do toque, estatísticas da sessão e vibração opcional. O app funciona sem login; este guia está sempre disponível aqui.</p>
+      <div class="manual-grid">
+        <div class="manual-step"><strong>01 · Primeiros passos</strong>
+          <ul>
+            <li>Abra o app: ele já funciona, sem conta e sem internet.</li>
+            <li>Use as abas no topo para navegar entre as funções.</li>
+            <li>Leia a aba Sobre para conhecer as limitações honestas do app.</li>
+          </ul></div>
+        <div class="manual-step"><strong>02 · Fluxos principais</strong>
+          <ul>
+            <li>Fazer o teste: na aba Teste, toque na área e veja a latência de cada toque (do toque à resposta na tela).</li>
+            <li>Ver estatísticas: na aba Estatísticas, acompanhe média, menor, maior, mediana e desvio padrão, além das últimas 10 medições.</li>
+            <li>Vibração: a vibração opcional de 20 ms vem desligada por padrão — ligue-a se quiser confirmação tátil a cada toque.</li>
+            <li>Informações do aparelho: a aba de estatísticas também mostra dados do aparelho lidos da ponte nativa.</li>
+            <li>Exportar: salve as medições da sessão em JSON.</li>
+          </ul></div>
+        <div class="manual-step"><strong>03 · Perfil local (opcional)</strong>
+          <p>O app funciona sem login — nenhuma função exige conta. Se quiser, toque no botão “Perfil local” no canto inferior direito para criar uma conta só neste aparelho (usuário + senha guardados com hash SHA-256 e salt, sem nuvem, sem envio externo). Ela serve apenas para identificar a sessão local. Não existe conta padrão.</p></div>
+        <div class="manual-step"><strong>04 · Seus dados e exportação</strong>
+          <p>Todos os dados ficam só neste aparelho (armazenamento local), sem servidor e sem sincronização automática. O botão de exportação fica na aba Estatísticas. Para backup, use Exportar JSON — o arquivo pulsetap.json é salvo na pasta Downloads. Para restaurar, use Importar JSON com o mesmo arquivo.</p></div>
+        <div class="manual-step"><strong>05 · Solução de problemas</strong>
+          <ul>
+            <li>Mediana e média muito diferentes? É normal: a mediana mostra o comportamento típico e a média é puxada por toques lentos isolados. Use a mediana para comparar sessões.</li>
+            <li>Sem vibração mesmo ligada? Confira o modo silencioso do aparelho e a permissão de vibração do app.</li>
+            <li>Os dados sumiram? Tudo fica no armazenamento interno do app. Limpar os dados do app nas configurações do Android apaga tudo — exporte antes (abaixo).</li>
+            <li>Um botão não responde? Feche o app e abra novamente. O app não precisa de internet para funcionar.</li>
+            <li>O app pediu login? Não deve pedir. O login é opcional: use o botão “Perfil local” só se quiser identificar a sessão.</li>
+            <li>Exportação não baixou? Confira a pasta Downloads do aparelho e permita o armazenamento ao navegador do app, se solicitado.</li>
+          </ul></div>
+        <div class="manual-step"><strong>06 · Configurações — como usar</strong>
+          <ul>
+            <li>Toque no botão “⚙ Configurações” no topo da tela (ao lado de “Manual”).</li>
+            <li>Aparência (tema): escolha Escuro (teal profundo sobre fundo escuro) ou Claro (areia clara com teal). A escolha fica salva e vale ao reabrir o app.</li>
+            <li>Idioma: escolha Português, English ou Español. Os menus, botões e títulos principais mudam na hora e a escolha fica salva no aparelho. O manual e os textos longos continuam em português.</li>
+            <li>Atualizações: toque em “Verificar atualizações”. O app consulta a página do projeto no portal e compara a versão. Se aparecer uma versão maior, atualize manualmente pelo portal ou pelo Drive — o app não baixa nem instala nada sozinho. Sem internet, ele avisa que não conseguiu verificar.</li>
+            <li>Se a versão instalada for mais recente que a do portal, o app avisa isso — significa que a página do projeto ainda não foi atualizada, não que haja algo errado no app.</li>
+            <li>Vibração a cada toque: escolha Sim ou Não. É a mesma vibração opcional de 20 ms da aba Teste (vem desligada por padrão).</li>
+            <li>Limpar dados locais: apaga TODOS os toques e sessões deste aparelho, após confirmação. Exporte antes se quiser guardar.</li>
+            <li>Sobre / versão: mostra a versão instalada. Redefinir preferências volta tema, idioma e vibração para o padrão, sem apagar toques e sessões.</li>
+          </ul></div>
+        <div class="manual-step"><strong>07 · Novidades da v1.0.4</strong>
+          <ul>
+            <li>Gráfico de barras: abaixo das medições, barras mostram as últimas 10 latências — quanto mais alta a barra, maior a latência daquele toque.</li>
+            <li>Histórico de sessões: o botão “Salvar sessão atual” guarda um resumo da sessão (quantidade de toques, média, mediana e desvio) para comparar com outras sessões depois.</li>
+            <li>Multitoque (Pointer location): a nova seção “Multitoque” mostra quantos dedos estão na tela ao mesmo tempo e a posição de cada um, como o “Pointer location” das opções de desenvolvedor do Android (AOSP, Apache 2.0). Útil para testar se o aparelho reconhece vários toques simultâneos.</li>
+            <li>Identidade própria: laboratório de toque em teal profundo com areia, cantos quase retos (estilo AOSP) e selo discreto “por DPCorp” no rodapé.</li>
+          </ul></div>
+        <div class="manual-step"><strong>08 · Glossário</strong>
+          <ul>
+            <li>Latência de toque: o tempo entre o seu dedo tocar na tela e o app registrar o toque, medido em milissegundos (ms). Quanto menor, mais responsiva a tela.</li>
+            <li>Mediana: o valor do meio quando as medições são ordenadas. Ela mostra o comportamento típico e não é puxada por toques lentos isolados, como a média é.</li>
+            <li>Desvio padrão: o quanto as medições variam em torno da média. Desvio baixo = resposta estável; desvio alto = resposta irregular.</li>
+            <li>Sessão: um conjunto de toques medidos de uma vez, guardado com data, média, mediana e desvio.</li>
+            <li>Calibração de hardware: ajuste fino do sensor de toque feito com equipamento de laboratório. Este app não calibra hardware: ele mede em JavaScript dentro do WebView, ou seja, a resposta percebida na tela.</li>
+            <li>AOSP: o Android de código aberto (Android Open Source Project), base do sistema. O app segue esse estilo visual minimalista.</li>
+            <li>Tema claro/escuro: o esquema de cores da tela. O claro usa fundo claro; o escuro, fundo escuro.</li>
+          </ul></div>
+        <div class="manual-step"><strong>09 · Créditos de código aberto</strong>
+          <p>O modo “Multitoque (Pointer location)” adapta a ideia do “Pointer location” das opções de desenvolvedor do Android Open Source Project (AOSP, licença Apache 2.0): mostrar, ao vivo, quantos dedos estão na tela e a posição X/Y de cada um. O app continua 100% offline: nada é enviado a servidores.</p></div>
+        <div class="manual-step"><strong>10 · Privacidade</strong>
+          <p>Sem Firebase, sem conta Google, sem rastreamento e sem telemetria. Nenhum dado sai do aparelho, exceto quando você exporta um arquivo ou partilha algo manualmente. O manual é acessível sem login.</p></div>
+        <div class="manual-step"><strong>11 · Limitação honesta</strong>
+          <p>A medição é feita em JavaScript dentro do WebView — é a resposta percebida na tela, não uma calibração de hardware.</p></div>
+      </div>
+    </section>
+    <section class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// MÓDULOS, DIFERENCIAIS E LIMITES</span>
+      <h2 style="margin-top:6px;">Módulos, diferenciais e limites</h2>
+      <div class="manual-grid">
+        <div class="manual-step"><strong>DIFERENCIAL 01</strong><p>Medição local em JavaScript no WebView — resposta percebida na tela, sem telemetria</p></div>
+        <div class="manual-step"><strong>DIFERENCIAL 02</strong><p>Multitoque ao vivo (Pointer location): dedos simultâneos e X/Y por dedo</p></div>
+        <div class="manual-step"><strong>DIFERENCIAL 03</strong><p>Histórico de sessões salvas com mediana e desvio, para comparar aparelhos</p></div>
+        <div class="manual-step"><strong>DIFERENCIAL 04</strong><p>Tema claro/escuro, idiomas pt-BR/en/es e verificação honesta de atualização</p></div>
+      </div>
+      <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:16px;">Limites honestos: o app mede em JavaScript dentro do WebView — é a resposta percebida na tela, não uma calibração de hardware do sensor de toque. O máximo de toques simultâneos depende do touchscreen do aparelho. O app opera 100% offline-first e não envia dados a servidores externos.</p>
+    </section>
+    <section class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// FICHA TÉCNICA</span>
+      <h2 style="margin-top:6px;">Ficha técnica</h2>
+      <table style="width:100%;border-collapse:collapse;font-size:0.9rem;color:#cbd5e1;">
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Versão</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">v1.0.4</span></td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Pacote</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">br.com.dpcorp.pulsetap</span></td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Categoria</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);">Android · Utilitário AOSP</td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Status</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);">Em produção · <a href="/status" style="color:#00f2fe;">matriz de status</a></td></tr>
+<tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">APK oficial</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">PulseTap_AOSP-v1.0.4-SemAuth.apk</span> · 2.26 MB · Android 24+ (alvo 34)</td></tr>
+        <tr><td style="padding:10px 14px;color:#94a3b8;">Download</td><td style="padding:10px 14px;">Em homologação interna — sem link público. O manual de uso está nesta página.</td></tr>
+      </table>
+    </section>
+    <section class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// OUTROS PROJETOS DESTA FRENTE</span>
+      <h2 style="margin-top:6px;">Outros projetos desta frente</h2>
+      <div class="manual-grid">
+        <div class="manual-step"><strong><a href="/projetos/dp-files" style="color:#00f2fe;text-decoration:none;">Arquivo Fácil →</a></strong><p>Gerenciador de arquivos corporativo para Android com Storage Access Framework, cofre local e navegação instantânea.</p></div>
+        <div class="manual-step"><strong><a href="/projetos/dpradar" style="color:#00f2fe;text-decoration:none;">PingRadar →</a></strong><p>Scanner POS comercial White-Label para Android com consulta instantânea, gestão de etiquetas e operação em loja.</p></div>
+        <div class="manual-step"><strong><a href="/projetos/auracast-tv" style="color:#00f2fe;text-decoration:none;">CineCasa →</a></strong><p>Central de streaming e mídia construída nativamente para controle remoto (D-Pad) em Android TV e Amazon Fire TV.</p></div>
+        <div class="manual-step"><strong><a href="/projetos/dpmultitela" style="color:#00f2fe;text-decoration:none;">MultiTela →</a></strong><p>Extensão e espelhamento de telas com baixa latência em rede local para produtividade e estações de trabalho.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/logo-mark.webp" alt="Emblema DPCorp" decoding="async" />
+        <div><strong style="color:var(--text-primary);">DPCorp</strong> · Grupo DP. Todos os direitos reservados.</div>
+      </div>
+      <div class="footer-links">
+        <a href="/">Início</a>
+        <a href="/sobre">Sobre</a>
+        <a href="/#ecossistema">Projetos</a>
+        <a href="/engenharia">Engenharia</a>
+        <a href="/status">Status</a>
+        <a href="/contato">Contato</a>
+        <a href="/privacidade">Privacidade</a>
+        <a href="/termos">Termos</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/nav.js?v=10" defer></script>
+  <script src="/assets/js/i18n.js?v=10" defer></script>
+  <script src="/assets/js/portal-ux.js?v=2" defer></script>
+  <script src="/assets/js/portal-dynamic-loader.js?v=2" defer></script>
+  <script src="/js/dpcorp-local-auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sucuri (v1.0.1) — DP Corp</title>
+  <meta name="description" content="Jogo da cobrinha offline do ecossistema DPCorp: coma, cresça, desvie e bata seu recorde — sem conta, sem nuvem e sem Firebase." />
+  <meta name="theme-color" content="#03060d" />
+  <link rel="canonical" href="https://danilobeer.github.io/projetos/sucuri" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=2" />
+  <style>
+    .proj-wrap { max-width: 1040px; margin: 0 auto; padding: 112px 20px 80px; }
+    .proj-hero { background: #0a111f; border: 1px solid rgba(0,242,254,0.2); border-radius: 20px; padding: 32px; margin-bottom: 28px; }
+    .proj-head { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 18px; }
+    .proj-head img { width: 64px; height: 64px; border-radius: 16px; border: 1px solid rgba(0,242,254,0.35); object-fit: cover; }
+    .proj-badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.74rem; font-family: 'JetBrains Mono', monospace; color: #00f2fe; background: rgba(0,242,254,0.1); border: 1px solid rgba(0,242,254,0.3); margin-bottom: 8px; }
+    .proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 28px; }
+    .proj-card { background: #0a111f; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; }
+    .proj-card h2 { font-size: 1.08rem; color: #00f2fe; margin-bottom: 12px; }
+    .proj-list { list-style: none; display: grid; gap: 10px; color: #cbd5e1; font-size: 0.92rem; }
+    .proj-list li::before { content: "▹ "; color: #00f2fe; font-weight: 700; }
+    .stack-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .stack-pill { padding: 5px 11px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #e2e8f0; }
+    .proj-cover-box { margin-top: 22px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(0,242,254,0.25); box-shadow: 0 20px 50px rgba(0,0,0,0.45); background: #050a14; }
+    .proj-cover-box img { width: 100%; height: auto; display: block; object-fit: cover; }
+    .manual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 16px; }
+    .manual-step { background: #050a14; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 16px; }
+    .manual-step strong { display: block; color: #00f2fe; font-size: 0.78rem; margin-bottom: 6px; font-family: 'JetBrains Mono', monospace; }
+    .manual-step p { font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; margin: 0; }
+  </style>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sucuri (v1.0.1) — DP Corp" />
+  <meta property="og:description" content="Jogo da cobrinha offline do ecossistema DPCorp: coma, cresça, desvie e bata seu recorde — sem conta, sem nuvem e sem Firebase." />
+  <meta property="og:url" content="https://danilobeer.github.io/projetos/sucuri" />
+  <meta property="og:image" content="https://danilobeer.github.io/assets/sucuri.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sucuri (v1.0.1) — DP Corp" />
+  <meta name="twitter:description" content="Jogo da cobrinha offline do ecossistema DPCorp: coma, cresça, desvie e bata seu recorde — sem conta, sem nuvem e sem Firebase." />
+  <meta name="twitter:image" content="https://danilobeer.github.io/assets/sucuri.webp" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Sucuri",
+  "description": "Jogo da cobrinha offline do ecossistema DPCorp: coma, cresça, desvie e bata seu recorde — sem conta, sem nuvem e sem Firebase.",
+  "url": "https://danilobeer.github.io/projetos/sucuri",
+  "applicationCategory": "Jogos Arcade",
+  "operatingSystem": "Android",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Danilo"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DPCorp — Grupo DP",
+    "url": "https://danilobeer.github.io/"
+  },
+  "softwareVersion": "1.0.1"
+}
+  </script>
+</head>
+<body>
+  <main class="proj-wrap">
+    <div style="margin-bottom: 18px;">
+      <a href="/#ecossistema" class="mono" style="color:#00f2fe;text-decoration:none;font-size:0.84rem;">← Voltar ao Ecossistema (<span class="dp-public-count">44</span> projetos)</a>
+    </div>
+
+    <section class="proj-hero">
+      <div class="proj-head">
+        <img src="/assets/logos/sucuri.webp" alt="Logo Sucuri" decoding="async" />
+        <div>
+          <span class="proj-badge">ATIVO #39 · DPCorp · v1.0.1</span>
+          <h1 style="font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;line-height:1.15;">Sucuri</h1>
+          <div class="mono" style="font-size:0.82rem;color:#94a3b8;margin-top:4px;">Android · Jogos Arcade</div>
+        </div>
+      </div>
+      <p style="font-size:1rem;color:#cbd5e1;line-height:1.7;margin-bottom:20px;">O clássico jogo da cobrinha com identidade própria de rio amazônico (verde-jade sobre noite no rio): guie a cobra, coma as frutas, cresça e desvie das paredes e do próprio corpo — 100% offline, sem conta e sem envio de dados.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="#manual" class="btn btn-cyan">📘 Manual de Uso Operacional</a>
+        <span class="btn btn-outline" aria-disabled="true" title="Download em homologação interna" style="opacity:.65;cursor:not-allowed;">APK em homologação</span>
+        <a href="/status" class="btn btn-outline">Matriz de Status</a>
+        <a href="/contato" class="btn btn-outline">Falar com a DPCorp</a>
+      </div>
+
+      <div class="proj-cover-box proj-cover">
+        <img src="/assets/sucuri.webp" alt="Interface oficial Sucuri" decoding="async" />
+      </div>
+    </section>
+
+    <section class="proj-card" style="margin-bottom:28px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// O QUE É &amp; POR QUE FOI CRIADO</span>
+      <h2 style="margin-top:6px;">O que é o Sucuri</h2>
+      <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;">O clássico jogo da cobrinha com identidade própria de rio amazônico (verde-jade sobre noite no rio): guie a cobra, coma as frutas, cresça e desvie das paredes e do próprio corpo — 100% offline, sem conta e sem envio de dados.</p>
+      <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;margin-top:12px;">O Sucuri abre a frente de jogos arcade do ecossistema DPCorp: um clássico imediato, que treina reflexo, atenção e planejamento de rota em partidas curtas — no bolso, sem internet e sem cadastro. Cada fruta vale 10 pontos, a cobra acelera a cada comida e o nível sobe a cada 5 frutas.</p>
+      <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:12px;">Ativo #39 de 45 do ecossistema DPCorp · Android · Jogos Arcade · <a href="/status" style="color:#00f2fe;">ver na matriz de status</a>.</p>
+    </section>
+
+    <div class="proj-grid">
+      <section class="proj-card">
+        <h2>Principais Recursos &amp; Diferenciais</h2>
+        <ul class="proj-list">
+          <li>Nova identidade visual própria na v1.0.1: rio amazônico em verde-jade, tema escuro de noite no rio e monograma S.</li>
+          <li>Grade 20×20 com avanço por passos e aceleração progressiva a cada fruta</li>
+          <li>3 velocidades (Lento, Normal e Rápido) nas Configurações</li>
+          <li>Sons sintetizados no aparelho (Web Audio) e vibração ao comer</li>
+          <li>Controles por teclado (setas/WASD), deslize na tela e direcional na tela</li>
+          <li>Recorde e histórico das últimas 10 partidas salvos só no aparelho</li>
+        </ul>
+      </section>
+
+      <section class="proj-card">
+        <h2>Especificações Técnicas</h2>
+        <p style="font-size:0.88rem;color:#94a3b8;margin-bottom:10px;">Artefato oficial registrado no Google Drive do Grupo DP:</p>
+        <div class="mono" style="padding:10px 12px;border-radius:10px;background:#050a14;border:1px solid rgba(0,242,254,0.2);color:#00f2fe;font-size:0.8rem;word-break:break-all;margin-bottom:16px;">DPCorp_Sucuri_v1.0.1.apk</div>
+        <div class="mono" style="font-size:0.74rem;color:#94a3b8;text-transform:uppercase;">Stack &amp; Arquitetura</div>
+        <div class="stack-row">
+          <span class="stack-pill">HTML5 Canvas</span>
+          <span class="stack-pill">JavaScript</span>
+          <span class="stack-pill">Offline-First</span>
+          <span class="stack-pill">APK Assinado</span>
+        </div>
+      </section>
+    </div>
+
+    <section id="galeria" class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// GALERIA &amp; TELAS EM FUNCIONAMENTO (CLIQUE PARA AMPLIAR)</span>
+      <h2 style="margin-top:6px;">Telas &amp; Vitrine Visual</h2>
+      <div class="galeria-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px;">
+        <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/sucuri/01.webp" alt="Sucuri — tela inicial" loading="lazy" decoding="async" style="width:100%;display:block;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">Sucuri — tela inicial</figcaption></figure>
+        <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/sucuri/02.webp" alt="Sucuri — aba Manual (clicou: Manual)" loading="lazy" decoding="async" style="width:100%;display:block;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">Sucuri — aba Manual (clicou: Manual)</figcaption></figure>
+      </div>
+    </section>
+    <section id="manual" class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// MANUAL DE USO OPERACIONAL</span>
+      <h2 style="margin-top:6px;">Como Utilizar na Prática</h2>
+      <div class="manual-grid">
+        <div class="manual-step"><strong>01 · Começar</strong><p>Na aba Jogar, toque em Começar (ou pressione Enter). A cobra já nasce se movendo para a direita, no centro da grade 20×20.</p></div>
+        <div class="manual-step"><strong>02 · Guiar a cobra</strong><p>Use as setas ou WASD no teclado, deslize o dedo sobre o tabuleiro ou toque no direcional na tela. A cobra não vira 180° de uma vez: planeje a curva.</p></div>
+        <div class="manual-step"><strong>03 · Comer e crescer</strong><p>Cada fruta vale 10 pontos e alonga a cobra em um segmento. A cada 5 frutas o nível sobe e a cobra fica mais rápida.</p></div>
+        <div class="manual-step"><strong>04 · Não bater</strong><p>Bater na parede ou no próprio corpo encerra a partida. Quanto maior a cobra, mais perigoso é o próprio corpo.</p></div>
+        <div class="manual-step"><strong>05 · Pausar</strong><p>Botão Pausar, tecla Espaço ou dois toques rápidos no tabuleiro. Toque de novo (ou Espaço) para continuar.</p></div>
+        <div class="manual-step"><strong>06 · Velocidade</strong><p>Em Configurações, escolha Lento, Normal ou Rápido. A escolha vale para a próxima partida.</p></div>
+        <div class="manual-step"><strong>07 · Recordes</strong><p>O melhor placar fica salvo no aparelho e aparece na aba Recordes, com o histórico das últimas 10 partidas. Exporte em JSON quando quiser guardar.</p></div>
+        <div class="manual-step"><strong>08 · Perfil local (opcional)</strong><p>Crie um perfil só no aparelho (sem conta, sem nuvem) para identificar seus recordes. O login é opcional: o jogo funciona sem ele.</p></div>
+        <div class="manual-step"><strong>09 · Configurações</strong><p>Tema claro/escuro, idioma (pt/en/es), som dos efeitos sintetizados e verificação honesta de atualização — o app não atualiza sozinho.</p></div>
+        <div class="manual-step"><strong>10 · Limites honestos</strong><p>Jogo local de uma só pessoa: sem multijogador e sem placar online. Os sons são sintetizados no aparelho (Web Audio), sem música de fundo.</p></div>
+      </div>
+    </section>
+    <section class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// MÓDULOS, DIFERENCIAIS E LIMITES</span>
+      <h2 style="margin-top:6px;">Módulos, diferenciais e limites</h2>
+      <div class="manual-grid">
+        <div class="manual-step"><strong>DIFERENCIAL 01</strong><p>Identidade visual própria de rio amazônico (verde-jade com fruta âmbar), com crédito discreto por DPCorp</p></div>
+        <div class="manual-step"><strong>DIFERENCIAL 02</strong><p>Três velocidades, sons sintetizados e vibração — sem música de fundo nem downloads</p></div>
+        <div class="manual-step"><strong>DIFERENCIAL 03</strong><p>Recordes e histórico 100% locais, com exportação JSON e manual dentro do app</p></div>
+        <div class="manual-step"><strong>DIFERENCIAL 04</strong><p>Configurações com tema claro/escuro, idioma (pt/en/es) e verificação honesta de atualização</p></div>
+      </div>
+      <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:16px;">Limites honestos: é um jogo local de uma só pessoa — não há multijogador nem placar online. Os sons são sintetizados no aparelho (Web Audio), sem música de fundo. O APK está em homologação interna e não tem download público.</p>
+    </section>
+    <section class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// FICHA TÉCNICA</span>
+      <h2 style="margin-top:6px;">Ficha técnica</h2>
+      <table style="width:100%;border-collapse:collapse;font-size:0.9rem;color:#cbd5e1;">
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Versão</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">v1.0.1</span></td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Pacote</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">br.com.dpcorp.dpcobra</span></td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Categoria</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);">Android · Jogos Arcade</td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Status</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);">Em produção · <a href="/status" style="color:#00f2fe;">matriz de status</a></td></tr>
+<tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">APK oficial</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">@@APK_Sucuri@@</span> · 2.21 MB · Android 24+ (alvo 34)</td></tr>
+        <tr><td style="padding:10px 14px;color:#94a3b8;">Download</td><td style="padding:10px 14px;">Em homologação interna — sem link público. O manual de uso está nesta página.</td></tr>
+      </table>
+    </section>
+    <section class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// OUTROS PROJETOS DESTA FRENTE</span>
+      <h2 style="margin-top:6px;">Outros projetos desta frente</h2>
+      <div class="manual-grid">
+        <div class="manual-step"><strong><a href="/projetos/rebate" style="color:#00f2fe;text-decoration:none;">Rebate! →</a></strong><p>Quebra-blocos neon com 5 fases, 8 poderes e 3 raquetes com habilidades próprias.</p></div>
+        <div class="manual-step"><strong><a href="/projetos/desarma" style="color:#00f2fe;text-decoration:none;">Desarma! →</a></strong><p>O clássico campo minado com 3 níveis, primeiro toque seguro e melhores tempos por nível.</p></div>
+        <div class="manual-step"><strong><a href="/projetos/linha-certa" style="color:#00f2fe;text-decoration:none;">Linha Certa →</a></strong><p>Peças que caem: rotações com impulsos de parede, peça fantasma, guardar peça e 4 velocidades.</p></div>
+        <div class="manual-step"><strong><a href="/projetos/levante-se" style="color:#00f2fe;text-decoration:none;">LEVANTE-SE →</a></strong><p>Jogo 3D Android da frente DPGames: levante-se, mova-se e vença o sedentarismo.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/logo-mark.webp" alt="Emblema DPCorp" decoding="async" />
+        <div><strong style="color:var(--text-primary);">DPCorp</strong> · Grupo DP. Todos os direitos reservados.</div>
+      </div>
+      <div class="footer-links">
+        <a href="/">Início</a>
+        <a href="/sobre">Sobre</a>
+        <a href="/#ecossistema">Projetos</a>
+        <a href="/engenharia">Engenharia</a>
+        <a href="/status">Status</a>
+        <a href="/contato">Contato</a>
+        <a href="/privacidade">Privacidade</a>
+        <a href="/termos">Termos</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/nav.js?v=10" defer></script>
+  <script src="/assets/js/i18n.js?v=10" defer></script>
+  <script src="/assets/js/portal-ux.js?v=2" defer></script>
+  <script src="/assets/js/portal-dynamic-loader.js?v=2" defer></script>
+  <script src="/js/dpcorp-local-auth.js"></script>
+</body>
+</html>
