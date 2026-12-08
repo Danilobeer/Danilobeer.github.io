@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CortaCena (v1.0.2) — DP Corp</title>
+  <meta name="description" content="Editor de vídeo Android offline da DPCorp: monte clipes e fotos na linha do tempo, corte, aplique filtros e textos e exporte em WebM — sem conta, sem nuvem e sem Firebase." />
+  <meta name="theme-color" content="#03060d" />
+  <link rel="canonical" href="https://danilobeer.github.io/projetos/corta-cena" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=2" />
+  <style>
+    .proj-wrap { max-width: 1040px; margin: 0 auto; padding: 112px 20px 80px; }
+    .proj-hero { background: #0a111f; border: 1px solid rgba(0,242,254,0.2); border-radius: 20px; padding: 32px; margin-bottom: 28px; }
+    .proj-head { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 18px; }
+    .proj-head img { width: 64px; height: 64px; border-radius: 16px; border: 1px solid rgba(0,242,254,0.35); object-fit: cover; }
+    .proj-badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.74rem; font-family: 'JetBrains Mono', monospace; color: #00f2fe; background: rgba(0,242,254,0.1); border: 1px solid rgba(0,242,254,0.3); margin-bottom: 8px; }
+    .proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 28px; }
+    .proj-card { background: #0a111f; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; }
+    .proj-card h2 { font-size: 1.08rem; color: #00f2fe; margin-bottom: 12px; }
+    .proj-list { list-style: none; display: grid; gap: 10px; color: #cbd5e1; font-size: 0.92rem; }
+    .proj-list li::before { content: "▹ "; color: #00f2fe; font-weight: 700; }
+    .stack-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .stack-pill { padding: 5px 11px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #e2e8f0; }
+    .proj-cover-box { margin-top: 22px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(0,242,254,0.25); box-shadow: 0 20px 50px rgba(0,0,0,0.45); background: #050a14; }
+    .proj-cover-box img { width: 100%; height: auto; display: block; object-fit: cover; }
+    .manual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 16px; }
+    .manual-step { background: #050a14; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 16px; }
+    .manual-step strong { display: block; color: #00f2fe; font-size: 0.78rem; margin-bottom: 6px; font-family: 'JetBrains Mono', monospace; }
+    .manual-step p { font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; margin: 0; }
+  </style>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CortaCena (v1.0.2) — DP Corp" />
+  <meta property="og:description" content="Editor de vídeo Android offline da DPCorp: monte clipes e fotos na linha do tempo, corte, aplique filtros e textos e exporte em WebM — sem conta, sem nuvem e sem Firebase." />
+  <meta property="og:url" content="https://danilobeer.github.io/projetos/corta-cena" />
+  <meta property="og:image" content="https://danilobeer.github.io/assets/corta-cena.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CortaCena (v1.0.2) — DP Corp" />
+  <meta name="twitter:description" content="Editor de vídeo Android offline da DPCorp: monte clipes e fotos na linha do tempo, corte, aplique filtros e textos e exporte em WebM — sem conta, sem nuvem e sem Firebase." />
+  <meta name="twitter:image" content="https://danilobeer.github.io/assets/corta-cena.webp" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "CortaCena",
+  "description": "Editor de vídeo Android offline da DPCorp: monte clipes e fotos na linha do tempo, corte, aplique filtros e textos e exporte em WebM — sem conta, sem nuvem e sem Firebase.",
+  "url": "https://danilobeer.github.io/projetos/corta-cena",
+  "applicationCategory": "Edição de Vídeo",
+  "operatingSystem": "Android",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Danilo"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DPCorp — Grupo DP",
+    "url": "https://danilobeer.github.io/"
+  },
+  "softwareVersion": "1.0.1"
+}
+  </script>
+</head>
+<body>
+  <main class="proj-wrap">
+    <div style="margin-bottom: 18px;">
+      <a href="/#ecossistema" class="mono" style="color:#00f2fe;text-decoration:none;font-size:0.84rem;">← Voltar ao Ecossistema (<span class="dp-public-count">32</span> projetos)</a>
+    </div>
+
+    <section class="proj-hero">
+      <div class="proj-head">
+        <img src="/assets/logos/corta-cena.webp" alt="Logo CortaCena" decoding="async" />
+        <div>
+          <span class="proj-badge">ATIVO #34 · DPCorp · v1.0.2</span>
+          <h1 style="font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;line-height:1.15;">CortaCena</h1>
+      <p class="mono" style="margin:0 0 14px;font-size:0.8rem;color:#fbbf24;">✦ Novo nome: antes DPCurta, agora CortaCena — mesmo app, mesmas funções.</p>
+          <div class="mono" style="font-size:0.82rem;color:#94a3b8;margin-top:4px;">Android · Edição de Vídeo</div>
+        </div>
+      </div>
+      <p style="font-size:1rem;color:#cbd5e1;line-height:1.7;margin-bottom:20px;">Editor de vídeo de bolso, 100% offline: monte vídeos e fotos numa linha do tempo, corte cada clipe, aplique filtros e textos sobre a imagem e exporte em WebM — sem conta, sem nuvem, sem assinatura e sem Firebase. Do story da loja ao vídeo do culto, da aula ao Reels: da ideia ao corte final, no próprio aparelho.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="#manual" class="btn btn-cyan">📘 Manual de Uso Operacional</a>
+        <span class="btn btn-outline" aria-disabled="true" title="Download em homologação interna" style="opacity:.65;cursor:not-allowed;">APK em homologação</span>
+        <a href="/status" class="btn btn-outline">Matriz de Status</a>
+        <a href="/contato" class="btn btn-outline">Falar com a DPCorp</a>
+      </div>
+
+      <div class="proj-cover-box proj-cover">
+        <img src="/assets/corta-cena.webp" alt="Interface oficial CortaCena — editor com linha do tempo" decoding="async" />
+      </div>
+    </section>
+
+    <section class="proj-card" style="margin-bottom:28px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// O QUE É &amp; POR QUE FOI CRIADO</span>
+      <h2 style="margin-top:6px;">O que é o CortaCena</h2>
+      <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;">O CortaCena é o editor de vídeo do ecossistema DPCorp. Ele nasceu de uma necessidade simples e cotidiana: quem tem um comércio, uma igreja, uma turma ou um canal precisa montar vídeos curtos todos os dias — promoção da semana, bastidor, aula, depoimento — e os editores disponíveis ou cobram assinatura, ou exigem conta e nuvem, ou pesam demais no aparelho.</p>
+      <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;margin-top:12px;">Aqui a lógica é inversa: tudo acontece no aparelho. Os arquivos não saem do celular, o projeto fica salvo localmente e a exportação usa o próprio navegador do sistema (Canvas + MediaRecorder). O nome foi escolhido após verificação de conflitos: o nome inicialmente previsto continha “VideoStudio”, marca registrada da Corel para editor de vídeo, e a alternativa “DPCena” era próxima demais do app brasileiro SetCena — “CortaCena” (de curta-metragem, o vídeo curto) não apresentou conflitos nas pesquisas.</p>
+      <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:12px;">Ativo #34 de 34 do ecossistema DPCorp · Android · Edição de Vídeo · <a href="/status" style="color:#00f2fe;">ver na matriz de status</a>.</p>
+    </section>
+
+    <div class="proj-grid">
+      <section class="proj-card">
+        <h2>Principais Recursos &amp; Diferenciais</h2>
+        <ul class="proj-list">
+          <li>Linha do tempo com clipes de vídeo e foto, reordenação e corte por clipe</li>
+          <li>Filtros por clipe (clarear, preto e branco, quente, frio) na prévia e na exportação</li>
+          <li>Textos sobre o vídeo com posição, tamanho, cor e tempo de exibição</li>
+          <li>Formatos 16:9, 9:16 e 1:1 — o mesmo projeto para YouTube, Reels/Shorts e feed</li>
+          <li>Clipe de demonstração gerado no aparelho para testar sem nenhum arquivo</li>
+          <li>Projetos salvos localmente, com exportação/importação em JSON</li>
+          <li>100% offline, sem conta, sem Firebase e sem telemetria</li>
+        </ul>
+      </section>
+
+      <section class="proj-card">
+        <h2>Especificações Técnicas</h2>
+        <p style="font-size:0.88rem;color:#94a3b8;margin-bottom:10px;">Artefato oficial registrado no inventário do Grupo DP:</p>
+        <div class="mono" style="padding:10px 12px;border-radius:10px;background:#050a14;border:1px solid rgba(0,242,254,0.2);color:#00f2fe;font-size:0.8rem;word-break:break-all;margin-bottom:16px;">DPCurta-v1.0.2-SemAuth.apk</div>
+        <div class="mono" style="font-size:0.74rem;color:#94a3b8;text-transform:uppercase;">Stack &amp; Arquitetura</div>
+        <div class="stack-row">
+          <span class="stack-pill">Kotlin</span>
+          <span class="stack-pill">WebView</span>
+          <span class="stack-pill">Canvas</span>
+          <span class="stack-pill">MediaRecorder</span>
+          <span class="stack-pill">Offline-First</span>
+          <span class="stack-pill">APK Assinado</span>
+        </div>
+        <p style="font-size:0.88rem;color:#94a3b8;line-height:1.6;margin-top:16px;">Base de referência avaliada: clip-js (editor web open-source, licença MIT, de Mohy Ibrahim). A avaliação concluiu que o clip-js — app Next.js com Remotion e ffmpeg.wasm — não cabe no modelo DPCorp de app WebView offline de arquivo único (exige servidor Node, SharedArrayBuffer com COOP/COEP e centenas de MB de dependências), por isso o CortaCena foi construído como utilitário leve próprio, mantendo as ideias de linha do tempo, camadas e prévia em tempo real. O aviso MIT do clip-js consta na aba Sobre do app.</p>
+      </section>
+    </div>
+
+    <section id="galeria" class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// GALERIA &amp; TELAS EM FUNCIONAMENTO (CLIQUE PARA AMPLIAR)</span>
+      <h2 style="margin-top:6px;">Telas &amp; Vitrine Visual</h2>
+      <div class="galeria-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px;">
+        <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/corta-cena/01.webp" alt="CortaCena — editor com clipe de demonstração na linha do tempo" loading="lazy" decoding="async" style="width:100%;display:block;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">CortaCena — editor com clipe de demonstração na linha do tempo</figcaption></figure>
+        <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/corta-cena/02.webp" alt="CortaCena — aba Manual (manual de uso dentro do app)" loading="lazy" decoding="async" style="width:100%;display:block;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">CortaCena — aba Manual (manual de uso dentro do app)</figcaption></figure>
+        <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/corta-cena/03.webp" alt="CortaCena — aba Projetos com projeto salvo" loading="lazy" decoding="async" style="width:100%;display:block;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">CortaCena — aba Projetos com projeto salvo</figcaption></figure>
+        <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/corta-cena/04.webp" alt="CortaCena — tela de Configurações (tema, idioma, qualidade e atualização)" loading="lazy" decoding="async" style="width:100%;display:block;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">CortaCena — tela de Configurações (tema, idioma, qualidade e atualização)</figcaption></figure>
+        <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/corta-cena/05.webp" alt="CortaCena — editor: textos sobre o vídeo e exportação" loading="lazy" decoding="async" style="width:100%;display:block;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">CortaCena — editor: textos sobre o vídeo e exportação</figcaption></figure>
+      </div>
+    </section>
+    <section id="manual" class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// MANUAL DE USO OPERACIONAL</span>
+      <h2 style="margin-top:6px;">Como Utilizar na Prática</h2>
+      <div class="manual-grid">
+        <div class="manual-step"><strong>01 · Primeiro teste</strong><p>Toque em “Criar clipe de demonstração”: o app gera um clipe animado de 3 s no aparelho. Toque em Reproduzir para ver a prévia funcionando sem nenhum arquivo.</p></div>
+        <div class="manual-step"><strong>02 · Adicionar mídia</strong><p>Toque em “Escolher vídeos / fotos” e selecione vídeos ou fotos da galeria. Cada arquivo vira um clipe na linha do tempo, na ordem escolhida.</p></div>
+        <div class="manual-step"><strong>03 · Cortar</strong><p>No cartão do clipe, ajuste “Início (s)” e “Fim (s)”. Só o trecho entre esses dois tempos entra no vídeo final. Fotos duram 3 s por padrão.</p></div>
+        <div class="manual-step"><strong>04 · Ordenar e filtrar</strong><p>Use ↑ e ↓ para reordenar os clipes e escolha um filtro por clipe (clarear, preto e branco, quente ou frio).</p></div>
+        <div class="manual-step"><strong>05 · Textos</strong><p>Escreva o texto, escolha posição, tamanho e cor, defina em que segundos ele aparece e toque em “Adicionar texto”.</p></div>
+        <div class="manual-step"><strong>06 · Formato</strong><p>Escolha 16:9 (YouTube), 9:16 (Reels, Shorts, TikTok) ou 1:1 (feed). O formato vale para a prévia e para a exportação.</p></div>
+        <div class="manual-step"><strong>07 · Prévia</strong><p>Toque em “▶ Reproduzir”. O que aparece na prévia — cortes, filtros e textos — é exatamente o que será exportado.</p></div>
+        <div class="manual-step"><strong>08 · Exportar</strong><p>Toque em “Exportar vídeo (WebM)” e aguarde sem trocar de aba: a gravação é em tempo real (30 s de vídeo levam ~30 s). Baixe o arquivo na pasta Downloads.</p></div>
+        <div class="manual-step"><strong>09 · Salvar o projeto</strong><p>Na aba Projetos, dê um nome e toque em “Salvar projeto”. O projeto guarda a montagem, não os arquivos: ao reabrir, use “Revincular mídia” e escolha os mesmos arquivos. Cada projeto salvo tem Abrir, Revincular mídia e Excluir.</p></div>
+        <div class="manual-step"><strong>10 · Duplicar um clipe</strong><p>No cartão do clipe, toque em “Duplicar” para criar uma cópia idêntica, com os mesmos cortes e filtro. Útil para repetir um trecho ou testar outra versão do mesmo clipe.</p></div>
+        <div class="manual-step"><strong>11 · Exportar e importar o projeto</strong><p>“Exportar projeto (JSON)” baixa um arquivo com toda a montagem (ordem, cortes, filtros e textos). Guarde-o como backup ou leve-o para outro aparelho: lá, toque em “Importar projeto” e escolha o arquivo. A mídia não vai no JSON — revincule os arquivos depois.</p></div>
+        <div class="manual-step"><strong>12 · Configurações</strong><p>Em “⚙ Configurações”: tema claro/escuro, idioma (pt/en/es), qualidade de exportação (720p ou 1080p) e verificação de atualização pelo portal.</p></div>
+
+      <h3 style="margin-top:22px;">Glossário — o que cada termo significa</h3>
+      <div>
+        <p style="margin:6px 0;"><strong>Clipe:</strong> cada vídeo ou foto na linha do tempo. O vídeo final é a soma dos clipes, na ordem da lista.</p><p style="margin:6px 0;"><strong>Linha do tempo (timeline):</strong> a faixa que mostra os clipes em sequência e onde você acompanha a posição da reprodução.</p><p style="margin:6px 0;"><strong>Corte (trim):</strong> escolher só um trecho do clipe (início e fim, em segundos). O resto fica fora do vídeo final, mas o arquivo original não é alterado.</p><p style="margin:6px 0;"><strong>Prévia (preview):</strong> a reprodução do projeto dentro do app, antes de exportar. O que você vê é o que será exportado.</p><p style="margin:6px 0;"><strong>WebM:</strong> formato de vídeo aberto (VP8/VP9). Funciona bem em navegadores e no YouTube, mas nem todo aplicativo de mensagens o aceita direto — pode ser preciso converter para MP4.</p><p style="margin:6px 0;"><strong>MP4:</strong> formato de vídeo mais universal (muito aceito em WhatsApp, Instagram e TikTok). Este app não exporta MP4 — exporta WebM; a conversão é feita fora do app.</p><p style="margin:6px 0;"><strong>Formato 16:9 / 9:16 / 1:1:</strong> a proporção da imagem: horizontal (YouTube), vertical (Reels, Shorts, TikTok) ou quadrada (feed).</p><p style="margin:6px 0;"><strong>Revincular mídia:</strong> escolher de novo os arquivos de vídeo/foto de um projeto salvo, porque o projeto guarda só a montagem, não os arquivos.</p><p style="margin:6px 0;"><strong>Duplicar:</strong> copiar um clipe da linha do tempo com os mesmos cortes e filtro, para repetir ou variar um trecho.</p><p style="margin:6px 0;"><strong>Projeto (JSON):</strong> o arquivo de backup da montagem (ordem, cortes, filtros e textos). Não inclui os vídeos e fotos.</p>
+      </div>
+      </div>
+    </section>
+    <section class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// MÓDULOS, DIFERENCIAIS E LIMITES</span>
+      <h2 style="margin-top:6px;">Módulos, diferenciais e limites</h2>
+      <div class="manual-grid">
+        <div class="manual-step"><strong>DIFERENCIAL 01</strong><p>Edição 100% offline no aparelho, sem conta, sem nuvem e sem assinatura</p></div>
+        <div class="manual-step"><strong>DIFERENCIAL 02</strong><p>Formatos 16:9, 9:16 e 1:1 no mesmo projeto, para todas as redes</p></div>
+        <div class="manual-step"><strong>DIFERENCIAL 03</strong><p>Clipe de demonstração gerado no aparelho: dá para aprender e testar sem arquivos</p></div>
+        <div class="manual-step"><strong>DIFERENCIAL 04</strong><p>Manual completo dentro do app e nesta página, com glossário e solução de problemas</p></div>
+      </div>
+      <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:16px;">Limites honestos: a exportação é em <b>WebM (VP8/VP9)</b>, não MP4 — nem todo aplicativo de mensagens aceita WebM direto; pode ser preciso converter para MP4 fora do app. A exportação é em tempo real, sem codificação acelerada por hardware. O áudio da exportação depende da captura de áudio da WebView e pode sair mudo em alguns aparelhos. O projeto salvo não guarda os arquivos de mídia — é preciso revinculá-los ao reabrir. Em aparelhos de entrada, prefira vídeos curtos e 720p.</p>
+    </section>
+    <section class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// DPCURTA COMO SERVIÇO</span>
+      <h2 style="margin-top:6px;">Edição de vídeo para comércios e criadores</h2>
+      <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;">O CortaCena também é a ferramenta de trabalho da frente de serviços de vídeo do Grupo DP: montagem de vídeos curtos para comércios, criadores, igrejas, escolas e profissionais — promoção da semana, bastidor, depoimento, aula, convite, cobertura de evento. O fluxo é o do próprio app: o cliente envia os vídeos e fotos, a montagem segue a identidade dele e o vídeo final é entregue em WebM (com conversão para MP4 quando o destino exigir). Valores e prazos são combinados caso a caso, conforme a quantidade de material e a urgência — <a href="/contato" style="color:#00f2fe;">fale com a DPCorp</a> para uma proposta.</p>
+    </section>
+    <section class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// FICHA TÉCNICA</span>
+      <h2 style="margin-top:6px;">Ficha técnica</h2>
+      <table style="width:100%;border-collapse:collapse;font-size:0.9rem;color:#cbd5e1;">
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Versão</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">v1.0.2</span></td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Pacote</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">br.com.dpcorp.dpcurta</span></td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Categoria</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);">Android · Edição de Vídeo</td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Status</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);">Em produção · <a href="/status" style="color:#00f2fe;">matriz de status</a></td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">APK oficial</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">DPCurta-v1.0.2-SemAuth.apk</span> · 2.21 MB · Android 24+ (alvo 34)</td></tr>
+        <tr><td style="padding:10px 14px;color:#94a3b8;">Download</td><td style="padding:10px 14px;">Em homologação interna — sem link público. O manual de uso está nesta página.</td></tr>
+      </table>
+    </section>
+    <section class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// OUTROS PROJETOS DESTA FRENTE</span>
+      <h2 style="margin-top:6px;">Outros projetos desta frente</h2>
+      <div class="manual-grid">
+        <div class="manual-step"><strong><a href="/projetos/rascunho" style="color:#00f2fe;text-decoration:none;">Rascunho →</a></strong><p>Estúdio de mídia com IA local para criação e organização de conteúdo no aparelho.</p></div>
+        <div class="manual-step"><strong><a href="/projetos/kinetic-pulse" style="color:#00f2fe;text-decoration:none;">KineticPulse →</a></strong><p>Teste de toque, latência e háptica com perfis salvos e estatísticas — offline, sem conta.</p></div>
+        <div class="manual-step"><strong><a href="/projetos/dp-files" style="color:#00f2fe;text-decoration:none;">Arquivo Fácil →</a></strong><p>Gerenciador de arquivos corporativo para Android com cofre local e navegação instantânea.</p></div>
+        <div class="manual-step"><strong><a href="/projetos/dpmultitela" style="color:#00f2fe;text-decoration:none;">MultiTela →</a></strong><p>Extensão e espelhamento de telas com baixa latência em rede local para produtividade.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/logo-mark.webp" alt="Emblema DPCorp" decoding="async" />
+        <div><strong style="color:var(--text-primary);">DPCorp</strong> · Grupo DP. Todos os direitos reservados.</div>
+      </div>
+      <div class="footer-links">
+        <a href="/">Início</a>
+        <a href="/sobre">Sobre</a>
+        <a href="/#ecossistema">Projetos</a>
+        <a href="/engenharia">Engenharia</a>
+        <a href="/status">Status</a>
+        <a href="/contato">Contato</a>
+        <a href="/privacidade">Privacidade</a>
+        <a href="/termos">Termos</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/nav.js?v=10" defer></script>
+  <script src="/assets/js/i18n.js?v=10" defer></script>
+  <script src="/assets/js/portal-ux.js?v=2" defer></script>
+  <script src="/assets/js/portal-dynamic-loader.js?v=2" defer></script>
+  <script src="/js/dpcorp-local-auth.js"></script>
+</body>
+</html>
