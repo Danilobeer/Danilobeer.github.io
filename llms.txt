@@ -2,11 +2,11 @@
 > Holding independente de engenharia de software proprietário, segurança mobile Zero-Trust, inteligência artificial, operações comerciais, ciência aberta e produção audiovisual.
 
 ## Páginas Institucionais
-- [Portal Principal](https://danilobeer.github.io/): Visão geral do ecossistema (47 ativos em produção, sendo 45 vitrines públicas e 2 hubs internos Zero-Trust).
+- [Portal Principal](https://danilobeer.github.io/): Visão geral do ecossistema (48 ativos em produção, sendo 46 vitrines públicas e 2 hubs internos Zero-Trust).
 - [Soluções & Simuladores B2B](https://danilobeer.github.io/solucoes): Simuladores operacionais de varejo, indústria e precificação.
 - [Sobre o Grupo DP & Fundador](https://danilobeer.github.io/sobre): História, governança Zero-Trust, formação acadêmica e liderança de Danilo.
 - [Padrão de Engenharia](https://danilobeer.github.io/engenharia): Arquitetura técnica, criptografia, protocolo Auth-Gate e isolamento de dados.
-- [Status Operacional](https://danilobeer.github.io/status): Disponibilidade e matriz de versões dos 47 ativos.
+- [Status Operacional](https://danilobeer.github.io/status): Disponibilidade e matriz de versões dos 48 ativos.
 - [Novidades](https://danilobeer.github.io/novidades): Lançamentos mais recentes do ecossistema — apps, jogos e projetos novos, o mais recente no topo.
 - [Atualizações](https://danilobeer.github.io/atualizacoes): Histórico cronológico das atualizações dos projetos e APKs — o último item é sempre o mais recente.
 
