@@ -296,6 +296,14 @@
    "route": "/projetos/rafael",
    "title": "Rafael v1.0.3 — nova identidade com rosto animado",
    "version": "v1.0.3"
+  },
+  {
+   "changes": "Rafael v1.0.4: estética verde jardim 3D da foto de referência (header verde em pílula com sino e engrenagem, caricatura num anel de folhas, card “Bom dia!”, barra de tarefas do dia em caule verde com broto, ações rápidas e navegação inferior Início/Tarefas/Perfil, fundo claro de jardim no tema claro, agora o padrão, e verde profundo no escuro); manual e interface em português, inglês e espanhol; skills em formato SKILL.md com exportação; busca com citações numeradas [1], [2]… e lista de Fontes; briefing da manhã só com fatos locais (até 200 palavras); opção Companion de PC em Configurações (desligada por padrão); sem voz gravada — fica para a próxima versão; mesmo pacote br.com.dpcorp.jarvis, dados salvos preservados.",
+   "date": "2026-12-08",
+   "kind": "atualizacao",
+   "route": "/projetos/rafael",
+   "title": "Rafael v1.0.4 — estética verde jardim 3D, manual em 3 idiomas e Fase 0 do Companion",
+   "version": "v1.0.4"
   }
  ]
 }
