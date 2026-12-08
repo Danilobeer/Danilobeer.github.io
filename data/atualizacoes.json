@@ -352,6 +352,14 @@
       "route": "/projetos/rafael",
       "title": "Rafael",
       "version": "v1.0.5"
+    },
+    {
+      "title": "Rafael",
+      "version": "v1.0.6",
+      "date": "2026-12-08",
+      "kind": "atualizacao",
+      "route": "/projetos/rafael",
+      "changes": "Biblioteca de comandos básicos embutida: o Rafael já sabe hora, data, cálculos, conversão de medidas e moeda, alarmes e timers de fábrica — sem precisar ensinar nada (“Qual a hora” agora responde a hora e a data); fallback não empurra mais o ensino de skills; 9ª skill documentando a biblioteca; tudo embutido num único APK, sem download separado; manual e Sobre atualizados em português, inglês e espanhol."
     }
   ]
 }
