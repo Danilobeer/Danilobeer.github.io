@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ponto de Partida (v1.0.0) — DP Corp</title>
+  <meta name="description" content="Planejador de viagens offline da DPCorp: roteiro dia a dia, voos, hotéis, aeroporto, câmbio, salas VIP, tradução, milhas e orçamento — sem conta, sem Firebase, com identidade própria Mapa de Papel." />
+  <meta name="theme-color" content="#03060d" />
+  <link rel="canonical" href="https://danilobeer.github.io/projetos/ponto-de-partida" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=2" />
+  <style>
+    .proj-wrap { max-width: 1040px; margin: 0 auto; padding: 112px 20px 80px; }
+    .proj-hero { background: #0a111f; border: 1px solid rgba(0,242,254,0.2); border-radius: 20px; padding: 32px; margin-bottom: 28px; }
+    .proj-head { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 18px; }
+    .proj-head img { width: 64px; height: 64px; border-radius: 16px; border: 1px solid rgba(0,242,254,0.35); object-fit: cover; }
+    .proj-badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.74rem; font-family: 'JetBrains Mono', monospace; color: #00f2fe; background: rgba(0,242,254,0.1); border: 1px solid rgba(0,242,254,0.3); margin-bottom: 8px; }
+    .proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 28px; }
+    .proj-card { background: #0a111f; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; }
+    .proj-card h2 { font-size: 1.08rem; color: #00f2fe; margin-bottom: 12px; }
+    .proj-list { list-style: none; display: grid; gap: 10px; color: #cbd5e1; font-size: 0.92rem; }
+    .proj-list li::before { content: "▹ "; color: #00f2fe; font-weight: 700; }
+    .stack-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .stack-pill { padding: 5px 11px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #e2e8f0; }
+    .proj-cover-box { margin-top: 22px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(0,242,254,0.25); box-shadow: 0 20px 50px rgba(0,0,0,0.45); background: #050a14; }
+    .proj-cover-box img { width: 100%; height: auto; display: block; object-fit: cover; }
+    .manual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 16px; }
+    .manual-step { background: #050a14; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 16px; }
+    .manual-step strong { display: block; color: #00f2fe; font-size: 0.78rem; margin-bottom: 6px; font-family: 'JetBrains Mono', monospace; }
+    .manual-step p { font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; margin: 0; }
+  </style>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ponto de Partida (v1.0.0) — DP Corp" />
+  <meta property="og:description" content="Planejador de viagens offline da DPCorp: roteiro dia a dia, voos, hotéis, aeroporto, câmbio, salas VIP, tradução, milhas e orçamento — sem conta, sem Firebase, com identidade própria Mapa de Papel." />
+  <meta property="og:url" content="https://danilobeer.github.io/projetos/ponto-de-partida" />
+  <meta property="og:image" content="https://danilobeer.github.io/assets/ponto-de-partida.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ponto de Partida (v1.0.0) — DP Corp" />
+  <meta name="twitter:description" content="Planejador de viagens offline da DPCorp: roteiro dia a dia, voos, hotéis, aeroporto, câmbio, salas VIP, tradução, milhas e orçamento — sem conta, sem Firebase, com identidade própria Mapa de Papel." />
+  <meta name="twitter:image" content="https://danilobeer.github.io/assets/ponto-de-partida.webp" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Ponto de Partida",
+  "description": "Planejador de viagens offline da DPCorp: roteiro dia a dia, voos, hotéis, aeroporto, câmbio, salas VIP, tradução, milhas e orçamento — sem conta, sem Firebase, com identidade própria Mapa de Papel.",
+  "url": "https://danilobeer.github.io/projetos/ponto-de-partida",
+  "applicationCategory": "Viagem · Planejamento & Roteiro",
+  "operatingSystem": "Android",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "BRL"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Danilo"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DPCorp — Grupo DP",
+    "url": "https://danilobeer.github.io/"
+  },
+  "softwareVersion": "1.0.0"
+}
+  </script>
+</head>
+<body>
+  <main class="proj-wrap">
+    <div style="margin-bottom: 18px;">
+      <a href="/#ecossistema" class="mono" style="color:#00f2fe;text-decoration:none;font-size:0.84rem;">← Voltar ao Ecossistema (<span class="dp-public-count">47</span> projetos)</a>
+    </div>
+
+    <section class="proj-hero">
+      <div class="proj-head">
+        <img src="/assets/logos/ponto-de-partida.webp" alt="Logo Ponto de Partida" decoding="async" />
+        <div>
+          <span class="proj-badge">ATIVO #49 · DPCorp · v1.0.0</span>
+          <h1 style="font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;line-height:1.15;">Ponto de Partida</h1>
+          <div class="mono" style="font-size:0.82rem;color:#94a3b8;margin-top:4px;">Android · Viagem · Planejamento &amp; Roteiro</div>
+        </div>
+      </div>
+      <p style="font-size:1rem;color:#cbd5e1;line-height:1.7;margin-bottom:20px;">Toda viagem começa aqui. O Ponto de Partida organiza a viagem inteira num só lugar — <strong style="color:#e2e8f0;">roteiro dia a dia, voos, hotéis, aeroporto, câmbio, salas VIP, tradução, milhas e orçamento</strong> — e funciona offline no núcleo: suas viagens, seus gastos e suas milhas vivem só no seu aparelho, sem conta, sem login e sem Firebase. Identidade visual própria “Mapa de Papel”: papel creme, terracota e tinta, com o logo “o Ponto”.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="#manual" class="btn btn-cyan">📘 Manual de Uso Operacional</a>
+        <span class="btn btn-outline" aria-disabled="true" title="Download em homologação interna" style="opacity:.65;cursor:not-allowed;">APK em homologação</span>
+        <a href="/status" class="btn btn-outline">Matriz de Status</a>
+        <a href="/contato" class="btn btn-outline">Falar com a DPCorp</a>
+      </div>
+
+      <div class="proj-cover-box proj-cover">
+        <img src="/assets/ponto-de-partida.webp" alt="Interface oficial Ponto de Partida" decoding="async" />
+      </div>
+    </section>
+
+    <section class="proj-card" style="margin-bottom:28px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// O QUE É &amp; POR QUE FOI CRIADO</span>
+      <h2 style="margin-top:6px;">O que é o Ponto de Partida</h2>
+      <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;">O Ponto de Partida é o planejador de viagens do ecossistema DPCorp. Ele nasceu de uma constatação simples: planejar uma viagem hoje significa abrir dez abas — um app para o voo, outro para o hotel, outro para o câmbio, outro para o roteiro — e nenhum deles guarda o plano inteiro offline. O Ponto de Partida junta tudo num arquivo só, no seu aparelho: a viagem, o roteiro com mapa e carimbo de visitado, o cartão de embarque, o orçamento com divisão de gastos e a carteira de milhas com alerta de vencimento.</p>
+      <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;margin-top:12px;">Para quem serve: para quem viaja a lazer e quer o roteiro, os gastos e as milhas organizados sem depender de internet no destino; para quem viaja a trabalho e precisa do cartão de embarque, do aeroporto e do orçamento sempre à mão; e para famílias que dividem os gastos da viagem e precisam saber, no fim, quem deve a quem — sem planilha e sem aplicativo de banco.</p>
+      <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:12px;">Ativo #49 de 49 do ecossistema DPCorp · Android · Viagem · Planejamento &amp; Roteiro · <a href="/status" style="color:#00f2fe;">ver na matriz de status</a>.</p>
+    </section>
+
+    <div class="proj-grid">
+      <section class="proj-card">
+        <h2>Principais Recursos &amp; Diferenciais</h2>
+        <ul class="proj-list">
+          <li><strong>Minhas Viagens</strong> — crie viagens com origem, destino, datas, viajantes e orçamento; exporte e importe tudo em JSON</li>
+          <li><strong>Roteiro dia a dia</strong> — paradas com horário, custo e guia curto, ordem otimizada pelo mapa e carimbo verde de visitado</li>
+          <li><strong>Voos</strong> — tarifas de referência, selo “abaixo da sua média”, alerta de tarifa local e cartão de embarque offline com QR</li>
+          <li><strong>Hotéis</strong> — preço total com taxas, selo da política (cancela grátis / paga no hotel / sem reembolso), comparação lado a lado e “ficar diferente”</li>
+          <li><strong>Aeroporto</strong> — ficha por código IATA, mapa da rota, voos ao vivo (OpenSky) e clima do destino (Open-Meteo)</li>
+          <li><strong>Câmbio, milhas e orçamento</strong> — conversor com taxas em cache e histórico, carteira de milhas com alerta de vencimento, gastos por categoria e divisão “quem deve a quem”</li>
+          <li><strong>Salas VIP e Traduzir</strong> — lounges por aeroporto com programas de acesso e frases prontas offline em pt/en/es</li>
+          <li><strong>Explorar por orçamento</strong> — destinos por faixa de preço (voo + 3 noites, a partir de São Paulo) e tela “Dia da viagem”</li>
+          <li><strong>100% offline no núcleo</strong> — sem conta, sem login obrigatório, sem Firebase e sem telemetria; tema claro/escuro e pt-BR/en/es salvos no aparelho</li>
+        </ul>
+      </section>
+
+      <section class="proj-card">
+        <h2>Especificações Técnicas</h2>
+        <p style="font-size:0.88rem;color:#94a3b8;margin-bottom:10px;">Artefato oficial registrado no Google Drive do Grupo DP:</p>
+        <div class="mono" style="padding:10px 12px;border-radius:10px;background:#050a14;border:1px solid rgba(0,242,254,0.2);color:#00f2fe;font-size:0.8rem;word-break:break-all;margin-bottom:16px;">DPPontoDePartida-v1.0.0-SemAuth.apk</div>
+        <div class="mono" style="font-size:0.74rem;color:#94a3b8;text-transform:uppercase;">Stack &amp; Arquitetura</div>
+        <div class="stack-row">
+          <span class="stack-pill">Android WebView</span>
+          <span class="stack-pill">Arquivo único offline</span>
+          <span class="stack-pill">localStorage</span>
+          <span class="stack-pill">pt-BR / en / es</span>
+          <span class="stack-pill">APK Assinado</span>
+        </div>
+        <p style="font-size:0.88rem;color:#94a3b8;line-height:1.6;margin-top:16px;">Base open-source sob licenças permissivas (MIT/Apache 2.0): LetsFG (motor de voos e hotéis), RTranslator (tradução offline), flightcn (componentes de mapa de voo e base de aeroportos), at-byahe (planejador de viagem offline) e currency-converter-app (conversor offline) — reescritos e adaptados para o padrão DPCorp, em português, sem copiar marcas, nomes ou arte de terceiros. Identidade visual própria “Mapa de Papel”: papel creme #FAF5EC, terracota #C2410C, tinta #1D3557 e âmbar #F2A541, fontes Plus Jakarta Sans + Space Grotesk auto-hospedadas (OFL).</p>
+      </section>
+    </div>
+
+    <section id="galeria" class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// GALERIA &amp; TELAS EM FUNCIONAMENTO (CLIQUE PARA AMPLIAR)</span>
+      <h2 style="margin-top:6px;">Telas &amp; Vitrine Visual</h2>
+      <div class="galeria-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px;">
+        <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/ponto-de-partida/01.webp" alt="Ponto de Partida — tela Início: próxima viagem, contagem regressiva e Dia da viagem" loading="lazy" decoding="async" style="width:100%;display:block;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">Ponto de Partida — tela Início: próxima viagem, contagem regressiva e Dia da viagem</figcaption></figure>
+        <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/ponto-de-partida/02.webp" alt="Ponto de Partida — aba Roteiro: linha do tempo com paradas numeradas e carimbo de visitado" loading="lazy" decoding="async" style="width:100%;display:block;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">Ponto de Partida — aba Roteiro: linha do tempo com paradas numeradas e carimbo de visitado</figcaption></figure>
+        <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/ponto-de-partida/03.webp" alt="Ponto de Partida — aba Voos: busca por IATA, alerta de tarifa e cartão de embarque" loading="lazy" decoding="async" style="width:100%;display:block;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">Ponto de Partida — aba Voos: busca por IATA, alerta de tarifa e cartão de embarque</figcaption></figure>
+        <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/ponto-de-partida/04.webp" alt="Ponto de Partida — aba Hotéis: preço total com taxas, selo de política e comparação" loading="lazy" decoding="async" style="width:100%;display:block;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">Ponto de Partida — aba Hotéis: preço total com taxas, selo de política e comparação</figcaption></figure>
+        <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/ponto-de-partida/05.webp" alt="Ponto de Partida — aba Câmbio: conversor com taxas de referência e histórico do dólar" loading="lazy" decoding="async" style="width:100%;display:block;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">Ponto de Partida — aba Câmbio: conversor com taxas de referência e histórico do dólar</figcaption></figure>
+        <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/ponto-de-partida/06.webp" alt="Ponto de Partida — tela de Configurações (tema, idioma e atualização)" loading="lazy" decoding="async" style="width:100%;display:block;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">Ponto de Partida — tela de Configurações (tema, idioma e atualização)</figcaption></figure>
+      </div>
+    </section>
+    <section id="manual" class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// MANUAL DE USO OPERACIONAL</span>
+      <h2 style="margin-top:6px;">Como Utilizar na Prática</h2>
+      <div class="manual-grid">
+<div class="manual-step" data-i18n-html="proj.man.ponto-de-partida.01"><strong>01 · Abra o app</strong><p>Abra o app: ele já funciona, sem conta e sem internet. Na primeira abertura, uma viagem de exemplo (Lisboa) aparece para você ver como fica — apague-a em Configurações quando quiser recomeçar.</p></div>
+        <div class="manual-step" data-i18n-html="proj.man.ponto-de-partida.02"><strong>02 · Crie a viagem</strong><p>Na aba <b>Viagens</b>, crie a sua: nome, origem e destino (código IATA, ex.: GRU → LIS), datas, viajantes e orçamento. Toque em <b>Criar viagem</b>.</p></div>
+        <div class="manual-step" data-i18n-html="proj.man.ponto-de-partida.03"><strong>03 · Monte o roteiro</strong><p>Na aba <b>Roteiro</b>, escolha a viagem e o dia, e adicione paradas com lugar, horário, custo e um guia curto. Toque em <b>✦ Otimizar ordem</b> para reordenar as paradas pelo mapa. Ao visitar, toque em <b>Marcar visitado</b> e ganhe o carimbo verde.</p></div>
+        <div class="manual-step" data-i18n-html="proj.man.ponto-de-partida.04"><strong>04 · Busque voos</strong><p>Na aba <b>Voos</b>, busque por origem, destino e data: o app mostra tarifas de referência e o selo “abaixo da sua média” quando o preço está abaixo das suas buscas anteriores. Para reservar, toque em <b>Abrir busca</b> — a reserva é no site da companhia ou agência. Guarde o cartão de embarque com o código da reserva.</p></div>
+        <div class="manual-step" data-i18n-html="proj.man.ponto-de-partida.05"><strong>05 · Escolha o hotel</strong><p><b>Hotéis:</b> busque por cidade e noites. O preço mostrado já é o total com taxas, com o selo da política (Cancela grátis / Paga no hotel / Sem reembolso). Marque dois com “Comparar” para ver lado a lado. A aba “Ficar diferente” mostra casas, chalés e hostels.</p></div>
+        <div class="manual-step" data-i18n-html="proj.man.ponto-de-partida.06"><strong>06 · Consulte o aeroporto</strong><p><b>Aeroporto:</b> digite o código IATA e veja a ficha do aeroporto, o mapa da rota e os voos ao vivo (OpenSky, posição da aeronave). Portão e atraso oficial não aparecem aqui — confirme no painel da companhia.</p></div>
+        <div class="manual-step" data-i18n-html="proj.man.ponto-de-partida.07"><strong>07 · Câmbio e orçamento</strong><p><b>Câmbio e orçamento:</b> em Câmbio, converta com as taxas em cache (atualize com internet). Em Orçamento, registre cada gasto com quem pagou; o app mostra o total, o que falta do orçamento e o gráfico por categoria.</p></div>
+        <div class="manual-step" data-i18n-html="proj.man.ponto-de-partida.08"><strong>08 · Divida os gastos</strong><p><b>Divisão de gastos:</b> na aba Orçamento, a seção “quem deve a quem” acerta as contas entre os viajantes: quem pagou mais recebe de quem pagou menos.</p></div>
+        <div class="manual-step" data-i18n-html="proj.man.ponto-de-partida.09"><strong>09 · Salas VIP e tradução</strong><p><b>Salas VIP e tradução:</b> em Salas VIP, veja lounges por aeroporto e como entrar. Em Traduzir, escolha a categoria e toque na frase para copiar a tradução em inglês ou espanhol.</p></div>
+        <div class="manual-step" data-i18n-html="proj.man.ponto-de-partida.10"><strong>10 · Backup e configurações</strong><p><b>Backup e configurações:</b> em Viagens, exporte tudo em JSON e guarde na pasta Downloads. Em Configurações, troque o tema (claro — papel / escuro — noite de voo) e o idioma (pt-BR, English, Español) — o manual acompanha o idioma escolhido.</p></div>
+      </div>
+    </section>
+    <section class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// MÓDULOS, DIFERENCIAIS E LIMITES</span>
+      <h2 style="margin-top:6px;">Módulos, diferenciais e limites</h2>
+      <div class="manual-grid">
+        <div class="manual-step"><strong>DIFERENCIAL 01</strong><p>O plano inteiro offline: viagem, roteiro, cartão de embarque, orçamento e milhas num só arquivo, sem depender de internet no destino</p></div>
+        <div class="manual-step"><strong>DIFERENCIAL 02</strong><p>Preço honesto: o hotel mostra o total com taxas e o selo da política; o voo mostra o selo “abaixo da sua média” com base nas suas próprias buscas</p></div>
+        <div class="manual-step"><strong>DIFERENCIAL 03</strong><p>Divisão de gastos “quem deve a quem” e carteira de milhas com alerta de vencimento — raros em planejadores de viagem gratuitos</p></div>
+        <div class="manual-step"><strong>DIFERENCIAL 04</strong><p>Identidade própria “Mapa de Papel” com nome verificado: sem conflito com marcas existentes no nicho de viagem</p></div>
+      </div>
+      <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:16px;">Limites honestos: o app não vende passagem nem reserva hotel — a reserva é por link para o site da companhia ou agência, e os preços exibidos são valores de referência, não cotações em tempo real. Portão de embarque e atraso oficial não aparecem no app: sem API paga não há dado oficial, confirme sempre no painel da companhia. As salas VIP são um guia informativo de acesso, não uma reserva garantida. A tradução é de frases prontas offline — não há tradução por IA offline nesta versão. O app não guarda dinheiro de viajante nem vende pacote “promocional” com emissão futura. O APK está em homologação interna e não tem download público; o manual de uso está nesta página.</p>
+    </section>
+    <section class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// PARA AGÊNCIAS E VIAJANTES FREQUENTES</span>
+      <h2 style="margin-top:6px;">Ponto de Partida como serviço</h2>
+      <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;">Além do uso pessoal, o Ponto de Partida pode ser implantado em agências de viagem e consultorias de roteiro de Piracicaba e região como ferramenta de planejamento: roteiros prontos por destino, orçamento com divisão de gastos entre os viajantes, carteira de milhas do cliente e material de embarque (cartão, aeroporto e frases úteis) sempre offline. A DPCorp oferece implantação, roteiros sob medida e suporte no uso do app — fale conosco para conversar sobre a necessidade da sua agência. Valores e prazos são definidos em proposta, caso a caso.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
+        <a href="/contato" class="btn btn-cyan">Falar com a DPCorp</a>
+        <a href="/solucoes" class="btn btn-outline">Ver soluções B2B</a>
+      </div>
+    </section>
+    <section class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// FICHA TÉCNICA</span>
+      <h2 style="margin-top:6px;">Ficha técnica</h2>
+      <table style="width:100%;border-collapse:collapse;font-size:0.9rem;color:#cbd5e1;">
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Versão</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">v1.0.0</span></td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Pacote</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">br.com.dpcorp.pontodepartida</span></td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Categoria</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);">Android · Viagem · Planejamento &amp; Roteiro</td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Status</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);">Em produção · <a href="/status" style="color:#00f2fe;">matriz de status</a></td></tr>
+<tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">APK oficial</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">DPPontoDePartida-v1.0.0-SemAuth.apk</span> · 2.27 MB · Android 24+ (alvo 34)</td></tr>
+        <tr><td style="padding:10px 14px;color:#94a3b8;">Download</td><td style="padding:10px 14px;">Em homologação interna — sem link público. O manual de uso está nesta página.</td></tr>
+      </table>
+    </section>
+    <section class="proj-card" style="margin-top:20px;">
+      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// OUTROS PROJETOS DESTA FRENTE</span>
+      <h2 style="margin-top:6px;">Outros projetos desta frente</h2>
+      <div class="manual-grid">
+        <div class="manual-step"><strong><a href="/projetos/dp-rafael" style="color:#00f2fe;text-decoration:none;">Rafael →</a></strong><p>Assistente pessoal que vai ganhar as funções de viagem do Ponto de Partida: dólar do dia, status do voo e roteiro por voz.</p></div>
+        <div class="manual-step"><strong><a href="/projetos/pode-gastar" style="color:#00f2fe;text-decoration:none;">Pode Gastar →</a></strong><p>Controle financeiro pessoal offline — o orçamento da viagem começa no envelope semanal.</p></div>
+        <div class="manual-step"><strong><a href="/projetos/dpcorp-command-center" style="color:#00f2fe;text-decoration:none;">DPCorp Command Center →</a></strong><p>Hub de comando do ecossistema: lançar e instalar apps, saúde do aparelho e perfis locais.</p></div>
+        <div class="manual-step"><strong><a href="/projetos/dp-files" style="color:#00f2fe;text-decoration:none;">Arquivo Fácil →</a></strong><p>Gerenciador de arquivos corporativo para Android com cofre local e navegação instantânea.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/logo-mark.webp" alt="Emblema DPCorp" decoding="async" />
+        <div><strong style="color:var(--text-primary);">DPCorp</strong> · Grupo DP. Todos os direitos reservados.</div>
+      </div>
+      <div class="footer-links">
+        <a href="/">Início</a>
+        <a href="/sobre">Sobre</a>
+        <a href="/#ecossistema">Projetos</a>
+        <a href="/engenharia">Engenharia</a>
+        <a href="/status">Status</a>
+        <a href="/contato">Contato</a>
+        <a href="/privacidade">Privacidade</a>
+        <a href="/termos">Termos</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/nav.js?v=10" defer></script>
+  <script src="/assets/js/i18n.js?v=11" defer></script>
+  <script src="/assets/js/portal-ux.js?v=2" defer></script>
+  <script src="/assets/js/portal-dynamic-loader.js?v=2" defer></script>
+  <script src="/js/dpcorp-local-auth.js"></script>
+</body>
+</html>
