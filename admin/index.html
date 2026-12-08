@@ -51,7 +51,7 @@
     </div>
 
     <div class="grid-3">
-      <div class="card"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">FROTA MONITORADA</div><div class="mono" style="font-size:1.7rem;font-weight:800;color:#00F2FE;margin-top:4px;">31 ativos</div></div>
+      <div class="card"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">FROTA MONITORADA</div><div class="mono" style="font-size:1.7rem;font-weight:800;color:#00F2FE;margin-top:4px;">32 ativos</div></div>
       <div class="card"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">DADOS LOCAIS (6 CONSOLES + CONTATO)</div><div id="localSummary" class="mono" style="font-size:0.92rem;font-weight:700;color:#00E676;margin-top:8px;line-height:1.45;">Carregando…</div></div>
       <div class="card"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">TRILHA AUDIT_LOGS</div><div id="auditCount" class="mono" style="font-size:1.7rem;font-weight:800;color:#00E676;margin-top:4px;">LOCAL</div></div>
     </div>
@@ -100,9 +100,142 @@
       </div>
       <p style="font-size:0.78rem;color:#8A99AD;">Quando ativado, protege <code>/admin/</code>, <code>/hub/</code> e todos os 6 consoles em <code>/modulos/</code> neste navegador (salvo apenas como hash SHA-256 local, sem servidor externo). Deixe desativado para acesso direto.</p>
     </section>
+    <section class="card" id="backendSection">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <div>
+          <h3 style="font-size:1rem;">☁️ Backend DPCorp — Nuvem (Apps Script + Planilhas)</h3>
+          <p id="backendStatus" class="mono" style="font-size:0.78rem;color:#8A99AD;margin-top:4px;">Verificando conexão…</p>
+        </div>
+        <button id="btnBackendLogout" type="button" class="btn-outline hidden">Sair do backend</button>
+      </div>
+
+      <div id="backendNaoConfigurado" class="hidden">
+        <p style="font-size:0.85rem;color:#F59E0B;">○ BACKEND NÃO CONFIGURADO — Falta publicar o web app Apps Script e colar a URL em <code class="mono">/js/dpcorp-backend.js</code>.</p>
+        <p style="font-size:0.8rem;color:#8A99AD;margin-top:6px;">Projeto Apps Script: <code class="mono">DPCorp_Backend</code> (Drive: PROJETOS E TRABALHO / 01_Automacao_e_Lotes_Prontos). Planilha: <code class="mono">DPCorp_Backend_Controle</code>. Código pronto em <code class="mono">DPCorp_Backend_Code.gs</code> na mesma pasta. Deploy: Executar como <b>eu</b>, Acesso: <b>qualquer pessoa</b>. O login de visitante continua local e opcional — o backend serve só à área do dono.</p>
+      </div>
+
+      <div id="backendSetup" class="hidden">
+        <p style="font-size:0.85rem;margin-bottom:10px;">Nenhuma conta do dono existe ainda. Crie a primeira conta (a senha fica só como hash no servidor; não pode ser recuperada — guarde-a):</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input id="inpBackendUser" type="text" placeholder="usuário (ex.: danilo)" class="input mono" style="width:200px;" autocomplete="username" />
+          <input id="inpBackendPass" type="password" placeholder="senha (mín. 8 caracteres)" class="input mono" style="width:230px;" autocomplete="new-password" />
+          <button id="btnBackendSetup" type="button" class="btn-cyan">Criar conta do dono</button>
+        </div>
+      </div>
+
+      <div id="backendLogin" class="hidden">
+        <p style="font-size:0.85rem;margin-bottom:10px;">Login do dono no backend (sessão de 12 h, guardada só nesta aba do navegador):</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input id="inpBackendLoginUser" type="text" placeholder="usuário" class="input mono" style="width:200px;" autocomplete="username" />
+          <input id="inpBackendLoginPass" type="password" placeholder="senha" class="input mono" style="width:230px;" autocomplete="current-password" />
+          <button id="btnBackendLogin" type="button" class="btn-cyan">Entrar</button>
+        </div>
+      </div>
+
+      <div id="backendPainel" class="hidden">
+        <div class="grid-3" style="margin-bottom:14px;">
+          <div class="card" style="margin-bottom:0;"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">ATIVOS NO SERVIDOR</div><div id="beTotalAtivos" class="mono" style="font-size:1.5rem;font-weight:800;color:#00F2FE;margin-top:4px;">—</div></div>
+          <div class="card" style="margin-bottom:0;"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">APKs REAIS</div><div id="beTotalApks" class="mono" style="font-size:1.5rem;font-weight:800;color:#00F2FE;margin-top:4px;">—</div></div>
+          <div class="card" style="margin-bottom:0;"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">PENDENTES ABERTOS</div><div id="bePendentes" class="mono" style="font-size:1.5rem;font-weight:800;color:#F59E0B;margin-top:4px;">—</div></div>
+        </div>
+        <h4 style="font-size:0.9rem;margin-bottom:8px;">Pendentes (servidor)</h4>
+        <div style="overflow-x:auto;margin-bottom:14px;"><table><thead><tr><th>Slug</th><th>Status</th><th>Ação</th></tr></thead><tbody id="bePendentesTable"></tbody></table></div>
+        <h4 style="font-size:0.9rem;margin-bottom:8px;">Últimos eventos (servidor)</h4>
+        <div style="overflow-x:auto;"><table><thead><tr><th>Quando</th><th>Usuário</th><th>Ação</th><th>Detalhe</th></tr></thead><tbody id="beLogTable"></tbody></table></div>
+        <p style="font-size:0.78rem;color:#8A99AD;margin-top:10px;">Os dados vivem na Planilha <code class="mono">DPCorp_Backend_Controle</code> no Drive. Para alterar um ativo, edite a planilha ou use a API do backend. Backup: copie a planilha no Drive.</p>
+      </div>
+    </section>
   </main>
 
   <script src="/assets/js/local-pin-lock.js"></script>
+  <script src="/js/dpcorp-backend.js"></script>
+  <script>
+    /* ---------- Backend DPCorp (Apps Script + Planilhas) ---------- */
+    function beShow(id) { document.getElementById(id).classList.remove('hidden'); }
+    function beHide(id) { document.getElementById(id).classList.add('hidden'); }
+    function beStatus(txt, cor) {
+      var el = document.getElementById('backendStatus');
+      el.textContent = txt;
+      el.style.color = cor || '#8A99AD';
+    }
+
+    function beCarregarPainel() {
+      beHide('backendSetup'); beHide('backendLogin'); beShow('backendPainel'); beShow('btnBackendLogout');
+      window.DPCorpBackend.resumo().then(function (r) {
+        if (r && r.ok) {
+          document.getElementById('beTotalAtivos').textContent = r.total_projetos_mapeados;
+          document.getElementById('beTotalApks').textContent = r.total_apks_reais;
+          document.getElementById('bePendentes').textContent = r.pendentes_abertos;
+        }
+      }).catch(function () {});
+      window.DPCorpBackend.listarPendentes().then(function (r) {
+        var tb = document.getElementById('bePendentesTable');
+        if (!r || !r.ok || !r.itens.length) { tb.innerHTML = '<tr><td colspan="3" class="mono" style="color:#8A99AD;">Nenhum pendente.</td></tr>'; return; }
+        tb.innerHTML = r.itens.map(function (p) {
+          var btn = String(p.status) === 'pendente'
+            ? '<button type="button" class="btn-outline" data-resolver="' + p.slug + '">Resolver</button>' : '—';
+          return '<tr><td class="mono">' + p.slug + '</td><td class="mono">' + p.status + '</td><td>' + btn + '</td></tr>';
+        }).join('');
+        tb.querySelectorAll('[data-resolver]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            window.DPCorpBackend.resolverPendente(b.getAttribute('data-resolver')).then(beCarregarPainel);
+          });
+        });
+      }).catch(function () {});
+      window.DPCorpBackend.listarLog().then(function (r) {
+        var tb = document.getElementById('beLogTable');
+        if (!r || !r.ok || !r.itens.length) { tb.innerHTML = '<tr><td colspan="4" class="mono" style="color:#8A99AD;">Sem eventos.</td></tr>'; return; }
+        tb.innerHTML = r.itens.map(function (x) {
+          return '<tr><td class="mono">' + x.quando + '</td><td class="mono">' + x.usuario + '</td><td class="mono" style="color:#00F2FE;">' + x.acao + '</td><td>' + (x.detalhe || '') + '</td></tr>';
+        }).join('');
+      }).catch(function () {});
+    }
+
+    function beInit() {
+      var be = window.DPCorpBackend;
+      if (!be || !be.configurado()) {
+        beStatus('○ BACKEND NÃO CONFIGURADO — falta a URL do web app em /js/dpcorp-backend.js.', '#F59E0B');
+        beShow('backendNaoConfigurado');
+        return;
+      }
+      be.ping().then(function (r) {
+        if (!r || !r.ok) { beStatus('● BACKEND SEM RESPOSTA — verifique a URL e o deploy.', '#FF2A5F'); return; }
+        beStatus('● BACKEND ONLINE — ' + (be.logado() ? ('logado como ' + be.usuario()) : 'aguardando login do dono.'), '#00E676');
+        if (be.logado()) { beCarregarPainel(); return; }
+        return be.temDono();
+      }).then(function (r) {
+        if (!r) return;
+        if (r.ok && r.tem_dono === false) beShow('backendSetup');
+        else if (r.ok) beShow('backendLogin');
+      }).catch(function () {
+        beStatus('● BACKEND SEM RESPOSTA — verifique a URL e o deploy.', '#FF2A5F');
+      });
+    }
+
+    document.getElementById('btnBackendSetup').addEventListener('click', function () {
+      var u = document.getElementById('inpBackendUser').value.trim();
+      var p = document.getElementById('inpBackendPass').value;
+      window.DPCorpBackend.setup(u, p).then(function (r) {
+        if (r && r.ok) { alert('Conta do dono criada. Agora faça login.'); beInit(); }
+        else alert((r && r.erro) || 'Não foi possível criar a conta.');
+      }).catch(function () { alert('Backend sem resposta.'); });
+    });
+
+    document.getElementById('btnBackendLogin').addEventListener('click', function () {
+      var u = document.getElementById('inpBackendLoginUser').value.trim();
+      var p = document.getElementById('inpBackendLoginPass').value;
+      window.DPCorpBackend.login(u, p).then(function (r) {
+        if (r && r.ok) { beStatus('● BACKEND ONLINE — logado como ' + r.usuario + '.', '#00E676'); beCarregarPainel(); }
+        else alert((r && r.erro) || 'Login falhou.');
+      }).catch(function () { alert('Backend sem resposta.'); });
+    });
+
+    document.getElementById('btnBackendLogout').addEventListener('click', function () {
+      window.DPCorpBackend.logout().then(function () { location.reload(); });
+    });
+
+    beInit();
+  </script>
   <script>
     const STORAGE_KEY = 'dpcorp_local_audit_logs';
     const ALL_KEYS = [
