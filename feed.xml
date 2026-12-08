@@ -5,7 +5,7 @@
     <link>https://danilobeer.github.io/</link>
     <description>Lançamentos, engenharia de software Zero-Trust, IA, ciência aberta (RBCTC) e inovação do Grupo DP.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Mon, 07 Dec 2026 18:13:44 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 19:49:00 +0000</lastBuildDate>
     <item>
       <title>DP2048 v1.0.0 — O clássico 2048 offline: some as peças, chegue ao 2048 e continue além — desfazer, recorde salvo e partida retomada.</title>
       <link>https://danilobeer.github.io/projetos/dp2048</link>
@@ -336,6 +336,7 @@
     <title>DPFinanças (v1.0.0)</title>
     <link>https://danilobeer.github.io/projetos/dp-financas</link>
     <guid>https://danilobeer.github.io/projetos/dp-financas</guid>
+    <pubDate>Mon, 07 Dec 2026 19:20:00 +0000</pubDate>
     <description>Controle financeiro pessoal offline: Safe-to-Spend semanal, patrimônio líquido, planejador de dívidas avalanche/bola de neve, contas fixas, metas e valores emprestados — em reais, sem conta e sem Firebase.</description>
   </item>
   <item>
@@ -372,6 +373,7 @@
     <title>DPComércio (v1.0.0)</title>
     <link>https://danilobeer.github.io/projetos/dp-comercio</link>
     <guid>https://danilobeer.github.io/projetos/dp-comercio</guid>
+    <pubDate>Mon, 07 Dec 2026 19:49:00 +0000</pubDate>
     <description>Gestão comercial e PDV offline para lojas: venda no balcão, estoque, fiado, orçamentos, contas e relatórios.</description>
   </item>
 </channel>
