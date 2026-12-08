@@ -344,6 +344,14 @@
       "route": "/projetos/ponto-de-partida",
       "title": "Ponto de Partida",
       "version": "v1.0.0"
+    },
+    {
+      "changes": "Auditoria completa e correção: verificação de atualização corrigida (não diz mais “mais recente” com versão antiga instalada); busca sem limite (DuckDuckGo Lite + DuckDuckGo + Wikipédia pt/en/es, resposta direta, fontes numeradas, “Ver mais resultados”, fila e cache offline); hub com 47 apps públicos + 6 apps externos (WhatsApp, Maps, YouTube, telefone, e-mail, navegador); alarmes e timer (ponte nativa no aparelho); rotinas próprias; perfil local com nome na saudação; voz nativa (TTS/STT do aparelho); busca dentro das notas; “o que eu tenho hoje”; tradução ida-e-volta corrigida (EN→PT não trava mais em inglês).",
+      "date": "2026-12-08",
+      "kind": "atualizacao",
+      "route": "/projetos/rafael",
+      "title": "Rafael",
+      "version": "v1.0.5"
     }
   ]
 }

@@ -2,6 +2,16 @@
   "_comment": "Fonte de dados da aba Novidades (/novidades). Ordem: do lançamento MAIS RECENTE para o mais antigo. Para anunciar um lançamento novo, adicione um objeto no TOPO desta lista (e, se quiser, um <item> no feed.xml). Campos: title, type (app|jogo|projeto|portal), version, date (AAAA-MM-DD), cover (capa em /assets — exibida quando o arquivo já estiver no GitHub; sem o arquivo, o cartão mostra o monograma), route, summary, badge.",
   "items": [
     {
+      "badge": "ATUALIZAÇÃO",
+      "cover": "/assets/logos/rafael.webp",
+      "date": "2026-12-08",
+      "route": "/projetos/rafael",
+      "summary": "Auditoria completa: atualização corrigida, busca sem limite com resposta direta, hub com 47 apps + apps externos, alarmes e timer, rotinas próprias, perfil local e voz nativa do aparelho.",
+      "title": "Rafael",
+      "type": "app",
+      "version": "v1.0.5"
+    },
+    {
       "badge": "NOVO",
       "cover": "/assets/ponto-de-partida.webp",
       "date": "2026-12-08",

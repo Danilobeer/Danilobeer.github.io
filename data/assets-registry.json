@@ -578,12 +578,12 @@
       "visibility": "public"
     },
     {
-      "apk_file": "DPRafael-v1.0.4-SemAuth.apk",
+      "apk_file": "DPRafael-v1.0.5-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_note": "APK Rafael v1.0.4 (estética verde jardim 3D da foto de referência, manual e interface em pt-BR/en/es, skills em formato SKILL.md com exportação, busca com citações numeradas, briefing da manhã e opção Companion de PC; sem voz gravada; sem LLM real; busca web DuckDuckGo sem chave).",
-      "apk_size_mb": 2.65,
+      "apk_note": "APK Rafael v1.0.5 (auditoria completa: correção da verificação de atualização, busca sem limite em DuckDuckGo Lite + DuckDuckGo + Wikipédia pt/en/es com resposta direta e cache offline, hub com 47 apps + 6 apps externos, alarmes e timer com ponte nativa, rotinas próprias, perfil local, voz nativa TTS/STT, i18n ida-e-volta corrigido; sem LLM real; sem voz gravada).",
+      "apk_size_mb": 2.67,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.4",
+      "apk_version": "v1.0.5",
       "brand": "DPCorp",
       "cat_key": "ia",
       "category": "IA · Assistente Pessoal",
@@ -595,7 +595,7 @@
       "route": "/projetos/rafael",
       "slug": "rafael",
       "summary": "Assistente pessoal do ecossistema DPCorp: estética verde jardim 3D, caricatura com anel de folhas, manual e interface em português, inglês e espanhol, skills em SKILL.md, busca com citações e briefing da manhã; conversa por voz e texto, busca web real (DuckDuckGo), notas, listas, lembretes, rascunhos e resumos salvos no aparelho, hub de apps — tudo offline, sem conta e sem Firebase.",
-      "version": "v1.0.4",
+      "version": "v1.0.5",
       "visibility": "public"
     },
     {
