@@ -288,6 +288,14 @@
    "route": "/#ecossistema",
    "title": "Identidades independentes — 7 apps com nome próprio",
    "version": "novas versões"
+  },
+  {
+   "changes": "Rafael v1.0.3: nova identidade visual com o rosto do assistente em caricatura (óculos azul-marinho, headset e crachá), avatar animado (respira, pisca, ouve e acena), splash de abertura e barra de carregamento em caule verde que termina num broto denso verde com pontas douradas que floresce aos 100%, e Jardim onde cada tarefa concluída planta um brotinho; nova paleta azul-marinho/âmbar/papel quente com verde vivo; mesmas funções, mesmo pacote br.com.dpcorp.jarvis, dados salvos preservados.",
+   "date": "2026-12-08",
+   "kind": "atualizacao",
+   "route": "/projetos/rafael",
+   "title": "Rafael v1.0.3 — nova identidade com rosto animado",
+   "version": "v1.0.3"
   }
  ]
 }

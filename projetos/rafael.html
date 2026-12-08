@@ -84,6 +84,13 @@
     .breadcrumb a { color: var(--text-secondary); text-decoration: none; }
     .breadcrumb a:hover { color: var(--cyan); }
 
+    .hero-avatar{animation:heroBob 6s ease-in-out infinite,heroRing 3.2s ease-out infinite}
+    @keyframes heroBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+    @keyframes heroRing{0%{box-shadow:0 12px 26px rgba(0,0,0,.5),0 0 0 0 rgba(34,197,94,.45)}100%{box-shadow:0 12px 26px rgba(0,0,0,.5),0 0 0 14px rgba(34,197,94,0)}}
+    .cover-badge{position:absolute;left:14px;bottom:14px;padding:8px 14px;border-radius:999px;font-size:.8rem;font-weight:700;color:#F7F1E3;background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);box-shadow:0 10px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);animation:badgeFloat 5s ease-in-out infinite}
+    @keyframes badgeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+    @media (prefers-reduced-motion:reduce){.cover-badge{animation:none}}
+    @media (prefers-reduced-motion:reduce){.hero-avatar{animation:none}}
     .proj-emblem-img {
       border-radius: 14px; object-fit: cover; border: 1px solid rgba(255,255,255,0.18);
       box-shadow: 0 10px 28px rgba(0,0,0,0.45); flex-shrink: 0; background: #060a14;
@@ -121,6 +128,7 @@
     .proj-hero h1 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.025em; }
     .proj-lead { color: var(--text-secondary); font-size: 1.03rem; margin: 14px 0 24px; }
     .proj-cover {
+      position: relative;
       width: 100%; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden;
       border: 1px solid color-mix(in srgb, #00f2fe 45%, rgba(255,255,255,0.1));
       box-shadow: 0 24px 60px rgba(0,0,0,0.55); background: #060a14;
@@ -353,7 +361,7 @@
     <section class="proj-hero">
       <div>
         <div class="proj-id-row">
-          <img src="/assets/logos/rafael.webp" alt="Logo oficial Rafael" class="proj-emblem-img" style="width:62px;height:62px;" />
+          <img src="/assets/logos/rafael.webp" alt="Rafael — caricatura do assistente pessoal" class="proj-emblem-img hero-avatar" style="width:62px;height:62px;border-radius:50%;object-fit:cover;object-position:50% 28%;border:2px solid #FFB020;" />
           <div>
             <div class="mono" style="font-size:0.75rem;color:#00f2fe;text-transform:uppercase;letter-spacing:0.08em;">IA · Assistente Pessoal</div>
             <h1>Rafael</h1>
@@ -361,10 +369,10 @@
           </div>
         </div>
         <div class="proj-pills">
-          <span class="pill" style="color:#00f2fe;border-color:rgba(0,242,254,0.38);">● Em Produção · v1.0.2</span>
+          <span class="pill" style="color:#00f2fe;border-color:rgba(0,242,254,0.38);">● Em Produção · v1.0.3</span>
           <span class="pill" style="color:#00f2fe;border-color:color-mix(in srgb, #00f2fe 45%, transparent);">Ecossistema DPCorp</span>
         </div>
-        <p class="proj-lead">Assistente pessoal do ecossistema DPCorp: conversa por voz e texto em português, pesquisa na web de verdade, cria notas, listas, lembretes, rascunhos e resumos salvos no aparelho, abre os outros apps DPCorp e aceita skills novas em JSON — sem conta, sem servidor e sem Firebase. <strong>Renomeado em 07/12/2026: antes se chamava DP Anselmo.</strong></p>
+        <p class="proj-lead">Assistente pessoal do ecossistema DPCorp: conversa por voz e texto em português, pesquisa na web de verdade, cria notas, listas, lembretes, rascunhos e resumos salvos no aparelho, abre os outros apps DPCorp e aceita skills novas em JSON — sem conta, sem servidor e sem Firebase. Na <strong>v1.0.3 (08/12/2026)</strong>, o Rafael ganhou rosto: caricatura com óculos azul-marinho, headset e crachá, avatar animado e barra de carregamento em forma de caule que floresce. <strong>Renomeado em 07/12/2026: antes se chamava DP Anselmo.</strong></p>
         <div style="display:flex;flex-wrap:wrap;gap:12px;">
           <a href="/#ecossistema" class="btn btn-outline" data-i18n="proj.back">← Todos os <span class="dp-public-count">30</span> Projetos</a>
           <a href="/engenharia" class="btn btn-outline" data-i18n="proj.eng">Padrão de Engenharia</a>
@@ -373,6 +381,7 @@
 
       <div class="proj-cover">
         <img src="/assets/rafael.webp" alt="Capa oficial do projeto Rafael" />
+        <div class="cover-badge">✦ v1.0.3 · rosto animado em 3D</div>
       </div>
     </section>
 
@@ -409,8 +418,8 @@
       <span class="tag" data-i18n="proj.sec.gal.tag">// Vitrine Real</span>
       <h2 data-i18n="proj.sec.gal.h2">Galeria &amp; Vitrine Real</h2>
       <div class="gallery-grid">
-        <figure class="gal-item"><img src="/assets/galeria/rafael/01.webp" alt="Rafael — tela inicial" loading="lazy" /></figure>
-        <figure class="gal-item"><img src="/assets/galeria/rafael/02.webp" alt="Rafael — segunda tela" loading="lazy" /></figure>
+        <figure class="gal-item"><img src="/assets/galeria/rafael/01.webp" alt="Rafael v1.0.3 — tela inicial com avatar animado" loading="lazy" /></figure>
+        <figure class="gal-item"><img src="/assets/galeria/rafael/02.webp" alt="Rafael v1.0.3 — segunda tela (manual)" loading="lazy" /></figure>
       </div>
     </section>
 
@@ -418,7 +427,7 @@
     <section class="sec" id="manual">
       <span class="tag" data-i18n="proj.sec.man.tag">// Documentação</span>
       <h2 data-i18n="proj.sec.man.h2">Manual de Uso &amp; Guia Operacional</h2>
-            <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">Manual completo do Rafael em 10 passos: conversa por voz e texto, busca web real, notas, listas, lembretes, resumos, abertura de apps e skills — tudo no aparelho, sem conta e sem Firebase.</p>
+            <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">Manual completo do Rafael em 10 passos: conversa por voz e texto, busca web real, notas, listas, lembretes, resumos, abertura de apps e skills — tudo no aparelho, sem conta e sem Firebase. Na v1.0.3, o app ganhou rosto animado e a nova barra de carregamento (caule verde que floresce).</p>
       <div class="manual-steps">
         <div class="manual-step">
           <div class="manual-step-head">
@@ -578,8 +587,8 @@
       <h2 data-i18n="proj.sec.spec.h2">Identidade visual, ficha técnica &amp; privacidade</h2>
       <div class="card">
         <h3>Identidade Visual &amp; Posicionamento</h3>
-        <p>Orbe de anéis concêntricos em ciano DPCorp com arco âmbar sobre fundo técnico escuro — identidade própria do Rafael, sem copiar arte do universo Marvel/Disney. O núcleo pulsante indica escuta e processamento.</p>
-        <div class="swatches"><div class="swatch"><span class="swatch-dot" style="background:#03060D;"></span><div><strong class="mono">#03060D</strong><small>Noite DPCorp</small></div></div><div class="swatch"><span class="swatch-dot" style="background:#00F2FE;"></span><div><strong class="mono">#00F2FE</strong><small>Ciano Rafael</small></div></div><div class="swatch"><span class="swatch-dot" style="background:#FFB020;"></span><div><strong class="mono">#FFB020</strong><small>Âmbar Núcleo</small></div></div></div></div><div class="swatch"><span class="swatch-dot" style="background:#22C55E;"></span><div><strong class="mono">#22C55E</strong><small>Verde Rede</small></div></div><div class="swatch"><span class="swatch-dot" style="background:#06B6D4;"></span><div><strong class="mono">#06B6D4</strong><small>Ciano Telemetria</small></div></div></div>
+        <p>Rosto em caricatura — óculos retangulares azul-marinho, headset de atendente com microfone, crachá “RAFAEL — AGENTE PESSOAL”, moletom preto sobre camiseta azul-marinho — inspirado no Danilo. O avatar respira, pisca, inclina-se ao ouvir e acena ao confirmar (animação CSS/JS sobre a imagem estática; não é um rosto falando de verdade). O carregamento é um caule verde que cresce e termina num broto denso verde com pontas douradas, que floresce e abre aos 100% — motivo discreto que também aparece nos detalhes verdes do app. Cada tarefa concluída planta um brotinho no Jardim do app. Identidade própria do Rafael, sem copiar arte do universo Marvel/Disney; o vínculo com o grupo DPCorp fica discreto. O acabamento é moderno e tridimensional: volume, luz e sombra, vidro fosco nos cards flutuantes e botões com relevo suave.</p>
+        <div class="swatches"><div class="swatch"><span class="swatch-dot" style="background:#101828;"></span><div><strong class="mono">#101828</strong><small>Noite Azul-Marinho</small></div></div><div class="swatch"><span class="swatch-dot" style="background:#FFB020;"></span><div><strong class="mono">#FFB020</strong><small>Âmbar Rafael</small></div></div><div class="swatch"><span class="swatch-dot" style="background:#3A8DDE;"></span><div><strong class="mono">#3A8DDE</strong><small>Azul Headset</small></div></div><div class="swatch"><span class="swatch-dot" style="background:#22C55E;"></span><div><strong class="mono">#22C55E</strong><small>Verde Broto</small></div></div><div class="swatch"><span class="swatch-dot" style="background:#16A34A;"></span><div><strong class="mono">#16A34A</strong><small>Verde Caule</small></div></div><div class="swatch"><span class="swatch-dot" style="background:#FAF3E3;"></span><div><strong class="mono">#FAF3E3</strong><small>Papel Quente</small></div></div></div>
       </div>
       <div class="spec-grid">
         <div class="card">
@@ -588,7 +597,7 @@
             <div class="spec-row"><span>Status</span><strong style="color:#34d399;">● Em Produção</strong></div>
             <div class="spec-row"><span>Plataforma</span><strong>Android (WebView + ponte nativa Kotlin)</strong></div>
             <div class="spec-row"><span>Pacote</span><strong class="mono">br.com.dpcorp.jarvis</strong></div>
-            <div class="spec-row"><span>Versão</span><strong>v1.0.2 (código 3)</strong></div>
+            <div class="spec-row"><span>Versão</span><strong>v1.0.3 (código 4)</strong></div>
             <div class="spec-row"><span>Regime / Licença</span><strong>Proprietário Fechado</strong></div>
             <div class="spec-row"><span>Grupo Controlador</span><strong>DPCorp · Grupo DP</strong></div>
           </div>

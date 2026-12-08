@@ -569,12 +569,12 @@
    "visibility": "public"
   },
   {
-   "apk_file": "DPRafael-v1.0.2-SemAuth.apk",
+   "apk_file": "DPRafael-v1.0.3-SemAuth.apk",
    "apk_min_sdk": 24,
-   "apk_note": "APK Rafael v1.0.2 (antes DP Rafael; build funcional WebView + ponte nativa; sem LLM real; busca web DuckDuckGo sem chave).",
-   "apk_size_mb": 2.21,
+   "apk_note": "APK Rafael v1.0.3 (nova identidade visual com rosto em caricatura, avatar animado e barra de carregamento; build funcional WebView + ponte nativa; sem LLM real; busca web DuckDuckGo sem chave).",
+   "apk_size_mb": 2.69,
    "apk_target_sdk": 34,
-   "apk_version": "v1.0.2",
+   "apk_version": "v1.0.3",
    "brand": "DPCorp",
    "cat_key": "ia",
    "category": "IA · Assistente Pessoal",
@@ -585,8 +585,8 @@
    "package": "br.com.dpcorp.jarvis",
    "route": "/projetos/rafael",
    "slug": "rafael",
-   "summary": "Assistente pessoal do ecossistema DPCorp: conversa por voz e texto, busca web real (DuckDuckGo), notas, listas, lembretes, rascunhos e resumos salvos no aparelho, skills em JSON e hub de apps — tudo offline, sem conta e sem Firebase.",
-   "version": "v1.0.2",
+   "summary": "Assistente pessoal do ecossistema DPCorp: agora com rosto em caricatura, avatar animado e barra de carregamento que floresce; conversa por voz e texto, busca web real (DuckDuckGo), notas, listas, lembretes, rascunhos e resumos salvos no aparelho, skills em JSON e hub de apps — tudo offline, sem conta e sem Firebase.",
+   "version": "v1.0.3",
    "visibility": "public"
   },
   {
