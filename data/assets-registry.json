@@ -16,12 +16,12 @@
    "visibility": "public"
   },
   {
-   "apk_file": "AEGIS_CORE-v1.0.3-SemAuth.apk",
+   "apk_file": "AEGIS_CORE-v1.0.4-SemAuth.apk",
    "apk_min_sdk": 24,
-   "apk_note": "APKs DP Escudo e DP Silêncio v1.0.3 (funcionais); versao de produto no registro mantida.",
-   "apk_size_mb": 2.31,
+   "apk_note": "APKs DP Escudo e DP Silêncio v1.0.4 (funcionais); versao de produto no registro mantida.",
+   "apk_size_mb": 2.21,
    "apk_target_sdk": 34,
-   "apk_version": "v1.0.3",
+   "apk_version": "v1.0.4",
    "brand": "DPCorp",
    "cat_key": "seguranca",
    "category": "Segurança · Privacidade Mobile",
@@ -33,15 +33,15 @@
    "route": "/projetos/aegis-core",
    "slug": "aegis-core",
    "summary": "Auditoria local de higiene do aparelho (DP Escudo) e gestor local de listas de bloqueio (DP Silêncio) — tudo offline, sem conta.",
-   "version": "DP Escudo v1.0.3 · DP Silêncio v1.0.3",
+   "version": "DP Escudo v1.0.4 · DP Silêncio v1.0.4",
    "visibility": "public"
   },
   {
-   "apk_file": "DPNetControl-v2.1.4-SemAuth.apk",
+   "apk_file": "DPNetControl-v2.1.5-SemAuth.apk",
    "apk_min_sdk": 24,
-   "apk_size_mb": 2.3,
+   "apk_size_mb": 2.21,
    "apk_target_sdk": 34,
-   "apk_version": "v2.1.4",
+   "apk_version": "v2.1.5",
    "brand": "DPCorp",
    "cat_key": "seguranca",
    "category": "Segurança & Rede",
@@ -53,7 +53,7 @@
    "route": "/projetos/dpnetcontrol",
    "slug": "dpnetcontrol",
    "summary": "Ferramentas de rede: ping real, teste rápido, varredura da LAN e calculadora de sub-rede — tudo local, sem conta.",
-   "version": "v2.1.4 (build 25)",
+   "version": "v2.1.5",
    "visibility": "public"
   },
   {
@@ -92,12 +92,11 @@
    "visibility": "public"
   },
   {
-   "apk_file": "DPRadar-v1.3.3-SemAuth.apk",
+   "apk_file": "DPRadar-v1.3.4-SemAuth.apk",
    "apk_min_sdk": 24,
-   "apk_note": "APK v1.3.0; versao de produto no registro mantida.",
-   "apk_size_mb": 2.29,
+   "apk_size_mb": 2.24,
    "apk_target_sdk": 34,
-   "apk_version": "v1.3.3",
+   "apk_version": "v1.3.4",
    "brand": "DPCorp",
    "cat_key": "android",
    "category": "Android · Scanner POS",
@@ -109,7 +108,7 @@
    "route": "/projetos/dpradar",
    "slug": "dpradar",
    "summary": "Monitor de rede e dispositivo: latência real com gráfico temporal, jitter, perda, alvos e alertas — tudo local.",
-   "version": "v1.3.3",
+   "version": "v1.3.4",
    "visibility": "public"
   },
   {
@@ -124,7 +123,7 @@
    "route": "/projetos/auracast-tv",
    "slug": "auracast-tv",
    "summary": "Biblioteca e fila de mídia local com player próprio, Modo TV, favoritos e retomada — sem cast real.",
-   "version": "v1.3.3",
+   "version": "v1.3.4",
    "visibility": "public"
   },
   {
@@ -139,7 +138,7 @@
    "route": "/projetos/dpmultitela",
    "slug": "dpmultitela",
    "summary": "Planejador de setups multi-tela: modelos prontos, duplicação, modo apresentação e ordem por arrastar — sem cast real.",
-   "version": "v2.3.3 (build 26)",
+   "version": "v2.3.4",
    "visibility": "public"
   },
   {
@@ -173,12 +172,11 @@
    "visibility": "public"
   },
   {
-   "apk_file": "DPStudioIA-v1.0.3-SemAuth.apk",
+   "apk_file": "DPStudioIA-v1.0.4-SemAuth.apk",
    "apk_min_sdk": 24,
-   "apk_note": "APK v1.0.0 (shell WebView reconstruido); versao de produto no registro mantida.",
-   "apk_size_mb": 2.36,
+   "apk_size_mb": 2.21,
    "apk_target_sdk": 34,
-   "apk_version": "v1.0.3",
+   "apk_version": "v1.0.4",
    "brand": "DPCorp",
    "cat_key": "ia",
    "category": "IA Generativa · Criação",
@@ -190,16 +188,15 @@
    "route": "/projetos/dpstudioia",
    "slug": "dpstudioia",
    "summary": "Estúdio de conteúdo: ideias com nota e data, roteiros versionados com palavras-chave e presets — sem IA real.",
-   "version": "v1.0.3",
+   "version": "v1.0.4",
    "visibility": "public"
   },
   {
-   "apk_file": "TokLiveAssistantApp-v1.0.3-SemAuth.apk",
+   "apk_file": "TokLiveAssistantApp-v1.0.4-SemAuth.apk",
    "apk_min_sdk": 24,
-   "apk_note": "APK v1.0.0; versao de produto no registro mantida.",
    "apk_size_mb": 2.39,
    "apk_target_sdk": 34,
-   "apk_version": "v1.0.3",
+   "apk_version": "v1.0.4",
    "brand": "DPCorp",
    "cat_key": "ia",
    "category": "IA & Live Streaming",
@@ -211,7 +208,7 @@
    "route": "/projetos/toklive",
    "slug": "toklive",
    "summary": "Assistente de live: teleprompter com rolagem por voz, cronômetro, cues e checklist pré-live — sem transmissão.",
-   "version": "v1.0.3",
+   "version": "v1.0.4",
    "visibility": "public"
   },
   {
@@ -259,12 +256,12 @@
   {
    "apk_file": "RBCTC_Journal-v1.0.4-SemAuth.apk",
    "apk_files": [
-    "RBCTC_Journal-v1.0.1-SemAuth.apk",
-    "RBCTC_Portal-v1.0.1-SemAuth.apk"
+    "RBCTC_Journal-v1.0.4-SemAuth.apk",
+    "RBCTC_Portal-v1.0.4-SemAuth.apk"
    ],
    "apk_min_sdk": 24,
-   "apk_note": "Apps Android RBCTC Journal e RBCTC Portal v1.0.1; v3.2.0 e a edicao da revista.",
-   "apk_size_mb": 2.24,
+   "apk_note": "Apps Android RBCTC Journal e RBCTC Portal v1.0.4; v3.2.0 e a edicao da revista.",
+   "apk_size_mb": 2.23,
    "apk_target_sdk": 34,
    "apk_version": "v1.0.4",
    "brand": "RBCTC",
@@ -359,11 +356,11 @@
    "visibility": "public"
   },
   {
-   "apk_file": "CoreStudioFlow-v1.0.3-SemAuth.apk",
+   "apk_file": "CoreStudioFlow-v1.0.4-SemAuth.apk",
    "apk_min_sdk": 24,
-   "apk_size_mb": 2.32,
+   "apk_size_mb": 2.22,
    "apk_target_sdk": 34,
-   "apk_version": "v1.0.3",
+   "apk_version": "v1.0.4",
    "brand": "Core Studios",
    "cat_key": "midia",
    "category": "Mídia · Esteira FFmpeg & SHA-256",
@@ -376,7 +373,7 @@
    "route": "/projetos/core-studio-flow",
    "slug": "core-studio-flow",
    "summary": "Pipeline de produção: projetos com modelos, Kanban com tarefas arrastáveis e fila de render local — sem render real.",
-   "version": "v1.0.3",
+   "version": "v1.0.4",
    "visibility": "public"
   },
   {
@@ -394,11 +391,11 @@
    "visibility": "vault_only"
   },
   {
-   "apk_file": "DPOmniDeskIA-v1.0.3-SemAuth.apk",
+   "apk_file": "DPOmniDeskIA-v1.0.4-SemAuth.apk",
    "apk_min_sdk": 24,
-   "apk_size_mb": 2.32,
+   "apk_size_mb": 2.23,
    "apk_target_sdk": 34,
-   "apk_version": "v1.0.3",
+   "apk_version": "v1.0.4",
    "brand": "DPCorp",
    "cat_key": "ia",
    "category": "IA · Atendimento Multi-Fila Isolado",
@@ -411,7 +408,7 @@
    "route": "/projetos/dp-omnidesk-ia",
    "slug": "dp-omnidesk-ia",
    "summary": "Central de atendimento multi-fila: tickets com etiquetas, SLA, respostas prontas e copiloto local — sem IA real.",
-   "version": "v1.0.3",
+   "version": "v1.0.4",
    "visibility": "public"
   },
   {
@@ -472,11 +469,11 @@
    "visibility": "public"
   },
   {
-   "apk_file": "KineticPulse-v1.0.3-SemAuth.apk",
+   "apk_file": "KineticPulse-v1.0.4-SemAuth.apk",
    "apk_min_sdk": 24,
    "apk_size_mb": 2.37,
    "apk_target_sdk": 34,
-   "apk_version": "v1.0.3",
+   "apk_version": "v1.0.4",
    "brand": "DPCorp",
    "cat_key": "android",
    "category": "Android · Performance & Háptica",
@@ -488,15 +485,15 @@
    "route": "/projetos/kinetic-pulse",
    "slug": "kinetic-pulse",
    "summary": "Teste de toque e latência: gráfico de 30 medições, modo reação e sessão WALT de 20 toques — sem calibração de hardware.",
-   "version": "v1.0.3",
+   "version": "v1.0.4",
    "visibility": "public"
   },
   {
-   "apk_file": "PulseTap_AOSP-v1.0.3-SemAuth.apk",
+   "apk_file": "PulseTap_AOSP-v1.0.4-SemAuth.apk",
    "apk_min_sdk": 24,
-   "apk_size_mb": 2.26,
+   "apk_size_mb": 2.2,
    "apk_target_sdk": 34,
-   "apk_version": "v1.0.3",
+   "apk_version": "v1.0.4",
    "brand": "DPCorp",
    "cat_key": "android",
    "category": "Android · Utilitário AOSP",
@@ -508,7 +505,7 @@
    "route": "/projetos/pulsetap",
    "slug": "pulsetap",
    "summary": "Teste de toque minimalista: latência, estatísticas da sessão e multitoque ao vivo — sem calibração de hardware.",
-   "version": "v1.0.3",
+   "version": "v1.0.4",
    "visibility": "public"
   },
   {
@@ -572,12 +569,12 @@
    "visibility": "public"
   },
   {
-   "apk_file": "DPRafael-v1.0.1-SemAuth.apk",
+   "apk_file": "DPRafael-v1.0.2-SemAuth.apk",
    "apk_min_sdk": 24,
-   "apk_note": "APK DP Rafael v1.0.1 (renomeado de DP Anselmo; build funcional WebView + ponte nativa; sem LLM real; busca web DuckDuckGo sem chave).",
+   "apk_note": "APK DP Rafael v1.0.2 (renomeado de DP Anselmo; build funcional WebView + ponte nativa; sem LLM real; busca web DuckDuckGo sem chave).",
    "apk_size_mb": 2.21,
    "apk_target_sdk": 34,
-   "apk_version": "v1.0.1",
+   "apk_version": "v1.0.2",
    "brand": "DPCorp",
    "cat_key": "ia",
    "category": "IA · Assistente Pessoal",
@@ -589,15 +586,15 @@
    "route": "/projetos/dp-rafael",
    "slug": "dp-rafael",
    "summary": "Assistente pessoal do ecossistema DPCorp: conversa por voz e texto, busca web real (DuckDuckGo), notas, listas, lembretes, rascunhos e resumos salvos no aparelho, skills em JSON e hub de apps — tudo offline, sem conta e sem Firebase.",
-   "version": "v1.0.1",
+   "version": "v1.0.2",
    "visibility": "public"
   },
   {
-   "apk_file": "DPFinancas-v1.0.0-SemAuth.apk",
+   "apk_file": "DPFinancas-v1.0.2-SemAuth.apk",
    "apk_min_sdk": 24,
-   "apk_size_mb": 2.21,
+   "apk_size_mb": 2.22,
    "apk_target_sdk": 34,
-   "apk_version": "v1.0.0",
+   "apk_version": "v1.0.2",
    "brand": "DPCorp",
    "cat_key": "operacoes",
    "category": "Finanças · Pessoal & PME",
@@ -609,15 +606,15 @@
    "route": "/projetos/dp-financas",
    "slug": "dp-financas",
    "summary": "Controle financeiro pessoal offline: Safe-to-Spend semanal, patrimônio líquido, planejador de dívidas avalanche/bola de neve, contas fixas, metas e valores emprestados — em reais, sem conta e sem Firebase.",
-   "version": "v1.0.0",
+   "version": "v1.0.2",
    "visibility": "public"
   },
   {
-   "apk_file": "DPCurta-v1.0.0-SemAuth.apk",
+   "apk_file": "DPCurta-v1.0.2-SemAuth.apk",
    "apk_min_sdk": 24,
-   "apk_size_mb": 2.2,
+   "apk_size_mb": 2.21,
    "apk_target_sdk": 34,
-   "apk_version": "v1.0.0",
+   "apk_version": "v1.0.2",
    "brand": "DPCorp",
    "cat_key": "android",
    "category": "Android · Edição de Vídeo",
@@ -629,15 +626,15 @@
    "route": "/projetos/dp-curta",
    "slug": "dp-curta",
    "summary": "Editor de vídeo offline no aparelho: linha do tempo, cortes, filtros, textos sobre o vídeo e exportação WebM — sem conta, sem nuvem e sem Firebase.",
-   "version": "v1.0.0",
+   "version": "v1.0.2",
    "visibility": "public"
   },
   {
-   "apk_file": "DPEditorFoto-v1.0.0-SemAuth.apk",
+   "apk_file": "DPEditorFoto-v1.0.2-SemAuth.apk",
    "apk_min_sdk": 24,
-   "apk_size_mb": 2.4,
+   "apk_size_mb": 2.39,
    "apk_target_sdk": 34,
-   "apk_version": "v1.0.0",
+   "apk_version": "v1.0.2",
    "brand": "DPCorp",
    "cat_key": "android",
    "category": "Android · Edição de Fotos",
@@ -649,15 +646,15 @@
    "route": "/projetos/dp-editor-foto",
    "slug": "dp-editor-foto",
    "summary": "Editor de fotos completo e offline: corte com proporções, girar e espelhar, desenho, formas, texto e 10 filtros — sem conta e sem Firebase.",
-   "version": "v1.0.0",
+   "version": "v1.0.2",
    "visibility": "public"
   },
   {
-   "apk_file": "DPCapas-v1.0.0-SemAuth.apk",
+   "apk_file": "DPCapas-v1.0.2-SemAuth.apk",
    "apk_min_sdk": 24,
    "apk_size_mb": 2.21,
    "apk_target_sdk": 34,
-   "apk_version": "v1.0.0",
+   "apk_version": "v1.0.2",
    "brand": "DPCorp",
    "cat_key": "android",
    "category": "Android · Design & Capas",
@@ -669,15 +666,15 @@
    "route": "/projetos/dp-capas",
    "slug": "dp-capas",
    "summary": "Criador de capas e thumbnails offline: 12 estilos prontos, molduras de dispositivo, formatos por destino e exportação em lote.",
-   "version": "v1.0.0",
+   "version": "v1.0.2",
    "visibility": "public"
   },
   {
-   "apk_file": "DPJogos-v1.0.0-SemAuth.apk",
+   "apk_file": "DPJogos-v1.0.1-SemAuth.apk",
    "apk_min_sdk": 24,
-   "apk_size_mb": 2.2,
+   "apk_size_mb": 2.21,
    "apk_target_sdk": 34,
-   "apk_version": "v1.0.0",
+   "apk_version": "v1.0.1",
    "brand": "DPCorp",
    "cat_key": "jogos",
    "category": "Android · Jogos & Entretenimento",
@@ -689,7 +686,7 @@
    "route": "/projetos/dp-jogos",
    "slug": "dp-jogos",
    "summary": "Hub com 7 jogos clássicos — Empurra-Caixas, Reversi, Cinco em Linha, Nonograma, Combina 3, Pingue-Pongue e Sequência de Cores — com recordes locais, sem conta e sem Firebase.",
-   "version": "v1.0.0",
+   "version": "v1.0.1",
    "visibility": "public"
   },
   {
@@ -793,11 +790,11 @@
    "visibility": "public"
   },
   {
-   "apk_file": "DP2048-v1.0.0-SemAuth.apk",
+   "apk_file": "DP2048-v1.0.1-SemAuth.apk",
    "apk_min_sdk": 24,
-   "apk_size_mb": 2.2,
+   "apk_size_mb": 2.21,
    "apk_target_sdk": 34,
-   "apk_version": "v1.0.0",
+   "apk_version": "v1.0.1",
    "brand": "DPCorp",
    "cat_key": "jogos",
    "category": "Android · Jogos & Lógica",
@@ -809,15 +806,15 @@
    "route": "/projetos/dp2048",
    "slug": "dp2048",
    "summary": "Clássico 2048 offline: some as peças no tabuleiro 4×4, chegue ao 2048 e continue além — desfazer, recorde salvo e partida retomada, sem conta e sem Firebase.",
-   "version": "v1.0.0",
+   "version": "v1.0.1",
    "visibility": "public"
   },
   {
-   "apk_file": "DPSudoku-v1.0.0-SemAuth.apk",
+   "apk_file": "DPSudoku-v1.0.1-SemAuth.apk",
    "apk_min_sdk": 24,
-   "apk_size_mb": 2.2,
+   "apk_size_mb": 2.21,
    "apk_target_sdk": 34,
-   "apk_version": "v1.0.0",
+   "apk_version": "v1.0.1",
    "brand": "DPCorp",
    "cat_key": "jogos",
    "category": "Android · Jogos & Lógica",
@@ -829,15 +826,15 @@
    "route": "/projetos/dpsudoku",
    "slug": "dpsudoku",
    "summary": "Sudoku 9×9 com gerador próprio e solução única garantida: 3 dificuldades, modo notas, dicas e recordes por dificuldade — 100% offline, sem conta e sem Firebase.",
-   "version": "v1.0.0",
+   "version": "v1.0.1",
    "visibility": "public"
   },
   {
-   "apk_file": "DPMemoria-v1.0.0-SemAuth.apk",
+   "apk_file": "DPMemoria-v1.0.1-SemAuth.apk",
    "apk_min_sdk": 24,
    "apk_size_mb": 2.2,
    "apk_target_sdk": 34,
-   "apk_version": "v1.0.0",
+   "apk_version": "v1.0.1",
    "brand": "DPCorp",
    "cat_key": "jogos",
    "category": "Android · Jogos & Memória",
@@ -849,15 +846,15 @@
    "route": "/projetos/dpmemoria",
    "slug": "dpmemoria",
    "summary": "Jogo da memória offline: vire as cartas e encontre todos os pares — 3 tamanhos de tabuleiro (4×4, 6×5 e 8×5), timer e recordes por nível, sem conta e sem Firebase.",
-   "version": "v1.0.0",
+   "version": "v1.0.1",
    "visibility": "public"
   },
   {
-   "apk_file": "DPDesliza-v1.0.0-SemAuth.apk",
+   "apk_file": "DPDesliza-v1.0.1-SemAuth.apk",
    "apk_min_sdk": 24,
    "apk_size_mb": 2.2,
    "apk_target_sdk": 34,
-   "apk_version": "v1.0.0",
+   "apk_version": "v1.0.1",
    "brand": "DPCorp",
    "cat_key": "jogos",
    "category": "Android · Jogos & Lógica",
@@ -869,7 +866,7 @@
    "route": "/projetos/dpdesliza",
    "slug": "dpdesliza",
    "summary": "Quebra-cabeça deslizante offline: o clássico jogo do 15 em 3×3, 4×4 e 5×5, sempre solucionável — desfazer, timer e recordes por tamanho, sem conta e sem Firebase.",
-   "version": "v1.0.0",
+   "version": "v1.0.1",
    "visibility": "public"
   },
   {
@@ -893,11 +890,12 @@
    "visibility": "public"
   },
   {
-   "apk_file": "DPComercio-v1.0.0-SemAuth.apk",
+   "apk_file": "DPComercio-v1.0.1-SemAuth.apk",
    "apk_min_sdk": 24,
-   "apk_size_mb": 2.21,
+   "apk_note": "APK DPComércio v1.0.1 (reimplementação DPCorp informada pelo modelo do Shop Management Pro, MIT; PDV, estoque, fiado, orçamentos, financeiro e relatórios offline; sem leitor de câmera e sem NF-e).",
+   "apk_size_mb": 2.22,
    "apk_target_sdk": 34,
-   "apk_version": "v1.0.0",
+   "apk_version": "v1.0.1",
    "brand": "DPCorp",
    "cat_key": "operacoes",
    "category": "Comercial · Gestão & PDV",
@@ -909,12 +907,12 @@
    "route": "/projetos/dp-comercio",
    "slug": "dp-comercio",
    "summary": "Gestão comercial e PDV offline para lojas: vender no balcão, controlar estoque, fiado, orçamentos, contas e relatórios — em reais, sem conta e sem Firebase.",
-   "version": "v1.0.0",
+   "version": "v1.0.1",
    "visibility": "public"
   }
  ],
  "canonical_origin": "https://danilobeer.github.io/",
- "generated_at": "2026-12-07T19:45:54Z",
+ "generated_at": "2026-12-08T01:52:45Z",
  "operational_consoles": 7,
  "public_assets": 46,
  "schema_version": "6.5.0",

@@ -10,7 +10,7 @@
 - [Novidades](https://danilobeer.github.io/novidades): Lançamentos mais recentes do ecossistema — apps, jogos e projetos novos, o mais recente no topo.
 - [Atualizações](https://danilobeer.github.io/atualizacoes): Histórico cronológico das atualizações dos projetos e APKs — o último item é sempre o mais recente.
 
-## Portfólio Público de 45 ativos em Produção
+## Portfólio Público — 46 ativos públicos (48 ativos no total)
 - **#01 DPCorp Command Center** (Governança · Core · `v2.5.0 (Suite v6.0)`): `https://danilobeer.github.io/projetos/dpcorp-command-center`
 - **#02 AEGIS CORE & AdSilence** (Segurança · Privacidade Mobile · `AdSilence v1.4.0 · AEGIS v1.3.0`): `https://danilobeer.github.io/projetos/aegis-core`
 - **#03 DPNetControl** (Segurança & Rede · `v2.1.1 (build 21)`): `https://danilobeer.github.io/projetos/dpnetcontrol`

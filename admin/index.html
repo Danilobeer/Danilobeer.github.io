@@ -17,6 +17,10 @@
     body { background: #03060D; color: #F3F5F8; font-family: 'Inter', sans-serif; min-height: 100vh; }
     .mono { font-family: 'JetBrains Mono', monospace; }
     .hidden { display: none !important; }
+    /* Trava PIN local (ITEM 01): com PIN configurado e sessão não validada,
+       o DOM administrativo fica oculto até a validação local do PIN. */
+    html.pin-locked body { visibility: hidden; }
+    html.pin-locked #dpcorpPinOverlay { visibility: visible; }
     .gate-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
     .gate-card { width: 100%; max-width: 430px; background: var(--surface); border: 1px solid rgba(0,242,254,0.3); border-radius: 18px; padding: 28px; }
     .shell { max-width: 1260px; margin: 0 auto; padding: 24px; }
@@ -32,6 +36,24 @@
     th { color: #8A99AD; font-size: 0.72rem; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; }
   </style>
   <link rel="manifest" href="/manifest.webmanifest" />
+  <script>
+    /* Trava PIN local (ITEM 01): oculta o DOM administrativo até a validação
+       local do PIN (assets/js/local-pin-lock.js). Sem PIN configurado, nada
+       muda — não há senha padrão; o PIN só existe se o dono o definir aqui.
+       O login do backend (Apps Script) continua dentro da página, intacto. */
+    (function () {
+      function pinBloqueado() {
+        try {
+          return !!localStorage.getItem('dpcorp_local_pin_hash') && sessionStorage.getItem('dpcorp_pin_unlocked') !== '1';
+        } catch (_) { return false; }
+      }
+      function sync() { document.documentElement.classList.toggle('pin-locked', pinBloqueado()); }
+      sync();
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () { sync(); setInterval(sync, 500); });
+      } else { setInterval(sync, 500); }
+    })();
+  </script>
 </head>
 <body>
   <main id="socConsole" class="shell">
@@ -39,7 +61,7 @@
       <div style="display:flex;align-items:center;gap:12px;">
         <img src="/assets/logos/dp-sentinel-admin.webp" alt="Sentinel Admin" style="width:46px;height:46px;border-radius:12px;border:1px solid #00F2FE;" decoding="async" />
         <div>
-          <span class="mono" style="font-size:0.72rem;color:#00F2FE;">ATIVO #21 · PAINEL ADMINISTRATIVO (MODO ABERTO)</span>
+          <span class="mono" style="font-size:0.72rem;color:#00F2FE;">ATIVO #21 · PAINEL ADMINISTRATIVO</span>
           <h2 style="font-size:1.4rem;">DPCorp Sentinel Admin (SOC)</h2>
         </div>
       </div>
@@ -51,7 +73,7 @@
     </div>
 
     <div class="grid-3">
-      <div class="card"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">FROTA MONITORADA</div><div class="mono" style="font-size:1.7rem;font-weight:800;color:#00F2FE;margin-top:4px;">32 ativos</div></div>
+      <div class="card"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">FROTA MONITORADA</div><div class="mono" style="font-size:1.7rem;font-weight:800;color:#00F2FE;margin-top:4px;">48 ativos</div></div>
       <div class="card"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">DADOS LOCAIS (6 CONSOLES + CONTATO)</div><div id="localSummary" class="mono" style="font-size:0.92rem;font-weight:700;color:#00E676;margin-top:8px;line-height:1.45;">Carregando…</div></div>
       <div class="card"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">TRILHA AUDIT_LOGS</div><div id="auditCount" class="mono" style="font-size:1.7rem;font-weight:800;color:#00E676;margin-top:4px;">LOCAL</div></div>
     </div>
@@ -270,7 +292,7 @@
       const active = window.DPCorpPinLock && window.DPCorpPinLock.hasPin();
       const el = document.getElementById('pinStatusText');
       if (el) {
-        el.textContent = active ? '● PIN ATIVO — Módulos internos protegidos neste navegador.' : '○ PIN DESATIVADO — Modo aberto sem bloqueio.';
+        el.textContent = active ? '● PIN ATIVO — Módulos internos protegidos neste navegador.' : '○ PIN DESATIVADO — Ative um PIN para proteger este painel neste navegador.';
         el.style.color = active ? '#00E676' : '#8A99AD';
       }
     }
@@ -309,7 +331,7 @@
 
     document.getElementById('btnClearPin').addEventListener('click', () => {
       if (!window.DPCorpPinLock.hasPin()) return;
-      if (!confirm('Desativar o PIN local e voltar ao modo aberto?')) return;
+      if (!confirm('Desativar o PIN local e remover a proteção deste painel neste navegador?')) return;
       window.DPCorpPinLock.clearPin();
       updatePinUI();
     });

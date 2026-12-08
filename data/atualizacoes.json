@@ -184,6 +184,78 @@
    "route": "/projetos/dp-comercio",
    "title": "DPComércio",
    "version": "v1.0.0"
+  },
+  {
+   "changes": "Nova build v1.0.2 do APK verificada em disco em 2026-12-07 (versão e tamanho sincronizados no registro do portal).",
+   "date": "2026-12-07",
+   "kind": "atualizacao",
+   "route": "/projetos/dp-financas",
+   "title": "DPFinanças",
+   "version": "v1.0.2"
+  },
+  {
+   "changes": "Nova build v1.0.2 do APK verificada em disco em 2026-12-07 (versão e tamanho sincronizados no registro do portal).",
+   "date": "2026-12-07",
+   "kind": "atualizacao",
+   "route": "/projetos/dp-curta",
+   "title": "DPCurta",
+   "version": "v1.0.2"
+  },
+  {
+   "changes": "Nova build v1.0.1 do APK verificada em disco em 2026-12-07 (versão e tamanho sincronizados no registro do portal).",
+   "date": "2026-12-07",
+   "kind": "atualizacao",
+   "route": "/projetos/dp2048",
+   "title": "DP2048",
+   "version": "v1.0.1"
+  },
+  {
+   "changes": "Nova build v1.0.1 do APK verificada em disco em 2026-12-07 (versão e tamanho sincronizados no registro do portal).",
+   "date": "2026-12-07",
+   "kind": "atualizacao",
+   "route": "/projetos/dpsudoku",
+   "title": "DPSudoku",
+   "version": "v1.0.1"
+  },
+  {
+   "changes": "Nova build v1.0.1 do APK verificada em disco em 2026-12-07 (versão e tamanho sincronizados no registro do portal).",
+   "date": "2026-12-07",
+   "kind": "atualizacao",
+   "route": "/projetos/dpmemoria",
+   "title": "DPMemória",
+   "version": "v1.0.1"
+  },
+  {
+   "changes": "Nova build v1.0.1 do APK verificada em disco em 2026-12-07 (versão e tamanho sincronizados no registro do portal).",
+   "date": "2026-12-07",
+   "kind": "atualizacao",
+   "route": "/projetos/dpdesliza",
+   "title": "DPDesliza",
+   "version": "v1.0.1"
+  },
+  {
+   "changes": "Nova build v1.0.1 do APK verificada em disco em 2026-12-07 (versão e tamanho sincronizados no registro do portal).",
+   "date": "2026-12-07",
+   "kind": "atualizacao",
+   "route": "/projetos/dp-jogos",
+   "title": "DPJogos",
+   "version": "v1.0.1"
+  },
+  {
+   "changes": "Nova build v1.0.2 do APK verificada em disco em 2026-12-07 (versão e tamanho sincronizados no registro do portal).",
+   "date": "2026-12-07",
+   "kind": "atualizacao",
+   "route": "/projetos/dp-rafael",
+   "title": "DP Rafael",
+   "version": "v1.0.2"
+  },
+  {
+   "changes": "Nova build v1.0.1 do APK verificada em disco em 2026-12-07 (versão e tamanho sincronizados no registro do portal).",
+   "date": "2026-12-07",
+   "kind": "atualizacao",
+   "route": "/projetos/dp-comercio",
+   "title": "DPComércio",
+   "version": "v1.0.1"
   }
  ]
 }

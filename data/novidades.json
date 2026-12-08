@@ -9,7 +9,7 @@
    "summary": "Gestão comercial e PDV offline para lojas: vender no balcão, controlar estoque, fiado, orçamentos, contas e relatórios — em reais, sem conta e sem Firebase.",
    "title": "DPComércio",
    "type": "app",
-   "version": "v1.0.0"
+   "version": "v1.0.1"
   },
   {
    "badge": "NOVO",
@@ -19,7 +19,7 @@
    "summary": "Clássico 2048 offline: some as peças, chegue ao 2048 e continue além — desfazer, recorde salvo e partida retomada.",
    "title": "DP2048",
    "type": "app",
-   "version": "v1.0.0"
+   "version": "v1.0.1"
   },
   {
    "badge": "NOVO",
@@ -29,7 +29,7 @@
    "summary": "Sudoku 9×9 com gerador próprio e solução única: 3 dificuldades, modo notas, dicas e recordes por dificuldade.",
    "title": "DPSudoku",
    "type": "app",
-   "version": "v1.0.0"
+   "version": "v1.0.1"
   },
   {
    "badge": "NOVO",
@@ -39,7 +39,7 @@
    "summary": "Jogo da memória offline: vire as cartas e encontre todos os pares — 3 tamanhos de tabuleiro, timer e recordes por nível.",
    "title": "DPMemória",
    "type": "app",
-   "version": "v1.0.0"
+   "version": "v1.0.1"
   },
   {
    "badge": "NOVO",
@@ -49,7 +49,7 @@
    "summary": "Quebra-cabeça deslizante: o clássico jogo do 15 em 3×3, 4×4 e 5×5, sempre solucionável — desfazer, timer e recordes.",
    "title": "DPDesliza",
    "type": "app",
-   "version": "v1.0.0"
+   "version": "v1.0.1"
   },
   {
    "badge": "NOVO",
@@ -99,7 +99,7 @@
    "summary": "Hub com 7 jogos clássicos offline: Empurra-Caixas, Reversi, Cinco em Linha, Nonograma, Combina 3, Pingue-Pongue e Sequência de Cores, com recordes locais por jogo.",
    "title": "DPJogos",
    "type": "app",
-   "version": "v1.0.0"
+   "version": "v1.0.1"
   },
   {
    "badge": "NOVO",
@@ -119,7 +119,7 @@
    "summary": "Editor de vídeo 100% offline: linha do tempo com vídeos e fotos, cortes por clipe, filtros, textos sobre o vídeo, formatos 16:9/9:16/1:1 e exportação WebM em tempo real.",
    "title": "DPCurta",
    "type": "app",
-   "version": "v1.0.0"
+   "version": "v1.0.2"
   },
   {
    "badge": "RENOMEADO",
@@ -129,7 +129,7 @@
    "summary": "Assistente pessoal do ecossistema (antes DP Anselmo): conversa por voz e texto em português, busca web real, notas, listas, lembretes, rascunhos e resumos salvos no aparelho, e skills novas em JSON.",
    "title": "DP Rafael",
    "type": "app",
-   "version": "v1.0.1"
+   "version": "v1.0.2"
   },
   {
    "badge": "NOVO",
@@ -139,7 +139,7 @@
    "summary": "Controle financeiro pessoal offline: Safe-to-Spend semanal, patrimônio líquido, planejador de dívidas, contas fixas, metas e valores emprestados — em reais, sem conta.",
    "title": "DPFinanças",
    "type": "app",
-   "version": "v1.0.0"
+   "version": "v1.0.2"
   },
   {
    "badge": "NOVA VERSÃO",

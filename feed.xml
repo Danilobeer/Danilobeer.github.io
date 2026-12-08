@@ -5,38 +5,38 @@
     <link>https://danilobeer.github.io/</link>
     <description>Lançamentos, engenharia de software Zero-Trust, IA, ciência aberta (RBCTC) e inovação do Grupo DP.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Mon, 07 Dec 2026 19:49:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 01:52:45 +0000</lastBuildDate>
     <item>
-      <title>DP2048 v1.0.0 — O clássico 2048 offline: some as peças, chegue ao 2048 e continue além — desfazer, recorde salvo e partida retomada.</title>
+      <title>DP2048 v1.0.1 — O clássico 2048 offline: some as peças, chegue ao 2048 e continue além — desfazer, recorde salvo e partida retomada.</title>
       <link>https://danilobeer.github.io/projetos/dp2048</link>
-      <guid>https://danilobeer.github.io/projetos/dp2048#v100</guid>
+      <guid>https://danilobeer.github.io/projetos/dp2048#v101</guid>
       <pubDate>Mon, 07 Dec 2026 18:13:44 +0000</pubDate>
       <category>Android &amp; Jogos</category>
-      <description>DP2048 v1.0.0: o clássico jogo de somar peças até o 2048 com identidade própria DPCorp — tabuleiro 4×4 com deslize, teclado e botões de direção, desfazer de até 20 jogadas, recorde salvo e partida retomada ao reabrir. Manual interno, Configurações (tema claro/escuro, idioma pt/en/es, verificação de atualização) e galeria com prints reais. Sem Firebase, sem login e sem telemetria.</description>
+      <description>DP2048 v1.0.1: o clássico jogo de somar peças até o 2048 com identidade própria DPCorp — tabuleiro 4×4 com deslize, teclado e botões de direção, desfazer de até 20 jogadas, recorde salvo e partida retomada ao reabrir. Manual interno, Configurações (tema claro/escuro, idioma pt/en/es, verificação de atualização) e galeria com prints reais. Sem Firebase, sem login e sem telemetria.</description>
     </item>
     <item>
-      <title>DPSudoku v1.0.0 — Sudoku 9×9 com gerador próprio e solução única: 3 dificuldades, modo notas, dicas e recordes por dificuldade.</title>
+      <title>DPSudoku v1.0.1 — Sudoku 9×9 com gerador próprio e solução única: 3 dificuldades, modo notas, dicas e recordes por dificuldade.</title>
       <link>https://danilobeer.github.io/projetos/dpsudoku</link>
-      <guid>https://danilobeer.github.io/projetos/dpsudoku#v100</guid>
+      <guid>https://danilobeer.github.io/projetos/dpsudoku#v101</guid>
       <pubDate>Mon, 07 Dec 2026 18:13:44 +0000</pubDate>
       <category>Android &amp; Jogos</category>
-      <description>DPSudoku v1.0.0: sudoku 9×9 do ecossistema DPCorp — gerador próprio com solução única garantida, 3 dificuldades (Fácil, Médio e Difícil), modo notas, 3 dicas por jogo, desfazer de até 50 jogadas e recordes de tempo por dificuldade. Manual interno, Configurações (tema claro/escuro, idioma pt/en/es, verificação de atualização) e galeria com prints reais. Sem Firebase, sem login e sem telemetria.</description>
+      <description>DPSudoku v1.0.1: sudoku 9×9 do ecossistema DPCorp — gerador próprio com solução única garantida, 3 dificuldades (Fácil, Médio e Difícil), modo notas, 3 dicas por jogo, desfazer de até 50 jogadas e recordes de tempo por dificuldade. Manual interno, Configurações (tema claro/escuro, idioma pt/en/es, verificação de atualização) e galeria com prints reais. Sem Firebase, sem login e sem telemetria.</description>
     </item>
     <item>
-      <title>DPMemória v1.0.0 — Jogo da memória offline: vire as cartas e encontre todos os pares — 3 tamanhos de tabuleiro, timer e recordes por nível.</title>
+      <title>DPMemória v1.0.1 — Jogo da memória offline: vire as cartas e encontre todos os pares — 3 tamanhos de tabuleiro, timer e recordes por nível.</title>
       <link>https://danilobeer.github.io/projetos/dpmemoria</link>
-      <guid>https://danilobeer.github.io/projetos/dpmemoria#v100</guid>
+      <guid>https://danilobeer.github.io/projetos/dpmemoria#v101</guid>
       <pubDate>Mon, 07 Dec 2026 18:13:44 +0000</pubDate>
       <category>Android &amp; Jogos</category>
-      <description>DPMemória v1.0.0: o clássico jogo da memória com identidade própria DPCorp — 3 tamanhos de tabuleiro (4×4, 6×5 e 8×5), cartas com figuras, contador de jogadas, temporizador e recordes por nível. Manual interno, Configurações (tema claro/escuro, idioma pt/en/es, verificação de atualização) e galeria com prints reais. Sem Firebase, sem login e sem telemetria.</description>
+      <description>DPMemória v1.0.1: o clássico jogo da memória com identidade própria DPCorp — 3 tamanhos de tabuleiro (4×4, 6×5 e 8×5), cartas com figuras, contador de jogadas, temporizador e recordes por nível. Manual interno, Configurações (tema claro/escuro, idioma pt/en/es, verificação de atualização) e galeria com prints reais. Sem Firebase, sem login e sem telemetria.</description>
     </item>
     <item>
-      <title>DPDesliza v1.0.0 — Quebra-cabeça deslizante: o clássico jogo do 15 em 3×3, 4×4 e 5×5, sempre solucionável, com desfazer e recordes.</title>
+      <title>DPDesliza v1.0.1 — Quebra-cabeça deslizante: o clássico jogo do 15 em 3×3, 4×4 e 5×5, sempre solucionável, com desfazer e recordes.</title>
       <link>https://danilobeer.github.io/projetos/dpdesliza</link>
-      <guid>https://danilobeer.github.io/projetos/dpdesliza#v100</guid>
+      <guid>https://danilobeer.github.io/projetos/dpdesliza#v101</guid>
       <pubDate>Mon, 07 Dec 2026 18:13:44 +0000</pubDate>
       <category>Android &amp; Jogos</category>
-      <description>DPDesliza v1.0.0: quebra-cabeça deslizante do ecossistema DPCorp — o clássico jogo do 15 em 3×3, 4×4 e 5×5, com embaralhamento por movimentos válidos (sempre solucionável), desfazer de até 100 movimentos, temporizador e recordes por tamanho. Manual interno, Configurações (tema claro/escuro, idioma pt/en/es, verificação de atualização) e galeria com prints reais. Sem Firebase, sem login e sem telemetria.</description>
+      <description>DPDesliza v1.0.1: quebra-cabeça deslizante do ecossistema DPCorp — o clássico jogo do 15 em 3×3, 4×4 e 5×5, com embaralhamento por movimentos válidos (sempre solucionável), desfazer de até 100 movimentos, temporizador e recordes por tamanho. Manual interno, Configurações (tema claro/escuro, idioma pt/en/es, verificação de atualização) e galeria com prints reais. Sem Firebase, sem login e sem telemetria.</description>
     </item>
     <item>
       <title>DPCobra v1.0.0 — Jogo da cobrinha offline: coma, cresça e desvie — grade 20×20, 3 velocidades, sons sintetizados e recorde local.</title>
@@ -71,28 +71,28 @@
       <description>DPBlocos v1.0.0: jogo de peças que caem com identidade própria DPCorp — rotações com impulsos de parede, peça fantasma, guardar peça, próximas 5 peças, embaralhamento equilibrado, Giro em T, combos e 4 velocidades de queda. Manual interno, Configurações (tema claro/escuro, idioma pt/en/es, verificação de atualização) e galeria com prints reais. Sem Firebase, sem login e sem telemetria.</description>
     </item>
     <item>
-      <title>DP Rafael v1.0.1 — assistente pessoal renomeado (antes DP Anselmo)</title>
+      <title>DP Rafael v1.0.2 — assistente pessoal renomeado (antes DP Anselmo)</title>
       <link>https://danilobeer.github.io/projetos/dp-rafael</link>
-      <guid>https://danilobeer.github.io/projetos/dp-rafael#v101</guid>
+      <guid>https://danilobeer.github.io/projetos/dp-rafael#v102</guid>
       <pubDate>Mon, 07 Dec 2026 17:26:00 +0000</pubDate>
       <category>Android &amp; IA</category>
-      <description>DP Rafael v1.0.1: o assistente pessoal do ecossistema DPCorp foi renomeado de DP Anselmo para DP Rafael, por decisão do Danilo. Mesmo pacote br.com.dpcorp.jarvis, mesmas funções — voz e texto em português, busca web real, notas, listas, lembretes, skills em JSON e hub de apps — monograma “R” e página nova em /projetos/dp-rafael (a página antiga redireciona). Sem Firebase, sem login e sem telemetria.</description>
+      <description>DP Rafael v1.0.2: o assistente pessoal do ecossistema DPCorp foi renomeado de DP Anselmo para DP Rafael, por decisão do Danilo. Mesmo pacote br.com.dpcorp.jarvis, mesmas funções — voz e texto em português, busca web real, notas, listas, lembretes, skills em JSON e hub de apps — monograma “R” e página nova em /projetos/dp-rafael (a página antiga redireciona). Sem Firebase, sem login e sem telemetria.</description>
     </item>
     <item>
-      <title>DPCapas v1.0.0 — design &amp; capas offline do ecossistema DPCorp</title>
+      <title>DPCapas v1.0.2 — design &amp; capas offline do ecossistema DPCorp</title>
       <link>https://danilobeer.github.io/projetos/dp-capas</link>
-      <guid>https://danilobeer.github.io/projetos/dp-capas#v100</guid>
+      <guid>https://danilobeer.github.io/projetos/dp-capas#v102</guid>
       <pubDate>Mon, 07 Dec 2026 17:20:10 +0000</pubDate>
       <category>Android &amp; Mídia</category>
-      <description>DPCapas v1.0.0: Criador de capas e thumbnails offline: 12 estilos prontos, molduras de dispositivo, formatos por destino e exportação em lote. Manual interno em 10 passos, Configurações (tema claro/escuro, idioma pt/en/es, verificação de atualização) e galeria com prints reais. Nome próprio DPCapas verificado antes do lançamento — ver relatório em workspace/dpcorp/reports/relatorio_dpeditorfoto_dpcapas_2026-12-07.md. Sem Firebase, sem login e sem telemetria.</description>
+      <description>DPCapas v1.0.2: Criador de capas e thumbnails offline: 12 estilos prontos, molduras de dispositivo, formatos por destino e exportação em lote. Manual interno em 10 passos, Configurações (tema claro/escuro, idioma pt/en/es, verificação de atualização) e galeria com prints reais. Nome próprio DPCapas verificado antes do lançamento — ver relatório em workspace/dpcorp/reports/relatorio_dpeditorfoto_dpcapas_2026-12-07.md. Sem Firebase, sem login e sem telemetria.</description>
     </item>
     <item>
-      <title>DPEditorFoto v1.0.0 — edição de fotos offline do ecossistema DPCorp</title>
+      <title>DPEditorFoto v1.0.2 — edição de fotos offline do ecossistema DPCorp</title>
       <link>https://danilobeer.github.io/projetos/dp-editor-foto</link>
-      <guid>https://danilobeer.github.io/projetos/dp-editor-foto#v100</guid>
+      <guid>https://danilobeer.github.io/projetos/dp-editor-foto#v102</guid>
       <pubDate>Mon, 07 Dec 2026 17:20:10 +0000</pubDate>
       <category>Android &amp; Mídia</category>
-      <description>DPEditorFoto v1.0.0: Editor de fotos completo e offline: corte com proporções, girar e espelhar, desenho, formas, texto e 10 filtros — sem conta e sem Firebase. Manual interno em 10 passos, Configurações (tema claro/escuro, idioma pt/en/es, verificação de atualização) e galeria com prints reais. Nome próprio DPEditorFoto verificado antes do lançamento — ver relatório em workspace/dpcorp/reports/relatorio_dpeditorfoto_dpcapas_2026-12-07.md. Sem Firebase, sem login e sem telemetria.</description>
+      <description>DPEditorFoto v1.0.2: Editor de fotos completo e offline: corte com proporções, girar e espelhar, desenho, formas, texto e 10 filtros — sem conta e sem Firebase. Manual interno em 10 passos, Configurações (tema claro/escuro, idioma pt/en/es, verificação de atualização) e galeria com prints reais. Nome próprio DPEditorFoto verificado antes do lançamento — ver relatório em workspace/dpcorp/reports/relatorio_dpeditorfoto_dpcapas_2026-12-07.md. Sem Firebase, sem login e sem telemetria.</description>
     </item>
     <item>
       <title>Novidades e Atualizações — duas abas novas no portal</title>
@@ -103,12 +103,12 @@
       <description>Duas abas novas no portal: /novidades, com os lançamentos mais recentes (apps, jogos e projetos, o mais novo no topo), e /atualizacoes, com o histórico cronológico das atualizações dos projetos e APKs — o último item é sempre o mais recente.</description>
     </item>
     <item>
-      <title>DPJogos v1.0.0 — hub com 7 jogos clássicos offline do ecossistema DPCorp</title>
+      <title>DPJogos v1.0.1 — hub com 7 jogos clássicos offline do ecossistema DPCorp</title>
       <link>https://danilobeer.github.io/projetos/dp-jogos</link>
-      <guid>https://danilobeer.github.io/projetos/dp-jogos#v100</guid>
+      <guid>https://danilobeer.github.io/projetos/dp-jogos#v101</guid>
       <pubDate>Mon, 07 Dec 2026 17:35:00 +0000</pubDate>
       <category>Android &amp; Jogos</category>
-      <description>DPJogos v1.0.0: hub com 7 jogos clássicos — Empurra-Caixas (10 fases), Reversi, Cinco em Linha, Nonograma (20 desenhos), Combina 3, Pingue-Pongue e Sequência de Cores — com recordes locais por jogo, manual interno, Configurações (tema, idioma pt/en/es, verificação de atualização) e perfil local opcional. Sem Firebase, sem login e sem telemetria.</description>
+      <description>DPJogos v1.0.1: hub com 7 jogos clássicos — Empurra-Caixas (10 fases), Reversi, Cinco em Linha, Nonograma (20 desenhos), Combina 3, Pingue-Pongue e Sequência de Cores — com recordes locais por jogo, manual interno, Configurações (tema, idioma pt/en/es, verificação de atualização) e perfil local opcional. Sem Firebase, sem login e sem telemetria.</description>
     </item>
     <item>
       <title>DPQuiz v1.0.0 — quiz de conhecimentos gerais em português do ecossistema DPCorp</title>
@@ -119,12 +119,12 @@
       <description>DPQuiz v1.0.0: quiz de conhecimentos gerais com 96 perguntas originais em português, em 8 categorias (Conhecimentos Gerais, Brasil, Piracicaba, Cerveja Artesanal, DPCorp, Ciência e Tecnologia, História e Esportes), 3 dificuldades, timer por pergunta, explicação em cada resposta, sequência de acertos, 6 conquistas e recordes por categoria. Sem Firebase, sem login e sem telemetria.</description>
     </item>
     <item>
-      <title>DPCurta v1.0.0 — editor de vídeo offline do ecossistema DPCorp</title>
+      <title>DPCurta v1.0.2 — editor de vídeo offline do ecossistema DPCorp</title>
       <link>https://danilobeer.github.io/projetos/dp-curta</link>
-      <guid>https://danilobeer.github.io/projetos/dp-curta#v100</guid>
+      <guid>https://danilobeer.github.io/projetos/dp-curta#v102</guid>
       <pubDate>Mon, 07 Dec 2026 16:47:00 +0000</pubDate>
       <category>Android &amp; Mídia</category>
-      <description>DPCurta v1.0.0: editor de vídeo 100% offline — linha do tempo com vídeos e fotos, cortes por clipe, filtros, textos sobre o vídeo, formatos 16:9/9:16/1:1 e exportação WebM em tempo real (Canvas + MediaRecorder). Clipe de demonstração gerado no aparelho, projetos salvos localmente e manual interno em 10 passos. Nome próprio DPCurta adotado após verificação de conflito: “VideoStudio” é marca registrada da Corel para editor de vídeo e “DPCena” era próximo demais do app brasileiro SetCena — ver relatório em workspace/dpcorp/reports/relatorio_dpcurta_2026-12-07.md. Sem Firebase, sem login e sem telemetria — e o contador público do portal passa de 31 para 32 ativos.</description>
+      <description>DPCurta v1.0.2: editor de vídeo 100% offline — linha do tempo com vídeos e fotos, cortes por clipe, filtros, textos sobre o vídeo, formatos 16:9/9:16/1:1 e exportação WebM em tempo real (Canvas + MediaRecorder). Clipe de demonstração gerado no aparelho, projetos salvos localmente e manual interno em 10 passos. Nome próprio DPCurta adotado após verificação de conflito: “VideoStudio” é marca registrada da Corel para editor de vídeo e “DPCena” era próximo demais do app brasileiro SetCena — ver relatório em workspace/dpcorp/reports/relatorio_dpcurta_2026-12-07.md. Sem Firebase, sem login e sem telemetria — e o contador público do portal passa de 31 para 32 ativos.</description>
     </item>
     <item>
       <title>DP Anselmo v1.0.0 — assistente pessoal do ecossistema DPCorp</title>
@@ -333,7 +333,7 @@
     <description>Aplicativo Android nativo de resposta tátil e performance mobile da DPCorp.</description>
   </item>
   <item>
-    <title>DPFinanças (v1.0.0)</title>
+    <title>DPFinanças (v1.0.2)</title>
     <link>https://danilobeer.github.io/projetos/dp-financas</link>
     <guid>https://danilobeer.github.io/projetos/dp-financas</guid>
     <pubDate>Mon, 07 Dec 2026 19:20:00 +0000</pubDate>
@@ -370,7 +370,7 @@
     <description>Aplicativo Android oficial de acesso rápido ao Portal DPCorp.</description>
   </item>
   <item>
-    <title>DPComércio (v1.0.0)</title>
+    <title>DPComércio (v1.0.1)</title>
     <link>https://danilobeer.github.io/projetos/dp-comercio</link>
     <guid>https://danilobeer.github.io/projetos/dp-comercio</guid>
     <pubDate>Mon, 07 Dec 2026 19:49:00 +0000</pubDate>
