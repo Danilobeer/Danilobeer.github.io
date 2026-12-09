@@ -368,6 +368,14 @@
       "kind": "atualizacao",
       "route": "/projetos/retoca",
       "changes": "Nova aba “Troca de Rosto Simples”: detecção de rostos no aparelho (MediaPipe, Apache-2.0) com alinhamento pelos olhos e ajuste fino de posição, tamanho, rotação, suavidade da borda, opacidade e cor/luz — 100% offline, sem baixar nada depois. Só com o próprio rosto ou com consentimento; toda exportação sai com a marca d'água “Feito com IA · Retoca”. Limite honesto: não é deepfake, é fotomontagem guiada. Manual atualizado em português, inglês e espanhol."
+    },
+    {
+      "changes": "Journal e Portal em v1.0.7: manuais e interface reconstruídos em PT/EN/ES; mesmas funções, sem mudança de comportamento.",
+      "date": "2026-12-09",
+      "kind": "atualizacao",
+      "route": "/projetos/rbctc",
+      "title": "RBCTC Journal e Portal",
+      "version": "v1.0.7"
     }
   ]
 }

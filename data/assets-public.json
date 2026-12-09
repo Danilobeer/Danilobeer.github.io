@@ -265,11 +265,11 @@
     {
       "apk_file": "RBCTC_Journal-v1.0.7-SemAuth.apk",
       "apk_files": [
-        "RBCTC_Journal-v1.0.5-SemAuth.apk",
-        "RBCTC_Portal-v1.0.5-SemAuth.apk"
+        "RBCTC_Journal-v1.0.7-SemAuth.apk",
+        "RBCTC_Portal-v1.0.7-SemAuth.apk"
       ],
       "apk_min_sdk": 24,
-      "apk_note": "Apps Android RBCTC Journal e RBCTC Portal v1.0.5; v3.2.0 e a edicao da revista.",
+      "apk_note": "Apps Android RBCTC Journal e RBCTC Portal v1.0.7; v3.2.0 e a edicao da revista.",
       "apk_size_mb": 2.24,
       "apk_target_sdk": 34,
       "apk_version": "v1.0.7",
@@ -283,7 +283,7 @@
       "package": "org.rbctc.journal",
       "route": "/projetos/rbctc",
       "slug": "rbctc",
-      "summary": "Revista Brasileira de Ciência e Tecnologia Cervejeira — Diamond Open Access em PT/EN/ES. Apps Journal e Portal v1.0.5, com importação BibTeX.",
+      "summary": "Revista Brasileira de Ciência e Tecnologia Cervejeira — Diamond Open Access em PT/EN/ES. Apps Journal e Portal v1.0.7, com importação BibTeX.",
       "version": "v1.0.7",
       "visibility": "public"
     },
