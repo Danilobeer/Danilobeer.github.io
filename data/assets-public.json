@@ -263,16 +263,16 @@
    "visibility": "public"
   },
   {
-   "apk_file": "RBCTC_Journal-v1.0.8-SemAuth.apk",
+   "apk_file": "RBCTC_Journal-v1.0.9-SemAuth.apk",
    "apk_files": [
-    "RBCTC_Journal-v1.0.8-SemAuth.apk",
-    "RBCTC_Portal-v1.0.9-SemAuth.apk"
+    "RBCTC_Journal-v1.0.9-SemAuth.apk",
+    "RBCTC_Portal-v1.1.0-SemAuth.apk"
    ],
    "apk_min_sdk": 24,
-   "apk_note": "Apps Android RBCTC Journal v1.0.8 e RBCTC Portal v1.0.9; v3.2.0 e a edicao da revista.",
+   "apk_note": "Apps Android RBCTC Journal v1.0.9 e RBCTC Portal v1.1.0; v3.2.0 e a edicao da revista.",
    "apk_size_mb": 2.24,
    "apk_target_sdk": 34,
-   "apk_version": "v1.0.8 / v1.0.9",
+   "apk_version": "v1.0.9 / v1.1.0",
    "brand": "RBCTC",
    "cat_key": "midia",
    "category": "Ciência · Diamond Open Access",
@@ -283,8 +283,8 @@
    "package": "org.rbctc.journal",
    "route": "/projetos/rbctc",
    "slug": "rbctc",
-   "summary": "Revista Brasileira de Ciência e Tecnologia Cervejeira — Diamond Open Access em PT/EN/ES. Apps Journal v1.0.8 e Portal v1.0.9, com importação BibTeX, dados de brassagem anonimizados e 28 referências internacionais.",
-   "version": "Journal v1.0.8 · Portal v1.0.9",
+   "summary": "Revista Brasileira de Ciência e Tecnologia Cervejeira — Diamond Open Access em PT/EN/ES. Apps Journal v1.0.9 e Portal v1.1.0, com importação BibTeX, dados de brassagem anonimizados, 28 referências internacionais e 30 artigos republicados em acesso aberto (CC-BY 4.0).",
+   "version": "Journal v1.0.9 · Portal v1.1.0",
    "visibility": "public"
   },
   {
