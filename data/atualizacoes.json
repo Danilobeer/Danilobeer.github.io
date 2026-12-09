@@ -424,6 +424,22 @@
    "kind": "atualizacao",
    "route": "/projetos/rbctc",
    "changes": "Nova aba “Republicados” com 30 artigos científicos reais em acesso aberto (CC-BY 4.0), de revistas internacionais, com título, autores, ano, revista, DOI, resumo original em inglês e resumo em português — republicações com crédito completo à fonte, não são artigos originais da RBCTC. 6 com texto completo incluído no app."
+  },
+  {
+   "title": "RBCTC Journal",
+   "version": "v1.0.10",
+   "date": "2026-12-09",
+   "kind": "atualizacao",
+   "route": "/projetos/rbctc",
+   "changes": "Verificação de atualização separada por app: o Journal consulta apenas o seu próprio arquivo de versão no portal e não avisa mais de versões do Portal."
+  },
+  {
+   "title": "RBCTC Portal",
+   "version": "v1.1.1",
+   "date": "2026-12-09",
+   "kind": "atualizacao",
+   "route": "/projetos/rbctc",
+   "changes": "Verificação de atualização separada por app: o Portal consulta apenas o seu próprio arquivo de versão no portal e não avisa mais de versões do Journal."
   }
  ]
 }
