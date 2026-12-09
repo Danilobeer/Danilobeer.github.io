@@ -392,6 +392,22 @@
    "kind": "atualizacao",
    "route": "/projetos/rbctc",
    "changes": "Ponte científica: importação de dados de brassagem anonimizados (.json) na aba Submissão — cada observação vira um rascunho local de dataset com o selo “Dataset anonimizado”, sem identificação comercial; arquivo validado e backups completos recusados. O rascunho não é publicação. RBCTC Journal permanece em v1.0.7."
+  },
+  {
+   "title": "RBCTC Journal",
+   "version": "v1.0.8",
+   "date": "2026-12-09",
+   "kind": "atualizacao",
+   "route": "/projetos/rbctc",
+   "changes": "Nova aba “Referências” com 28 trabalhos internacionais de ciência cervejeira (Crossref), com título, autores, ano, revista, DOI e resumo curto — trabalhos externos, com crédito à fonte, não são artigos da RBCTC. 16 de acesso aberto."
+  },
+  {
+   "title": "RBCTC Portal",
+   "version": "v1.0.9",
+   "date": "2026-12-09",
+   "kind": "atualizacao",
+   "route": "/projetos/rbctc",
+   "changes": "Nova aba “Referências” com 28 trabalhos internacionais de ciência cervejeira (Crossref), com título, autores, ano, revista, DOI e resumo curto — trabalhos externos, com crédito à fonte, não são artigos da RBCTC. 16 de acesso aberto."
   }
  ]
 }
