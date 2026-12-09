@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RBCTC — Revista Científica (apps v1.0.7) — Ecossistema DP Corp</title>
+  <title>RBCTC — Revista Científica (Journal v1.0.7 · Portal v1.0.8) — Ecossistema DP Corp</title>
   <meta name="description" content="Revista Brasileira de Ciência e Tecnologia Cervejeira (Brazilian Journal of Brewing Science and Technology) — Diamond Open Access em PT/EN/ES. Os apps RBCTC Journal (vermelho-tijolo, leitura) e RBC…" />
   <meta name="theme-color" content="#03060d" />
   <link rel="canonical" href="https://danilobeer.github.io/projetos/rbctc" />
@@ -371,10 +371,10 @@
         </div>
         <div class="proj-pills">
           <span class="pill" style="color:#34d399;border-color:rgba(16,185,129,0.38);">● Diamond Open Access</span>
-          <span class="pill" style="color:#00f2fe;border-color:color-mix(in srgb, #00f2fe 45%, transparent);">v1.0.7</span>
+          <span class="pill" style="color:#00f2fe;border-color:color-mix(in srgb, #00f2fe 45%, transparent);">Journal v1.0.7 · Portal v1.0.8</span>
           <span class="pill" style="color:#2d7a4c;border-color:color-mix(in srgb, #2d7a4c 45%, transparent);">Ecossistema DPCorp</span>
         </div>
-        <p class="proj-lead">Revista Brasileira de Ciência e Tecnologia Cervejeira (Brazilian Journal of Brewing Science and Technology) — Diamond Open Access em PT/EN/ES. Os apps RBCTC Journal (vermelho-tijolo, leitura) e RBCTC Portal (verde-azulado, edições e submissão) agora importam referências BibTeX e trazem Configurações com tema claro/escuro e idiomas. Só resumos editoriais locais — sem PDF e sem sincronização com o site.</p>
+        <p class="proj-lead">Revista Brasileira de Ciência e Tecnologia Cervejeira (Brazilian Journal of Brewing Science and Technology) — Diamond Open Access em PT/EN/ES. Os apps RBCTC Journal (vermelho-tijolo, leitura) e RBCTC Portal (verde-azulado, edições e submissão) agora importam referências BibTeX e trazem Configurações com tema claro/escuro e idiomas. O Portal v1.0.8 importa dados de fermentação anonimizados exportados pelo console de brassagem, como rascunhos locais de dataset — sem identificação comercial. Só resumos editoriais locais — sem PDF e sem sincronização com o site.</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px;">
           <a href="/#ecossistema" class="btn btn-outline" data-i18n="proj.back">← Todos os <span class="dp-public-count">30</span> Projetos</a>
           <a href="/engenharia" class="btn btn-outline" data-i18n="proj.eng">Padrão de Engenharia</a>
@@ -580,7 +580,7 @@
           <p>Os artigos são resumos editoriais locais — o app não baixa PDFs nem sincroniza com o site da revista. A RBCTC é totalmente separada da Look Beer®.</p>
         </div>
       </div>
-      <h3 style="margin:26px 0 14px;font-size:1.15rem;">RBCTC Portal — v1.0.7</h3>
+      <h3 style="margin:26px 0 14px;font-size:1.15rem;">RBCTC Portal — v1.0.8</h3>
       <div class="manual-steps">
         <div class="manual-step" data-i18n-html="proj.man.rbctcp.01">
           <div class="manual-step-head">
@@ -604,6 +604,7 @@
             <li>Ler artigos: na aba Artigos, busque por título, área ou status (Publicado, Em revisão, Rascunho), favorite e compartilhe.</li>
             <li>Importar BibTeX: na aba Artigos, cole o texto .bib na caixa “Importar BibTeX” e toque no botão. Cada referência vira um artigo local (título, área, edição e resumo); títulos já existentes são ignorados.</li>
             <li>Referência BibTeX: no card de um artigo, toque em BibTeX para copiar a referência pronta para LaTeX e gerenciadores como Zotero e JabRef. Na aba Sobre, Exportar BibTeX (.bib) baixa todas as referências de uma vez.</li>
+            <li>Importar dados de brassagem anonimizados: na aba Submissão, toque em “Importar dados anonimizados (.json)” e escolha o arquivo exportado pelo console de brassagem. Cada observação vira um rascunho local de dataset (área “Bioprocessos”, código interno RBCTC-2026-NNN) com o selo “Dataset anonimizado” — dados anonimizados, sem identificação comercial, aguardando revisão; não é publicação. Arquivos fora do formato anonimizado (por exemplo, o backup completo do console) são recusados.</li>
             <li>Submeter: na aba Submissão, siga o checklist do autor (COPE, CC-BY 4.0, zero APC) e salve seu manuscrito como rascunho local.</li>
             <li>Acompanhar rascunhos: cada rascunho salvo recebe um código interno de controle (ex.: RBCTC-2026-001) e um status (Rascunho, Em revisão, Submetido, Aceito ou Publicado). O resumo “Rascunhos por status” mostra quantos há em cada etapa. Atenção: o código interno é só organização local — não é um DOI nem um protocolo oficial de submissão.</li>
             <li>Exportar: salve edições e artigos em JSON.</li>
@@ -664,6 +665,7 @@
             <h3>Novidades desta versão</h3>
           </div>
           <ul>
+            <li><strong>v1.0.8 (09/12/2026):</strong> ponte científica — importação de dados de brassagem anonimizados (.json) na aba Submissão: cada observação vira um rascunho local de dataset com o selo “Dataset anonimizado”, sem identificação comercial; o arquivo é validado (formato, OG/FG, ABV e atenuação recalculados) e backups completos do console são recusados. O rascunho não é publicação — a submissão oficial continua pelo portal da revista, após revisão.</li>
             <li><strong>v1.0.7 (08/12/2026):</strong> manuais e interface reconstruídos em PT/EN/ES — mesmas funções, sem mudança de comportamento.</li>
             <li>Identidade visual própria nova: verde-azulado #2A9D8F sobre fundo escuro, tipografia serifada e ícone de portal clássico — a identidade do portal da revista, distinta do Journal (vermelho) e inspirada no que há de melhor em Zotero, Mendeley e ResearchGate (edições, submissão e referências), sem copiar marca ou arte de ninguém. A RBCTC continua totalmente separada da Look Beer.</li>
             <li>Configurações (⚙): novo botão na barra de abas com aparência (escuro/claro), idioma (português, inglês ou espanhol), verificação honesta de atualização, limpar dados locais, sobre/versão e redefinir preferências — tudo salvo só neste aparelho.</li>
@@ -755,7 +757,7 @@
           <h3>Especificações</h3>
           <div class="spec-list">
             <div class="spec-row"><span>Status</span><strong style="color:#34d399;">● Diamond Open Access</strong></div>
-            <div class="spec-row"><span>Versão</span><strong>v1.0.7</strong></div>
+            <div class="spec-row"><span>Versão</span><strong>Journal v1.0.7 · Portal v1.0.8</strong></div>
             <div class="spec-row"><span>Plataforma</span><strong>Web (React 19 / Supabase) + App Android (Compose / Room)</strong></div>
             <div class="spec-row"><span>Regime / Licença</span><strong>Artigos em CC-BY 4.0 · Infraestrutura DPCorp</strong></div>
             <div class="spec-row"><span>Grupo Controlador</span><strong>DPCorp · Grupo DP</strong></div>
