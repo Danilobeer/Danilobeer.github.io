@@ -440,6 +440,14 @@
    "kind": "atualizacao",
    "route": "/projetos/rbctc",
    "changes": "Verificação de atualização separada por app: o Portal consulta apenas o seu próprio arquivo de versão no portal e não avisa mais de versões do Journal."
+  },
+  {
+   "title": "Preço Certo Pro",
+   "version": "v1.4.0",
+   "date": "2026-12-11",
+   "kind": "atualizacao",
+   "route": "/projetos/preco-certo-pro",
+   "changes": "Imagem do produto maior no card de resultado (84→132px) e galeria de fotos em tela cheia ao tocar na imagem, usando todas as imagens que a VTEX/Ri Happy já devolvia em items[].images[] e antes eram descartadas: navegação por setas, swipe e miniaturas, contador, legenda e zoom. Produto com uma foto só abre ampliado sem quebrar."
   }
  ]
 }

@@ -527,11 +527,11 @@
    "id": "30",
    "logo": "/assets/logos/preco-certo-pro.webp",
    "name": "Preço Certo Pro",
-   "package": "br.com.dpcorp.precocerto",
+   "package": "br.com.grupoempresas.dp.consultorpreco",
    "route": "/projetos/preco-certo-pro",
    "slug": "preco-certo-pro",
    "summary": "Consultor mobile de preços e conferência operacional para varejo e equipes comerciais.",
-   "version": "v1.3.0",
+   "version": "v1.4.0",
    "visibility": "public"
   },
   {
