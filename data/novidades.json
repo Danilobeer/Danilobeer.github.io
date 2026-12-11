@@ -9,7 +9,7 @@
       "route": "/projetos/preco-certo-pro",
       "cover": "/assets/logos/preco-certo-pro.webp",
       "badge": "ATUALIZAÇÃO",
-      "summary": "Foto do produto maior e galeria em tela cheia ao tocar nela (todas as fotos do catálogo Ri Happy, com setas, swipe, miniaturas, contador e zoom). Leitor de código de barras corrigido — antes procurava as barras na direção errada e não reconhecia — e agora também lê QR Code no mesmo leitor, sem abrir link automaticamente."
+      "summary": "Foto do produto maior e galeria em tela cheia ao tocar nela (todas as fotos do catálogo Ri Happy, com setas, swipe, miniaturas, contador e zoom). Leitor de código de barras corrigido — antes procurava as barras na direção errada e não reconhecia — e agora também lê QR Code no mesmo leitor, sem abrir link automaticamente. Nova aba Configurações: buscar atualização, modo escuro, tamanho de fonte e idioma pt/en/es."
     },
     {
       "title": "Retoca",
