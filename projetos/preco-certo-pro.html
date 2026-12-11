@@ -157,7 +157,7 @@
     <section id="manual" class="proj-card" style="margin-top:20px;">
       <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// MANUAL DE USO OPERACIONAL</span>
       <h2 style="margin-top:6px;">Como Utilizar na Prática</h2>
-      <p style="color:#94a3b8;margin-bottom:20px;max-width:880px;">Manual completo do Preço Certo Pro em 11 passos: comparador Loja Física vs Digital com scanner nativo de código de barras, regra de cobertura Ri Happy (1P) e listas de impressão de etiquetas. Correção: a versão anterior deste manual descrevia um medidor de margem dentro do app; o app real compara os dois preços e a margem é apurada no console Margem Livre.</p>
+      <p style="color:#94a3b8;margin-bottom:20px;max-width:880px;">Manual completo do Preço Certo Pro em 12 passos: comparador Loja Física vs Digital com scanner nativo de código de barras, regra de cobertura Ri Happy (1P) e listas de impressão de etiquetas. Correção: a versão anterior deste manual descrevia um medidor de margem dentro do app; o app real compara os dois preços e a margem é apurada no console Margem Livre.</p>
       <div class="manual-steps">
         <div class="manual-step">
           <div class="manual-step-head">
@@ -196,7 +196,7 @@
             <span class="manual-badge">PASSO 04</span>
             <h3>Bipar com a câmera</h3>
           </div>
-          <p>Toque no botão laranja da câmera para abrir o scanner nativo. Aponte para o código de barras da embalagem até o bip: o leitor decodifica EAN-13, UPC-A e EAN-8 100% offline, sem nenhum SDK externo.</p>
+          <p>Toque no botão laranja da câmera para abrir o leitor. Aponte para o código de barras da embalagem até o bip: o leitor reconhece EAN-13, EAN-8, UPC-A/UPC-E, Code 128, Code 39 e ITF, 100% offline (decodificador ZXing, licença Apache-2.0). Na v1.4.0 o leitor foi corrigido: antes ele procurava as barras na direção errada do frame da câmera e quase nunca reconhecia em retrato.</p>
           <ul>
             <li>Use o botão de flash em gôndolas com pouca luz.</li>
             <li>A vibração confirma a leitura; o código vai direto para a busca.</li>
@@ -272,6 +272,17 @@
             <li>Navegue pelas setas, deslizando o dedo ou tocando nas miniaturas; o contador mostra “2 de 5”.</li>
             <li>Toque na foto aberta para dar zoom; toque de novo para voltar. O ✕ fecha a galeria.</li>
             <li>Se o catálogo só tiver uma foto daquele produto, a galeria mostra essa uma ampliada.</li>
+          </ul>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head">
+            <span class="manual-badge">PASSO 12</span>
+            <h3>Ler QR Code (v1.4.0)</h3>
+          </div>
+          <p>O mesmo leitor também reconhece <strong>QR Code</strong>, sem app externo. Se o QR tiver código/EAN ou for link de produto, o app busca o produto direto.</p>
+          <ul>
+            <li>QR de texto ou link qualquer: o app mostra o conteúdo e você decide — buscar, copiar ou abrir o link com confirmação. Nada abre sozinho.</li>
+            <li>Toque na tela do leitor para focar; use o flash em gôndola escura.</li>
           </ul>
         </div>
       </div>
