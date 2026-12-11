@@ -531,7 +531,7 @@
    "route": "/projetos/preco-certo-pro",
    "slug": "preco-certo-pro",
    "summary": "Consultor mobile de preços e conferência operacional para varejo e equipes comerciais.",
-   "version": "v1.4.0",
+   "version": "v1.4.1",
    "visibility": "public"
   },
   {

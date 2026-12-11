@@ -3,6 +3,16 @@
   "items": [
     {
       "title": "Preço Certo Pro",
+      "version": "v1.4.1",
+      "date": "2026-12-11",
+      "type": "app",
+      "route": "/projetos/preco-certo-pro",
+      "cover": "/assets/logos/preco-certo-pro.webp",
+      "badge": "ATUALIZAÇÃO",
+      "summary": "Leitor com foco corrigido: a câmera não fica mais borrada — foco contínuo de verdade, toque no código para focar, zoom para código pequeno e a barrinha verde de varredura subindo e descendo na moldura enquanto procura."
+    },
+    {
+      "title": "Preço Certo Pro",
       "version": "v1.4.0",
       "date": "2026-12-11",
       "type": "app",
