@@ -1,5 +1,5 @@
 /*
- * DPCorp Local Identity & Privacy Guard (Sem Firebase / Sem Nuvem Externa)
+ * DPCorp Local Identity & Privacy Guard (Sem Nuvem Externa)
  * Gerencia contas locais, sessao de usuario, bloqueio por PIN/chave local e
  * privacidade sem enviar dados a servidores de terceiros.
  */
@@ -26,7 +26,7 @@
       if (raw) return JSON.parse(raw);
     } catch (_) {}
     return {
-      mode: "local-only-no-firebase",
+      mode: "local-only",
       privacy: {
         telemetryEnabled: false,
         externalAuthProvider: "none",
@@ -110,6 +110,6 @@
     logoutLocalSession,
     getCurrentSession,
     listLocalAccounts,
-    isFirebaseEnabled: false
+    isExternalCloudEnabled: false
   };
 })();
