@@ -199,19 +199,75 @@
     .news-body p { color:var(--text-secondary); font-size:0.92rem; }
     .news-link { display:inline-block; margin-top:12px; font-size:0.88rem; font-weight:600; color:var(--cyan); }
     .news-count { font-family:'JetBrains Mono',monospace; font-size:0.8rem; color:var(--text-muted); margin-top:14px; }
-    .upd-list { display:flex; flex-direction:column; gap:0; margin-top:26px; border-left:2px solid rgba(0,242,254,0.25); padding-left:0; }
-    .upd-item { display:flex; gap:16px; padding:18px 0 18px 22px; position:relative; border-bottom:1px solid rgba(255,255,255,0.06); }
-    .upd-dot { flex-shrink:0; width:34px; height:34px; border-radius:50%; background:#0b1226; border:1px solid rgba(0,242,254,0.45); color:#00f2fe; font-family:'JetBrains Mono',monospace; font-size:0.78rem; font-weight:700; display:grid; place-items:center; margin-left:-40px; }
-    .upd-item.upd-latest .upd-dot { background:#00f2fe; color:#03060d; }
-    .upd-body h3 { font-size:1.05rem; margin-bottom:2px; }
-    .upd-ver { font-size:0.8rem; color:var(--cyan); }
-    .upd-body p { color:var(--text-secondary); font-size:0.92rem; }
     .note-card { margin-top:34px; background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:16px; padding:22px 24px; }
     .note-card h2 { font-size:1.05rem; margin-bottom:8px; }
     .note-card p { color:var(--text-secondary); font-size:0.92rem; }
     .note-card p + p { margin-top:10px; }
     .note-card code { font-family:'JetBrains Mono',monospace; font-size:0.82rem; background:rgba(0,242,254,0.08); padding:2px 6px; border-radius:6px; }
     @media (max-width: 860px) { .news-grid { grid-template-columns:1fr; } }
+    /* Atualizações modernizadas (13/12/2026): busca, filtros e linha do tempo por dia */
+    .upd-toolbar { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:26px 0 6px; }
+    .upd-search { flex:1 1 260px; display:flex; align-items:center; gap:10px; background:rgba(255,255,255,0.04);
+      border:1px solid var(--border-subtle); border-radius:999px; padding:11px 18px; transition:border-color .2s; }
+    .upd-search:focus-within { border-color:var(--cyan-border); }
+    .upd-search svg { flex-shrink:0; color:var(--text-muted); }
+    .upd-search input { flex:1; min-width:0; background:none; border:none; outline:none; color:var(--text-primary);
+      font:inherit; font-size:0.95rem; }
+    .upd-search input::placeholder { color:var(--text-muted); }
+    .upd-jump { padding:11px 18px; border-radius:999px; border:1px solid var(--cyan-border);
+      background:var(--cyan-dim); color:var(--cyan); font-size:0.88rem; font-weight:700; cursor:pointer; transition:all .2s; }
+    .upd-jump:hover { background:rgba(0,242,254,0.16); }
+    .upd-list { margin-top:14px; }
+    .upd-day { position:relative; padding-left:30px; }
+    .upd-day::before { content:""; position:absolute; left:9px; top:26px; bottom:-6px; width:2px;
+      background:linear-gradient(180deg, rgba(0,242,254,0.45), rgba(0,242,254,0.08)); }
+    .upd-day:last-child::before { bottom:auto; height:calc(100% - 40px); }
+    .upd-day-head { display:flex; align-items:center; gap:12px; width:100%; text-align:left; cursor:pointer;
+      background:none; border:none; color:inherit; font:inherit; padding:20px 0 12px; }
+    .upd-day-dot { position:absolute; left:2px; top:26px; width:16px; height:16px; border-radius:50%;
+      background:#03060d; border:3px solid #00f2fe; box-shadow:0 0 14px rgba(0,242,254,0.5); }
+    .upd-day-title { font-size:1.08rem; font-weight:800; letter-spacing:-0.01em; }
+    .upd-day-count { font-size:0.74rem; color:var(--text-muted); border:1px solid var(--border-subtle);
+      padding:2px 10px; border-radius:999px; white-space:nowrap; }
+    .upd-day-chev { margin-left:auto; color:var(--cyan); font-size:1rem; }
+    .upd-day-body { display:flex; flex-direction:column; gap:12px; padding-bottom:8px; }
+    .upd-card { display:flex; gap:16px; background:var(--bg-card); border:1px solid var(--border-subtle);
+      border-radius:16px; padding:18px 20px; transition:border-color .2s, transform .2s; }
+    .upd-card:hover { border-color:var(--cyan-border); transform:translateY(-1px); }
+    .upd-card.upd-latest { border-color:rgba(0,242,254,0.55);
+      background:linear-gradient(135deg, rgba(0,242,254,0.09), var(--bg-card) 55%);
+      box-shadow:0 0 26px rgba(0,242,254,0.14); }
+    .upd-logo { position:relative; flex-shrink:0; width:52px; height:52px; border-radius:14px; overflow:hidden;
+      display:grid; place-items:center; background:linear-gradient(135deg,#0b1226,#062a33);
+      border:1px solid rgba(255,255,255,0.14); }
+    .upd-logo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .upd-mono { font-family:'JetBrains Mono',monospace; font-weight:800; font-size:1rem; color:rgba(0,242,254,0.9); }
+    .upd-main { min-width:0; flex:1; }
+    .upd-head { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:6px; }
+    .upd-head h3 { font-size:1.04rem; margin:0; }
+    .upd-ver { font-size:0.78rem; font-weight:700; color:#03060d;
+      background:linear-gradient(135deg,#00f2fe,#38bdf8); padding:2px 10px; border-radius:999px; }
+    .upd-kind { font-family:'JetBrains Mono',monospace; font-size:0.64rem; font-weight:700; letter-spacing:0.08em;
+      padding:3px 9px; border-radius:999px; border:1px solid; }
+    .kind-upd { color:#7dd3fc; border-color:rgba(125,211,252,0.45); background:rgba(56,189,248,0.08); }
+    .kind-new { color:#34d399; border-color:rgba(52,211,153,0.45); background:rgba(16,185,129,0.09); }
+    .kind-portal { color:#fbbf24; border-color:rgba(251,191,36,0.45); background:rgba(245,158,11,0.09); }
+    .upd-newest { font-family:'JetBrains Mono',monospace; font-size:0.64rem; font-weight:800; letter-spacing:0.08em;
+      color:#03060d; background:#34d399; padding:3px 9px; border-radius:999px; }
+    .upd-changes { color:var(--text-secondary); font-size:0.93rem; }
+    .upd-changes.clamp { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+    .upd-foot { display:flex; flex-wrap:wrap; gap:16px; align-items:center; margin-top:8px; }
+    .upd-foot .news-link { margin-top:0; }
+    .upd-more { background:none; border:none; padding:0; cursor:pointer; font:inherit;
+      font-size:0.88rem; font-weight:600; color:var(--text-secondary); }
+    .upd-more:hover { color:var(--cyan); }
+    @media (max-width: 560px) {
+      .upd-day { padding-left:22px; }
+      .upd-card { padding:15px 16px; gap:13px; }
+      .upd-logo { width:44px; height:44px; border-radius:12px; }
+      .upd-day-title { font-size:0.98rem; }
+    }
+
   </style>
 
   <script type="application/ld+json">
@@ -322,7 +378,14 @@
       ficam sempre no topo. Cada cartão leva à página do projeto, com manual, prints reais e ficha técnica.
     </p>
 
-    <div class="news-filters" role="group" aria-label="Filtrar novidades">
+
+    <div class="upd-toolbar" style="margin-top:22px;">
+      <label class="upd-search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+        <input id="newsSearch" type="search" placeholder="Buscar lançamento por nome ou palavra…" aria-label="Buscar nas novidades" />
+      </label>
+    </div>
+
+    <div class="news-filters" role="group" aria-label="Filtrar novidades" style="margin-top:14px;">
       <button class="filter-btn active" data-news-filter="todos" type="button">Todos</button>
       <button class="filter-btn" data-news-filter="app" type="button">Aplicativos</button>
       <button class="filter-btn" data-news-filter="jogo" type="button">Jogos</button>
@@ -359,7 +422,7 @@
       </div>
     </div>
   </footer>
-  <script src="/assets/js/novidades.js?v=1" defer></script>
+  <script src="/assets/js/novidades.js?v=2" defer></script>
   <script src="/assets/js/nav.js?v=11" defer></script>
   <script src="/assets/js/i18n.js?v=11" defer></script>
   <script src="/assets/js/portal-ux.js?v=2" defer></script>
