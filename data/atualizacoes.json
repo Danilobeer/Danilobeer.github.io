@@ -536,6 +536,14 @@
       "route": "/projetos/retoca",
       "kind": "atualizacao",
       "changes": "Redesign visual completo a pedido do dono (estava “sem graça”): sai o âmbar de quarto escuro com serifa itálica, entra identidade própria de estúdio de bolso — gradiente coral → violeta → azul, marca de obturador desenhada, tela inicial “Sua foto, do seu jeito” com projetos recentes tocáveis, abas com ícones, chips de filtro com cor, controles deslizantes redesenhados, tema claro papel quente e escuro tinta-violeta, ícone novo. Nenhuma função removida: editor, filtros, corte/giro, desenho, texto, projetos e Troca de Rosto Simples com consentimento e marca “Feito com IA”. Verificação de atualização pelo arquivo de versão próprio. Instala por cima da v1.0.5 sem desinstalar."
+    },
+    {
+      "title": "CineCasa",
+      "version": "v1.4.0",
+      "date": "2026-12-13",
+      "route": "/projetos/auracast-tv",
+      "kind": "atualizacao",
+      "changes": "Identidade visual completa “Sessão em Casa” a pedido do dono (estava sem identidade): cortina bordô, letreiro âmbar com lâmpadas, bilhete creme, tipografia de cinema embutida, ícone novo (adaptive icon) e capa/logo do portal coerentes. Configurações de verdade: tema claro/escuro/automático (segue o aparelho), idioma pt/en/es, tamanho de fonte e verificação de atualização pelo arquivo de versão próprio, com falha honesta sem conexão. Todas as funções mantidas: biblioteca, fila, player Plyr, Modo TV, busca, favoritos, retomada, velocidade e temporizador. Limite honesto: sem cast real (Chromecast/DLNA). Instala por cima da v1.3.6 sem desinstalar."
     }
   ]
 }

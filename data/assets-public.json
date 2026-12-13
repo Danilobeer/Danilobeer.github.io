@@ -110,8 +110,8 @@
       "package": "br.com.dpcorp.auracast",
       "route": "/projetos/auracast-tv",
       "slug": "auracast-tv",
-      "summary": "Biblioteca e fila de mídia local com player próprio, Modo TV, favoritos e retomada — sem cast real.",
-      "version": "v1.3.6",
+      "summary": "Cinema em casa com cara própria (v1.4.0): letreiro âmbar sobre cortina bordô, biblioteca e fila de mídia local, player próprio, Modo TV, favoritos, retomada, tema claro/escuro/automático e fonte ajustável — sem cast real, sem conta.",
+      "version": "v1.4.0",
       "visibility": "public"
     },
     {

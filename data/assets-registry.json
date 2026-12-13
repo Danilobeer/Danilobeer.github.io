@@ -115,9 +115,9 @@
       "visibility": "public"
     },
     {
-      "apk_file": "AuraCastTV-v1.3.6-SemAuth.apk",
-      "apk_size_mb": 2.26,
-      "apk_version": "v1.3.6",
+      "apk_file": "AuraCastTV-v1.4.0-SemAuth.apk",
+      "apk_size_mb": 2.34,
+      "apk_version": "v1.4.0",
       "brand": "DPCorp",
       "cat_key": "android",
       "category": "Streaming · Smart TV",
@@ -128,8 +128,8 @@
       "package": "br.com.dpcorp.auracast",
       "route": "/projetos/auracast-tv",
       "slug": "auracast-tv",
-      "summary": "Biblioteca e fila de mídia local com player próprio, Modo TV, favoritos e retomada — sem cast real.",
-      "version": "v1.3.6",
+      "summary": "Cinema em casa com cara própria (v1.4.0): letreiro âmbar sobre cortina bordô, biblioteca e fila de mídia local, player próprio, Modo TV, favoritos, retomada, tema claro/escuro/automático e fonte ajustável — sem cast real, sem conta.",
+      "version": "v1.4.0",
       "visibility": "public"
     },
     {

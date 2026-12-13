@@ -2,6 +2,16 @@
   "_comment": "Fonte de dados da aba Novidades (/novidades). Ordem: do lançamento MAIS RECENTE para o mais antigo. Para anunciar um lançamento novo, adicione um objeto no TOPO desta lista (e, se quiser, um <item> no feed.xml). Campos: title, type (app|jogo|projeto|portal), version, date (AAAA-MM-DD), cover (capa em /assets — exibida quando o arquivo já estiver no GitHub; sem o arquivo, o cartão mostra o monograma), route, summary, badge.",
   "items": [
     {
+      "title": "CineCasa",
+      "version": "v1.4.0",
+      "date": "2026-12-13",
+      "type": "app",
+      "route": "/projetos/auracast-tv",
+      "cover": "/assets/logos/auracast-tv.webp",
+      "summary": "Nova cara: identidade “Sessão em Casa” com letreiro âmbar e cortina bordô, ícone novo, tema claro/escuro/automático, fonte ajustável e verificação de atualização honesta — mesmas funções, com personalidade.",
+      "badge": "ATUALIZAÇÃO"
+    },
+    {
       "title": "Retoca",
       "version": "v1.0.6",
       "date": "2026-12-13",
