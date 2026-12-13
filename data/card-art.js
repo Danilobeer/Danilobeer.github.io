@@ -15,6 +15,7 @@ window.EMBED_IMG = {"/assets/command-center.webp": "data:image/webp;base64,UklGR
     var imgs = (root || document).querySelectorAll ? (root || document).querySelectorAll('img') : [];
     for (var i = 0; i < imgs.length; i++) swap(imgs[i]);
   }
+  window.__dpArtScan = scan;
   scan(document);
   new MutationObserver(function (muts) {
     for (var i = 0; i < muts.length; i++) {
