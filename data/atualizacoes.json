@@ -1000,6 +1000,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Correção da navegação por cidade em /piracidade: as pílulas das 24 cidades eram só texto e agora são botões que abrem a página da cidade (endereço #cidade/<slug>), com faixa nas cores da bandeira/brasão, motivo desenhado, traço de identidade, apelido verificado em fonte pública quando existe (17 cidades; sem apelido inventado), população, tempo da cidade via Open-Meteo e notícias só daquela cidade com crédito e link da fonte; cidade sem notícia na edição mostra estado honesto. Identidade-mãe creme/verde-escuro/dourado mantida; contadores intactos."
+    },
+    {
+      "title": "PiraCidade — imagem e notícia de cada cidade",
+      "version": "portal",
+      "date": "2026-12-13",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Banner de cada página de cidade em /piracidade agora tem imagem da cidade (ilustrativa gerada, rotulada; Piracicaba com a foto do rio já do projeto) sob véu na cor da identidade da cidade. Edição de 13/12/2026 com notícia real recente por cidade onde há fonte pública, resumo reescrito com título próprio, pontos principais, crédito e link secundário para a fonte original; a leitura abre dentro do PiraCidade, mantendo o tráfego no portal. Cidade sem fonte recente mantém estado honesto, sem notícia inventada. Contadores intactos."
     }
   ]
 }

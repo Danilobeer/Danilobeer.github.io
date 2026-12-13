@@ -2,6 +2,16 @@
   "_comment": "Fonte de dados da aba Novidades (/novidades). Ordem: do lançamento MAIS RECENTE para o mais antigo. Para anunciar um lançamento novo, adicione um objeto no TOPO desta lista (e, se quiser, um <item> no feed.xml). Campos: title, type (app|jogo|projeto|portal), version, date (AAAA-MM-DD), cover (capa em /assets — exibida quando o arquivo já estiver no GitHub; sem o arquivo, o cartão mostra o monograma), route, summary, badge.",
   "items": [
     {
+      "title": "PiraCidade — imagem e notícia de cada cidade",
+      "version": "portal",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/piracidade",
+      "cover": "/assets/piracidade-capa.webp",
+      "summary": "Cada uma das 24 cidades da RMP ganhou imagem própria no banner da sua página e notícia recente da cidade, lida dentro do PiraCidade com resumo, pontos principais e crédito à fonte.",
+      "badge": "NOVIDADE"
+    },
+    {
       "title": "PiraCidade — página de cada cidade",
       "version": "portal",
       "date": "2026-12-13",
