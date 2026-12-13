@@ -1,17 +1,19 @@
 /**
  * DPCorp Backend — cliente do web app Apps Script + Planilhas (Fase 1).
  *
- * COMO CONFIGURAR: depois do deploy do projeto Apps Script como web app
- * (Acesso: qualquer pessoa; Executar como: eu), cole a URL /exec aqui em
- * BACKEND_URL (ou defina window.DPCORP_BACKEND_URL antes deste script).
- * Enquanto estiver vazio, a seção do backend em /admin/ mostra "não configurado".
+ * CONFIGURADO em 12/12/2026: web app Apps Script implantado por Danilo
+ * (Acesso: qualquer pessoa; Executar como: dono). A URL /exec abaixo é
+ * pública por desenho — as ações de dados exigem login/token no servidor;
+ * só ping/resumo/tem_dono respondem sem autenticação. window.DPCORP_BACKEND_URL
+ * pode sobrescrever para testes.
  *
  * Segurança: nenhuma senha ou segredo fica neste arquivo. O login devolve um
  * token de sessão guardado só em sessionStorage (some ao fechar a aba).
  * O login de visitante continua 100% local (DPCorpLocalAuth) e opcional.
  */
 (function () {
-  var BACKEND_URL = (window.DPCORP_BACKEND_URL || '').trim();
+  var BACKEND_URL = (window.DPCORP_BACKEND_URL ||
+    'https://script.google.com/macros/s/AKfycbxhaJVo5SV5shljYTgQjQ4sdpdbBx_Ui_hzOdqtff34VxbzsAbPIyyZ4dAd33uHCi8e/exec').trim();
   var TOKEN_KEY = 'dpcorp_backend_token';
   var USER_KEY = 'dpcorp_backend_user';
 
