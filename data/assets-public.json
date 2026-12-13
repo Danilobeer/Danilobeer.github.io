@@ -25,11 +25,11 @@
       "apk_size_mb": 2.33
     },
     {
-      "apk_file": "AEGIS_CORE-v1.0.10-SemAuth.apk",
+      "apk_file": "AEGIS_CORE-v1.0.11-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_size_mb": 2.28,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.10",
+      "apk_version": "v1.0.11",
       "brand": "DPCorp",
       "cat_key": "seguranca",
       "category": "Segurança · Privacidade Mobile",
@@ -41,15 +41,15 @@
       "route": "/projetos/aegis-core",
       "slug": "aegis-core",
       "summary": "Auditoria local de higiene do aparelho (Higiene Digital) e gestor local de listas de bloqueio (Silêncio Total) — tudo offline, sem conta.",
-      "version": "Higiene Digital v1.0.10 · Silêncio Total v1.0.10",
+      "version": "Higiene Digital v1.0.11 · Silêncio Total v1.0.11",
       "visibility": "public"
     },
     {
-      "apk_file": "DPNetControl-v2.1.11-SemAuth.apk",
+      "apk_file": "DPNetControl-v2.1.12-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_size_mb": 2.28,
       "apk_target_sdk": 34,
-      "apk_version": "v2.1.11",
+      "apk_version": "v2.1.12",
       "brand": "DPCorp",
       "cat_key": "seguranca",
       "category": "Segurança & Rede",
@@ -61,7 +61,7 @@
       "route": "/projetos/dpnetcontrol",
       "slug": "dpnetcontrol",
       "summary": "Ferramentas de rede: ping real, teste rápido, varredura da LAN e calculadora de sub-rede — tudo local, sem conta.",
-      "version": "v2.1.11",
+      "version": "v2.1.12",
       "visibility": "public"
     },
     {
@@ -120,9 +120,9 @@
       "visibility": "public"
     },
     {
-      "apk_file": "AuraCastTV-v1.4.2-SemAuth.apk",
+      "apk_file": "AuraCastTV-v1.4.3-SemAuth.apk",
       "apk_size_mb": 2.33,
-      "apk_version": "v1.4.2",
+      "apk_version": "v1.4.3",
       "brand": "DPCorp",
       "cat_key": "android",
       "category": "Streaming · Smart TV",
@@ -133,14 +133,14 @@
       "package": "br.com.dpcorp.auracast",
       "route": "/projetos/auracast-tv",
       "slug": "auracast-tv",
-      "summary": "Cinema em casa com cara própria (v1.4.2): letreiro âmbar sobre cortina bordô, biblioteca e fila de mídia local, player próprio, Modo TV, favoritos, retomada, tema claro/escuro/automático e fonte ajustável — sem cast real, sem conta.",
-      "version": "v1.4.2",
+      "summary": "Cinema em casa com cara própria (v1.4.3): letreiro âmbar sobre cortina bordô, biblioteca e fila de mídia local, player próprio, Modo TV, favoritos, retomada, tema claro/escuro/automático e fonte ajustável — sem cast real, sem conta.",
+      "version": "v1.4.3",
       "visibility": "public"
     },
     {
-      "apk_file": "DPMultiTela-v2.3.9-SemAuth.apk",
+      "apk_file": "DPMultiTela-v2.3.10-SemAuth.apk",
       "apk_size_mb": 2.26,
-      "apk_version": "v2.3.9",
+      "apk_version": "v2.3.10",
       "brand": "DPCorp",
       "cat_key": "android",
       "category": "Produtividade · Multi-Display",
@@ -152,7 +152,7 @@
       "route": "/projetos/dpmultitela",
       "slug": "dpmultitela",
       "summary": "Planejador de setups multi-tela: modelos prontos, duplicação, modo apresentação e ordem por arrastar — sem cast real.",
-      "version": "v2.3.9",
+      "version": "v2.3.10",
       "visibility": "public"
     },
     {
@@ -349,11 +349,11 @@
       "visibility": "public"
     },
     {
-      "apk_file": "CoreStudioFlow-v1.0.10-SemAuth.apk",
+      "apk_file": "CoreStudioFlow-v1.0.11-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_size_mb": 2.27,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.10",
+      "apk_version": "v1.0.11",
       "brand": "Core Studios",
       "cat_key": "midia",
       "category": "Mídia · Esteira FFmpeg & SHA-256",
@@ -364,16 +364,16 @@
       "package": "br.com.corestudios.flow",
       "route": "/projetos/decupagem",
       "slug": "decupagem",
-      "summary": "Organize vídeos do roteiro à entrega (v1.0.10): começo guiado em linguagem simples, exemplo pronto de um toque, projetos com modelos, quadro de tarefas e fila de entrega (simulação local, sem render real) — offline, sem conta.",
-      "version": "v1.0.10",
+      "summary": "Organize vídeos do roteiro à entrega (v1.0.11): começo guiado em linguagem simples, exemplo pronto de um toque, projetos com modelos, quadro de tarefas e fila de entrega (simulação local, sem render real) — offline, sem conta.",
+      "version": "v1.0.11",
       "visibility": "public"
     },
     {
-      "apk_file": "DPOmniDeskIA-v1.0.7-SemAuth.apk",
+      "apk_file": "DPOmniDeskIA-v1.0.8-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_size_mb": 2.28,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.7",
+      "apk_version": "v1.0.8",
       "brand": "DPCorp",
       "cat_key": "ia",
       "category": "IA · Atendimento Multi-Fila Isolado",
@@ -385,7 +385,7 @@
       "route": "/projetos/protocolo",
       "slug": "protocolo",
       "summary": "Central de atendimento multi-fila: tickets com etiquetas, SLA, respostas prontas e copiloto local — sem IA real.",
-      "version": "v1.0.7",
+      "version": "v1.0.8",
       "visibility": "public"
     },
     {
@@ -564,11 +564,11 @@
       "visibility": "public"
     },
     {
-      "apk_file": "DPFinancas-v1.0.6-SemAuth.apk",
+      "apk_file": "DPFinancas-v1.0.7-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_size_mb": 2.86,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.6",
+      "apk_version": "v1.0.7",
       "brand": "DPCorp",
       "cat_key": "operacoes",
       "category": "Finanças · Pessoal & PME",
@@ -580,15 +580,15 @@
       "route": "/projetos/pode-gastar",
       "slug": "pode-gastar",
       "summary": "Controle financeiro pessoal offline com semáforo do bolso: o envelope da semana em verde/amarelo/vermelho, Safe-to-Spend, patrimônio líquido, planejador de dívidas avalanche/bola de neve, contas fixas, metas, valores emprestados e manual visual anotado com prints numerados — em reais, sem conta e sem Firebase.",
-      "version": "v1.0.6",
+      "version": "v1.0.7",
       "visibility": "public"
     },
     {
-      "apk_file": "DPCurta-v1.0.7-SemAuth.apk",
+      "apk_file": "DPCurta-v1.0.8-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_size_mb": 2.27,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.7",
+      "apk_version": "v1.0.8",
       "brand": "DPCorp",
       "cat_key": "android",
       "category": "Android · Edição de Vídeo",
@@ -599,8 +599,8 @@
       "package": "br.com.dpcorp.dpcurta",
       "route": "/projetos/corta-cena",
       "slug": "corta-cena",
-      "summary": "Editor de vídeo offline que se explica sozinho (v1.0.7): começo guiado com exemplo pronto, corte por toque (dividir no ponto, aparar deslizando), volume/velocidade/fade por clipe, música de fundo, desfazer e exportação MP4/WebM com compartilhar — sem conta.",
-      "version": "v1.0.7",
+      "summary": "Editor de vídeo offline que se explica sozinho (v1.0.8): começo guiado com exemplo pronto, corte por toque (dividir no ponto, aparar deslizando), volume/velocidade/fade por clipe, música de fundo, desfazer e exportação MP4/WebM com compartilhar — sem conta.",
+      "version": "v1.0.8",
       "visibility": "public"
     },
     {
@@ -894,11 +894,11 @@
       "visibility": "public"
     },
     {
-      "apk_file": "DPPontoDePartida-v1.0.3-SemAuth.apk",
+      "apk_file": "DPPontoDePartida-v1.0.4-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_size_mb": 2.32,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.3",
+      "apk_version": "v1.0.4",
       "brand": "DPCorp",
       "cat_key": "operacoes",
       "category": "Viagem · Planejamento & Roteiro",
@@ -910,7 +910,7 @@
       "route": "/projetos/ponto-de-partida",
       "slug": "ponto-de-partida",
       "summary": "Planejador de viagens offline: roteiro dia a dia, voos, hotéis, aeroporto, câmbio, salas VIP, tradução, milhas e orçamento — sem conta, sem Firebase, identidade própria Mapa de Papel.",
-      "version": "v1.0.3",
+      "version": "v1.0.4",
       "visibility": "public"
     },
     {

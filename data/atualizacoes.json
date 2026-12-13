@@ -1120,6 +1120,14 @@
       "route": "/projetos/rafael",
       "kind": "atualizacao",
       "changes": "Rebuild endurecido (auditoria de segurança de 13/12/2026): TurnoCerto v1.0.9; Aconchego v1.6.9; Rascunho v1.0.10; FalaPro v1.0.7; Dpify v1.0.10; EscalaFlow 5x2 v1.3.7; Look Beer® v1.0.9; Look BrewLab 4.0 v1.1.8; NoAr v1.0.10; Rafael v1.0.9; GiroSync Global v2.0.8; KineticPulse v1.0.11; TouchLab v1.0.11. A atualização automática passa a baixar só de fontes autorizadas e a conferir pacote e assinatura antes de abrir o instalador; backup automático e tráfego sem criptografia desligados. Mesma assinatura: instala por cima, com dados e configurações preservados. Sem download público nestes apps (homologação interna)."
+    },
+    {
+      "title": "Correção da versão exibida em 10 aplicativos",
+      "version": "10 apps",
+      "date": "2026-12-13",
+      "route": "/projetos/aegis-core",
+      "kind": "atualizacao",
+      "changes": "Correção do APP_VERSION interno (13/12/2026): Higiene Digital v1.0.11; Silêncio Total v1.0.11; CineCasa v1.4.3; Decupagem v1.0.11; CortaCena v1.0.8; Pode Gastar v1.0.7; MultiTela v2.3.10; Rede em Foco v2.1.12; Protocolo v1.0.8; Ponto de Partida v1.0.4. A versão exibida/comparada nas configurações acompanhava a versão anterior e indicava atualização disponível para sempre; agora mostra a versão instalada correta. Mantém o endurecimento de segurança da versão anterior. Mesma assinatura: instala por cima, com dados e configurações preservados. Sem download público nestes apps (homologação interna)."
     }
   ]
 }

@@ -1,10 +1,10 @@
 {
   "app": "MultiTela",
   "package": "br.com.dpcorp.multitela",
-  "version": "2.3.9",
-  "versionName": "2.3.9",
-  "versionCode": 32,
+  "version": "2.3.10",
+  "versionName": "2.3.10",
+  "versionCode": 33,
   "date": "2026-12-13",
-  "apk": "DPMultiTela-v2.3.9-SemAuth.apk",
-  "changelog": "Segurança reforçada: a atualização automática agora só baixa de fontes autorizadas e confere pacote e assinatura antes de instalar; backup automático e tráfego sem criptografia desligados. Instala por cima da versão anterior, com dados e configurações preservados."
+  "apk": "DPMultiTela-v2.3.10-SemAuth.apk",
+  "changelog": "Correção da versão exibida nas configurações: o aplicativo agora mostra a versão instalada correta e não indica atualização disponível sem necessidade. Mantém a segurança reforçada da versão anterior (atualização automática só de fontes autorizadas, com conferência de pacote e assinatura). Instala por cima da versão anterior, com dados e configurações preservados."
 }
