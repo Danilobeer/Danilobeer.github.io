@@ -1,0 +1,10 @@
+{
+  "app": "Pode Gastar",
+  "package": "br.com.dpcorp.dpfinancas",
+  "version": "1.0.5",
+  "versionName": "1.0.5",
+  "versionCode": 6,
+  "date": "2026-12-13",
+  "apk": "DPFinancas-v1.0.5-SemAuth.apk",
+  "changelog": "Nova identidade Semáforo do bolso: envelope da semana em verde/amarelo/vermelho com estado visível, paleta azul-tinta/papel/amarelo-sol, abas com ícones, começo em 1 minuto na tela Hoje, ícone novo envelope com moeda, manual visual anotado com prints reais numerados e legenda botão a botão (dentro do app e no portal) e verificação de atualização pelo arquivo de versão próprio. Funções e dados intactos; instala por cima da v1.0.4."
+}
