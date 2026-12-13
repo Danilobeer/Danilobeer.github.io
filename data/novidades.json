@@ -2,6 +2,16 @@
   "_comment": "Fonte de dados da aba Novidades (/novidades). Ordem: do lançamento MAIS RECENTE para o mais antigo. Para anunciar um lançamento novo, adicione um objeto no TOPO desta lista (e, se quiser, um <item> no feed.xml). Campos: title, type (app|jogo|projeto|portal), version, date (AAAA-MM-DD), cover (capa em /assets — exibida quando o arquivo já estiver no GitHub; sem o arquivo, o cartão mostra o monograma), route, summary, badge.",
   "items": [
     {
+      "title": "Sobre e páginas institucionais no padrão visual da home",
+      "version": "portal",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/sobre",
+      "cover": "/assets/command-center.webp",
+      "summary": "A página Sobre e as demais páginas institucionais ganharam o estilo da página inicial: hero com respiro, cards visuais das cinco frentes e cor de identidade em cada seção.",
+      "badge": "NOVIDADE"
+    },
+    {
       "title": "Portal próprio da RBCTC no ar",
       "version": "portal",
       "date": "2026-12-13",

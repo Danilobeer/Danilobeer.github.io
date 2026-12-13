@@ -1072,6 +1072,14 @@
       "route": "/rbctc",
       "kind": "atualizacao",
       "changes": "Portal próprio da RBCTC publicado em /rbctc (Azul Petróleo #004B87, Âmbar #B86B1B, Verde #2D7A4C, marca hexagonal): capa editorial, sobre a revista Diamond Open Access CC-BY 4.0 com independência editorial, 30 artigos republicados CC-BY 4.0 com crédito completo e leitura interna (6 com texto completo), 28 referências internacionais verificadas no Crossref, submissão/normas com fluxo em preparação declarado, corpo editorial só com nomes reais, contato acadêmico e apps Journal/Portal. Tema claro/escuro/automático, interface pt/en/es, busca e filtros. Página do grupo, portfólio e data/grupo.json apontam para o portal da revista; contadores intactos (50/48/2), portal não é app novo. Domínio definitivo e ISSN seguem pendentes."
+    },
+    {
+      "title": "Sobre e páginas institucionais no padrão visual da home",
+      "version": "portal",
+      "date": "2026-12-13",
+      "route": "/sobre",
+      "kind": "atualizacao",
+      "changes": "Melhoria visual das páginas institucionais no padrão da home nova: Sobre redesenhada com hero em painel, KPIs coloridos e cards visuais das cinco frentes (Aplicativos, Look Beer®, RBCTC, PiraCidade e Olhar Atento); portfólio atualizado para cinco frentes com card do Projeto Olhar Atento; contato, novidades, atualizações, status, privacidade, termos, soluções e engenharia com o mesmo sistema visual (foco visível, contraste e movimento reduzido); cabeçalho das páginas de projeto no mesmo padrão; contadores 50/48/2 conferidos."
     }
   ]
 }

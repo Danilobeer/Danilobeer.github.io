@@ -1,0 +1,130 @@
+/* Padrão visual da home aplicado às páginas institucionais e de projeto
+   (13/12/2026): moldura escura/ciano do grupo, respiro no hero, cards
+   visuais com cor de identidade, foco visível e movimento reduzido. */
+:root {
+  --dp-accent: #00f2fe;
+  --dp-panel: linear-gradient(160deg, rgba(0,242,254,.07), rgba(99,102,241,.05) 45%, rgba(255,255,255,.015));
+  --dp-card: linear-gradient(165deg, #0d1526, #0a101d 70%);
+  --dp-border: rgba(255,255,255,.1);
+  --dp-muted-ok: #a7b4c9;
+}
+body {
+  background:
+    radial-gradient(900px 480px at 85% -120px, rgba(0,242,254,.12), transparent 60%),
+    radial-gradient(760px 420px at -10% 240px, rgba(99,102,241,.1), transparent 60%),
+    #03060d;
+}
+:focus-visible { outline: 3px solid var(--dp-accent); outline-offset: 3px; border-radius: 6px; }
+main h1 { letter-spacing: -.025em; text-wrap: balance; }
+main h2 { letter-spacing: -.015em; text-wrap: balance; }
+.lead, .hero p, .hero-about p, .hero-eng p { color: var(--dp-muted-ok); }
+
+/* Etiquetas de seção como pílulas, igual à home */
+.tag, .section-tag {
+  display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: .72rem;
+  letter-spacing: .09em; text-transform: uppercase; font-weight: 700; color: var(--dp-accent);
+  border: 1px solid rgba(0,242,254,.35); background: rgba(0,242,254,.07);
+  border-radius: 999px; padding: 5px 12px; margin-bottom: 14px;
+}
+.breadcrumb { color: #93a3ba; }
+.breadcrumb a:hover { color: var(--dp-accent); }
+
+/* Hero com respiro em painel, como a home */
+.hero, .hero-about, .hero-eng {
+  background: var(--dp-panel); border: 1px solid var(--dp-border);
+  border-radius: 24px; padding: clamp(26px, 4.5vw, 48px);
+  box-shadow: 0 24px 60px rgba(0,0,0,.45); margin-bottom: 8px;
+}
+.hero-about { border-bottom: 1px solid var(--dp-border); }
+.logo-showcase { border-radius: 20px; }
+
+/* Cards visuais com elevação e cor de identidade */
+.card, .side-card, .infra-card, .sec-card, .dp-social-card, .kpi-box,
+.pillar-box, .hobby-box, .nota, .founder-meta-box {
+  background: var(--dp-card); border: 1px solid var(--dp-border);
+  border-radius: 20px; box-shadow: 0 14px 36px rgba(0,0,0,.35);
+}
+.card, .infra-card, .dp-social-card, .kpi-box { border-top: 3px solid var(--acc, var(--dp-accent)); }
+.card, .infra-card, .dp-social-card { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.card:hover, .infra-card:hover, .dp-social-card:hover {
+  transform: translateY(-3px); border-color: var(--acc, var(--dp-accent));
+  box-shadow: 0 20px 44px rgba(0,0,0,.5);
+}
+.narrative-grid .card:nth-child(1) { --acc: #00f2fe; }
+.narrative-grid .card:nth-child(2) { --acc: #a78bfa; }
+.narrative-grid .card:nth-child(3) { --acc: #f2b705; }
+.kpi-box:nth-child(1) { --acc: #00f2fe; } .kpi-box:nth-child(2) { --acc: #a78bfa; }
+.kpi-box:nth-child(3) { --acc: #34d399; } .kpi-box:nth-child(4) { --acc: #f2a541; }
+.kpi-lbl { color: #93a3ba; }
+.founder-card { border-radius: 24px; box-shadow: 0 24px 64px rgba(0,0,0,.55); }
+
+/* Cards das frentes (mesmo componente da home) */
+.frentes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 18px; }
+.frente-card { position: relative; overflow: hidden; border-radius: 20px; text-decoration: none;
+  background: #0b1221; border: 1px solid rgba(255,255,255,.1); border-top: 4px solid var(--fc, #00f2fe);
+  display: flex; flex-direction: column; transition: transform .2s ease, box-shadow .2s ease; }
+.frente-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0,0,0,.45), 0 0 0 1px var(--fc, #00f2fe); }
+.frente-media { position: relative; height: 118px; overflow: hidden; background: #060912; }
+.frente-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.frente-media::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 30%, rgba(3,6,13,.88)); }
+.frente-media img.frente-logo { position: absolute; left: 14px; bottom: 10px; z-index: 2; width: 46px; height: 46px;
+  border-radius: 12px; object-fit: cover; border: 2px solid var(--fc, #00f2fe); background: #060a14; }
+.frente-body2 { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.frente-body2 .frente-tag { font-family: 'JetBrains Mono', monospace; font-size: .68rem; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--fc, #00f2fe); font-weight: 700; }
+.frente-body2 strong { font-size: 1.08rem; color: #f3f5f8; line-height: 1.25; }
+.frente-body2 span { font-size: .88rem; color: #aebbd2; flex: 1; }
+.frente-body2 .frente-cta { font-weight: 700; font-size: .88rem; color: var(--fc, #00f2fe); }
+.frente-card.clara { background: #f4f1e8; }
+.frente-card.clara strong { color: #0f3d2e; }
+.frente-card.clara .frente-body2 span { color: #40534a; }
+.frente-card.clara .frente-media { background: #f4f1e8; display: flex; align-items: center; justify-content: center; }
+.frente-card.clara .frente-media img { width: auto; max-width: 92%; height: 82%; object-fit: contain; }
+.frente-card.clara .frente-media::after { display: none; }
+.frente-media.arte { display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(120deg, #0d3b1e, #14532d 55%, #7a4d00); font-size: 3rem; }
+.frente-media.arte::after { display: none; }
+
+/* Portfólio: frentes grandes com cor própria e Olhar Atento */
+.frentes .frente { border-top: 4px solid var(--fc, #00f2fe); box-shadow: 0 18px 44px rgba(0,0,0,.4);
+  transition: transform .2s ease, box-shadow .2s ease; }
+.frentes .frente:hover { transform: translateY(-3px); box-shadow: 0 24px 52px rgba(0,0,0,.5), 0 0 0 1px var(--fc, #00f2fe); }
+.f-apps { --fc: #00f2fe; } .f-look { --fc: #f2a541; } .f-rbctc { --fc: #3d9be9; }
+.f-pira { --fc: #c98a1a; } .f-olhar { --fc: #f2b705; background: #0b1a12; }
+.f-olhar .frente-top { background: linear-gradient(120deg, #0d3b1e, #14532d 55%, #7a4d00);
+  border-bottom: 1px solid rgba(242,183,5,.45); }
+.f-olhar .selo { color: #ffd94d; border-color: rgba(242,183,5,.6); background: rgba(242,183,5,.12); }
+.f-olhar .btn-olhar { background: #f2b705; color: #231a00; font-weight: 800; }
+.f-olhar .btn-olhar:hover { background: #ffd94d; }
+
+/* Formulários, filtros e listas (contato/novidades/atualizações/status) */
+input, select, textarea { border-radius: 12px !important; }
+input:focus, select:focus, textarea:focus {
+  outline: 3px solid rgba(0,242,254,.55); outline-offset: 1px; border-color: var(--dp-accent) !important;
+}
+.filter-btn { border-radius: 999px; transition: all .2s ease; }
+.filter-btn[aria-pressed="true"], .filter-btn.active {
+  background: rgba(0,242,254,.12); border-color: var(--dp-accent); color: var(--dp-accent);
+}
+table { border-radius: 16px; overflow: hidden; }
+tbody tr { transition: background .15s ease; }
+tbody tr:hover { background: rgba(0,242,254,.05); }
+
+/* Cabeçalho genérico das páginas de projeto no mesmo padrão */
+.proj-hero { background: var(--dp-panel); border: 1px solid var(--dp-border);
+  border-radius: 24px; padding: clamp(24px, 4vw, 40px); margin-bottom: 28px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+.proj-hero h1 { letter-spacing: -.025em; text-wrap: balance; }
+
+@media (max-width: 640px) {
+  .hero, .hero-about, .hero-eng, .proj-hero { padding: 24px 20px; border-radius: 20px; }
+  .frentes-grid { grid-template-columns: 1fr; }
+  .frente-media { height: 104px; }
+  main h1 { font-size: clamp(1.7rem, 7.5vw, 2.2rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  html { scroll-behavior: auto !important; }
+  .card:hover, .frente-card:hover, .frentes .frente:hover { transform: none; }
+}
