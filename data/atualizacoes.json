@@ -928,6 +928,14 @@
       "route": "/projetos/rbctc",
       "kind": "atualizacao",
       "changes": "Identidade visual da revista restaurada e elevada: Azul Petróleo Institucional #004B87, Âmbar Cervejeiro #B86B1B e Verde Biotecnologia #2D7A4C com gradientes azul→verde, marca hexagonal (balão, cevada e lúpulo), faixa tricolor, manual visual anotado botão a botão em pt/en/es, rodapé do grupo nas Configurações lendo a fonte única e aviso de atualização ao abrir. Separação editorial da Look Beer mantida. Instala por cima da versão anterior, dados preservados."
+    },
+    {
+      "title": "Retoca",
+      "version": "v1.0.8",
+      "date": "2026-12-13",
+      "route": "/projetos/retoca",
+      "kind": "atualizacao",
+      "changes": "Correção a partir do print do dono: o painel de Configurações/Atualizações não fechava — o card de atualização do módulo padrão ia parar dentro do botão ⚙ Configurações, virando uma pílula oval sem botão fechar. Agora o painel fecha pelo ✕, pelo botão Fechar, tocando fora ou com Esc/voltar; o aviso de nova versão também ganhou ✕. Corrigida a versão contraditória (instalada v1.0.7 × 'mais recente' v1.0.6): arquivo de versão sincronizado e mensagem coerente. Título do topo com espaço (Retoca · Offline-first). Instala por cima da v1.0.7."
     }
   ]
 }

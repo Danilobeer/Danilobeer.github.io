@@ -509,8 +509,8 @@
       "package": "br.com.dpcorp.dpeditorfoto",
       "route": "/projetos/retoca",
       "slug": "retoca",
-      "summary": "Editor de fotos completo e offline com nova cara (v1.0.6): identidade coral e violeta, tela inicial com projetos recentes, corte com proporções, desenho, formas, texto e 10 filtros — sem conta e sem Firebase. Troca de Rosto Simples com detecção no aparelho, só com o próprio rosto.",
-      "version": "v1.0.6",
+      "summary": "Editor de fotos completo e offline (v1.0.8): identidade coral e violeta, tela inicial com projetos recentes, corte com proporções, desenho, formas, texto e 10 filtros — sem conta e sem Firebase. Troca de Rosto Simples no aparelho. Configurações com botão fechar visível e aviso de atualização ao abrir.",
+      "version": "v1.0.8",
       "visibility": "public"
     },
     {
