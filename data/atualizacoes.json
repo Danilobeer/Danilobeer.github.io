@@ -1088,6 +1088,14 @@
       "route": "/admin/",
       "kind": "atualizacao",
       "changes": "Ligação do Supabase (Fase 2 do substituto do Firebase) no /admin/: config pública do projeto dpcop-backend, cliente sem CDN com sessão só na aba, verificação de conexão e login opcional do dono com resumo via RLS. Fase 1 intacta como fallback até o aceite; nenhum app passou a exigir login; zero Firebase mantido."
+    },
+    {
+      "title": "Capas e logos novos em todas as páginas",
+      "version": "portal",
+      "date": "2026-12-13",
+      "route": "/",
+      "kind": "atualizacao",
+      "changes": "Trocador automático em data/card-art.js: qualquer imagem de capa/logo de projeto, em qualquer página (inclusive conteúdo dinâmico de novidades/atualizações/status/app), usa a arte nova embutida em base64 em vez do binário antigo; og:image quebrado de Mesa de Jogos, Sabe Mais, Grade Nove, Lembra!, PiraCidade e Olhar Atento corrigido."
     }
   ]
 }
