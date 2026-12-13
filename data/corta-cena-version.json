@@ -6,6 +6,5 @@
   "versionCode": 7,
   "date": "2026-12-13",
   "apk": "DPCurta-v1.0.6-SemAuth.apk",
-  "downloadUrl": "https://drive.google.com/file/d/1fFlST3Y7LX8hW2Bq3oRjGzlQSkAWVXsI/view?usp=drivesdk",
   "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
 }

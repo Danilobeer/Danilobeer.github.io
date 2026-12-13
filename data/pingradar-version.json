@@ -6,6 +6,5 @@
   "versionCode": 22,
   "date": "2026-12-13",
   "apk": "DPRadar-v1.3.9-SemAuth.apk",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1V7iiXLVh7Fkqvlxfg8lyyh8BjLF33CX6&export=download&confirm=t",
   "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
 }

@@ -1095,7 +1095,7 @@
 
     async function fetchRegistry() {
       try {
-        const res = await fetch('/data/assets-registry.json');
+        const res = await fetch('/data/assets-public.json');
         const data = await res.json();
         registryAssets = Array.isArray(data.assets) ? data.assets : [];
         const cats = ['TODOS', ...Array.from(new Set(registryAssets.map(a => a.category).filter(Boolean)))];

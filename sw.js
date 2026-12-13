@@ -1,6 +1,6 @@
 window.DPCORP_TOTAL_ASSETS = 31;
 /* Portal DPCorp — Service Worker Offline-First v5.0 */
-const CACHE_NAME = 'dpcorp-portal-v6';
+const CACHE_NAME = 'dpcorp-portal-v7';
 const CORE_SHELL = [
   '/',
   '/index.html',
@@ -31,7 +31,6 @@ const CORE_SHELL = [
   '/assets/js/portal-dynamic-loader.js',
   '/assets/js/local-pin-lock.js',
   '/data/assets-public.json',
-  '/data/assets-registry.json',
   '/manifest.webmanifest',
   '/assets/logo-mark.webp',
   '/icon-192.png',

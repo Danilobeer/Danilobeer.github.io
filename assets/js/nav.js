@@ -445,7 +445,7 @@ window.DPCORP_TOTAL_ASSETS = 31;
   // Carregamento dinâmico oficial V6.4 — atualiza .dp-asset-count (22) e .dp-public-count (22)
   (async function syncDynamicAssetCount() {
     try {
-      const res = await fetch('/data/assets-registry.json', { cache: 'no-store' });
+      const res = await fetch('/data/assets-public.json', { cache: 'no-store' });
       if (!res.ok) return;
       const data = await res.json();
       const total = data.total_assets || (Array.isArray(data.assets) ? data.assets.length : 22);

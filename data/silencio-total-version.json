@@ -6,6 +6,5 @@
   "versionCode": 10,
   "date": "2026-12-13",
   "apk": "AdSilence-v1.0.9-SemAuth.apk",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1HaqdRlI7WIDTjaSmHvlmOBglQRzdiJ8b&export=download&confirm=t",
   "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
 }

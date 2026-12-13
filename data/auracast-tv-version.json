@@ -6,6 +6,5 @@
   "versionCode": 21,
   "date": "2026-12-13",
   "apk": "AuraCastTV-v1.4.1-SemAuth.apk",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1uR_bkOCAXCe7Iu8jbD0xE9ceEUgG4784&export=download&confirm=t",
   "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
 }

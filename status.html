@@ -409,7 +409,7 @@
         el.textContent = "Verificação indisponível offline";
       }
       try {
-        const regRes = await fetch("/data/assets-registry.json", { cache: "no-store" });
+        const regRes = await fetch("/data/assets-public.json", { cache: "no-store" });
         if (regRes.ok) {
           const reg = await regRes.json();
           const byRoute = new Map((reg.assets || []).map(a => [a.route.replace(/\/$/, ""), a]));

@@ -6,6 +6,5 @@
   "versionCode": 16,
   "date": "2026-12-13",
   "apk": "PrecoCertoPro-v1.4.2-release.apk",
-  "downloadUrl": "https://drive.google.com/file/d/1Nzg_9l6x5DY_8ERuADQKCc91_k-4NJgc/view?usp=drivesdk",
   "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
 }

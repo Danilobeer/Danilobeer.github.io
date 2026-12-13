@@ -6,6 +6,5 @@
   "versionCode": 31,
   "date": "2026-12-13",
   "apk": "DPNetControl-v2.1.10-SemAuth.apk",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1SGQ_6jdQblcnl7EK7eEPgQLguIxJAkGf&export=download&confirm=t",
   "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
 }

@@ -6,6 +6,5 @@
   "versionCode": 6,
   "date": "2026-12-13",
   "apk": "DPFinancas-v1.0.5-SemAuth.apk",
-  "downloadUrl": "https://drive.google.com/file/d/1AmVfHt_B01r1odNVjjRRSLEt9izViK9r/view?usp=drivesdk",
   "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
 }

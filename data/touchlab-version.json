@@ -6,6 +6,5 @@
   "versionCode": 11,
   "date": "2026-12-13",
   "apk": "PulseTap_AOSP-v1.0.10-SemAuth.apk",
-  "downloadUrl": "https://drive.google.com/file/d/1_8kO1cKDx-NIhAmEB4hNyM_JviloQf9H/view?usp=drivesdk",
   "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
 }
