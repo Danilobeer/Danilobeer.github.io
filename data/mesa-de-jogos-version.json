@@ -1,11 +1,11 @@
 {
   "app": "Mesa de Jogos",
   "package": "br.com.dpcorp.dpjogos",
-  "version": "1.0.6",
-  "versionName": "1.0.6",
-  "versionCode": 7,
+  "version": "1.0.7",
+  "versionName": "1.0.7",
+  "versionCode": 8,
   "date": "2026-12-13",
-  "apk": "DPJogos-v1.0.6-SemAuth.apk",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1bR7V2thzN1H1OE5-9vaw8qAkbX3B7GDT&export=download&confirm=t",
-  "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
+  "apk": "DPJogos-v1.0.7-SemAuth.apk",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=18JGNt0A2GB8RchnCMrt1f5itNn4jZg0n&export=download&confirm=t",
+  "changelog": "Identidade visual nova “Mesa de Feltro” (fila de revisão aprovada pelo dono): logo desenhado de dados/cartas sobre feltro verde (ícone launcher adaptive coerente), tela inicial convidativa que apresenta os 7 jogos, tema claro/escuro/automático, idioma pt/en/es, manual visual anotado com prints reais e legenda botão a botão, rodapé do grupo DPCorp nas Configurações lendo a fonte única data/grupo.json e aviso de atualização ao abrir pelo arquivo próprio data/mesa-de-jogos-version.json. Download público do jogo atualizado na hospedagem separada. Recordes e dados preservados; instala por cima."
 }

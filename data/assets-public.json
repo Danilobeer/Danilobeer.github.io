@@ -539,13 +539,13 @@
       "package": "br.com.dpcorp.dpjogos",
       "route": "/projetos/mesa-de-jogos",
       "slug": "mesa-de-jogos",
-      "summary": "Hub com 7 jogos clássicos — Empurra-Caixas, Reversi, Cinco em Linha, Nonograma, Combina 3, Pingue-Pongue e Sequência de Cores — com recordes locais, sem conta e sem Firebase.",
-      "version": "v1.0.4",
+      "summary": "Hub com 7 jogos clássicos e identidade “Mesa de Feltro” (v1.0.7) — Empurra-Caixas, Reversi, Cinco em Linha, Nonograma, Combina 3, Pingue-Pongue e Sequência de Cores — recordes locais, sem conta e sem Firebase. Download liberado.",
+      "version": "v1.0.7",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1NbDQey_YLYvRmZ-PN8fbdjgkp6kJNBJc&export=download&confirm=t",
-      "apk_file": "DPJogos-v1.0.5-SemAuth.apk",
-      "apk_version": "v1.0.5",
-      "apk_size_mb": 2.25
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=18JGNt0A2GB8RchnCMrt1f5itNn4jZg0n&export=download&confirm=t",
+      "apk_file": "DPJogos-v1.0.7-SemAuth.apk",
+      "apk_version": "v1.0.7",
+      "apk_size_mb": 2.54
     },
     {
       "brand": "DPCorp",

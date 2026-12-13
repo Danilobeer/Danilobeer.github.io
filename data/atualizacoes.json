@@ -952,6 +952,14 @@
       "route": "/projetos/caixa-pronta",
       "kind": "atualizacao",
       "changes": "Identidade visual nova “Balcão Vivo” (fila de revisão aprovada pelo dono): logo de caixa registradora com recibo desenhado (ícone launcher adaptive coerente), verde-dinheiro e âmbar sobre verde-petróleo, tela inicial que explica o PDV em 3 passos e números grandes no caixa. Tema claro/escuro/automático, idioma pt/en/es, manual visual anotado com prints reais e legenda botão a botão, rodapé do grupo DPCorp nas Configurações lendo a fonte única data/grupo.json e aviso de atualização ao abrir pelo arquivo próprio data/caixa-pronta-version.json (baixa e abre o instalador; confirmação final é do Android). “Ver um exemplo pronto” agora pede confirmação antes de mexer em dados reais. Funções e dados preservados; instala por cima sem desinstalar."
+    },
+    {
+      "title": "Mesa de Jogos",
+      "version": "v1.0.7",
+      "date": "2026-12-13",
+      "route": "/projetos/mesa-de-jogos",
+      "kind": "atualizacao",
+      "changes": "Identidade visual nova “Mesa de Feltro” (fila de revisão aprovada pelo dono): logo desenhado de dados/cartas sobre feltro verde (ícone launcher adaptive coerente), tela inicial convidativa que apresenta os 7 jogos, tema claro/escuro/automático, idioma pt/en/es, manual visual anotado com prints reais e legenda botão a botão, rodapé do grupo DPCorp nas Configurações lendo a fonte única data/grupo.json e aviso de atualização ao abrir pelo arquivo próprio data/mesa-de-jogos-version.json. Download público do jogo atualizado na hospedagem separada. Recordes e dados preservados; instala por cima."
     }
   ]
 }
