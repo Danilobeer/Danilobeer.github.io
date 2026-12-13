@@ -1,0 +1,10 @@
+{
+  "app": "Rede em Foco",
+  "package": "br.com.dpcorp.netcontrol",
+  "version": "2.1.8",
+  "versionName": "2.1.8",
+  "versionCode": 29,
+  "date": "2026-12-12",
+  "apk": "DPNetControl-v2.1.8-SemAuth.apk",
+  "changelog": "Aviso real de VPN e DNS privado: detecta VPN ativa, DNS privado e servidores DNS pela ponte nativa e avisa quando isso pode mudar ping, resolução DNS e varredura. Resolução DNS real com tempo, atalhos para ajustes de VPN/DNS privado, varredura honesta (.1–.30, quantos responderam). O app não é uma VPN."
+}
