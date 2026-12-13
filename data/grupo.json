@@ -6,12 +6,13 @@
     "nome": "DPCorp",
     "nome_completo": "DPCorp — Grupo DP",
     "tagline": {
-      "pt": "Holding de tecnologia, segurança mobile, IA e mídia digital · Piracicaba/SP",
-      "en": "Technology, mobile security, AI and digital media holding · Piracicaba/SP, Brazil",
-      "es": "Holding de tecnología, seguridad móvil, IA y medios digitales · Piracicaba/SP, Brasil"
+      "pt": "Holding de tecnologia, segurança mobile, IA e mídia digital · São Paulo/SP, Brasil",
+      "en": "Technology, mobile security, AI and digital media holding · São Paulo/SP, Brazil",
+      "es": "Holding de tecnología, seguridad móvil, IA y medios digitales · São Paulo/SP, Brasil"
     },
     "logo_url": "https://danilobeer.github.io/assets/logo-dpcorp.webp",
-    "logo_alt": "Logotipo DPCorp"
+    "logo_alt": "Logotipo DPCorp",
+    "localizacao": "São Paulo/SP, Brasil"
   },
   "portal": {
     "nome": "Portal DPCorp",

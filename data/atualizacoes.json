@@ -984,6 +984,14 @@
       "route": "/contato",
       "kind": "atualizacao",
       "changes": "Página oficial da DPCorp no Facebook criada e ligada no portal (home, contato e portfólio) e na fonte única data/grupo.json: https://www.facebook.com/profile.php?id=61597219213300. Nome de usuário da página ainda pendente (o Facebook exige computador); nenhum handle foi registrado antes de existir. Instagram @grupodpcorp segue ativo e as redes da RBCTC seguem em breve."
+    },
+    {
+      "title": "DPCorp agora se apresenta de São Paulo/SP, Brasil",
+      "version": "portal",
+      "date": "2026-12-13",
+      "route": "/contato",
+      "kind": "atualizacao",
+      "changes": "Localização pública da DPCorp trocada de Piracicaba/SP para São Paulo/SP, Brasil (decisão do Danilo): tagline da fonte única data/grupo.json em pt/en/es com campo localizacao, rodapés da home e do contato, llms.txt e textos comerciais de implantação do Pode Gastar e do Ponto de Partida. Os apps acompanham pelo rodapé que lê data/grupo.json, sem rebuild. Mantidos de propósito: PiraCidade (notícias de Piracicaba e das 24 cidades da RMP), Look Beer® (cervejaria artesanal de Piracicaba/SP), categoria Piracicaba do quiz Sabe Mais e padrão de latitude/longitude do Aconchego. Instagram @grupodpcorp e Facebook oficial seguem ativos na fonte única."
     }
   ]
 }

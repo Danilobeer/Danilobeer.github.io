@@ -1,5 +1,5 @@
 # DPCorp — Grupo DP
-> Holding independente de engenharia de software proprietário, segurança mobile Zero-Trust, inteligência artificial, operações comerciais, ciência aberta e produção audiovisual.
+> Holding independente de engenharia de software proprietário, segurança mobile Zero-Trust, inteligência artificial, operações comerciais, ciência aberta e produção audiovisual. Sede em São Paulo/SP, Brasil.
 
 ## Páginas Institucionais
 - [Portal Principal](https://danilobeer.github.io/): Visão geral do ecossistema (49 ativos em produção, sendo 47 vitrines públicas e 2 hubs internos Zero-Trust).
