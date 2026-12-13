@@ -1048,6 +1048,14 @@
       "route": "/projetos/olhar-atento",
       "kind": "atualizacao",
       "changes": "Selo novo do Projeto Olhar Atento aplicado no card da home, na página /projetos/olhar-atento, na galeria da Look Beer e nas capas de novidades: desenho próprio em SVG (círculo nas cores do cordão de girassol, infinito arco-íris, 'Projeto Olhar Atento' e '#OlharAtento' legíveis), embutido em base64 WebP. Substitui o selo antigo, que tinha texto errado na arte. Sem cerveja como foco, sem valor monetário, sem endereço."
+    },
+    {
+      "title": "Home do portal vira vitrine das cinco frentes",
+      "version": "portal",
+      "date": "2026-12-13",
+      "route": "/",
+      "kind": "atualizacao",
+      "changes": "Melhoria da home do portal: hero com respiro no mobile e localização São Paulo/SP, Brasil; nova seção Um grupo, cinco frentes com card visual, imagem, logo e cor própria de cada frente; grade de projetos com cor de identidade por app, fallback de imagem (nenhuma capa quebrada), filtros com aria-pressed e contador de visíveis corrigido; contadores 50 ativos, 48 públicos, 2 hubs internos conferidos no registry."
     }
   ]
 }

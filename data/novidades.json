@@ -2,6 +2,16 @@
   "_comment": "Fonte de dados da aba Novidades (/novidades). Ordem: do lançamento MAIS RECENTE para o mais antigo. Para anunciar um lançamento novo, adicione um objeto no TOPO desta lista (e, se quiser, um <item> no feed.xml). Campos: title, type (app|jogo|projeto|portal), version, date (AAAA-MM-DD), cover (capa em /assets — exibida quando o arquivo já estiver no GitHub; sem o arquivo, o cartão mostra o monograma), route, summary, badge.",
   "items": [
     {
+      "title": "Home do portal vira vitrine das cinco frentes",
+      "version": "portal",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/",
+      "cover": "/assets/command-center.webp",
+      "summary": "A página principal ganhou seção visual das cinco frentes do grupo (Aplicativos, Look Beer®, RBCTC, PiraCidade e Olhar Atento), cards de projeto com a cor de identidade de cada app e contadores conferidos.",
+      "badge": "NOVIDADE"
+    },
+    {
       "title": "Selo novo do Projeto Olhar Atento",
       "version": "portal",
       "date": "2026-12-13",
