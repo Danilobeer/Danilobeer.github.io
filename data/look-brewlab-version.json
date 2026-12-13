@@ -1,10 +1,10 @@
 {
   "app": "Look BrewLab 4.0",
   "package": "br.com.lookbeer.brewlab40",
-  "version": "1.1.7",
-  "versionName": "1.1.7",
-  "versionCode": 18,
+  "version": "1.1.8",
+  "versionName": "1.1.8",
+  "versionCode": 19,
   "date": "2026-12-13",
-  "apk": "LookBrewLab40-v1.1.7-SemAuth.apk",
-  "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
+  "apk": "LookBrewLab40-v1.1.8-SemAuth.apk",
+  "changelog": "Segurança reforçada: a atualização automática agora só baixa de fontes autorizadas e confere pacote e assinatura antes de instalar; backup automático e tráfego sem criptografia desligados. Instala por cima da versão anterior, com dados e configurações preservados."
 }

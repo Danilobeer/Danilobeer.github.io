@@ -1,10 +1,10 @@
 {
   "app": "Rafael",
   "package": "br.com.dpcorp.jarvis",
-  "version": "1.0.8",
-  "versionName": "1.0.8",
-  "versionCode": 9,
+  "version": "1.0.9",
+  "versionName": "1.0.9",
+  "versionCode": 10,
   "date": "2026-12-13",
-  "apk": "DPRafael-v1.0.8-SemAuth.apk",
-  "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
+  "apk": "DPRafael-v1.0.9-SemAuth.apk",
+  "changelog": "Segurança reforçada: a atualização automática agora só baixa de fontes autorizadas e confere pacote e assinatura antes de instalar; backup automático desligado. O acesso HTTP continua só para o Companion opcional na rede local (desligado por padrão). Instala por cima da versão anterior, com dados e configurações preservados."
 }

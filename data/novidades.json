@@ -2,6 +2,16 @@
   "_comment": "Fonte de dados da aba Novidades (/novidades). Ordem: do lançamento MAIS RECENTE para o mais antigo. Para anunciar um lançamento novo, adicione um objeto no TOPO desta lista (e, se quiser, um <item> no feed.xml). Campos: title, type (app|jogo|projeto|portal), version, date (AAAA-MM-DD), cover (capa em /assets — exibida quando o arquivo já estiver no GitHub; sem o arquivo, o cartão mostra o monograma), route, summary, badge.",
   "items": [
     {
+      "title": "Segurança reforçada em 13 aplicativos",
+      "version": "13 apps",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/projetos/rafael",
+      "cover": "/assets/logos/rafael.webp",
+      "summary": "Nova versão com segurança reforçada para TurnoCerto, Aconchego, Rascunho, FalaPro, Dpify, EscalaFlow 5x2, Look Beer®, Look BrewLab 4.0, NoAr, Rafael, GiroSync Global, KineticPulse, TouchLab: atualização automática só de fontes autorizadas, com conferência de pacote e assinatura antes de instalar. Instala por cima, dados preservados.",
+      "badge": "ATUALIZAÇÃO"
+    },
+    {
       "title": "Segurança reforçada em 12 aplicativos",
       "version": "12 apps",
       "date": "2026-12-13",

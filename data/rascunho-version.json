@@ -1,10 +1,10 @@
 {
   "app": "Rascunho",
   "package": "br.com.dpcorp.dpmedia",
-  "version": "1.0.9",
-  "versionName": "1.0.9",
-  "versionCode": 10,
+  "version": "1.0.10",
+  "versionName": "1.0.10",
+  "versionCode": 11,
   "date": "2026-12-13",
-  "apk": "DPStudioIA-v1.0.9-SemAuth.apk",
-  "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
+  "apk": "DPStudioIA-v1.0.10-SemAuth.apk",
+  "changelog": "Segurança reforçada: a atualização automática agora só baixa de fontes autorizadas e confere pacote e assinatura antes de instalar; backup automático e tráfego sem criptografia desligados. Instala por cima da versão anterior, com dados e configurações preservados."
 }

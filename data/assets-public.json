@@ -156,9 +156,9 @@
       "visibility": "public"
     },
     {
-      "apk_file": "DPSmartHome-v1.6.7-SemAuth.apk",
-      "apk_size_mb": 2.41,
-      "apk_version": "v1.6.7",
+      "apk_file": "DPSmartHome-v1.6.9-SemAuth.apk",
+      "apk_size_mb": 2.44,
+      "apk_version": "v1.6.9",
       "brand": "DPCorp",
       "cat_key": "android",
       "category": "Casa Conectada & IoT",
@@ -170,7 +170,7 @@
       "route": "/projetos/aconchego",
       "slug": "aconchego",
       "summary": "Gerenciador local da casa: cômodos, cenas, modos e agendamentos — agora também por nascer e pôr do sol. Sem hardware real.",
-      "version": "v1.6.7",
+      "version": "v1.6.9",
       "visibility": "public"
     },
     {
@@ -189,11 +189,11 @@
       "visibility": "public"
     },
     {
-      "apk_file": "DPStudioIA-v1.0.8-SemAuth.apk",
+      "apk_file": "DPStudioIA-v1.0.10-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.23,
+      "apk_size_mb": 2.25,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.8",
+      "apk_version": "v1.0.10",
       "brand": "DPCorp",
       "cat_key": "ia",
       "category": "IA Generativa · Criação",
@@ -205,15 +205,15 @@
       "route": "/projetos/rascunho",
       "slug": "rascunho",
       "summary": "Estúdio de conteúdo: ideias com nota e data, roteiros versionados com palavras-chave e presets — sem IA real.",
-      "version": "v1.0.8",
+      "version": "v1.0.10",
       "visibility": "public"
     },
     {
-      "apk_file": "TokLiveAssistantApp-v1.0.8-SemAuth.apk",
+      "apk_file": "TokLiveAssistantApp-v1.0.10-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.44,
+      "apk_size_mb": 2.47,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.8",
+      "apk_version": "v1.0.10",
       "brand": "DPCorp",
       "cat_key": "ia",
       "category": "IA & Live Streaming",
@@ -225,15 +225,15 @@
       "route": "/projetos/noar",
       "slug": "noar",
       "summary": "Assistente de live: teleprompter com rolagem por voz, cronômetro, cues e checklist pré-live — sem transmissão.",
-      "version": "v1.0.8",
+      "version": "v1.0.10",
       "visibility": "public"
     },
     {
-      "apk_file": "EscalaFlow5x2-v1.3.5-SemAuth.apk",
+      "apk_file": "EscalaFlow5x2-v1.3.7-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.35,
+      "apk_size_mb": 2.38,
       "apk_target_sdk": 34,
-      "apk_version": "v1.3.5",
+      "apk_version": "v1.3.7",
       "brand": "DPCorp",
       "cat_key": "operacoes",
       "category": "Operações · Escalas 5x2",
@@ -245,15 +245,15 @@
       "route": "/projetos/escalaflow",
       "slug": "escalaflow",
       "summary": "Gestão de escalas 5x2 para lojas: geração automática, folga fixa semanal, trocas e envio por WhatsApp — sem login no app.",
-      "version": "v1.3.5",
+      "version": "v1.3.7",
       "visibility": "public"
     },
     {
-      "apk_file": "GiroSyncGlobal-v2.0.6-SemAuth.apk",
+      "apk_file": "GiroSyncGlobal-v2.0.8-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.49,
+      "apk_size_mb": 2.34,
       "apk_target_sdk": 34,
-      "apk_version": "v2.0.6",
+      "apk_version": "v2.0.8",
       "brand": "DPCorp",
       "cat_key": "operacoes",
       "category": "Operações · Inventário AR & SOC 1",
@@ -265,7 +265,7 @@
       "route": "/projetos/girosync",
       "slug": "girosync",
       "summary": "Inventário e giro de estoque: contagem cega por zona, Curva ABC e etiquetas de código de barras — dados só no aparelho.",
-      "version": "v2.0.6",
+      "version": "v2.0.8",
       "visibility": "public"
     },
     {
@@ -289,11 +289,11 @@
       "visibility": "public"
     },
     {
-      "apk_file": "DPVoIPCloudComm-v1.0.5-SemAuth.apk",
+      "apk_file": "DPVoIPCloudComm-v1.0.7-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.28,
+      "apk_size_mb": 2.29,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.5",
+      "apk_version": "v1.0.7",
       "brand": "DPCorp",
       "cat_key": "seguranca",
       "category": "Segurança · Voz Zero-Trust (ZTV)",
@@ -305,15 +305,15 @@
       "route": "/projetos/falapro",
       "slug": "falapro",
       "summary": "Console de ramais multi-tenant com verificação SAS, PTT e TOTP do Gatekeeper — chamadas simuladas, sem servidor SIP.",
-      "version": "v1.0.5",
+      "version": "v1.0.7",
       "visibility": "public"
     },
     {
-      "apk_file": "LookBrewLab40-v1.1.6-SemAuth.apk",
+      "apk_file": "LookBrewLab40-v1.1.8-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.45,
+      "apk_size_mb": 2.47,
       "apk_target_sdk": 34,
-      "apk_version": "v1.1.6",
+      "apk_version": "v1.1.8",
       "brand": "Look Beer®",
       "cat_key": "midia",
       "category": "Engenharia Cervejeira & IoT",
@@ -325,15 +325,15 @@
       "route": "/projetos/look-brewlab",
       "slug": "look-brewlab",
       "summary": "Console de brassagem: lotes com OG/FG, ABV, APPCC e SHA-256 — agora com IBU (Tinseth/Rager) e cor SRM/EBC, e exportação científica anonimizada para a RBCTC.",
-      "version": "v1.1.6",
+      "version": "v1.1.8",
       "visibility": "public"
     },
     {
-      "apk_file": "DPShiftOps-v1.0.7-SemAuth.apk",
+      "apk_file": "DPShiftOps-v1.0.9-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.28,
+      "apk_size_mb": 2.3,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.7",
+      "apk_version": "v1.0.9",
       "brand": "DPCorp",
       "cat_key": "operacoes",
       "category": "Operações · Força de Trabalho 5x2",
@@ -345,7 +345,7 @@
       "route": "/projetos/dp-shift-ops",
       "slug": "dp-shift-ops",
       "summary": "Escalas 5x2 em rodízio: folgas semanais recorrentes, trocas com aprovação e validação de interjornada — sugestão operacional.",
-      "version": "v1.0.7",
+      "version": "v1.0.9",
       "visibility": "public"
     },
     {
@@ -409,11 +409,11 @@
       "visibility": "public"
     },
     {
-      "apk_file": "LookBeer-v1.0.7-SemAuth.apk",
+      "apk_file": "LookBeer-v1.0.9-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.4,
+      "apk_size_mb": 2.42,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.7",
+      "apk_version": "v1.0.9",
       "brand": "Look Beer®",
       "cat_key": "midia",
       "category": "Marca · Cultura & Experiências",
@@ -425,7 +425,7 @@
       "route": "/projetos/look-beer",
       "slug": "look-beer",
       "summary": "Catálogo da Look Beer®: cervejas da casa, degustação por dimensão, Quero provar e radar do paladar — sem endereço divulgado.",
-      "version": "v1.0.7",
+      "version": "v1.0.9",
       "visibility": "public"
     },
     {
@@ -444,11 +444,11 @@
       "visibility": "public"
     },
     {
-      "apk_file": "KineticPulse-v1.0.9-SemAuth.apk",
+      "apk_file": "KineticPulse-v1.0.11-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.43,
+      "apk_size_mb": 2.45,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.9",
+      "apk_version": "v1.0.11",
       "brand": "DPCorp",
       "cat_key": "android",
       "category": "Android · Performance & Háptica",
@@ -460,15 +460,15 @@
       "route": "/projetos/kinetic-pulse",
       "slug": "kinetic-pulse",
       "summary": "Teste de toque e latência: gráfico de 30 medições, modo reação e sessão WALT de 20 toques — sem calibração de hardware.",
-      "version": "v1.0.9",
+      "version": "v1.0.11",
       "visibility": "public"
     },
     {
-      "apk_file": "PulseTap_AOSP-v1.0.9-SemAuth.apk",
+      "apk_file": "PulseTap_AOSP-v1.0.11-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.3,
+      "apk_size_mb": 2.31,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.9",
+      "apk_version": "v1.0.11",
       "brand": "DPCorp",
       "cat_key": "android",
       "category": "Android · Utilitário AOSP",
@@ -480,7 +480,7 @@
       "route": "/projetos/touchlab",
       "slug": "touchlab",
       "summary": "Teste de toque minimalista: latência, estatísticas da sessão e multitoque ao vivo — sem calibração de hardware.",
-      "version": "v1.0.9",
+      "version": "v1.0.11",
       "visibility": "public"
     },
     {
@@ -544,11 +544,11 @@
       "visibility": "public"
     },
     {
-      "apk_file": "DPRafael-v1.0.7-SemAuth.apk",
+      "apk_file": "DPRafael-v1.0.9-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.69,
+      "apk_size_mb": 2.71,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.7",
+      "apk_version": "v1.0.9",
       "brand": "DPCorp",
       "cat_key": "ia",
       "category": "IA · Assistente Pessoal",
@@ -560,7 +560,7 @@
       "route": "/projetos/rafael",
       "slug": "rafael",
       "summary": "Assistente pessoal com conversa contínua por voz: toque em Conversar e ele ouve, responde falando e volta a ouvir, com comandos básicos de fábrica (hora, data, cálculos, conversão, alarmes e timers), estética verde jardim 3D, manual e interface em português, inglês e espanhol, busca web real, notas, listas, lembretes e hub de apps — tudo no aparelho, sem conta e sem Firebase.",
-      "version": "v1.0.7",
+      "version": "v1.0.9",
       "visibility": "public"
     },
     {
@@ -854,11 +854,11 @@
       "apk_download_url": "https://drive.usercontent.google.com/download?id=1BUud73hd-xt7KgOj2A2r9Ws97BYFqbOe&export=download&confirm=t"
     },
     {
-      "apk_file": "Dpify-v1.0.8-SemAuth.apk",
+      "apk_file": "Dpify-v1.0.10-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_size_mb": 2.26,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.8",
+      "apk_version": "v1.0.10",
       "brand": "DPCorp",
       "cat_key": "android",
       "category": "Produtividade · Arquivos",
@@ -870,7 +870,7 @@
       "route": "/projetos/dpify",
       "slug": "dpify",
       "summary": "Central de arquivos que abre arquivos de verdade pelo seletor do Android: pastas autorizadas, compartilhar o arquivo em si, favoritos, recentes e busca aproximada — tudo local, sem conta.",
-      "version": "v1.0.8",
+      "version": "v1.0.10",
       "visibility": "public"
     },
     {
