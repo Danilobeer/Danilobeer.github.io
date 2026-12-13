@@ -17,7 +17,9 @@
   function headers(auth) {
     var h = { apikey: key, 'Content-Type': 'application/json' };
     var s = session();
-    h.Authorization = 'Bearer ' + (auth && s ? s.access_token : key);
+    /* Chave publishable (sb_publishable_) vai só no apikey; Authorization
+       Bearer só com o access_token da sessão (publishable não é JWT). */
+    if (auth && s && s.access_token) h.Authorization = 'Bearer ' + s.access_token;
     return h;
   }
   function request(path, opts) {
