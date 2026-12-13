@@ -20,9 +20,9 @@
   "redes_sociais": [
     {
       "rede": "Instagram",
-      "handle": null,
-      "url": null,
-      "status": "em_breve"
+      "handle": "@grupodpcorp",
+      "url": "https://www.instagram.com/grupodpcorp/",
+      "status": "ativo"
     },
     {
       "rede": "Facebook",
@@ -49,7 +49,8 @@
         "nome": "Aplicativos DPCorp",
         "tipo": "tecnologia",
         "selo": "Frente de tecnologia do grupo",
-        "url": "https://danilobeer.github.io/#ecossistema"
+        "url": "https://danilobeer.github.io/#ecossistema",
+        "instagram": "https://www.instagram.com/grupodpcorp/"
       },
       {
         "nome": "Look Beer® / Look BrewLab 4.0",
