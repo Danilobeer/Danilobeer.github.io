@@ -1,10 +1,10 @@
 {
   "app": "Arquivo Fácil",
   "package": "br.com.dpcorp.dpfiles",
-  "version": "2.4.9",
-  "versionName": "2.4.9",
-  "versionCode": 33,
+  "version": "2.4.10",
+  "versionName": "2.4.10",
+  "versionCode": 34,
   "date": "2026-12-13",
-  "apk": "DPFiles-v2.4.9-SemAuth.apk",
-  "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
+  "apk": "DPFiles-v2.4.10-SemAuth.apk",
+  "changelog": "Segurança reforçada: a atualização automática agora só baixa de fontes autorizadas e confere pacote e assinatura antes de instalar; backup automático e tráfego sem criptografia desligados. Instala por cima da versão anterior, com dados e configurações preservados."
 }

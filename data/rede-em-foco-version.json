@@ -1,10 +1,10 @@
 {
   "app": "Rede em Foco",
   "package": "br.com.dpcorp.netcontrol",
-  "version": "2.1.10",
-  "versionName": "2.1.10",
-  "versionCode": 31,
+  "version": "2.1.11",
+  "versionName": "2.1.11",
+  "versionCode": 32,
   "date": "2026-12-13",
-  "apk": "DPNetControl-v2.1.10-SemAuth.apk",
-  "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
+  "apk": "DPNetControl-v2.1.11-SemAuth.apk",
+  "changelog": "Segurança reforçada: a atualização automática agora só baixa de fontes autorizadas e confere pacote e assinatura antes de instalar; backup automático e tráfego sem criptografia desligados. Instala por cima da versão anterior, com dados e configurações preservados."
 }

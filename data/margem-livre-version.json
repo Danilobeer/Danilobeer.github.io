@@ -1,10 +1,10 @@
 {
   "app": "Margem Livre",
   "package": "br.com.dpcorp.fiscal",
-  "version": "1.0.6",
-  "versionName": "1.0.6",
-  "versionCode": 16,
+  "version": "1.0.7",
+  "versionName": "1.0.7",
+  "versionCode": 17,
   "date": "2026-12-13",
-  "apk": "DPFiscalMargem-v1.0.6-SemAuth.apk",
-  "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
+  "apk": "DPFiscalMargem-v1.0.7-SemAuth.apk",
+  "changelog": "Segurança reforçada: a atualização automática agora só baixa de fontes autorizadas e confere pacote e assinatura antes de instalar; backup automático e tráfego sem criptografia desligados. Instala por cima da versão anterior, com dados e configurações preservados."
 }

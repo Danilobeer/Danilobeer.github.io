@@ -1104,6 +1104,14 @@
       "route": "/projetos/dobra",
       "kind": "atualizacao",
       "changes": "Lote de segurança da auditoria de 13/12/2026: os 8 jogos públicos (Dobra! v1.0.7, Desarma! v1.0.6, Sucuri v1.0.6, Desliza v1.0.6, Lembra! v1.0.7, Rebate! v1.0.7, Grade Nove v1.0.7, Sabe Mais v1.0.7) e o Command Center v2.5.4 foram recompilados com o template endurecido — atualização automática só de fontes autorizadas (hosts do Drive e do portal), conferência de pacote e assinatura antes de instalar, WebView sem acesso universal, navegação externa no navegador, backup automático desligado e tráfego só HTTPS. Mesma assinatura: atualiza por cima, dados preservados. Download público segue só nos jogos; o Command Center continua sem link público."
+    },
+    {
+      "title": "Segurança reforçada em 12 aplicativos",
+      "version": "12 apps",
+      "date": "2026-12-13",
+      "route": "/projetos/aegis-core",
+      "kind": "atualizacao",
+      "changes": "Rebuild endurecido (auditoria de segurança de 13/12/2026): Higiene Digital v1.0.10; Silêncio Total v1.0.10; CineCasa v1.4.2; Decupagem v1.0.10; CortaCena v1.0.7; Arquivo Fácil v2.4.10; Pode Gastar v1.0.6; Margem Livre v1.0.7; MultiTela v2.3.9; Rede em Foco v2.1.11; Protocolo v1.0.7; Ponto de Partida v1.0.3. A atualização automática passa a baixar só de fontes autorizadas e a conferir pacote e assinatura antes de abrir o instalador; backup automático e tráfego sem criptografia desligados. Mesma assinatura: instala por cima, com dados e configurações preservados. Sem download público nestes apps (homologação interna)."
     }
   ]
 }
