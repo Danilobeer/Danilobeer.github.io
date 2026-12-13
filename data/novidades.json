@@ -2,6 +2,16 @@
  "_comment": "Fonte de dados da aba Novidades (/novidades). Ordem: do lançamento MAIS RECENTE para o mais antigo. Para anunciar um lançamento novo, adicione um objeto no TOPO desta lista (e, se quiser, um <item> no feed.xml). Campos: title, type (app|jogo|projeto|portal), version, date (AAAA-MM-DD), cover (capa em /assets — exibida quando o arquivo já estiver no GitHub; sem o arquivo, o cartão mostra o monograma), route, summary, badge.",
  "items": [
   {
+   "title": "KineticPulse",
+   "version": "v1.0.8",
+   "date": "2026-12-12",
+   "type": "app",
+   "route": "/projetos/kinetic-pulse",
+   "cover": "/assets/logos/kinetic-pulse.webp",
+   "summary": "Sensores reais de movimento (acelerômetro/giroscópio com taxa medida), medição nativa de tela/toque, painel recolhível e Parar tudo que encerra sensores e testes.",
+   "badge": "ATUALIZAÇÃO"
+  },
+  {
    "title": "TouchLab",
    "version": "v1.0.8",
    "date": "2026-12-12",

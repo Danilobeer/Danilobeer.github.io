@@ -363,8 +363,11 @@
    "route": "/projetos/kinetic-pulse",
    "slug": "kinetic-pulse",
    "summary": "Teste de toque e latência: gráfico de 30 medições, modo reação e sessão WALT de 20 toques — sem calibração de hardware.",
-   "version": "v1.0.7",
-   "visibility": "public"
+   "version": "v1.0.8",
+   "visibility": "public",
+   "apk_file": "KineticPulse-v1.0.8-SemAuth.apk",
+   "apk_version": "v1.0.8",
+   "apk_size_mb": 2.41
   },
   {
    "brand": "DPCorp",

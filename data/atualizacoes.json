@@ -488,6 +488,14 @@
    "route": "/projetos/touchlab",
    "kind": "atualizacao",
    "changes": "Medição real via ponte nativa (não só JS): taxa de atualização e modos da tela (Display), frames via Choreographer (fps/p95), toque via MotionEvent com dedos, posição, pressão/tamanho/histórico quando o hardware expõe, tempo evento→dispatch e estimativa evento→frame rotulada como estimativa. Painel recolhível, botão Parar tudo visível (painel e flutuante), sessões salvas no aparelho, compartilhar/copiar resultado em texto. Sem bolha sobre outros apps (sem permissão de sobreposição) e sem calibração de hardware — limites declarados. Verificação de atualização pelo arquivo de versão próprio. Instala por cima da v1.0.7 sem desinstalar."
+  },
+  {
+   "title": "KineticPulse",
+   "version": "v1.0.8",
+   "date": "2026-12-12",
+   "route": "/projetos/kinetic-pulse",
+   "kind": "atualizacao",
+   "changes": "Medição real via ponte nativa: acelerômetro e giroscópio reais (SensorManager, magnitude e taxa medida pelos timestamps; sensor ausente é declarado), taxa/modos da tela, frames via Choreographer e toque via MotionEvent com estimativa evento→frame rotulada. Botão Parar tudo encerra sensores, frames, reação e WALT; sensores param ao pausar/sair do app. Painel recolhível, sessões locais, compartilhar/copiar resultado. Sem bolha sobre outros apps e sem calibração de hardware — limites declarados. Verificação de atualização pelo arquivo de versão próprio. Instala por cima da v1.0.7 sem desinstalar."
   }
  ]
 }

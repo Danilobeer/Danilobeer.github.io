@@ -481,11 +481,11 @@
    "visibility": "public"
   },
   {
-   "apk_file": "KineticPulse-v1.0.7-SemAuth.apk",
+   "apk_file": "KineticPulse-v1.0.8-SemAuth.apk",
    "apk_min_sdk": 24,
-   "apk_size_mb": 2.38,
+   "apk_size_mb": 2.41,
    "apk_target_sdk": 34,
-   "apk_version": "v1.0.7",
+   "apk_version": "v1.0.8",
    "brand": "DPCorp",
    "cat_key": "android",
    "category": "Android · Performance & Háptica",
@@ -497,7 +497,7 @@
    "route": "/projetos/kinetic-pulse",
    "slug": "kinetic-pulse",
    "summary": "Teste de toque e latência: gráfico de 30 medições, modo reação e sessão WALT de 20 toques — sem calibração de hardware.",
-   "version": "v1.0.7",
+   "version": "v1.0.8",
    "visibility": "public"
   },
   {
