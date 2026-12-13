@@ -30,8 +30,11 @@
    "route": "/projetos/aegis-core",
    "slug": "aegis-core",
    "summary": "Auditoria local de higiene do aparelho (Higiene Digital) e gestor local de listas de bloqueio (Silêncio Total) — tudo offline, sem conta.",
-   "version": "Higiene Digital v1.0.6 · Silêncio Total v1.0.6",
-   "visibility": "public"
+   "version": "Higiene Digital v1.0.7 · Silêncio Total v1.0.7",
+   "visibility": "public",
+   "apk_file": "AEGIS_CORE-v1.0.7-SemAuth.apk",
+   "apk_version": "v1.0.7",
+   "apk_size_mb": 2.26
   },
   {
    "brand": "DPCorp",

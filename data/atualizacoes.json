@@ -496,6 +496,22 @@
    "route": "/projetos/kinetic-pulse",
    "kind": "atualizacao",
    "changes": "Medição real via ponte nativa: acelerômetro e giroscópio reais (SensorManager, magnitude e taxa medida pelos timestamps; sensor ausente é declarado), taxa/modos da tela, frames via Choreographer e toque via MotionEvent com estimativa evento→frame rotulada. Botão Parar tudo encerra sensores, frames, reação e WALT; sensores param ao pausar/sair do app. Painel recolhível, sessões locais, compartilhar/copiar resultado. Sem bolha sobre outros apps e sem calibração de hardware — limites declarados. Verificação de atualização pelo arquivo de versão próprio. Instala por cima da v1.0.7 sem desinstalar."
+  },
+  {
+   "title": "Silêncio Total",
+   "version": "v1.0.7",
+   "date": "2026-12-12",
+   "route": "/projetos/aegis-core",
+   "kind": "atualizacao",
+   "changes": "Foco real em segundo plano: liga/desliga o Não Perturbe do Android (Prioridade, Só alarmes ou Silêncio total) com temporizador e agendamento diário por alarmes reais, reagendando após reiniciar; o acesso à política de notificação é concedido pelo usuário nos Ajustes e, sem acesso, o app não finge. Avisos do próprio app ligáveis/desligáveis e atalhos para Bem-estar digital/DNS privado. Declaração explícita: não bloqueia outros apps nem anúncios dentro deles. Verificação de atualização pelo arquivo de versão próprio. Instala por cima da v1.0.6 sem desinstalar."
+  },
+  {
+   "title": "Higiene Digital",
+   "version": "v1.0.7",
+   "date": "2026-12-12",
+   "route": "/projetos/aegis-core",
+   "kind": "atualizacao",
+   "changes": "Auditoria local real via ponte nativa: apps instalados e permissões sensíveis concedidas, instalador (loja × fora da loja), bloqueio de tela, criptografia, patch de segurança, acessibilidade, administradores do aparelho, acesso a notificações, VPN, DNS privado e Wi-Fi; cada achado e item do checklist abre a tela certa dos Ajustes. Lembretes em segundo plano com alarme real e notificação, reagendando após reiniciar. Nenhuma promessa de CVE/antivírus: sem feed inventado, declarado na interface e no manual. Permissões mínimas justificadas. Verificação de atualização pelo arquivo de versão próprio. Instala por cima da v1.0.6 sem desinstalar."
   }
  ]
 }

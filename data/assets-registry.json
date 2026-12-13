@@ -19,12 +19,12 @@
    "apk_size_mb": 2.23
   },
   {
-   "apk_file": "AEGIS_CORE-v1.0.6-SemAuth.apk",
+   "apk_file": "AEGIS_CORE-v1.0.7-SemAuth.apk",
    "apk_min_sdk": 24,
    "apk_note": "APKs Higiene Digital v1.0.6 e Silêncio Total v1.0.6 (funcionais); versao de produto no registro mantida.",
-   "apk_size_mb": 2.22,
+   "apk_size_mb": 2.26,
    "apk_target_sdk": 34,
-   "apk_version": "v1.0.6",
+   "apk_version": "v1.0.7",
    "brand": "DPCorp",
    "cat_key": "seguranca",
    "category": "Segurança · Privacidade Mobile",
@@ -36,7 +36,7 @@
    "route": "/projetos/aegis-core",
    "slug": "aegis-core",
    "summary": "Auditoria local de higiene do aparelho (Higiene Digital) e gestor local de listas de bloqueio (Silêncio Total) — tudo offline, sem conta.",
-   "version": "Higiene Digital v1.0.6 · Silêncio Total v1.0.6",
+   "version": "Higiene Digital v1.0.7 · Silêncio Total v1.0.7",
    "visibility": "public"
   },
   {
