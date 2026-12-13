@@ -976,6 +976,14 @@
       "route": "/quest/dobra",
       "kind": "novo",
       "changes": "Piloto WebXR por link aprovado pelo dono: página /quest/dobra com o Dobra! em tabuleiro flutuante para o navegador do Meta Quest (botão Entrar em VR, apontar e clicar com controle/mãos, cena sem biblioteca externa) e fallback 2D jogável em qualquer navegador (teclado, deslize e botões), pt/en/es, identidade Forno de Peças, sem login/Firebase/telemetria. Vitrine para testar a plataforma; loja Meta Horizon fica para fase seguinte, após validação no óculos. APK do Dobra! inalterado."
+    },
+    {
+      "title": "Página do Facebook da DPCorp no ar",
+      "version": "portal",
+      "date": "2026-12-13",
+      "route": "/contato",
+      "kind": "atualizacao",
+      "changes": "Página oficial da DPCorp no Facebook criada e ligada no portal (home, contato e portfólio) e na fonte única data/grupo.json: https://www.facebook.com/profile.php?id=61597219213300. Nome de usuário da página ainda pendente (o Facebook exige computador); nenhum handle foi registrado antes de existir. Instagram @grupodpcorp segue ativo e as redes da RBCTC seguem em breve."
     }
   ]
 }

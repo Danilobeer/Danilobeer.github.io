@@ -27,8 +27,10 @@
     {
       "rede": "Facebook",
       "handle": null,
-      "url": null,
-      "status": "em_breve"
+      "url": "https://www.facebook.com/profile.php?id=61597219213300",
+      "status": "ativo",
+      "nome_pagina": "DPCorp - Grupo DP",
+      "username_status": "pendente_computador"
     },
     {
       "rede": "Threads",
@@ -50,7 +52,8 @@
         "tipo": "tecnologia",
         "selo": "Frente de tecnologia do grupo",
         "url": "https://danilobeer.github.io/#ecossistema",
-        "instagram": "https://www.instagram.com/grupodpcorp/"
+        "instagram": "https://www.instagram.com/grupodpcorp/",
+        "facebook": "https://www.facebook.com/profile.php?id=61597219213300"
       },
       {
         "nome": "Look Beer® / Look BrewLab 4.0",
