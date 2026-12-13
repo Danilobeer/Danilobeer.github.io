@@ -382,8 +382,8 @@
     loadLogs();
   </script>
   
-  <script src="/js/dpcorp-supabase-config.js?v=2"></script>
-  <script src="/js/dpcorp-supabase.js?v=2"></script>
+  <script src="/js/dpcorp-supabase-config.js?v=3"></script>
+  <script src="/js/dpcorp-supabase.js?v=3"></script>
   <script>
     /* ---------- Supabase Fase 2 (login opcional; Fase 1 = fallback) ---------- */
     (function () {
@@ -391,11 +391,15 @@
       var st = document.getElementById('supabaseStatus');
       function setStatus(t, c) { st.textContent = t; st.style.color = c || '#8A99AD'; }
       if (!sb || !sb.configured()) { setStatus('○ SUPABASE NÃO CONFIGURADO', '#F59E0B'); return; }
-      sb.health().then(function () {
-        setStatus('● SUPABASE ONLINE — aguardando login do dono (opcional).', '#00E676');
-      }).catch(function () {
-        setStatus('● SUPABASE SEM RESPOSTA — projeto pausado ou chave a conferir.', '#FF2A5F');
-      });
+      function checar(tentativa) {
+        sb.health().then(function () {
+          setStatus('● SUPABASE ONLINE — aguardando login do dono (opcional).', '#00E676');
+        }).catch(function (e) {
+          if (tentativa < 3) { setTimeout(function () { checar(tentativa + 1); }, 2500); return; }
+          setStatus('● SUPABASE SEM RESPOSTA (' + (e && e.message ? e.message : 'sem detalhe') + ') — tente recarregar; a Fase 1 segue como fallback.', '#FF2A5F');
+        });
+      }
+      checar(1);
       function painel() {
         document.getElementById('supabaseLogin').classList.add('hidden');
         document.getElementById('supabasePainel').classList.remove('hidden');
