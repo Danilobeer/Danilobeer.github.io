@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dobra! VR — Piloto Meta Quest (WebXR) · DPCorp</title>
+<meta name="description" content="Piloto WebXR do Dobra! para Meta Quest: tabuleiro 2048 flutuante, apontar e clicar com controle ou mãos. Funciona também no navegador comum, sem login e sem telemetria." />
+<meta name="theme-color" content="#2a1220" />
+<link rel="canonical" href="https://danilobeer.github.io/quest/dobra" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="manifest" href="/quest/dobra.webmanifest" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(1100px 620px at 50% -10%, #5c2e4c 0%, #2a1220 58%, #1c0b16 100%);
+    color: #fff3e6; min-height: 100vh; padding: 28px 16px 56px;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 18px; }
+  .logo { display: inline-flex; align-items: center; gap: 14px; }
+  .logo svg { width: 64px; height: 64px; filter: drop-shadow(0 10px 24px rgba(0,0,0,.45)); }
+  h1 { font-size: 2.4rem; letter-spacing: .5px; line-height: 1; }
+  h1 .vr { background: linear-gradient(90deg,#ff7a59,#ffb703); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tag { color: #f5d9b8; margin-top: 8px; font-size: .98rem; line-height: 1.5; }
+  .badge { display: inline-block; margin-top: 12px; padding: 5px 14px; border-radius: 999px;
+    border: 1px solid rgba(255,183,3,.55); color: #ffd166; font-size: .78rem; font-weight: 700; letter-spacing: .06em; }
+  .langs { display: flex; gap: 8px; justify-content: center; margin: 16px 0 4px; }
+  .langs button { background: rgba(255,243,230,.08); color: #fff3e6; border: 1px solid rgba(255,243,230,.25);
+    border-radius: 999px; padding: 6px 16px; font-weight: 700; cursor: pointer; }
+  .langs button.on { background: linear-gradient(90deg,#ff7a59,#ffb703); color: #3a2600; border-color: transparent; }
+  .scores { display: flex; gap: 12px; margin: 18px 0 14px; }
+  .score { flex: 1; background: rgba(255,243,230,.07); border: 1px solid rgba(255,243,230,.14);
+    border-radius: 16px; padding: 12px; text-align: center; }
+  .score small { display: block; color: #f5d9b8; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .score b { font-size: 1.7rem; }
+  #board { position: relative; aspect-ratio: 1; background: rgba(28,11,22,.72);
+    border: 2px solid rgba(255,183,3,.35); border-radius: 22px; padding: 12px;
+    display: grid; grid-template-columns: repeat(4,1fr); grid-template-rows: repeat(4,1fr); gap: 12px;
+    touch-action: none; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+  .cell { background: rgba(255,243,230,.07); border-radius: 14px; display: flex; align-items: center; justify-content: center; }
+  .tile { width: 100%; height: 100%; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: clamp(1.3rem, 7vw, 2.1rem); color: #3a2600; animation: pop .16s ease; }
+  @keyframes pop { from { transform: scale(.72); } to { transform: scale(1); } }
+  .controls { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-top: 16px; }
+  .controls button, .actions button { border: 0; border-radius: 16px; padding: 16px 6px; font-size: 1.25rem; font-weight: 900;
+    cursor: pointer; background: rgba(255,243,230,.1); color: #fff3e6; border: 1px solid rgba(255,243,230,.2); }
+  .controls button:active, .actions button:active { transform: scale(.96); }
+  .actions { display: flex; gap: 10px; margin-top: 12px; }
+  .actions button { flex: 1; font-size: 1rem; padding: 15px 6px; }
+  #btnVR { width: 100%; margin-top: 14px; border: 0; border-radius: 18px; padding: 20px;
+    font-size: 1.25rem; font-weight: 900; cursor: pointer; color: #3a2600;
+    background: linear-gradient(90deg,#ff7a59,#ffb703); box-shadow: 0 16px 40px rgba(255,122,89,.35); }
+  #btnVR:disabled { filter: grayscale(.7) brightness(.75); cursor: not-allowed; box-shadow: none; }
+  #vrStatus { text-align: center; color: #f5d9b8; margin-top: 10px; font-size: .92rem; line-height: 1.5; min-height: 1.4em; }
+  #msg { text-align: center; font-weight: 800; font-size: 1.1rem; margin-top: 14px; min-height: 1.5em; color: #ffd166; }
+  .how { margin-top: 26px; background: rgba(255,243,230,.06); border: 1px solid rgba(255,243,230,.13);
+    border-radius: 18px; padding: 20px; line-height: 1.65; font-size: .95rem; color: #ffe9d6; }
+  .how h2 { font-size: 1.05rem; margin-bottom: 8px; color: #ffd166; }
+  .how ol { margin-left: 20px; display: grid; gap: 6px; }
+  .how p { margin-top: 12px; }
+  footer { text-align: center; margin-top: 26px; color: #d9b98f; font-size: .88rem; line-height: 1.7; }
+  footer a { color: #ffd166; }
+  #glcanvas { position: fixed; inset: 0; width: 100%; height: 100%; display: none; }
+</style>
+</head>
+<body>
+<canvas id="glcanvas"></canvas>
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 100 100" role="img" aria-label="Dobra!">
+        <rect x="4" y="4" width="92" height="92" rx="22" fill="#5c2e4c"/>
+        <rect x="16" y="16" width="30" height="30" rx="8" fill="#ff7a59"/>
+        <rect x="54" y="16" width="30" height="30" rx="8" fill="#ffb703"/>
+        <rect x="16" y="54" width="30" height="30" rx="8" fill="#ffd166"/>
+        <rect x="54" y="54" width="30" height="30" rx="8" fill="#fff3e6"/>
+        <text x="31" y="39" text-anchor="middle" font-size="19" font-weight="900" fill="#3a2600">2</text>
+        <text x="69" y="39" text-anchor="middle" font-size="19" font-weight="900" fill="#3a2600">2</text>
+        <text x="35" y="77" text-anchor="middle" font-size="19" font-weight="900" fill="#3a2600">=4</text>
+        <text x="69" y="77" text-anchor="middle" font-size="15" font-weight="900" fill="#c2410c">2048</text>
+      </svg>
+      <h1>Dobra! <span class="vr">VR</span></h1>
+    </div>
+    <p class="tag" data-i18n="tag"></p>
+    <span class="badge" data-i18n="badge"></span>
+    <div class="langs">
+      <button type="button" data-lang="pt">PT</button>
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="es">ES</button>
+    </div>
+  </header>
+
+  <div class="scores">
+    <div class="score"><small data-i18n="score"></small><b id="score">0</b></div>
+    <div class="score"><small data-i18n="best"></small><b id="best">0</b></div>
+  </div>
+
+  <div id="board" aria-label="Tabuleiro 4 por 4"></div>
+  <p id="msg" role="status"></p>
+
+  <div class="controls">
+    <button type="button" data-dir="left" aria-label="Esquerda">←</button>
+    <button type="button" data-dir="up" aria-label="Cima">↑</button>
+    <button type="button" data-dir="down" aria-label="Baixo">↓</button>
+    <button type="button" data-dir="right" aria-label="Direita">→</button>
+  </div>
+  <div class="actions">
+    <button type="button" id="btnUndo" data-i18n="undo"></button>
+    <button type="button" id="btnNew" data-i18n="newGame"></button>
+  </div>
+
+  <button type="button" id="btnVR" data-i18n="enterVR"></button>
+  <p id="vrStatus" role="status"></p>
+
+  <section class="how">
+    <h2 data-i18n="howTitle"></h2>
+    <ol>
+      <li data-i18n="how1"></li>
+      <li data-i18n="how2"></li>
+      <li data-i18n="how3"></li>
+    </ol>
+    <p data-i18n="honest"></p>
+  </section>
+
+  <footer>
+    <p><a href="/projetos/dobra" data-i18n="appLink"></a> · <a href="/" data-i18n="portalLink"></a></p>
+    <p data-i18n="privacy"></p>
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* Dobra! VR — piloto WebXR (Meta Quest) da DPCorp.
+   Mesma regra do jogo 2048 do app Dobra! (identidade "Forno de Peças").
+   Sem login, sem Firebase, sem telemetria. Recorde só neste aparelho. */
+var I18N = {
+  pt: { tag:"Some as peças no tabuleiro flutuante, chegue ao 2048 e continue além — no Meta Quest ou aqui mesmo, no navegador.",
+    badge:"PILOTO WEBXR · VITRINE", score:"Pontos", best:"Recorde", undo:"↩ Desfazer", newGame:"↻ Novo jogo",
+    enterVR:"🥽 Entrar em VR", checking:"Verificando suporte a VR neste aparelho…",
+    vrReady:"VR disponível neste aparelho. Toque em Entrar em VR, aponte o controle (ou a mão) para as setas e aperte o gatilho (ou junte os dedos).",
+    vrNo:"Este navegador não oferece VR imersivo — no Meta Quest, abra esta página no navegador do óculos. Aqui, jogue na tela mesmo: setas do teclado, deslize ou botões.",
+    vrFail:"Não foi possível iniciar o VR agora. Continue jogando na tela e tente de novo pelo navegador do Quest.",
+    howTitle:"Como jogar no Quest",
+    how1:"Abra esta página no navegador do Meta Quest (digite o endereço ou abra pelo portal DPCorp).",
+    how2:"Toque em “Entrar em VR”: o tabuleiro aparece flutuando à sua frente, sem precisar andar pela sala.",
+    how3:"Aponte o controle ou a mão para as setas embaixo do tabuleiro e aperte o gatilho (ou junte polegar e indicador) para mover as peças. ↻ recomeça e ✕ sai do VR.",
+    honest:"Piloto honesto: é uma vitrine para testar a plataforma, ainda não é o jogo da loja Meta Horizon. A cena foi feita sem biblioteca externa e o modo tela funciona em qualquer navegador; a validação final de conforto e leitura acontece no óculos.",
+    appLink:"Dobra! para Android", portalLink:"Portal DPCorp",
+    privacy:"Sem conta, sem telemetria: o recorde fica só neste aparelho.",
+    win:"Você chegou ao 2048! Continue dobrando 🎉", over:"Fim de jogo — toque em Novo jogo para tentar de novo." },
+  en: { tag:"Merge the tiles on the floating board, reach 2048 and keep going — on Meta Quest or right here in the browser.",
+    badge:"WEBXR PILOT · SHOWCASE", score:"Score", best:"Best", undo:"↩ Undo", newGame:"↻ New game",
+    enterVR:"🥽 Enter VR", checking:"Checking VR support on this device…",
+    vrReady:"VR is available on this device. Tap Enter VR, point the controller (or your hand) at the arrows and pull the trigger (or pinch).",
+    vrNo:"This browser does not offer immersive VR — on Meta Quest, open this page in the headset browser. Here, play on screen: keyboard arrows, swipe or buttons.",
+    vrFail:"VR could not start right now. Keep playing on screen and try again from the Quest browser.",
+    howTitle:"How to play on Quest",
+    how1:"Open this page in the Meta Quest browser (type the address or open it from the DPCorp portal).",
+    how2:"Tap “Enter VR”: the board floats in front of you, no need to walk around the room.",
+    how3:"Point the controller or your hand at the arrows below the board and pull the trigger (or pinch thumb and index) to move the tiles. ↻ restarts and ✕ exits VR.",
+    honest:"Honest pilot: this is a showcase to test the platform, not yet the Meta Horizon Store game. The scene uses no external library and screen mode works in any browser; final comfort and readability validation happens on the headset.",
+    appLink:"Dobra! for Android", portalLink:"DPCorp Portal",
+    privacy:"No account, no telemetry: your best score stays on this device only.",
+    win:"You reached 2048! Keep merging 🎉", over:"Game over — tap New game to try again." },
+  es: { tag:"Suma las piezas en el tablero flotante, llega al 2048 y sigue más allá — en Meta Quest o aquí mismo, en el navegador.",
+    badge:"PILOTO WEBXR · VITRINA", score:"Puntos", best:"Récord", undo:"↩ Deshacer", newGame:"↻ Nuevo juego",
+    enterVR:"🥽 Entrar en VR", checking:"Verificando soporte de VR en este dispositivo…",
+    vrReady:"VR disponible en este dispositivo. Toca Entrar en VR, apunta el control (o la mano) a las flechas y aprieta el gatillo (o junta los dedos).",
+    vrNo:"Este navegador no ofrece VR inmersivo — en Meta Quest, abre esta página en el navegador del visor. Aquí, juega en pantalla: flechas del teclado, desliza o botones.",
+    vrFail:"No se pudo iniciar el VR ahora. Sigue jugando en pantalla e inténtalo de nuevo desde el navegador del Quest.",
+    howTitle:"Cómo jugar en Quest",
+    how1:"Abre esta página en el navegador del Meta Quest (escribe la dirección o ábrela desde el portal DPCorp).",
+    how2:"Toca “Entrar en VR”: el tablero aparece flotando frente a ti, sin caminar por la sala.",
+    how3:"Apunta el control o la mano a las flechas bajo el tablero y aprieta el gatillo (o junta pulgar e índice) para mover las piezas. ↻ reinicia y ✕ sale del VR.",
+    honest:"Piloto honesto: es una vitrina para probar la plataforma, aún no es el juego de la tienda Meta Horizon. La escena no usa biblioteca externa y el modo pantalla funciona en cualquier navegador; la validación final de confort y lectura ocurre en el visor.",
+    appLink:"Dobra! para Android", portalLink:"Portal DPCorp",
+    privacy:"Sin cuenta, sin telemetría: el récord queda solo en este dispositivo.",
+    win:"¡Llegaste al 2048! Sigue sumando 🎉", over:"Fin del juego — toca Nuevo juego para intentarlo otra vez." }
+};
+var lang = localStorage.getItem("dobra_quest_lang") || "pt";
+if (!I18N[lang]) lang = "pt";
+function t(k){ return I18N[lang][k] || k; }
+
+/* ---------- Jogo (regra 2048, igual ao app) ---------- */
+var grid, score, best = +(localStorage.getItem("dobra_quest_best") || 0), undoStack = [], won = false;
+var COLORS = {2:"#ffe9d6",4:"#fde68a",8:"#ffd166",16:"#ffb703",32:"#fb8500",64:"#ff7a59",
+  128:"#f4845f",256:"#e76f51",512:"#d95d39",1024:"#c2410c",2048:"#fff3e6"};
+function emptyCells(){ var e=[]; for(var r=0;r<4;r++)for(var c=0;c<4;c++) if(!grid[r][c]) e.push([r,c]); return e; }
+function spawn(){ var e=emptyCells(); if(!e.length) return; var p=e[Math.floor(Math.random()*e.length)];
+  grid[p[0]][p[1]] = Math.random()<0.9 ? 2 : 4; }
+function newGame(){ grid=[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]]; score=0; undoStack=[]; won=false;
+  spawn(); spawn(); render(); }
+function slide(row){ var a=row.filter(function(v){return v;}), out=[], gained=0;
+  for(var i=0;i<a.length;i++){ if(a[i]===a[i+1]){ out.push(a[i]*2); gained+=a[i]*2; i++; } else out.push(a[i]); }
+  while(out.length<4) out.push(0); return {row:out, gained:gained}; }
+function move(dir){
+  var before=JSON.stringify(grid), gained=0, r, c, res, line;
+  for(var i=0;i<4;i++){
+    line=[];
+    for(var j=0;j<4;j++){
+      if(dir==="left") line.push(grid[i][j]);
+      if(dir==="right") line.push(grid[i][3-j]);
+      if(dir==="up") line.push(grid[j][i]);
+      if(dir==="down") line.push(grid[3-j][i]);
+    }
+    res=slide(line); gained+=res.gained;
+    for(var k=0;k<4;k++){
+      if(dir==="left") grid[i][k]=res.row[k];
+      if(dir==="right") grid[i][3-k]=res.row[k];
+      if(dir==="up") grid[k][i]=res.row[k];
+      if(dir==="down") grid[3-k][i]=res.row[k];
+    }
+  }
+  if(JSON.stringify(grid)===before) return false;
+  undoStack.push({grid:JSON.parse(before), score:score}); if(undoStack.length>20) undoStack.shift();
+  score+=gained; spawn();
+  if(score>best){ best=score; localStorage.setItem("dobra_quest_best", String(best)); }
+  render(); return true;
+}
+function gameOver(){ if(emptyCells().length) return false;
+  for(var r=0;r<4;r++)for(var c=0;c<4;c++){
+    if(c<3 && grid[r][c]===grid[r][c+1]) return false;
+    if(r<3 && grid[r][c]===grid[r+1][c]) return false; }
+  return true; }
+function has2048(){ for(var r=0;r<4;r++)for(var c=0;c<4;c++) if(grid[r][c]>=2048) return true; return false; }
+
+/* ---------- Tela 2D ---------- */
+var boardEl=document.getElementById("board"), msgEl=document.getElementById("msg");
+function render(){
+  document.getElementById("score").textContent=score;
+  document.getElementById("best").textContent=best;
+  boardEl.innerHTML="";
+  for(var r=0;r<4;r++)for(var c=0;c<4;c++){
+    var cell=document.createElement("div"); cell.className="cell";
+    var v=grid[r][c];
+    if(v){ var tile=document.createElement("div"); tile.className="tile"; tile.textContent=v;
+      tile.style.background=COLORS[v]||"#5c2e4c";
+      if(v>=1024) tile.style.color="#c2410c";
+      if(v>2048){ tile.style.background="#5c2e4c"; tile.style.color="#ffd166"; }
+      cell.appendChild(tile); }
+    boardEl.appendChild(cell);
+  }
+  if(has2048() && !won){ won=true; msgEl.textContent=t("win"); }
+  else if(gameOver()) msgEl.textContent=t("over");
+  else if(!won) msgEl.textContent="";
+  drawBoardTexture();
+}
+function applyLang(){
+  document.documentElement.lang = lang==="pt" ? "pt-BR" : lang;
+  document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent=t(el.getAttribute("data-i18n")); });
+  document.querySelectorAll(".langs button").forEach(function(b){
+    b.classList.toggle("on", b.getAttribute("data-lang")===lang); });
+  localStorage.setItem("dobra_quest_lang", lang);
+  render(); updateVRStatus();
+}
+document.querySelectorAll(".langs button").forEach(function(b){
+  b.addEventListener("click", function(){ lang=b.getAttribute("data-lang"); applyLang(); }); });
+document.querySelectorAll(".controls button").forEach(function(b){
+  b.addEventListener("click", function(){ move(b.getAttribute("data-dir")); }); });
+document.getElementById("btnNew").addEventListener("click", newGame);
+document.getElementById("btnUndo").addEventListener("click", function(){
+  var h=undoStack.pop(); if(h){ grid=h.grid; score=h.score; render(); } });
+document.addEventListener("keydown", function(e){
+  var map={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down",
+           a:"left",d:"right",w:"up",s:"down",A:"left",D:"right",W:"up",S:"down"};
+  if(map[e.key]){ e.preventDefault(); move(map[e.key]); } });
+var touchX=null, touchY=null;
+boardEl.addEventListener("touchstart", function(e){ touchX=e.touches[0].clientX; touchY=e.touches[0].clientY; }, {passive:true});
+boardEl.addEventListener("touchend", function(e){
+  if(touchX===null) return;
+  var dx=e.changedTouches[0].clientX-touchX, dy=e.changedTouches[0].clientY-touchY;
+  if(Math.max(Math.abs(dx),Math.abs(dy))>24)
+    move(Math.abs(dx)>Math.abs(dy) ? (dx>0?"right":"left") : (dy>0?"down":"up"));
+  touchX=touchY=null; }, {passive:true});
+
+/* ---------- VR (WebXR + WebGL, sem biblioteca externa) ---------- */
+var btnVR=document.getElementById("btnVR"), vrStatus=document.getElementById("vrStatus");
+var xrSupported=false;
+function updateVRStatus(){
+  vrStatus.textContent = xrSupported ? t("vrReady") : t("vrNo");
+  btnVR.disabled = !xrSupported;
+}
+if(navigator.xr && navigator.xr.isSessionSupported){
+  vrStatus.textContent=t("checking"); btnVR.disabled=true;
+  navigator.xr.isSessionSupported("immersive-vr").then(function(ok){
+    xrSupported=!!ok; updateVRStatus();
+  }).catch(function(){ xrSupported=false; updateVRStatus(); });
+} else { updateVRStatus(); }
+
+/* Textura do tabuleiro desenhada em canvas (mesma identidade do app) */
+var boardCanvas=document.createElement("canvas"); boardCanvas.width=boardCanvas.height=1024;
+function roundRect(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function drawBoardTexture(){
+  var ctx=boardCanvas.getContext("2d");
+  var grad=ctx.createLinearGradient(0,0,0,1024);
+  grad.addColorStop(0,"#5c2e4c"); grad.addColorStop(1,"#2a1220");
+  ctx.fillStyle=grad; roundRect(ctx,0,0,1024,1024,48); ctx.fill();
+  ctx.strokeStyle="#ffb703"; ctx.lineWidth=6; roundRect(ctx,8,8,1008,1008,44); ctx.stroke();
+  ctx.fillStyle="#fff3e6"; ctx.font="900 74px system-ui,sans-serif"; ctx.textAlign="left";
+  ctx.fillText("Dobra!", 48, 104);
+  ctx.font="700 44px system-ui,sans-serif"; ctx.textAlign="right"; ctx.fillStyle="#ffd166";
+  ctx.fillText(t("score")+" "+score, 976, 104);
+  var pad=48, gap=22, top=150, size=(1024-pad*2-gap*3)/4;
+  for(var r=0;r<4;r++)for(var c=0;c<4;c++){
+    var x=pad+c*(size+gap), y=top+r*(size+gap), v=grid[r][c];
+    ctx.fillStyle="rgba(255,243,230,0.08)"; roundRect(ctx,x,y,size,size,28); ctx.fill();
+    if(v){
+      ctx.fillStyle=COLORS[v]||"#5c2e4c"; roundRect(ctx,x,y,size,size,28); ctx.fill();
+      ctx.fillStyle=v>2048?"#ffd166":(v>=1024?"#c2410c":"#3a2600");
+      ctx.font="900 "+(v>=1000?72:92)+"px system-ui,sans-serif";
+      ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.fillText(String(v), x+size/2, y+size/2+4); ctx.textBaseline="alphabetic";
+    }
+  }
+  if(gameOver()){ ctx.fillStyle="rgba(28,11,22,0.78)"; roundRect(ctx,0,0,1024,1024,48); ctx.fill();
+    ctx.fillStyle="#ffd166"; ctx.font="900 64px system-ui,sans-serif"; ctx.textAlign="center";
+    ctx.fillText(t("over").split("—")[0].trim(), 512, 512); }
+  boardTexDirty=true;
+}
+function buttonTexture(label){
+  var cv=document.createElement("canvas"); cv.width=cv.height=256;
+  var ctx=cv.getContext("2d");
+  ctx.fillStyle="#3d1a30"; roundRect(ctx,6,6,244,244,44); ctx.fill();
+  ctx.strokeStyle="#ffb703"; ctx.lineWidth=7; roundRect(ctx,10,10,236,236,40); ctx.stroke();
+  ctx.fillStyle="#fff3e6"; ctx.font="900 118px system-ui,sans-serif";
+  ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText(label,128,136);
+  return cv;
+}
+
+/* WebGL mínimo: quads texturizados + raios dos controles */
+var gl=null, prog=null, quadBuf=null, lineBuf=null, boardTex=null, boardTexDirty=true;
+var BUTTONS=[
+  {label:"←", action:function(){move("left");}},
+  {label:"↑", action:function(){move("up");}},
+  {label:"↓", action:function(){move("down");}},
+  {label:"→", action:function(){move("right");}},
+  {label:"↻", action:function(){newGame();}},
+  {label:"✕", action:function(){ if(xrSession) xrSession.end(); }}
+];
+var BOARD={x:0,y:1.55,z:-1.7,w:1.15,h:1.15};
+BUTTONS.forEach(function(b,i){ b.x=-0.725+i*0.29; b.y=0.78; b.z=-1.7; b.w=0.26; b.h=0.26; b.tex=null; b.hover=false; });
+
+function initGL(){
+  var canvas=document.getElementById("glcanvas");
+  gl=canvas.getContext("webgl2",{xrCompatible:true})||canvas.getContext("webgl",{xrCompatible:true});
+  if(!gl) return false;
+  var vs="attribute vec3 p; attribute vec2 uv; uniform mat4 mvp; varying vec2 vuv;"+
+         "void main(){ vuv=uv; gl_Position=mvp*vec4(p,1.0); }";
+  var fs="precision mediump float; varying vec2 vuv; uniform sampler2D tex; uniform vec4 tint;"+
+         "void main(){ gl_FragColor=texture2D(tex,vuv)*tint; }";
+  function sh(type,src){ var s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); return s; }
+  prog=gl.createProgram();
+  gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs)); gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs));
+  gl.linkProgram(prog);
+  quadBuf=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,quadBuf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([
+    -0.5,-0.5,0, 0,0,  0.5,-0.5,0, 1,0,  0.5,0.5,0, 1,1,
+    -0.5,-0.5,0, 0,0,  0.5,0.5,0, 1,1,  -0.5,0.5,0, 0,1]),gl.STATIC_DRAW);
+  lineBuf=gl.createBuffer();
+  boardTex=gl.createTexture();
+  BUTTONS.forEach(function(b){ b.tex=makeTex(buttonTexture(b.label)); });
+  return true;
+}
+function makeTex(canvas){
+  var tex=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,canvas);
+  return tex;
+}
+function uploadBoardTex(){
+  gl.bindTexture(gl.TEXTURE_2D,boardTex);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,boardCanvas);
+  boardTexDirty=false;
+}
+function matMul(a,b){ var o=new Float32Array(16);
+  for(var c=0;c<4;c++)for(var r=0;r<4;r++){ var s=0;
+    for(var k=0;k<4;k++) s+=a[k*4+r]*b[c*4+k]; o[c*4+r]=s; } return o; }
+function quadMatrix(q,scale){
+  var s=scale||1, m=new Float32Array(16);
+  m[0]=q.w*s; m[5]=q.h*s; m[10]=1; m[15]=1; m[12]=q.x; m[13]=q.y; m[14]=q.z; return m;
+}
+function drawQuad(view,proj,q,tex,tint,scale){
+  var mvp=matMul(proj,matMul(view,quadMatrix(q,scale)));
+  gl.uniformMatrix4fv(gl.getUniformLocation(prog,"mvp"),false,mvp);
+  gl.uniform4fv(gl.getUniformLocation(prog,"tint"),tint);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.uniform1i(gl.getUniformLocation(prog,"tex"),0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,quadBuf);
+  var pl=gl.getAttribLocation(prog,"p"), ul=gl.getAttribLocation(prog,"uv");
+  gl.enableVertexAttribArray(pl); gl.enableVertexAttribArray(ul);
+  gl.vertexAttribPointer(pl,3,gl.FLOAT,false,20,0);
+  gl.vertexAttribPointer(ul,2,gl.FLOAT,false,20,12);
+  gl.drawArrays(gl.TRIANGLES,0,6);
+}
+function rayHit(pose){
+  var p=pose.transform.position, o=pose.transform.orientation;
+  /* direção = orientação aplicada a (0,0,-1) */
+  var dx=-2*(o.x*o.z+o.w*o.y), dy=-2*(o.y*o.z-o.w*o.x), dz=-(1-2*(o.x*o.x+o.y*o.y));
+  if(Math.abs(dz)<1e-6) return null;
+  var t=(BOARD.z-p.z)/dz; if(t<0) return null;
+  var hx=p.x+dx*t, hy=p.y+dy*t;
+  for(var i=0;i<BUTTONS.length;i++){ var b=BUTTONS[i];
+    if(Math.abs(hx-b.x)<=b.w/2 && Math.abs(hy-b.y)<=b.h/2)
+      return {button:b, point:[hx,hy,BOARD.z], origin:[p.x,p.y,p.z]}; }
+  return {button:null, point:[hx,hy,BOARD.z], origin:[p.x,p.y,p.z]};
+}
+
+var xrSession=null, xrRefSpace=null;
+btnVR.addEventListener("click", function(){
+  if(!xrSupported) return;
+  if(!gl && !initGL()){ vrStatus.textContent=t("vrFail"); return; }
+  navigator.xr.requestSession("immersive-vr",{optionalFeatures:["local-floor","bounded-floor"]})
+  .then(function(session){
+    xrSession=session;
+    var canvas=document.getElementById("glcanvas"); canvas.style.display="block";
+    session.updateRenderState({baseLayer:new XRWebGLLayer(session,gl)});
+    session.requestReferenceSpace("local-floor").catch(function(){
+      return session.requestReferenceSpace("local");
+    }).then(function(ref){ xrRefSpace=ref; session.requestAnimationFrame(onFrame); });
+    session.addEventListener("select", function(e){
+      var pose=e.frame.getPose(e.inputSource.targetRaySpace,xrRefSpace);
+      if(!pose) return;
+      var hit=rayHit(pose);
+      if(hit && hit.button) hit.button.action();
+    });
+    session.addEventListener("end", function(){
+      xrSession=null; canvas.style.display="none"; render();
+    });
+  }).catch(function(){ vrStatus.textContent=t("vrFail"); });
+});
+function onFrame(time,frame){
+  var session=frame.session;
+  session.requestAnimationFrame(onFrame);
+  var pose=frame.getViewerPose(xrRefSpace);
+  if(!pose) return;
+  var layer=session.renderState.baseLayer;
+  gl.bindFramebuffer(gl.FRAMEBUFFER,layer.framebuffer);
+  gl.clearColor(0.11,0.04,0.09,1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND);
+  gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+  gl.useProgram(prog);
+  if(boardTexDirty) uploadBoardTex();
+  /* hover + raios */
+  var rays=[];
+  BUTTONS.forEach(function(b){ b.hover=false; });
+  session.inputSources.forEach(function(src){
+    if(!src.targetRaySpace) return;
+    var p=frame.getPose(src.targetRaySpace,xrRefSpace);
+    if(!p) return;
+    var hit=rayHit(p);
+    if(hit){ rays.push(hit); if(hit.button) hit.button.hover=true; }
+  });
+  pose.views.forEach(function(view){
+    var vp=layer.getViewport(view);
+    gl.viewport(vp.x,vp.y,vp.width,vp.height);
+    var proj=view.projectionMatrix, vm=view.transform.inverse.matrix;
+    drawQuad(vm,proj,BOARD,boardTex,[1,1,1,1],1);
+    BUTTONS.forEach(function(b){
+      drawQuad(vm,proj,b,b.tex,b.hover?[1.25,1.15,0.85,1]:[1,1,1,1],b.hover?1.12:1);
+    });
+    /* raios como linhas finas */
+    if(rays.length){
+      var verts=[];
+      rays.forEach(function(h){ verts.push(h.origin[0],h.origin[1],h.origin[2],0,0,
+                                           h.point[0],h.point[1],h.point[2],0,0); });
+      gl.bindBuffer(gl.ARRAY_BUFFER,lineBuf);
+      gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.DYNAMIC_DRAW);
+      var mvp=matMul(proj,vm);
+      gl.uniformMatrix4fv(gl.getUniformLocation(prog,"mvp"),false,mvp);
+      gl.uniform4fv(gl.getUniformLocation(prog,"tint"),[1,0.72,0.02,0.9]);
+      gl.bindTexture(gl.TEXTURE_2D,boardTex);
+      var pl=gl.getAttribLocation(prog,"p"), ul=gl.getAttribLocation(prog,"uv");
+      gl.enableVertexAttribArray(pl); gl.enableVertexAttribArray(ul);
+      gl.vertexAttribPointer(pl,3,gl.FLOAT,false,20,0);
+      gl.vertexAttribPointer(ul,2,gl.FLOAT,false,20,12);
+      gl.drawArrays(gl.LINES,0,rays.length*2);
+    }
+  });
+}
+
+newGame();
+applyLang();
+</script>
+</body>
+</html>
