@@ -544,6 +544,14 @@
       "route": "/projetos/auracast-tv",
       "kind": "atualizacao",
       "changes": "Identidade visual completa “Sessão em Casa” a pedido do dono (estava sem identidade): cortina bordô, letreiro âmbar com lâmpadas, bilhete creme, tipografia de cinema embutida, ícone novo (adaptive icon) e capa/logo do portal coerentes. Configurações de verdade: tema claro/escuro/automático (segue o aparelho), idioma pt/en/es, tamanho de fonte e verificação de atualização pelo arquivo de versão próprio, com falha honesta sem conexão. Todas as funções mantidas: biblioteca, fila, player Plyr, Modo TV, busca, favoritos, retomada, velocidade e temporizador. Limite honesto: sem cast real (Chromecast/DLNA). Instala por cima da v1.3.6 sem desinstalar."
+    },
+    {
+      "title": "Decupagem",
+      "version": "v1.0.7",
+      "date": "2026-12-13",
+      "route": "/projetos/decupagem",
+      "kind": "atualizacao",
+      "changes": "Uso óbvio + identidade “Claquete” a pedido do dono (não conseguia usar; visual genérico): primeira tela explica o app em uma frase, passos 1-2-3, botão “Ver um exemplo pronto” com projeto e tarefas de exemplo, estados vazios com ação clara e aba Entrega no lugar do jargão “render” (fila é simulação de progresso, declarada). Nova cara: faixa de filme, coral e âmbar, ícone de claquete novo, temas claro/escuro e idioma pt/en/es mantidos. Verificação de atualização pelo arquivo de versão próprio. Instala por cima da v1.0.6."
     }
   ]
 }

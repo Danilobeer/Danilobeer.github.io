@@ -368,11 +368,11 @@
       "visibility": "public"
     },
     {
-      "apk_file": "CoreStudioFlow-v1.0.6-SemAuth.apk",
+      "apk_file": "CoreStudioFlow-v1.0.7-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.22,
+      "apk_size_mb": 2.23,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.6",
+      "apk_version": "v1.0.7",
       "brand": "Core Studios",
       "cat_key": "midia",
       "category": "Mídia · Esteira FFmpeg & SHA-256",
@@ -384,8 +384,8 @@
       "package": "br.com.corestudios.flow",
       "route": "/projetos/decupagem",
       "slug": "decupagem",
-      "summary": "Pipeline de produção: projetos com modelos, Kanban com tarefas arrastáveis e fila de render local — sem render real.",
-      "version": "v1.0.6",
+      "summary": "Organize vídeos do roteiro à entrega (v1.0.7): começo guiado em linguagem simples, exemplo pronto de um toque, projetos com modelos, quadro de tarefas e fila de entrega (simulação local, sem render real) — offline, sem conta.",
+      "version": "v1.0.7",
       "visibility": "public"
     },
     {

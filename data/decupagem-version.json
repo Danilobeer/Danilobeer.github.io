@@ -1,0 +1,10 @@
+{
+  "app": "Decupagem",
+  "package": "br.com.corestudios.flow",
+  "version": "1.0.7",
+  "versionName": "1.0.7",
+  "versionCode": 17,
+  "date": "2026-12-13",
+  "apk": "CoreStudioFlow-v1.0.7-SemAuth.apk",
+  "changelog": "Uso óbvio + identidade “Claquete” a pedido do dono (não conseguia usar; visual genérico): primeira tela explica o app em uma frase, passos 1-2-3, botão “Ver um exemplo pronto” com projeto e tarefas de exemplo, estados vazios com ação clara e aba Entrega no lugar do jargão “render” (fila é simulação de progresso, declarada). Nova cara: faixa de filme, coral e âmbar, ícone de claquete novo, temas claro/escuro e idioma pt/en/es mantidos. Verificação de atualização pelo arquivo de versão próprio. Instala por cima da v1.0.6."
+}
