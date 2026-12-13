@@ -3,6 +3,13 @@
   "items": [
     {
       "data": "2026-12-13",
+      "titulo": "Textos do portal atualizados: backend próprio no Supabase",
+      "texto": "Revisamos os textos de todo o portal: os aplicativos seguem offline-first, sem login obrigatório e sem nuvem obrigatória, e o backend do ecossistema é o Supabase, com login opcional.",
+      "link": "/atualizacoes",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-13",
       "titulo": "Segurança reforçada em toda a frota de aplicativos",
       "texto": "Todos os aplicativos foram rebuildados com download de atualização só de fonte autorizada e conferência de pacote e assinatura antes de instalar. Instale por cima: dados e configurações ficam preservados.",
       "link": "/atualizacoes",
@@ -74,7 +81,7 @@
       "date": "2026-12-13",
       "type": "portal",
       "route": "/admin/",
-      "summary": "O painel do dono ganhou a seção do Supabase, substituto do Firebase: projeto próprio ligado com chave pública e login opcional, com a Fase 1 (Apps Script + Planilhas) mantida como fallback.",
+      "summary": "O painel do dono ganhou a seção do Supabase: projeto próprio ligado com chave pública e login opcional, com a Fase 1 (Apps Script + Planilhas) mantida como fallback.",
       "badge": "NOVIDADE"
     },
     {
@@ -541,7 +548,7 @@
       "cover": "/assets/ponto-de-partida.webp",
       "date": "2026-12-08",
       "route": "/projetos/ponto-de-partida",
-      "summary": "Planejador de viagens com identidade própria Mapa de Papel: roteiro dia a dia, voos, hotéis, aeroporto, câmbio, salas VIP, tradução, milhas e orçamento — 100% offline no núcleo, sem conta e sem Firebase. As funções de viagem chegam depois ao Rafael.",
+      "summary": "Planejador de viagens com identidade própria Mapa de Papel: roteiro dia a dia, voos, hotéis, aeroporto, câmbio, salas VIP, tradução, milhas e orçamento — 100% offline no núcleo, sem conta e sem nuvem obrigatória. As funções de viagem chegam depois ao Rafael.",
       "title": "Ponto de Partida — novo app de viagem",
       "type": "app",
       "version": "v1.0.0"
@@ -591,7 +598,7 @@
       "cover": "/assets/dp-comercio.webp",
       "date": "2026-12-07",
       "route": "/projetos/dp-comercio",
-      "summary": "Gestão comercial e PDV offline para lojas: vender no balcão, controlar estoque, fiado, orçamentos, contas e relatórios — em reais, sem conta e sem Firebase.",
+      "summary": "Gestão comercial e PDV offline para lojas: vender no balcão, controlar estoque, fiado, orçamentos, contas e relatórios — em reais, sem conta e sem nuvem obrigatória.",
       "title": "DPComércio",
       "type": "app",
       "version": "v1.0.1"

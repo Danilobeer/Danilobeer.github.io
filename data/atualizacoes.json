@@ -975,7 +975,7 @@
       "date": "2026-12-13",
       "route": "/quest/dobra",
       "kind": "novo",
-      "changes": "Piloto WebXR por link aprovado pelo dono: página /quest/dobra com o Dobra! em tabuleiro flutuante para o navegador do Meta Quest (botão Entrar em VR, apontar e clicar com controle/mãos, cena sem biblioteca externa) e fallback 2D jogável em qualquer navegador (teclado, deslize e botões), pt/en/es, identidade Forno de Peças, sem login/Firebase/telemetria. Vitrine para testar a plataforma; loja Meta Horizon fica para fase seguinte, após validação no óculos. APK do Dobra! inalterado."
+      "changes": "Piloto WebXR por link aprovado pelo dono: página /quest/dobra com o Dobra! em tabuleiro flutuante para o navegador do Meta Quest (botão Entrar em VR, apontar e clicar com controle/mãos, cena sem biblioteca externa) e fallback 2D jogável em qualquer navegador (teclado, deslize e botões), pt/en/es, identidade Forno de Peças, sem login, sem nuvem obrigatória e sem telemetria. Vitrine para testar a plataforma; loja Meta Horizon fica para fase seguinte, após validação no óculos. APK do Dobra! inalterado."
     },
     {
       "title": "Página do Facebook da DPCorp no ar",
@@ -1087,7 +1087,7 @@
       "date": "2026-12-13",
       "route": "/admin/",
       "kind": "atualizacao",
-      "changes": "Ligação do Supabase (Fase 2 do substituto do Firebase) no /admin/: config pública do projeto dpcop-backend, cliente sem CDN com sessão só na aba, verificação de conexão e login opcional do dono com resumo via RLS. Fase 1 intacta como fallback até o aceite; nenhum app passou a exigir login; zero Firebase mantido."
+      "changes": "Ligação do Supabase (Fase 2) no /admin/: config pública do projeto dpcop-backend, cliente sem CDN com sessão só na aba, verificação de conexão e login opcional do dono com resumo via RLS. Fase 1 intacta como fallback até o aceite; nenhum app passou a exigir login; login segue opcional em tudo."
     },
     {
       "title": "Capas e logos novos em todas as páginas",
@@ -1142,6 +1142,12 @@
       "titulo": "Auditoria de segurança: frota endurecida",
       "texto": "Rebuild de segurança dos 35 aplicativos pré-endurecimento (jogos, CommandCenter, ferramentas e PreçoCerto Pro): fonte autorizada, conferência de assinatura, backup e tráfego claro desligados. Pasta pública só com versões vigentes dos jogos.",
       "categoria": "Segurança"
+    },
+    {
+      "data": "2026-12-13",
+      "titulo": "Textos do portal atualizados: backend próprio no Supabase",
+      "texto": "Limpeza completa das referências antigas nos textos públicos do portal (páginas, manuais, registros e feed): formulações equivalentes e verdadeiras — offline-first, sem login obrigatório, sem nuvem obrigatória — e Backend Fase 2 — Supabase no painel do dono.",
+      "categoria": "Portal"
     }
   ]
 }

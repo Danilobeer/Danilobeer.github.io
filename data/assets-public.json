@@ -17,7 +17,7 @@
       "package": "br.com.dpcorp.monitor",
       "route": "/projetos/dpcorp-command-center",
       "slug": "dpcorp-command-center",
-      "summary": "Hub de comando do ecossistema: lançar e instalar apps, saúde do aparelho, perfis locais e Configurações — tudo offline, sem conta e sem Firebase.",
+      "summary": "Hub de comando do ecossistema: lançar e instalar apps, saúde do aparelho, perfis locais e Configurações — tudo offline, sem conta e sem nuvem obrigatória.",
       "version": "v2.5.4 (Suite v6.0)",
       "visibility": "public",
       "apk_file": "DPCorpCommandCenter-v2.5.4-SemAuth.apk",
@@ -559,7 +559,7 @@
       "package": "br.com.dpcorp.jarvis",
       "route": "/projetos/rafael",
       "slug": "rafael",
-      "summary": "Assistente pessoal com conversa contínua por voz: toque em Conversar e ele ouve, responde falando e volta a ouvir, com comandos básicos de fábrica (hora, data, cálculos, conversão, alarmes e timers), estética verde jardim 3D, manual e interface em português, inglês e espanhol, busca web real, notas, listas, lembretes e hub de apps — tudo no aparelho, sem conta e sem Firebase.",
+      "summary": "Assistente pessoal com conversa contínua por voz: toque em Conversar e ele ouve, responde falando e volta a ouvir, com comandos básicos de fábrica (hora, data, cálculos, conversão, alarmes e timers), estética verde jardim 3D, manual e interface em português, inglês e espanhol, busca web real, notas, listas, lembretes e hub de apps — tudo no aparelho, sem conta e sem nuvem obrigatória.",
       "version": "v1.0.9",
       "visibility": "public"
     },
@@ -579,7 +579,7 @@
       "package": "br.com.dpcorp.dpfinancas",
       "route": "/projetos/pode-gastar",
       "slug": "pode-gastar",
-      "summary": "Controle financeiro pessoal offline com semáforo do bolso: o envelope da semana em verde/amarelo/vermelho, Safe-to-Spend, patrimônio líquido, planejador de dívidas avalanche/bola de neve, contas fixas, metas, valores emprestados e manual visual anotado com prints numerados — em reais, sem conta e sem Firebase.",
+      "summary": "Controle financeiro pessoal offline com semáforo do bolso: o envelope da semana em verde/amarelo/vermelho, Safe-to-Spend, patrimônio líquido, planejador de dívidas avalanche/bola de neve, contas fixas, metas, valores emprestados e manual visual anotado com prints numerados — em reais, sem conta e sem nuvem obrigatória.",
       "version": "v1.0.7",
       "visibility": "public"
     },
@@ -619,7 +619,7 @@
       "package": "br.com.dpcorp.dpeditorfoto",
       "route": "/projetos/retoca",
       "slug": "retoca",
-      "summary": "Editor de fotos completo e offline (v1.0.8): identidade coral e violeta, tela inicial com projetos recentes, corte com proporções, desenho, formas, texto e 10 filtros — sem conta e sem Firebase. Troca de Rosto Simples no aparelho. Configurações com botão fechar visível e aviso de atualização ao abrir.",
+      "summary": "Editor de fotos completo e offline (v1.0.8): identidade coral e violeta, tela inicial com projetos recentes, corte com proporções, desenho, formas, texto e 10 filtros — sem conta e sem nuvem obrigatória. Troca de Rosto Simples no aparelho. Configurações com botão fechar visível e aviso de atualização ao abrir.",
       "version": "v1.0.8",
       "visibility": "public"
     },
@@ -659,7 +659,7 @@
       "package": "br.com.dpcorp.dpjogos",
       "route": "/projetos/mesa-de-jogos",
       "slug": "mesa-de-jogos",
-      "summary": "Hub com 7 jogos clássicos e identidade “Mesa de Feltro” (v1.0.7) — Empurra-Caixas, Reversi, Cinco em Linha, Nonograma, Combina 3, Pingue-Pongue e Sequência de Cores — recordes locais, sem conta e sem Firebase. Download liberado.",
+      "summary": "Hub com 7 jogos clássicos e identidade “Mesa de Feltro” (v1.0.7) — Empurra-Caixas, Reversi, Cinco em Linha, Nonograma, Combina 3, Pingue-Pongue e Sequência de Cores — recordes locais, sem conta e sem nuvem obrigatória. Download liberado.",
       "version": "v1.0.7",
       "visibility": "public",
       "apk_download_url": "https://drive.usercontent.google.com/download?id=18JGNt0A2GB8RchnCMrt1f5itNn4jZg0n&export=download&confirm=t"
@@ -680,7 +680,7 @@
       "package": "br.com.dpcorp.dpquiz",
       "route": "/projetos/sabe-mais",
       "slug": "sabe-mais",
-      "summary": "Quiz de conhecimentos gerais em português: 8 categorias, 3 dificuldades, timer, explicações, conquistas e recordes por categoria — 100% offline, sem conta e sem Firebase.",
+      "summary": "Quiz de conhecimentos gerais em português: 8 categorias, 3 dificuldades, timer, explicações, conquistas e recordes por categoria — 100% offline, sem conta e sem nuvem obrigatória.",
       "version": "v1.0.8",
       "visibility": "public",
       "apk_download_url": "https://drive.usercontent.google.com/download?id=11ZABtPmnXz5FFck4_Eo306Fb4jRZtW_6&export=download&confirm=t"
@@ -701,7 +701,7 @@
       "package": "br.com.dpcorp.dpcobra",
       "route": "/projetos/sucuri",
       "slug": "sucuri",
-      "summary": "Jogo da cobrinha offline: coma, cresça e desvie — grade 20×20, 3 velocidades, sons sintetizados e recorde local, sem conta e sem Firebase.",
+      "summary": "Jogo da cobrinha offline: coma, cresça e desvie — grade 20×20, 3 velocidades, sons sintetizados e recorde local, sem conta e sem nuvem obrigatória.",
       "version": "v1.0.7",
       "visibility": "public",
       "apk_download_url": "https://drive.usercontent.google.com/download?id=15gjg1wD47YAOeysc4Be5NXTeIrUBCQr_&export=download&confirm=t"
@@ -722,7 +722,7 @@
       "package": "br.com.dpcorp.dpquebrablocos",
       "route": "/projetos/rebate",
       "slug": "rebate",
-      "summary": "Quebra-blocos neon: 5 fases, 8 poderes, 3 raquetes com habilidades próprias e multibola, sem conta e sem Firebase.",
+      "summary": "Quebra-blocos neon: 5 fases, 8 poderes, 3 raquetes com habilidades próprias e multibola, sem conta e sem nuvem obrigatória.",
       "version": "v1.0.8",
       "visibility": "public",
       "apk_download_url": "https://drive.usercontent.google.com/download?id=1TQ9P4BnigcDwFGUJjVGhn7-QCpD9h1XX&export=download&confirm=t"
@@ -743,7 +743,7 @@
       "package": "br.com.dpcorp.dpcampominado",
       "route": "/projetos/desarma",
       "slug": "desarma",
-      "summary": "O clássico campo minado: 3 níveis, primeiro toque sempre seguro, modo bandeira e melhores tempos por nível, sem conta e sem Firebase.",
+      "summary": "O clássico campo minado: 3 níveis, primeiro toque sempre seguro, modo bandeira e melhores tempos por nível, sem conta e sem nuvem obrigatória.",
       "version": "v1.0.7",
       "visibility": "public",
       "apk_download_url": "https://drive.usercontent.google.com/download?id=1xHJxLP4ZjB9pj9RlH5KCIynf8lfxAXI0&export=download&confirm=t"
@@ -764,7 +764,7 @@
       "package": "br.com.dpcorp.dpblocos",
       "route": "/projetos/linha-certa",
       "slug": "linha-certa",
-      "summary": "Peças que caem com personalidade neon e controle por toque na tela: arrastar move, tocar gira, deslizar cai/guarda. Fantasma, próximas 5, 4 velocidades, sem conta e sem Firebase.",
+      "summary": "Peças que caem com personalidade neon e controle por toque na tela: arrastar move, tocar gira, deslizar cai/guarda. Fantasma, próximas 5, 4 velocidades, sem conta e sem nuvem obrigatória.",
       "version": "v1.0.5",
       "visibility": "public",
       "apk_download_url": "https://drive.usercontent.google.com/download?id=1DjnQ58RJ13-tOHkfet6Wck2f_zwv50tA&export=download&confirm=t"
@@ -785,7 +785,7 @@
       "package": "br.com.dpcorp.dp2048",
       "route": "/projetos/dobra",
       "slug": "dobra",
-      "summary": "Clássico 2048 offline com identidade “Forno de Peças” (v1.0.4): some as peças no tabuleiro 4×4, chegue ao 2048 e continue além — desfazer, recorde salvo, manual com mapa anotado e rodapé do grupo DPCorp, sem conta e sem Firebase.",
+      "summary": "Clássico 2048 offline com identidade “Forno de Peças” (v1.0.4): some as peças no tabuleiro 4×4, chegue ao 2048 e continue além — desfazer, recorde salvo, manual com mapa anotado e rodapé do grupo DPCorp, sem conta e sem nuvem obrigatória.",
       "version": "v1.0.8",
       "visibility": "public",
       "apk_download_url": "https://drive.usercontent.google.com/download?id=1_6PgynaIg_fO5f5lUF6yhoTnC0A95fqZ&export=download&confirm=t"
@@ -806,7 +806,7 @@
       "package": "br.com.dpcorp.dpsudoku",
       "route": "/projetos/grade-nove",
       "slug": "grade-nove",
-      "summary": "Sudoku 9×9 com gerador próprio e solução única garantida: 3 dificuldades, modo notas, dicas e recordes por dificuldade — 100% offline, sem conta e sem Firebase.",
+      "summary": "Sudoku 9×9 com gerador próprio e solução única garantida: 3 dificuldades, modo notas, dicas e recordes por dificuldade — 100% offline, sem conta e sem nuvem obrigatória.",
       "version": "v1.0.8",
       "visibility": "public",
       "apk_download_url": "https://drive.usercontent.google.com/download?id=14PCizqVdlG7YrRqw6yRYNO8v64u_e9xl&export=download&confirm=t"
@@ -827,7 +827,7 @@
       "package": "br.com.dpcorp.dpmemoria",
       "route": "/projetos/lembra",
       "slug": "lembra",
-      "summary": "Jogo da memória offline: vire as cartas e encontre todos os pares — 3 tamanhos de tabuleiro (4×4, 6×5 e 8×5), timer e recordes por nível, sem conta e sem Firebase.",
+      "summary": "Jogo da memória offline: vire as cartas e encontre todos os pares — 3 tamanhos de tabuleiro (4×4, 6×5 e 8×5), timer e recordes por nível, sem conta e sem nuvem obrigatória.",
       "version": "v1.0.8",
       "visibility": "public",
       "apk_download_url": "https://drive.usercontent.google.com/download?id=1Ji11S17Ii9KEu8bBpND9ktsj3pQLEaKT&export=download&confirm=t"
@@ -848,7 +848,7 @@
       "package": "br.com.dpcorp.dpdesliza",
       "route": "/projetos/desliza",
       "slug": "desliza",
-      "summary": "Quebra-cabeça deslizante offline: o clássico jogo do 15 em 3×3, 4×4 e 5×5, sempre solucionável — desfazer, timer e recordes por tamanho, sem conta e sem Firebase.",
+      "summary": "Quebra-cabeça deslizante offline: o clássico jogo do 15 em 3×3, 4×4 e 5×5, sempre solucionável — desfazer, timer e recordes por tamanho, sem conta e sem nuvem obrigatória.",
       "version": "v1.0.7",
       "visibility": "public",
       "apk_download_url": "https://drive.usercontent.google.com/download?id=1j1xy5emWvJsm3Wtugv4VR-OEVYTXUUZ9&export=download&confirm=t"
@@ -889,7 +889,7 @@
       "package": "br.com.dpcorp.dpcomercio",
       "route": "/projetos/caixa-pronta",
       "slug": "caixa-pronta",
-      "summary": "PDV e gestão comercial offline com identidade “Balcão Vivo” (v1.0.6): vender no balcão, estoque, fiado, orçamentos, contas e relatórios em reais — sem conta e sem Firebase.",
+      "summary": "PDV e gestão comercial offline com identidade “Balcão Vivo” (v1.0.6): vender no balcão, estoque, fiado, orçamentos, contas e relatórios em reais — sem conta e sem nuvem obrigatória.",
       "version": "v1.0.6",
       "visibility": "public"
     },
@@ -909,7 +909,7 @@
       "package": "br.com.dpcorp.pontodepartida",
       "route": "/projetos/ponto-de-partida",
       "slug": "ponto-de-partida",
-      "summary": "Planejador de viagens offline: roteiro dia a dia, voos, hotéis, aeroporto, câmbio, salas VIP, tradução, milhas e orçamento — sem conta, sem Firebase, identidade própria Mapa de Papel.",
+      "summary": "Planejador de viagens offline: roteiro dia a dia, voos, hotéis, aeroporto, câmbio, salas VIP, tradução, milhas e orçamento — sem conta, sem nuvem obrigatória, identidade própria Mapa de Papel.",
       "version": "v1.0.4",
       "visibility": "public"
     },

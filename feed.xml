@@ -47,12 +47,12 @@
       <description>Auditoria completa: atualização corrigida, busca sem limite com resposta direta, hub com 47 apps + apps externos, alarmes e timer, rotinas próprias, perfil local e voz nativa do aparelho.</description>
     </item>
     <item>
-      <title>Ponto de Partida — novo app de viagem v1.0.0 — Planejador de viagens com identidade própria Mapa de Papel: roteiro dia a dia, voos, hotéis, aeroporto, câmbio, salas VIP, tradução, milhas e orçamento — 100% offline no núcleo, sem conta e sem Firebase. As funções de viagem chegam depois ao Rafael.</title>
+      <title>Ponto de Partida — novo app de viagem v1.0.0 — Planejador de viagens com identidade própria Mapa de Papel: roteiro dia a dia, voos, hotéis, aeroporto, câmbio, salas VIP, tradução, milhas e orçamento — 100% offline no núcleo, sem conta e sem nuvem obrigatória. As funções de viagem chegam depois ao Rafael.</title>
       <link>https://danilobeer.github.io/projetos/ponto-de-partida</link>
       <guid>https://danilobeer.github.io/projetos/ponto-de-partida#v100</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <category>NOVO</category>
-      <description>Planejador de viagens com identidade própria Mapa de Papel: roteiro dia a dia, voos, hotéis, aeroporto, câmbio, salas VIP, tradução, milhas e orçamento — 100% offline no núcleo, sem conta e sem Firebase. As funções de viagem chegam depois ao Rafael.</description>
+      <description>Planejador de viagens com identidade própria Mapa de Papel: roteiro dia a dia, voos, hotéis, aeroporto, câmbio, salas VIP, tradução, milhas e orçamento — 100% offline no núcleo, sem conta e sem nuvem obrigatória. As funções de viagem chegam depois ao Rafael.</description>
     </item>
     <item>
       <title>Identidades independentes — 10 jogos com nome próprio novas versões — Mesa de Jogos, Sabe Mais, Sucuri, Rebate!, Desarma!, Linha Certa, Dobra!, Grade Nove, Lembra! e Desliza: os 10 jogos ganharam nome próprio, mundo visual próprio e identidade independente — sem o padrão do grupo; o vínculo fica só no crédito discreto “por DPCorp”. Mesmos pacotes e dados salvos; atualizam por cima.</title>
@@ -87,12 +87,12 @@
       <description>Decupagem, Rascunho, NoAr, TouchLab, Protocolo, Aconchego e FalaPro: os 7 apps ganharam nome próprio e identidade própria; KineticPulse, Look Beer®, Look BrewLab 4.0 e RBCTC mantiveram o nome, com paleta aprofundada.</description>
     </item>
     <item>
-      <title>DPComércio v1.0.1 — Gestão comercial e PDV offline para lojas: vender no balcão, controlar estoque, fiado, orçamentos, contas e relatórios — em reais, sem conta e sem Firebase.</title>
+      <title>DPComércio v1.0.1 — Gestão comercial e PDV offline para lojas: vender no balcão, controlar estoque, fiado, orçamentos, contas e relatórios — em reais, sem conta e sem nuvem obrigatória.</title>
       <link>https://danilobeer.github.io/projetos/dp-comercio</link>
       <guid>https://danilobeer.github.io/projetos/dp-comercio#v101</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <category>NOVO</category>
-      <description>Gestão comercial e PDV offline para lojas: vender no balcão, controlar estoque, fiado, orçamentos, contas e relatórios — em reais, sem conta e sem Firebase.</description>
+      <description>Gestão comercial e PDV offline para lojas: vender no balcão, controlar estoque, fiado, orçamentos, contas e relatórios — em reais, sem conta e sem nuvem obrigatória.</description>
     </item>
     <item>
       <title>DP2048 v1.0.1 — Clássico 2048 offline: some as peças, chegue ao 2048 e continue além — desfazer, recorde salvo e partida retomada.</title>
