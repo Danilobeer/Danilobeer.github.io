@@ -552,6 +552,14 @@
       "route": "/projetos/decupagem",
       "kind": "atualizacao",
       "changes": "Uso óbvio + identidade “Claquete” a pedido do dono (não conseguia usar; visual genérico): primeira tela explica o app em uma frase, passos 1-2-3, botão “Ver um exemplo pronto” com projeto e tarefas de exemplo, estados vazios com ação clara e aba Entrega no lugar do jargão “render” (fila é simulação de progresso, declarada). Nova cara: faixa de filme, coral e âmbar, ícone de claquete novo, temas claro/escuro e idioma pt/en/es mantidos. Verificação de atualização pelo arquivo de versão próprio. Instala por cima da v1.0.6."
+    },
+    {
+      "title": "Linha Certa",
+      "version": "v1.0.4",
+      "date": "2026-12-13",
+      "route": "/projetos/linha-certa",
+      "kind": "atualizacao",
+      "changes": "Personalidade + toque a pedido do dono: identidade neon violeta/rosa com logo novo (peça em T sobre a linha completa) mantendo o modo escuro aprovado; controle por toque direto no tabuleiro — arrastar move casa a casa, toque gira, arrastar para baixo acelera, deslize rápido cai e deslize para cima guarda, com tutorial na primeira partida e vibração; botões e teclado mantidos. Manual visual anotado com diagrama numerado botão a botão, rodapé do grupo nas Configurações lendo a fonte central (data/grupo.json) e verificação de atualização pelo arquivo próprio. Instala por cima da v1.0.3."
     }
   ]
 }

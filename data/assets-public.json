@@ -614,8 +614,8 @@
       "package": "br.com.dpcorp.dpblocos",
       "route": "/projetos/linha-certa",
       "slug": "linha-certa",
-      "summary": "Peças que caem: rotações com impulsos de parede, peça fantasma, guardar peça, próximas 5 peças e 4 velocidades, sem conta e sem Firebase.",
-      "version": "v1.0.3",
+      "summary": "Peças que caem com personalidade neon e controle por toque na tela: arrastar move, tocar gira, deslizar cai/guarda. Fantasma, próximas 5, 4 velocidades, sem conta e sem Firebase.",
+      "version": "v1.0.4",
       "visibility": "public"
     },
     {

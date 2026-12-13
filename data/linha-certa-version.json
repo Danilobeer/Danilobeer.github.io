@@ -1,0 +1,10 @@
+{
+  "app": "Linha Certa",
+  "package": "br.com.dpcorp.dpblocos",
+  "version": "1.0.4",
+  "versionName": "1.0.4",
+  "versionCode": 5,
+  "date": "2026-12-13",
+  "apk": "DPBlocos-v1.0.4-SemAuth.apk",
+  "changelog": "Personalidade neon violeta/rosa com logo novo mantendo o modo escuro; controle por toque na tela (arrastar move, tocar gira, deslizar para baixo cai, para cima guarda) com tutorial na primeira partida; manual visual anotado; rodapé do grupo pela fonte central."
+}

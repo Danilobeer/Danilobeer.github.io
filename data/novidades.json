@@ -2,6 +2,16 @@
   "_comment": "Fonte de dados da aba Novidades (/novidades). Ordem: do lançamento MAIS RECENTE para o mais antigo. Para anunciar um lançamento novo, adicione um objeto no TOPO desta lista (e, se quiser, um <item> no feed.xml). Campos: title, type (app|jogo|projeto|portal), version, date (AAAA-MM-DD), cover (capa em /assets — exibida quando o arquivo já estiver no GitHub; sem o arquivo, o cartão mostra o monograma), route, summary, badge.",
   "items": [
     {
+      "title": "Linha Certa",
+      "version": "v1.0.4",
+      "date": "2026-12-13",
+      "type": "jogo",
+      "route": "/projetos/linha-certa",
+      "cover": "/assets/logos/linha-certa.webp",
+      "summary": "Personalidade neon violeta/rosa e controle por toque na tela: arraste para mover, toque para girar, deslize para cair ou guardar a peça.",
+      "badge": "ATUALIZAÇÃO"
+    },
+    {
       "title": "Decupagem",
       "version": "v1.0.7",
       "date": "2026-12-13",
