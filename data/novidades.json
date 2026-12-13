@@ -2,6 +2,16 @@
   "_comment": "Fonte de dados da aba Novidades (/novidades). Ordem: do lançamento MAIS RECENTE para o mais antigo. Para anunciar um lançamento novo, adicione um objeto no TOPO desta lista (e, se quiser, um <item> no feed.xml). Campos: title, type (app|jogo|projeto|portal), version, date (AAAA-MM-DD), cover (capa em /assets — exibida quando o arquivo já estiver no GitHub; sem o arquivo, o cartão mostra o monograma), route, summary, badge.",
   "items": [
     {
+      "title": "Capas e logos novos em todas as páginas",
+      "version": "portal",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/",
+      "cover": "/assets/mesa-de-jogos.webp",
+      "summary": "As capas e logos novos dos cards agora aparecem também nas páginas internas: outros projetos da frente, anterior/próximo, status e novidades, sem escudo repetido nem imagem quebrada.",
+      "badge": "NOVIDADE"
+    },
+    {
       "title": "Backend Fase 2 ligado: Supabase no painel do dono",
       "version": "portal",
       "date": "2026-12-13",
