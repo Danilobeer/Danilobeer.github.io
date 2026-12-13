@@ -1,0 +1,10 @@
+{
+  "app": "TouchLab",
+  "package": "br.com.dpcorp.pulsetap",
+  "version": "1.0.8",
+  "versionName": "1.0.8",
+  "versionCode": 9,
+  "date": "2026-12-12",
+  "apk": "PulseTap_AOSP-v1.0.8-SemAuth.apk",
+  "changelog": "Medição nativa real pela ponte Android: taxa e modos da tela (Display), frames (Choreographer), toque (MotionEvent com pressão/tamanho/histórico quando o hardware expõe), estimativa evento→frame rotulada, painel recolhível, kill-switch Parar tudo, sessões salvas e compartilhar resultado. Sem bolha sobre outros apps, sem calibração de hardware."
+}

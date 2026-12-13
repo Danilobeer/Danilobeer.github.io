@@ -378,8 +378,11 @@
    "route": "/projetos/touchlab",
    "slug": "touchlab",
    "summary": "Teste de toque minimalista: latência, estatísticas da sessão e multitoque ao vivo — sem calibração de hardware.",
-   "version": "v1.0.7",
-   "visibility": "public"
+   "version": "v1.0.8",
+   "visibility": "public",
+   "apk_file": "PulseTap_AOSP-v1.0.8-SemAuth.apk",
+   "apk_version": "v1.0.8",
+   "apk_size_mb": 2.24
   },
   {
    "brand": "DPGames",
