@@ -920,6 +920,6 @@ window.PORTAL_MANUAL_I18N={"pt": "\n      <span class=\"tag\" data-i18n=\"proj.s
 function renderPortalManual(){try{var s=document.getElementById('manual');if(!s)return;var l=(document.documentElement.lang||'pt-BR').toLowerCase();var k=(l.indexOf('en')===0)?'en':(l.indexOf('es')===0)?'es':'pt';var d=window.PORTAL_MANUAL_I18N||{};var h=d[k]||d['pt'];if(h&&s.innerHTML!==h)s.innerHTML=h;}catch(e){}}
 (function(){try{var saved=null;try{saved=localStorage.getItem('dpcorp_lang');}catch(_){}if(saved==='en'||saved==='es'){document.documentElement.lang=saved;}renderPortalManual();if(window.MutationObserver){new MutationObserver(function(m){for(var i=0;i<m.length;i++){if(m[i].attributeName==='lang'){renderPortalManual();break;}}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}}catch(e){}})();
 </script>
-  <script src="/data/card-art.js?v=2"></script>
+  <script src="/data/card-art.js?v=3"></script>
 </body>
 </html>
