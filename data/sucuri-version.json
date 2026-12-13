@@ -1,11 +1,11 @@
 {
   "app": "Sucuri",
   "package": "br.com.dpcorp.dpcobra",
-  "version": "1.0.5",
-  "versionName": "1.0.5",
-  "versionCode": 6,
+  "version": "1.0.6",
+  "versionName": "1.0.6",
+  "versionCode": 7,
   "date": "2026-12-13",
-  "apk": "DPCobra-v1.0.5-SemAuth.apk",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1CYO4vJYvI3kLSyzeb0pLQvEpfVT27h82&export=download&confirm=t",
-  "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
+  "apk": "DPCobra-v1.0.6-SemAuth.apk",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1LkzBnSYOoiBEMd_8-a1dDtk5NAbqe4aH&export=download&confirm=t",
+  "changelog": "Atualização de segurança: a atualização automática agora só baixa de fontes autorizadas e confere pacote e assinatura antes de instalar; navegação externa sai para o navegador e o backup automático do Android fica desligado. Dados e configurações preservados."
 }

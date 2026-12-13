@@ -1,11 +1,11 @@
 {
   "app": "Desliza",
   "package": "br.com.dpcorp.dpdesliza",
-  "version": "1.0.5",
-  "versionName": "1.0.5",
-  "versionCode": 6,
+  "version": "1.0.6",
+  "versionName": "1.0.6",
+  "versionCode": 7,
   "date": "2026-12-13",
-  "apk": "DPDesliza-v1.0.5-SemAuth.apk",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1r4qFSYc8FdZN7ABpExUo8qxGtu_nlSZ6&export=download&confirm=t",
-  "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
+  "apk": "DPDesliza-v1.0.6-SemAuth.apk",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1BUud73hd-xt7KgOj2A2r9Ws97BYFqbOe&export=download&confirm=t",
+  "changelog": "Atualização de segurança: a atualização automática agora só baixa de fontes autorizadas e confere pacote e assinatura antes de instalar; navegação externa sai para o navegador e o backup automático do Android fica desligado. Dados e configurações preservados."
 }

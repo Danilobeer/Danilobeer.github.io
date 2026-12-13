@@ -1,11 +1,11 @@
 {
   "app": "Grade Nove",
   "package": "br.com.dpcorp.dpsudoku",
-  "version": "1.0.6",
-  "versionName": "1.0.6",
-  "versionCode": 7,
+  "version": "1.0.7",
+  "versionName": "1.0.7",
+  "versionCode": 8,
   "date": "2026-12-13",
-  "apk": "DPSudoku-v1.0.6-SemAuth.apk",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1AF1UnUgg41O6qiUH7OVDBWgNgKQ1JyXA&export=download&confirm=t",
-  "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
+  "apk": "DPSudoku-v1.0.7-SemAuth.apk",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1soeCEFJq-9U8D1yXkKB1iz4cVv0G0c0G&export=download&confirm=t",
+  "changelog": "Atualização de segurança: a atualização automática agora só baixa de fontes autorizadas e confere pacote e assinatura antes de instalar; navegação externa sai para o navegador e o backup automático do Android fica desligado. Dados e configurações preservados."
 }

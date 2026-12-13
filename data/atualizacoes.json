@@ -1096,6 +1096,14 @@
       "route": "/",
       "kind": "atualizacao",
       "changes": "Trocador automático em data/card-art.js: qualquer imagem de capa/logo de projeto, em qualquer página (inclusive conteúdo dinâmico de novidades/atualizações/status/app), usa a arte nova embutida em base64 em vez do binário antigo; og:image quebrado de Mesa de Jogos, Sabe Mais, Grade Nove, Lembra!, PiraCidade e Olhar Atento corrigido."
+    },
+    {
+      "title": "Segurança reforçada nos jogos e no Command Center",
+      "version": "8 jogos + Command Center",
+      "date": "2026-12-13",
+      "route": "/projetos/dobra",
+      "kind": "atualizacao",
+      "changes": "Lote de segurança da auditoria de 13/12/2026: os 8 jogos públicos (Dobra! v1.0.7, Desarma! v1.0.6, Sucuri v1.0.6, Desliza v1.0.6, Lembra! v1.0.7, Rebate! v1.0.7, Grade Nove v1.0.7, Sabe Mais v1.0.7) e o Command Center v2.5.4 foram recompilados com o template endurecido — atualização automática só de fontes autorizadas (hosts do Drive e do portal), conferência de pacote e assinatura antes de instalar, WebView sem acesso universal, navegação externa no navegador, backup automático desligado e tráfego só HTTPS. Mesma assinatura: atualiza por cima, dados preservados. Download público segue só nos jogos; o Command Center continua sem link público."
     }
   ]
 }
