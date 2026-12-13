@@ -73,7 +73,7 @@
 <body>
   <main class="proj-wrap">
     <div style="margin-bottom: 18px;">
-      <a href="/#ecossistema" class="mono" style="color:#00f2fe;text-decoration:none;font-size:0.84rem;">← Voltar ao Ecossistema (<span class="dp-public-count">30</span> projetos)</a>
+      <a href="/#ecossistema" class="mono" style="color:#00f2fe;text-decoration:none;font-size:0.84rem;">← Voltar ao Ecossistema (<span class="dp-public-count">47</span> projetos)</a>
     </div>
 
     <section class="proj-hero">
@@ -144,15 +144,15 @@
     <section id="manual" class="proj-card" style="margin-top:20px;">
       <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// MANUAL DE USO OPERACIONAL</span>
       <h2 style="margin-top:6px;">Como Utilizar na Prática</h2>
-      <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;margin-bottom:18px;">Teste de toque minimalista: latência do toque, estatísticas da sessão e vibração opcional. O app funciona sem login; este guia está sempre disponível aqui.</p>
+      <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;margin-bottom:18px;" data-i18n-html="proj.man.touchlab.intro">Teste de toque minimalista: latência do toque, estatísticas da sessão e vibração opcional. O app funciona sem login; este guia está sempre disponível aqui.</p>
       <div class="manual-grid">
-        <div class="manual-step"><strong>01 · Primeiros passos</strong>
+        <div class="manual-step" data-i18n-html="proj.man.touchlab.01"><strong>01 · Primeiros passos</strong>
           <ul>
             <li>Abra o app: ele já funciona, sem conta e sem internet.</li>
             <li>Use as abas no topo para navegar entre as funções.</li>
             <li>Leia a aba Sobre para conhecer as limitações honestas do app.</li>
           </ul></div>
-        <div class="manual-step"><strong>02 · Fluxos principais</strong>
+        <div class="manual-step" data-i18n-html="proj.man.touchlab.02"><strong>02 · Fluxos principais</strong>
           <ul>
             <li>Fazer o teste: na aba Teste, toque na área e veja a latência de cada toque (do toque à resposta na tela).</li>
             <li>Ver estatísticas: na aba Estatísticas, acompanhe média, menor, maior, mediana e desvio padrão, além das últimas 10 medições.</li>
@@ -160,11 +160,11 @@
             <li>Informações do aparelho: a aba de estatísticas também mostra dados do aparelho lidos da ponte nativa.</li>
             <li>Exportar: salve as medições da sessão em JSON.</li>
           </ul></div>
-        <div class="manual-step"><strong>03 · Perfil local (opcional)</strong>
+        <div class="manual-step" data-i18n-html="proj.man.touchlab.03"><strong>03 · Perfil local (opcional)</strong>
           <p>O app funciona sem login — nenhuma função exige conta. Se quiser, toque no botão “Perfil local” no canto inferior direito para criar uma conta só neste aparelho (usuário + senha guardados com hash SHA-256 e salt, sem nuvem, sem envio externo). Ela serve apenas para identificar a sessão local. Não existe conta padrão.</p></div>
-        <div class="manual-step"><strong>04 · Seus dados e exportação</strong>
+        <div class="manual-step" data-i18n-html="proj.man.touchlab.04"><strong>04 · Seus dados e exportação</strong>
           <p>Todos os dados ficam só neste aparelho (armazenamento local), sem servidor e sem sincronização automática. O botão de exportação fica na aba Estatísticas. Para backup, use Exportar JSON — o arquivo pulsetap.json é salvo na pasta Downloads. Para restaurar, use Importar JSON com o mesmo arquivo.</p></div>
-        <div class="manual-step"><strong>05 · Solução de problemas</strong>
+        <div class="manual-step" data-i18n-html="proj.man.touchlab.05"><strong>05 · Solução de problemas</strong>
           <ul>
             <li>Mediana e média muito diferentes? É normal: a mediana mostra o comportamento típico e a média é puxada por toques lentos isolados. Use a mediana para comparar sessões.</li>
             <li>Sem vibração mesmo ligada? Confira o modo silencioso do aparelho e a permissão de vibração do app.</li>
@@ -173,7 +173,7 @@
             <li>O app pediu login? Não deve pedir. O login é opcional: use o botão “Perfil local” só se quiser identificar a sessão.</li>
             <li>Exportação não baixou? Confira a pasta Downloads do aparelho e permita o armazenamento ao navegador do app, se solicitado.</li>
           </ul></div>
-        <div class="manual-step"><strong>06 · Configurações — como usar</strong>
+        <div class="manual-step" data-i18n-html="proj.man.touchlab.06"><strong>06 · Configurações — como usar</strong>
           <ul>
             <li>Toque no botão “⚙ Configurações” no topo da tela (ao lado de “Manual”).</li>
             <li>Aparência (tema): escolha Escuro (teal profundo sobre fundo escuro) ou Claro (areia clara com teal). A escolha fica salva e vale ao reabrir o app.</li>
@@ -184,14 +184,14 @@
             <li>Limpar dados locais: apaga TODOS os toques e sessões deste aparelho, após confirmação. Exporte antes se quiser guardar.</li>
             <li>Sobre / versão: mostra a versão instalada. Redefinir preferências volta tema, idioma e vibração para o padrão, sem apagar toques e sessões.</li>
           </ul></div>
-        <div class="manual-step"><strong>07 · Novidades da v1.0.4</strong>
+        <div class="manual-step" data-i18n-html="proj.man.touchlab.07"><strong>07 · Novidades da v1.0.4</strong>
           <ul>
             <li>Gráfico de barras: abaixo das medições, barras mostram as últimas 10 latências — quanto mais alta a barra, maior a latência daquele toque.</li>
             <li>Histórico de sessões: o botão “Salvar sessão atual” guarda um resumo da sessão (quantidade de toques, média, mediana e desvio) para comparar com outras sessões depois.</li>
             <li>Multitoque (Pointer location): a nova seção “Multitoque” mostra quantos dedos estão na tela ao mesmo tempo e a posição de cada um, como o “Pointer location” das opções de desenvolvedor do Android (AOSP, Apache 2.0). Útil para testar se o aparelho reconhece vários toques simultâneos.</li>
             <li>Identidade própria: laboratório de toque em teal profundo com areia, cantos quase retos (estilo AOSP) e selo discreto “por DPCorp” no rodapé.</li>
           </ul></div>
-        <div class="manual-step"><strong>08 · Glossário</strong>
+        <div class="manual-step" data-i18n-html="proj.man.touchlab.08"><strong>08 · Glossário</strong>
           <ul>
             <li>Latência de toque: o tempo entre o seu dedo tocar na tela e o app registrar o toque, medido em milissegundos (ms). Quanto menor, mais responsiva a tela.</li>
             <li>Mediana: o valor do meio quando as medições são ordenadas. Ela mostra o comportamento típico e não é puxada por toques lentos isolados, como a média é.</li>
@@ -201,11 +201,11 @@
             <li>AOSP: o Android de código aberto (Android Open Source Project), base do sistema. O app segue esse estilo visual minimalista.</li>
             <li>Tema claro/escuro: o esquema de cores da tela. O claro usa fundo claro; o escuro, fundo escuro.</li>
           </ul></div>
-        <div class="manual-step"><strong>09 · Créditos de código aberto</strong>
+        <div class="manual-step" data-i18n-html="proj.man.touchlab.09"><strong>09 · Créditos de código aberto</strong>
           <p>O modo “Multitoque (Pointer location)” adapta a ideia do “Pointer location” das opções de desenvolvedor do Android Open Source Project (AOSP, licença Apache 2.0): mostrar, ao vivo, quantos dedos estão na tela e a posição X/Y de cada um. O app continua 100% offline: nada é enviado a servidores.</p></div>
-        <div class="manual-step"><strong>10 · Privacidade</strong>
+        <div class="manual-step" data-i18n-html="proj.man.touchlab.10"><strong>10 · Privacidade</strong>
           <p>Sem Firebase, sem conta Google, sem rastreamento e sem telemetria. Nenhum dado sai do aparelho, exceto quando você exporta um arquivo ou partilha algo manualmente. O manual é acessível sem login.</p></div>
-        <div class="manual-step"><strong>11 · Limitação honesta</strong>
+        <div class="manual-step" data-i18n-html="proj.man.touchlab.11"><strong>11 · Limitação honesta</strong>
           <p>A medição é feita em JavaScript dentro do WebView — é a resposta percebida na tela, não uma calibração de hardware.</p></div>
       </div>
     </section>
@@ -264,7 +264,7 @@
   </footer>
 
   <script src="/assets/js/nav.js?v=10" defer></script>
-  <script src="/assets/js/i18n.js?v=10" defer></script>
+  <script src="/assets/js/i18n.js?v=11" defer></script>
   <script src="/assets/js/portal-ux.js?v=2" defer></script>
   <script src="/assets/js/portal-dynamic-loader.js?v=2" defer></script>
   <script src="/js/dpcorp-local-auth.js"></script>
