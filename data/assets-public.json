@@ -95,8 +95,8 @@
       "package": "br.com.dpcorp.dpradar",
       "route": "/projetos/dpradar",
       "slug": "dpradar",
-      "summary": "Monitor de rede e dispositivo: latência real com gráfico temporal, jitter, perda, alvos e alertas — tudo local.",
-      "version": "v1.3.6",
+      "summary": "Radar da sua conexão com identidade “Sinal Vivo” (v1.3.9): latência real com gráfico temporal, jitter, perda, alvos e alertas — tudo local, sem conta.",
+      "version": "v1.3.9",
       "visibility": "public"
     },
     {
@@ -541,7 +541,11 @@
       "slug": "mesa-de-jogos",
       "summary": "Hub com 7 jogos clássicos — Empurra-Caixas, Reversi, Cinco em Linha, Nonograma, Combina 3, Pingue-Pongue e Sequência de Cores — com recordes locais, sem conta e sem Firebase.",
       "version": "v1.0.4",
-      "visibility": "public"
+      "visibility": "public",
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1NbDQey_YLYvRmZ-PN8fbdjgkp6kJNBJc&export=download&confirm=t",
+      "apk_file": "DPJogos-v1.0.5-SemAuth.apk",
+      "apk_version": "v1.0.5",
+      "apk_size_mb": 2.25
     },
     {
       "brand": "DPCorp",
@@ -556,7 +560,11 @@
       "slug": "sabe-mais",
       "summary": "Quiz de conhecimentos gerais em português: 8 categorias, 3 dificuldades, timer, explicações, conquistas e recordes por categoria — 100% offline, sem conta e sem Firebase.",
       "version": "v1.0.4",
-      "visibility": "public"
+      "visibility": "public",
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=19jrFBJn97KRCzalzr0ni8ch-m5t17I3m&export=download&confirm=t",
+      "apk_file": "DPQuiz-v1.0.5-SemAuth.apk",
+      "apk_version": "v1.0.5",
+      "apk_size_mb": 2.24
     },
     {
       "brand": "DPCorp",
@@ -571,7 +579,11 @@
       "slug": "sucuri",
       "summary": "Jogo da cobrinha offline: coma, cresça e desvie — grade 20×20, 3 velocidades, sons sintetizados e recorde local, sem conta e sem Firebase.",
       "version": "v1.0.3",
-      "visibility": "public"
+      "visibility": "public",
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1dcz-nAvDvrKxRoHRQEQ_4p4JJWhDPjAS&export=download&confirm=t",
+      "apk_file": "DPCobra-v1.0.4-SemAuth.apk",
+      "apk_version": "v1.0.4",
+      "apk_size_mb": 2.24
     },
     {
       "brand": "DPCorp",
@@ -586,7 +598,11 @@
       "slug": "rebate",
       "summary": "Quebra-blocos neon: 5 fases, 8 poderes, 3 raquetes com habilidades próprias e multibola, sem conta e sem Firebase.",
       "version": "v1.0.4",
-      "visibility": "public"
+      "visibility": "public",
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1b7HIo_v7PhyWdTi6jRSwfYS5yP3YyOni&export=download&confirm=t",
+      "apk_file": "DPQuebraBlocos-v1.0.5-SemAuth.apk",
+      "apk_version": "v1.0.5",
+      "apk_size_mb": 2.24
     },
     {
       "brand": "DPCorp",
@@ -601,7 +617,11 @@
       "slug": "desarma",
       "summary": "O clássico campo minado: 3 níveis, primeiro toque sempre seguro, modo bandeira e melhores tempos por nível, sem conta e sem Firebase.",
       "version": "v1.0.3",
-      "visibility": "public"
+      "visibility": "public",
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1vloqR1AzDqKKDDL2MzymXIKENtOWfFHI&export=download&confirm=t",
+      "apk_file": "DPCampoMinado-v1.0.4-SemAuth.apk",
+      "apk_version": "v1.0.4",
+      "apk_size_mb": 2.25
     },
     {
       "brand": "DPCorp",
@@ -616,7 +636,11 @@
       "slug": "linha-certa",
       "summary": "Peças que caem com personalidade neon e controle por toque na tela: arrastar move, tocar gira, deslizar cai/guarda. Fantasma, próximas 5, 4 velocidades, sem conta e sem Firebase.",
       "version": "v1.0.4",
-      "visibility": "public"
+      "visibility": "public",
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1DjnQ58RJ13-tOHkfet6Wck2f_zwv50tA&export=download&confirm=t",
+      "apk_file": "DPBlocos-v1.0.5-SemAuth.apk",
+      "apk_version": "v1.0.5",
+      "apk_size_mb": 2.26
     },
     {
       "brand": "DPCorp",
@@ -631,7 +655,11 @@
       "slug": "dobra",
       "summary": "Clássico 2048 offline com identidade “Forno de Peças” (v1.0.4): some as peças no tabuleiro 4×4, chegue ao 2048 e continue além — desfazer, recorde salvo, manual com mapa anotado e rodapé do grupo DPCorp, sem conta e sem Firebase.",
       "version": "v1.0.4",
-      "visibility": "public"
+      "visibility": "public",
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1tS07haek_3WdNs9XIQZTBIUeqKD_r8Kt&export=download&confirm=t",
+      "apk_file": "DP2048-v1.0.5-SemAuth.apk",
+      "apk_version": "v1.0.5",
+      "apk_size_mb": 2.26
     },
     {
       "brand": "DPCorp",
@@ -646,7 +674,11 @@
       "slug": "grade-nove",
       "summary": "Sudoku 9×9 com gerador próprio e solução única garantida: 3 dificuldades, modo notas, dicas e recordes por dificuldade — 100% offline, sem conta e sem Firebase.",
       "version": "v1.0.4",
-      "visibility": "public"
+      "visibility": "public",
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1mk-z2iw4O3-6zjqU82Gt-L4dH-ZQ8MEu&export=download&confirm=t",
+      "apk_file": "DPSudoku-v1.0.5-SemAuth.apk",
+      "apk_version": "v1.0.5",
+      "apk_size_mb": 2.24
     },
     {
       "brand": "DPCorp",
@@ -661,7 +693,11 @@
       "slug": "lembra",
       "summary": "Jogo da memória offline: vire as cartas e encontre todos os pares — 3 tamanhos de tabuleiro (4×4, 6×5 e 8×5), timer e recordes por nível, sem conta e sem Firebase.",
       "version": "v1.0.4",
-      "visibility": "public"
+      "visibility": "public",
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1SX8A2PkT9lyHVguYOBHfn8LY0vIqcJiY&export=download&confirm=t",
+      "apk_file": "DPMemoria-v1.0.5-SemAuth.apk",
+      "apk_version": "v1.0.5",
+      "apk_size_mb": 2.23
     },
     {
       "brand": "DPCorp",
@@ -676,7 +712,11 @@
       "slug": "desliza",
       "summary": "Quebra-cabeça deslizante offline: o clássico jogo do 15 em 3×3, 4×4 e 5×5, sempre solucionável — desfazer, timer e recordes por tamanho, sem conta e sem Firebase.",
       "version": "v1.0.3",
-      "visibility": "public"
+      "visibility": "public",
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1eZWnkYLHSLV1GNCwB6DT33zH6Ffj34CV&export=download&confirm=t",
+      "apk_file": "DPDesliza-v1.0.4-SemAuth.apk",
+      "apk_version": "v1.0.4",
+      "apk_size_mb": 2.24
     },
     {
       "brand": "DPCorp",

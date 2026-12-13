@@ -1,11 +1,11 @@
 {
   "app": "Dobra!",
   "package": "br.com.dpcorp.dp2048",
-  "version": "1.0.4",
-  "versionName": "1.0.4",
-  "versionCode": 5,
+  "version": "1.0.5",
+  "versionName": "1.0.5",
+  "versionCode": 6,
   "date": "2026-12-13",
-  "apk": "DP2048-v1.0.4-SemAuth.apk",
-  "downloadUrl": "https://drive.google.com/uc?export=download&id=1-gIuf6OyDpQMTJSW4NbZvd_KggeZZFKd",
-  "changelog": "Identidade visual nova “Forno de Peças” a pedido do dono: ameixa quente, peças coral→âmbar, logo 2+2=4 (ícone, capa e logo do portal coerentes). Padrão novo do grupo: rodapé DPCorp em Configurações e Sobre com logo, link do portal e redes sociais vindos da fonte única data/grupo.json (cache local + fallback embutido; redes ainda “em breve” até as contas existirem — quando existirem, basta atualizar a fonte central, sem rebuild). Manual com mapa anotado da tela (botão a botão, pt/en/es) e verificação de atualização pelo arquivo próprio data/dobra-version.json. Instala por cima da v1.0.3 sem desinstalar."
+  "apk": "DP2048-v1.0.5-SemAuth.apk",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1tS07haek_3WdNs9XIQZTBIUeqKD_r8Kt&export=download&confirm=t",
+  "changelog": "Identidade visual nova “Forno de Peças” a pedido do dono: ameixa quente, peças coral→âmbar, logo 2+2=4 (ícone, capa e logo do portal coerentes). Padrão novo do grupo: rodapé DPCorp em Configurações e Sobre com logo, link do portal e redes sociais vindos da fonte única data/grupo.json (cache local + fallback embutido; redes ainda “em breve” até as contas existirem — quando existirem, basta atualizar a fonte central, sem rebuild). Manual com mapa anotado da tela (botão a botão, pt/en/es) e verificação de atualização pelo arquivo próprio data/dobra-version.json. Instala por cima da v1.0.3 sem desinstalar. Download do APK liberado na pagina do portal."
 }

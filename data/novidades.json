@@ -2,6 +2,26 @@
   "_comment": "Fonte de dados da aba Novidades (/novidades). Ordem: do lançamento MAIS RECENTE para o mais antigo. Para anunciar um lançamento novo, adicione um objeto no TOPO desta lista (e, se quiser, um <item> no feed.xml). Campos: title, type (app|jogo|projeto|portal), version, date (AAAA-MM-DD), cover (capa em /assets — exibida quando o arquivo já estiver no GitHub; sem o arquivo, o cartão mostra o monograma), route, summary, badge.",
   "items": [
     {
+      "title": "Jogos DPCorp — download liberado",
+      "version": "10 jogos",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/projetos/mesa-de-jogos",
+      "cover": "/assets/logos/mesa-de-jogos.webp",
+      "summary": "Os 10 jogos do grupo agora têm download direto do APK na página de cada um: Mesa de Jogos, Sabe Mais, Sucuri, Rebate!, Desarma!, Linha Certa, Dobra!, Grade Nove, Lembra! e Desliza. Grátis, offline e sem conta.",
+      "badge": "NOVIDADE"
+    },
+    {
+      "title": "PingRadar",
+      "version": "v1.3.9",
+      "date": "2026-12-13",
+      "type": "app",
+      "route": "/projetos/dpradar",
+      "cover": "/assets/logos/dpradar.webp",
+      "summary": "Nova identidade “Sinal Vivo”: logo radar com varredura, tela inicial que explica o que mede, tema automático, manual visual anotado e rodapé do grupo.",
+      "badge": "ATUALIZAÇÃO"
+    },
+    {
       "title": "Dobra!",
       "version": "v1.0.4",
       "date": "2026-12-13",

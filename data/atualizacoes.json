@@ -896,6 +896,22 @@
       "route": "/projetos/dobra",
       "kind": "atualizacao",
       "changes": "Identidade visual nova “Forno de Peças” a pedido do dono: ameixa quente, peças coral→âmbar, logo 2+2=4 (ícone, capa e logo do portal coerentes). Padrão novo do grupo: rodapé DPCorp em Configurações e Sobre com logo, link do portal e redes sociais vindos da fonte única data/grupo.json (cache local + fallback embutido; redes ainda “em breve” até as contas existirem — quando existirem, basta atualizar a fonte central, sem rebuild). Manual com mapa anotado da tela (botão a botão, pt/en/es) e verificação de atualização pelo arquivo próprio data/dobra-version.json. Instala por cima da v1.0.3 sem desinstalar."
+    },
+    {
+      "title": "PingRadar",
+      "version": "v1.3.9",
+      "date": "2026-12-13",
+      "route": "/projetos/dpradar",
+      "kind": "atualizacao",
+      "changes": "Identidade visual nova “Sinal Vivo” a pedido do dono: logo radar desenhado com varredura animada (ícone launcher coerente, label PingRadar), laranja-sinal sobre tinta marinho, tela inicial que explica o que o app mede em 3 passos. Tema claro/escuro/automático, idioma pt/en/es, manual visual anotado com print real e legenda botão a botão, rodapé do grupo DPCorp nas Configurações lendo a fonte única data/grupo.json e aviso de atualização ao abrir pelo arquivo próprio data/pingradar-version.json (baixa e abre o instalador; confirmação final é do Android). Correção: gráfico de latência não renderizava na abertura (ordem de carregamento) e abas deslocadas. Instala por cima sem desinstalar."
+    },
+    {
+      "title": "Jogos DPCorp — download liberado",
+      "version": "10 jogos",
+      "date": "2026-12-13",
+      "route": "/projetos/mesa-de-jogos",
+      "kind": "atualizacao",
+      "changes": "Decisao do dono: os jogos saem da homologacao interna e ganham link publico de download do APK atual na pagina de cada jogo (versao e tamanho na ficha, arquivo de versao proprio com downloadUrl). Ferramentas e demais apps seguem sem download publico durante os testes."
     }
   ]
 }
