@@ -642,11 +642,11 @@
       "visibility": "public"
     },
     {
-      "apk_file": "DPEditorFoto-v1.0.5-SemAuth.apk",
+      "apk_file": "DPEditorFoto-v1.0.6-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 6.68,
+      "apk_size_mb": 6.7,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.5",
+      "apk_version": "v1.0.6",
       "brand": "DPCorp",
       "cat_key": "android",
       "category": "Android · Edição de Fotos",
@@ -657,8 +657,8 @@
       "package": "br.com.dpcorp.dpeditorfoto",
       "route": "/projetos/retoca",
       "slug": "retoca",
-      "summary": "Editor de fotos completo e offline: corte com proporções, girar e espelhar, desenho, formas, texto e 10 filtros — sem conta e sem Firebase. Novo na v1.0.5: Troca de Rosto Simples — fotomontagem guiada com detecção de rostos no aparelho, só com o próprio rosto.",
-      "version": "v1.0.5",
+      "summary": "Editor de fotos completo e offline com nova cara (v1.0.6): identidade coral e violeta, tela inicial com projetos recentes, corte com proporções, desenho, formas, texto e 10 filtros — sem conta e sem Firebase. Troca de Rosto Simples com detecção no aparelho, só com o próprio rosto.",
+      "version": "v1.0.6",
       "visibility": "public"
     },
     {

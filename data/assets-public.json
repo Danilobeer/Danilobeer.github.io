@@ -509,8 +509,8 @@
       "package": "br.com.dpcorp.dpeditorfoto",
       "route": "/projetos/retoca",
       "slug": "retoca",
-      "summary": "Editor de fotos completo e offline: corte com proporções, girar e espelhar, desenho, formas, texto e 10 filtros — sem conta e sem Firebase. Novo na v1.0.5: Troca de Rosto Simples — fotomontagem guiada com detecção de rostos no aparelho, só com o próprio rosto.",
-      "version": "v1.0.5",
+      "summary": "Editor de fotos completo e offline com nova cara (v1.0.6): identidade coral e violeta, tela inicial com projetos recentes, corte com proporções, desenho, formas, texto e 10 filtros — sem conta e sem Firebase. Troca de Rosto Simples com detecção no aparelho, só com o próprio rosto.",
+      "version": "v1.0.6",
       "visibility": "public"
     },
     {

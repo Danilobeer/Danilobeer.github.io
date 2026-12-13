@@ -528,6 +528,14 @@
       "route": "/projetos/rafael",
       "kind": "atualizacao",
       "changes": "Correção da voz e conversa contínua: a voz de resposta vinha desligada por padrão e o Rafael respondia em silêncio; agora tocar em Conversar liga a resposta falada e inicia o ciclo ouvir-pensar-falar-ouvir sem tocar a cada frase, com indicador de estado, transcrição parcial, campo de texto sempre utilizável e botão Parar conversa sempre visível (ou diga parar conversa). Reconhecimento dentro do app com permissão do microfone pedida e explicada, fallback para o diálogo do Google distinguindo cancelamento, TTS com fila que nunca descarta a fala e avisa quando termina, erros de permissão/silêncio/rede/pacote de idioma pt-BR explicados no chat com no máximo 2 tentativas automáticas e pausa honesta. Comandos novos: iniciar/parar conversa, repita, quem é você. Verificação de atualização pelo arquivo de versão próprio. Instala por cima da v1.0.6 sem desinstalar."
+    },
+    {
+      "title": "Retoca",
+      "version": "v1.0.6",
+      "date": "2026-12-13",
+      "route": "/projetos/retoca",
+      "kind": "atualizacao",
+      "changes": "Redesign visual completo a pedido do dono (estava “sem graça”): sai o âmbar de quarto escuro com serifa itálica, entra identidade própria de estúdio de bolso — gradiente coral → violeta → azul, marca de obturador desenhada, tela inicial “Sua foto, do seu jeito” com projetos recentes tocáveis, abas com ícones, chips de filtro com cor, controles deslizantes redesenhados, tema claro papel quente e escuro tinta-violeta, ícone novo. Nenhuma função removida: editor, filtros, corte/giro, desenho, texto, projetos e Troca de Rosto Simples com consentimento e marca “Feito com IA”. Verificação de atualização pelo arquivo de versão próprio. Instala por cima da v1.0.5 sem desinstalar."
     }
   ]
 }
