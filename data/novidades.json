@@ -2,6 +2,16 @@
   "_comment": "Fonte de dados da aba Novidades (/novidades). Ordem: do lançamento MAIS RECENTE para o mais antigo. Para anunciar um lançamento novo, adicione um objeto no TOPO desta lista (e, se quiser, um <item> no feed.xml). Campos: title, type (app|jogo|projeto|portal), version, date (AAAA-MM-DD), cover (capa em /assets — exibida quando o arquivo já estiver no GitHub; sem o arquivo, o cartão mostra o monograma), route, summary, badge.",
   "items": [
     {
+      "title": "PiraCidade — endereço temporário",
+      "version": "portal",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/piracidade",
+      "cover": "/assets/piracidade-capa.webp",
+      "summary": "O portal de notícias de Piracicaba e das 24 cidades da RMP ganhou um endereço temporário dentro do portal do grupo, com identidade própria, notícias da região com crédito e link para a fonte original, tempo e Instagram @piracidades, enquanto o domínio definitivo não vem.",
+      "badge": "NOVIDADE"
+    },
+    {
       "title": "Jogos DPCorp — download liberado",
       "version": "10 jogos",
       "date": "2026-12-13",

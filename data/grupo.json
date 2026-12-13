@@ -68,9 +68,10 @@
         "nome": "PiraCidade",
         "tipo": "portal de notícias da RMP",
         "selo": "Projeto independente do grupo",
-        "url": "https://danilobeer.github.io/portfolio#piracidade",
+        "url": "https://danilobeer.github.io/piracidade",
         "instagram": "https://www.instagram.com/piracidades/",
-        "nota": "Veículo privado, sem vínculo com a Prefeitura; portal em preparação, sem domínio próprio ainda."
+        "nota": "Veículo privado, sem vínculo com a Prefeitura; endereço temporário dentro do portal do grupo, domínio definitivo em breve (domínios por último).",
+        "endereco_temporario": true
       }
     ]
   }

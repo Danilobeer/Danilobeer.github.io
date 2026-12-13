@@ -912,6 +912,14 @@
       "route": "/projetos/mesa-de-jogos",
       "kind": "atualizacao",
       "changes": "Decisao do dono: os jogos saem da homologacao interna e ganham link publico de download do APK atual na pagina de cada jogo (versao e tamanho na ficha, arquivo de versao proprio com downloadUrl). Ferramentas e demais apps seguem sem download publico durante os testes."
+    },
+    {
+      "title": "PiraCidade — endereço temporário",
+      "version": "portal",
+      "date": "2026-12-13",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Página temporária do PiraCidade publicada em /piracidade (creme, verde-escuro e dourado; logo Pira dourado + jornal dobrado): Piracicaba em destaque, as 24 cidades da RMP por sub-região, notícias reescritas com crédito e link 'Ler na fonte original', previsão do tempo e aviso de veículo privado, sem vínculo com a Prefeitura. Botão do card no portfólio, card da home e menu agora levam ao portal de notícias; data/grupo.json registra o endereço temporário. Domínio próprio segue por último; contadores intactos (49/47/2), vitrine não é ativo novo."
     }
   ]
 }
