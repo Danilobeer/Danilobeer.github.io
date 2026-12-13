@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DPCorp Command Center — Ecossistema DP Corp</title>
-  <meta name="description" content="Hub de comando do ecossistema DPCorp: lançar e instalar apps, saúde do aparelho, perfis locais e Configurações — tudo offline, sem conta e sem Firebase." />
+  <title>DPCorp Command Center v2.5.1 — Ecossistema DP Corp</title>
+  <meta name="description" content="Hub de comando do ecossistema DPCorp v2.5.1: lançar apps, validar de verdade um APK antes de instalar (pacote, versão, assinatura, espaço), atalhos Rafael e Ponto de Partida, saúde do aparelho e perfis locais — sem conta e sem Firebase." />
   <meta name="theme-color" content="#03060d" />
   <link rel="canonical" href="https://danilobeer.github.io/projetos/dpcorp-command-center" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -12,7 +12,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="DPCorp · Grupo DP" />
   <meta property="og:title" content="DPCorp Command Center — DPCorp" />
-  <meta property="og:description" content="Hub de comando do ecossistema DPCorp: lançar e instalar apps, saúde do aparelho, perfis locais e Configurações — tudo offline, sem conta e sem Firebase." />
+  <meta property="og:description" content="Hub de comando do ecossistema DPCorp v2.5.1: lançar apps, validar de verdade um APK antes de instalar (pacote, versão, assinatura, espaço), atalhos Rafael e Ponto de Partida, saúde do aparelho e perfis locais — sem conta e sem Firebase." />
   <meta property="og:url" content="https://danilobeer.github.io/projetos/dpcorp-command-center" />
   <meta property="og:image" content="https://danilobeer.github.io/assets/command-center.webp" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -361,8 +361,9 @@
         <div class="proj-pills">
           <span class="pill" style="color:#34d399;border-color:rgba(16,185,129,0.38);">● Em Produção</span>
           <span class="pill" style="color:#00f2fe;border-color:color-mix(in srgb, #00f2fe 45%, transparent);">Ecossistema DPCorp</span>
+          <span class="pill" style="color:#00f2fe;">v2.5.1</span>
         </div>
-        <p class="proj-lead">Hub de comando do ecossistema DPCorp: lançar e instalar apps, saúde do aparelho, perfis locais e Configurações — tudo offline, sem conta e sem Firebase.</p>
+        <p class="proj-lead">Hub de comando do ecossistema DPCorp v2.5.1: lançar apps, validar de verdade um APK antes de instalar (pacote, versão, assinatura, espaço), atalhos Rafael e Ponto de Partida, saúde do aparelho e perfis locais — sem conta e sem Firebase.</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px;">
           <a href="/#ecossistema" class="btn btn-outline" data-i18n="proj.back">← Todos os <span class="dp-public-count">47</span> Projetos</a>
           <a href="/engenharia" class="btn btn-outline" data-i18n="proj.eng">Padrão de Engenharia</a>
@@ -381,7 +382,7 @@
       <div class="two-col">
         <div class="card">
           <h3>O que é o DPCorp Command Center</h3>
-          <p>O DPCorp Command Center é o hub de comando do ecossistema Grupo DP em um único app Android: ele reúne os 26 apps do ecossistema, mostra a saúde do aparelho (bateria, rede e armazenamento), instala APKs da pasta Download e administra perfis locais por empresa — tudo no aparelho, sem conta, sem nuvem e sem Firebase.</p>
+          <p>O DPCorp Command Center é o hub de comando do ecossistema Grupo DP em um único app Android: ele reúne os apps do ecossistema (incluindo Rafael e Ponto de Partida), mostra a saúde do aparelho (bateria, rede e armazenamento), valida de verdade um APK antes de instalar e administra perfis locais por empresa — tudo no aparelho, sem conta, sem nuvem e sem Firebase.</p>
         </div>
         <div class="card">
           <h3>Qual problema resolve</h3>
@@ -396,7 +397,7 @@
       <h2 data-i18n="proj.sec.how.h2">Como funciona na prática</h2>
       <div class="steps-grid">
         <div class="step-card"><div class="step-num mono" style="color:#00f2fe;">01</div><h3>Abrir e lançar apps</h3><p>Na aba Apps, busque e toque em Abrir. O selo mostra se o app já está instalado; favoritos ficam fixados no Início e os últimos usados aparecem em Recentes.</p></div>
-<div class="step-card"><div class="step-num mono" style="color:#00f2fe;">02</div><h3>Instalar APKs</h3><p>Na aba Instalar, escolha um .apk da pasta Download e confirme no instalador do sistema — ou copie o comando aShell. Também é possível baixar por URL ou manifesto JSON.</p></div>
+<div class="step-card"><div class="step-num mono" style="color:#00f2fe;">02</div><h3>Validar e instalar APKs</h3><p>Na aba Instalar, escolha o APK (seletor do aparelho, pasta Download ou URL/JSON): o app valida arquivo válido, pacote esperado, versão × instalada (downgrade só com aviso), assinatura × instalada e espaço livre. Só então oferece instalar pelo instalador do sistema.</p></div>
 <div class="step-card"><div class="step-num mono" style="color:#00f2fe;">03</div><h3>Perfis e Configurações</h3><p>Perfis locais por empresa com PIN opcional (SHA-256) e Configurações com tema claro/escuro, idioma (português, inglês e espanhol) e verificação honesta de atualização.</p></div>
       </div>
     </section>
@@ -412,12 +413,12 @@
         <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/03.webp" alt="Vitrine visual 3 — DPCorp Command Center" loading="lazy" /></figure>
         <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/04.webp" alt="DPCorp Command Center — tela inicial" loading="lazy" /></figure>
         <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/05.webp" alt="DPCorp Command Center — cadastro de perfil e lista de APKs (rolagem)" loading="lazy" /></figure>
-        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-inicio.webp" alt="v2.5.0 — Início: saúde do aparelho, ações rápidas e favoritos" loading="lazy" /><figcaption>v2.5.0 — Início</figcaption></figure>
-        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-apps.webp" alt="v2.5.0 — Apps: busca, filtros e selo de instalado" loading="lazy" /><figcaption>v2.5.0 — Apps</figcaption></figure>
-        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-instalar.webp" alt="v2.5.0 — Instalar: APKs da pasta Download" loading="lazy" /><figcaption>v2.5.0 — Instalar</figcaption></figure>
-        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-config.webp" alt="v2.5.0 — Configurações: tema, idioma e atualizações" loading="lazy" /><figcaption>v2.5.0 — Configurações</figcaption></figure>
-        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-config-claro.webp" alt="v2.5.0 — Configurações no tema claro" loading="lazy" /><figcaption>v2.5.0 — Tema claro</figcaption></figure>
-        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-manual.webp" alt="v2.5.0 — Manual interno em 13 passos" loading="lazy" /><figcaption>v2.5.0 — Manual</figcaption></figure>
+        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-inicio.webp" alt="v2.5.1 — Início: saúde do aparelho, ações rápidas e favoritos" loading="lazy" /><figcaption>v2.5.1 — Início</figcaption></figure>
+        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-apps.webp" alt="v2.5.1 — Apps: busca, filtros e selo de instalado" loading="lazy" /><figcaption>v2.5.1 — Apps</figcaption></figure>
+        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-instalar.webp" alt="v2.5.1 — Instalar: APKs da pasta Download" loading="lazy" /><figcaption>v2.5.1 — Instalar</figcaption></figure>
+        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-config.webp" alt="v2.5.1 — Configurações: tema, idioma e atualizações" loading="lazy" /><figcaption>v2.5.1 — Configurações</figcaption></figure>
+        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-config-claro.webp" alt="v2.5.1 — Configurações no tema claro" loading="lazy" /><figcaption>v2.5.1 — Tema claro</figcaption></figure>
+        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-manual.webp" alt="v2.5.1 — Manual interno em 16 passos" loading="lazy" /><figcaption>v2.5.1 — Manual</figcaption></figure>
       </div>
     </section>
 
@@ -425,7 +426,7 @@
     <section class="sec" id="manual">
       <span class="tag" data-i18n="proj.sec.man.tag">// Documentação</span>
       <h2 data-i18n="proj.sec.man.h2">Manual de Uso &amp; Guia Operacional</h2>
-            <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">Manual completo do DPCorp Command Center (v2.5.0) em 13 passos: o hub de comando do ecossistema — abrir e instalar apps, saúde do aparelho, perfis por empresa, Configurações (tema, idioma e atualizações) e limites honestos. Atenção: a v2.5.0 atualiza por cima da v2.4.6 (mesma assinatura); quem ainda está na v2.4.2 precisa exportar os perfis, desinstalar a v2.4.2 e instalar a v2.5.0.</p>
+            <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">Manual completo do DPCorp Command Center (v2.5.1) em 16 passos: o hub de comando do ecossistema — abrir apps, atalhos Rafael e Ponto de Partida, validação real de APK antes de instalar, saúde do aparelho, perfis por empresa, Configurações (tema, idioma e atualizações) e limites honestos. A v2.5.1 atualiza por cima da v2.5.0 (mesma assinatura, perfis preservados); quem ainda está na v2.4.2 precisa exportar os perfis, desinstalar a v2.4.2 e instalar a atual.</p>
       <div class="manual-steps">
         <div class="manual-step">
           <div class="manual-step-head">
@@ -469,9 +470,9 @@
             <span class="manual-badge">PASSO 05</span>
             <h3>Instalar um APK da pasta Download</h3>
           </div>
-          <p>Vá à aba <strong>Instalar</strong>, toque em <strong>Atualizar lista</strong>, escolha o arquivo <strong>.apk</strong> e toque em <strong>Instalar</strong>. O instalador do sistema abre e pede sua confirmação.</p>
+          <p>Vá à aba <strong>Instalar</strong> e toque em <strong>Escolher APK do aparelho</strong> (seletor do sistema) ou em <strong>Validar</strong> num arquivo da pasta Download. O app valida de verdade antes: arquivo é APK válido, pacote, versão do arquivo × instalada, assinatura × instalada e espaço livre. Só então o botão de instalar aparece e o instalador do sistema pede sua confirmação.</p>
           <ul>
-            <li>Ative <strong>Fontes APK</strong> se o sistema pedir permissão para instalar apps desconhecidos.</li><li>Se o instalador disser que não conseguiu ler o arquivo, toque em <strong>Permitir acesso a arquivos</strong> ou instale pelo comando aShell.</li>
+            <li>Informe o <strong>pacote esperado</strong> (opcional) para conferir que o arquivo é mesmo o app certo.</li><li>Downgrade (arquivo mais antigo que o instalado) só prossegue com aviso e confirmação explícita.</li><li>Assinatura diferente da do app instalado bloqueia aqui: o Android não instala por cima, exigiria desinstalar o app atual antes — e os dados locais dele poderiam ser perdidos.</li><li>Ative <strong>Fontes APK</strong> se o sistema pedir permissão para instalar apps desconhecidos.</li>
           </ul>
         </div>
         <div class="manual-step">
@@ -486,7 +487,7 @@
             <span class="manual-badge">PASSO 07</span>
             <h3>Atualizar por URL ou manifesto JSON</h3>
           </div>
-          <p>Cole uma URL de <strong>manifesto JSON</strong> (um arquivo de texto com o endereço do APK) ou de um <strong>.apk</strong> e toque em <strong>Baixar e instalar</strong>. O app baixa o arquivo e abre o instalador do sistema.</p>
+          <p>Cole uma URL de <strong>manifesto JSON</strong> (um arquivo de texto com o endereço do APK) ou de um <strong>.apk</strong> e toque em <strong>Baixar e validar</strong>. O app baixa, valida (pacote, versão, assinatura, espaço) e só oferece instalar depois que você vê a validação e confirma — nada instala direto.</p>
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
@@ -505,7 +506,7 @@
           </div>
           <p>Use <strong>Exportar JSON</strong> para copiar todos os perfis em texto e <strong>Importar JSON</strong> para colar de volta — por exemplo, ao trocar de aparelho ou de versão.</p>
           <ul>
-            <li>Exporte antes de desinstalar o app, ou os perfis se perdem.</li><li>A v2.5.0 atualiza por cima da v2.4.6 sem perder os perfis; da v2.4.2, só com exportar → desinstalar → instalar → importar.</li>
+            <li>Exporte antes de desinstalar o app, ou os perfis se perdem.</li><li>A v2.5.1 atualiza por cima da v2.5.0 sem perder os perfis (mesma assinatura); da v2.4.2, só com exportar → desinstalar → instalar → importar.</li>
           </ul>
         </div>
         <div class="manual-step">
@@ -530,9 +531,9 @@
             <span class="manual-badge">PASSO 12</span>
             <h3>Configurações: verificar atualizações</h3>
           </div>
-          <p>Em <strong>Configurações</strong>, toque em <strong>Verificar atualizações</strong>. Sem backend (sem servidor próprio), o app consulta a página do projeto no portal e compara a versão publicada com a instalada.</p>
+          <p>Em <strong>Configurações</strong>, toque em <strong>Verificar atualizações</strong>. Sem backend (sem servidor próprio), o app consulta o arquivo de versão próprio dele no portal e compara com a versão instalada de verdade.</p>
           <ul>
-            <li>Se houver versão nova, a atualização é manual: baixe o APK e instale pela aba Instalar — o app nunca finge que atualizou sozinho.</li><li>Sem internet, o app informa a versão instalada e orienta a atualização manual.</li>
+            <li>Se houver versão nova, a atualização é manual: baixe o APK e instale pela aba Instalar — o app nunca finge que atualizou sozinho.</li><li>Sem internet, o app diz que não foi possível verificar — nunca afirma que está atualizado sem comparar.</li>
           </ul>
         </div>
         <div class="manual-step">
@@ -542,8 +543,20 @@
           </div>
           <p>Em <strong>Configurações</strong>, <strong>Limpar dados locais</strong> apaga perfis, favoritos, recentes e preferências deste app (a conta do Perfil local não é apagada). <strong>Redefinir preferências</strong> volta tema, idioma e ajustes para o padrão, sem apagar perfis.</p>
           <ul>
-            <li>Limites honestos: o Command Center não controla hardware real, não faz VPN, chamadas VoIP, streaming/cast nem usa IA.</li>
+            <li>Limites honestos: o Command Center não controla hardware real, não faz VPN, chamadas VoIP, streaming/cast nem usa IA. A validação lê pacote, versão e assinatura pelo sistema, mas não prova que um APK de origem desconhecida é seguro — instale só arquivos de origem conhecida.</li>
           </ul>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head"><span class="manual-badge">PASSO 14</span><h3>Novidades da v2.5.1 — validação real de APK</h3></div>
+          <p>Antes de instalar qualquer APK, o Command Center valida: o arquivo existe e é um APK válido (o sistema lê o AndroidManifest), o pacote confere com o esperado, a versão do arquivo é comparada com a instalada, a assinatura é comparada com a do app instalado e o espaço livre é conferido. Pacote errado, arquivo inválido, falta de espaço ou assinatura divergente bloqueiam a instalação aqui, com o motivo na tela.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head"><span class="manual-badge">PASSO 15</span><h3>Novidades da v2.5.1 — atalhos Rafael e Ponto de Partida</h3></div>
+          <p>No <strong>Início</strong> há atalhos para o <strong>Rafael</strong> e o <strong>Ponto de Partida</strong>: instalados, o selo mostra a versão e <strong>Abrir</strong> abre o app; não instalados, o selo diz <strong>Não instalado</strong> e o botão leva à página do app no portal. Os dois também estão no catálogo da aba Apps.</p>
+        </div>
+        <div class="manual-step">
+          <div class="manual-step-head"><span class="manual-badge">PASSO 16</span><h3>Limite honesto da validação</h3></div>
+          <p>A validação não é antivírus: ela confirma identidade, versão e assinatura do arquivo, mas não prova que um APK de origem desconhecida é seguro. A decisão final continua sendo sua, na confirmação do instalador do sistema.</p>
         </div>
       </div>
 <div class="gallery-grid" style="margin-top:14px;">
@@ -568,10 +581,10 @@
       <span class="tag" data-i18n="proj.sec.mod.tag">// Funcionalidades &amp; Escopo</span>
       <h2 data-i18n="proj.sec.mod.h2">Módulos, diferenciais e limites éticos</h2>
       <div class="feats-grid">
-        <div class="feat-card"><h3><span class="fdot" style="background:#00f2fe;"></span>Lançador do ecossistema</h3><p>Abre os 26 apps do ecossistema com detecção de instalado/não instalado, busca instantânea (com calculadora), favoritos e recentes.</p></div>
-<div class="feat-card"><h3><span class="fdot" style="background:#00f2fe;"></span>Instalador local de APK</h3><p>Instala APKs da pasta Download com o instalador do sistema, download por URL ou manifesto JSON e comando aShell.</p></div>
+        <div class="feat-card"><h3><span class="fdot" style="background:#00f2fe;"></span>Lançador do ecossistema</h3><p>Abre os apps do ecossistema com detecção de instalado/não instalado e versão, busca instantânea (com calculadora), favoritos, recentes e atalhos Rafael/Ponto de Partida no Início.</p></div>
+<div class="feat-card"><h3><span class="fdot" style="background:#00f2fe;"></span>Validação e instalação de APK</h3><p>Valida de verdade antes de instalar: APK válido, pacote esperado, versão × instalada (downgrade só com aviso), assinatura × instalada e espaço livre. Seletor do aparelho, pasta Download ou URL/JSON (baixa e valida primeiro).</p></div>
 <div class="feat-card"><h3><span class="fdot" style="background:#00f2fe;"></span>Perfis locais por empresa</h3><p>Perfis com PIN opcional (SHA-256) e separação estrita entre Look Beer® e RBCTC, com exportar e importar em JSON.</p></div>
-<div class="feat-card"><h3><span class="fdot" style="background:#00f2fe;"></span>Configurações e Manual</h3><p>Tema claro/escuro, idioma em português, inglês e espanhol, verificação honesta de atualização e manual interno em 13 passos.</p></div>
+<div class="feat-card"><h3><span class="fdot" style="background:#00f2fe;"></span>Configurações e Manual</h3><p>Tema claro/escuro, idioma em português, inglês e espanhol, verificação honesta de atualização pelo arquivo de versão próprio e manual interno em 16 passos.</p></div>
       </div>
       <div class="scope-grid">
         <div class="scope-box">
@@ -599,7 +612,9 @@
           <h3>Especificações</h3>
           <div class="spec-list">
             <div class="spec-row"><span>Status</span><strong style="color:#34d399;">● Em Produção</strong></div>
-            <div class="spec-row"><span>Plataforma</span><strong>Android Nativo (Kotlin) + Backend Cloud Run</strong></div>
+            <div class="spec-row"><span>Plataforma</span><strong>Android (Kotlin + WebView local), sem backend</strong></div>
+            <div class="spec-row"><span>Versão</span><strong>v2.5.1 (código 32)</strong></div>
+            <div class="spec-row"><span>Pacote</span><strong>br.com.dpcorp.monitor</strong></div>
             <div class="spec-row"><span>Regime / Licença</span><strong>Proprietário Fechado · Uso Interno</strong></div>
             <div class="spec-row"><span>Grupo Controlador</span><strong>DPCorp · Grupo DP</strong></div>
           </div>

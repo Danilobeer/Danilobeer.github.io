@@ -2,6 +2,16 @@
  "_comment": "Fonte de dados da aba Novidades (/novidades). Ordem: do lançamento MAIS RECENTE para o mais antigo. Para anunciar um lançamento novo, adicione um objeto no TOPO desta lista (e, se quiser, um <item> no feed.xml). Campos: title, type (app|jogo|projeto|portal), version, date (AAAA-MM-DD), cover (capa em /assets — exibida quando o arquivo já estiver no GitHub; sem o arquivo, o cartão mostra o monograma), route, summary, badge.",
  "items": [
   {
+   "title": "DPCorp Command Center",
+   "version": "v2.5.1",
+   "date": "2026-12-12",
+   "type": "app",
+   "route": "/projetos/dpcorp-command-center",
+   "cover": "/assets/logos/dpcorp-command-center.webp",
+   "summary": "Agora valida o APK de verdade antes de instalar: arquivo válido, pacote esperado, versão × instalada (downgrade só com aviso), assinatura × instalada e espaço livre. Atalhos Rafael e Ponto de Partida no Início.",
+   "badge": "ATUALIZAÇÃO"
+  },
+  {
    "title": "Rede em Foco",
    "version": "v2.1.8",
    "date": "2026-12-12",

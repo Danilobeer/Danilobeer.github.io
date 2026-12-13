@@ -472,6 +472,14 @@
    "route": "/projetos/dpnetcontrol",
    "kind": "atualizacao",
    "changes": "Aviso real de VPN/DNS: a ponte nativa detecta VPN ativa, DNS privado, servidores DNS e transporte, e um banner em todas as abas explica o efeito nos testes, com atalhos para os ajustes de VPN/DNS privado. Resolução DNS real com tempo, ping com IP resolvido, varredura honesta (quantos de 30 responderam, sem prometer a lista completa) e declaração clara de que o app não é uma VPN (não filtra, não bloqueia, sem teste de velocidade). Verificação de atualização pelo arquivo de versão próprio. Instala por cima da v2.1.7 sem desinstalar."
+  },
+  {
+   "title": "DPCorp Command Center",
+   "version": "v2.5.1",
+   "date": "2026-12-12",
+   "route": "/projetos/dpcorp-command-center",
+   "kind": "atualizacao",
+   "changes": "Validação real de instalação/atualização: a ponte nativa lê o APK (arquivo existe, ZIP/AndroidManifest via PackageManager), confere pacote esperado, versionCode do arquivo × instalado (downgrade só com aviso e confirmação), assinatura SHA-256 × instalada (divergente bloqueia e avisa que exigirá desinstalar, com risco aos dados locais) e espaço livre, revalidando na hora de instalar. Seletor de APK do aparelho (SAF); download por URL/JSON baixa e valida primeiro. Atalhos Rafael e Ponto de Partida no Início e no catálogo: instalado mostra a versão e abre; não instalado leva à página do portal. Verificação de atualização pelo arquivo de versão próprio, com falha de rede declarada. Validação não é antivírus. Instala por cima da v2.5.0 sem desinstalar."
   }
  ]
 }
