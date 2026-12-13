@@ -1,11 +1,11 @@
 {
   "app": "Desarma!",
   "package": "br.com.dpcorp.dpcampominado",
-  "version": "1.0.4",
-  "versionName": "1.0.4",
-  "versionCode": 5,
+  "version": "1.0.5",
+  "versionName": "1.0.5",
+  "versionCode": 6,
   "date": "2026-12-13",
-  "apk": "DPCampoMinado-v1.0.4-SemAuth.apk",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1vloqR1AzDqKKDDL2MzymXIKENtOWfFHI&export=download&confirm=t",
-  "changelog": "Download do APK liberado na pagina do portal."
+  "apk": "DPCampoMinado-v1.0.5-SemAuth.apk",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=11PQ47V_UORevFPEOB05AAn6DkU21lyo1&export=download&confirm=t",
+  "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
 }

@@ -1,11 +1,11 @@
 {
   "app": "Mesa de Jogos",
   "package": "br.com.dpcorp.dpjogos",
-  "version": "1.0.5",
-  "versionName": "1.0.5",
-  "versionCode": 6,
+  "version": "1.0.6",
+  "versionName": "1.0.6",
+  "versionCode": 7,
   "date": "2026-12-13",
-  "apk": "DPJogos-v1.0.5-SemAuth.apk",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1NbDQey_YLYvRmZ-PN8fbdjgkp6kJNBJc&export=download&confirm=t",
-  "changelog": "Download do APK liberado na pagina do portal."
+  "apk": "DPJogos-v1.0.6-SemAuth.apk",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1bR7V2thzN1H1OE5-9vaw8qAkbX3B7GDT&export=download&confirm=t",
+  "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
 }

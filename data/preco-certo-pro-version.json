@@ -1,10 +1,11 @@
 {
   "app": "PreçoCerto Pro",
   "package": "br.com.grupoempresas.dp.consultorpreco",
-  "version": "1.4.1",
-  "versionName": "1.4.1",
-  "versionCode": 15,
-  "date": "2026-12-11",
-  "downloadUrl": "https://drive.google.com/file/d/1jEO_B7Pr5xbxky4PmJcxumjJDq3Mlspk/view?usp=drivesdk",
-  "changelog": "Correção de foco do leitor: foco contínuo não trava mais, toque para focar com área no ponto tocado, re-foco periódico, zoom 1x/1,5x/2x/3x e barrinha de varredura animada subindo e descendo na moldura."
+  "version": "1.4.2",
+  "versionName": "1.4.2",
+  "versionCode": 16,
+  "date": "2026-12-13",
+  "apk": "PrecoCertoPro-v1.4.2-release.apk",
+  "downloadUrl": "https://drive.google.com/file/d/1Nzg_9l6x5DY_8ERuADQKCc91_k-4NJgc/view?usp=drivesdk",
+  "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
 }

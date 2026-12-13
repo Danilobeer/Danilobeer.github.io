@@ -1,0 +1,11 @@
+{
+  "app": "TurnoCerto",
+  "package": "br.com.dpcorp.shiftops",
+  "version": "1.0.8",
+  "versionName": "1.0.8",
+  "versionCode": 18,
+  "date": "2026-12-13",
+  "apk": "DPShiftOps-v1.0.8-SemAuth.apk",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1uJUp13ECDuKS2-s_lK_468W4Idi1mgIQ&export=download&confirm=t",
+  "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
+}

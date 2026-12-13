@@ -6,5 +6,6 @@
   "versionCode": 6,
   "date": "2026-12-13",
   "apk": "DPFinancas-v1.0.5-SemAuth.apk",
-  "changelog": "Nova identidade Semáforo do bolso: envelope da semana em verde/amarelo/vermelho com estado visível, paleta azul-tinta/papel/amarelo-sol, abas com ícones, começo em 1 minuto na tela Hoje, ícone novo envelope com moeda, manual visual anotado com prints reais numerados e legenda botão a botão (dentro do app e no portal) e verificação de atualização pelo arquivo de versão próprio. Funções e dados intactos; instala por cima da v1.0.4."
+  "downloadUrl": "https://drive.google.com/file/d/1AmVfHt_B01r1odNVjjRRSLEt9izViK9r/view?usp=drivesdk",
+  "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
 }

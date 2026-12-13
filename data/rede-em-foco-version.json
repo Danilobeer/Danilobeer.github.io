@@ -1,10 +1,11 @@
 {
   "app": "Rede em Foco",
   "package": "br.com.dpcorp.netcontrol",
-  "version": "2.1.9",
-  "versionName": "2.1.9",
-  "versionCode": 30,
+  "version": "2.1.10",
+  "versionName": "2.1.10",
+  "versionCode": 31,
   "date": "2026-12-13",
-  "apk": "DPNetControl-v2.1.9-SemAuth.apk",
-  "changelog": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar. Aviso real de VPN e DNS privado: detecta VPN ativa, DNS privado e servidores DNS pela ponte nativa e avisa quando isso pode mudar ping, resolução DNS e varredura. Resolução DNS real com tempo, atalhos para ajustes de VPN/DNS privado, varredura honesta (.1–.30, quantos responderam). O app não é uma VPN."
+  "apk": "DPNetControl-v2.1.10-SemAuth.apk",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1SGQ_6jdQblcnl7EK7eEPgQLguIxJAkGf&export=download&confirm=t",
+  "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
 }

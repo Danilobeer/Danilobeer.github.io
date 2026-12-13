@@ -1,10 +1,11 @@
 {
   "app": "CineCasa",
   "package": "br.com.dpcorp.auracast",
-  "version": "1.4.0",
-  "versionName": "1.4.0",
-  "versionCode": 20,
+  "version": "1.4.1",
+  "versionName": "1.4.1",
+  "versionCode": 21,
   "date": "2026-12-13",
-  "apk": "AuraCastTV-v1.4.0-SemAuth.apk",
-  "changelog": "Identidade visual completa “Sessão em Casa” a pedido do dono (estava sem identidade): cortina bordô, letreiro âmbar com lâmpadas, bilhete creme, tipografia de cinema embutida, ícone novo (adaptive icon) e capa/logo do portal coerentes. Configurações de verdade: tema claro/escuro/automático (segue o aparelho), idioma pt/en/es, tamanho de fonte e verificação de atualização pelo arquivo de versão próprio, com falha honesta sem conexão. Todas as funções mantidas: biblioteca, fila, player Plyr, Modo TV, busca, favoritos, retomada, velocidade e temporizador. Limite honesto: sem cast real (Chromecast/DLNA). Instala por cima da v1.3.6 sem desinstalar."
+  "apk": "AuraCastTV-v1.4.1-SemAuth.apk",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1uR_bkOCAXCe7Iu8jbD0xE9ceEUgG4784&export=download&confirm=t",
+  "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
 }

@@ -7,5 +7,5 @@
   "date": "2026-12-13",
   "apk": "DPRadar-v1.3.9-SemAuth.apk",
   "downloadUrl": "https://drive.usercontent.google.com/download?id=1V7iiXLVh7Fkqvlxfg8lyyh8BjLF33CX6&export=download&confirm=t",
-  "changelog": "Identidade visual nova “Sinal Vivo” a pedido do dono: logo radar desenhado com varredura animada (ícone launcher coerente, label PingRadar), laranja-sinal sobre tinta marinho, tela inicial que explica o que o app mede em 3 passos. Tema claro/escuro/automático, idioma pt/en/es, manual visual anotado com print real e legenda botão a botão, rodapé do grupo DPCorp nas Configurações lendo a fonte única data/grupo.json e aviso de atualização ao abrir pelo arquivo próprio data/pingradar-version.json (baixa e abre o instalador; confirmação final é do Android). Correção: gráfico de latência não renderizava na abertura (ordem de carregamento) e abas deslocadas. Instala por cima sem desinstalar."
+  "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
 }

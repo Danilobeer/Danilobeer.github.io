@@ -1,10 +1,11 @@
 {
   "app": "KineticPulse",
   "package": "br.com.dpcorp.kineticpulse",
-  "version": "1.0.9",
-  "versionName": "1.0.9",
-  "versionCode": 10,
+  "version": "1.0.10",
+  "versionName": "1.0.10",
+  "versionCode": 11,
   "date": "2026-12-13",
-  "apk": "KineticPulse-v1.0.9-SemAuth.apk",
-  "changelog": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar. Medição nativa real pela ponte Android: taxa e modos da tela (Display), frames (Choreographer), toque (MotionEvent), acelerômetro e giroscópio reais (SensorManager) com taxa medida, estimativa evento→frame rotulada, painel recolhível, kill-switch Parar tudo, sessões salvas e compartilhar resultado. Sensores param ao pausar/sair. Sem bolha sobre outros apps, sem calibração de hardware."
+  "apk": "KineticPulse-v1.0.10-SemAuth.apk",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=12vt6e63h49qlWgNwYDpRyJJRBcbfiKB-&export=download&confirm=t",
+  "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
 }

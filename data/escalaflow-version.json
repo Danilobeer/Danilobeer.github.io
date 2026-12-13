@@ -1,0 +1,11 @@
+{
+  "app": "EscalaFlow 5x2",
+  "package": "br.com.dpcorp.escalaflow",
+  "version": "1.3.6",
+  "versionName": "1.3.6",
+  "versionCode": 19,
+  "date": "2026-12-13",
+  "apk": "EscalaFlow5x2-v1.3.6-SemAuth.apk",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1QKFfbRs_peG6Pf0ki9Kxdmqwqiv9xiyC&export=download&confirm=t",
+  "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
+}

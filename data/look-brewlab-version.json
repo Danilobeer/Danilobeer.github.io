@@ -1,0 +1,11 @@
+{
+  "app": "Look BrewLab 4.0",
+  "package": "br.com.lookbeer.brewlab40",
+  "version": "1.1.7",
+  "versionName": "1.1.7",
+  "versionCode": 18,
+  "date": "2026-12-13",
+  "apk": "LookBrewLab40-v1.1.7-SemAuth.apk",
+  "downloadUrl": "https://drive.google.com/file/d/1vEsllvtG52qEP078VCK0S1mQcVZ64hiQ/view?usp=drivesdk",
+  "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
+}

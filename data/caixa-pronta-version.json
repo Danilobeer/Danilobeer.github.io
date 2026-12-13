@@ -1,0 +1,11 @@
+{
+  "app": "CaixaPronta",
+  "package": "br.com.dpcorp.dpcomercio",
+  "version": "1.0.5",
+  "versionName": "1.0.5",
+  "versionCode": 6,
+  "date": "2026-12-13",
+  "apk": "DPComercio-v1.0.5-SemAuth.apk",
+  "downloadUrl": "https://drive.google.com/file/d/1lxadK0Z29gsNehV6w_t0-2yey42sKS7t/view?usp=drivesdk",
+  "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
+}
