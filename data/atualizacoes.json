@@ -1024,6 +1024,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Página /piracidade com botão visível de tema claro/escuro/automático (padrão claro; automático segue o aparelho só se escolhido) e seletor de idioma pt-BR/en/es, ambos salvos no aparelho. Escuro na identidade: fundo verde bem escuro, texto creme e dourado de destaque. Interface e manchetes traduzidas; resumos das notícias de cidade seguem em português nesta edição, com aviso visível no idioma escolhido. Contadores intactos."
+    },
+    {
+      "title": "Olhar Atento em destaque na home do portal",
+      "version": "portal",
+      "date": "2026-12-13",
+      "route": "/projetos/olhar-atento",
+      "kind": "atualizacao",
+      "changes": "Correção do destaque do Projeto Olhar Atento na home: saiu o bloco creme pálido sem imagem; entrou card com fundo personalizado da causa (ilustração do cordão de girassol embutida, rotulada como ilustrativa), selo oficial visível embutido, faixa arco-íris, faixa do cordão, título grande e botão amarelo girassol para /projetos/olhar-atento. Sem valor monetário, sem endereço, sem cerveja como foco."
     }
   ]
 }
