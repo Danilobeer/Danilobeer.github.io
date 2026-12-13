@@ -167,6 +167,27 @@
         <p style="font-size:0.78rem;color:#8A99AD;margin-top:10px;">Os dados vivem na Planilha <code class="mono">DPCorp_Backend_Controle</code> no Drive. Para alterar um ativo, edite a planilha ou use a API do backend. Backup: copie a planilha no Drive.</p>
       </div>
     </section>
+
+    <section class="card" id="supabaseSection">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <div>
+          <h3 style="font-size:1rem;">🗄️ Backend Fase 2 — Supabase (substituto do Firebase)</h3>
+          <p id="supabaseStatus" class="mono" style="font-size:0.78rem;color:#8A99AD;margin-top:4px;">Verificando conexão…</p>
+        </div>
+        <button id="btnSupabaseLogout" type="button" class="btn-outline hidden">Sair do Supabase</button>
+      </div>
+      <p style="font-size:0.8rem;color:#8A99AD;margin-bottom:10px;">Projeto <code class="mono">dpcop-backend</code> ligado com chave pública (a segurança é a RLS no banco). Login <b>opcional</b>; a Fase 1 (Apps Script + Planilhas) acima continua como fallback até o aceite. Se o login falhar, provavelmente falta rodar o SQL de tabelas/RLS no painel do Supabase.</p>
+      <div id="supabaseLogin">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input id="inpSupabaseEmail" type="email" placeholder="e-mail do dono" class="input mono" style="width:240px;" autocomplete="username" />
+          <input id="inpSupabasePass" type="password" placeholder="senha do Supabase" class="input mono" style="width:230px;" autocomplete="current-password" />
+          <button id="btnSupabaseLogin" type="button" class="btn-cyan">Entrar no Supabase</button>
+        </div>
+      </div>
+      <div id="supabasePainel" class="hidden">
+        <p id="supabaseResumo" class="mono" style="font-size:0.85rem;color:#00E676;">Carregando resumo…</p>
+      </div>
+    </section>
   </main>
 
   <script src="/assets/js/local-pin-lock.js"></script>
@@ -359,6 +380,50 @@
     });
 
     loadLogs();
+  </script>
+  
+  <script src="/js/dpcorp-supabase-config.js"></script>
+  <script src="/js/dpcorp-supabase.js"></script>
+  <script>
+    /* ---------- Supabase Fase 2 (login opcional; Fase 1 = fallback) ---------- */
+    (function () {
+      var sb = window.DPCorpSupabase;
+      var st = document.getElementById('supabaseStatus');
+      function setStatus(t, c) { st.textContent = t; st.style.color = c || '#8A99AD'; }
+      if (!sb || !sb.configured()) { setStatus('○ SUPABASE NÃO CONFIGURADO', '#F59E0B'); return; }
+      sb.health().then(function () {
+        setStatus('● SUPABASE ONLINE — aguardando login do dono (opcional).', '#00E676');
+      }).catch(function () {
+        setStatus('● SUPABASE SEM RESPOSTA — projeto pausado ou chave a conferir.', '#FF2A5F');
+      });
+      function painel() {
+        document.getElementById('supabaseLogin').classList.add('hidden');
+        document.getElementById('supabasePainel').classList.remove('hidden');
+        document.getElementById('btnSupabaseLogout').classList.remove('hidden');
+        sb.resumoDono().then(function (r) {
+          document.getElementById('supabaseResumo').textContent =
+            'Resumo do dono: ' + JSON.stringify(r);
+        }).catch(function (e) {
+          document.getElementById('supabaseResumo').textContent =
+            'Logado, mas o resumo falhou (' + e.message + '). Falta rodar o SQL de tabelas/RLS ou promover o dono.';
+          document.getElementById('supabaseResumo').style.color = '#F59E0B';
+        });
+      }
+      document.getElementById('btnSupabaseLogin').addEventListener('click', function () {
+        var email = document.getElementById('inpSupabaseEmail').value.trim();
+        var pass = document.getElementById('inpSupabasePass').value;
+        sb.signIn(email, pass).then(function () {
+          setStatus('● SUPABASE ONLINE — logado como ' + email + '.', '#00E676');
+          painel();
+        }).catch(function (e) { alert('Login no Supabase falhou: ' + e.message); });
+      });
+      document.getElementById('btnSupabaseLogout').addEventListener('click', function () {
+        sb.signOut().then(function () { location.reload(); });
+      });
+      sb.user().then(function (u) {
+        if (u && u.email) { setStatus('● SUPABASE ONLINE — logado como ' + u.email + '.', '#00E676'); painel(); }
+      }).catch(function () {});
+    })();
   </script>
   <script src="/js/dpcorp-local-auth.js"></script>
 </body>

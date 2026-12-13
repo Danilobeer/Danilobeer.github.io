@@ -1080,6 +1080,14 @@
       "route": "/sobre",
       "kind": "atualizacao",
       "changes": "Melhoria visual das páginas institucionais no padrão da home nova: Sobre redesenhada com hero em painel, KPIs coloridos e cards visuais das cinco frentes (Aplicativos, Look Beer®, RBCTC, PiraCidade e Olhar Atento); portfólio atualizado para cinco frentes com card do Projeto Olhar Atento; contato, novidades, atualizações, status, privacidade, termos, soluções e engenharia com o mesmo sistema visual (foco visível, contraste e movimento reduzido); cabeçalho das páginas de projeto no mesmo padrão; contadores 50/48/2 conferidos."
+    },
+    {
+      "title": "Backend Fase 2 ligado: Supabase no painel do dono",
+      "version": "portal",
+      "date": "2026-12-13",
+      "route": "/admin/",
+      "kind": "atualizacao",
+      "changes": "Ligação do Supabase (Fase 2 do substituto do Firebase) no /admin/: config pública do projeto dpcop-backend, cliente sem CDN com sessão só na aba, verificação de conexão e login opcional do dono com resumo via RLS. Fase 1 intacta como fallback até o aceite; nenhum app passou a exigir login; zero Firebase mantido."
     }
   ]
 }
