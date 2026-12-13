@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GiroSync Global (v2.0.4) — Manual de Uso com Produtos &amp; Vitrine Oficial | DP Corp</title>
-  <meta name="description" content="Plataforma global de inventário geral e rotativo para prestadoras de serviço, supermercados, atacarejos, câmaras frias e redes farmacêuticas: contagem cega por zona com PIN, Curva ABC por valor em …" />
+  <title>GiroSync Global (v2.0.5) — Manual de Uso com Produtos &amp; Vitrine Oficial | DP Corp</title>
+  <meta name="description" content="GiroSync Global v2.0.5 — inventário geral e rotativo 100% local neste aparelho: contagem por zona com PIN local, DUN-14, lote/validade manual (FEFO), Curva ABC e etiquetas de código de barras. Sem sincronização remota e sem endpoint: exportação/importação por arquivo (JSON/CSV)." />
   <meta name="theme-color" content="#03060d" />
   <link rel="canonical" href="https://danilobeer.github.io/projetos/girosync" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -12,7 +12,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="DPCorp · Grupo DP" />
   <meta property="og:title" content="GiroSync Global — DPCorp" />
-  <meta property="og:description" content="Plataforma global de inventário geral e rotativo para prestadoras de serviço, supermercados, atacarejos, câmaras frias e redes farmacêuticas: contagem cega por zona com PIN, Curva ABC por valor em …" />
+  <meta property="og:description" content="Inventário 100% local e offline: contagem por zona, Curva ABC, etiquetas e exportação/importação por arquivo. Sem sincronização remota." />
   <meta property="og:url" content="https://danilobeer.github.io/projetos/girosync" />
   <meta property="og:image" content="https://danilobeer.github.io/assets/girosync.webp" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -22,7 +22,7 @@
     "@type": "SoftwareApplication",
     "name": "GiroSync Global",
     "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Android 10+, Web Supervisor, PWA, Cloud Run",
+    "operatingSystem": "Android, Web (módulo local offline)",
     "url": "https://danilobeer.github.io/projetos/girosync",
     "image": "https://danilobeer.github.io/assets/girosync.webp",
     "publisher": {
@@ -305,17 +305,17 @@
         <div class="proj-id-row">
           <img src="/assets/logos/girosync.webp" alt="Logo oficial GiroSync Global" class="proj-emblem-img" style="width:66px;height:66px;" />
           <div>
-            <div class="mono" style="font-size:0.74rem;color:var(--cyan);text-transform:uppercase;letter-spacing:0.08em;">Operações &amp; Auditoria de Estoque · Auth-Gate</div>
+            <div class="mono" style="font-size:0.74rem;color:var(--cyan);text-transform:uppercase;letter-spacing:0.08em;">Operações &amp; Auditoria de Estoque · Local offline</div>
             <h1>GiroSync Global</h1>
           </div>
         </div>
         <div class="proj-pills">
-          <span class="pill" style="color:#34d399;border-color:rgba(16,185,129,0.38);">● Em Produção (v2.0.0)</span>
-          <span class="pill" style="color:#00f2fe;border-color:color-mix(in srgb, #00f2fe 45%, transparent);">v2.0.4</span>
+          <span class="pill" style="color:#34d399;border-color:rgba(16,185,129,0.38);">● Publicado (v2.0.5)</span>
+          <span class="pill" style="color:#00f2fe;border-color:color-mix(in srgb, #00f2fe 45%, transparent);">v2.0.5</span>
           <span class="pill" style="color:#00f2fe;border-color:rgba(0,242,254,0.38);">br.com.dpcorp.girosync</span>
-          <span class="pill" style="color:#5eead4;border-color:rgba(45,212,191,0.4);">Offline-First · AR · SOC 1</span>
+          <span class="pill" style="color:#5eead4;border-color:rgba(45,212,191,0.4);">Local offline · Sem sincronização remota</span>
         </div>
-        <p class="proj-lead">Plataforma global de inventário geral e rotativo para prestadoras de serviço, supermercados, atacarejos, câmaras frias e redes farmacêuticas: contagem cega por zona com PIN, Curva ABC por valor em estoque e etiquetas de código de barras imprimíveis (EAN-13/CODE128). A sincronização com o endpoint externo depende de autenticação ainda não verificada — sem ela, nada é enviado.</p>
+        <p class="proj-lead">Plataforma global de inventário geral e rotativo para prestadoras de serviço, supermercados, atacarejos, câmaras frias e redes farmacêuticas: contagem cega por zona com PIN, Curva ABC por valor em estoque e etiquetas de código de barras imprimíveis (EAN-13/CODE128). <strong>Sem sincronização remota nesta versão:</strong> não há endpoint nem envio automático — os dados ficam só no aparelho e só saem por exportação/compartilhamento de arquivo feito por você, com aviso antes.</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px;">
           <a href="/modulos/girosync/" class="btn btn-cyan">▶ Abrir GiroSync (Supervisor &amp; Coletor) →</a>
           <a href="#manual" class="btn btn-outline">📘 Manual de Uso + Produtos</a>
@@ -324,41 +324,41 @@
       </div>
 
       <div class="proj-cover">
-        <img src="/assets/girosync.webp" alt="Interface real em produção do GiroSync Global — Coletor AR e Catálogo Visual EAN" />
+        <img src="/assets/girosync.webp" alt="Interface do GiroSync Global — coletor local e catálogo visual EAN" />
       </div>
     </section>
 
     <!-- Bloco 2: Diferenciais Estruturais & Fronteira de Escopo -->
     <section class="sec">
       <span class="tag">// Engenharia Operacional de Alta Velocidade</span>
-      <h2>Substituição de coletores legados com zero perda em câmara fria</h2>
+      <h2>Contagem local offline, inclusive em câmara fria</h2>
       <div class="feats-grid">
         <div class="feat-card">
-          <h3><span class="fdot"></span>Trava Física QR Code &amp; Contagem Cega</h3>
-          <p>Nenhum bip é aceito sem antes ler o QR Code colado na gôndola ou corredor (<span class="mono">ZN-01..N</span>). O saldo teórico do ERP permanece oculto na 1ª contagem para eliminar viés de confirmação.</p>
+          <h3><span class="fdot"></span>Trava de zona &amp; contagem cega</h3>
+          <p>A zona é travada antes da contagem (<span class="mono">ZN-01..N</span>, por seleção ou código da zona). O saldo teórico pode ficar oculto na 1ª contagem (contagem cega) para eliminar viés de confirmação.</p>
         </div>
         <div class="feat-card">
-          <h3><span class="fdot"></span>Foto Associada ao EAN &amp; Multi-Scan AR</h3>
-          <p>Exibe instantaneamente a miniatura cacheada da embalagem a cada leitura para evitar confusão entre gramaturas ou sabores similares, com varredura simultânea de prateleira em Realidade Aumentada.</p>
+          <h3><span class="fdot"></span>Foto associada ao EAN</h3>
+          <p>Exibe a miniatura da embalagem a cada leitura para evitar confusão entre gramaturas ou sabores similares. Sem câmera/AR nesta versão: o lote da zona é uma simulação de demonstração rotulada, com confirmação.</p>
         </div>
         <div class="feat-card">
-          <h3><span class="fdot"></span>Conversor DUN-14, OCR FEFO &amp; Gemini Vision</h3>
-          <p>Multiplica caixas fechadas automaticamente pelo fator de embalagem, extrai Lote/Validade via ML Kit OCR sem digitação manual e identifica etiquetas rasuradas ou avarias com IA multimodal.</p>
+          <h3><span class="fdot"></span>Conversor DUN-14 e lote/validade manual (FEFO)</h3>
+          <p>Multiplica caixas fechadas pelo fator de embalagem. Lote/validade são digitados manualmente (sem OCR/IA nesta versão) e etiqueta rasurada é registro manual do código legível.</p>
         </div>
         <div class="feat-card">
           <h3><span class="fdot"></span>Termômetro da Equipe &amp; Botão Pedir Ajuda</h3>
-          <p>O Supervisor acompanha ritmo/hora e ociosidade (Verde/Âmbar/Vermelho) em tempo real e recebe alerta imediato com zona exata sempre que um operador aciona <strong>Pedir Ajuda</strong> em campo.</p>
+          <p>Na mesma tela/aparelho, o Supervisor acompanha ritmo e chamados de ajuda registrados no coletor, com a zona de cada pedido. Não há envio para outro aparelho/servidor.</p>
         </div>
       </div>
 
       <div class="scope-grid">
         <div class="scope-box" style="border-color:rgba(16,185,129,0.3);">
           <strong style="color:#34d399;">✓ O que está embarcado (Core Operacional)</strong>
-          Android 10+ (CameraX + Anel Bluetooth HID + Voz Mãos Livres), Persistência Offline Criptografada no Armazenamento Local com idempotência por UUID (<span class="mono">idempotencyKey == eventId</span>), Fila Automática de Recontagem, Fila de Exceções, Espelho Google Sheets API v4 e Ata Digital SOC 1.
+          Contagem por zona com PIN local, DUN-14, Curva ABC, etiquetas EAN-13/CODE128, fila de recontagem/exceções, ata local com código de conferência e exportação/importação por arquivo (JSON/CSV/backup). Tudo embutido, funciona offline; dados só no aparelho.
         </div>
         <div class="scope-box" style="border-color:rgba(244,63,94,0.3);">
           <strong style="color:#fb7185;">✕ Escopo deliberadamente cortado (Máxima Estabilidade)</strong>
-          Sem emissão fiscal (NF-e/NFC-e), sem frente de caixa (PDV) ou contas a pagar/receber, sem sincronização manual por cabo USB/pendrive e <strong>zero digitação livre de nomes de produtos pelo operador</strong> (códigos desconhecidos vão direto para a Fila de Exceções).
+          Sem emissão fiscal (NF-e/NFC-e), sem frente de caixa (PDV) ou contas a pagar/receber, sem sincronização remota/endpoint (a integração com ERP/planilha é por arquivo exportado/importado por você) e sem câmera/AR/IA/OCR nesta versão.
         </div>
       </div>
     </section>
@@ -366,13 +366,13 @@
     <!-- Bloco 3: Vitrine Visual com Capturas Reais do Módulo -->
     <section class="sec" id="telas">
       <span class="tag">// Interface Real em Produção</span>
-      <h2>Telas reais do Coletor AR, Painel Supervisor, Integração e Vitrine EAN</h2>
+      <h2>Telas reais do coletor local, Supervisor, exportação/importação e manual</h2>
       <div class="gallery-grid">
         <figure class="gal-item">
-          <img src="/assets/galeria/girosync/01.webp" alt="Aba 1 do GiroSync: Coletor Android com Multi-Scan AR, foto da embalagem por EAN e log imutável SOC 1" loading="lazy" />
+          <img src="/assets/galeria/girosync/01.webp" alt="Aba 1 do GiroSync: coletor local com foto da embalagem por EAN e registro local de eventos" loading="lazy" />
           <figcaption class="gal-cap">
-            <strong>01 · App Coletor Android + Multi-Scan AR + Log SOC 1</strong>
-            Trava de zona via QR Code, leitura híbrida ML Kit / Bluetooth HID, miniatura fotográfica por EAN-13, conversão DUN-14 e botão Pedir Ajuda ao Supervisor.
+            <strong>01 · Coletor local + registro de eventos</strong>
+            Trava de zona, leitura por leitor do aparelho ou digitação, miniatura por EAN-13, conversão DUN-14 e botão Pedir Ajuda.
           </figcaption>
         </figure>
         <figure class="gal-item">
@@ -383,10 +383,10 @@
           </figcaption>
         </figure>
         <figure class="gal-item">
-          <img src="/assets/galeria/girosync/03.webp" alt="Aba 3 do GiroSync: Pipeline Cloud Run, ERP e Google Sheets com JSON SOC 1" loading="lazy" />
+          <img src="/assets/galeria/girosync/03.webp" alt="Aba 3 do GiroSync: exportação e importação local por arquivo, sem sincronização remota" loading="lazy" />
           <figcaption class="gal-cap">
-            <strong>03 · Pipeline Cloud Run ↔ ERP Global ↔ Google Sheets</strong>
-            Importação em lotes de até 500 SKUs, espelhamento em tempo real no Google Sheets e retorno oficial JSON/CSV assinado com hash SHA-256 SOC 1.
+            <strong>03 · Exportação/importação local por arquivo (sem sincronização remota)</strong>
+            Importar carga JSON/CSV do aparelho, exportar fechamento JSON/CSV para Downloads e compartilhar com aviso. Nenhum endpoint é chamado.
           </figcaption>
         </figure>
         <figure class="gal-item">
@@ -440,7 +440,7 @@
           <div class="prod-body">
             <span class="prod-badge">ZN-01 · Bebidas</span>
             <h4>Bebida Puro Malte 350ml</h4>
-            <p>Ideal para leitura em lote via <strong>Multi-Scan AR</strong> na prateleira ou pack fechado ×12.</p>
+            <p>Leitura unitária na prateleira ou pack fechado ×12 (DUN-14).</p>
             <div class="prod-meta">EAN 7891991010856<br />DUN-14 ×12 un.</div>
           </div>
         </article>
@@ -449,7 +449,7 @@
           <div class="prod-body">
             <span class="prod-badge">ZN-02 · Câmara Fria</span>
             <h4>Iogurte Natural 170g</h4>
-            <p>Contagem 100% offline dentro da câmara frigorífica com captura automática de validade FEFO.</p>
+            <p>Contagem offline dentro da câmara frigorífica, com validade FEFO informada manualmente.</p>
             <div class="prod-meta">EAN 7891000315507<br />Alerta FEFO ≤ 30d</div>
           </div>
         </article>
@@ -467,8 +467,8 @@
           <div class="prod-body">
             <span class="prod-badge">ZN-03 · Farmácia</span>
             <h4>Analgésico 500mg (20 cp)</h4>
-            <p>Ative <strong>OCR Validade: On</strong> para extrair Lote (<span class="mono">L-904A</span>) e vencimento direto pela câmera.</p>
-            <div class="prod-meta">EAN 7891024132104<br />ML Kit OCR Lote/Val</div>
+            <p>Ative <strong>Lote/validade manual</strong> e digite o lote (<span class="mono">L-904A</span>) e o vencimento.</p>
+            <div class="prod-meta">EAN 7891024132104<br />Lote/validade manual</div>
           </div>
         </article>
         <article class="prod-card">
@@ -494,7 +494,7 @@
           <div class="prod-body">
             <span class="prod-badge">ZN-04 · Depósito</span>
             <h4>Óleo Vegetal 900ml (Cx)</h4>
-            <p>Caixa de papelão fechada: 1 bip no anel Bluetooth HID registra <strong>+20 garrafas</strong> com hash SOC 1.</p>
+            <p>Caixa de papelão fechada: 1 bip registra <strong>+20 garrafas</strong> no registro local.</p>
             <div class="prod-meta">EAN 7896036090244<br />DUN 17896036090241 (×20)</div>
           </div>
         </article>
@@ -505,7 +505,7 @@
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">NOVIDADE</span>
-            <h3>Novidades desta versão (v2.0.4)</h3>
+            <h3>Novidades desta versão (v2.0.5)</h3>
           </div>
           <ul>
             <li><b>Nome mantido: GiroSync Global</b> — o nome já era próprio, sem prefixo do grupo; agora ganha identidade visual própria e o vínculo com o grupo fica só no crédito discreto “por DPCorp” no rodapé.</li>
@@ -517,30 +517,30 @@
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 01</span>
-            <h3>Corte &amp; Carga ERP</h3>
+            <h3>Corte &amp; carga por arquivo</h3>
           </div>
-          <p>Importe o catálogo na aba 3. Integração, fixe os QR Codes nas gôndolas e valide os 4 itens do Checklist Pré-Inventário.</p>
+          <p>Importe a carga (JSON/CSV) na aba 3. Integração ou cadastre produtos em Ajustes, e valide os 4 itens do Checklist Pré-Inventário.</p>
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 02</span>
-            <h3>PIN + Trava QR Zona</h3>
+            <h3>PIN local + trava de zona</h3>
           </div>
-          <p>O operador faz login com seu PIN de 4 dígitos e lê o QR Code da zona (ZN-01..04). A contagem é 100% cega.</p>
+          <p>O operador é selecionado com PIN local de demonstração (não é autenticação de servidor) e trava a zona (ZN-01..04). A contagem pode ser cega.</p>
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 03</span>
-            <h3>Coleta AR, DUN-14 &amp; FEFO</h3>
+            <h3>Coleta, DUN-14 &amp; FEFO manual</h3>
           </div>
-          <p>Confira a foto da embalagem a cada bip, use Multi-Scan AR na gôndola, bipe caixas DUN-14 no depósito e ative OCR Validade.</p>
+          <p>Confira a foto da embalagem a cada bip, bipe caixas DUN-14 no depósito e informe lote/validade manualmente quando precisar (sem câmera/AR/IA/OCR nesta versão; o lote da zona é simulação de demonstração).</p>
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 04</span>
-            <h3>Auditoria &amp; Ata SOC 1</h3>
+            <h3>Auditoria &amp; ata local</h3>
           </div>
-          <p>Feche a zona, audite divergências e exceções na aba 2. Supervisor, sincronize o Google Sheets e assine a Ata Digital.</p>
+          <p>Feche a zona, audite divergências e exceções na aba 2. Supervisor, exporte o arquivo (JSON/CSV) na aba 3. Integração e registre a ata local (código de conferência, não assinatura digital nem certificação SOC).</p>
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
@@ -580,14 +580,14 @@
             <span class="manual-badge">PASSO 09</span>
             <h3>Privacidade e limitação honesta</h3>
           </div>
-          <p>Sem conta Google, sem rastreamento e sem telemetria. Nenhum dado sai do aparelho, exceto quando <strong>você</strong> exporta ou partilha manualmente. A sincronização com o endpoint externo (girosync-api-dpcorp.a.run.app) depende de internet e de autenticação ainda não verificada — sem ela, os dados ficam só no aparelho e nada é enviado. O botão Online/Offline do coletor só marca as leituras como sincronizadas localmente; não envia nada ao servidor. Tailwind, Chart.js e Lucide vêm de CDN: sem internet, parte do visual pode cair para o básico.</p>
+          <p>Sem conta Google, sem rastreamento e sem telemetria. Nenhum dado sai do aparelho, exceto quando <strong>você</strong> exporta ou partilha manualmente. <strong>Não há sincronização remota nem endpoint nesta versão</strong> — nas versões anteriores o botão de “enviar ao ERP” só gravava um registro local e nenhum dado era enviado; agora isso está declarado, o campo de endpoint foi removido e a exportação/importação é por arquivo (JSON/CSV), com aviso antes de compartilhar. Visual, gráfico e ícones são embutidos (sem CDN): funciona offline. A única chamada de rede é a verificação opcional de atualização, que não envia dados do inventário.</p>
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 10</span>
             <h3>Configurações do app (novidade)</h3>
           </div>
-          <p>O botão <strong>“⚙ Configurações”</strong> no canto inferior esquerdo abre os ajustes do app: <strong>modo escuro / modo claro</strong> (usa o tema escuro próprio do módulo), <strong>idioma</strong> (português, inglês ou espanhol — o módulo já tinha seletor de idioma no topo; o ajuste aqui muda o mesmo idioma e fica salvo), <strong>verificar atualizações</strong> (consulta a página do projeto no portal; se houver versão nova, avisa, mas não baixa nem instala sozinho), <strong>limpar dados locais</strong> (com confirmação), <strong>sobre/versão</strong> e <strong>redefinir preferências</strong>. Tudo fica salvo no aparelho.</p>
+          <p>O botão <strong>“⚙ Configurações”</strong> no canto inferior esquerdo abre os ajustes do app: <strong>modo escuro / modo claro</strong> (usa o tema escuro próprio do módulo), <strong>idioma</strong> (português, inglês ou espanhol — o módulo já tinha seletor de idioma no topo; o ajuste aqui muda o mesmo idioma e fica salvo), <strong>verificar atualizações</strong> (consulta o arquivo de versão próprio do GiroSync no portal; se houver versão nova, avisa, mas não baixa nem instala sozinho; sem internet, diz que não foi possível verificar), <strong>limpar dados locais</strong> (com confirmação), <strong>sobre/versão</strong> e <strong>redefinir preferências</strong>. Tudo fica salvo no aparelho.</p>
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
@@ -621,8 +621,8 @@
 
       <div class="dist-box" role="note" aria-label="Acesso direto ao GiroSync Global">
         <div style="max-width:680px;">
-          <strong style="display:block;font-size:0.98rem;margin-bottom:4px;color:var(--cyan);">Console Web Supervisor + Coletor Interativo pronto para uso</strong>
-          <p style="font-size:0.87rem;color:var(--text-secondary);">Acesse agora o ambiente completo autenticado pelo DPCorp Auth-Gate com sincronização em nuvem no Armazenamento Local e aba Manual de Uso integrada.</p>
+          <strong style="display:block;font-size:0.98rem;margin-bottom:4px;color:var(--cyan);">Supervisor + coletor local prontos para uso</strong>
+          <p style="font-size:0.87rem;color:var(--text-secondary);">Acesse o módulo completo, sem login obrigatório e sem sincronização remota: os dados ficam no seu aparelho/navegador, com manual integrado.</p>
         </div>
         <a href="/modulos/girosync/" class="btn btn-cyan">▶ Acessar GiroSync Global →</a>
       </div>
@@ -630,41 +630,41 @@
 
     <!-- Bloco 5: Ficha Técnica & Governança Zero-Trust -->
     <section class="sec">
-      <span class="tag">// Stack Google Cloud &amp; Android Nativo</span>
-      <h2>Ficha técnica, arquitetura de integração &amp; segurança SOC 1</h2>
+      <span class="tag">// Ficha técnica</span>
+      <h2>Ficha técnica, integração por arquivo &amp; privacidade</h2>
 
       <div class="spec-grid">
         <div class="card">
           <h3>Especificações de Produção</h3>
           <div class="spec-list">
-            <div class="spec-row"><span>Status Operacional</span><strong style="color:#34d399;">● Publicado em Produção (v2.0.0 Global)</strong></div>
-            <div class="spec-row"><span>Versão</span><strong>v2.0.4</strong></div>
+            <div class="spec-row"><span>Status Operacional</span><strong style="color:#34d399;">● Publicado (v2.0.5)</strong></div>
+            <div class="spec-row"><span>Versão</span><strong>v2.0.5</strong></div>
             <div class="spec-row"><span>Namespace Oficial</span><strong class="mono">br.com.dpcorp.girosync</strong></div>
-            <div class="spec-row"><span>Console Web / PWA</span><strong class="mono">/modulos/girosync/</strong></div>
-            <div class="spec-row"><span>App Coletor Campo</span><strong>Android 10+ (Kotlin + Jetpack Compose + CameraX)</strong></div>
-            <div class="spec-row"><span>Controle de Acesso</span><strong>DPCorp Auth-Gate (90 min) + PIN Operador + Rules Zero-Trust</strong></div>
-            <div class="spec-row"><span>Distribuição APK</span><strong>Acesso Corporativo Controlado (Código Fechado — DPCorp)</strong></div>
+            <div class="spec-row"><span>Módulo web local</span><strong class="mono">/modulos/girosync/</strong></div>
+            <div class="spec-row"><span>App Coletor Campo</span><strong>Android (app local offline, instala por cima da v2.0.5)</strong></div>
+            <div class="spec-row"><span>Controle de Acesso</span><strong>Sem login obrigatório; PIN de operador apenas local/de demonstração; perfil local opcional</strong></div>
+            <div class="spec-row"><span>Distribuição APK</span><strong>APK pela DPCorp (instalação manual)</strong></div>
           </div>
         </div>
         <div class="card">
-          <h3>Stack Tecnológica Obrigatória</h3>
-          <p>Componentes Google Cloud, Workspace e Android homologados no GiroSync:</p>
+          <h3>Como funciona nesta versão</h3>
+          <p>Tudo embutido no app/módulo, sem CDN e sem endpoint:</p>
           <div class="stack-pills">
-            <span class="stack-pill">Kotlin + Jetpack Compose</span>
-            <span class="stack-pill">ML Kit Barcode + OCR</span>
-            <span class="stack-pill">Multi-Scan AR</span>
-            <span class="stack-pill">Gemini 2.5 Flash Vision</span>
-            <span class="stack-pill">Cloud Sincronia Local Offline</span>
-            <span class="stack-pill">Cloud Run FastAPI v2</span>
-            <span class="stack-pill">Cloud Storage Evidências</span>
-            <span class="stack-pill">Google Sheets API v4</span>
-            <span class="stack-pill">Bluetooth HID + Voz</span>
+            <span class="stack-pill">Interface local embutida</span>
+            <span class="stack-pill">Código por leitor/digitação</span>
+            <span class="stack-pill">Lote simulado (demonstração)</span>
+            <span class="stack-pill">Registro manual (sem IA)</span>
+            <span class="stack-pill">Dados só no aparelho</span>
+            <span class="stack-pill">Sem endpoint/servidor</span>
+            <span class="stack-pill">Arquivo local JSON/CSV</span>
+            <span class="stack-pill">CSV para sua planilha</span>
+            <span class="stack-pill">Leitor HID + voz do aparelho</span>
           </div>
         </div>
       </div>
 
       <div class="privacy-box">
-        <strong>Governança Zero-Trust, Imutabilidade SOC 1 &amp; Privacidade:</strong> Isolamento multitenant rigoroso por <span class="mono">empresaId</span> no Armazenamento Local, log imutável em <span class="mono">eventos_coleta</span> (<span class="mono">allow update, delete: if false</span>) com hash SHA-256 determinístico, bloqueio imediato de escrita após assinatura da Ata Digital (<span class="mono">encerrado == true</span>) e zero coleta de dados pessoais sensíveis.
+        <strong>Autenticação, sincronização &amp; privacidade (declaração v2.0.5):</strong> Não há autenticação de servidor nem sincronização remota para verificar: o app não chama endpoint algum com dados do inventário. O PIN do operador é local/de demonstração e o perfil local é opcional, só no aparelho. Exportar/compartilhar arquivo (JSON/CSV) é sempre ação explícita sua, com aviso de que contém dados comerciais. A ata gera um código de conferência local (hash curto), que não é assinatura digital nem certificação SOC. Limites: sem câmera/AR/IA/OCR, sem envio automático ao ERP/planilha e sem colaboração entre aparelhos — a ponte é o arquivo que você exporta/importa.
       </div>
     </section>
 

@@ -512,6 +512,14 @@
    "route": "/projetos/aegis-core",
    "kind": "atualizacao",
    "changes": "Auditoria local real via ponte nativa: apps instalados e permissões sensíveis concedidas, instalador (loja × fora da loja), bloqueio de tela, criptografia, patch de segurança, acessibilidade, administradores do aparelho, acesso a notificações, VPN, DNS privado e Wi-Fi; cada achado e item do checklist abre a tela certa dos Ajustes. Lembretes em segundo plano com alarme real e notificação, reagendando após reiniciar. Nenhuma promessa de CVE/antivírus: sem feed inventado, declarado na interface e no manual. Permissões mínimas justificadas. Verificação de atualização pelo arquivo de versão próprio. Instala por cima da v1.0.6 sem desinstalar."
+  },
+  {
+   "title": "GiroSync Global",
+   "version": "v2.0.5",
+   "date": "2026-12-12",
+   "route": "/projetos/girosync",
+   "kind": "atualizacao",
+   "changes": "Investigação do endpoint: não havia chamada remota de inventário nem chave embutida — o campo de endpoint nunca era usado e Importar/Enviar só gravavam log local com sucesso falso. Sincronização remota removida e declarada na interface, no manual e no portal; dados só no aparelho. Arquivo local real: exportar fechamento JSON/CSV, compartilhar pelo seletor do aparelho, importar carga JSON/CSV validada (substituir ou mesclar por SKU/EAN) e backup, com aviso de dados comerciais antes de exportar. Sem CDN: contagem, DUN-14, Curva ABC e etiquetas funcionam offline. Simulações rotuladas como simulação/manual. Verificação de atualização pelo arquivo de versão próprio, sem dados do inventário. Instala por cima da v2.0.4 sem desinstalar."
   }
  ]
 }

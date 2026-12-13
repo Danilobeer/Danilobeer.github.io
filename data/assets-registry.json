@@ -245,11 +245,11 @@
    "visibility": "public"
   },
   {
-   "apk_file": "GiroSyncGlobal-v2.0.4-SemAuth.apk",
+   "apk_file": "GiroSyncGlobal-v2.0.5-SemAuth.apk",
    "apk_min_sdk": 24,
-   "apk_size_mb": 2.26,
+   "apk_size_mb": 2.45,
    "apk_target_sdk": 34,
-   "apk_version": "v2.0.4",
+   "apk_version": "v2.0.5",
    "brand": "DPCorp",
    "cat_key": "operacoes",
    "category": "Operações · Inventário AR & SOC 1",
@@ -262,7 +262,7 @@
    "route": "/projetos/girosync",
    "slug": "girosync",
    "summary": "Inventário e giro de estoque: contagem cega por zona, Curva ABC e etiquetas de código de barras — dados só no aparelho.",
-   "version": "v2.0.4",
+   "version": "v2.0.5",
    "visibility": "public"
   },
   {
