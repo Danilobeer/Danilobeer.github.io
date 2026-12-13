@@ -2,6 +2,16 @@
   "_comment": "Fonte de dados da aba Novidades (/novidades). Ordem: do lançamento MAIS RECENTE para o mais antigo. Para anunciar um lançamento novo, adicione um objeto no TOPO desta lista (e, se quiser, um <item> no feed.xml). Campos: title, type (app|jogo|projeto|portal), version, date (AAAA-MM-DD), cover (capa em /assets — exibida quando o arquivo já estiver no GitHub; sem o arquivo, o cartão mostra o monograma), route, summary, badge.",
   "items": [
     {
+      "title": "Projeto Olhar Atento — página da causa redesenhada",
+      "version": "portal",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/projetos/olhar-atento",
+      "cover": "/assets/galeria/look-beer/selo-olhar-atento.webp",
+      "summary": "A página do Projeto Olhar Atento ganhou identidade própria da causa: cordão de girassol como fio condutor, infinito arco-íris, quebra-cabeça, imagens ilustrativas acolhedoras e tema claro/escuro acessível.",
+      "badge": "NOVIDADE"
+    },
+    {
       "title": "PiraCidade — imagem e notícia de cada cidade",
       "version": "portal",
       "date": "2026-12-13",

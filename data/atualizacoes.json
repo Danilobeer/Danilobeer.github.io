@@ -1008,6 +1008,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Banner de cada página de cidade em /piracidade agora tem imagem da cidade (ilustrativa gerada, rotulada; Piracicaba com a foto do rio já do projeto) sob véu na cor da identidade da cidade. Edição de 13/12/2026 com notícia real recente por cidade onde há fonte pública, resumo reescrito com título próprio, pontos principais, crédito e link secundário para a fonte original; a leitura abre dentro do PiraCidade, mantendo o tráfego no portal. Cidade sem fonte recente mantém estado honesto, sem notícia inventada. Contadores intactos."
+    },
+    {
+      "title": "Projeto Olhar Atento — página da causa redesenhada",
+      "version": "portal",
+      "date": "2026-12-13",
+      "route": "/projetos/olhar-atento",
+      "kind": "atualizacao",
+      "changes": "Página /projetos/olhar-atento redesenhada com as cores e os símbolos da causa autista: faixa do cordão de girassol (deficiências ocultas, Lei 14.624/2023), infinito da neurodiversidade e quebra-cabeça explicados com respeito, hero com ilustração gerada rotulada, seção de símbolos, como participar/parcerias pelo canal oficial, tema claro acolhedor com opção escura, contraste e foco visível. Destaque da causa também na home e no portfólio. Sem endereço, sem valores monetários, sem promessa médica; parcerias formais e prestação de contas seguem em breve até existirem."
     }
   ]
 }
