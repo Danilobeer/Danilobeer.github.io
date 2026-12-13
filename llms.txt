@@ -3,6 +3,7 @@
 
 ## Páginas Institucionais
 - [Portal Principal](https://danilobeer.github.io/): Visão geral do ecossistema (49 ativos em produção, sendo 47 vitrines públicas e 2 hubs internos Zero-Trust).
+- [Portfólio do grupo](https://danilobeer.github.io/portfolio): Vitrine das frentes independentes do grupo DP — aplicativos DPCorp, Look Beer® / Look BrewLab 4.0, revista científica RBCTC (Diamond Open Access) e PiraCidade, portal de notícias de Piracicaba e das 24 cidades da RMP (Instagram @piracidades; veículo privado, sem vínculo com a Prefeitura). O portfólio é vitrine: o contador oficial segue 49 ativos (47 públicos + 2 hubs internos) e o PiraCidade não entra no contador de aplicativos.
 - [Soluções & Simuladores B2B](https://danilobeer.github.io/solucoes): Simuladores operacionais de varejo, indústria e precificação.
 - [Sobre o Grupo DP & Fundador](https://danilobeer.github.io/sobre): História, governança Zero-Trust, formação acadêmica e liderança de Danilo.
 - [Padrão de Engenharia](https://danilobeer.github.io/engenharia): Arquitetura técnica, criptografia, protocolo Auth-Gate e isolamento de dados.

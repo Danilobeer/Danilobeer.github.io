@@ -213,6 +213,7 @@ window.DPCORP_TOTAL_ASSETS = 31;
             <a href="/projetos/look-brewlab">Look BrewLab 4.0 (IoT &amp; IA)</a>
             <a href="/projetos/core-studios">Core Studios &amp; Automação</a>
             <a href="/projetos/decupagem">Decupagem (FFmpeg)</a>
+            <a href="/portfolio#piracidade">PiraCidade — Notícias da RMP</a>
             <a href="/projetos/levante-se">DPGames · LEVANTE-SE (3D)</a>
           </div>
           <div class="dp-dd-group" style="grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px;">
@@ -233,6 +234,8 @@ window.DPCORP_TOTAL_ASSETS = 31;
           </div>
         </div>
       </div>
+
+      <a href="/portfolio">Portfólio</a>
 
       <a href="/solucoes" data-i18n="nav.solutions">Soluções</a>
 
@@ -351,6 +354,7 @@ window.DPCORP_TOTAL_ASSETS = 31;
           <a href="/projetos/look-brewlab">Look BrewLab 4.0</a>
           <a href="/projetos/core-studios">Core Studios &amp; Automação</a>
           <a href="/projetos/decupagem">Decupagem</a>
+          <a href="/portfolio#piracidade">PiraCidade — Notícias da RMP</a>
           <a href="/projetos/levante-se">DPGames · LEVANTE-SE (3D)</a>
         </div>
       </details>
@@ -371,6 +375,7 @@ window.DPCORP_TOTAL_ASSETS = 31;
         </div>
       </details>
 
+      <a href="/portfolio" class="mob-link">Portfólio do grupo</a>
       <a href="/solucoes" class="mob-link" data-i18n="nav.solutions">Soluções &amp; Simuladores</a>
       <a href="/sobre" class="mob-link" data-i18n="nav.about">Sobre</a>
       <a href="/novidades" class="mob-link">Novidades</a>

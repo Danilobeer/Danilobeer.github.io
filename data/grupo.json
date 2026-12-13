@@ -1,0 +1,77 @@
+{
+  "schema": "dpcorp-grupo",
+  "schema_version": 1,
+  "atualizado_em": "2026-12-13",
+  "grupo": {
+    "nome": "DPCorp",
+    "nome_completo": "DPCorp — Grupo DP",
+    "tagline": {
+      "pt": "Holding de tecnologia, segurança mobile, IA e mídia digital · Piracicaba/SP",
+      "en": "Technology, mobile security, AI and digital media holding · Piracicaba/SP, Brazil",
+      "es": "Holding de tecnología, seguridad móvil, IA y medios digitales · Piracicaba/SP, Brasil"
+    },
+    "logo_url": "https://danilobeer.github.io/assets/logo-dpcorp.webp",
+    "logo_alt": "Logotipo DPCorp"
+  },
+  "portal": {
+    "nome": "Portal DPCorp",
+    "url": "https://danilobeer.github.io/"
+  },
+  "redes_sociais": [
+    {
+      "rede": "Instagram",
+      "handle": null,
+      "url": null,
+      "status": "em_breve"
+    },
+    {
+      "rede": "Facebook",
+      "handle": null,
+      "url": null,
+      "status": "em_breve"
+    },
+    {
+      "rede": "Threads",
+      "handle": null,
+      "url": null,
+      "status": "em_breve"
+    }
+  ],
+  "regras": {
+    "fonte_unica": "Este arquivo (data/grupo.json no portal) é a única fonte de nome, logo, endereço do portal e redes sociais do grupo. Apps consultam este arquivo, guardam cache local e usam fallback embutido coerente; nenhum app deve hardcodar endereço/logo/rede divergente.",
+    "mudanca": "Mudou endereço, logo ou rede social: atualizar só este arquivo (e a imagem do logo, se for o caso) e publicar o portal. Os apps passam a mostrar o novo dado na próxima consulta, sem rebuild."
+  },
+  "portfolio": {
+    "url": "https://danilobeer.github.io/portfolio",
+    "nota": "Vitrine das frentes do grupo. Cada frente é projeto independente, com identidade e canais próprios; o portfólio não altera o contador de ativos (49 no total, 47 públicos, 2 hubs internos).",
+    "frentes": [
+      {
+        "nome": "Aplicativos DPCorp",
+        "tipo": "tecnologia",
+        "selo": "Frente de tecnologia do grupo",
+        "url": "https://danilobeer.github.io/#ecossistema"
+      },
+      {
+        "nome": "Look Beer® / Look BrewLab 4.0",
+        "tipo": "cerveja artesanal",
+        "selo": "Projeto independente do grupo",
+        "url": "https://danilobeer.github.io/projetos/look-beer",
+        "instagram": "https://www.instagram.com/lookbeeroficial/"
+      },
+      {
+        "nome": "RBCTC — Revista Brasileira de Ciência e Tecnologia Cervejeira",
+        "tipo": "revista científica Diamond Open Access",
+        "selo": "Projeto independente do grupo",
+        "url": "https://danilobeer.github.io/projetos/rbctc"
+      },
+      {
+        "nome": "PiraCidade",
+        "tipo": "portal de notícias da RMP",
+        "selo": "Projeto independente do grupo",
+        "url": "https://danilobeer.github.io/portfolio#piracidade",
+        "instagram": "https://www.instagram.com/piracidades/",
+        "nota": "Veículo privado, sem vínculo com a Prefeitura; portal em preparação, sem domínio próprio ainda."
+      }
+    ]
+  }
+}
