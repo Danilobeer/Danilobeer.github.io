@@ -1032,6 +1032,14 @@
       "route": "/projetos/olhar-atento",
       "kind": "atualizacao",
       "changes": "Correção do destaque do Projeto Olhar Atento na home: saiu o bloco creme pálido sem imagem; entrou card com fundo personalizado da causa (ilustração do cordão de girassol embutida, rotulada como ilustrativa), selo oficial visível embutido, faixa arco-íris, faixa do cordão, título grande e botão amarelo girassol para /projetos/olhar-atento. Sem valor monetário, sem endereço, sem cerveja como foco."
+    },
+    {
+      "title": "Girassol Calmo v1.0.0 — piloto do Projeto Olhar Atento",
+      "version": "v1.0.0",
+      "date": "2026-12-13",
+      "route": "/projetos/girassol-calmo",
+      "kind": "lancamento",
+      "changes": "Novo ativo público #50 (contador 50 no total, 48 públicos, 2 hubs internos): jardim sensorial livre com identidade própria do Olhar Atento (girassol, creme/verde/amarelo, logo e ícone adaptive desenhados), plantar por toque 5 flores próprias, céu manhã/tarde/noite, sons sintetizados em código começando desligados com volume e parada imediata, movimento parado/suave/normal começando parado, tema claro/escuro/automático, idioma pt/en/es, manual visual anotado com prints reais botão a botão, rodapé do grupo pela fonte única data/grupo.json, aviso de atualização ao abrir por data/girassol-calmo-version.json, offline, sem login/telemetria/anúncios/compras e nenhuma coleta. Sem marca de cerveja dentro da atividade. Download público liberado como atividade/jogo da causa, hospedado na pasta pública separada após checagem de segurança. Limite honesto: bem-estar e brincadeira; não é terapia, não diagnostica, não substitui profissionais."
     }
   ]
 }

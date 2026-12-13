@@ -1,0 +1,10 @@
+{
+  "app": "Girassol Calmo",
+  "package": "br.com.dpcorp.girassolcalmo",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "date": "2026-12-13",
+  "apk": "GirassolCalmo-v1.0.0-SemAuth.apk",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1OPuY1OSPLgCzFpiQLPj4dPqnK59WmapT&export=download&confirm=t",
+  "changelog": "Primeira versão: jardim sensorial do Projeto Olhar Atento — plantar por toque, céu manhã/tarde/noite, sons suaves sintetizados começando desligados, movimento controlável, sem pontos nem tempo, offline e sem coleta."
+}

@@ -136,11 +136,11 @@ window.DPCORP_TOTAL_ASSETS = 31;
     document.body.appendChild(modal);
 
     const pages = [
-      { title: 'Início — Portal DPCorp', sub: 'Página Principal · 47 ativos públicos', url: '/' },
+      { title: 'Início — Portal DPCorp', sub: 'Página Principal · 48 ativos públicos', url: '/' },
       { title: 'Soluções & Simuladores B2B', sub: 'Simuladores de Retorno Operacional', url: '/solucoes' },
       { title: 'Sobre o Grupo DP', sub: 'Institucional & Liderança Técnica', url: '/sobre' },
       { title: 'Engenharia & Arquitetura Zero-Trust', sub: 'Stack, Criptografia & Auth-Gate', url: '/engenharia' },
-      { title: 'Status do Ecossistema (49 ativos)', sub: 'Monitoramento & Matriz de Versões', url: '/status' },
+      { title: 'Status do Ecossistema (50 ativos)', sub: 'Monitoramento & Matriz de Versões', url: '/status' },
       { title: 'Contato & Parcerias', sub: 'Canal Institucional Seguro', url: '/contato' },
       { title: 'DPCorp Command Center', sub: 'Governança & Telemetria Central (#01)', url: '/projetos/dpcorp-command-center' },
       { title: 'Higiene Digital & Silêncio Total', sub: 'Segurança Mobile & DNS Local (#02)', url: '/projetos/aegis-core' },
