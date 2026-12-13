@@ -1016,6 +1016,14 @@
       "route": "/projetos/olhar-atento",
       "kind": "atualizacao",
       "changes": "Página /projetos/olhar-atento redesenhada com as cores e os símbolos da causa autista: faixa do cordão de girassol (deficiências ocultas, Lei 14.624/2023), infinito da neurodiversidade e quebra-cabeça explicados com respeito, hero com ilustração gerada rotulada, seção de símbolos, como participar/parcerias pelo canal oficial, tema claro acolhedor com opção escura, contraste e foco visível. Destaque da causa também na home e no portfólio. Sem endereço, sem valores monetários, sem promessa médica; parcerias formais e prestação de contas seguem em breve até existirem."
+    },
+    {
+      "title": "PiraCidade — modo escuro e idiomas",
+      "version": "portal",
+      "date": "2026-12-13",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Página /piracidade com botão visível de tema claro/escuro/automático (padrão claro; automático segue o aparelho só se escolhido) e seletor de idioma pt-BR/en/es, ambos salvos no aparelho. Escuro na identidade: fundo verde bem escuro, texto creme e dourado de destaque. Interface e manchetes traduzidas; resumos das notícias de cidade seguem em português nesta edição, com aviso visível no idioma escolhido. Contadores intactos."
     }
   ]
 }
