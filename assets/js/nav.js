@@ -176,7 +176,7 @@ window.DPCORP_TOTAL_ASSETS = 31;
 
       <div class="dp-dd">
         <button type="button" class="dp-dd-trigger" aria-expanded="false">
-          <span data-i18n="nav.projects">Projetos</span> (<span class="dp-public-count">29</span>)<span class="dp-dd-caret">▾</span>
+          <span data-i18n="nav.projects">Projetos</span> (<span class="dp-public-count">47</span>)<span class="dp-dd-caret">▾</span>
         </button>
         <div class="dp-dd-panel dp-dd-mega" role="menu">
           <div class="dp-dd-group">
@@ -301,7 +301,7 @@ window.DPCORP_TOTAL_ASSETS = 31;
     drawer.className = "mobile-drawer";
     drawer.innerHTML = `
       <div class="mob-top-row">
-        <span class="mono" style="font-size:0.72rem;color:#76859b;text-transform:uppercase;letter-spacing:0.08em;">Navegação · <span class="dp-asset-count">31</span> Ativos</span>
+        <span class="mono" style="font-size:0.72rem;color:#76859b;text-transform:uppercase;letter-spacing:0.08em;">Navegação · <span class="dp-asset-count">49</span> Ativos</span>
         <a href="/#portal-restrito" class="btn btn-outline" style="padding:6px 12px;font-size:0.78rem;" data-i18n="nav.internal">Acesso Interno</a>
       </div>
       <a href="/" class="mob-link" data-i18n="nav.home">Início</a>

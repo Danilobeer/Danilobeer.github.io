@@ -112,6 +112,9 @@
    "visibility": "public"
   },
   {
+   "apk_file": "AuraCastTV-v1.3.6-SemAuth.apk",
+   "apk_size_mb": 2.26,
+   "apk_version": "v1.3.6",
    "brand": "DPCorp",
    "cat_key": "android",
    "category": "Streaming · Smart TV",
@@ -124,12 +127,12 @@
    "slug": "auracast-tv",
    "summary": "Biblioteca e fila de mídia local com player próprio, Modo TV, favoritos e retomada — sem cast real.",
    "version": "v1.3.6",
-   "visibility": "public",
-   "apk_file": "AuraCastTV-v1.3.6-SemAuth.apk",
-   "apk_version": "v1.3.6",
-   "apk_size_mb": 2.26
+   "visibility": "public"
   },
   {
+   "apk_file": "DPMultiTela-v2.3.6-SemAuth.apk",
+   "apk_size_mb": 2.22,
+   "apk_version": "v2.3.6",
    "brand": "DPCorp",
    "cat_key": "android",
    "category": "Produtividade · Multi-Display",
@@ -142,12 +145,12 @@
    "slug": "dpmultitela",
    "summary": "Planejador de setups multi-tela: modelos prontos, duplicação, modo apresentação e ordem por arrastar — sem cast real.",
    "version": "v2.3.6",
-   "visibility": "public",
-   "apk_file": "DPMultiTela-v2.3.6-SemAuth.apk",
-   "apk_version": "v2.3.6",
-   "apk_size_mb": 2.22
+   "visibility": "public"
   },
   {
+   "apk_file": "DPSmartHome-v1.6.6-SemAuth.apk",
+   "apk_size_mb": 2.39,
+   "apk_version": "v1.6.6",
    "brand": "DPCorp",
    "cat_key": "android",
    "category": "Casa Conectada & IoT",
@@ -160,10 +163,7 @@
    "slug": "aconchego",
    "summary": "Gerenciador local da casa: cômodos, cenas, modos e agendamentos — agora também por nascer e pôr do sol. Sem hardware real.",
    "version": "v1.6.6",
-   "visibility": "public",
-   "apk_file": "DPSmartHome-v1.6.6-SemAuth.apk",
-   "apk_version": "v1.6.6",
-   "apk_size_mb": 2.39
+   "visibility": "public"
   },
   {
    "brand": "DPCorp",
@@ -941,7 +941,7 @@
   }
  ],
  "canonical_origin": "https://danilobeer.github.io/",
- "generated_at": "2026-12-08T03:03:47Z",
+ "generated_at": "2026-12-13T02:16:29Z",
  "operational_consoles": 7,
  "public_assets": 47,
  "schema_version": "6.5.0",

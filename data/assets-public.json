@@ -16,12 +16,6 @@
    "visibility": "public"
   },
   {
-   "apk_file": "AEGIS_CORE-v1.0.6-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_note": "APKs Higiene Digital v1.0.6 e Silêncio Total v1.0.6 (funcionais); versao de produto no registro mantida.",
-   "apk_size_mb": 2.22,
-   "apk_target_sdk": 34,
-   "apk_version": "v1.0.6",
    "brand": "DPCorp",
    "cat_key": "seguranca",
    "category": "Segurança · Privacidade Mobile",
@@ -37,11 +31,6 @@
    "visibility": "public"
   },
   {
-   "apk_file": "DPNetControl-v2.1.7-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_size_mb": 2.22,
-   "apk_target_sdk": 34,
-   "apk_version": "v2.1.7",
    "brand": "DPCorp",
    "cat_key": "seguranca",
    "category": "Segurança & Rede",
@@ -72,11 +61,6 @@
    "visibility": "public"
   },
   {
-   "apk_file": "DPFiles-v2.4.7-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_size_mb": 2.21,
-   "apk_target_sdk": 34,
-   "apk_version": "v2.4.7",
    "brand": "DPCorp",
    "cat_key": "android",
    "category": "Produtividade · Arquivos",
@@ -92,11 +76,6 @@
    "visibility": "public"
   },
   {
-   "apk_file": "DPRadar-v1.3.6-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_size_mb": 2.25,
-   "apk_target_sdk": 34,
-   "apk_version": "v1.3.6",
    "brand": "DPCorp",
    "cat_key": "android",
    "category": "Android · Scanner POS",
@@ -124,10 +103,7 @@
    "slug": "auracast-tv",
    "summary": "Biblioteca e fila de mídia local com player próprio, Modo TV, favoritos e retomada — sem cast real.",
    "version": "v1.3.6",
-   "visibility": "public",
-   "apk_file": "AuraCastTV-v1.3.6-SemAuth.apk",
-   "apk_version": "v1.3.6",
-   "apk_size_mb": 2.26
+   "visibility": "public"
   },
   {
    "brand": "DPCorp",
@@ -142,10 +118,7 @@
    "slug": "dpmultitela",
    "summary": "Planejador de setups multi-tela: modelos prontos, duplicação, modo apresentação e ordem por arrastar — sem cast real.",
    "version": "v2.3.6",
-   "visibility": "public",
-   "apk_file": "DPMultiTela-v2.3.6-SemAuth.apk",
-   "apk_version": "v2.3.6",
-   "apk_size_mb": 2.22
+   "visibility": "public"
   },
   {
    "brand": "DPCorp",
@@ -160,10 +133,7 @@
    "slug": "aconchego",
    "summary": "Gerenciador local da casa: cômodos, cenas, modos e agendamentos — agora também por nascer e pôr do sol. Sem hardware real.",
    "version": "v1.6.6",
-   "visibility": "public",
-   "apk_file": "DPSmartHome-v1.6.6-SemAuth.apk",
-   "apk_version": "v1.6.6",
-   "apk_size_mb": 2.39
+   "visibility": "public"
   },
   {
    "brand": "DPCorp",
@@ -181,11 +151,6 @@
    "visibility": "public"
   },
   {
-   "apk_file": "DPStudioIA-v1.0.7-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_size_mb": 2.21,
-   "apk_target_sdk": 34,
-   "apk_version": "v1.0.7",
    "brand": "DPCorp",
    "cat_key": "ia",
    "category": "IA Generativa · Criação",
@@ -201,11 +166,6 @@
    "visibility": "public"
   },
   {
-   "apk_file": "TokLiveAssistantApp-v1.0.7-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_size_mb": 2.4,
-   "apk_target_sdk": 34,
-   "apk_version": "v1.0.7",
    "brand": "DPCorp",
    "cat_key": "ia",
    "category": "IA & Live Streaming",
@@ -221,15 +181,9 @@
    "visibility": "public"
   },
   {
-   "apk_file": "EscalaFlow5x2-v1.3.4-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_size_mb": 2.32,
-   "apk_target_sdk": 34,
-   "apk_version": "v1.3.4",
    "brand": "DPCorp",
    "cat_key": "operacoes",
    "category": "Operações · Escalas 5x2",
-   "console_route": "/modulos/escalaflow/",
    "cover": "/assets/escalaflow.webp",
    "id": "13",
    "logo": "/assets/logos/escalaflow.webp",
@@ -242,15 +196,9 @@
    "visibility": "public"
   },
   {
-   "apk_file": "GiroSyncGlobal-v2.0.4-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_size_mb": 2.26,
-   "apk_target_sdk": 34,
-   "apk_version": "v2.0.4",
    "brand": "DPCorp",
    "cat_key": "operacoes",
    "category": "Operações · Inventário AR & SOC 1",
-   "console_route": "/modulos/girosync/",
    "cover": "/assets/girosync.webp",
    "id": "14",
    "logo": "/assets/logos/girosync.webp",
@@ -263,16 +211,6 @@
    "visibility": "public"
   },
   {
-   "apk_file": "RBCTC_Journal-v1.0.10-SemAuth.apk",
-   "apk_files": [
-    "RBCTC_Journal-v1.0.10-SemAuth.apk",
-    "RBCTC_Portal-v1.1.1-SemAuth.apk"
-   ],
-   "apk_min_sdk": 24,
-   "apk_note": "Apps Android RBCTC Journal v1.0.10 e RBCTC Portal v1.1.1; v3.2.0 e a edicao da revista.",
-   "apk_size_mb": 2.24,
-   "apk_target_sdk": 34,
-   "apk_version": "v1.0.10 / v1.1.1",
    "brand": "RBCTC",
    "cat_key": "midia",
    "category": "Ciência · Diamond Open Access",
@@ -288,15 +226,9 @@
    "visibility": "public"
   },
   {
-   "apk_file": "DPVoIPCloudComm-v1.0.4-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_size_mb": 2.25,
-   "apk_target_sdk": 34,
-   "apk_version": "v1.0.4",
    "brand": "DPCorp",
    "cat_key": "seguranca",
    "category": "Segurança · Voz Zero-Trust (ZTV)",
-   "console_route": "/modulos/cloudcomm/",
    "cover": "/assets/falapro.webp",
    "id": "16",
    "logo": "/assets/logos/falapro.webp",
@@ -309,15 +241,9 @@
    "visibility": "public"
   },
   {
-   "apk_file": "LookBrewLab40-v1.1.5-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_size_mb": 2.34,
-   "apk_target_sdk": 34,
-   "apk_version": "v1.1.5",
    "brand": "Look Beer®",
    "cat_key": "midia",
    "category": "Engenharia Cervejeira & IoT",
-   "console_route": "/modulos/brewlab/",
    "cover": "/assets/look-brewlab.webp",
    "id": "17",
    "logo": "/assets/logos/look-brewlab.webp",
@@ -330,15 +256,9 @@
    "visibility": "public"
   },
   {
-   "apk_file": "DPShiftOps-v1.0.6-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_size_mb": 2.23,
-   "apk_target_sdk": 34,
-   "apk_version": "v1.0.6",
    "brand": "DPCorp",
    "cat_key": "operacoes",
    "category": "Operações · Força de Trabalho 5x2",
-   "console_route": "/modulos/escalaflow/",
    "cover": "/assets/dp-shift-ops.webp",
    "id": "19",
    "logo": "/assets/logos/dp-shift-ops.webp",
@@ -351,15 +271,9 @@
    "visibility": "public"
   },
   {
-   "apk_file": "CoreStudioFlow-v1.0.6-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_size_mb": 2.22,
-   "apk_target_sdk": 34,
-   "apk_version": "v1.0.6",
    "brand": "Core Studios",
    "cat_key": "midia",
    "category": "Mídia · Esteira FFmpeg & SHA-256",
-   "console_route": "/modulos/syncbridge/",
    "cover": "/assets/decupagem.webp",
    "id": "20",
    "logo": "/assets/logos/decupagem.webp",
@@ -372,15 +286,9 @@
    "visibility": "public"
   },
   {
-   "apk_file": "DPOmniDeskIA-v1.0.4-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_size_mb": 2.23,
-   "apk_target_sdk": 34,
-   "apk_version": "v1.0.4",
    "brand": "DPCorp",
    "cat_key": "ia",
    "category": "IA · Atendimento Multi-Fila Isolado",
-   "console_route": "/modulos/omnidesk/",
    "cover": "/assets/protocolo.webp",
    "id": "22",
    "logo": "/assets/logos/protocolo.webp",
@@ -393,15 +301,9 @@
    "visibility": "public"
   },
   {
-   "apk_file": "DPFiscalMargem-v1.0.4-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_size_mb": 2.21,
-   "apk_target_sdk": 34,
-   "apk_version": "v1.0.4",
    "brand": "DPCorp",
    "cat_key": "operacoes",
    "category": "Operações · Fiscal NF-e & Margem",
-   "console_route": "/modulos/fiscal-margem/",
    "cover": "/assets/fiscal-margem.webp",
    "id": "23",
    "logo": "/assets/logos/fiscal-margem.webp",
@@ -414,12 +316,6 @@
    "visibility": "public"
   },
   {
-   "apk_file": "LookBeer-v1.0.6-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_note": "APK v1.0.0; versao de produto no registro mantida.",
-   "apk_size_mb": 2.32,
-   "apk_target_sdk": 34,
-   "apk_version": "v1.0.6",
    "brand": "Look Beer®",
    "cat_key": "midia",
    "category": "Marca · Cultura & Experiências",
@@ -450,11 +346,6 @@
    "visibility": "public"
   },
   {
-   "apk_file": "KineticPulse-v1.0.7-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_size_mb": 2.38,
-   "apk_target_sdk": 34,
-   "apk_version": "v1.0.7",
    "brand": "DPCorp",
    "cat_key": "android",
    "category": "Android · Performance & Háptica",
@@ -470,11 +361,6 @@
    "visibility": "public"
   },
   {
-   "apk_file": "PulseTap_AOSP-v1.0.7-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_size_mb": 2.21,
-   "apk_target_sdk": 34,
-   "apk_version": "v1.0.7",
    "brand": "DPCorp",
    "cat_key": "android",
    "category": "Android · Utilitário AOSP",
@@ -550,12 +436,6 @@
    "visibility": "public"
   },
   {
-   "apk_file": "DPRafael-v1.0.6-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_note": "APK Rafael v1.0.6 (biblioteca de comandos básicos embutida: hora, data, cálculos, conversão, alarmes e timers de fábrica — sem ensinar nada; tudo embutido num único APK; 9 skills; busca sem limite; hub com 47 apps + 6 externos; alarmes e timer com ponte nativa; voz nativa TTS/STT; sem LLM real; sem voz gravada).",
-   "apk_size_mb": 2.68,
-   "apk_target_sdk": 34,
-   "apk_version": "v1.0.6",
    "brand": "DPCorp",
    "cat_key": "ia",
    "category": "IA · Assistente Pessoal",
@@ -571,11 +451,6 @@
    "visibility": "public"
   },
   {
-   "apk_file": "DPFinancas-v1.0.4-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_size_mb": 2.22,
-   "apk_target_sdk": 34,
-   "apk_version": "v1.0.4",
    "brand": "DPCorp",
    "cat_key": "operacoes",
    "category": "Finanças · Pessoal & PME",
@@ -591,11 +466,6 @@
    "visibility": "public"
   },
   {
-   "apk_file": "DPCurta-v1.0.4-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_size_mb": 2.22,
-   "apk_target_sdk": 34,
-   "apk_version": "v1.0.4",
    "brand": "DPCorp",
    "cat_key": "android",
    "category": "Android · Edição de Vídeo",
@@ -611,11 +481,6 @@
    "visibility": "public"
   },
   {
-   "apk_file": "DPEditorFoto-v1.0.5-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_size_mb": 6.68,
-   "apk_target_sdk": 34,
-   "apk_version": "v1.0.5",
    "brand": "DPCorp",
    "cat_key": "android",
    "category": "Android · Edição de Fotos",
@@ -631,11 +496,6 @@
    "visibility": "public"
   },
   {
-   "apk_file": "DPCapas-v1.0.4-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_size_mb": 2.22,
-   "apk_target_sdk": 34,
-   "apk_version": "v1.0.4",
    "brand": "DPCorp",
    "cat_key": "android",
    "category": "Android · Design & Capas",
@@ -651,11 +511,6 @@
    "visibility": "public"
   },
   {
-   "apk_file": "DPJogos-v1.0.4-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_size_mb": 2.22,
-   "apk_target_sdk": 34,
-   "apk_version": "v1.0.4",
    "brand": "DPCorp",
    "cat_key": "jogos",
    "category": "Android · Jogos & Entretenimento",
@@ -671,11 +526,6 @@
    "visibility": "public"
   },
   {
-   "apk_file": "DPQuiz-v1.0.4-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_size_mb": 2.22,
-   "apk_target_sdk": 34,
-   "apk_version": "v1.0.4",
    "brand": "DPCorp",
    "cat_key": "jogos",
    "category": "Android · Jogos & Educação",
@@ -691,11 +541,6 @@
    "visibility": "public"
   },
   {
-   "apk_file": "DPCobra-v1.0.3-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_size_mb": 2.21,
-   "apk_target_sdk": 34,
-   "apk_version": "v1.0.3",
    "brand": "DPCorp",
    "cat_key": "jogos",
    "category": "Android · Jogos Arcade",
@@ -711,11 +556,6 @@
    "visibility": "public"
   },
   {
-   "apk_file": "DPQuebraBlocos-v1.0.4-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_size_mb": 2.22,
-   "apk_target_sdk": 34,
-   "apk_version": "v1.0.4",
    "brand": "DPCorp",
    "cat_key": "jogos",
    "category": "Android · Jogos Arcade",
@@ -731,11 +571,6 @@
    "visibility": "public"
   },
   {
-   "apk_file": "DPCampoMinado-v1.0.3-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_size_mb": 2.21,
-   "apk_target_sdk": 34,
-   "apk_version": "v1.0.3",
    "brand": "DPCorp",
    "cat_key": "jogos",
    "category": "Android · Jogos Arcade",
@@ -751,11 +586,6 @@
    "visibility": "public"
   },
   {
-   "apk_file": "DPBlocos-v1.0.3-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_size_mb": 2.21,
-   "apk_target_sdk": 34,
-   "apk_version": "v1.0.3",
    "brand": "DPCorp",
    "cat_key": "jogos",
    "category": "Android · Jogos Arcade",
@@ -771,11 +601,6 @@
    "visibility": "public"
   },
   {
-   "apk_file": "DP2048-v1.0.3-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_size_mb": 2.21,
-   "apk_target_sdk": 34,
-   "apk_version": "v1.0.3",
    "brand": "DPCorp",
    "cat_key": "jogos",
    "category": "Android · Jogos & Lógica",
@@ -791,11 +616,6 @@
    "visibility": "public"
   },
   {
-   "apk_file": "DPSudoku-v1.0.4-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_size_mb": 2.22,
-   "apk_target_sdk": 34,
-   "apk_version": "v1.0.4",
    "brand": "DPCorp",
    "cat_key": "jogos",
    "category": "Android · Jogos & Lógica",
@@ -811,11 +631,6 @@
    "visibility": "public"
   },
   {
-   "apk_file": "DPMemoria-v1.0.4-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_size_mb": 2.21,
-   "apk_target_sdk": 34,
-   "apk_version": "v1.0.4",
    "brand": "DPCorp",
    "cat_key": "jogos",
    "category": "Android · Jogos & Memória",
@@ -831,11 +646,6 @@
    "visibility": "public"
   },
   {
-   "apk_file": "DPDesliza-v1.0.3-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_size_mb": 2.21,
-   "apk_target_sdk": 34,
-   "apk_version": "v1.0.3",
    "brand": "DPCorp",
    "cat_key": "jogos",
    "category": "Android · Jogos & Lógica",
@@ -851,11 +661,6 @@
    "visibility": "public"
   },
   {
-   "apk_file": "Dpify-v1.0.6-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_size_mb": 2.22,
-   "apk_target_sdk": 34,
-   "apk_version": "v1.0.6",
    "brand": "DPCorp",
    "cat_key": "android",
    "category": "Produtividade · Arquivos",
@@ -871,12 +676,6 @@
    "visibility": "public"
   },
   {
-   "apk_file": "DPComercio-v1.0.3-SemAuth.apk",
-   "apk_min_sdk": 24,
-   "apk_note": "APK CaixaPronta v1.0.1 (reimplementação DPCorp informada pelo modelo do Shop Management Pro, MIT; PDV, estoque, fiado, orçamentos, financeiro e relatórios offline; sem leitor de câmera e sem NF-e).",
-   "apk_size_mb": 2.23,
-   "apk_target_sdk": 34,
-   "apk_version": "v1.0.3",
    "brand": "DPCorp",
    "cat_key": "operacoes",
    "category": "Comercial · Gestão & PDV",
@@ -890,12 +689,27 @@
    "summary": "Gestão comercial e PDV offline para lojas: vender no balcão, controlar estoque, fiado, orçamentos, contas e relatórios — em reais, sem conta e sem Firebase.",
    "version": "v1.0.3",
    "visibility": "public"
+  },
+  {
+   "brand": "DPCorp",
+   "cat_key": "operacoes",
+   "category": "Viagem · Planejamento & Roteiro",
+   "cover": "/assets/ponto-de-partida.webp",
+   "id": "49",
+   "logo": "/assets/logos/ponto-de-partida.webp",
+   "name": "Ponto de Partida",
+   "package": "br.com.dpcorp.pontodepartida",
+   "route": "/projetos/ponto-de-partida",
+   "slug": "ponto-de-partida",
+   "summary": "Planejador de viagens offline: roteiro dia a dia, voos, hotéis, aeroporto, câmbio, salas VIP, tradução, milhas e orçamento — sem conta, sem Firebase, identidade própria Mapa de Papel.",
+   "version": "v1.0.0",
+   "visibility": "public"
   }
  ],
  "canonical_origin": "https://danilobeer.github.io/",
- "generated_at": "2026-12-08T03:03:47Z",
- "public_assets": 46,
+ "generated_at": "2026-12-13T02:16:29Z",
+ "public_assets": 47,
  "schema_version": "6.5-public",
- "total_assets": 48,
+ "total_assets": 49,
  "vault_only_assets": 2
 }

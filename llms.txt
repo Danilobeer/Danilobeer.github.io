@@ -2,15 +2,15 @@
 > Holding independente de engenharia de software proprietário, segurança mobile Zero-Trust, inteligência artificial, operações comerciais, ciência aberta e produção audiovisual.
 
 ## Páginas Institucionais
-- [Portal Principal](https://danilobeer.github.io/): Visão geral do ecossistema (48 ativos em produção, sendo 46 vitrines públicas e 2 hubs internos Zero-Trust).
+- [Portal Principal](https://danilobeer.github.io/): Visão geral do ecossistema (49 ativos em produção, sendo 47 vitrines públicas e 2 hubs internos Zero-Trust).
 - [Soluções & Simuladores B2B](https://danilobeer.github.io/solucoes): Simuladores operacionais de varejo, indústria e precificação.
 - [Sobre o Grupo DP & Fundador](https://danilobeer.github.io/sobre): História, governança Zero-Trust, formação acadêmica e liderança de Danilo.
 - [Padrão de Engenharia](https://danilobeer.github.io/engenharia): Arquitetura técnica, criptografia, protocolo Auth-Gate e isolamento de dados.
-- [Status Operacional](https://danilobeer.github.io/status): Disponibilidade e matriz de versões dos 48 ativos.
+- [Status Operacional](https://danilobeer.github.io/status): Disponibilidade e matriz de versões dos 49 ativos.
 - [Novidades](https://danilobeer.github.io/novidades): Lançamentos mais recentes do ecossistema — apps, jogos e projetos novos, o mais recente no topo.
 - [Atualizações](https://danilobeer.github.io/atualizacoes): Histórico cronológico das atualizações dos projetos e APKs — o último item é sempre o mais recente.
 
-## Portfólio Público — 46 ativos públicos (48 ativos no total)
+## Portfólio Público — 47 ativos públicos (49 ativos no total)
 - **#01 DPCorp Command Center** (Governança · Core · `v2.5.0 (Suite v6.0)`): `https://danilobeer.github.io/projetos/dpcorp-command-center`
 - **#02 Higiene Digital & Silêncio Total** (Segurança · Privacidade Mobile · `Higiene Digital v1.0.4 · Silêncio Total v1.0.4`): `https://danilobeer.github.io/projetos/aegis-core`
 - **#03 Rede em Foco** (Segurança & Rede · `v2.1.5`): `https://danilobeer.github.io/projetos/dpnetcontrol`
@@ -58,3 +58,4 @@
 - **#46 Desliza** (Android · Jogos & Lógica · `v1.0.1`): `https://danilobeer.github.io/projetos/desliza`
 - **#47 Dpify** (Android · Produtividade · Arquivos · `v1.0.4`): `https://danilobeer.github.io/projetos/dpify`
 - **#48 CaixaPronta** (Comercial · Gestão & PDV · `v1.0.1`): `https://danilobeer.github.io/projetos/caixa-pronta`
+- [Ponto de Partida](https://danilobeer.github.io/projetos/ponto-de-partida): Planejador de viagens offline — roteiro, voos, hotéis, câmbio, tradução, milhas e orçamento.
