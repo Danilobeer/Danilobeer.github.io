@@ -629,8 +629,8 @@
       "package": "br.com.dpcorp.dp2048",
       "route": "/projetos/dobra",
       "slug": "dobra",
-      "summary": "Clássico 2048 offline: some as peças no tabuleiro 4×4, chegue ao 2048 e continue além — desfazer, recorde salvo e partida retomada, sem conta e sem Firebase.",
-      "version": "v1.0.3",
+      "summary": "Clássico 2048 offline com identidade “Forno de Peças” (v1.0.4): some as peças no tabuleiro 4×4, chegue ao 2048 e continue além — desfazer, recorde salvo, manual com mapa anotado e rodapé do grupo DPCorp, sem conta e sem Firebase.",
+      "version": "v1.0.4",
       "visibility": "public"
     },
     {
