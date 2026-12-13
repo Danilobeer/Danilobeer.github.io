@@ -912,12 +912,12 @@
       "visibility": "public"
     },
     {
-      "apk_file": "DPComercio-v1.0.4-SemAuth.apk",
+      "apk_file": "DPComercio-v1.0.6-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_note": "APK CaixaPronta v1.0.1 (reimplementação DPCorp informada pelo modelo do Shop Management Pro, MIT; PDV, estoque, fiado, orçamentos, financeiro e relatórios offline; sem leitor de câmera e sem NF-e).",
-      "apk_size_mb": 2.26,
+      "apk_size_mb": 2.48,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.4",
+      "apk_version": "v1.0.6",
       "brand": "DPCorp",
       "cat_key": "operacoes",
       "category": "Comercial · Gestão & PDV",
@@ -928,8 +928,8 @@
       "package": "br.com.dpcorp.dpcomercio",
       "route": "/projetos/caixa-pronta",
       "slug": "caixa-pronta",
-      "summary": "Gestão comercial e PDV offline para lojas: vender no balcão, controlar estoque, fiado, orçamentos, contas e relatórios — em reais, sem conta e sem Firebase.",
-      "version": "v1.0.4",
+      "summary": "PDV e gestão comercial offline com identidade “Balcão Vivo” (v1.0.6): vender no balcão, estoque, fiado, orçamentos, contas e relatórios em reais — sem conta e sem Firebase.",
+      "version": "v1.0.6",
       "visibility": "public"
     },
     {

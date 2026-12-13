@@ -747,8 +747,8 @@
       "package": "br.com.dpcorp.dpcomercio",
       "route": "/projetos/caixa-pronta",
       "slug": "caixa-pronta",
-      "summary": "Gestão comercial e PDV offline para lojas: vender no balcão, controlar estoque, fiado, orçamentos, contas e relatórios — em reais, sem conta e sem Firebase.",
-      "version": "v1.0.3",
+      "summary": "PDV e gestão comercial offline com identidade “Balcão Vivo” (v1.0.6): vender no balcão, estoque, fiado, orçamentos, contas e relatórios em reais — sem conta e sem Firebase.",
+      "version": "v1.0.6",
       "visibility": "public"
     },
     {

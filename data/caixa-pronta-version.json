@@ -1,11 +1,11 @@
 {
   "app": "CaixaPronta",
   "package": "br.com.dpcorp.dpcomercio",
-  "version": "1.0.5",
-  "versionName": "1.0.5",
-  "versionCode": 6,
+  "version": "1.0.6",
+  "versionName": "1.0.6",
+  "versionCode": 7,
   "date": "2026-12-13",
-  "apk": "DPComercio-v1.0.5-SemAuth.apk",
-  "downloadUrl": "https://drive.google.com/file/d/1lxadK0Z29gsNehV6w_t0-2yey42sKS7t/view?usp=drivesdk",
-  "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
+  "apk": "DPComercio-v1.0.6-SemAuth.apk",
+  "downloadUrl": "https://drive.google.com/file/d/1W7mkGeDFbBMM-nclBDLbsbAonlvbECan/view?usp=drivesdk",
+  "changelog": "Identidade visual nova “Balcão Vivo” (fila de revisão aprovada pelo dono): logo de caixa registradora com recibo desenhado (ícone launcher adaptive coerente), verde-dinheiro e âmbar sobre verde-petróleo, tela inicial que explica o PDV em 3 passos e números grandes no caixa. Tema claro/escuro/automático, idioma pt/en/es, manual visual anotado com prints reais e legenda botão a botão, rodapé do grupo DPCorp nas Configurações lendo a fonte única data/grupo.json e aviso de atualização ao abrir pelo arquivo próprio data/caixa-pronta-version.json (baixa e abre o instalador; confirmação final é do Android). “Ver um exemplo pronto” agora pede confirmação antes de mexer em dados reais. Funções e dados preservados; instala por cima sem desinstalar."
 }
