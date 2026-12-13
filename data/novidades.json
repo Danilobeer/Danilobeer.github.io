@@ -2,6 +2,16 @@
   "_comment": "Fonte de dados da aba Novidades (/novidades). Ordem: do lançamento MAIS RECENTE para o mais antigo. Para anunciar um lançamento novo, adicione um objeto no TOPO desta lista (e, se quiser, um <item> no feed.xml). Campos: title, type (app|jogo|projeto|portal), version, date (AAAA-MM-DD), cover (capa em /assets — exibida quando o arquivo já estiver no GitHub; sem o arquivo, o cartão mostra o monograma), route, summary, badge.",
   "items": [
     {
+      "title": "Dobra! VR — piloto Meta Quest",
+      "version": "WebXR",
+      "date": "2026-12-13",
+      "type": "jogo",
+      "route": "/quest/dobra",
+      "cover": "/assets/logos/dobra.webp",
+      "summary": "Piloto WebXR do Dobra! para Meta Quest: tabuleiro 2048 flutuante, apontar e clicar com controle ou mãos; funciona também no navegador comum, sem login e sem telemetria. Vitrine para testar a plataforma — ainda não é o jogo da loja Meta Horizon.",
+      "badge": "NOVO"
+    },
+    {
       "title": "CapaPronta",
       "version": "v1.0.7",
       "date": "2026-12-13",

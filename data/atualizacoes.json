@@ -968,6 +968,14 @@
       "route": "/projetos/capa-pronta",
       "kind": "atualizacao",
       "changes": "Identidade visual nova “Estúdio de Capas” (fila de revisão aprovada pelo dono): logo desenhado de pilha de capas em violeta/magenta e dourado (ícone launcher adaptive coerente), tela inicial que explica o criador em 3 passos com estilos em destaque, tema claro/escuro/automático, idioma pt/en/es, manual visual anotado com prints reais e legenda botão a botão, rodapé do grupo DPCorp nas Configurações lendo a fonte única data/grupo.json e aviso de atualização ao abrir pelo arquivo próprio data/capa-pronta-version.json. Funções e dados preservados; instala por cima."
+    },
+    {
+      "title": "Dobra! VR — piloto Meta Quest",
+      "version": "WebXR",
+      "date": "2026-12-13",
+      "route": "/quest/dobra",
+      "kind": "novo",
+      "changes": "Piloto WebXR por link aprovado pelo dono: página /quest/dobra com o Dobra! em tabuleiro flutuante para o navegador do Meta Quest (botão Entrar em VR, apontar e clicar com controle/mãos, cena sem biblioteca externa) e fallback 2D jogável em qualquer navegador (teclado, deslize e botões), pt/en/es, identidade Forno de Peças, sem login/Firebase/telemetria. Vitrine para testar a plataforma; loja Meta Horizon fica para fase seguinte, após validação no óculos. APK do Dobra! inalterado."
     }
   ]
 }
