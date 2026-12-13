@@ -420,7 +420,7 @@
       document.getElementById('btnSupabaseLogout').addEventListener('click', function () {
         sb.signOut().then(function () { location.reload(); });
       });
-      sb.user().then(function (u) {
+      if (sessionStorage.getItem('dpcorp_supabase_session_v1')) sb.user().then(function (u) {
         if (u && u.email) { setStatus('● SUPABASE ONLINE — logado como ' + u.email + '.', '#00E676'); painel(); }
       }).catch(function () {});
     })();
