@@ -1,0 +1,10 @@
+{
+  "app": "Rafael",
+  "package": "br.com.dpcorp.jarvis",
+  "version": "1.0.7",
+  "versionName": "1.0.7",
+  "versionCode": 8,
+  "date": "2026-12-13",
+  "apk": "DPRafael-v1.0.7-SemAuth.apk",
+  "changelog": "Conversa contínua por voz: botão Conversar, ciclo ouvir-pensar-falar-ouvir com indicador de estado e transcrição parcial, botão Parar sempre visível, voz de resposta ligada ao conversar, erros de permissão/pacote de idioma explicados no chat com retries limitados, comandos repita/quem é você e verificação de atualização pelo arquivo próprio."
+}
