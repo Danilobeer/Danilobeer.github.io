@@ -1056,6 +1056,14 @@
       "route": "/",
       "kind": "atualizacao",
       "changes": "Melhoria da home do portal: hero com respiro no mobile e localização São Paulo/SP, Brasil; nova seção Um grupo, cinco frentes com card visual, imagem, logo e cor própria de cada frente; grade de projetos com cor de identidade por app, fallback de imagem (nenhuma capa quebrada), filtros com aria-pressed e contador de visíveis corrigido; contadores 50 ativos, 48 públicos, 2 hubs internos conferidos no registry."
+    },
+    {
+      "title": "Cards do portal com logo e capa próprios",
+      "version": "portal",
+      "date": "2026-12-13",
+      "route": "/",
+      "kind": "atualizacao",
+      "changes": "Logos desenhados novos para Higiene Digital (escudo com brilho), Silêncio Total (lua), DP Creator Hub, Margem Livre, Core Studios, Pode Gastar (semáforo), CapaPronta, Sabe Mais (livro), Lembra! (pares), Dpify e CaixaPronta; capas novas com identidade (cor, símbolo grande, nome e frase) para 41 projetos, incluindo NoAr, Rascunho, Aconchego, FalaPro, Decupagem, Protocolo, TouchLab, EscalaFlow 5x2, Mesa de Jogos, Linha Certa, Dobra!, Grade Nove, Desliza e Ponto de Partida; arte embutida em base64 para aparecer ao vivo sem depender de upload de binário; emblema do card maior; páginas de projeto atualizadas."
     }
   ]
 }
