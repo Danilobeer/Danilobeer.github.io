@@ -960,6 +960,14 @@
       "route": "/projetos/mesa-de-jogos",
       "kind": "atualizacao",
       "changes": "Identidade visual nova “Mesa de Feltro” (fila de revisão aprovada pelo dono): logo desenhado de dados/cartas sobre feltro verde (ícone launcher adaptive coerente), tela inicial convidativa que apresenta os 7 jogos, tema claro/escuro/automático, idioma pt/en/es, manual visual anotado com prints reais e legenda botão a botão, rodapé do grupo DPCorp nas Configurações lendo a fonte única data/grupo.json e aviso de atualização ao abrir pelo arquivo próprio data/mesa-de-jogos-version.json. Download público do jogo atualizado na hospedagem separada. Recordes e dados preservados; instala por cima."
+    },
+    {
+      "title": "CapaPronta",
+      "version": "v1.0.7",
+      "date": "2026-12-13",
+      "route": "/projetos/capa-pronta",
+      "kind": "atualizacao",
+      "changes": "Identidade visual nova “Estúdio de Capas” (fila de revisão aprovada pelo dono): logo desenhado de pilha de capas em violeta/magenta e dourado (ícone launcher adaptive coerente), tela inicial que explica o criador em 3 passos com estilos em destaque, tema claro/escuro/automático, idioma pt/en/es, manual visual anotado com prints reais e legenda botão a botão, rodapé do grupo DPCorp nas Configurações lendo a fonte única data/grupo.json e aviso de atualização ao abrir pelo arquivo próprio data/capa-pronta-version.json. Funções e dados preservados; instala por cima."
     }
   ]
 }

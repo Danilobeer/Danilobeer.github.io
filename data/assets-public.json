@@ -524,8 +524,8 @@
       "package": "br.com.dpcorp.dpcapas",
       "route": "/projetos/capa-pronta",
       "slug": "capa-pronta",
-      "summary": "Criador de capas e thumbnails offline: 12 estilos prontos, molduras de dispositivo, formatos por destino e exportação em lote.",
-      "version": "v1.0.4",
+      "summary": "Criador de capas e thumbnails offline com identidade “Estúdio de Capas” (v1.0.7): 12 estilos prontos, molduras de dispositivo, formatos por destino e exportação em lote.",
+      "version": "v1.0.7",
       "visibility": "public"
     },
     {

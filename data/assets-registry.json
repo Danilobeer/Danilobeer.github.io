@@ -662,11 +662,11 @@
       "visibility": "public"
     },
     {
-      "apk_file": "DPCapas-v1.0.5-SemAuth.apk",
+      "apk_file": "DPCapas-v1.0.7-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.24,
+      "apk_size_mb": 2.4,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.5",
+      "apk_version": "v1.0.7",
       "brand": "DPCorp",
       "cat_key": "android",
       "category": "Android · Design & Capas",
@@ -677,8 +677,8 @@
       "package": "br.com.dpcorp.dpcapas",
       "route": "/projetos/capa-pronta",
       "slug": "capa-pronta",
-      "summary": "Criador de capas e thumbnails offline: 12 estilos prontos, molduras de dispositivo, formatos por destino e exportação em lote.",
-      "version": "v1.0.5",
+      "summary": "Criador de capas e thumbnails offline com identidade “Estúdio de Capas” (v1.0.7): 12 estilos prontos, molduras de dispositivo, formatos por destino e exportação em lote.",
+      "version": "v1.0.7",
       "visibility": "public"
     },
     {
