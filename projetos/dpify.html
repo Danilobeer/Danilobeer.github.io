@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dpify (v1.0.4) — Ecossistema DP Corp</title>
-  <meta name="description" content="Central de arquivos e partilha com identidade verde: lista arquivos do aparelho, partilha texto (simples, WhatsApp ou e-mail) e guarda notas por arquivo — com busca aproximada (Fuse.js) que tolera …" />
+  <title>Dpify (v1.0.7) — Ecossistema DP Corp</title>
+  <meta name="description" content="Central de arquivos que abre arquivos de verdade pelo seletor do Android: navega nas pastas autorizadas, compartilha o arquivo em si, favoritos, recentes e busca aproximada — tudo local, sem conta." />
   <meta name="theme-color" content="#03060d" />
   <link rel="canonical" href="https://danilobeer.github.io/projetos/dpify" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -12,7 +12,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="DPCorp · Grupo DP" />
   <meta property="og:title" content="Dpify — DPCorp" />
-  <meta property="og:description" content="Central de arquivos e partilha com identidade verde: lista arquivos do aparelho, partilha texto (simples, WhatsApp ou e-mail) e guarda notas por arquivo — com busca aproximada (Fuse.js) que tolera …" />
+  <meta property="og:description" content="Central de arquivos que abre arquivos de verdade pelo seletor do Android: navega nas pastas autorizadas, compartilha o arquivo em si, favoritos, recentes e busca aproximada — tudo local, sem conta." />
   <meta property="og:url" content="https://danilobeer.github.io/projetos/dpify" />
   <meta property="og:image" content="https://danilobeer.github.io/assets/dpify.webp" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -360,11 +360,10 @@
         </div>
         <div class="proj-pills">
           <span class="pill" style="color:#34d399;border-color:rgba(16,185,129,0.38);">● Em Produção</span>
-          <span class="pill" style="color:#00f2fe;border-color:color-mix(in srgb, #00f2fe 45%, transparent);">v1.0.4</span>
-          <span class="pill" style="color:#00f2fe;border-color:color-mix(in srgb, #00f2fe 45%, transparent);">v2.4.4</span>
+          <span class="pill" style="color:#00f2fe;border-color:color-mix(in srgb, #00f2fe 45%, transparent);">v1.0.7</span>
           <span class="pill" style="color:#38bdf8;border-color:color-mix(in srgb, #38bdf8 45%, transparent);">Ecossistema DPCorp</span>
         </div>
-        <p class="proj-lead">Central de arquivos e partilha com identidade verde: lista arquivos do aparelho, partilha texto (simples, WhatsApp ou e-mail) e guarda notas por arquivo — com busca aproximada (Fuse.js) que tolera erros de digitação e acentos. A partilha envia texto, não o arquivo em si.</p>
+        <p class="proj-lead">Central de arquivos com identidade verde que <strong>abre arquivos de verdade</strong>: escolha no seletor oficial do Android e o arquivo abre no app certo. Navegue nas pastas autorizadas, compartilhe o arquivo em si, favorite, veja recentes e busque com tolerância a erros de digitação e acentos — tudo local, sem conta e sem permissão ampla.</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px;">
           <a href="/#ecossistema" class="btn btn-outline" data-i18n="proj.back">← Todos os <span class="dp-public-count">47</span> Projetos</a>
           <a href="/engenharia" class="btn btn-outline" data-i18n="proj.eng">Padrão de Engenharia</a>
@@ -383,11 +382,11 @@
       <div class="two-col">
         <div class="card">
           <h3>O que é o Dpify</h3>
-          <p>O Dpify é uma central de arquivos e partilha: lista arquivos do aparelho, partilha texto e guarda notas por arquivo. A busca é aproximada (Fuse.js): tolera erros de digitação e acentos — “relatorio” encontra “relatório” e “cntrato” encontra “contrato”. Tudo local, sem conta e sem internet.</p>
+          <p>O Dpify é uma central de arquivos: abre arquivos reais pelo seletor do Android (Storage Access Framework), navega nas pastas que você autorizar e guarda notas por arquivo. A busca é aproximada (Fuse.js): tolera erros de digitação e acentos — “relatorio” encontra “relatório” e “cntrato” encontra “contrato”. Tudo local, sem conta e sem internet.</p>
         </div>
         <div class="card">
           <h3>Qual problema resolve</h3>
-          <p>Achar um arquivo pelo nome, partilhar um texto rápido e anotar algo sobre um arquivo não deveria exigir conta nem nuvem. O Dpify faz isso no aparelho — com honestidade: a partilha envia texto (nome, caminho ou conteúdo digitado por você), não o arquivo em si.</p>
+          <p>Achar um arquivo pelo nome, abri-lo no app certo, compartilhá-lo e anotar algo sobre ele não deveria exigir conta nem nuvem. O Dpify faz isso no aparelho, acessando só o que você escolher no seletor do Android — sem a permissão ampla de armazenamento que o Android novo nem concede mais.</p>
         </div>
       </div>
     </section>
@@ -397,8 +396,8 @@
       <span class="tag" data-i18n="proj.sec.how.tag">// Fluxo Operacional</span>
       <h2 data-i18n="proj.sec.how.h2">Como funciona na prática</h2>
       <div class="steps-grid">
-<div class="step-card"><div class="step-num mono" style="color:#00f2fe;">01</div><h3>Ver arquivos e buscar</h3><p>Na aba Arquivos, escolha a pasta e use a busca aproximada para localizar um arquivo pelo nome — tolera erros de digitação e acentos. Toque num arquivo para ver detalhes, copiar o nome, partilhar o nome ou criar uma anotação.</p></div>
-<div class="step-card"><div class="step-num mono" style="color:#00f2fe;">02</div><h3>Partilhar texto</h3><p>Na aba Partilhar, escolha o modelo (Simples, WhatsApp ou E-mail), digite ou cole o texto e use a partilha nativa do Android ou copie para a área de transferência.</p></div>
+<div class="step-card"><div class="step-num mono" style="color:#00f2fe;">01</div><h3>Abrir arquivos e pastas</h3><p>Na aba Arquivos, toque em 📂 Abrir arquivo e escolha no seletor do Android — foto, PDF, áudio e vídeo abrem no app certo. Com 🗂️ Escolher pasta você navega dentro da pasta autorizada, com busca aproximada, favoritos e recentes.</p></div>
+<div class="step-card"><div class="step-num mono" style="color:#00f2fe;">02</div><h3>Compartilhar o arquivo</h3><p>Toque num arquivo e use Compartilhar arquivo: o arquivo em si vai para o app que você escolher. A aba Partilhar continua para texto rápido (Simples, WhatsApp ou E-mail).</p></div>
 <div class="step-card"><div class="step-num mono" style="color:#00f2fe;">03</div><h3>Notas por arquivo e exportação</h3><p>Na aba Notas, escreva notas rápidas associadas a um arquivo e busque nelas com a mesma busca aproximada. Exporte notas e partilhas em JSON ou CSV.</p></div>
       </div>
     </section>
@@ -409,8 +408,8 @@
       <span class="tag" data-i18n="proj.sec.gal.tag">// Vitrine Real</span>
       <h2 data-i18n="proj.sec.gal.h2">Galeria &amp; Vitrine Real</h2>
       <div class="gallery-grid">
-<figure class="gal-item"><img src="/assets/galeria/dpify/01.webp" alt="Dpify — tela inicial" loading="lazy" /></figure>
-        <figure class="gal-item"><img src="/assets/galeria/dpify/02.webp" alt="Dpify — aba de partilha" loading="lazy" /></figure>
+<figure class="gal-item"><img src="/assets/galeria/dpify/01.webp" alt="Dpify — arquivos da pasta autorizada" loading="lazy" /></figure>
+        <figure class="gal-item"><img src="/assets/galeria/dpify/02.webp" alt="Dpify — detalhe do arquivo com Abrir e Compartilhar" loading="lazy" /></figure>
       </div>
     </section>
 
@@ -418,14 +417,19 @@
     <section class="sec" id="manual">
       <span class="tag" data-i18n="proj.sec.man.tag">// Documentação</span>
       <h2 data-i18n="proj.sec.man.h2">Manual de Uso &amp; Guia Operacional</h2>
-            <p data-i18n-html="proj.man.dpify.intro" style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">arquivos e partilha: lista arquivos do aparelho, partilha texto e guarda notas por arquivo. O app funciona sem login; este guia está sempre disponível aqui.</p>
+            <p data-i18n-html="proj.man.dpify.intro" style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">Central de arquivos: abre arquivos de verdade pelo seletor do Android, navega nas pastas autorizadas, compartilha o arquivo em si e guarda notas por arquivo. O app funciona sem login; este guia está sempre disponível aqui.</p>
       <div class="manual-steps">
         <div class="manual-step" data-i18n-html="proj.man.dpify.01">
           <div class="manual-step-head">
             <span class="manual-badge">NOVIDADE</span>
-            <h3>Novidades desta versão (v1.0.4)</h3>
+            <h3>Novidades desta versão (v1.0.7)</h3>
           </div>
           <ul>
+            <li><b>Abrir arquivos de verdade:</b> botão <b>📂 Abrir arquivo</b> abre o seletor oficial do Android; o arquivo escolhido abre no app certo (foto na galeria, PDF no leitor, áudio/vídeo no tocador).</li>
+            <li><b>Navegar em pastas:</b> <b>🗂️ Escolher pasta</b> autoriza uma pasta e você navega dentro dela, com busca, ordenação e caminho (breadcrumb). A autorização fica salva e pode ser revogada.</li>
+            <li><b>Compartilhar o arquivo em si</b> (não só o nome), <b>favoritos</b>, <b>recentes</b>, <b>pré-visualização</b> de imagem e texto, <b>renomear</b> e <b>excluir</b> quando a pasta permite.</li>
+            <li><b>Sem permissão ampla:</b> o app só enxerga o que você escolher no seletor — regra do Android novo. As permissões de mídia antigas foram removidas.</li>
+            <li><b>Novidades anteriores (v1.0.4):</b> identidade verde-menta própria e tema claro como padrão.</li>
             <li><b>Nome mantido: Dpify</b> — o nome já era próprio, sem prefixo do grupo; agora ganha identidade visual própria e o vínculo com o grupo fica só no crédito discreto “por DPCorp” no rodapé.</li>
             <li><b>Novo mundo visual:</b> Central verde-menta: fresca, arredondada, tom leve e direto — “seus arquivos, num só lugar”.</li>
             <li><b>Mais moderno e interativo:</b> transições suaves, botões com estado de toque (pressionado), cartões com elevação ao passar o dedo/mouse, foco visível nos campos, entrada animada das telas e feedback visual em cada ação.</li>
@@ -452,7 +456,7 @@
             <li>Toque em <strong>⚙ Configurações</strong> no canto inferior esquerdo da tela principal para abrir os ajustes do app.</li>
             <li><strong>Modo escuro / modo claro:</strong> escolha o tema. O modo claro é um tema claro de verdade — fundo claro, texto escuro e o verde do Dpify como acento. A escolha fica salva e vale ao reabrir o app.</li>
             <li><strong>Idioma:</strong> escolha Português, English ou Español. Navegação, botões, títulos e rótulos principais passam para o idioma escolhido e a escolha fica salva no aparelho. O texto deste manual também acompanha o idioma escolhido. @@SENTINEL@@</li>
-            <li><strong>Verificar atualizações:</strong> o app consulta a página do projeto no portal e compara com a versão instalada. Se houver versão nova, ele avisa — mas não baixa nem instala sozinho: baixe a versão nova no portal ou no Drive e instale por cima desta. Sem internet ou sem versão legível na página, ele diz que não foi possível confirmar.</li>
+            <li><strong>Verificar atualizações:</strong> o app consulta o arquivo de versão próprio do Dpify no portal e compara com a versão instalada. Se houver versão nova, ele avisa — mas não baixa nem instala sozinho: baixe a versão nova no portal ou no Drive e instale por cima desta. Sem internet ou sem versão legível na página, ele diz que não foi possível confirmar.</li>
             <li><strong>Limpar dados locais:</strong> apaga todos os dados do app neste aparelho (notas, histórico de partilhas e a sessão do perfil local) depois de confirmar. Exporte antes, se precisar.</li>
             <li><strong>Redefinir preferências:</strong> volta tema e idioma para o padrão do app.</li>
             <li><strong>Sobre / versão:</strong> mostra a versão instalada, o pacote e a página do projeto no portal.</li>
@@ -464,8 +468,8 @@
             <h3>Fluxos principais</h3>
           </div>
           <ul>
-            <li><strong>Ver arquivos:</strong> na aba <strong>Arquivos</strong>, escolha a pasta e use a busca para localizar um arquivo pelo nome — a busca é aproximada (Fuse.js): tolera erros de digitação e acentos, então “relatorio” encontra “relatório” e “cntrato” encontra “contrato”. Toque num arquivo para ver detalhes, copiar o nome, partilhar o nome ou criar uma anotação sobre ele.</li>
-            <li><strong>Recentes em todas as pastas:</strong> no fim da aba <strong>Arquivos</strong>, a lista de recentes mostra os 10 arquivos modificados mais recentemente entre Downloads, Documentos e Imagens.</li>
+            <li><strong>Abrir arquivos:</strong> na aba <strong>Arquivos</strong>, toque em <strong>📂 Abrir arquivo</strong> para escolher um arquivo no seletor do Android e abri-lo no app certo, ou em <strong>🗂️ Escolher pasta</strong> para navegar numa pasta autorizada. A busca é aproximada (Fuse.js): tolera erros de digitação e acentos, então “relatorio” encontra “relatório”. Toque num arquivo para <strong>Abrir</strong>, <strong>Compartilhar arquivo</strong>, favoritar, pré-visualizar, renomear, excluir ou anotar.</li>
+            <li><strong>Favoritos e recentes:</strong> favorite arquivos para acesso rápido e reabra os recentes (abertos no Dpify) com um toque. As autorizações de pasta ficam salvas e podem ser revogadas na lista de pastas autorizadas.</li>
             <li><strong>Partilhar texto:</strong> na aba <strong>Partilhar</strong>, escolha o <strong>Modelo de partilha</strong> — <strong>Simples</strong> (só o texto), <strong>WhatsApp</strong> (texto com assinatura do Dpify) ou <strong>E-mail</strong> (texto com linha de assunto) — digite ou cole o texto e use o botão de partilha nativa do Android, ou copie para a área de transferência. O histórico de partilhas fica registrado.</li>
             <li><strong>Notas por arquivo:</strong> na aba <strong>Notas</strong>, escreva notas rápidas associadas a um arquivo. Use <strong>Buscar nas notas</strong> para localizar uma nota pelo nome do arquivo ou pelo conteúdo — a mesma busca aproximada vale aqui.</li>
             <li><strong>Exportar:</strong> salve notas e partilhas em JSON ou em CSV (para abrir no Excel ou no Planilhas) na aba <strong>Sobre</strong>.</li>
@@ -498,7 +502,7 @@
             <h3>Solução de problemas</h3>
           </div>
           <ul>
-            <li><strong>Arquivo não aparece na lista?</strong> Confira a pasta escolhida e a permissão de leitura de mídia do app nas configurações do Android.</li>
+            <li><strong>Arquivo não aparece na lista?</strong> O app só enxerga o que você autorizou: escolha a pasta em <strong>🗂️ Escolher pasta</strong> ou abra o arquivo em <strong>📂 Abrir arquivo</strong>. A lista antiga de Downloads/Documentos/Imagens pode vir vazia no Android novo.</li>
             <li><strong>Partilha não abriu?</strong> A partilha usa o menu nativo do Android; se nenhum app aparecer, instale um app de destino (mensageiro, e-mail) e tente de novo.</li>
             <li><strong>Os dados sumiram?</strong> Tudo fica no armazenamento interno do app. Limpar os dados do app nas configurações do Android apaga tudo — exporte antes (abaixo).</li>
             <li><strong>Um botão não responde?</strong> Feche o app e abra novamente. O app não precisa de internet para funcionar.</li>
@@ -518,7 +522,7 @@
             <span class="manual-badge">PASSO 09</span>
             <h3>Limitação honesta</h3>
           </div>
-          <p>A partilha envia <strong>texto</strong> (nome, caminho ou conteúdo digitado por você) — o app <strong>não envia o arquivo em si</strong>.</p>
+          <p>O acesso é pelo seletor do Android: sem a sua escolha, o app não enxerga o armazenamento inteiro. Renomear/excluir dependem do provedor da pasta. A pré-visualização interna cobre imagem (até 2 MB) e texto; os demais tipos abrem no app certo do aparelho.</p>
         </div>
       </div>
       <div class="dist-box" role="note" aria-label="Status de distribuição">
@@ -535,10 +539,10 @@
       <span class="tag" data-i18n="proj.sec.mod.tag">// Funcionalidades &amp; Escopo</span>
       <h2 data-i18n="proj.sec.mod.h2">Módulos, diferenciais e limites éticos</h2>
       <div class="feats-grid">
-        <div class="feat-card"><h3><span class="fdot" style="background:#38bdf8;"></span>Navegação Multi-Armazenamento</h3><p>Acesso fluido à memória interna, diretórios de projeto e unidades externas.</p></div>
-<div class="feat-card"><h3><span class="fdot" style="background:#38bdf8;"></span>Cofre Local de Documentos</h3><p>Proteção adicional para arquivos privados diretamente no dispositivo.</p></div>
-<div class="feat-card"><h3><span class="fdot" style="background:#38bdf8;"></span>Inspeção de Metadados &amp; APKs</h3><p>Visualização clara de tamanho, tipo MIME e detalhes técnicos de pacotes.</p></div>
-<div class="feat-card"><h3><span class="fdot" style="background:#38bdf8;"></span>Ergonomia Dark Mode</h3><p>Interface minimalista projetada para uso confortável com uma mão.</p></div>
+        <div class="feat-card"><h3><span class="fdot" style="background:#38bdf8;"></span>Abertura Real de Arquivos</h3><p>Seletor oficial do Android (SAF): foto, PDF, áudio e vídeo abrem no app certo, sem permissão ampla.</p></div>
+<div class="feat-card"><h3><span class="fdot" style="background:#38bdf8;"></span>Pastas Autorizadas</h3><p>Navegação nas pastas que você autorizar, com autorização salva e revogável a qualquer momento.</p></div>
+<div class="feat-card"><h3><span class="fdot" style="background:#38bdf8;"></span>Detalhes e Pré-visualização</h3><p>Nome, tipo, tamanho e data de cada arquivo, com pré-visualização de imagem e texto dentro do app.</p></div>
+<div class="feat-card"><h3><span class="fdot" style="background:#38bdf8;"></span>Favoritos e Recentes</h3><p>Arquivos favoritos e últimos abertos a um toque, guardados só neste aparelho.</p></div>
       </div>
       <div class="scope-grid">
         <div class="scope-box">
@@ -568,8 +572,7 @@
           <h3>Especificações</h3>
           <div class="spec-list">
             <div class="spec-row"><span>Status</span><strong style="color:#34d399;">● Em Produção</strong></div>
-            <div class="spec-row"><span>Versão</span><strong>v1.0.4</strong></div>
-            <div class="spec-row"><span>Versão</span><strong>v2.4.4</strong></div>
+            <div class="spec-row"><span>Versão</span><strong>v1.0.7</strong></div>
             <div class="spec-row"><span>Plataforma</span><strong>Android (Kotlin / Storage Access Framework)</strong></div>
             <div class="spec-row"><span>Regime / Licença</span><strong>Proprietário Fechado</strong></div>
             <div class="spec-row"><span>Grupo Controlador</span><strong>DPCorp · Grupo DP</strong></div>
@@ -578,7 +581,7 @@
         <div class="card">
           <h3>Arquitetura &amp; Tecnologias</h3>
           <p>Principais tecnologias que sustentam este ativo em produção:</p>
-          <div class="stack-pills"><span class="stack-pill">Kotlin</span><span class="stack-pill">Jetpack Compose</span><span class="stack-pill">Storage Access Framework</span><span class="stack-pill">Criptografia Local</span></div>
+          <div class="stack-pills"><span class="stack-pill">Kotlin</span><span class="stack-pill">Storage Access Framework</span><span class="stack-pill">Fuse.js (Apache-2.0)</span><span class="stack-pill">Offline-first</span></div>
         </div>
       </div>
       <div class="privacy-box">

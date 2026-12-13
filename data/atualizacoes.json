@@ -456,6 +456,14 @@
       "kind": "atualizacao",
       "route": "/projetos/preco-certo-pro",
       "changes": "Correção de foco do leitor de código de barras/QR após teste no aparelho (imagem borrada, não focava): a causa era chamar autoFocus() com foco contínuo ligado, o que trava o foco até um cancelAutoFocus() que nunca vinha. Agora o foco contínuo nunca é travado, o toque foca com área de foco/medição no ponto tocado e restaura o contínuo, um vigia reinicia o ciclo de foco a cada poucos segundos sem leitura, a decodificação saiu da thread principal (não trava mais a prévia), a resolução de prévia acompanha o aspecto da tela e entrou zoom digital 1x/1,5x/2x/3x para código pequeno sem encostar no produto. A barrinha de varredura animada voltou: linha verde subindo e descendo na moldura enquanto procura, moldura verde e vibração ao concluir a leitura. Mesmo certificado da v1.4.0: instala por cima, sem desinstalar."
+    },
+    {
+      "title": "Dpify",
+      "version": "v1.0.7",
+      "date": "2026-12-12",
+      "route": "/projetos/dpify",
+      "kind": "atualizacao",
+      "changes": "Correção da falha principal: o Dpify agora abre arquivos de verdade pelo seletor oficial do Android (Storage Access Framework). Botão Abrir arquivo escolhe e abre no app certo (foto, PDF, áudio, vídeo); Escolher pasta autoriza e navega dentro da pasta com busca, ordenação e breadcrumb, autorização salva e revogável. Compartilhar envia o arquivo em si, com favoritos, recentes, pré-visualização de imagem/texto, renomear e excluir onde o provedor permite. Permissões antigas de mídia removidas — sem permissão ampla de armazenamento. Verificação de atualização pelo arquivo de versão próprio. Instala por cima da v1.0.6 sem desinstalar."
     }
   ]
 }
