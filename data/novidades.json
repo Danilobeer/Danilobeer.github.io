@@ -2,6 +2,16 @@
   "_comment": "Fonte de dados da aba Novidades (/novidades). Ordem: do lançamento MAIS RECENTE para o mais antigo. Para anunciar um lançamento novo, adicione um objeto no TOPO desta lista (e, se quiser, um <item> no feed.xml). Campos: title, type (app|jogo|projeto|portal), version, date (AAAA-MM-DD), cover (capa em /assets — exibida quando o arquivo já estiver no GitHub; sem o arquivo, o cartão mostra o monograma), route, summary, badge.",
   "items": [
     {
+      "title": "Versão exibida corrigida nos 8 jogos",
+      "version": "8 jogos",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/projetos/dobra",
+      "cover": "/assets/logos/dobra.webp",
+      "summary": "Dobra!, Desarma!, Sucuri, Desliza, Lembra!, Rebate!, Grade Nove e Sabe Mais ganharam uma correção: a versão exibida nas configurações agora acompanha a versão instalada, e o aviso de atualização só aparece quando há versão nova de verdade. Download direto na página de cada jogo, grátis e sem conta.",
+      "badge": "NOVIDADE"
+    },
+    {
       "title": "Correção da versão exibida em 10 aplicativos",
       "version": "10 apps",
       "date": "2026-12-13",

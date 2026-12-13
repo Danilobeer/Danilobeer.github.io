@@ -665,11 +665,11 @@
       "apk_download_url": "https://drive.usercontent.google.com/download?id=18JGNt0A2GB8RchnCMrt1f5itNn4jZg0n&export=download&confirm=t"
     },
     {
-      "apk_file": "DPQuiz-v1.0.7-SemAuth.apk",
+      "apk_file": "DPQuiz-v1.0.8-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_size_mb": 2.27,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.7",
+      "apk_version": "v1.0.8",
       "brand": "DPCorp",
       "cat_key": "jogos",
       "category": "Android · Jogos & Educação",
@@ -681,16 +681,16 @@
       "route": "/projetos/sabe-mais",
       "slug": "sabe-mais",
       "summary": "Quiz de conhecimentos gerais em português: 8 categorias, 3 dificuldades, timer, explicações, conquistas e recordes por categoria — 100% offline, sem conta e sem Firebase.",
-      "version": "v1.0.7",
+      "version": "v1.0.8",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1525Sgirt5e1RmSiPFvJr5qnJ7iNKPfHQ&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=11ZABtPmnXz5FFck4_Eo306Fb4jRZtW_6&export=download&confirm=t"
     },
     {
-      "apk_file": "DPCobra-v1.0.6-SemAuth.apk",
+      "apk_file": "DPCobra-v1.0.7-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_size_mb": 2.26,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.6",
+      "apk_version": "v1.0.7",
       "brand": "DPCorp",
       "cat_key": "jogos",
       "category": "Android · Jogos Arcade",
@@ -702,16 +702,16 @@
       "route": "/projetos/sucuri",
       "slug": "sucuri",
       "summary": "Jogo da cobrinha offline: coma, cresça e desvie — grade 20×20, 3 velocidades, sons sintetizados e recorde local, sem conta e sem Firebase.",
-      "version": "v1.0.6",
+      "version": "v1.0.7",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1LkzBnSYOoiBEMd_8-a1dDtk5NAbqe4aH&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=15gjg1wD47YAOeysc4Be5NXTeIrUBCQr_&export=download&confirm=t"
     },
     {
-      "apk_file": "DPQuebraBlocos-v1.0.7-SemAuth.apk",
+      "apk_file": "DPQuebraBlocos-v1.0.8-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_size_mb": 2.27,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.7",
+      "apk_version": "v1.0.8",
       "brand": "DPCorp",
       "cat_key": "jogos",
       "category": "Android · Jogos Arcade",
@@ -723,16 +723,16 @@
       "route": "/projetos/rebate",
       "slug": "rebate",
       "summary": "Quebra-blocos neon: 5 fases, 8 poderes, 3 raquetes com habilidades próprias e multibola, sem conta e sem Firebase.",
-      "version": "v1.0.7",
+      "version": "v1.0.8",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1sbKWo5YRDzQwy9eMF2Bp6aH9U46dTd4r&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1TQ9P4BnigcDwFGUJjVGhn7-QCpD9h1XX&export=download&confirm=t"
     },
     {
-      "apk_file": "DPCampoMinado-v1.0.6-SemAuth.apk",
+      "apk_file": "DPCampoMinado-v1.0.7-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_size_mb": 2.28,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.6",
+      "apk_version": "v1.0.7",
       "brand": "DPCorp",
       "cat_key": "jogos",
       "category": "Android · Jogos Arcade",
@@ -744,9 +744,9 @@
       "route": "/projetos/desarma",
       "slug": "desarma",
       "summary": "O clássico campo minado: 3 níveis, primeiro toque sempre seguro, modo bandeira e melhores tempos por nível, sem conta e sem Firebase.",
-      "version": "v1.0.6",
+      "version": "v1.0.7",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1GIW3aQpt8zqdEFfstJUseyT-sRP70e3v&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1xHJxLP4ZjB9pj9RlH5KCIynf8lfxAXI0&export=download&confirm=t"
     },
     {
       "apk_file": "DPBlocos-v1.0.5-SemAuth.apk",
@@ -770,11 +770,11 @@
       "apk_download_url": "https://drive.usercontent.google.com/download?id=1DjnQ58RJ13-tOHkfet6Wck2f_zwv50tA&export=download&confirm=t"
     },
     {
-      "apk_file": "DP2048-v1.0.7-SemAuth.apk",
+      "apk_file": "DP2048-v1.0.8-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_size_mb": 2.27,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.7",
+      "apk_version": "v1.0.8",
       "brand": "DPCorp",
       "cat_key": "jogos",
       "category": "Android · Jogos & Lógica",
@@ -786,16 +786,16 @@
       "route": "/projetos/dobra",
       "slug": "dobra",
       "summary": "Clássico 2048 offline com identidade “Forno de Peças” (v1.0.4): some as peças no tabuleiro 4×4, chegue ao 2048 e continue além — desfazer, recorde salvo, manual com mapa anotado e rodapé do grupo DPCorp, sem conta e sem Firebase.",
-      "version": "v1.0.7",
+      "version": "v1.0.8",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1Fp6RoIceiGVNJd7R7GBUV72KYmlguvvb&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1_6PgynaIg_fO5f5lUF6yhoTnC0A95fqZ&export=download&confirm=t"
     },
     {
-      "apk_file": "DPSudoku-v1.0.7-SemAuth.apk",
+      "apk_file": "DPSudoku-v1.0.8-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_size_mb": 2.27,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.7",
+      "apk_version": "v1.0.8",
       "brand": "DPCorp",
       "cat_key": "jogos",
       "category": "Android · Jogos & Lógica",
@@ -807,16 +807,16 @@
       "route": "/projetos/grade-nove",
       "slug": "grade-nove",
       "summary": "Sudoku 9×9 com gerador próprio e solução única garantida: 3 dificuldades, modo notas, dicas e recordes por dificuldade — 100% offline, sem conta e sem Firebase.",
-      "version": "v1.0.7",
+      "version": "v1.0.8",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1soeCEFJq-9U8D1yXkKB1iz4cVv0G0c0G&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=14PCizqVdlG7YrRqw6yRYNO8v64u_e9xl&export=download&confirm=t"
     },
     {
-      "apk_file": "DPMemoria-v1.0.7-SemAuth.apk",
+      "apk_file": "DPMemoria-v1.0.8-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_size_mb": 2.26,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.7",
+      "apk_version": "v1.0.8",
       "brand": "DPCorp",
       "cat_key": "jogos",
       "category": "Android · Jogos & Memória",
@@ -828,16 +828,16 @@
       "route": "/projetos/lembra",
       "slug": "lembra",
       "summary": "Jogo da memória offline: vire as cartas e encontre todos os pares — 3 tamanhos de tabuleiro (4×4, 6×5 e 8×5), timer e recordes por nível, sem conta e sem Firebase.",
-      "version": "v1.0.7",
+      "version": "v1.0.8",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1uIeS-D4JAgFaTrsguYBXX28MIRTqstFy&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1Ji11S17Ii9KEu8bBpND9ktsj3pQLEaKT&export=download&confirm=t"
     },
     {
-      "apk_file": "DPDesliza-v1.0.6-SemAuth.apk",
+      "apk_file": "DPDesliza-v1.0.7-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_size_mb": 2.26,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.6",
+      "apk_version": "v1.0.7",
       "brand": "DPCorp",
       "cat_key": "jogos",
       "category": "Android · Jogos & Lógica",
@@ -849,9 +849,9 @@
       "route": "/projetos/desliza",
       "slug": "desliza",
       "summary": "Quebra-cabeça deslizante offline: o clássico jogo do 15 em 3×3, 4×4 e 5×5, sempre solucionável — desfazer, timer e recordes por tamanho, sem conta e sem Firebase.",
-      "version": "v1.0.6",
+      "version": "v1.0.7",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1BUud73hd-xt7KgOj2A2r9Ws97BYFqbOe&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1j1xy5emWvJsm3Wtugv4VR-OEVYTXUUZ9&export=download&confirm=t"
     },
     {
       "apk_file": "Dpify-v1.0.10-SemAuth.apk",

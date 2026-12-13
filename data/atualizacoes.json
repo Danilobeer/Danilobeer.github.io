@@ -1128,6 +1128,14 @@
       "route": "/projetos/aegis-core",
       "kind": "atualizacao",
       "changes": "Correção do APP_VERSION interno (13/12/2026): Higiene Digital v1.0.11; Silêncio Total v1.0.11; CineCasa v1.4.3; Decupagem v1.0.11; CortaCena v1.0.8; Pode Gastar v1.0.7; MultiTela v2.3.10; Rede em Foco v2.1.12; Protocolo v1.0.8; Ponto de Partida v1.0.4. A versão exibida/comparada nas configurações acompanhava a versão anterior e indicava atualização disponível para sempre; agora mostra a versão instalada correta. Mantém o endurecimento de segurança da versão anterior. Mesma assinatura: instala por cima, com dados e configurações preservados. Sem download público nestes apps (homologação interna)."
+    },
+    {
+      "title": "Versão exibida corrigida nos 8 jogos",
+      "version": "8 jogos",
+      "date": "2026-12-13",
+      "route": "/projetos/dobra",
+      "kind": "atualizacao",
+      "changes": "Correção de 13/12/2026: os 8 jogos públicos (Dobra! v1.0.8, Desarma! v1.0.7, Sucuri v1.0.7, Desliza v1.0.7, Lembra! v1.0.8, Rebate! v1.0.8, Grade Nove v1.0.8, Sabe Mais v1.0.8) foram recompilados porque a versão exibida nas configurações estava atrás da instalada e o aviso de atualização aparecia sem parar. Agora a versão exibida acompanha a instalada e o aviso só surge com versão nova de verdade. Mantém a segurança reforçada do lote anterior — atualização só de fontes autorizadas, com conferência de pacote e assinatura. Mesma assinatura: atualiza por cima, dados preservados."
     }
   ]
 }
