@@ -1136,6 +1136,12 @@
       "route": "/projetos/dobra",
       "kind": "atualizacao",
       "changes": "Correção de 13/12/2026: os 8 jogos públicos (Dobra! v1.0.8, Desarma! v1.0.7, Sucuri v1.0.7, Desliza v1.0.7, Lembra! v1.0.8, Rebate! v1.0.8, Grade Nove v1.0.8, Sabe Mais v1.0.8) foram recompilados porque a versão exibida nas configurações estava atrás da instalada e o aviso de atualização aparecia sem parar. Agora a versão exibida acompanha a instalada e o aviso só surge com versão nova de verdade. Mantém a segurança reforçada do lote anterior — atualização só de fontes autorizadas, com conferência de pacote e assinatura. Mesma assinatura: atualiza por cima, dados preservados."
+    },
+    {
+      "data": "2026-12-13",
+      "titulo": "Auditoria de segurança: frota endurecida",
+      "texto": "Rebuild de segurança dos 35 aplicativos pré-endurecimento (jogos, CommandCenter, ferramentas e PreçoCerto Pro): fonte autorizada, conferência de assinatura, backup e tráfego claro desligados. Pasta pública só com versões vigentes dos jogos.",
+      "categoria": "Segurança"
     }
   ]
 }
