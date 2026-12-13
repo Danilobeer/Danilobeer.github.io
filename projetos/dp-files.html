@@ -278,7 +278,7 @@
       <nav class="nav-links" aria-label="Navegação principal">
         <a href="/" data-i18n="nav.home">Início</a>
         <a href="/sobre" data-i18n="nav.about">Sobre</a>
-        <a href="/#ecossistema" data-i18n="nav.projects">Projetos (<span class="dp-public-count">30</span>)</a>
+        <a href="/#ecossistema" data-i18n="nav.projects">Projetos (<span class="dp-public-count">47</span>)</a>
         <a href="/engenharia" data-i18n="nav.engineering">Engenharia</a>
         <a href="/status" data-i18n="nav.status">Status</a>
         <a href="/contato" data-i18n="nav.contact">Contato</a>
@@ -294,7 +294,7 @@
     </div>
     <nav id="mobileDrawer" class="mobile-drawer" aria-label="Menu móvel">
       <div class="mob-top-row">
-        <span class="mono" style="font-size:0.72rem;color:#76859b;text-transform:uppercase;letter-spacing:0.08em;">Navegação · <span class="dp-asset-count">32</span> Ativos</span>
+        <span class="mono" style="font-size:0.72rem;color:#76859b;text-transform:uppercase;letter-spacing:0.08em;">Navegação · <span class="dp-asset-count">49</span> Ativos</span>
         <a href="/#portal-restrito" class="btn btn-outline" style="padding:6px 12px;font-size:0.78rem;" data-i18n="nav.internal">Acesso Interno</a>
       </div>
       <a href="/" class="mob-link" data-i18n="nav.home">Início</a>
@@ -365,7 +365,7 @@
         </div>
         <p class="proj-lead">Gerenciador de arquivos com identidade violeta: lista Downloads, Documentos e Imagens reais, com busca aproximada (tolera erros de digitação e acentos), filtro por tipo com centenas de extensões, favoritos e detecção de duplicados. Só listagem: não apaga, renomeia, move ou edita arquivos.</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px;">
-          <a href="/#ecossistema" class="btn btn-outline" data-i18n="proj.back">← Todos os <span class="dp-public-count">30</span> Projetos</a>
+          <a href="/#ecossistema" class="btn btn-outline" data-i18n="proj.back">← Todos os <span class="dp-public-count">47</span> Projetos</a>
           <a href="/engenharia" class="btn btn-outline" data-i18n="proj.eng">Padrão de Engenharia</a>
         </div>
       </div>
@@ -420,9 +420,9 @@
     <section class="sec" id="manual">
       <span class="tag" data-i18n="proj.sec.man.tag">// Documentação</span>
       <h2 data-i18n="proj.sec.man.h2">Manual de Uso &amp; Guia Operacional</h2>
-            <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">arquivos do aparelho: lista Downloads, Documentos e Imagens reais, com busca, ordenação, filtro por tipo, favoritos e detecção de duplicados. O app funciona sem login; este guia está sempre disponível aqui.</p>
+            <p data-i18n-html="proj.man.files.intro" style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">arquivos do aparelho: lista Downloads, Documentos e Imagens reais, com busca, ordenação, filtro por tipo, favoritos e detecção de duplicados. O app funciona sem login; este guia está sempre disponível aqui.</p>
       <div class="manual-steps">
-        <div class="manual-step">
+        <div class="manual-step" data-i18n-html="proj.man.files.01">
           <div class="manual-step-head">
             <span class="manual-badge">NOVIDADE</span>
             <h3>Novidades desta versão (v2.4.5)</h3>
@@ -434,7 +434,7 @@
             <li><b>Tema claro como padrão:</b> o app agora abre no tema claro do próprio mundo dele; o escuro continua disponível em ⚙ Configurações.</li>
           </ul>
         </div>
-        <div class="manual-step">
+        <div class="manual-step" data-i18n-html="proj.man.files.02">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 01</span>
             <h3>Primeiros passos</h3>
@@ -445,7 +445,7 @@
             <li>Leia a aba <strong>Sobre</strong> para conhecer as limitações honestas do app.</li>
           </ul>
         </div>
-        <div class="manual-step">
+        <div class="manual-step" data-i18n-html="proj.man.files.03">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 02</span>
             <h3>Configurações (botão no canto inferior esquerdo)</h3>
@@ -453,14 +453,14 @@
           <ul>
             <li>Toque em <strong>⚙ Configurações</strong> no canto inferior esquerdo da tela principal para abrir os ajustes do app.</li>
             <li><strong>Modo escuro / modo claro:</strong> escolha o tema. O modo claro é um tema claro de verdade — fundo claro, texto escuro e o violeta do Arquivo Fácil como acento. A escolha fica salva e vale ao reabrir o app.</li>
-            <li><strong>Idioma:</strong> escolha Português, English ou Español. Navegação, botões, títulos e rótulos principais passam para o idioma escolhido e a escolha fica salva no aparelho. O texto deste manual continua em português.</li>
+            <li><strong>Idioma:</strong> escolha Português, English ou Español. Navegação, botões, títulos e rótulos principais passam para o idioma escolhido e a escolha fica salva no aparelho. O texto deste manual também acompanha o idioma escolhido. @@SENTINEL@@</li>
             <li><strong>Verificar atualizações:</strong> o app consulta a página do projeto no portal e compara com a versão instalada. Se houver versão nova, ele avisa — mas não baixa nem instala sozinho: baixe a versão nova no portal ou no Drive e instale por cima desta. Sem internet ou sem versão legível na página, ele diz que não foi possível confirmar.</li>
             <li><strong>Limpar dados locais:</strong> apaga todos os dados do app neste aparelho (favoritos e a sessão do perfil local) depois de confirmar. Exporte antes, se precisar.</li>
             <li><strong>Redefinir preferências:</strong> volta tema e idioma para o padrão do app.</li>
             <li><strong>Sobre / versão:</strong> mostra a versão instalada, o pacote e a página do projeto no portal.</li>
           </ul>
         </div>
-        <div class="manual-step">
+        <div class="manual-step" data-i18n-html="proj.man.files.04">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 03</span>
             <h3>Fluxos principais</h3>
@@ -476,28 +476,28 @@
             <li><strong>Exportar a lista:</strong> use o botão de exportação para salvar a listagem em JSON.</li>
           </ul>
         </div>
-        <div class="manual-step">
+        <div class="manual-step" data-i18n-html="proj.man.files.05">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 04</span>
             <h3>Glossário</h3>
           </div>
           <p><strong>Extensão:</strong> as letras depois do ponto no nome do arquivo (ex.: .jpg, .pdf); é ela que indica o tipo do arquivo. <strong>Duplicado:</strong> aqui, um arquivo com o mesmo nome e o mesmo tamanho em duas pastas diferentes — vale conferir antes de apagar qualquer coisa. <strong>Favorito:</strong> um atalho salvo por você, só uma marcação local; o arquivo continua onde estava. <strong>MIME:</strong> o padrão que identifica o tipo de um arquivo pela extensão (ex.: image/jpeg, application/pdf); o app usa uma tabela aberta (mime-db) com centenas de extensões para classificar cada arquivo.</p>
         </div>
-        <div class="manual-step">
+        <div class="manual-step" data-i18n-html="proj.man.files.06">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 05</span>
             <h3>Perfil local (opcional)</h3>
           </div>
           <p>O app funciona <strong>sem login</strong> — nenhuma função exige conta. Se quiser, toque no botão <strong>“Perfil local”</strong> no canto inferior direito para criar uma conta só neste aparelho (usuário + senha guardados com hash SHA-256 e salt, sem nuvem, sem envio externo). Ela serve apenas para identificar a sessão local. Não existe conta padrão.</p>
         </div>
-        <div class="manual-step">
+        <div class="manual-step" data-i18n-html="proj.man.files.07">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 06</span>
             <h3>Seus dados e exportação</h3>
           </div>
           <p>Todos os dados ficam <strong>só neste aparelho</strong> (armazenamento local), sem servidor e sem sincronização automática. O botão de exportação fica no fim de cada aba de pasta. Para backup, use <strong>Exportar JSON</strong> — o arquivo <strong>dpfiles.json</strong> é salvo na pasta Downloads. Para restaurar, use <strong>Importar JSON</strong> com o mesmo arquivo.</p>
         </div>
-        <div class="manual-step">
+        <div class="manual-step" data-i18n-html="proj.man.files.08">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 07</span>
             <h3>Solução de problemas</h3>
@@ -511,14 +511,14 @@
             <li><strong>Exportação não baixou?</strong> Confira a pasta Downloads do aparelho e permita o armazenamento ao navegador do app, se solicitado.</li>
           </ul>
         </div>
-        <div class="manual-step">
+        <div class="manual-step" data-i18n-html="proj.man.files.09">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 08</span>
             <h3>Privacidade</h3>
           </div>
           <p>Sem Firebase, sem conta Google, sem rastreamento e sem telemetria. Nenhum dado sai do aparelho, exceto quando <strong>você</strong> exporta um arquivo ou partilha algo manualmente. O manual é acessível sem login.</p>
         </div>
-        <div class="manual-step">
+        <div class="manual-step" data-i18n-html="proj.man.files.10">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 09</span>
             <h3>Limitação honesta</h3>
@@ -630,7 +630,7 @@
     </div>
   </footer>
   <script src="/assets/js/nav.js?v=10" defer></script>
-  <script src="/assets/js/i18n.js?v=10" defer></script>
+  <script src="/assets/js/i18n.js?v=11" defer></script>
   <script src="/assets/js/portal-ux.js?v=2" defer></script>
   <script src="/js/dpcorp-local-auth.js"></script>
 </body>

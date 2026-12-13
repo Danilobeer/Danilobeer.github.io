@@ -214,7 +214,7 @@
         <div style="display:flex;flex-wrap:wrap;gap:12px;">
           <a href="/modulos/escalaflow/" class="btn btn-cyan">▶ Abrir Simulador & Matriz Shift Ops →</a>
           <a href="#manual" class="btn btn-outline">📘 Manual de Uso Operacional</a>
-          <a href="/#ecossistema" class="btn btn-outline" data-i18n="proj.back">← Todos os <span class="dp-public-count">30</span> Projetos</a>
+          <a href="/#ecossistema" class="btn btn-outline" data-i18n="proj.back">← Todos os <span class="dp-public-count">47</span> Projetos</a>
         </div>
       </div>
       <div class="proj-cover">
@@ -299,7 +299,7 @@
       <span class="tag" data-i18n="proj.sec.man.tag">// Documentação Oficial</span>
       <h2 data-i18n="proj.sec.man.h2">Manual de Uso &amp; Guia Operacional Passo a Passo</h2>
       <div class="manual-steps">
-        <div class="manual-step">
+        <div class="manual-step" data-i18n-html="proj.man.shiftops.01">
           <div class="manual-step-head">
             <span class="manual-badge">NOVIDADE</span>
             <h3>Novidades desta versão (v1.0.4)</h3>
@@ -311,7 +311,7 @@
             <li><b>Tema claro como padrão:</b> o app agora abre no tema claro do próprio mundo dele; o escuro continua disponível em ⚙ Configurações.</li>
           </ul>
         </div>
-        <div class="manual-step">
+        <div class="manual-step" data-i18n-html="proj.man.shiftops.02">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 01</span>
             <h3>Primeiros passos</h3>
@@ -322,7 +322,7 @@
             <li>Leia a aba <strong>Sobre</strong> para conhecer as limitações honestas do app.</li>
           </ul>
         </div>
-        <div class="manual-step">
+        <div class="manual-step" data-i18n-html="proj.man.shiftops.03">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 02</span>
             <h3>Configurações (botão no canto inferior esquerdo)</h3>
@@ -330,14 +330,14 @@
           <ul>
             <li>Toque em <strong>⚙ Configurações</strong> no canto inferior esquerdo da tela principal para abrir os ajustes do app.</li>
             <li><strong>Modo escuro / modo claro:</strong> escolha o tema. O modo claro é um tema claro de verdade — fundo claro, texto escuro e o laranja do TurnoCerto como acento. A escolha fica salva e vale ao reabrir o app.</li>
-            <li><strong>Idioma:</strong> escolha Português, English ou Español. Navegação, botões, títulos e rótulos principais passam para o idioma escolhido e a escolha fica salva no aparelho. O texto deste manual continua em português.</li>
+            <li><strong>Idioma:</strong> escolha Português, English ou Español. Navegação, botões, títulos e rótulos principais passam para o idioma escolhido e a escolha fica salva no aparelho. O texto deste manual também acompanha o idioma escolhido. @@SENTINEL@@</li>
             <li><strong>Verificar atualizações:</strong> o app consulta a página do projeto no portal e compara com a versão instalada. Se houver versão nova, ele avisa — mas não baixa nem instala sozinho: baixe a versão nova no portal ou no Drive e instale por cima desta. Sem internet ou sem versão legível na página, ele diz que não foi possível confirmar.</li>
             <li><strong>Limpar dados locais:</strong> apaga todos os dados do app neste aparelho (colaboradores, folgas, trocas e a sessão do perfil local) depois de confirmar. Exporte antes, se precisar.</li>
             <li><strong>Redefinir preferências:</strong> volta tema e idioma para o padrão do app.</li>
             <li><strong>Sobre / versão:</strong> mostra a versão instalada, o pacote e a página do projeto no portal.</li>
           </ul>
         </div>
-        <div class="manual-step">
+        <div class="manual-step" data-i18n-html="proj.man.shiftops.04">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 03</span>
             <h3>Fluxos principais</h3>
@@ -352,28 +352,28 @@
             <li><strong>Exportar:</strong> salve a escala e os cadastros em JSON, ou a escala em CSV (para abrir no Excel ou no Planilhas), na aba <strong>Escala 5x2</strong>.</li>
           </ul>
         </div>
-        <div class="manual-step">
+        <div class="manual-step" data-i18n-html="proj.man.shiftops.05">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 04</span>
             <h3>Glossário</h3>
           </div>
           <p><strong>Escala 5x2:</strong> regime de trabalho com 5 dias de trabalho e 2 dias de folga por semana, em rodízio (a folga muda de dia conforme o rodízio). <strong>Interjornada:</strong> o descanso entre o fim de uma jornada e o início da próxima; a CLT (art. 66) exige no mínimo 11 horas. O app calcula 24h menos a jornada diária. <strong>Rodízio:</strong> o revezamento das folgas entre os colaboradores, para que ninguém fique sempre com a mesma folga. <strong>Troca de turno:</strong> quando dois colaboradores combinam de trocar o dia de trabalho entre si, com aprovação do gestor. <strong>RRULE:</strong> regra de recorrência (padrão RFC 5545) — aqui, “toda semana, no mesmo dia da semana, até uma data”; o app usa a biblioteca aberta rrule.js para gerar as datas.</p>
         </div>
-        <div class="manual-step">
+        <div class="manual-step" data-i18n-html="proj.man.shiftops.06">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 05</span>
             <h3>Perfil local (opcional)</h3>
           </div>
           <p>O app funciona <strong>sem login</strong> — nenhuma função exige conta. Se quiser, toque no botão <strong>“Perfil local”</strong> no canto inferior direito para criar uma conta só neste aparelho (usuário + senha guardados com hash SHA-256 e salt, sem nuvem, sem envio externo). Ela serve apenas para identificar a sessão local. Não existe conta padrão.</p>
         </div>
-        <div class="manual-step">
+        <div class="manual-step" data-i18n-html="proj.man.shiftops.07">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 06</span>
             <h3>Seus dados e exportação</h3>
           </div>
           <p>Todos os dados ficam <strong>só neste aparelho</strong> (armazenamento local), sem servidor e sem sincronização automática. O botão de exportação fica no fim da aba Escala 5x2. Para backup, use <strong>Exportar JSON</strong> — o arquivo <strong>dpshiftops.json</strong> é salvo na pasta Downloads. Para restaurar, use <strong>Importar JSON</strong> com o mesmo arquivo.</p>
         </div>
-        <div class="manual-step">
+        <div class="manual-step" data-i18n-html="proj.man.shiftops.08">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 07</span>
             <h3>Solução de problemas</h3>
@@ -388,14 +388,14 @@
             <li><strong>Exportação não baixou?</strong> Confira a pasta Downloads do aparelho e permita o armazenamento ao navegador do app, se solicitado.</li>
           </ul>
         </div>
-        <div class="manual-step">
+        <div class="manual-step" data-i18n-html="proj.man.shiftops.09">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 08</span>
             <h3>Privacidade</h3>
           </div>
           <p>Sem Firebase, sem conta Google, sem rastreamento e sem telemetria. Nenhum dado sai do aparelho, exceto quando <strong>você</strong> exporta um arquivo ou partilha algo manualmente. O manual é acessível sem login.</p>
         </div>
-        <div class="manual-step">
+        <div class="manual-step" data-i18n-html="proj.man.shiftops.10">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 09</span>
             <h3>Limitação honesta</h3>
@@ -510,7 +510,7 @@
   </footer>
 
   <script src="/assets/js/nav.js?v=10" defer></script>
-  <script src="/assets/js/i18n.js?v=10" defer></script>
+  <script src="/assets/js/i18n.js?v=11" defer></script>
   <script src="/assets/js/portal-ux.js?v=2" defer></script>
   <script src="/js/dpcorp-local-auth.js"></script>
 </body>

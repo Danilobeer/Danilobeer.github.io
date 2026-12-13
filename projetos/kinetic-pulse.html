@@ -73,7 +73,7 @@
 <body>
   <main class="proj-wrap">
     <div style="margin-bottom: 18px;">
-      <a href="/#ecossistema" class="mono" style="color:#00f2fe;text-decoration:none;font-size:0.84rem;">← Voltar ao Ecossistema (<span class="dp-public-count">30</span> projetos)</a>
+      <a href="/#ecossistema" class="mono" style="color:#00f2fe;text-decoration:none;font-size:0.84rem;">← Voltar ao Ecossistema (<span class="dp-public-count">47</span> projetos)</a>
     </div>
 
     <section class="proj-hero">
@@ -144,26 +144,26 @@
     <section id="manual" class="proj-card" style="margin-top:20px;">
       <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// MANUAL DE USO OPERACIONAL</span>
       <h2 style="margin-top:6px;">Como Utilizar na Prática</h2>
-      <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;margin-bottom:18px;">Teste de toque e latência: medição de resposta ao toque, perfis hápticos salvos e estatísticas. O app funciona sem login; este guia está sempre disponível aqui.</p>
+      <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;margin-bottom:18px;" data-i18n-html="proj.man.kinetic-pulse.intro">Teste de toque e latência: medição de resposta ao toque, perfis hápticos salvos e estatísticas. O app funciona sem login; este guia está sempre disponível aqui.</p>
       <div class="manual-grid">
-        <div class="manual-step"><strong>01 · Primeiros passos</strong>
+        <div class="manual-step" data-i18n-html="proj.man.kinetic-pulse.01"><strong>01 · Primeiros passos</strong>
           <ul>
             <li>Abra o app: ele já funciona, sem conta e sem internet.</li>
             <li>Use as abas no topo para navegar entre as funções.</li>
             <li>Leia a aba Sobre para conhecer as limitações honestas do app.</li>
           </ul></div>
-        <div class="manual-step"><strong>02 · Fluxos principais</strong>
+        <div class="manual-step" data-i18n-html="proj.man.kinetic-pulse.02"><strong>02 · Fluxos principais</strong>
           <ul>
             <li>Fazer o teste: na aba Teste, toque na área indicada e acompanhe a latência medida a cada toque.</li>
             <li>Salvar perfis: na aba Perfis, salve conjuntos de configuração (nome, vibração etc.) para reutilizar.</li>
             <li>Ver estatísticas: o app mostra média, menor e maior latência da sessão.</li>
             <li>Exportar: salve medições e perfis em JSON.</li>
           </ul></div>
-        <div class="manual-step"><strong>03 · Perfil local (opcional)</strong>
+        <div class="manual-step" data-i18n-html="proj.man.kinetic-pulse.03"><strong>03 · Perfil local (opcional)</strong>
           <p>O app funciona sem login — nenhuma função exige conta. Se quiser, toque no botão “Perfil local” no canto inferior direito para criar uma conta só neste aparelho (usuário + senha guardados com hash SHA-256 e salt, sem nuvem, sem envio externo). Ela serve apenas para identificar a sessão local. Não existe conta padrão.</p></div>
-        <div class="manual-step"><strong>04 · Seus dados e exportação</strong>
+        <div class="manual-step" data-i18n-html="proj.man.kinetic-pulse.04"><strong>04 · Seus dados e exportação</strong>
           <p>Todos os dados ficam só neste aparelho (armazenamento local), sem servidor e sem sincronização automática. O botão de exportação fica no fim da aba Perfis. Para backup, use Exportar JSON — o arquivo kineticpulse.json é salvo na pasta Downloads. Para restaurar, use Importar JSON com o mesmo arquivo.</p></div>
-        <div class="manual-step"><strong>05 · Solução de problemas</strong>
+        <div class="manual-step" data-i18n-html="proj.man.kinetic-pulse.05"><strong>05 · Solução de problemas</strong>
           <ul>
             <li>Valores variando muito? Feche outros apps e repita o teste: a carga do aparelho interfere na medição.</li>
             <li>Sem vibração? Confira se a vibração está ligada no perfil e se o aparelho não está no modo silencioso.</li>
@@ -172,7 +172,7 @@
             <li>O app pediu login? Não deve pedir. O login é opcional: use o botão “Perfil local” só se quiser identificar a sessão.</li>
             <li>Exportação não baixou? Confira a pasta Downloads do aparelho e permita o armazenamento ao navegador do app, se solicitado.</li>
           </ul></div>
-        <div class="manual-step"><strong>06 · Configurações — como usar</strong>
+        <div class="manual-step" data-i18n-html="proj.man.kinetic-pulse.06"><strong>06 · Configurações — como usar</strong>
           <ul>
             <li>Toque no botão “⚙ Configurações” no topo da tela (ao lado de “Manual”).</li>
             <li>Aparência (tema): escolha Escuro (lima sobre fundo escuro) ou Claro (fundo claro com lima e violeta). A escolha fica salva e vale ao reabrir o app.</li>
@@ -183,7 +183,7 @@
             <li>Limpar dados locais: apaga TODOS os toques, reações e perfis deste aparelho, após confirmação. Exporte antes se quiser guardar.</li>
             <li>Sobre / versão: mostra a versão instalada. Redefinir preferências volta tema, idioma e vibração para o padrão, sem apagar toques e perfis.</li>
           </ul></div>
-        <div class="manual-step"><strong>07 · Novidades da v1.0.4</strong>
+        <div class="manual-step" data-i18n-html="proj.man.kinetic-pulse.07"><strong>07 · Novidades da v1.0.4</strong>
           <ul>
             <li>Gráfico de latência: abaixo das medições, um gráfico de linha mostra as últimas 30 latências, para ver se a resposta está estável ou oscilando.</li>
             <li>Modo reação (reflexo): toque em “Iniciar reação”, aguarde o alvo acender e toque nele. O app mede o seu tempo de reação e guarda as estatísticas (média, menor e maior).</li>
@@ -191,7 +191,7 @@
             <li>Sessão WALT (20 toques): o botão “Sessão WALT (20 toques)” mede 20 toques seguidos e mostra mediana, percentil 95, menor, maior e média — o protocolo de medição do projeto open-source WALT, do Google (Apache 2.0). O WALT original usa hardware externo; aqui só o protocolo foi adaptado, sem hardware.</li>
             <li>Identidade própria: laboratório de toque em lima com violeta elétrico, números em fonte monoespaçada e selo discreto “por DPCorp” no rodapé.</li>
           </ul></div>
-        <div class="manual-step"><strong>08 · Glossário</strong>
+        <div class="manual-step" data-i18n-html="proj.man.kinetic-pulse.08"><strong>08 · Glossário</strong>
           <ul>
             <li>Latência de toque: o tempo entre o seu dedo tocar na tela e o app registrar o toque, medido em milissegundos (ms). Quanto menor, mais responsiva a tela.</li>
             <li>Háptica: a vibração do aparelho usada como resposta ao toque.</li>
@@ -200,11 +200,11 @@
             <li>Calibração de hardware: ajuste fino do sensor de toque feito com equipamento de laboratório. Este app não calibra hardware: ele mede em JavaScript dentro do WebView, ou seja, a resposta percebida na tela.</li>
             <li>Tema claro/escuro: o esquema de cores da tela. O claro usa fundo claro; o escuro, fundo escuro.</li>
           </ul></div>
-        <div class="manual-step"><strong>09 · Créditos de código aberto</strong>
+        <div class="manual-step" data-i18n-html="proj.man.kinetic-pulse.09"><strong>09 · Créditos de código aberto</strong>
           <p>A “Sessão WALT (20 toques)” adapta o protocolo de medição do projeto WALT (What an Awesome Latency Tester), do Google (licença Apache 2.0): 20 toques seguidos, com mediana e percentil 95. O WALT original usa hardware externo (placa e sensores); aqui só o protocolo foi adaptado, sem hardware — a medição continua sendo feita em JavaScript no WebView. O app continua 100% offline: nada é enviado a servidores.</p></div>
-        <div class="manual-step"><strong>10 · Privacidade</strong>
+        <div class="manual-step" data-i18n-html="proj.man.kinetic-pulse.10"><strong>10 · Privacidade</strong>
           <p>Sem Firebase, sem conta Google, sem rastreamento e sem telemetria. Nenhum dado sai do aparelho, exceto quando você exporta um arquivo ou partilha algo manualmente. O manual é acessível sem login.</p></div>
-        <div class="manual-step"><strong>11 · Limitação honesta</strong>
+        <div class="manual-step" data-i18n-html="proj.man.kinetic-pulse.11"><strong>11 · Limitação honesta</strong>
           <p>A medição é feita em JavaScript dentro do WebView — é a resposta percebida na tela, não uma calibração de hardware do sensor de toque.</p></div>
       </div>
     </section>
@@ -263,7 +263,7 @@
   </footer>
 
   <script src="/assets/js/nav.js?v=10" defer></script>
-  <script src="/assets/js/i18n.js?v=10" defer></script>
+  <script src="/assets/js/i18n.js?v=11" defer></script>
   <script src="/assets/js/portal-ux.js?v=2" defer></script>
   <script src="/assets/js/portal-dynamic-loader.js?v=2" defer></script>
   <script src="/js/dpcorp-local-auth.js"></script>
