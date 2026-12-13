@@ -17,6 +17,7 @@
   <meta property="og:image" content="https://danilobeer.github.io/assets/piracidade-capa.webp" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebPage","name":"PiraCidade — Notícias de Piracicaba e das 24 cidades da RMP","url":"https://danilobeer.github.io/piracidade","isPartOf":{"@type":"WebSite","name":"PiraCidade"},"publisher":{"@type":"Organization","name":"PiraCidade"},"description":"Portal de notícias de Piracicaba e das 24 cidades da Região Metropolitana de Piracicaba. Veículo privado, sem vínculo com a Prefeitura."}
+
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -70,6 +71,30 @@
     .cidades{display:flex;flex-wrap:wrap;gap:8px}
     .cidade{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:.88rem;font-weight:600}
     .cidade.sede{background:var(--green);color:#ffd166;border-color:var(--green)}
+    button.cidade{font:inherit;cursor:pointer;color:var(--ink)}
+    button.cidade:hover{border-color:var(--gold);background:var(--gold2)}
+    button.cidade.ativa{background:var(--gold);color:#14211c;border-color:var(--gold);font-weight:800}
+    button.cidade.sede.ativa{background:var(--gold);color:#14211c}
+    .cidade-view{background:var(--card);border:2px solid var(--gold);border-radius:22px;padding:26px;margin:26px 0}
+    .cidade-view[hidden]{display:none}
+    .cidade-view .voltar{border:1px solid var(--line);background:var(--bg);color:var(--green);border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer;margin-bottom:16px}
+    .cidade-view h2{font-size:2rem;font-weight:800;color:var(--green)}
+    .cidade-view .subreg{color:var(--muted);font-weight:600;margin:4px 0 16px}
+    .cidade-tempo{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 20px}
+    .cidade-tempo .tcard{background:var(--green);color:#eef2ec;border-radius:16px;padding:14px 18px;min-width:200px}
+    .cidade-tempo .tcard b{display:block;font-size:1.5rem}
+    .cidade-tempo .tcard span{font-size:.85rem;color:#dbe7de}
+    .sem-noticias{background:var(--gold2);border:1px dashed var(--gold);border-radius:16px;padding:20px;color:#33443b}
+    .cidade-faixa{position:relative;overflow:hidden;border-radius:20px;margin-bottom:20px}
+    .cidade-faixa .listra{height:10px}
+    .cidade-faixa .faixa-corpo{position:relative;padding:24px}
+    .cidade-faixa .motivo{position:absolute;right:-8px;bottom:-12px;width:176px;height:112px;opacity:.4;pointer-events:none}
+    .cidade-faixa h2{font-size:2.6rem;font-weight:800;line-height:.95}
+    .cidade-faixa .apelido{font-weight:800;font-size:1.05rem;margin-top:6px}
+    .cidade-faixa .traco{max-width:560px;margin-top:8px;font-size:.98rem}
+    .cidade-faixa .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative;z-index:1}
+    .cidade-faixa .meta span{border-radius:999px;padding:5px 13px;font-size:.83rem;font-weight:700}
+    .cidade-view{border-color:var(--line)}
     .sobre{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;margin:26px 0}
     footer{background:var(--green);color:#dbe7de;margin-top:44px}
     footer .wrap{padding-top:30px;padding-bottom:30px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
@@ -107,7 +132,7 @@
       <button data-f="regiao">Região</button>
     </div>
     <section class="grade" id="noticias">
-      <article class="card" data-cat="piracicaba">
+      <article class="card" data-cat="piracicaba" data-cidades="piracicaba">
         <figure class="card-img img-rio" role="img" aria-label="Rio Piracicaba e a ponte do Mirante, em Piracicaba"><figcaption>Imagem ilustrativa</figcaption></figure>
         <div class="card-top"><span class="tag">Piracicaba · Rio Piracicaba</span><time>12/12/2026</time></div>
         <h3>Rio volta a sair da calha e fecha restaurantes da Rua do Porto</h3>
@@ -116,7 +141,7 @@
         <p class="credito">Com informações de: Informativo Pira, com informações da EPTV/g1 Piracicaba.</p>
         <a class="fonte" href="https://www.informativopira.com.br/noticia/rio-piracicaba-volta-a-transbordar-e-deixa-restaurantes-da-rua-do-porto-fechados-em-piracicaba" target="_blank" rel="noopener">Ler na fonte original →</a>
       </article>
-      <article class="card" data-cat="piracicaba">
+      <article class="card" data-cat="piracicaba" data-cidades="piracicaba">
         <figure class="card-img img-eng" role="img" aria-label="Engenho Central e o Rio Piracicaba"><figcaption>Imagem ilustrativa</figcaption></figure>
         <div class="card-top"><span class="tag">Piracicaba · Assistência</span><time>11/12/2026</time></div>
         <h3>Câmara aprova auxílio de até R$ 3 mil para famílias atingidas pelas cheias</h3>
@@ -125,7 +150,7 @@
         <p class="credito">Com informações de: UTV News.</p>
         <a class="fonte" href="https://redeutv.com.br/camara-aprova-auxilio-de-ate-r-3-mil-e-isencao-na-conta-de-agua-para-familias-afetadas-por-chuvas-em-piracicaba" target="_blank" rel="noopener">Ler na fonte original →</a>
       </article>
-      <article class="card" data-cat="piracicaba">
+      <article class="card" data-cat="piracicaba" data-cidades="piracicaba">
         <figure class="card-img img-rio" role="img" aria-label="Rio Piracicaba e a ponte do Mirante, em Piracicaba"><figcaption>Imagem ilustrativa</figcaption></figure>
         <div class="card-top"><span class="tag">Piracicaba · Recuperação</span><time>11/12/2026</time></div>
         <h3>Limpeza pós-cheia chega à Rua do Porto; 1.440 toneladas já retiradas</h3>
@@ -134,7 +159,7 @@
         <p class="credito">Com informações de: Prefeitura de Piracicaba.</p>
         <a class="fonte" href="https://piracicaba.sp.gov.br/noticias/limpeza-apos-alagamentos-atende-regiao-da-rua-do-porto-nesta-sexta-feira/" target="_blank" rel="noopener">Ler na fonte original →</a>
       </article>
-      <article class="card" data-cat="piracicaba">
+      <article class="card" data-cat="piracicaba" data-cidades="piracicaba">
         <figure class="card-img img-eng" role="img" aria-label="Engenho Central e o Rio Piracicaba"><figcaption>Imagem ilustrativa</figcaption></figure>
         <div class="card-top"><span class="tag">Piracicaba · Rua do Porto</span><time>11/12/2026</time></div>
         <h3>Isenção da conta de água é proposta para moradores e comerciantes da Rua do Porto</h3>
@@ -143,7 +168,7 @@
         <p class="credito">Com informações de: Prefeitura de Piracicaba.</p>
         <a class="fonte" href="https://piracicaba.sp.gov.br/noticias/prefeitura-propoe-isencao-da-conta-de-agua-para-moradores-e-comerciantes-da-rua-do-porto-atingidos-pela-cheia/" target="_blank" rel="noopener">Ler na fonte original →</a>
       </article>
-      <article class="card" data-cat="regiao">
+      <article class="card" data-cat="regiao" data-cidades="regiao-geral">
         <figure class="card-img img-rio" role="img" aria-label="Rio Piracicaba e a ponte do Mirante, em Piracicaba"><figcaption>Imagem ilustrativa</figcaption></figure>
         <div class="card-top"><span class="tag">Região · Tempo</span><time>12/12/2026</time></div>
         <h3>Defesa Civil alerta para temporais e chuva intensa até domingo (13)</h3>
@@ -152,7 +177,7 @@
         <p class="credito">Com informações de: Agência SP / Defesa Civil do Estado de São Paulo.</p>
         <a class="fonte" href="https://www.agenciasp.sp.gov.br/defesa-civil/defesa-civil-do-estado-de-sp-alerta-para-temporais-e-chuva-intensa-ate-domingo-13/" target="_blank" rel="noopener">Ler na fonte original →</a>
       </article>
-      <article class="card" data-cat="regiao">
+      <article class="card" data-cat="regiao" data-cidades="rio-claro limeira piracicaba">
         <figure class="card-img img-eng" role="img" aria-label="Engenho Central e o Rio Piracicaba"><figcaption>Imagem ilustrativa</figcaption></figure>
         <div class="card-top"><span class="tag">Região · Saúde</span><time>dez/2026</time></div>
         <h3>Rio Claro, Limeira e Piracicaba discutem falta de vagas de radioterapia</h3>
@@ -163,9 +188,34 @@
       </article>
     </section>
 
-    <h2 class="sec">As 24 cidades da RMP</h2>
-    <p class="sec-desc">A Região Metropolitana de Piracicaba reúne 24 municípios em três sub-regiões, com Piracicaba como sede. Cada cidade terá sua página própria, com identidade, tempo e notícias locais.</p>
-    <section class="subs"><div class="sub"><h3>Sub-região de Piracicaba</h3><div class="cidades"><span class="cidade sede">Piracicaba</span><span class="cidade">Capivari</span><span class="cidade">Elias Fausto</span><span class="cidade">Mombuca</span><span class="cidade">Rafard</span><span class="cidade">Rio das Pedras</span><span class="cidade">Saltinho</span></div></div><div class="sub"><h3>Sub-região de Limeira</h3><div class="cidades"><span class="cidade">Limeira</span><span class="cidade">Araras</span><span class="cidade">Conchal</span><span class="cidade">Cordeirópolis</span><span class="cidade">Leme</span><span class="cidade">Pirassununga</span><span class="cidade">Santa Cruz da Conceição</span></div></div><div class="sub"><h3>Sub-região de Rio Claro</h3><div class="cidades"><span class="cidade">Rio Claro</span><span class="cidade">Águas de São Pedro</span><span class="cidade">Analândia</span><span class="cidade">Charqueada</span><span class="cidade">Corumbataí</span><span class="cidade">Ipeúna</span><span class="cidade">Iracemápolis</span><span class="cidade">Santa Gertrudes</span><span class="cidade">Santa Maria da Serra</span><span class="cidade">São Pedro</span></div></div></section>
+    <h2 class="sec" id="cidades">As 24 cidades da RMP</h2>
+    <p class="sec-desc">A Região Metropolitana de Piracicaba reúne 24 municípios em três sub-regiões, com Piracicaba como sede. Toque numa cidade para abrir a página dela aqui mesmo, com o tempo e as notícias daquela cidade nesta edição.</p>
+    <section class="subs"><div class="sub"><h3>Sub-região de Piracicaba</h3><div class="cidades"><button type="button" class="cidade sede" data-cidade="piracicaba" data-nome="Piracicaba" aria-pressed="false">Piracicaba</button><button type="button" class="cidade" data-cidade="capivari" data-nome="Capivari" aria-pressed="false">Capivari</button><button type="button" class="cidade" data-cidade="elias-fausto" data-nome="Elias Fausto" aria-pressed="false">Elias Fausto</button><button type="button" class="cidade" data-cidade="mombuca" data-nome="Mombuca" aria-pressed="false">Mombuca</button><button type="button" class="cidade" data-cidade="rafard" data-nome="Rafard" aria-pressed="false">Rafard</button><button type="button" class="cidade" data-cidade="rio-das-pedras" data-nome="Rio das Pedras" aria-pressed="false">Rio das Pedras</button><button type="button" class="cidade" data-cidade="saltinho" data-nome="Saltinho" aria-pressed="false">Saltinho</button></div></div><div class="sub"><h3>Sub-região de Limeira</h3><div class="cidades"><button type="button" class="cidade" data-cidade="limeira" data-nome="Limeira" aria-pressed="false">Limeira</button><button type="button" class="cidade" data-cidade="araras" data-nome="Araras" aria-pressed="false">Araras</button><button type="button" class="cidade" data-cidade="conchal" data-nome="Conchal" aria-pressed="false">Conchal</button><button type="button" class="cidade" data-cidade="cordeiropolis" data-nome="Cordeirópolis" aria-pressed="false">Cordeirópolis</button><button type="button" class="cidade" data-cidade="leme" data-nome="Leme" aria-pressed="false">Leme</button><button type="button" class="cidade" data-cidade="pirassununga" data-nome="Pirassununga" aria-pressed="false">Pirassununga</button><button type="button" class="cidade" data-cidade="santa-cruz-da-conceicao" data-nome="Santa Cruz da Conceição" aria-pressed="false">Santa Cruz da Conceição</button></div></div><div class="sub"><h3>Sub-região de Rio Claro</h3><div class="cidades"><button type="button" class="cidade" data-cidade="rio-claro" data-nome="Rio Claro" aria-pressed="false">Rio Claro</button><button type="button" class="cidade" data-cidade="aguas-de-sao-pedro" data-nome="Águas de São Pedro" aria-pressed="false">Águas de São Pedro</button><button type="button" class="cidade" data-cidade="analandia" data-nome="Analândia" aria-pressed="false">Analândia</button><button type="button" class="cidade" data-cidade="charqueada" data-nome="Charqueada" aria-pressed="false">Charqueada</button><button type="button" class="cidade" data-cidade="corumbatai" data-nome="Corumbataí" aria-pressed="false">Corumbataí</button><button type="button" class="cidade" data-cidade="ipeuna" data-nome="Ipeúna" aria-pressed="false">Ipeúna</button><button type="button" class="cidade" data-cidade="iracemapolis" data-nome="Iracemápolis" aria-pressed="false">Iracemápolis</button><button type="button" class="cidade" data-cidade="santa-gertrudes" data-nome="Santa Gertrudes" aria-pressed="false">Santa Gertrudes</button><button type="button" class="cidade" data-cidade="santa-maria-da-serra" data-nome="Santa Maria da Serra" aria-pressed="false">Santa Maria da Serra</button><button type="button" class="cidade" data-cidade="sao-pedro" data-nome="São Pedro" aria-pressed="false">São Pedro</button></div></div></section>
+
+    <section class="cidade-view" id="cidade-view" hidden aria-live="polite">
+      <button type="button" class="voltar" id="cidade-voltar">← Todas as cidades</button>
+      <div class="cidade-faixa" id="cidade-faixa">
+        <div class="listra" id="cidade-listra"></div>
+        <div class="faixa-corpo">
+          <div class="motivo" id="cidade-motivo" aria-hidden="true"></div>
+          <h2 id="cidade-nome"></h2>
+          <p class="apelido" id="cidade-apelido" hidden></p>
+          <p class="traco" id="cidade-traco"></p>
+          <div class="meta">
+            <span id="cidade-sub"></span>
+            <span id="cidade-pop"></span>
+            <span id="cidade-sede" hidden>Cidade-sede da RMP</span>
+          </div>
+        </div>
+      </div>
+      <div class="cidade-tempo">
+        <div class="tcard"><span id="cidade-tempo-rotulo">Tempo agora</span><b id="cidade-temp">—°C</b><span id="cidade-cond">Carregando previsão…</span></div>
+        <div class="tcard"><span>Hoje</span><b id="cidade-minmax">—</b><span id="cidade-chuva">Chance de chuva: —</span></div>
+      </div>
+      <h3 class="sec" style="margin-top:6px">Notícias desta cidade nesta edição</h3>
+      <div class="grade" id="cidade-noticias" style="margin-top:16px"></div>
+      <div class="sem-noticias" id="cidade-vazia" hidden><strong>Sem notícias desta cidade nesta edição.</strong> A cobertura do PiraCidade acompanha as 24 cidades da RMP; quando houver notícia daqui, ela aparece nesta página, com crédito e link para a fonte original. Enquanto isso, veja as <a href="#noticias">últimas da região</a>.</div>
+    </section>
 
     <section class="sobre">
       <h2 class="sec" style="margin-top:0">Sobre o PiraCidade</h2>
@@ -203,6 +253,112 @@
       .catch(function(){
         document.getElementById('cond').textContent = 'Previsão indisponível no momento';
       });
+    // Navegação por cidade: pílulas abrem a página da cidade nesta edição.
+    var subPorCidade = {};
+    document.querySelectorAll('.sub').forEach(function(sub){
+      var rotulo = sub.querySelector('h3').textContent;
+      sub.querySelectorAll('button.cidade').forEach(function(b){ subPorCidade[b.dataset.cidade] = rotulo; });
+    });
+
+    // Identidade por cidade: cores/motivo da bandeira e do brasão (pesquisa
+    // PiraCidade 09/12/2026; hex são propostas de design, sem copiar a bandeira).
+    var identidadeCidade = {"piracicaba": {"nome": "Piracicaba", "pop": 442635, "accent": "#00843D", "secondary": "#F2B705", "onAccent": "#FFFFFF", "motif": "disco", "trait": "Verde-rio e dourado — o rio, a cana e o salto do Piracicaba"}, "limeira": {"nome": "Limeira", "pop": 301780, "accent": "#0057A8", "secondary": "#009444", "onAccent": "#FFFFFF", "motif": "faixas", "trait": "Azul com filete verde, da bandeira esquartelada"}, "rio-claro": {"nome": "Rio Claro", "pop": 210794, "accent": "#003DA5", "secondary": "#C8102E", "onAccent": "#FFFFFF", "motif": "losango", "trait": "Azul profundo e o losango branco como selo"}, "araras": {"nome": "Araras", "pop": 136113, "accent": "#D32F2F", "secondary": "#1A1A1A", "onAccent": "#FFFFFF", "motif": "faixas", "trait": "Faixas vermelha e preta sobre o branco, nas cores de São Paulo"}, "leme": {"nome": "Leme", "pop": 101734, "accent": "#005BAA", "secondary": "#F2B705", "onAccent": "#FFFFFF", "motif": "sol", "trait": "Azul com o sol dourado e o coqueiro do brasão"}, "pirassununga": {"nome": "Pirassununga", "pop": 75701, "accent": "#C8102E", "secondary": "#1A1A1A", "onAccent": "#FFFFFF", "motif": "faixas", "trait": "Três faixas horizontais: vermelha, branca e preta"}, "capivari": {"nome": "Capivari", "pop": 51415, "accent": "#2E7D32", "secondary": "#1565C0", "onAccent": "#FFFFFF", "motif": "estrela", "trait": "Verde da agricultura e a estrela branca central"}, "sao-pedro": {"nome": "São Pedro", "pop": 40054, "accent": "#D4A017", "secondary": "#C8102E", "onAccent": "#1A1A1A", "motif": "chaves", "trait": "Dourado e as chaves de São Pedro como ícone"}, "rio-das-pedras": {"nome": "Rio das Pedras", "pop": 32386, "accent": "#1E5AA8", "secondary": "#D4A017", "onAccent": "#FFFFFF", "motif": "disco", "trait": "Azul-rio e o disco branco como selo"}, "conchal": {"nome": "Conchal", "pop": 29220, "accent": "#F2C200", "secondary": "#1E5AA8", "onAccent": "#1A1A1A", "motif": "cruz", "trait": "Amarelo vibrante com a cruz azul e branca"}, "cordeiropolis": {"nome": "Cordeirópolis", "pop": 25390, "accent": "#1B4F9C", "secondary": "#C8102E", "onAccent": "#FFFFFF", "motif": "cruz", "trait": "Azul e as sete cruzes vermelhas do brasão"}, "santa-gertrudes": {"nome": "Santa Gertrudes", "pop": 23249, "accent": "#C8102E", "secondary": "#1A1A1A", "onAccent": "#FFFFFF", "motif": "triangulos", "trait": "Triângulos vermelho e preto como detalhe gráfico"}, "iracemapolis": {"nome": "Iracemápolis", "pop": 22559, "accent": "#D4A017", "secondary": "#C8102E", "onAccent": "#1A1A1A", "motif": "abelha", "trait": "Dourado e a abelha de prata do brasão"}, "elias-fausto": {"nome": "Elias Fausto", "pop": 18226, "accent": "#1B4F9C", "secondary": "#2E7D32", "onAccent": "#FFFFFF", "motif": "locomotiva", "trait": "Branco e azul, com a locomotiva e as palmeiras do brasão"}, "charqueada": {"nome": "Charqueada", "pop": 15827, "accent": "#00843D", "secondary": "#1B4F9C", "onAccent": "#FFFFFF", "motif": "losango", "trait": "Verde veronese e o losango branco, eco da bandeira nacional"}, "rafard": {"nome": "Rafard", "pop": 9156, "accent": "#1B5E20", "secondary": "#F2C200", "onAccent": "#FFFFFF", "motif": "diagonal", "trait": "Faixa diagonal verde e branca com filetes amarelo e vermelho"}, "saltinho": {"nome": "Saltinho", "pop": 8441, "accent": "#C8102E", "secondary": "#D4A017", "onAccent": "#FFFFFF", "motif": "estrela", "trait": "Vermelho e a estrela dourada dos saltos e cachoeiras (paleta do brasão)"}, "ipeuna": {"nome": "Ipeúna", "pop": 7051, "accent": "#1E5AA8", "secondary": "#2E7D32", "onAccent": "#FFFFFF", "motif": "triangulos", "trait": "Geometria de oito triângulos azuis e verdes com filetes de ouro"}, "santa-maria-da-serra": {"nome": "Santa Maria da Serra", "pop": 5303, "accent": "#1E5AA8", "secondary": "#F2C200", "onAccent": "#FFFFFF", "motif": "losango", "trait": "Azul e o losango branco — o “Brinco da Serra”"}, "analandia": {"nome": "Analândia", "pop": 4703, "accent": "#29ABE2", "secondary": "#D4A017", "onAccent": "#1A1A1A", "motif": "losango", "trait": "Azul-céu e a pedra do Cuscuzeiro"}, "santa-cruz-da-conceicao": {"nome": "Santa Cruz da Conceição", "pop": 4383, "accent": "#F58220", "secondary": "#1E5AA8", "onAccent": "#1A1A1A", "motif": "diagonal", "trait": "Diagonal azul e laranja (paleta de evidência fotográfica)"}, "corumbatai": {"nome": "Corumbataí", "pop": 4305, "accent": "#1E5AA8", "secondary": "#FFFFFF", "onAccent": "#FFFFFF", "motif": "peixe", "trait": "Azul-rio e o peixe corumbatá do brasão"}, "mombuca": {"nome": "Mombuca", "pop": 3844, "accent": "#F2C200", "secondary": "#1E5AA8", "onAccent": "#1A1A1A", "motif": "abelha", "trait": "Amarelo e a abelha — o nome é tupi para “abelha sem ferrão”"}, "aguas-de-sao-pedro": {"nome": "Águas de São Pedro", "pop": 2933, "accent": "#1E5AA8", "secondary": "#C9A227", "onAccent": "#FFFFFF", "motif": "onda", "trait": "Branco e azul, das famosas fontes de água"}};
+    // Apelidos verificados em fonte pública (prefeitura/câmara/IBGE/Alesp) em 13/12/2026; cidade sem apelido verificado fica sem.
+    var apelidoCidade = {"piracicaba": "Noiva da Colina", "capivari": "Terra dos Poetas", "rafard": "Cidade Coração", "rio-das-pedras": "A Cidade Doçura", "limeira": "Capital Nacional da Joia Folheada", "araras": "Cidade das Árvores", "conchal": "A Morada dos Rios", "leme": "Cidade do Papai Noel", "pirassununga": "Cidade Simpatia", "rio-claro": "Cidade Azul", "aguas-de-sao-pedro": "Estância Hidromineral", "analandia": "Estância Climática", "ipeuna": "Capital da Agricultura Natural", "iracemapolis": "Cidade Lábios de Mel", "santa-gertrudes": "Capital Nacional da Cerâmica de Pisos e Revestimentos", "santa-maria-da-serra": "Brinco da Serra", "sao-pedro": "Estância Turística"};
+    function motivoSVG(motivo, sec, on, acc){
+      var inner='';
+      if(motivo==='losango') inner='<polygon points="40,3 77,24 40,45 3,24" fill="'+sec+'"/><polygon points="40,13 62,24 40,35 18,24" fill="'+on+'" opacity="0.65"/>';
+      else if(motivo==='disco') inner='<circle cx="40" cy="24" r="20" fill="'+sec+'"/><circle cx="40" cy="24" r="9" fill="'+on+'" opacity="0.7"/>';
+      else if(motivo==='diagonal') inner='<polygon points="8,48 44,0 62,0 26,48" fill="'+sec+'"/><polygon points="30,48 66,0 72,0 36,48" fill="'+on+'" opacity="0.6"/>';
+      else if(motivo==='faixas') inner='<rect x="4" y="6" width="72" height="9" fill="'+sec+'"/><rect x="4" y="20" width="72" height="9" fill="'+on+'" opacity="0.75"/><rect x="4" y="34" width="72" height="9" fill="'+sec+'"/>';
+      else if(motivo==='triangulos') inner='<polygon points="4,44 22,8 40,44" fill="'+sec+'"/><polygon points="40,44 58,8 76,44" fill="'+on+'" opacity="0.7"/><polygon points="22,44 40,16 58,44" fill="'+sec+'" opacity="0.65"/>';
+      else if(motivo==='cruz') inner='<rect x="33" y="4" width="14" height="40" fill="'+sec+'"/><rect x="18" y="17" width="44" height="14" fill="'+sec+'"/>';
+      else if(motivo==='estrela') inner='<polygon points="40,4 47,18 62,18 50,27 54,42 40,33 26,42 30,27 18,18 33,18" fill="'+sec+'"/>';
+      else if(motivo==='sol'){ inner='<circle cx="40" cy="24" r="10" fill="'+sec+'"/>'; for(var i=0;i<8;i++){var a=i*Math.PI/4; inner+='<line x1="'+(40+Math.cos(a)*14)+'" y1="'+(24+Math.sin(a)*14)+'" x2="'+(40+Math.cos(a)*20)+'" y2="'+(24+Math.sin(a)*20)+'" stroke="'+sec+'" stroke-width="3" stroke-linecap="round"/>';} }
+      else if(motivo==='abelha') inner='<ellipse cx="40" cy="29" rx="14" ry="10" fill="'+sec+'"/><ellipse cx="31" cy="15" rx="8" ry="5" fill="'+on+'" opacity="0.8" transform="rotate(-25 31 15)"/><ellipse cx="49" cy="15" rx="8" ry="5" fill="'+on+'" opacity="0.8" transform="rotate(25 49 15)"/><line x1="35" y1="21" x2="35" y2="37" stroke="'+acc+'" stroke-width="3"/><line x1="45" y1="21" x2="45" y2="37" stroke="'+acc+'" stroke-width="3"/>';
+      else if(motivo==='peixe') inner='<path d="M6 24 Q28 6 52 24 Q28 42 6 24 Z" fill="'+sec+'"/><polygon points="52,24 72,12 72,36" fill="'+sec+'"/><circle cx="20" cy="21" r="3" fill="'+acc+'"/>';
+      else if(motivo==='chaves') inner='<g stroke="'+sec+'" stroke-width="4" fill="none" stroke-linecap="round"><circle cx="28" cy="15" r="7"/><line x1="33" y1="20" x2="52" y2="39"/><line x1="46" y1="33" x2="54" y2="33"/><line x1="52" y1="39" x2="60" y2="39"/></g><g stroke="'+on+'" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.75"><circle cx="54" cy="15" r="7"/><line x1="49" y1="20" x2="30" y2="39"/></g>';
+      else if(motivo==='locomotiva') inner='<rect x="10" y="18" width="38" height="14" fill="'+sec+'"/><rect x="14" y="8" width="8" height="10" fill="'+sec+'"/><rect x="48" y="12" width="16" height="20" fill="'+sec+'" opacity="0.8"/><circle cx="20" cy="36" r="6" fill="'+on+'"/><circle cx="38" cy="36" r="6" fill="'+on+'"/><circle cx="56" cy="36" r="6" fill="'+on+'"/>';
+      else if(motivo==='onda') inner='<g fill="none" stroke="'+sec+'" stroke-width="4" stroke-linecap="round"><path d="M4 18 Q14 8 24 18 T44 18 T64 18 T84 18"/><path d="M4 32 Q14 22 24 32 T44 32 T64 32 T84 32" opacity="0.65"/></g>';
+      else inner='<rect x="4" y="19" width="72" height="10" fill="'+sec+'"/>';
+      return '<svg viewBox="0 0 80 48" width="100%" height="100%" aria-hidden="true">'+inner+'</svg>';
+    }
+    var tempoCache = {};
+    function tempoCidade(nome, slugCidade){
+      var rotulo=document.getElementById('cidade-tempo-rotulo'), temp=document.getElementById('cidade-temp'),
+          cond=document.getElementById('cidade-cond'), mm=document.getElementById('cidade-minmax'),
+          chuva=document.getElementById('cidade-chuva');
+      rotulo.textContent='Tempo agora em '+nome;
+      function mostra(d){
+        temp.textContent=Math.round(d.current.temperature_2m)+'°C';
+        cond.textContent=conds[d.current.weather_code]||'Condição variável';
+        mm.textContent=Math.round(d.daily.temperature_2m_min[0])+'° / '+Math.round(d.daily.temperature_2m_max[0])+'°';
+        var p=d.daily.precipitation_probability_max[0];
+        chuva.textContent='Chance de chuva: '+(p==null?'—':p+'%');
+      }
+      if(tempoCache[slugCidade]){ mostra(tempoCache[slugCidade]); return; }
+      temp.textContent='—°C'; cond.textContent='Carregando previsão…'; mm.textContent='—'; chuva.textContent='Chance de chuva: —';
+      fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(nome)+'&count=5&language=pt&format=json')
+        .then(function(r){return r.json()})
+        .then(function(g){
+          var loc=(g.results||[]).filter(function(x){return x.admin1==='São Paulo';})[0]||(g.results||[])[0];
+          if(!loc) throw new Error('sem local');
+          return fetch('https://api.open-meteo.com/v1/forecast?latitude='+loc.latitude+'&longitude='+loc.longitude+'&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=America%2FSao_Paulo&forecast_days=1');
+        })
+        .then(function(r){return r.json()})
+        .then(function(d){ tempoCache[slugCidade]=d; if(document.getElementById('cidade-nome').textContent===nome) mostra(d); })
+        .catch(function(){ if(document.getElementById('cidade-nome').textContent===nome) cond.textContent='Previsão indisponível no momento'; });
+    }
+    function abrirCidade(botao, rolar){
+      var slugCidade=botao.dataset.cidade, nome=botao.dataset.nome;
+      document.querySelectorAll('button.cidade').forEach(function(b){
+        var ativa=b===botao; b.classList.toggle('ativa',ativa); b.setAttribute('aria-pressed',ativa?'true':'false');
+      });
+      document.getElementById('cidade-nome').textContent=nome;
+      var ident=identidadeCidade[slugCidade];
+      if(ident){
+        var faixa=document.getElementById('cidade-faixa');
+        faixa.style.background=ident.accent; faixa.style.color=ident.onAccent;
+        document.getElementById('cidade-listra').style.background=ident.secondary;
+        document.getElementById('cidade-motivo').innerHTML=motivoSVG(ident.motif,ident.secondary,ident.onAccent,ident.accent);
+        document.getElementById('cidade-traco').textContent=ident.trait+'. As cores desta página vêm da bandeira e do brasão de '+nome+'.';
+        var apelido=apelidoCidade[slugCidade];
+        var elApelido=document.getElementById('cidade-apelido');
+        elApelido.hidden=!apelido; elApelido.textContent=apelido||''; elApelido.style.color=ident.secondary;
+        var chips=[document.getElementById('cidade-sub'),document.getElementById('cidade-pop'),document.getElementById('cidade-sede')];
+        chips.forEach(function(c){c.style.background=ident.onAccent;c.style.color=ident.accent;});
+        document.getElementById('cidade-pop').textContent=ident.pop.toLocaleString('pt-BR')+' habitantes';
+        document.getElementById('cidade-sede').hidden = slugCidade!=='piracicaba';
+      }
+      document.getElementById('cidade-sub').textContent=(subPorCidade[slugCidade]||'')+' · RMP';
+      var grade=document.getElementById('cidade-noticias'); grade.innerHTML='';
+      var achou=0;
+      document.querySelectorAll('#noticias .card').forEach(function(card){
+        var cidades=(card.dataset.cidades||'').split(' ');
+        if(cidades.indexOf('todas')>-1 || cidades.indexOf(slugCidade)>-1){
+          var copia=card.cloneNode(true); copia.style.display=''; grade.appendChild(copia); achou++;
+        }
+      });
+      document.getElementById('cidade-vazia').hidden = achou>0;
+      var view=document.getElementById('cidade-view'); view.hidden=false;
+      if(history.replaceState) history.replaceState(null,'','#cidade/'+slugCidade);
+      tempoCidade(nome, slugCidade);
+      if(rolar!==false) view.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    function fecharCidade(){
+      document.getElementById('cidade-view').hidden=true;
+      document.querySelectorAll('button.cidade').forEach(function(b){b.classList.remove('ativa');b.setAttribute('aria-pressed','false');});
+      if(history.replaceState) history.replaceState(null,'','#cidades');
+      document.getElementById('cidades').scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    document.querySelectorAll('button.cidade').forEach(function(b){
+      b.addEventListener('click',function(){ abrirCidade(b); });
+    });
+    document.getElementById('cidade-voltar').addEventListener('click',fecharCidade);
+    (function(){
+      var m=location.hash.match(/^#cidade\/([a-z0-9-]+)$/);
+      if(m){ var b=document.querySelector('button.cidade[data-cidade="'+m[1]+'"]'); if(b) abrirCidade(b,false); }
+    })();
   </script>
 </body>
 </html>

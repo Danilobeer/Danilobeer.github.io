@@ -992,6 +992,14 @@
       "route": "/contato",
       "kind": "atualizacao",
       "changes": "Localização pública da DPCorp trocada de Piracicaba/SP para São Paulo/SP, Brasil (decisão do Danilo): tagline da fonte única data/grupo.json em pt/en/es com campo localizacao, rodapés da home e do contato, llms.txt e textos comerciais de implantação do Pode Gastar e do Ponto de Partida. Os apps acompanham pelo rodapé que lê data/grupo.json, sem rebuild. Mantidos de propósito: PiraCidade (notícias de Piracicaba e das 24 cidades da RMP), Look Beer® (cervejaria artesanal de Piracicaba/SP), categoria Piracicaba do quiz Sabe Mais e padrão de latitude/longitude do Aconchego. Instagram @grupodpcorp e Facebook oficial seguem ativos na fonte única."
+    },
+    {
+      "title": "PiraCidade — página de cada cidade",
+      "version": "portal",
+      "date": "2026-12-13",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Correção da navegação por cidade em /piracidade: as pílulas das 24 cidades eram só texto e agora são botões que abrem a página da cidade (endereço #cidade/<slug>), com faixa nas cores da bandeira/brasão, motivo desenhado, traço de identidade, apelido verificado em fonte pública quando existe (17 cidades; sem apelido inventado), população, tempo da cidade via Open-Meteo e notícias só daquela cidade com crédito e link da fonte; cidade sem notícia na edição mostra estado honesto. Identidade-mãe creme/verde-escuro/dourado mantida; contadores intactos."
     }
   ]
 }
