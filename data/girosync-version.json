@@ -1,1 +1,10 @@
-{"apk":"GiroSyncGlobal-v2.0.5-SemAuth.apk","app":"GiroSync Global","changelog":"Sincronização remota removida e declarada: não há endpoint nem envio automático, os dados do inventário ficam só no aparelho. Exportação/importação local real por arquivo (fechamento JSON, CSV, backup, importar carga JSON/CSV) com aviso antes de compartilhar. Sem CDN: visual, gráfico e ícones embutidos, funciona offline. Simulação de lote, registro manual e código de conferência local rotulados honestamente (sem AR/IA/OCR/SOC).","date":"2026-12-12","package":"br.com.dpcorp.girosync","version":"2.0.5","versionCode":25,"versionName":"2.0.5"}
+{
+  "apk": "GiroSyncGlobal-v2.0.6-SemAuth.apk",
+  "app": "GiroSync Global",
+  "changelog": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar. Sincronização remota removida e declarada: não há endpoint nem envio automático, os dados do inventário ficam só no aparelho. Exportação/importação local real por arquivo (fechamento JSON, CSV, backup, importar carga JSON/CSV) com aviso antes de compartilhar. Sem CDN: visual, gráfico e ícones embutidos, funciona offline. Simulação de lote, registro manual e código de conferência local rotulados honestamente (sem AR/IA/OCR/SOC).",
+  "date": "2026-12-13",
+  "package": "br.com.dpcorp.girosync",
+  "version": "2.0.6",
+  "versionCode": 26,
+  "versionName": "2.0.6"
+}

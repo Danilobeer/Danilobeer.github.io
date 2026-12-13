@@ -1,10 +1,10 @@
 {
   "app": "Dpify",
   "package": "br.com.dpcorp.dpify",
-  "version": "1.0.7",
-  "versionName": "1.0.7",
-  "versionCode": 8,
-  "date": "2026-12-12",
-  "apk": "Dpify-v1.0.7-SemAuth.apk",
-  "changelog": "Abertura real de arquivos pelo seletor do Android (SAF): abrir no app certo, navegar em pastas autorizadas, compartilhar o arquivo em si, favoritos, recentes, pré-visualização, renomear e excluir onde a pasta permite. Sem permissão ampla de armazenamento."
+  "version": "1.0.8",
+  "versionName": "1.0.8",
+  "versionCode": 9,
+  "date": "2026-12-13",
+  "apk": "Dpify-v1.0.8-SemAuth.apk",
+  "changelog": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar. Abertura real de arquivos pelo seletor do Android (SAF): abrir no app certo, navegar em pastas autorizadas, compartilhar o arquivo em si, favoritos, recentes, pré-visualização, renomear e excluir onde a pasta permite. Sem permissão ampla de armazenamento."
 }

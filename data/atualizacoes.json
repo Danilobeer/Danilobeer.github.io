@@ -888,6 +888,14 @@
       "route": "/projetos/corta-cena",
       "kind": "atualizacao",
       "changes": "Funcionalidade + uso óbvio a pedido do dono (não viu funcionalidade): primeira tela explica o app em uma frase com passos 1-2-3 e exemplo pronto de um toque; corte por toque (✂ Cortar aqui, começar/terminar aqui, sliders de aparar), volume e mudo por clipe, velocidade 0,5×–2×, fade, enquadramento preencher/ajustar, trilha de música de fundo, desfazer, exportação em MP4 quando o aparelho aceita (senão WebM, avisado antes) com botão Compartilhar, manual com mapa dos botões, rodapé do grupo pela fonte central e aviso de atualização ao abrir. Instala por cima da v1.0.5."
+    },
+    {
+      "title": "Dobra!",
+      "version": "v1.0.4",
+      "date": "2026-12-13",
+      "route": "/projetos/dobra",
+      "kind": "atualizacao",
+      "changes": "Identidade visual nova “Forno de Peças” a pedido do dono: ameixa quente, peças coral→âmbar, logo 2+2=4 (ícone, capa e logo do portal coerentes). Padrão novo do grupo: rodapé DPCorp em Configurações e Sobre com logo, link do portal e redes sociais vindos da fonte única data/grupo.json (cache local + fallback embutido; redes ainda “em breve” até as contas existirem — quando existirem, basta atualizar a fonte central, sem rebuild). Manual com mapa anotado da tela (botão a botão, pt/en/es) e verificação de atualização pelo arquivo próprio data/dobra-version.json. Instala por cima da v1.0.3 sem desinstalar."
     }
   ]
 }

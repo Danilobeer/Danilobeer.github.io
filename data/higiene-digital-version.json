@@ -1,1 +1,11 @@
-{"apk":"AEGIS_CORE-v1.0.7-SemAuth.apk","app":"Higiene Digital","changelog":"Auditoria local real do aparelho (apps instalados e permissões sensíveis concedidas, bloqueio de tela, criptografia, patch de segurança, instaladores, acessibilidade, VPN e DNS privado), achados e checklist com botão para o ajuste certo do Android, lembretes de verificação em segundo plano com alarme e notificação. Sem detecção de CVE: nenhum feed de vulnerabilidades é prometido.","date":"2026-12-12","package":"br.com.dpcorp.aegiscore","version":"1.0.7","versionCode":8,"versionName":"1.0.7"}
+{
+  "app": "Higiene Digital",
+  "package": "br.com.dpcorp.aegiscore",
+  "version": "1.0.9",
+  "versionName": "1.0.9",
+  "versionCode": 10,
+  "date": "2026-12-13",
+  "apk": "AEGIS_CORE-v1.0.9-SemAuth.apk",
+  "downloadUrl": "https://drive.google.com/file/d/1a3px9ajUfGpEYKXNGap6TzsDn1rc4hnV/view?usp=drivesdk",
+  "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
+}

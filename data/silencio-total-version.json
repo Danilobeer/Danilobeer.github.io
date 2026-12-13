@@ -1,1 +1,11 @@
-{"apk":"AdSilence-v1.0.7-SemAuth.apk","app":"Silêncio Total","changelog":"Modo foco real: liga e desliga o Não Perturbe do Android (Prioridade, Só alarmes ou Silêncio total) com temporizador e agendamento diário em segundo plano, avisos do próprio app e atalhos para Bem-estar digital e DNS privado. Não bloqueia outros apps nem anúncios dentro de outros apps.","date":"2026-12-12","package":"br.com.dpcorp.adsilence","version":"1.0.7","versionCode":8,"versionName":"1.0.7"}
+{
+  "app": "Silêncio Total",
+  "package": "br.com.dpcorp.adsilence",
+  "version": "1.0.9",
+  "versionName": "1.0.9",
+  "versionCode": 10,
+  "date": "2026-12-13",
+  "apk": "AdSilence-v1.0.9-SemAuth.apk",
+  "downloadUrl": "https://drive.google.com/file/d/1HaqdRlI7WIDTjaSmHvlmOBglQRzdiJ8b/view?usp=drivesdk",
+  "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
+}

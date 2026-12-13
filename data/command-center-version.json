@@ -1,1 +1,11 @@
-{"apk":"DPCorpCommandCenter-v2.5.1-SemAuth.apk","app":"DPCorp Command Center","changelog":"Validação real de APK antes de instalar (arquivo válido, pacote esperado, versão do arquivo × instalada com aviso de downgrade, assinatura × instalada, espaço livre; assinatura divergente bloqueia e avisa que exige desinstalar), seletor de APK do aparelho, download por URL/JSON baixa e valida primeiro, atalhos Rafael e Ponto de Partida no Início e verificação de atualização pelo arquivo de versão próprio.","date":"2026-12-12","package":"br.com.dpcorp.monitor","version":"2.5.1","versionCode":32,"versionName":"2.5.1"}
+{
+  "app": "DPCorp Command Center",
+  "package": "br.com.dpcorp.monitor",
+  "version": "2.5.3",
+  "versionName": "2.5.3",
+  "versionCode": 34,
+  "date": "2026-12-13",
+  "apk": "DPCorpCommandCenter-v2.5.3-SemAuth.apk",
+  "downloadUrl": "https://drive.google.com/file/d/1JDx2NCi2b2ferhZf3xNgrEuQFAPz7cjf/view?usp=drivesdk",
+  "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
+}

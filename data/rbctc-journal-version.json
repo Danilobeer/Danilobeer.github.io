@@ -1,6 +1,10 @@
 {
- "app": "RBCTC Journal",
- "package": "org.rbctc.journal",
- "version": "1.0.10",
- "apk": "RBCTC_Journal-v1.0.10-SemAuth.apk"
+  "app": "RBCTC Journal",
+  "package": "org.rbctc.journal",
+  "version": "1.0.11",
+  "apk": "RBCTC_Journal-v1.0.11-SemAuth.apk",
+  "versionName": "1.0.11",
+  "versionCode": 12,
+  "date": "2026-12-13",
+  "changelog": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar. "
 }
