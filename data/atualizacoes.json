@@ -560,6 +560,334 @@
       "route": "/projetos/linha-certa",
       "kind": "atualizacao",
       "changes": "Personalidade + toque a pedido do dono: identidade neon violeta/rosa com logo novo (peça em T sobre a linha completa) mantendo o modo escuro aprovado; controle por toque direto no tabuleiro — arrastar move casa a casa, toque gira, arrastar para baixo acelera, deslize rápido cai e deslize para cima guarda, com tutorial na primeira partida e vibração; botões e teclado mantidos. Manual visual anotado com diagrama numerado botão a botão, rodapé do grupo nas Configurações lendo a fonte central (data/grupo.json) e verificação de atualização pelo arquivo próprio. Instala por cima da v1.0.3."
+    },
+    {
+      "title": "DPCorp Command Center",
+      "version": "v2.5.2",
+      "date": "2026-12-13",
+      "route": "/projetos/dpcorp-command-center",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "Higiene Digital",
+      "version": "v1.0.8",
+      "date": "2026-12-13",
+      "route": "/projetos/aegis-core",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "Silêncio Total",
+      "version": "v1.0.8",
+      "date": "2026-12-13",
+      "route": "/projetos/aegis-core",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "Rede em Foco",
+      "version": "v2.1.9",
+      "date": "2026-12-13",
+      "route": "/projetos/dpnetcontrol",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "Arquivo Fácil",
+      "version": "v2.4.8",
+      "date": "2026-12-13",
+      "route": "/projetos/dp-files",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "PingRadar",
+      "version": "v1.3.7",
+      "date": "2026-12-13",
+      "route": "/projetos/dpradar",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "MultiTela",
+      "version": "v2.3.7",
+      "date": "2026-12-13",
+      "route": "/projetos/dpmultitela",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "Aconchego",
+      "version": "v1.6.7",
+      "date": "2026-12-13",
+      "route": "/projetos/aconchego",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "Rascunho",
+      "version": "v1.0.8",
+      "date": "2026-12-13",
+      "route": "/projetos/rascunho",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "NoAr",
+      "version": "v1.0.8",
+      "date": "2026-12-13",
+      "route": "/projetos/noar",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "EscalaFlow 5x2",
+      "version": "v1.3.5",
+      "date": "2026-12-13",
+      "route": "/projetos/escalaflow",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "GiroSync Global",
+      "version": "v2.0.6",
+      "date": "2026-12-13",
+      "route": "/projetos/girosync",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "RBCTC Journal",
+      "version": "v1.0.11",
+      "date": "2026-12-13",
+      "route": "/projetos/rbctc",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "RBCTC Portal",
+      "version": "v1.1.2",
+      "date": "2026-12-13",
+      "route": "/projetos/rbctc",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "FalaPro",
+      "version": "v1.0.5",
+      "date": "2026-12-13",
+      "route": "/projetos/falapro",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "Look BrewLab 4.0",
+      "version": "v1.1.6",
+      "date": "2026-12-13",
+      "route": "/projetos/look-brewlab",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "TurnoCerto",
+      "version": "v1.0.7",
+      "date": "2026-12-13",
+      "route": "/projetos/dp-shift-ops",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "Decupagem",
+      "version": "v1.0.8",
+      "date": "2026-12-13",
+      "route": "/projetos/decupagem",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "Protocolo",
+      "version": "v1.0.5",
+      "date": "2026-12-13",
+      "route": "/projetos/protocolo",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "Margem Livre",
+      "version": "v1.0.5",
+      "date": "2026-12-13",
+      "route": "/projetos/fiscal-margem",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "Look Beer®",
+      "version": "v1.0.7",
+      "date": "2026-12-13",
+      "route": "/projetos/look-beer",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "KineticPulse",
+      "version": "v1.0.9",
+      "date": "2026-12-13",
+      "route": "/projetos/kinetic-pulse",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "TouchLab",
+      "version": "v1.0.9",
+      "date": "2026-12-13",
+      "route": "/projetos/touchlab",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "Pode Gastar",
+      "version": "v1.0.5",
+      "date": "2026-12-13",
+      "route": "/projetos/pode-gastar",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "CortaCena",
+      "version": "v1.0.5",
+      "date": "2026-12-13",
+      "route": "/projetos/corta-cena",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "CapaPronta",
+      "version": "v1.0.5",
+      "date": "2026-12-13",
+      "route": "/projetos/capa-pronta",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "Mesa de Jogos",
+      "version": "v1.0.5",
+      "date": "2026-12-13",
+      "route": "/projetos/mesa-de-jogos",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "Sabe Mais",
+      "version": "v1.0.5",
+      "date": "2026-12-13",
+      "route": "/projetos/sabe-mais",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "Sucuri",
+      "version": "v1.0.4",
+      "date": "2026-12-13",
+      "route": "/projetos/sucuri",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "Rebate!",
+      "version": "v1.0.5",
+      "date": "2026-12-13",
+      "route": "/projetos/rebate",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "Desarma!",
+      "version": "v1.0.4",
+      "date": "2026-12-13",
+      "route": "/projetos/desarma",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "Linha Certa",
+      "version": "v1.0.5",
+      "date": "2026-12-13",
+      "route": "/projetos/linha-certa",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "Dobra!",
+      "version": "v1.0.5",
+      "date": "2026-12-13",
+      "route": "/projetos/dobra",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "Grade Nove",
+      "version": "v1.0.5",
+      "date": "2026-12-13",
+      "route": "/projetos/grade-nove",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "Lembra!",
+      "version": "v1.0.5",
+      "date": "2026-12-13",
+      "route": "/projetos/lembra",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "Desliza",
+      "version": "v1.0.4",
+      "date": "2026-12-13",
+      "route": "/projetos/desliza",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "Dpify",
+      "version": "v1.0.8",
+      "date": "2026-12-13",
+      "route": "/projetos/dpify",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "CaixaPronta",
+      "version": "v1.0.4",
+      "date": "2026-12-13",
+      "route": "/projetos/caixa-pronta",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "Ponto de Partida",
+      "version": "v1.0.1",
+      "date": "2026-12-13",
+      "route": "/projetos/ponto-de-partida",
+      "changes": "Ícone novo na tela inicial: símbolo próprio do app (adaptive icon), igual ao logo do portal, e nome do app corrigido no launcher. Instale por cima da versão anterior, sem desinstalar.",
+      "kind": "atualizacao"
+    },
+    {
+      "title": "Portfólio do grupo",
+      "version": "portal",
+      "date": "2026-12-13",
+      "route": "/portfolio",
+      "kind": "atualizacao",
+      "changes": "Seção Portfólio do grupo publicada em /portfolio e na home: quatro frentes com logo, cores e selo próprios (aplicativos DPCorp; Look Beer® / Look BrewLab 4.0, sem endereço; RBCTC Diamond Open Access, editorialmente independente; PiraCidade como vitrine com logo aprovado e Instagram @piracidades, sem cerveja e sem virar aplicativo). Portfólio é vitrine: contadores seguem 49 ativos no total, 47 públicos e 2 hubs internos — PiraCidade não entra no contador de aplicativos. Menu ganhou o link Portfólio (desktop e celular) e data/grupo.json passou a registrar as frentes do grupo na fonte única."
+    },
+    {
+      "title": "CortaCena",
+      "version": "v1.0.6",
+      "date": "2026-12-13",
+      "route": "/projetos/corta-cena",
+      "kind": "atualizacao",
+      "changes": "Funcionalidade + uso óbvio a pedido do dono (não viu funcionalidade): primeira tela explica o app em uma frase com passos 1-2-3 e exemplo pronto de um toque; corte por toque (✂ Cortar aqui, começar/terminar aqui, sliders de aparar), volume e mudo por clipe, velocidade 0,5×–2×, fade, enquadramento preencher/ajustar, trilha de música de fundo, desfazer, exportação em MP4 quando o aparelho aceita (senão WebM, avisado antes) com botão Compartilhar, manual com mapa dos botões, rodapé do grupo pela fonte central e aviso de atualização ao abrir. Instala por cima da v1.0.5."
     }
   ]
 }

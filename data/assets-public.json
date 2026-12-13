@@ -479,8 +479,8 @@
       "package": "br.com.dpcorp.dpfinancas",
       "route": "/projetos/pode-gastar",
       "slug": "pode-gastar",
-      "summary": "Controle financeiro pessoal offline: Safe-to-Spend semanal, patrimônio líquido, planejador de dívidas avalanche/bola de neve, contas fixas, metas e valores emprestados — em reais, sem conta e sem Firebase.",
-      "version": "v1.0.4",
+      "summary": "Controle financeiro pessoal offline com semáforo do bolso: o envelope da semana em verde/amarelo/vermelho, Safe-to-Spend, patrimônio líquido, planejador de dívidas avalanche/bola de neve, contas fixas, metas, valores emprestados e manual visual anotado com prints numerados — em reais, sem conta e sem Firebase.",
+      "version": "v1.0.5",
       "visibility": "public"
     },
     {
@@ -494,8 +494,8 @@
       "package": "br.com.dpcorp.dpcurta",
       "route": "/projetos/corta-cena",
       "slug": "corta-cena",
-      "summary": "Editor de vídeo offline no aparelho: linha do tempo, cortes, filtros, textos sobre o vídeo e exportação WebM — sem conta, sem nuvem e sem Firebase.",
-      "version": "v1.0.4",
+      "summary": "Editor de vídeo offline que se explica sozinho (v1.0.6): começo guiado com exemplo pronto, corte por toque (dividir no ponto, aparar deslizando), volume/velocidade/fade por clipe, música de fundo, desfazer e exportação MP4/WebM com compartilhar — sem conta.",
+      "version": "v1.0.6",
       "visibility": "public"
     },
     {

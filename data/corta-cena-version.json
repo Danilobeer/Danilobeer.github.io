@@ -1,0 +1,11 @@
+{
+  "app": "CortaCena",
+  "package": "br.com.dpcorp.dpcurta",
+  "version": "1.0.6",
+  "versionName": "1.0.6",
+  "versionCode": 7,
+  "date": "2026-12-13",
+  "apk": "DPCurta-v1.0.6-SemAuth.apk",
+  "changelog": "Funcionalidade + uso óbvio a pedido do dono (não viu funcionalidade): primeira tela explica o app em uma frase com passos 1-2-3 e exemplo pronto de um toque; corte por toque (✂ Cortar aqui, começar/terminar aqui, sliders de aparar), volume e mudo por clipe, velocidade 0,5×–2×, fade, enquadramento preencher/ajustar, trilha de música de fundo, desfazer, exportação em MP4 quando o aparelho aceita (senão WebM, avisado antes) com botão Compartilhar, manual com mapa dos botões, rodapé do grupo pela fonte central e aviso de atualização ao abrir. Instala por cima da v1.0.5.",
+  "downloadUrl": "https://drive.google.com/file/d/1fFlST3Y7LX8hW2Bq3oRjGzlQSkAWVXsI/view?usp=drivesdk"
+}

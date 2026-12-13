@@ -2,6 +2,46 @@
   "_comment": "Fonte de dados da aba Novidades (/novidades). Ordem: do lançamento MAIS RECENTE para o mais antigo. Para anunciar um lançamento novo, adicione um objeto no TOPO desta lista (e, se quiser, um <item> no feed.xml). Campos: title, type (app|jogo|projeto|portal), version, date (AAAA-MM-DD), cover (capa em /assets — exibida quando o arquivo já estiver no GitHub; sem o arquivo, o cartão mostra o monograma), route, summary, badge.",
   "items": [
     {
+      "title": "CortaCena",
+      "version": "v1.0.6",
+      "date": "2026-12-13",
+      "type": "app",
+      "route": "/projetos/corta-cena",
+      "cover": "/assets/logos/corta-cena.webp",
+      "summary": "Editor que se explica sozinho: exemplo pronto, corte por toque, música de fundo, desfazer e exportação MP4/WebM com compartilhar.",
+      "badge": "ATUALIZAÇÃO"
+    },
+    {
+      "title": "Portfólio do grupo",
+      "version": "portal",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/portfolio",
+      "cover": "/assets/logo-dpcorp.webp",
+      "summary": "Nova seção do portal reunindo as frentes do grupo com identidade própria: aplicativos DPCorp, Look Beer® / Look BrewLab 4.0, revista RBCTC e o PiraCidade, portal de notícias de Piracicaba e das 24 cidades da RMP, como projeto independente debaixo do grupo.",
+      "badge": "NOVIDADE"
+    },
+    {
+      "title": "Pode Gastar",
+      "version": "v1.0.5",
+      "date": "2026-12-13",
+      "type": "app",
+      "route": "/projetos/pode-gastar",
+      "cover": "/assets/logos/pode-gastar.webp",
+      "summary": "Nova identidade Semáforo do bolso: o envelope da semana em verde/amarelo/vermelho, abas com ícones, começo em 1 minuto e manual visual anotado com prints numerados botão a botão.",
+      "badge": "ATUALIZAÇÃO"
+    },
+    {
+      "title": "Ícones novos nos apps",
+      "version": "39 apps",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/atualizacoes",
+      "cover": "/assets/logos/dpcorp-command-center.webp",
+      "summary": "Os ícones instalados agora são o logo de cada app: símbolo próprio em adaptive icon (igual ao portal) e nome corrigido no launcher, em 39 apps. Instale por cima, sem desinstalar.",
+      "badge": "ATUALIZAÇÃO"
+    },
+    {
       "title": "Linha Certa",
       "version": "v1.0.4",
       "date": "2026-12-13",
