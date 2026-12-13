@@ -1064,6 +1064,14 @@
       "route": "/",
       "kind": "atualizacao",
       "changes": "Logos desenhados novos para Higiene Digital (escudo com brilho), Silêncio Total (lua), DP Creator Hub, Margem Livre, Core Studios, Pode Gastar (semáforo), CapaPronta, Sabe Mais (livro), Lembra! (pares), Dpify e CaixaPronta; capas novas com identidade (cor, símbolo grande, nome e frase) para 41 projetos, incluindo NoAr, Rascunho, Aconchego, FalaPro, Decupagem, Protocolo, TouchLab, EscalaFlow 5x2, Mesa de Jogos, Linha Certa, Dobra!, Grade Nove, Desliza e Ponto de Partida; arte embutida em base64 para aparecer ao vivo sem depender de upload de binário; emblema do card maior; páginas de projeto atualizadas."
+    },
+    {
+      "title": "Portal próprio da RBCTC no ar",
+      "version": "portal",
+      "date": "2026-12-13",
+      "route": "/rbctc",
+      "kind": "atualizacao",
+      "changes": "Portal próprio da RBCTC publicado em /rbctc (Azul Petróleo #004B87, Âmbar #B86B1B, Verde #2D7A4C, marca hexagonal): capa editorial, sobre a revista Diamond Open Access CC-BY 4.0 com independência editorial, 30 artigos republicados CC-BY 4.0 com crédito completo e leitura interna (6 com texto completo), 28 referências internacionais verificadas no Crossref, submissão/normas com fluxo em preparação declarado, corpo editorial só com nomes reais, contato acadêmico e apps Journal/Portal. Tema claro/escuro/automático, interface pt/en/es, busca e filtros. Página do grupo, portfólio e data/grupo.json apontam para o portal da revista; contadores intactos (50/48/2), portal não é app novo. Domínio definitivo e ISSN seguem pendentes."
     }
   ]
 }

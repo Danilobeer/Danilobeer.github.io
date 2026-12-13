@@ -67,7 +67,9 @@
         "nome": "RBCTC — Revista Brasileira de Ciência e Tecnologia Cervejeira",
         "tipo": "revista científica Diamond Open Access",
         "selo": "Projeto independente do grupo",
-        "url": "https://danilobeer.github.io/projetos/rbctc"
+        "url": "https://danilobeer.github.io/rbctc",
+        "endereco_temporario": true,
+        "nota": "Portal próprio da revista em endereço temporário dentro do portal do grupo; domínio definitivo e ISSN em preparação. Independência editorial mantida."
       },
       {
         "nome": "PiraCidade",

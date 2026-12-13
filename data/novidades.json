@@ -2,6 +2,16 @@
   "_comment": "Fonte de dados da aba Novidades (/novidades). Ordem: do lançamento MAIS RECENTE para o mais antigo. Para anunciar um lançamento novo, adicione um objeto no TOPO desta lista (e, se quiser, um <item> no feed.xml). Campos: title, type (app|jogo|projeto|portal), version, date (AAAA-MM-DD), cover (capa em /assets — exibida quando o arquivo já estiver no GitHub; sem o arquivo, o cartão mostra o monograma), route, summary, badge.",
   "items": [
     {
+      "title": "Portal próprio da RBCTC no ar",
+      "version": "portal",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/rbctc",
+      "cover": "/assets/logos/rbctc.webp",
+      "summary": "A Revista Brasileira de Ciência e Tecnologia Cervejeira ganhou portal próprio em endereço temporário, com identidade editorial completa, 30 artigos republicados em acesso aberto com crédito, 28 referências internacionais, normas de submissão e leitura dentro do portal.",
+      "badge": "NOVIDADE"
+    },
+    {
       "title": "Cards do portal com logo e capa próprios",
       "version": "portal",
       "date": "2026-12-13",
