@@ -1,7 +1,7 @@
 {
   "schema": "dpcorp-grupo",
   "schema_version": 1,
-  "atualizado_em": "2026-12-13",
+  "atualizado_em": "2026-12-14",
   "grupo": {
     "nome": "DPCorp",
     "nome_completo": "DPCorp — Grupo DP",
@@ -12,7 +12,9 @@
     },
     "logo_url": "https://danilobeer.github.io/assets/logo-dpcorp.webp",
     "logo_alt": "Logotipo DPCorp",
-    "localizacao": "São Paulo/SP, Brasil"
+    "localizacao": "São Paulo/SP, Brasil",
+    "email_oficial": "grupodpcore@gmail.com",
+    "email_contato": "grupodpcore@gmail.com"
   },
   "portal": {
     "nome": "Portal DPCorp",
@@ -54,14 +56,17 @@
         "selo": "Frente de tecnologia do grupo",
         "url": "https://danilobeer.github.io/#ecossistema",
         "instagram": "https://www.instagram.com/grupodpcorp/",
-        "facebook": "https://www.facebook.com/profile.php?id=61597219213300"
+        "facebook": "https://www.facebook.com/profile.php?id=61597219213300",
+        "email": "grupodpcore@gmail.com"
       },
       {
         "nome": "Look Beer® / Look BrewLab 4.0",
         "tipo": "cerveja artesanal",
         "selo": "Projeto independente do grupo",
         "url": "https://danilobeer.github.io/projetos/look-beer",
-        "instagram": "https://www.instagram.com/lookbeeroficial/"
+        "instagram": "https://www.instagram.com/lookbeeroficial/",
+        "email": "lookbeer.adm@gmail.com",
+        "instagram_status": "ativo_conectado"
       },
       {
         "nome": "RBCTC — Revista Brasileira de Ciência e Tecnologia Cervejeira",
@@ -69,7 +74,9 @@
         "selo": "Projeto independente do grupo",
         "url": "https://danilobeer.github.io/rbctc",
         "endereco_temporario": true,
-        "nota": "Portal próprio da revista em endereço temporário dentro do portal do grupo; domínio definitivo e ISSN em preparação. Independência editorial mantida."
+        "nota": "Portal próprio da revista em endereço temporário dentro do portal do grupo; domínio definitivo e ISSN em preparação. Independência editorial mantida.",
+        "email": "revistarbctc@gmail.com",
+        "redes_status": "sem_perfil_criado"
       },
       {
         "nome": "PiraCidade",
