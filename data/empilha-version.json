@@ -1,0 +1,11 @@
+{
+  "app": "Empilha!",
+  "package": "br.com.dpcorp.empilha",
+  "version": "1.0.0",
+  "versionName": "1.0.0",
+  "versionCode": 1,
+  "date": "2026-12-14",
+  "apk": "Empilha-v1.0.0-SemAuth.apk",
+  "changelog": "Lançamento do Empilha!: identidade própria, pt/en/es, tema claro/escuro/automático, manual visual anotado, rodapé do grupo e aviso de atualização. Offline, sem conta obrigatória.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1INGusiLA7NKJ68kSltFgjT4kcomT3MyA&export=download&confirm=t"
+}

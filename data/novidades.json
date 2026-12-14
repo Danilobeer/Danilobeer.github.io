@@ -2,6 +2,13 @@
   "_comment": "Fonte de dados da aba Novidades (/novidades). Ordem: do lançamento MAIS RECENTE para o mais antigo. Para anunciar um lançamento novo, adicione um objeto no TOPO desta lista (e, se quiser, um <item> no feed.xml). Campos: title, type (app|jogo|projeto|portal), version, date (AAAA-MM-DD), cover (capa em /assets — exibida quando o arquivo já estiver no GitHub; sem o arquivo, o cartão mostra o monograma), route, summary, badge.",
   "items": [
     {
+      "data": "2026-12-14",
+      "titulo": "10 jogos novos no catálogo (lote 1)",
+      "texto": "Soma!, Trilha Verde, Empilha!, Quebra-Muro, Pingue-Pongue, Campo Limpo, Nove Certo, Pares do Quintal, Palavra do Dia e Quatro em Linha: identidade própria, pt/en/es, offline e sem conta obrigatória.",
+      "link": "/#ecossistema",
+      "categoria": "Jogos"
+    },
+    {
       "data": "2026-12-13",
       "titulo": "Textos do portal atualizados: backend próprio no Supabase",
       "texto": "Revisamos os textos de todo o portal: os aplicativos seguem offline-first, sem login obrigatório e sem nuvem obrigatória, e o backend do ecossistema é o Supabase, com login opcional.",

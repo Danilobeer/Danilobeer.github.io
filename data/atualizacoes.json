@@ -1148,6 +1148,14 @@
       "titulo": "Textos do portal atualizados: backend próprio no Supabase",
       "texto": "Limpeza completa das referências antigas nos textos públicos do portal (páginas, manuais, registros e feed): formulações equivalentes e verdadeiras — offline-first, sem login obrigatório, sem nuvem obrigatória — e Backend Fase 2 — Supabase no painel do dono.",
       "categoria": "Portal"
+    },
+    {
+      "changes": "Lançamento de 10 jogos novos adaptados de mecânicas clássicas de código aberto (licenças permissivas, créditos nos apps), com identidade própria, manual visual anotado, tema claro/escuro/automático e pt/en/es.",
+      "date": "2026-12-14",
+      "kind": "lancamento",
+      "route": "/#ecossistema",
+      "title": "Jogos novos — lote 1",
+      "version": "v1.0.0"
     }
   ]
 }

@@ -1,0 +1,11 @@
+{
+  "app": "Pingue-Pongue",
+  "package": "br.com.dpcorp.pinguepongue",
+  "version": "1.0.0",
+  "versionName": "1.0.0",
+  "versionCode": 1,
+  "date": "2026-12-14",
+  "apk": "PinguePongue-v1.0.0-SemAuth.apk",
+  "changelog": "Lançamento do Pingue-Pongue: identidade própria, pt/en/es, tema claro/escuro/automático, manual visual anotado, rodapé do grupo e aviso de atualização. Offline, sem conta obrigatória.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=11aD-q9JGL4APqZ6XyGQaAsly9k6C-34z&export=download&confirm=t"
+}
