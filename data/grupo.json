@@ -65,8 +65,12 @@
         "selo": "Projeto independente do grupo",
         "url": "https://danilobeer.github.io/projetos/look-beer",
         "instagram": "https://www.instagram.com/lookbeeroficial/",
+        "facebook": "https://www.facebook.com/profile.php?id=61581573397743",
+        "facebook_nome_pagina": "Cervejaria Look Beer",
+        "facebook_username_status": "sem_username",
         "email": "lookbeer.adm@gmail.com",
-        "instagram_status": "ativo_conectado"
+        "instagram_status": "ativo_conectado",
+        "facebook_status": "ativo_conectado"
       },
       {
         "nome": "RBCTC — Revista Brasileira de Ciência e Tecnologia Cervejeira",
