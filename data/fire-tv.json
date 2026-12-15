@@ -15,6 +15,12 @@
       "name": "CineCasa",
       "version": "1.4.4",
       "validated": "2026-12-15"
+    },
+    {
+      "slug": "proa-livre",
+      "name": "Proa Livre",
+      "version": "1.0.0",
+      "validated": "2026-12-15"
     }
   ]
 }
