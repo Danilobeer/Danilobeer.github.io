@@ -1,0 +1,11 @@
+{
+  "app": "Trinca Doce",
+  "package": "br.com.dpcorp.trincadoce",
+  "version": "1.0.0",
+  "versionName": "1.0.0",
+  "versionCode": 1,
+  "date": "2026-12-14",
+  "apk": "TrincaDoce-v1.0.0-SemAuth.apk",
+  "changelog": "Lançamento do Trinca Doce: identidade própria, pt/en/es, tema claro/escuro/automático, manual visual anotado, rodapé do grupo e aviso de atualização. Offline, sem conta obrigatória.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1KUSIwg85RCo9mnZBXjNfMhgTo9N-RKVw&export=download&confirm=t"
+}

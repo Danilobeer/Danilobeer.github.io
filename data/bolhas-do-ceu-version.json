@@ -1,0 +1,11 @@
+{
+  "app": "Bolhas do Céu",
+  "package": "br.com.dpcorp.bolhasdoceu",
+  "version": "1.0.0",
+  "versionName": "1.0.0",
+  "versionCode": 1,
+  "date": "2026-12-14",
+  "apk": "BolhasDoCeu-v1.0.0-SemAuth.apk",
+  "changelog": "Lançamento do Bolhas do Céu: identidade própria, pt/en/es, tema claro/escuro/automático, manual visual anotado, rodapé do grupo e aviso de atualização. Offline, sem conta obrigatória.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1hCbO3KIvfmYCqarZA31Ps1nK4K4IpDCa&export=download&confirm=t"
+}
