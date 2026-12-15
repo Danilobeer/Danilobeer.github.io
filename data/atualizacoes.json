@@ -1244,6 +1244,30 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas da região sincronizada em 15/12/2026: notícias novas de Piracicaba (Rio Piracicaba acima de 5 metros, transbordamento e bloqueios) e de Limeira (Rodovia José Santa Rosa liberada após 110 milímetros de chuva em seis horas; Mostra de Dança do SESI e Kids Pop na terça-feira) com resumos reescritos, títulos próprios, pontos principais, crédito e link para a fonte original, junto das notícias anteriores da edição de 15/12. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — serviços do Semae em Piracicaba e adolescente apreendido em Araras em 15/12/2026",
+      "version": "portal",
+      "date": "2026-12-15",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 15/12/2026: notícias novas de Piracicaba (programação de serviços do Semae para terça-feira, dia 15) e de Araras (adolescente de 17 anos apreendido sob suspeita de matar um jovem com golpe de faca) com resumos reescritos, títulos próprios, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — procurado detido em Pirassununga, armas apreendidas em Rio Claro e mulher morta após agressão em Piracicaba em 15/12/2026",
+      "version": "portal",
+      "date": "2026-12-15",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 15/12/2026: notícias novas de Pirassununga (procurado detido pela PM durante a Operação Impacto), Rio Claro (armas e munições apreendidas pelo 10º BAEP e pelo GAECO) e Piracicaba (mulher morta após agressão em motel), além dos serviços do Semae e do caso de Araras que aguardavam publicação, com resumos reescritos, títulos próprios, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — alagamentos no Morumbi em Piracicaba e rio transbordando em Capivari em 15/12/2026",
+      "version": "portal",
+      "date": "2026-12-15",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 15/12/2026: alagamentos no Morumbi (Piracicaba) e rio transbordando em Capivari após as chuvas, Limeira (Sebrae-SP e SAMU/Defesa Civil), Águas de São Pedro (Aprecesp) e Paixão de Cristo 2027, além das notícias que aguardavam publicação, com resumos reescritos, títulos próprios, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }
