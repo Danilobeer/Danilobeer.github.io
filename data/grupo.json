@@ -82,7 +82,9 @@
         "email": "revistarbctc@gmail.com",
         "instagram": "https://www.instagram.com/rbctc.oficial/",
         "instagram_handle": "@rbctc.oficial",
-        "instagram_status": "ativo_conectado"
+        "instagram_status": "ativo_conectado",
+        "facebook": null,
+        "facebook_status": "pendente_criacao_kit_pronto"
       },
       {
         "nome": "PiraCidade",
@@ -92,7 +94,10 @@
         "instagram": "https://www.instagram.com/piracidadeoficial/",
         "nota": "Veículo privado, sem vínculo com a Prefeitura; endereço temporário dentro do portal do grupo, domínio definitivo em breve (domínios por último).",
         "endereco_temporario": true,
-        "instagram_handle": "@piracidadeoficial"
+        "instagram_handle": "@piracidadeoficial",
+        "facebook": null,
+        "facebook_status": "pendente_criacao_kit_pronto",
+        "instagram_status": "ativo_conectado"
       },
       {
         "nome": "Projeto Olhar Atento",
