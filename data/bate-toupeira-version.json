@@ -1,0 +1,11 @@
+{
+  "app": "Bate Toupeira",
+  "package": "br.com.dpcorp.batetoupeira",
+  "version": "1.0.0",
+  "versionName": "1.0.0",
+  "versionCode": 1,
+  "date": "2026-12-15",
+  "apk": "BateToupeira-v1.0.0-SemAuth.apk",
+  "changelog": "Lançamento do Bate Toupeira: identidade própria, pt/en/es, tema claro/escuro/automático, manual visual anotado, rodapé do grupo e aviso de atualização. Offline, sem conta obrigatória.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1ZxHXxRtF2ljh1VQc3-PnrFYSlVHxCWY0&export=download&confirm=t"
+}

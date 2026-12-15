@@ -1,0 +1,11 @@
+{
+  "app": "Corre, Dino!",
+  "package": "br.com.dpcorp.corredino",
+  "version": "1.0.0",
+  "versionName": "1.0.0",
+  "versionCode": 1,
+  "date": "2026-12-15",
+  "apk": "CorreDino-v1.0.0-SemAuth.apk",
+  "changelog": "Lançamento do Corre, Dino!: identidade própria, pt/en/es, tema claro/escuro/automático, manual visual anotado, rodapé do grupo e aviso de atualização. Offline, sem conta obrigatória.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1PxPpE_cW1QNfeK-pgojXPIHuFXI7Iok5&export=download&confirm=t"
+}
