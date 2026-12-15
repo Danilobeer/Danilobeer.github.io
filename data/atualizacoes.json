@@ -1356,6 +1356,14 @@
       "route": "/fire-tv",
       "title": "Fire TV lote 1 — Arquivo Fácil + CineCasa",
       "version": "v2.4.11 / v1.4.4"
+    },
+    {
+      "title": "PiraCidade — três notícias de Araras em 15/12/2026",
+      "version": "portal",
+      "date": "2026-12-15",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 15/12/2026: três notícias de Araras (procurado localizado em patrulhamento tático, descarte irregular de lixo na Avenida Francisco Borges e criança de 2 anos com hematomas após denúncia), com resumos reescritos, títulos próprios, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }

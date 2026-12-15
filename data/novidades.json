@@ -3,6 +3,13 @@
   "items": [
     {
       "data": "2026-12-15",
+      "titulo": "PiraCidade — três notícias de Araras em 15/12/2026",
+      "texto": "Novas notícias no PiraCidade: em Araras, patrulhamento tático localiza homem procurado pela Justiça, moradores registram descarte irregular de lixo na Avenida Francisco Borges e denúncia leva à localização de criança de 2 anos com hematomas, com crédito e link para a fonte original.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-15",
       "titulo": "📺 Funciona na Fire TV: Arquivo Fácil e CineCasa prontos para o controle remoto",
       "texto": "Nova aba Funciona na Fire TV no portal e na Central, com o selo Pronto para Fire TV. Arquivo Fácil v2.4.11 e CineCasa v1.4.4 ganharam navegação completa pelas setas, OK e Voltar, foco visível grande e layout de TV leve e rápido. Os demais aplicativos entram em lotes, só com o selo depois de validados no controle.",
       "link": "/fire-tv",
