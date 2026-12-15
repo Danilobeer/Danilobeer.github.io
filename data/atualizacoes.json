@@ -1188,6 +1188,22 @@
       "route": "/#ecossistema",
       "kind": "lancamento",
       "changes": "Lançamento de Rei da Praça, Damas da Feira, Vira-Vira, Paciência Boa, Liga Peças, Pinta Grade, Empurra Caixa, Bolhas do Céu, Trinca Doce, Caminho Curto, com APK público na pasta separada de downloads, páginas completas com galeria e manual visual anotado, version.json próprio e contadores em 70 ativos (68 públicos, 2 hubs internos)."
+    },
+    {
+      "title": "Lote 3: 10 novos jogos v1.0.0",
+      "version": "v1.0.0",
+      "date": "2026-12-15",
+      "route": "/#ecossistema",
+      "kind": "lancamento",
+      "changes": "Lançamento de Corre, Dino!, Voo Curto, Cinco em Linha, Bate Toupeira, Saída Certa, Libera o Rei, Cesta Certa, Banana Voadora, Peixe Faminto, Defende a Horta, com APK público na pasta separada de downloads, páginas completas com galeria e manual visual anotado, version.json próprio e contadores em 80 ativos (78 públicos, 2 hubs internos)."
+    },
+    {
+      "title": "Começa Certo v1.0.0 (demonstração/piloto)",
+      "version": "v1.0.0",
+      "date": "2026-12-15",
+      "route": "/projetos/comeca-certo",
+      "kind": "lancamento",
+      "changes": "Lançamento do Começa Certo v1.0.0: APK de demonstração/piloto com página do negócio, agendamento, agenda, caixa, comissões, cadastros, personalização de marca, relatórios e planos sem comissão; página completa com galeria e manual visual anotado, version.json próprio sem download público nesta etapa de testes e contadores em 81 ativos (79 públicos, 2 hubs internos)."
     }
   ]
 }

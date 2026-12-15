@@ -236,11 +236,12 @@ window.DPCORP_TOTAL_ASSETS = 70;
               <a href="/projetos/preco-certo-pro">📘 <strong>Preço Certo Pro</strong> — Consultor de Preços</a>
               <a href="/projetos/pode-gastar">📘 <strong>Pode Gastar</strong> — Controle Financeiro Pessoal</a>
               <a href="/projetos/caixa-pronta">📘 <strong>CaixaPronta</strong> — Gestão &amp; PDV</a>
+              <a href="/projetos/comeca-certo">📘 <strong>Começa Certo</strong> — Agendamento &amp; Gestão</a>
               <a href="/projetos/ponto-de-partida">📘 <strong>Ponto de Partida</strong> — Viagem &amp; Roteiro</a>
             </div>
           </div>
         <div class="dp-dd-group" style="grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px;">
-            <h5 style="color:#fbbf24;">Jogos &amp; Lógica (31) — APK liberado para baixar</h5>
+            <h5 style="color:#fbbf24;">Jogos &amp; Lógica (41) — APK liberado para baixar</h5>
             <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 12px;">
               <a href="/projetos/mesa-de-jogos">Mesa de Jogos</a>
               <a href="/projetos/sabe-mais">Sabe Mais</a>
@@ -273,6 +274,16 @@ window.DPCORP_TOTAL_ASSETS = 70;
               <a href="/projetos/bolhas-do-ceu">Bolhas do Céu</a>
               <a href="/projetos/trinca-doce">Trinca Doce</a>
               <a href="/projetos/caminho-curto">Caminho Curto</a>
+              <a href="/projetos/corre-dino">Corre, Dino!</a>
+              <a href="/projetos/voo-curto">Voo Curto</a>
+              <a href="/projetos/cinco-em-linha">Cinco em Linha</a>
+              <a href="/projetos/bate-toupeira">Bate Toupeira</a>
+              <a href="/projetos/saida-certa">Saída Certa</a>
+              <a href="/projetos/libera-o-rei">Libera o Rei</a>
+              <a href="/projetos/cesta-certa">Cesta Certa</a>
+              <a href="/projetos/banana-voadora">Banana Voadora</a>
+              <a href="/projetos/peixe-faminto">Peixe Faminto</a>
+              <a href="/projetos/defende-a-horta">Defende a Horta</a>
             </div>
           </div>
         </div>
@@ -421,12 +432,13 @@ window.DPCORP_TOTAL_ASSETS = 70;
           <a href="/projetos/preco-certo-pro">📘 Preço Certo Pro</a>
           <a href="/projetos/pode-gastar">📘 Pode Gastar</a>
           <a href="/projetos/caixa-pronta">📘 CaixaPronta</a>
+          <a href="/projetos/comeca-certo">📘 Começa Certo</a>
           <a href="/projetos/ponto-de-partida">📘 Ponto de Partida</a>
         </div>
       </details>
 
       <details class="mob-acc">
-        <summary style="color:#fbbf24;">Jogos &amp; Lógica (31) — APK liberado</summary>
+        <summary style="color:#fbbf24;">Jogos &amp; Lógica (41) — APK liberado</summary>
         <div class="mob-sub">
           <a href="/projetos/mesa-de-jogos">Mesa de Jogos</a>
           <a href="/projetos/sabe-mais">Sabe Mais</a>
@@ -459,6 +471,16 @@ window.DPCORP_TOTAL_ASSETS = 70;
               <a href="/projetos/bolhas-do-ceu">Bolhas do Céu</a>
               <a href="/projetos/trinca-doce">Trinca Doce</a>
               <a href="/projetos/caminho-curto">Caminho Curto</a>
+              <a href="/projetos/corre-dino">Corre, Dino!</a>
+              <a href="/projetos/voo-curto">Voo Curto</a>
+              <a href="/projetos/cinco-em-linha">Cinco em Linha</a>
+              <a href="/projetos/bate-toupeira">Bate Toupeira</a>
+              <a href="/projetos/saida-certa">Saída Certa</a>
+              <a href="/projetos/libera-o-rei">Libera o Rei</a>
+              <a href="/projetos/cesta-certa">Cesta Certa</a>
+              <a href="/projetos/banana-voadora">Banana Voadora</a>
+              <a href="/projetos/peixe-faminto">Peixe Faminto</a>
+              <a href="/projetos/defende-a-horta">Defende a Horta</a>
         </div>
       </details>
 

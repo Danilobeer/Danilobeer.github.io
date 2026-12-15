@@ -2,6 +2,20 @@
   "_comment": "Fonte de dados da aba Novidades (/novidades). Ordem: do lançamento MAIS RECENTE para o mais antigo. Para anunciar um lançamento novo, adicione um objeto no TOPO desta lista (e, se quiser, um <item> no feed.xml). Campos: title, type (app|jogo|projeto|portal), version, date (AAAA-MM-DD), cover (capa em /assets — exibida quando o arquivo já estiver no GitHub; sem o arquivo, o cartão mostra o monograma), route, summary, badge.",
   "items": [
     {
+      "data": "2026-12-15",
+      "titulo": "Começa Certo: agendamento e gestão para quem está começando",
+      "texto": "Novo departamento para pequenos comerciantes iniciantes — barbearia, unhas, salão, estética e pet — com a marca de cada negócio, agenda, caixa e comissões, sem comissão nenhuma e grátis para começar. Primeira versão em demonstração/piloto offline, sem conta obrigatória. Ecossistema vai a 81 ativos (79 públicos).",
+      "link": "/projetos/comeca-certo",
+      "categoria": "Comercial"
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "Lote 3: mais 10 jogos com download liberado",
+      "texto": "Chegaram Corre, Dino!, Voo Curto, Cinco em Linha, Bate Toupeira, Saída Certa, Libera o Rei, Cesta Certa, Banana Voadora, Peixe Faminto, Defende a Horta. Todos com identidade própria, pt/en/es, tema claro/escuro/automático, manual visual anotado, offline e sem conta obrigatória. Catálogo de jogos vai a 41 e o ecossistema a 80 ativos (78 públicos).",
+      "link": "/#ecossistema",
+      "categoria": "Jogos"
+    },
+    {
       "data": "2026-12-14",
       "titulo": "Lote 2: 10 novos jogos com download liberado",
       "texto": "Chegaram Rei da Praça, Damas da Feira, Vira-Vira, Paciência Boa, Liga Peças, Pinta Grade, Empurra Caixa, Bolhas do Céu, Trinca Doce, Caminho Curto. Todos com identidade própria, pt/en/es, tema claro/escuro/automático, manual visual anotado, offline e sem conta obrigatória. Catálogo de jogos vai a 31 e o ecossistema a 70 ativos (68 públicos).",
