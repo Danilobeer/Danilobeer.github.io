@@ -1,0 +1,10 @@
+{
+  "app": "DPCorp App — Super App",
+  "package": "br.com.dpcorp.superapp",
+  "version": "2.0.1",
+  "versionName": "2.0.1",
+  "versionCode": 2,
+  "date": "2026-12-15",
+  "apk": "DPCorpSuperApp-v2.0.1-SemAuth.apk",
+  "changelog": "Correção do layout no celular: sem sidebar espremendo, conteúdo em largura total, cards empilhados e textos legíveis, inclusive com o navegador em modo desktop. Dados e configurações preservados."
+}

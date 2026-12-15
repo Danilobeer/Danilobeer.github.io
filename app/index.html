@@ -14,6 +14,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script>
+    /* Modo desktop no celular: viewport larga numa tela fisica estreita
+       deixava tudo minusculo com sidebar (print 15/12/2026). Detecta e
+       forca o layout mobile com zoom proporcional. */
+    (function () {
+      try {
+        var coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+        var phys = Math.min(screen.width || 9999, screen.height || 9999);
+        if (coarse && phys <= 600 && window.innerWidth > 820) {
+          document.documentElement.classList.add('force-mobile');
+          document.documentElement.style.zoom = String(window.innerWidth / 412);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
       --bg: #03060D;
@@ -352,27 +367,41 @@
     html[data-layout="sidebar"] .sidebar { display: flex !important; }
     html[data-layout="sidebar"] .bottom-nav { display: none !important; }
 
+    /* Celular de verdade (15/12/2026): em tela estreita a sidebar NUNCA
+       espreme o conteudo, mesmo com "Sempre Lateral" salvo; vale tambem
+       quando o navegador esta em modo desktop (classe force-mobile via JS). */
+    @media (max-width: 820px) and (orientation: portrait) {
+      html[data-layout] .sidebar { display: none !important; }
+      html[data-layout] .bottom-nav { display: block !important; }
+      #btnToggleSidebar, #btnSplitView { display: none !important; }
+      .view-area { padding: 14px 14px 22px; }
+      .grid-2, .grid-cards { grid-template-columns: 1fr; }
+      .grid-kpi { grid-template-columns: repeat(2, 1fr); }
+      .hero-banner { flex-direction: column; align-items: stretch; }
+      .hero-banner .btn { width: 100%; justify-content: center; }
+      .topbar-title { font-size: 1rem; }
+      body { font-size: 1rem; }
+    }
+    html.force-mobile[data-layout] .sidebar { display: none !important; }
+    html.force-mobile[data-layout] .bottom-nav { display: block !important; }
+    html.force-mobile #btnToggleSidebar, html.force-mobile #btnSplitView { display: none !important; }
+    html.force-mobile .grid-2, html.force-mobile .grid-cards { grid-template-columns: 1fr; }
+    html.force-mobile .grid-kpi { grid-template-columns: repeat(2, 1fr); }
+    html.force-mobile .hero-banner { flex-direction: column; align-items: stretch; }
+
     /* ===== CARDS & COMPONENTS ===== */
     .section-wrap { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
     .grid-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
     .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 12px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
 
-    /* Compact horizontal carousel on narrow portrait mobile so Home is super snappy */
+    /* Celular: consoles empilhados em largura total (sem carrossel cortado) */
     @media (max-width: 640px) and (orientation: portrait) {
-      #homeConsolesGrid {
-        display: flex;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        gap: 10px;
-        padding-bottom: 6px;
-      }
-      #homeConsolesGrid .module-card {
-        min-width: 225px;
-        scroll-snap-align: start;
-        flex-shrink: 0;
-      }
+      #homeConsolesGrid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+      #homeConsolesGrid .module-card { min-width: 0; width: 100%; }
     }
+    html.force-mobile #homeConsolesGrid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    html.force-mobile #homeConsolesGrid .module-card { min-width: 0; width: 100%; }
 
     .card {
       background: var(--surface);
@@ -1033,7 +1062,7 @@
       const empCount = esc && Array.isArray(esc.employees) ? esc.employees.length : 0;
 
       const items = [
-        { l: 'ATIVOS', v: '50' },
+        { l: 'ATIVOS', v: '81' },
         { l: 'CONSOLES', v: '7' },
         { l: 'NF-E / SKUS', v: `${nfes}/${skus}` },
         { l: 'TICKETS', v: String(tickets) },
