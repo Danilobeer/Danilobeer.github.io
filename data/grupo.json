@@ -80,16 +80,19 @@
         "endereco_temporario": true,
         "nota": "Portal próprio da revista em endereço temporário dentro do portal do grupo; domínio definitivo e ISSN em preparação. Independência editorial mantida.",
         "email": "revistarbctc@gmail.com",
-        "redes_status": "sem_perfil_criado"
+        "instagram": "https://www.instagram.com/rbctc.oficial/",
+        "instagram_handle": "@rbctc.oficial",
+        "instagram_status": "ativo_conectado"
       },
       {
         "nome": "PiraCidade",
         "tipo": "portal de notícias da RMP",
         "selo": "Projeto independente do grupo",
         "url": "https://danilobeer.github.io/piracidade",
-        "instagram": "https://www.instagram.com/piracidades/",
+        "instagram": "https://www.instagram.com/piracidadeoficial/",
         "nota": "Veículo privado, sem vínculo com a Prefeitura; endereço temporário dentro do portal do grupo, domínio definitivo em breve (domínios por último).",
-        "endereco_temporario": true
+        "endereco_temporario": true,
+        "instagram_handle": "@piracidadeoficial"
       },
       {
         "nome": "Projeto Olhar Atento",
