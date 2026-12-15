@@ -1,0 +1,11 @@
+{
+  "app": "Cesta Certa",
+  "package": "br.com.dpcorp.cestacerta",
+  "version": "1.0.0",
+  "versionName": "1.0.0",
+  "versionCode": 1,
+  "date": "2026-12-15",
+  "apk": "CestaCerta-v1.0.0-SemAuth.apk",
+  "changelog": "Lançamento do Cesta Certa: identidade própria, pt/en/es, tema claro/escuro/automático, manual visual anotado, rodapé do grupo e aviso de atualização. Offline, sem conta obrigatória.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1AP7PoWAg_Fqz3Gk16ZsB1NrkFzdwrK6L&export=download&confirm=t"
+}
