@@ -1180,6 +1180,14 @@
       "route": "/portfolio",
       "kind": "atualizacao",
       "changes": "Alinhamento de arrobas em 14/12/2026: PiraCidade passa a @piracidadeoficial (antes @piracidades) e a RBCTC estreia @rbctc.oficial; llms.txt, home, contato, portfólio, página da revista e data/grupo.json atualizados. Registros históricos datados mantidos como estavam na época."
+    },
+    {
+      "title": "Lote 2: 10 novos jogos v1.0.0",
+      "version": "v1.0.0",
+      "date": "2026-12-14",
+      "route": "/#ecossistema",
+      "kind": "lancamento",
+      "changes": "Lançamento de Rei da Praça, Damas da Feira, Vira-Vira, Paciência Boa, Liga Peças, Pinta Grade, Empurra Caixa, Bolhas do Céu, Trinca Doce, Caminho Curto, com APK público na pasta separada de downloads, páginas completas com galeria e manual visual anotado, version.json próprio e contadores em 70 ativos (68 públicos, 2 hubs internos)."
     }
   ]
 }

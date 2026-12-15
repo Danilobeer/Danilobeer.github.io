@@ -48,7 +48,7 @@
   },
   "portfolio": {
     "url": "https://danilobeer.github.io/portfolio",
-    "nota": "Vitrine das frentes do grupo. Cada frente é projeto independente, com identidade e canais próprios; o portfólio não altera o contador de ativos (60 no total, 58 públicos, 2 hubs internos).",
+    "nota": "Vitrine das frentes do grupo. Cada frente é projeto independente, com identidade e canais próprios; o portfólio não altera o contador de ativos (70 no total, 68 públicos, 2 hubs internos).",
     "frentes": [
       {
         "nome": "Aplicativos DPCorp",
@@ -107,5 +107,17 @@
         "nota": "Causa social ligada à Look Beer® (cordão de girassol, direitos e instituições de apoio); jogos e atividades calmas gratuitos, sem coleta de dados. Sem valor monetário divulgado e sem promessa terapêutica."
       }
     ]
+  },
+  "regras_publicacao": {
+    "regra": "Cada frente publica as suas atualizacoes nas proprias redes; o grupo DPCorp repercute todas as frentes em resumo (nao cada item); frente repercute o grupo so com relevancia para o seu publico. Separacao de marcas mantida: sem cerveja no PiraCidade, RBCTC independente.",
+    "frequencia": {
+      "piracidade": "ate 3 feeds/dia + 5 stories/dia, so manchete relevante",
+      "rbctc": "por artigo novo, teto 2 feeds/semana",
+      "look_beer": "2-3 posts/semana",
+      "grupo": "1 resumo diario das frentes + lancamentos, ate 1 feed/dia"
+    },
+    "aprovacao": "Toda publicacao externa somente com cartao de aprovacao do Danilo; fila em social/fila_publicacoes/fila.json",
+    "facebook_pendente": "Paginas RBCTC e PiraCidade ainda nao existem (kit pronto); rotina vale ja para Instagram e entra no Facebook quando criadas.",
+    "atualizado_em": "2026-12-14"
   }
 }

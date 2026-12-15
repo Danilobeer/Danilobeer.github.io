@@ -240,7 +240,7 @@ window.DPCORP_TOTAL_ASSETS = 60;
             </div>
           </div>
         <div class="dp-dd-group" style="grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px;">
-            <h5 style="color:#fbbf24;">Jogos &amp; Lógica (21) — APK liberado para baixar</h5>
+            <h5 style="color:#fbbf24;">Jogos &amp; Lógica (31) — APK liberado para baixar</h5>
             <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 12px;">
               <a href="/projetos/mesa-de-jogos">Mesa de Jogos</a>
               <a href="/projetos/sabe-mais">Sabe Mais</a>
@@ -263,6 +263,16 @@ window.DPCORP_TOTAL_ASSETS = 60;
               <a href="/projetos/pares-do-quintal">Pares do Quintal</a>
               <a href="/projetos/palavra-do-dia">Palavra do Dia</a>
               <a href="/projetos/quatro-em-linha">Quatro em Linha</a>
+              <a href="/projetos/rei-da-praca">Rei da Praça</a>
+              <a href="/projetos/damas-da-feira">Damas da Feira</a>
+              <a href="/projetos/vira-vira">Vira-Vira</a>
+              <a href="/projetos/paciencia-boa">Paciência Boa</a>
+              <a href="/projetos/liga-pecas">Liga Peças</a>
+              <a href="/projetos/pinta-grade">Pinta Grade</a>
+              <a href="/projetos/empurra-caixa">Empurra Caixa</a>
+              <a href="/projetos/bolhas-do-ceu">Bolhas do Céu</a>
+              <a href="/projetos/trinca-doce">Trinca Doce</a>
+              <a href="/projetos/caminho-curto">Caminho Curto</a>
             </div>
           </div>
         </div>
@@ -416,7 +426,7 @@ window.DPCORP_TOTAL_ASSETS = 60;
       </details>
 
       <details class="mob-acc">
-        <summary style="color:#fbbf24;">Jogos &amp; Lógica (21) — APK liberado</summary>
+        <summary style="color:#fbbf24;">Jogos &amp; Lógica (31) — APK liberado</summary>
         <div class="mob-sub">
           <a href="/projetos/mesa-de-jogos">Mesa de Jogos</a>
           <a href="/projetos/sabe-mais">Sabe Mais</a>
@@ -439,6 +449,16 @@ window.DPCORP_TOTAL_ASSETS = 60;
           <a href="/projetos/pares-do-quintal">Pares do Quintal</a>
           <a href="/projetos/palavra-do-dia">Palavra do Dia</a>
           <a href="/projetos/quatro-em-linha">Quatro em Linha</a>
+              <a href="/projetos/rei-da-praca">Rei da Praça</a>
+              <a href="/projetos/damas-da-feira">Damas da Feira</a>
+              <a href="/projetos/vira-vira">Vira-Vira</a>
+              <a href="/projetos/paciencia-boa">Paciência Boa</a>
+              <a href="/projetos/liga-pecas">Liga Peças</a>
+              <a href="/projetos/pinta-grade">Pinta Grade</a>
+              <a href="/projetos/empurra-caixa">Empurra Caixa</a>
+              <a href="/projetos/bolhas-do-ceu">Bolhas do Céu</a>
+              <a href="/projetos/trinca-doce">Trinca Doce</a>
+              <a href="/projetos/caminho-curto">Caminho Curto</a>
         </div>
       </details>
 
