@@ -1,4 +1,4 @@
-window.DPCORP_TOTAL_ASSETS = 60;
+window.DPCORP_TOTAL_ASSETS = 70;
 /**
  * DPCorp Portal — Navegação Interativa Universal (Desktop Dropdowns + Mobile Drawer + Pulso Ciano)
  * Disparo imediato com verificação de document.readyState.
@@ -176,7 +176,7 @@ window.DPCORP_TOTAL_ASSETS = 60;
 
       <div class="dp-dd">
         <button type="button" class="dp-dd-trigger" aria-expanded="false">
-          <span data-i18n="nav.projects">Projetos</span> (<span class="dp-public-count">58</span>)<span class="dp-dd-caret">▾</span>
+          <span data-i18n="nav.projects">Projetos</span> (<span class="dp-public-count">68</span>)<span class="dp-dd-caret">▾</span>
         </button>
         <div class="dp-dd-panel dp-dd-mega" role="menu">
           <div class="dp-dd-group">
@@ -291,7 +291,7 @@ window.DPCORP_TOTAL_ASSETS = 60;
         </button>
         <div class="dp-dd-panel dp-dd-sm" role="menu">
           <a href="/engenharia">Padrão de Engenharia</a>
-          <a href="/status">Status &amp; Transparência (<span class="dp-asset-count">60</span>)</a>
+          <a href="/status">Status &amp; Transparência (<span class="dp-asset-count">70</span>)</a>
           <a href="/.well-known/security.txt">Security Policy (RFC 9116)</a>
         </div>
       </div>
@@ -347,7 +347,7 @@ window.DPCORP_TOTAL_ASSETS = 60;
     drawer.className = "mobile-drawer";
     drawer.innerHTML = `
       <div class="mob-top-row">
-        <span class="mono" style="font-size:0.72rem;color:#76859b;text-transform:uppercase;letter-spacing:0.08em;">Navegação · <span class="dp-asset-count">60</span> Ativos</span>
+        <span class="mono" style="font-size:0.72rem;color:#76859b;text-transform:uppercase;letter-spacing:0.08em;">Navegação · <span class="dp-asset-count">70</span> Ativos</span>
         <a href="/#portal-restrito" class="btn btn-outline" style="padding:6px 12px;font-size:0.78rem;" data-i18n="nav.internal">Acesso Interno</a>
       </div>
       <a href="/" class="mob-link" data-i18n="nav.home">Início</a>
@@ -529,14 +529,14 @@ window.DPCORP_TOTAL_ASSETS = 60;
     document.addEventListener("DOMContentLoaded", initNav);
   }
 
-  // Carregamento dinâmico oficial V6.4 — atualiza .dp-asset-count (60) e .dp-public-count (58)
+  // Carregamento dinâmico oficial V6.4 — atualiza .dp-asset-count (70) e .dp-public-count (68)
   (async function syncDynamicAssetCount() {
     try {
       const res = await fetch('/data/assets-public.json', { cache: 'no-store' });
       if (!res.ok) return;
       const data = await res.json();
       const total = data.total_assets || (Array.isArray(data.assets) ? data.assets.length : 22);
-      const pub = data.public_assets || 58;
+      const pub = data.public_assets || 68;
       window.__DPCORP_TOTAL_ASSETS__ = total;
       window.DPCORP_TOTAL_ASSETS = total;
       window.__DPCORP_PUBLIC_ASSETS__ = pub;
@@ -544,8 +544,8 @@ window.DPCORP_TOTAL_ASSETS = 60;
       document.querySelectorAll('.dp-public-count').forEach(el => { el.textContent = String(pub); });
       document.querySelectorAll('#asset-counter, #dpcorp-total-assets').forEach(el => { el.textContent = total + ' Ativos'; });
     } catch (e) {
-      document.querySelectorAll('.dp-asset-count').forEach(el => { if (el.textContent === '--') el.textContent = '60'; });
-      document.querySelectorAll('.dp-public-count').forEach(el => { if (el.textContent === '--') el.textContent = '58'; });
+      document.querySelectorAll('.dp-asset-count').forEach(el => { if (el.textContent === '--') el.textContent = '70'; });
+      document.querySelectorAll('.dp-public-count').forEach(el => { if (el.textContent === '--') el.textContent = '68'; });
     }
   })();
 

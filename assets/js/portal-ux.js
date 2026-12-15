@@ -1,4 +1,4 @@
-window.DPCORP_TOTAL_ASSETS = 31;
+window.DPCORP_TOTAL_ASSETS = 70;
 /**
  * DPCorp Portal — Fase 2: UX Dinâmica, Busca Instantânea (Ctrl+K),
  * Spotlight nos Cards, Contadores Animados e Mapa Interativo do Ecossistema.
