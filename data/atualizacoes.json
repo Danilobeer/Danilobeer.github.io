@@ -1284,6 +1284,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas da região sincronizada em 15/12/2026: chuvas afetam unidades de saúde de Limeira, alerta amarelo de tempestade em Piracicaba e 13 atividades gratuitas na agenda de Natal de Piracicaba, com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — temporal em Limeira é atribuído a microexplosão atmosférica em 15/12/2026",
+      "version": "portal",
+      "date": "2026-12-15",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 15/12/2026: temporal com alagamentos em Limeira atribuído a microexplosão atmosférica, com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }
