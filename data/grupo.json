@@ -48,7 +48,7 @@
   },
   "portfolio": {
     "url": "https://danilobeer.github.io/portfolio",
-    "nota": "Vitrine das frentes do grupo. Cada frente é projeto independente, com identidade e canais próprios; o portfólio não altera o contador de ativos (50 no total, 58 públicos, 2 hubs internos).",
+    "nota": "Vitrine das frentes do grupo. Cada frente é projeto independente, com identidade e canais próprios; o portfólio não altera o contador de ativos (60 no total, 58 públicos, 2 hubs internos).",
     "frentes": [
       {
         "nome": "Aplicativos DPCorp",
@@ -90,6 +90,13 @@
         "instagram": "https://www.instagram.com/piracidades/",
         "nota": "Veículo privado, sem vínculo com a Prefeitura; endereço temporário dentro do portal do grupo, domínio definitivo em breve (domínios por último).",
         "endereco_temporario": true
+      },
+      {
+        "nome": "Projeto Olhar Atento",
+        "tipo": "causa social · deficiências ocultas",
+        "selo": "Frente social do grupo",
+        "url": "https://danilobeer.github.io/projetos/olhar-atento",
+        "nota": "Causa social ligada à Look Beer® (cordão de girassol, direitos e instituições de apoio); jogos e atividades calmas gratuitos, sem coleta de dados. Sem valor monetário divulgado e sem promessa terapêutica."
       }
     ]
   }

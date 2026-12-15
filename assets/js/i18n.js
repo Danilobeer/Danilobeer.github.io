@@ -1,4 +1,4 @@
-window.DPCORP_TOTAL_ASSETS = 31;
+window.DPCORP_TOTAL_ASSETS = 60;
 /**
  * DPCorp Portal — Motor Multi-Idioma (PT | EN | ES | JA | ZH)
  * Persiste preferência em localStorage ("dpcorp_lang") sem recarregar a página.
@@ -1003,7 +1003,7 @@ window.DPCORP_TOTAL_ASSETS = 31;
       if (!ORIGINALS.has(el)) ORIGINALS.set(el, el.innerHTML);
       if (lang === "pt" || !map[key]) {
         el.innerHTML = ORIGINALS.get(el);
-        const tot = window.__DPCORP_TOTAL_ASSETS__ || window.DPCORP_TOTAL_ASSETS || 31;
+        const tot = window.__DPCORP_TOTAL_ASSETS__ || window.DPCORP_TOTAL_ASSETS || 60;
         const pub = window.__DPCORP_PUBLIC_ASSETS__ || 29;
         el.querySelectorAll(".dp-asset-count").forEach(s => { s.textContent = String(tot); });
         el.querySelectorAll(".dp-public-count").forEach(s => { s.textContent = String(pub); });

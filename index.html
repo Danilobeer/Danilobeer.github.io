@@ -267,7 +267,7 @@
       <nav class="nav-links" aria-label="Navegação principal">
         <a href="/">Início</a>
         <a href="/sobre">Sobre</a>
-        <a href="/#ecossistema">Projetos (<span class="dp-public-count">48</span>)</a>
+        <a href="/#ecossistema">Projetos (<span class="dp-public-count">58</span>)</a>
         <a href="/portfolio">Portfólio</a>
         <a href="/projetos/olhar-atento">Olhar Atento</a>
         <a href="/engenharia">Engenharia</a>
@@ -299,7 +299,7 @@
         </p>
         <div class="hero-actions">
           <a href="/app/" class="btn btn-cyan">📱 Abrir Super App v2.0</a>
-          <a href="#ecossistema" class="btn btn-outline">Explorar os <span class="dp-public-count">48</span> Projetos</a>
+          <a href="#ecossistema" class="btn btn-outline">Explorar os <span class="dp-public-count">58</span> Projetos</a>
           <a href="/sobre" class="btn btn-outline">Conheça a DP Corp</a>
           <a href="/modulos/syncbridge/" class="btn btn-outline">🔄 SyncBridge SEO</a>
         </div>
@@ -389,7 +389,7 @@
         <a href="#ecossistema" class="frente-card" style="--fc:#00f2fe">
           <div class="frente-media"><img src="/assets/command-center.webp" alt="Aplicativos DPCorp" loading="lazy" decoding="async" /><img class="frente-logo" src="/assets/logo-dpcorp.webp" alt="Logotipo DPCorp" loading="lazy" decoding="async" /></div>
           <div class="frente-body"><span class="frente-tag">Tecnologia</span><strong>Aplicativos DPCorp</strong>
-          <span>48 projetos públicos, local-first, sem login obrigatório e sem nuvem obrigatória.</span>
+          <span>58 projetos públicos, local-first, sem login obrigatório e sem nuvem obrigatória.</span>
           <span class="frente-cta">Explorar os aplicativos →</span></div>
         </a>
         <a href="/projetos/look-beer" class="frente-card" style="--fc:#f2a541">
@@ -424,7 +424,7 @@
       <span class="section-tag">// Portfólio Oficial · 58 ativos públicos</span>
       <h2 class="section-title">Ecossistema DP Corp</h2>
       <p class="section-desc">
-        Explore os 48 projetos públicos padronizados com emblemas dedicados, especificações técnicas e guias rápidos de uso.
+        Explore os 58 projetos públicos padronizados com emblemas dedicados, especificações técnicas e guias rápidos de uso.
       </p>
 
       <div class="search-wrap">
@@ -436,10 +436,10 @@
           <option value="catalogo">Ordem do catálogo</option>
           <option value="nome">Nome (A–Z)</option>
         </select>
-        <span class="mono" style="font-size:0.78rem;color:#8a97ad;">APK Android · download em homologação — o manual de cada app está na página do projeto.</span>
+        <span class="mono" style="font-size:0.78rem;color:#8a97ad;">Jogos com APK liberado para baixar na página de cada jogo · demais apps em homologação — o manual de cada app está na página do projeto.</span>
       </div>
       <div class="filter-bar" role="tablist" aria-label="Filtrar projetos por categoria">
-        <button class="filter-btn active" data-cat="all" aria-pressed="true">Todos (<span class="dp-public-count">48</span>)</button>
+        <button class="filter-btn active" data-cat="all" aria-pressed="true">Todos (<span class="dp-public-count">58</span>)</button>
         <button class="filter-btn" data-cat="operacoes" aria-pressed="false">Operações &amp; Varejo (9)</button>
         <button class="filter-btn" data-cat="seguranca" aria-pressed="false">Segurança &amp; Ecossistema (6)</button>
         <button class="filter-btn" data-cat="android" aria-pressed="false">Android &amp; Casa Conectada (11)</button>
@@ -574,7 +574,7 @@
       </div>
       <div class="footer-links">
         <a href="/sobre">Sobre</a>
-        <a href="#ecossistema">Projetos (<span class="dp-public-count">48</span>)</a>
+        <a href="#ecossistema">Projetos (<span class="dp-public-count">58</span>)</a>
         <a href="/portfolio">Portfólio do grupo</a>
         <a href="/engenharia">Engenharia</a>
         <a href="/status">Status</a>
@@ -640,7 +640,7 @@
               <span class="mono">${a.package}</span>
               <span style="color:#00f2fe;font-weight:600;">Abrir →</span>
             </div>
-            <div class="project-apk">APK em homologação · manual na página</div>
+            <div class="project-apk">${a.apk_download_url ? "APK disponível para baixar na página do jogo" : "APK em homologação · manual na página"}</div>
           </div>
         `;
         grid.appendChild(card);

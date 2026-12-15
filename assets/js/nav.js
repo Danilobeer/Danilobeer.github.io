@@ -1,4 +1,4 @@
-window.DPCORP_TOTAL_ASSETS = 31;
+window.DPCORP_TOTAL_ASSETS = 60;
 /**
  * DPCorp Portal — Navegação Interativa Universal (Desktop Dropdowns + Mobile Drawer + Pulso Ciano)
  * Disparo imediato com verificação de document.readyState.
@@ -53,7 +53,7 @@ window.DPCORP_TOTAL_ASSETS = 31;
       opacity: 1; visibility: visible; pointer-events: auto;
       transform: translateX(-50%) translateY(0);
     }
-    .dp-dd-mega { width: 680px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .dp-dd-mega { width: 680px; max-height: calc(100vh - 110px); overflow-y: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
     .dp-dd-sm { min-width: 230px; display: grid; gap: 6px; }
     .dp-dd-group h5 {
       font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; text-transform: uppercase;
@@ -176,7 +176,7 @@ window.DPCORP_TOTAL_ASSETS = 31;
 
       <div class="dp-dd">
         <button type="button" class="dp-dd-trigger" aria-expanded="false">
-          <span data-i18n="nav.projects">Projetos</span> (<span class="dp-public-count">48</span>)<span class="dp-dd-caret">▾</span>
+          <span data-i18n="nav.projects">Projetos</span> (<span class="dp-public-count">58</span>)<span class="dp-dd-caret">▾</span>
         </button>
         <div class="dp-dd-panel dp-dd-mega" role="menu">
           <div class="dp-dd-group">
@@ -189,7 +189,7 @@ window.DPCORP_TOTAL_ASSETS = 31;
             <a href="/projetos/nosso-portal-app">Nosso Portal Android</a>
           </div>
           <div class="dp-dd-group">
-            <h5>Android &amp; Casa Conectada (7)</h5>
+            <h5>Android &amp; Casa Conectada (11)</h5>
             <a href="/projetos/dp-files">Arquivo Fácil</a>
             <a href="/projetos/dpradar">PingRadar (Scanner POS)</a>
             <a href="/projetos/auracast-tv">CineCasa</a>
@@ -197,16 +197,21 @@ window.DPCORP_TOTAL_ASSETS = 31;
             <a href="/projetos/aconchego">Aconchego</a>
             <a href="/projetos/kinetic-pulse">KineticPulse</a>
             <a href="/projetos/touchlab">TouchLab</a>
+            <a href="/projetos/corta-cena">CortaCena</a>
+            <a href="/projetos/retoca">Retoca</a>
+            <a href="/projetos/capa-pronta">CapaPronta</a>
+            <a href="/projetos/dpify">Dpify</a>
           </div>
           <div class="dp-dd-group">
-            <h5>IA &amp; Criadores (4)</h5>
+            <h5>IA &amp; Criadores (5)</h5>
             <a href="/projetos/dp-creator">DP Creator Hub</a>
             <a href="/projetos/rascunho">Rascunho</a>
             <a href="/projetos/noar">NoAr</a>
             <a href="/projetos/protocolo">Protocolo (Multi-Fila)</a>
+            <a href="/projetos/rafael">Rafael</a>
           </div>
           <div class="dp-dd-group">
-            <h5>Mídia, Games, Ciência &amp; Marcas (7)</h5>
+            <h5>Mídia, Ciência &amp; Marcas (6 + frentes)</h5>
             <a href="/projetos/rbctc">RBCTC — Revista Científica</a>
             <a href="/projetos/look-beer">Look Beer®</a>
             <a href="/projetos/olhar-atento">Projeto Olhar Atento — Apoio ao TEA</a>
@@ -217,7 +222,7 @@ window.DPCORP_TOTAL_ASSETS = 31;
             <a href="/projetos/levante-se">DPGames · LEVANTE-SE (3D)</a>
           </div>
           <div class="dp-dd-group" style="grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px;">
-            <h5 style="color:#2dd4bf;">Operações, Varejo &amp; Fiscal (7 + Consoles)</h5>
+            <h5 style="color:#2dd4bf;">Operações, Varejo &amp; Fiscal (9 + Consoles)</h5>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;">
               <a href="/projetos/girosync">📘 <strong>GiroSync Global</strong> — Inventário AR &amp; SOC 1</a>
               <a href="/modulos/girosync/">▶ <strong>Console GiroSync</strong></a>
@@ -230,6 +235,34 @@ window.DPCORP_TOTAL_ASSETS = 31;
               <a href="/projetos/omniloja">📘 <strong>DPCorp OmniLoja &amp; Store Mobile</strong></a>
               <a href="/projetos/preco-certo-pro">📘 <strong>Preço Certo Pro</strong> — Consultor de Preços</a>
               <a href="/projetos/pode-gastar">📘 <strong>Pode Gastar</strong> — Controle Financeiro Pessoal</a>
+              <a href="/projetos/caixa-pronta">📘 <strong>CaixaPronta</strong> — Gestão &amp; PDV</a>
+              <a href="/projetos/ponto-de-partida">📘 <strong>Ponto de Partida</strong> — Viagem &amp; Roteiro</a>
+            </div>
+          </div>
+        <div class="dp-dd-group" style="grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px;">
+            <h5 style="color:#fbbf24;">Jogos &amp; Lógica (21) — APK liberado para baixar</h5>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 12px;">
+              <a href="/projetos/mesa-de-jogos">Mesa de Jogos</a>
+              <a href="/projetos/sabe-mais">Sabe Mais</a>
+              <a href="/projetos/sucuri">Sucuri</a>
+              <a href="/projetos/rebate">Rebate!</a>
+              <a href="/projetos/desarma">Desarma!</a>
+              <a href="/projetos/linha-certa">Linha Certa</a>
+              <a href="/projetos/dobra">Dobra!</a>
+              <a href="/projetos/grade-nove">Grade Nove</a>
+              <a href="/projetos/lembra">Lembra!</a>
+              <a href="/projetos/desliza">Desliza</a>
+              <a href="/projetos/girassol-calmo">Girassol Calmo</a>
+              <a href="/projetos/soma">Soma!</a>
+              <a href="/projetos/trilha-verde">Trilha Verde</a>
+              <a href="/projetos/empilha">Empilha!</a>
+              <a href="/projetos/quebra-muro">Quebra-Muro</a>
+              <a href="/projetos/pingue-pongue">Pingue-Pongue</a>
+              <a href="/projetos/campo-limpo">Campo Limpo</a>
+              <a href="/projetos/nove-certo">Nove Certo</a>
+              <a href="/projetos/pares-do-quintal">Pares do Quintal</a>
+              <a href="/projetos/palavra-do-dia">Palavra do Dia</a>
+              <a href="/projetos/quatro-em-linha">Quatro em Linha</a>
             </div>
           </div>
         </div>
@@ -248,7 +281,7 @@ window.DPCORP_TOTAL_ASSETS = 31;
         </button>
         <div class="dp-dd-panel dp-dd-sm" role="menu">
           <a href="/engenharia">Padrão de Engenharia</a>
-          <a href="/status">Status &amp; Transparência (22)</a>
+          <a href="/status">Status &amp; Transparência (<span class="dp-asset-count">60</span>)</a>
           <a href="/.well-known/security.txt">Security Policy (RFC 9116)</a>
         </div>
       </div>
@@ -304,7 +337,7 @@ window.DPCORP_TOTAL_ASSETS = 31;
     drawer.className = "mobile-drawer";
     drawer.innerHTML = `
       <div class="mob-top-row">
-        <span class="mono" style="font-size:0.72rem;color:#76859b;text-transform:uppercase;letter-spacing:0.08em;">Navegação · <span class="dp-asset-count">50</span> Ativos</span>
+        <span class="mono" style="font-size:0.72rem;color:#76859b;text-transform:uppercase;letter-spacing:0.08em;">Navegação · <span class="dp-asset-count">60</span> Ativos</span>
         <a href="/#portal-restrito" class="btn btn-outline" style="padding:6px 12px;font-size:0.78rem;" data-i18n="nav.internal">Acesso Interno</a>
       </div>
       <a href="/" class="mob-link" data-i18n="nav.home">Início</a>
@@ -322,7 +355,7 @@ window.DPCORP_TOTAL_ASSETS = 31;
       </details>
 
       <details class="mob-acc">
-        <summary>Android &amp; Casa Conectada (7)</summary>
+        <summary>Android &amp; Casa Conectada (11)</summary>
         <div class="mob-sub">
           <a href="/projetos/dp-files">Arquivo Fácil</a>
           <a href="/projetos/dpradar">PingRadar (Scanner POS)</a>
@@ -331,22 +364,27 @@ window.DPCORP_TOTAL_ASSETS = 31;
           <a href="/projetos/aconchego">Aconchego</a>
           <a href="/projetos/kinetic-pulse">KineticPulse</a>
           <a href="/projetos/touchlab">TouchLab</a>
+          <a href="/projetos/corta-cena">CortaCena</a>
+          <a href="/projetos/retoca">Retoca</a>
+          <a href="/projetos/capa-pronta">CapaPronta</a>
+          <a href="/projetos/dpify">Dpify</a>
         </div>
       </details>
 
       <details class="mob-acc">
-        <summary>IA &amp; Criadores (4)</summary>
+        <summary>IA &amp; Criadores (5)</summary>
         <div class="mob-sub">
           <a href="/projetos/dp-creator">DP Creator Hub</a>
           <a href="/projetos/rascunho">Rascunho</a>
           <a href="/projetos/noar">NoAr</a>
           <a href="/projetos/protocolo">Protocolo</a>
+          <a href="/projetos/rafael">Rafael</a>
           <a href="/modulos/omnidesk/">▶ Console OmniDesk IA</a>
         </div>
       </details>
 
       <details class="mob-acc">
-        <summary>Mídia, Games, Ciência &amp; Marcas (7)</summary>
+        <summary>Mídia, Ciência &amp; Marcas (6 + frentes)</summary>
         <div class="mob-sub">
           <a href="/projetos/rbctc">RBCTC — Revista Científica</a>
           <a href="/projetos/look-beer">Look Beer®</a>
@@ -360,7 +398,7 @@ window.DPCORP_TOTAL_ASSETS = 31;
       </details>
 
       <details class="mob-acc">
-        <summary style="color:#5eead4;">Operações, Varejo &amp; Fiscal (7 + Consoles)</summary>
+        <summary style="color:#5eead4;">Operações, Varejo &amp; Fiscal (9 + Consoles)</summary>
         <div class="mob-sub">
           <a href="/projetos/girosync">📘 GiroSync Global (Manual &amp; Produtos)</a>
           <a href="/modulos/girosync/">▶ Console GiroSync</a>
@@ -372,6 +410,35 @@ window.DPCORP_TOTAL_ASSETS = 31;
           <a href="/projetos/omniloja">📘 DPCorp OmniLoja &amp; Store Mobile</a>
           <a href="/projetos/preco-certo-pro">📘 Preço Certo Pro</a>
           <a href="/projetos/pode-gastar">📘 Pode Gastar</a>
+          <a href="/projetos/caixa-pronta">📘 CaixaPronta</a>
+          <a href="/projetos/ponto-de-partida">📘 Ponto de Partida</a>
+        </div>
+      </details>
+
+      <details class="mob-acc">
+        <summary style="color:#fbbf24;">Jogos &amp; Lógica (21) — APK liberado</summary>
+        <div class="mob-sub">
+          <a href="/projetos/mesa-de-jogos">Mesa de Jogos</a>
+          <a href="/projetos/sabe-mais">Sabe Mais</a>
+          <a href="/projetos/sucuri">Sucuri</a>
+          <a href="/projetos/rebate">Rebate!</a>
+          <a href="/projetos/desarma">Desarma!</a>
+          <a href="/projetos/linha-certa">Linha Certa</a>
+          <a href="/projetos/dobra">Dobra!</a>
+          <a href="/projetos/grade-nove">Grade Nove</a>
+          <a href="/projetos/lembra">Lembra!</a>
+          <a href="/projetos/desliza">Desliza</a>
+          <a href="/projetos/girassol-calmo">Girassol Calmo</a>
+          <a href="/projetos/soma">Soma!</a>
+          <a href="/projetos/trilha-verde">Trilha Verde</a>
+          <a href="/projetos/empilha">Empilha!</a>
+          <a href="/projetos/quebra-muro">Quebra-Muro</a>
+          <a href="/projetos/pingue-pongue">Pingue-Pongue</a>
+          <a href="/projetos/campo-limpo">Campo Limpo</a>
+          <a href="/projetos/nove-certo">Nove Certo</a>
+          <a href="/projetos/pares-do-quintal">Pares do Quintal</a>
+          <a href="/projetos/palavra-do-dia">Palavra do Dia</a>
+          <a href="/projetos/quatro-em-linha">Quatro em Linha</a>
         </div>
       </details>
 
@@ -442,14 +509,14 @@ window.DPCORP_TOTAL_ASSETS = 31;
     document.addEventListener("DOMContentLoaded", initNav);
   }
 
-  // Carregamento dinâmico oficial V6.4 — atualiza .dp-asset-count (22) e .dp-public-count (22)
+  // Carregamento dinâmico oficial V6.4 — atualiza .dp-asset-count (60) e .dp-public-count (58)
   (async function syncDynamicAssetCount() {
     try {
       const res = await fetch('/data/assets-public.json', { cache: 'no-store' });
       if (!res.ok) return;
       const data = await res.json();
       const total = data.total_assets || (Array.isArray(data.assets) ? data.assets.length : 22);
-      const pub = data.public_assets || 22;
+      const pub = data.public_assets || 58;
       window.__DPCORP_TOTAL_ASSETS__ = total;
       window.DPCORP_TOTAL_ASSETS = total;
       window.__DPCORP_PUBLIC_ASSETS__ = pub;
@@ -457,8 +524,8 @@ window.DPCORP_TOTAL_ASSETS = 31;
       document.querySelectorAll('.dp-public-count').forEach(el => { el.textContent = String(pub); });
       document.querySelectorAll('#asset-counter, #dpcorp-total-assets').forEach(el => { el.textContent = total + ' Ativos'; });
     } catch (e) {
-      document.querySelectorAll('.dp-asset-count').forEach(el => { if (el.textContent === '--') el.textContent = '31'; });
-      document.querySelectorAll('.dp-public-count').forEach(el => { if (el.textContent === '--') el.textContent = '29'; });
+      document.querySelectorAll('.dp-asset-count').forEach(el => { if (el.textContent === '--') el.textContent = '60'; });
+      document.querySelectorAll('.dp-public-count').forEach(el => { if (el.textContent === '--') el.textContent = '58'; });
     }
   })();
 
