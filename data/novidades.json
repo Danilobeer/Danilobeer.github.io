@@ -3,6 +3,13 @@
   "items": [
     {
       "data": "2026-12-15",
+      "titulo": "📺 Funciona na Fire TV: Arquivo Fácil e CineCasa prontos para o controle remoto",
+      "texto": "Nova aba Funciona na Fire TV no portal e na Central, com o selo Pronto para Fire TV. Arquivo Fácil v2.4.11 e CineCasa v1.4.4 ganharam navegação completa pelas setas, OK e Voltar, foco visível grande e layout de TV leve e rápido. Os demais aplicativos entram em lotes, só com o selo depois de validados no controle.",
+      "link": "/fire-tv",
+      "categoria": "Fire TV"
+    },
+    {
+      "data": "2026-12-15",
       "titulo": "PiraCidade — atendimento odontológico para autistas em Leme em 15/12/2026",
       "texto": "Nova notícia no PiraCidade: Leme amplia o atendimento odontológico voltado a pessoas autistas, com crédito e link para a fonte original.",
       "link": "/piracidade",

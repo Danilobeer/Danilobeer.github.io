@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Funciona na Fire TV — DPCorp</title>
+<style>body{margin:0;background:#03060D;color:#E8F6FF;font-family:system-ui,sans-serif;padding:28px 18px 60px}
+main{max-width:1080px;margin:auto}h1{color:#00F2FE}.sub{color:#9FB8C8;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:#0A1622;border:1px solid #12344A;border-radius:18px;padding:20px}
+.badge{display:inline-block;background:#F59E0B;color:#1A1000;font-weight:800;border-radius:999px;padding:5px 12px;font-size:13px}
+.card h2{margin:12px 0 6px}.card p{color:#9FB8C8;line-height:1.55}.card a{color:#00F2FE;font-weight:700}
+a:focus-visible{outline:4px solid #F59E0B;outline-offset:3px}</style></head><body><main>
+<h1>📺 Funciona na Fire TV</h1>
+<p class="sub">Só entram aqui os aplicativos já adaptados e validados com o controle remoto (setas, OK e Voltar), com o selo <b>Pronto para Fire TV</b>. App sem validação não aparece nesta lista.</p>
+<p class="sub" id="count"></p><div class="grid" id="grid"></div>
+<p class="sub" style="margin-top:28px"><a href="/">← Voltar ao portal</a></p></main>
+<script>
+Promise.all([fetch('/data/fire-tv.json',{cache:'no-store'}).then(r=>r.json()),
+             fetch('/data/assets-public.json',{cache:'no-store'}).then(r=>r.json())])
+.then(([ft,reg])=>{const by={};(reg.assets||[]).forEach(a=>by[a.slug]=a);
+ document.getElementById('count').textContent=ft.apps.length+' aplicativo(s) pronto(s) para Fire TV.';
+ document.getElementById('grid').innerHTML=ft.apps.map(a=>{const r=by[a.slug]||{};
+  return `<article class="card"><span class="badge">📺 Pronto para Fire TV</span><h2>${a.name}</h2>
+  <p>${r.summary||''}</p><p>Versão v${a.version} · validado em ${a.validated}</p>
+  <a href="${r.route||'#'}">Ver o aplicativo →</a></article>`;}).join('');})
+.catch(()=>{document.getElementById('count').textContent='Não foi possível carregar a lista agora.';});
+</script></body></html>

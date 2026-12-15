@@ -1,10 +1,11 @@
 {
   "app": "Arquivo Fácil",
   "package": "br.com.dpcorp.dpfiles",
-  "version": "2.4.10",
-  "versionName": "2.4.10",
-  "versionCode": 34,
-  "date": "2026-12-13",
-  "apk": "DPFiles-v2.4.10-SemAuth.apk",
-  "changelog": "Segurança reforçada: a atualização automática agora só baixa de fontes autorizadas e confere pacote e assinatura antes de instalar; backup automático e tráfego sem criptografia desligados. Instala por cima da versão anterior, com dados e configurações preservados."
+  "version": "2.4.11",
+  "versionName": "2.4.11",
+  "versionCode": 35,
+  "date": "2026-12-15",
+  "apk": "DPFiles-v2.4.11-SemAuth.apk",
+  "changelog": "Pronto para Fire TV: navegação completa pelo controle remoto (setas, OK e Voltar fecha as Configurações), foco visível grande, layout de TV, tema automático e selo Fire TV. Sem download público: instale o APK da pasta 00 do Drive por cima desta versão.",
+  "fire_tv": true
 }

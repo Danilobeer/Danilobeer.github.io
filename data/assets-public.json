@@ -80,11 +80,11 @@
       "visibility": "public"
     },
     {
-      "apk_file": "DPFiles-v2.4.10-SemAuth.apk",
+      "apk_file": "DPFiles-v2.4.11-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_size_mb": 2.25,
       "apk_target_sdk": 34,
-      "apk_version": "v2.4.10",
+      "apk_version": "v2.4.11",
       "brand": "DPCorp",
       "cat_key": "android",
       "category": "Produtividade · Arquivos",
@@ -96,8 +96,9 @@
       "route": "/projetos/dp-files",
       "slug": "dp-files",
       "summary": "Gerenciador de arquivos com busca aproximada, filtro por tipo, favoritos e detecção de duplicados — só listagem, sem editar arquivos.",
-      "version": "v2.4.10",
-      "visibility": "public"
+      "version": "v2.4.11",
+      "visibility": "public",
+      "fire_tv": true
     },
     {
       "apk_file": "DPRadar-v1.3.9-SemAuth.apk",
@@ -120,9 +121,9 @@
       "visibility": "public"
     },
     {
-      "apk_file": "AuraCastTV-v1.4.3-SemAuth.apk",
-      "apk_size_mb": 2.33,
-      "apk_version": "v1.4.3",
+      "apk_file": "AuraCastTV-v1.4.4-SemAuth.apk",
+      "apk_size_mb": 2.35,
+      "apk_version": "v1.4.4",
       "brand": "DPCorp",
       "cat_key": "android",
       "category": "Streaming · Smart TV",
@@ -134,8 +135,9 @@
       "route": "/projetos/auracast-tv",
       "slug": "auracast-tv",
       "summary": "Cinema em casa com cara própria (v1.4.3): letreiro âmbar sobre cortina bordô, biblioteca e fila de mídia local, player próprio, Modo TV, favoritos, retomada, tema claro/escuro/automático e fonte ajustável — sem cast real, sem conta.",
-      "version": "v1.4.3",
-      "visibility": "public"
+      "version": "v1.4.4",
+      "visibility": "public",
+      "fire_tv": true
     },
     {
       "apk_file": "DPMultiTela-v2.3.10-SemAuth.apk",
@@ -1516,11 +1518,11 @@
       "route": "/projetos/comeca-certo",
       "slug": "comeca-certo",
       "summary": "Agendamento e gestão para pequenos comerciantes iniciantes, com a marca de cada negócio e sem comissão: página pública, agenda, caixa, comissões e planos a partir de R$ 29,90 (demonstração/piloto offline, sem conta obrigatória).",
-      "version": "v1.0.0",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_file": "ComecaCerto-v1.0.0-SemAuth.apk",
-      "apk_version": "v1.0.0",
-      "apk_size_mb": 2.28
+      "apk_file": "ComecaCerto-v1.1.0-SemAuth.apk",
+      "apk_version": "v1.1.0",
+      "apk_size_mb": 2.31
     }
   ]
 }

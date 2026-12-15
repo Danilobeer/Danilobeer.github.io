@@ -219,6 +219,7 @@ window.DPCORP_TOTAL_ASSETS = 81;
             <a href="/projetos/core-studios">Core Studios &amp; Automação</a>
             <a href="/projetos/decupagem">Decupagem (FFmpeg)</a>
             <a href="/piracidade">PiraCidade — Notícias da RMP</a>
+            <a href="/fire-tv">📺 Funciona na Fire TV</a>
             <a href="/projetos/levante-se">DPGames · LEVANTE-SE (3D)</a>
           </div>
           <div class="dp-dd-group" style="grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px;">

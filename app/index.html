@@ -617,7 +617,7 @@
     .pend-acao { background:rgba(0,242,254,.12); color:var(--accent); border:1px solid var(--accent); }
     .pend-pendencia { background:rgba(0,230,118,.12); color:var(--ok); border:1px solid var(--ok); }
     .pend-erro { background:rgba(255,42,95,.14); color:var(--crit); border:1px solid var(--crit); }
-    .bottom-nav-inner { grid-template-columns: repeat(6, 1fr); }
+    .bottom-nav-inner { grid-template-columns: repeat(7, 1fr); }
   </style>
   <link rel="stylesheet" href="/assets/css/dp-consoles.css" />
 </head>
@@ -638,6 +638,7 @@
         <button type="button" class="sb-item active" data-view="home"><span class="sb-icon">🏠</span><span class="sb-label">Início &amp; Gráficos</span></button>
         <button type="button" class="sb-item" data-view="consoles"><span class="sb-icon">⚡</span><span class="sb-label">7 Consoles</span></button>
         <button type="button" class="sb-item" data-view="assets"><span class="sb-icon">🧩</span><span class="sb-label">81 ativos</span></button>
+        <button type="button" class="sb-item" data-view="firetv"><span class="sb-icon">📺</span><span class="sb-label">Funciona na Fire TV</span></button>
         <button type="button" class="sb-item" data-view="pendencias"><span class="sb-icon">📌</span><span class="sb-label">Pendências &amp; Ações</span></button>
         <button type="button" class="sb-item" data-view="admin"><span class="sb-icon">🛡️</span><span class="sb-label">Admin &amp; Backup</span></button>
         <button type="button" class="sb-item" data-view="settings"><span class="sb-icon">⚙️</span><span class="sb-label">Configurações</span></button>
@@ -770,6 +771,17 @@
           <div class="grid-cards" id="assetsGrid"></div>
         </section>
 
+
+
+        <!-- VIEW: FUNCIONA NA FIRE TV (15/12/2026) -->
+        <section id="view-firetv" class="section-wrap hidden animate-view">
+          <div class="card">
+            <h2 style="font-size:1.05rem;font-weight:800;">📺 Funciona na Fire TV</h2>
+            <p style="font-size:0.82rem;color:var(--muted);line-height:1.55;margin-top:6px;">Só os aplicativos já adaptados e validados com o controle remoto (setas, OK e Voltar), com o selo <b>Pronto para Fire TV</b>. Fonte única: <span class="mono">data/fire-tv.json</span>.</p>
+            <p id="firetvMeta" class="mono" style="font-size:0.68rem;color:var(--accent);margin-top:8px;"></p>
+          </div>
+          <div id="firetvList" style="display:flex;flex-direction:column;gap:12px;"></div>
+        </section>
 
         <!-- VIEW: PENDENCIAS & ACOES (15/12/2026) -->
         <section id="view-pendencias" class="section-wrap hidden animate-view">
@@ -916,6 +928,7 @@
           <button type="button" class="bn-item active" data-view="home"><span class="bn-ico">🏠</span><span>Início</span></button>
           <button type="button" class="bn-item" data-view="consoles"><span class="bn-ico">⚡</span><span>Consoles</span></button>
           <button type="button" class="bn-item" data-view="assets"><span class="bn-ico">🧩</span><span>Ativos</span></button>
+          <button type="button" class="bn-item" data-view="firetv"><span class="bn-ico">📺</span><span>Fire TV</span></button>
           <button type="button" class="bn-item" data-view="pendencias"><span class="bn-ico">📌</span><span>Pendências</span></button>
           <button type="button" class="bn-item" data-view="admin"><span class="bn-ico">🛡️</span><span>Admin</span></button>
           <button type="button" class="bn-item" data-view="settings"><span class="bn-ico">⚙️</span><span>Ajustes</span></button>
@@ -1015,6 +1028,7 @@
       home: 'Início · Super App DPCorp',
       consoles: 'Consoles Operacionais',
       assets: 'Catálogo · 81 ativos DPCorp',
+      firetv: 'Funciona na Fire TV',
       pendencias: 'Pendências & Ações',
       admin: 'Admin & Backup Geral',
       settings: 'Configurações do Aplicativo'
@@ -1022,7 +1036,7 @@
 
     function switchView(view) {
       currentView = view;
-      ['home', 'consoles', 'assets', 'pendencias', 'admin', 'settings'].forEach(v => {
+      ['home', 'consoles', 'assets', 'firetv', 'pendencias', 'admin', 'settings'].forEach(v => {
         const el = document.getElementById(`view-${v}`);
         if (el) {
           el.classList.toggle('hidden', v !== view);
@@ -1274,6 +1288,25 @@
       loadConsole(btn.dataset.launchConsole);
       switchView('consoles');
     });
+
+    async function loadFireTv() {
+      const list = document.getElementById('firetvList'); if (!list || list.dataset.done) return;
+      try {
+        const [ft, reg] = await Promise.all([
+          fetch('/data/fire-tv.json', {cache:'no-store'}).then(r => r.json()),
+          fetch('/data/assets-public.json', {cache:'no-store'}).then(r => r.json())]);
+        const by = {}; (reg.assets || []).forEach(a => by[a.slug] = a);
+        document.getElementById('firetvMeta').textContent = ft.apps.length + ' aplicativo(s) pronto(s) · atualizado em ' + ft.updated;
+        list.innerHTML = ft.apps.map(a => { const r = by[a.slug] || {};
+          const dl = r.apk_download_url ? `<a class="btn-primary" href="${r.apk_download_url}">⬇ Baixar APK</a>` : '';
+          return `<div class="card"><span style="background:#F59E0B;color:#1A1000;font-weight:800;border-radius:999px;padding:5px 12px;font-size:0.75rem;">📺 Pronto para Fire TV</span>
+            <h3 style="margin:12px 0 6px;">${a.name} <span class="mono" style="font-size:0.72rem;color:var(--accent);">v${a.version}</span></h3>
+            <p style="font-size:0.82rem;color:var(--muted);line-height:1.55;">${r.summary || ''}</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">${dl}<a class="btn-outline" href="${r.route || '#'}">Ver no portal</a></div></div>`; }).join('');
+        list.dataset.done = '1';
+      } catch (e) { list.innerHTML = '<div class="card">Não foi possível carregar a lista agora.</div>'; }
+    }
+    loadFireTv();
     document.querySelectorAll('.ctab').forEach(b => b.addEventListener('click', () => loadConsole(b.dataset.c)));
     document.getElementById('btnReloadConsole').addEventListener('click', () => loadConsole(currentConsole));
     document.getElementById('btnSplitView').addEventListener('click', () => toggleSplitView());

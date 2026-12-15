@@ -1348,6 +1348,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas da região sincronizada em 15/12/2026: ampliação do atendimento odontológico para pessoas autistas em Leme, com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "changes": "D-pad completo (setas/OK/Voltar), foco visível grande, layout TV leve sem animação pesada, selo Pronto para Fire TV, aba Funciona na Fire TV no portal e na Central (fonte única data/fire-tv.json). Sem download público novo (não são jogos); APKs no Drive principal + pasta 00.",
+      "date": "2026-12-15",
+      "kind": "atualizacao",
+      "route": "/fire-tv",
+      "title": "Fire TV lote 1 — Arquivo Fácil + CineCasa",
+      "version": "v2.4.11 / v1.4.4"
     }
   ]
 }
