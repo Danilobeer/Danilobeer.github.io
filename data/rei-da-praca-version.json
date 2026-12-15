@@ -1,0 +1,11 @@
+{
+  "app": "Rei da Praça",
+  "package": "br.com.dpcorp.reidapraca",
+  "version": "1.0.0",
+  "versionName": "1.0.0",
+  "versionCode": 1,
+  "date": "2026-12-14",
+  "apk": "ReiDaPraca-v1.0.0-SemAuth.apk",
+  "changelog": "Lançamento do Rei da Praça: identidade própria, pt/en/es, tema claro/escuro/automático, manual visual anotado, rodapé do grupo e aviso de atualização. Offline, sem conta obrigatória.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1p5vrzjmai30U1ZwNRc5mdMI4Y7wr2Sbh&export=download&confirm=t"
+}
