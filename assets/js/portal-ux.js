@@ -136,7 +136,7 @@ window.DPCORP_TOTAL_ASSETS = 31;
     document.body.appendChild(modal);
 
     const pages = [
-      { title: 'Início — Portal DPCorp', sub: 'Página Principal · 58 ativos públicos', url: '/' },
+      { title: 'Início — Portal DPCorp', sub: 'Página Principal · 68 ativos públicos', url: '/' },
       { title: 'Soluções & Simuladores B2B', sub: 'Simuladores de Retorno Operacional', url: '/solucoes' },
       { title: 'Sobre o Grupo DP', sub: 'Institucional & Liderança Técnica', url: '/sobre' },
       { title: 'Engenharia & Arquitetura Zero-Trust', sub: 'Stack, Criptografia & Auth-Gate', url: '/engenharia' },
