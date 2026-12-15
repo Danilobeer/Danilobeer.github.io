@@ -1,10 +1,10 @@
 {
   "app": "DPCorp App — Super App",
   "package": "br.com.dpcorp.superapp",
-  "version": "2.0.2",
-  "versionName": "2.0.2",
-  "versionCode": 3,
+  "version": "2.0.3",
+  "versionName": "2.0.3",
+  "versionCode": 4,
   "date": "2026-12-15",
-  "apk": "DPCorpSuperApp-v2.0.2-SemAuth.apk",
-  "changelog": "Layout mobile corrigido e mais apresentável, botão Baixar APK nos jogos com download liberado e nova seção Pendências & Ações com comando pronto para o Rafa. Dados preservados."
+  "apk": "DPCorpSuperApp-v2.0.3-SemAuth.apk",
+  "changelog": "Correção de carregamento: a Central agora carrega catálogo (82 ativos), gráfico, Pendências & Ações e aba Fire TV dentro do aplicativo, com dados embutidos e atualização pela fonte do portal. Dados preservados."
 }

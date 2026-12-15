@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Super App DPCorp v2.0 — Ecossistema Unificado (Mobile &amp; Desktop)</title>
-  <meta name="description" content="Aplicativo unificado DPCorp v2.0: 81 ativos, consoles operacionais offline-first com tela dividida, gráficos interativos, backup geral e configurações adaptativas." />
+  <meta name="description" content="Aplicativo unificado DPCorp v2.0: 82 ativos, consoles operacionais offline-first com tela dividida, gráficos interativos, backup geral e configurações adaptativas." />
   <meta name="theme-color" content="#03060D" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="icon" type="image/webp" href="/assets/logo-mark.webp" />
-  <link rel="apple-touch-icon" href="/icon-192.png" />
-  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/webp" href="https://danilobeer.github.io/assets/logo-mark.webp" />
+  <link rel="apple-touch-icon" href="https://danilobeer.github.io/icon-192.png" />
+  <link rel="manifest" href="https://danilobeer.github.io/manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -619,14 +619,14 @@
     .pend-erro { background:rgba(255,42,95,.14); color:var(--crit); border:1px solid var(--crit); }
     .bottom-nav-inner { grid-template-columns: repeat(7, 1fr); }
   </style>
-  <link rel="stylesheet" href="/assets/css/dp-consoles.css" />
+  <link rel="stylesheet" href="https://danilobeer.github.io/assets/css/dp-consoles.css" />
 </head>
 <body>
   <div class="app-root">
     <!-- SIDEBAR -->
     <aside id="sidebar" class="sidebar" aria-label="Navegação do Aplicativo">
       <div class="sb-brand">
-        <img src="/assets/logo-mark.webp" alt="DPCorp" decoding="async" />
+        <img src="https://danilobeer.github.io/assets/logo-mark.webp" alt="DPCorp" decoding="async" />
         <div class="sb-brand-text">
           <div class="sb-brand-title">DPCorp App</div>
           <div class="sb-brand-sub">SUPER APP v2.0</div>
@@ -637,7 +637,7 @@
         <div class="sb-section-title">Principal</div>
         <button type="button" class="sb-item active" data-view="home"><span class="sb-icon">🏠</span><span class="sb-label">Início &amp; Gráficos</span></button>
         <button type="button" class="sb-item" data-view="consoles"><span class="sb-icon">⚡</span><span class="sb-label">7 Consoles</span></button>
-        <button type="button" class="sb-item" data-view="assets"><span class="sb-icon">🧩</span><span class="sb-label">81 ativos</span></button>
+        <button type="button" class="sb-item" data-view="assets"><span class="sb-icon">🧩</span><span class="sb-label"><span data-ativos-total>82</span> ativos</span></button>
         <button type="button" class="sb-item" data-view="firetv"><span class="sb-icon">📺</span><span class="sb-label">Funciona na Fire TV</span></button>
         <button type="button" class="sb-item" data-view="pendencias"><span class="sb-icon">📌</span><span class="sb-label">Pendências &amp; Ações</span></button>
         <button type="button" class="sb-item" data-view="admin"><span class="sb-icon">🛡️</span><span class="sb-label">Admin &amp; Backup</span></button>
@@ -654,7 +654,7 @@
       </nav>
 
       <div class="sb-footer">
-        <a href="/" class="sb-item"><span class="sb-icon">🌐</span><span class="sb-label">Portal Clássico</span></a>
+        <a href="https://danilobeer.github.io/" class="sb-item"><span class="sb-icon">🌐</span><span class="sb-label">Portal Clássico</span></a>
       </div>
     </aside>
 
@@ -680,7 +680,7 @@
             <div>
               <div id="greetingMeta" class="mono" style="font-size:0.7rem;color:var(--accent);">DPCORP · ECOSSISTEMA OFFLINE-FIRST</div>
               <h1 id="greetingTitle" style="font-size:1.28rem;font-weight:800;margin-top:3px;">Central Unificada DPCorp</h1>
-              <p style="font-size:0.8rem;color:var(--muted);margin-top:3px;">81 ativos, consoles com tela dividida e controles rápidos para mobile e desktop.</p>
+              <p style="font-size:0.8rem;color:var(--muted);margin-top:3px;"><span data-ativos-total>82</span> ativos, consoles com tela dividida e controles rápidos para mobile e desktop.</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn-primary" onclick="switchView('consoles')">⚡ Abrir Consoles</button>
@@ -702,7 +702,7 @@
           <div class="grid-2">
             <div class="card">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-                <h3 style="font-size:0.92rem;font-weight:800;">📊 Ecossistema por Categoria (81 ativos)</h3>
+                <h3 style="font-size:0.92rem;font-weight:800;">📊 Ecossistema por Categoria (<span data-ativos-total>82</span> ativos)</h3>
                 <button type="button" class="btn-outline" style="padding:4px 9px;font-size:0.7rem;" onclick="switchView('assets')">Ver todos</button>
               </div>
               <div id="catChartBox" style="font-size:0.78rem;color:var(--muted);">Carregando gráfico…</div>
@@ -750,7 +750,7 @@
             </select>
             <button id="btnSplitView" type="button" class="icon-btn" title="Abrir 2 consoles lado a lado">◫ Dividir</button>
             <button id="btnReloadConsole" type="button" class="icon-btn" title="Recarregar console">↻</button>
-            <a id="btnOpenConsoleTab" href="/modulos/escalaflow/" target="_blank" rel="noopener noreferrer" class="icon-btn">↗</a>
+            <a id="btnOpenConsoleTab" href="https://danilobeer.github.io/modulos/escalaflow/" target="_blank" rel="noopener noreferrer" class="icon-btn">↗</a>
           </div>
           <div class="frames-wrap">
             <div class="frame-pane">
@@ -762,10 +762,10 @@
           </div>
         </section>
 
-        <!-- VIEW 3: CATÁLOGO 81 ativos -->
+        <!-- VIEW 3: CATÁLOGO 82 ativos -->
         <section id="view-assets" class="section-wrap hidden animate-view">
           <div class="card" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
-            <input id="assetSearch" class="input" style="max-width:340px;" placeholder="Buscar entre os 81 ativos (nome, pacote, categoria)…" />
+            <input id="assetSearch" class="input" style="max-width:340px;" placeholder="Buscar entre os ativos (nome, pacote, categoria)…" />
             <div id="assetCats" class="seg-group"></div>
           </div>
           <div class="grid-cards" id="assetsGrid"></div>
@@ -807,8 +807,8 @@
                 </label>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:6px;">
-                <a href="/admin/" class="btn-outline">🛡️ Admin SOC Completo</a>
-                <a href="/status" class="btn-outline">📡 Status</a>
+                <a href="https://danilobeer.github.io/admin/" class="btn-outline">🛡️ Admin SOC Completo</a>
+                <a href="https://danilobeer.github.io/status" class="btn-outline">📡 Status</a>
               </div>
             </div>
 
@@ -879,7 +879,7 @@
               <select id="selStartView" style="max-width:220px;">
                 <option value="home">Início &amp; Gráficos</option>
                 <option value="consoles">7 Consoles Operacionais</option>
-                <option value="assets">Catálogo 81 ativos</option>
+                <option value="assets">Catálogo de ativos</option>
                 <option value="admin">Admin &amp; Backup</option>
               </select>
             </div>
@@ -937,9 +937,45 @@
     </div>
   </div>
 
-  <script src="/assets/js/local-pin-lock.js"></script>
+  <script src="https://danilobeer.github.io/assets/js/local-pin-lock.js"></script>
   <script>
     const SETTINGS_KEY = 'dpcorp_app_settings_v1';
+    /* No APK a pagina roda em file:// e caminho absoluto (/data/...) nao
+       existe: era a causa de abrir sem carregar catalogo/pendencias/Fire TV
+       (15/12/2026). Fora do portal, busca na fonte canonica https (CORS *)
+       e, sem rede, usa o retrato embutido no APK ou o ultimo cache local. */
+    const DP_ORIGIN = 'https://danilobeer.github.io';
+    const DP_BASE = (location.protocol === 'file:' || !location.hostname) ? DP_ORIGIN : '';
+    function dpUrl(path) {
+      if (!path) return path;
+      if (/^https?:\/\//.test(path)) return path;
+      return DP_BASE + (path.startsWith('/') ? path : '/' + path);
+    }
+    async function fetchData(name) {
+      const key = 'dpcorp_central_cache_' + name;
+      try {
+        const ctl = new AbortController();
+        const timer = setTimeout(() => ctl.abort(), DP_BASE ? 1200 : 4000);
+        const res = await fetch(dpUrl('/data/' + name), { cache: 'no-store', signal: ctl.signal });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        try { localStorage.setItem(key, JSON.stringify(data)); } catch (_) {}
+        return data;
+      } catch (e) {
+        const fb = (window.__DP_FALLBACK__ || {})[name];
+        if (fb) return fb;
+        try { const c = localStorage.getItem(key); if (c) return JSON.parse(c); } catch (_) {}
+        throw e;
+      }
+    }
+    let registryMeta = { total: 82, public: 80 };
+    function applyCounters() {
+      document.querySelectorAll('[data-ativos-total]').forEach(el => el.textContent = registryMeta.total);
+      VIEW_TITLES.assets = `Catálogo · ${registryMeta.total} ativos DPCorp`;
+      if (currentView === 'assets') document.getElementById('topbarTitle').textContent = VIEW_TITLES.assets;
+      renderHomeKpis();
+    }
     const ALL_BACKUP_KEYS = [
       'dpcorp_app_settings_v1', 'dpcorp_local_audit_logs', 'dpcorp_fiscal_nfe_local',
       'dpcorp_fiscal_sku_local', 'dpcorp_omnidesk_tickets_v1', 'dpcorp_contato_local',
@@ -1027,7 +1063,7 @@
     const VIEW_TITLES = {
       home: 'Início · Super App DPCorp',
       consoles: 'Consoles Operacionais',
-      assets: 'Catálogo · 81 ativos DPCorp',
+      assets: 'Catálogo · ativos DPCorp',
       firetv: 'Funciona na Fire TV',
       pendencias: 'Pendências & Ações',
       admin: 'Admin & Backup Geral',
@@ -1057,6 +1093,7 @@
       if (view === 'consoles' && !consoleLoaded) loadConsole(currentConsole);
       if (view === 'assets' && !registryAssets.length) fetchRegistry();
       if (view === 'pendencias') fetchPendencias();
+      if (view === 'firetv') loadFireTv();
       if (view === 'admin') renderStorageStats();
       if (view === 'settings') updatePinStatus();
     }
@@ -1066,8 +1103,8 @@
       const c = CONSOLES.find(x => x.id === id) || CONSOLES[0];
       currentConsole = c.id;
       consoleLoaded = true;
-      document.getElementById('consoleFrame').src = c.url;
-      document.getElementById('btnOpenConsoleTab').href = c.url;
+      document.getElementById('consoleFrame').src = dpUrl(c.url);
+      document.getElementById('btnOpenConsoleTab').href = dpUrl(c.url);
       document.querySelectorAll('.ctab').forEach(b => b.classList.toggle('active', b.dataset.c === c.id));
     }
 
@@ -1081,7 +1118,7 @@
       btn.classList.toggle('active', splitActive);
       if (splitActive) {
         const c2 = CONSOLES.find(x => x.id === sel.value) || CONSOLES[2];
-        document.getElementById('consoleFrame2').src = c2.url;
+        document.getElementById('consoleFrame2').src = dpUrl(c2.url);
         toast('Modo Tela Dividida ativado!');
       }
     }
@@ -1104,7 +1141,7 @@
       const empCount = esc && Array.isArray(esc.employees) ? esc.employees.length : 0;
 
       const items = [
-        { l: 'ATIVOS', v: '81' },
+        { l: 'ATIVOS', v: String(registryMeta.total) },
         { l: 'CONSOLES', v: '7' },
         { l: 'NF-E / SKUS', v: `${nfes}/${skus}` },
         { l: 'TICKETS', v: String(tickets) },
@@ -1126,7 +1163,7 @@
       box.innerHTML = visible.map(c => `
         <button type="button" class="module-card" data-launch-console="${c.id}">
           <div class="module-head">
-            <img src="${c.logo}" alt="${c.name}" decoding="async" />
+            <img src="${dpUrl(c.logo)}" alt="${c.name}" decoding="async" />
             <div>
               <div class="module-title">${c.name}</div>
               <div class="mono" style="font-size:0.65rem;color:var(--accent);">● LOCAL ATIVO</div>
@@ -1166,9 +1203,11 @@
 
     async function fetchRegistry() {
       try {
-        const res = await fetch('/data/assets-public.json');
-        const data = await res.json();
+        const data = await fetchData('assets-public.json');
         registryAssets = Array.isArray(data.assets) ? data.assets : [];
+        registryMeta = { total: data.total_assets || registryAssets.length,
+                         public: data.public_assets || registryAssets.length };
+        applyCounters();
         const cats = ['TODOS', ...Array.from(new Set(registryAssets.map(a => a.category).filter(Boolean)))];
         document.getElementById('assetCats').innerHTML = cats.map(c => `
           <button type="button" class="seg-btn ${c === activeCat ? 'active' : ''}" data-cat="${c}">${c}</button>
@@ -1176,7 +1215,7 @@
         renderCategoryChart();
         renderAssets();
       } catch (_) {
-        document.getElementById('catChartBox').textContent = 'Gráfico disponível após primeira sincronização.';
+        document.getElementById('catChartBox').textContent = 'Não consegui carregar os dados agora. Verifique a conexão e reabra a Central.';
       }
     }
 
@@ -1188,8 +1227,8 @@
         return okCat && (!q || text.includes(q));
       });
       document.getElementById('assetsGrid').innerHTML = filtered.map(a => {
-        const href = a.url || (a.slug ? `/projetos/${a.slug}` : '/');
-        const logo = a.logo || '/assets/logo-mark.webp';
+        const href = dpUrl(a.url || a.route || (a.slug ? `/projetos/${a.slug}` : '/'));
+        const logo = dpUrl(a.logo || '/assets/logo-mark.webp');
         const dl = a.apk_download_url
           ? `<button type="button" class="btn-download" data-download-apk="${a.apk_download_url}" data-apk-name="${a.apk_file || (a.slug + '.apk')}">⬇ Baixar APK${a.apk_size_mb ? ' · ' + a.apk_size_mb + ' MB' : ''}</button>`
           : '';
@@ -1251,8 +1290,7 @@
       if (pendLoaded) return;
       const list = document.getElementById('pendList');
       try {
-        const res = await fetch('/data/pendencias.json');
-        const data = await res.json();
+        const data = await fetchData('pendencias.json');
         pendLoaded = true;
         document.getElementById('pendMeta').textContent =
           'Atualizado em ' + (data.atualizado_em || '') + ' · ' + (data.itens || []).length + ' itens';
@@ -1293,8 +1331,7 @@
       const list = document.getElementById('firetvList'); if (!list || list.dataset.done) return;
       try {
         const [ft, reg] = await Promise.all([
-          fetch('/data/fire-tv.json', {cache:'no-store'}).then(r => r.json()),
-          fetch('/data/assets-public.json', {cache:'no-store'}).then(r => r.json())]);
+          fetchData('fire-tv.json'), fetchData('assets-public.json')]);
         const by = {}; (reg.assets || []).forEach(a => by[a.slug] = a);
         document.getElementById('firetvMeta').textContent = ft.apps.length + ' aplicativo(s) pronto(s) · atualizado em ' + ft.updated;
         list.innerHTML = ft.apps.map(a => { const r = by[a.slug] || {};
@@ -1302,7 +1339,7 @@
           return `<div class="card"><span style="background:#F59E0B;color:#1A1000;font-weight:800;border-radius:999px;padding:5px 12px;font-size:0.75rem;">📺 Pronto para Fire TV</span>
             <h3 style="margin:12px 0 6px;">${a.name} <span class="mono" style="font-size:0.72rem;color:var(--accent);">v${a.version}</span></h3>
             <p style="font-size:0.82rem;color:var(--muted);line-height:1.55;">${r.summary || ''}</p>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">${dl}<a class="btn-outline" href="${r.route || '#'}">Ver no portal</a></div></div>`; }).join('');
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">${dl}<a class="btn-outline" href="${dpUrl(r.route || '/fire-tv')}">Ver no portal</a></div></div>`; }).join('');
         list.dataset.done = '1';
       } catch (e) { list.innerHTML = '<div class="card">Não foi possível carregar a lista agora.</div>'; }
     }
@@ -1412,7 +1449,7 @@
       toast('Configurações restauradas!');
     });
 
-    if ('serviceWorker' in navigator) {
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {}));
     }
     let deferredPrompt = null;
@@ -1438,7 +1475,7 @@
     updateOrientBadge();
     switchView(currentView);
   </script>
-  <script src="/js/dpcorp-local-auth.js"></script>
-  <script src="/data/card-art.js?v=3"></script>
+  <script src="https://danilobeer.github.io/js/dpcorp-local-auth.js"></script>
+  <script src="https://danilobeer.github.io/data/card-art.js?v=3"></script>
 </body>
 </html>
