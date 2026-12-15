@@ -1236,6 +1236,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas da região sincronizada em 15/12/2026: notícia nova de Piracicaba (interdição continua nos caminhos de Botucatu e entorno rumo a Piracicaba) com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original, junto das notícias de Araras e da chuva forte em Limeira da edição de 15/12. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — Rio Piracicaba acima de 5 metros e rodovia liberada em Limeira em 15/12/2026",
+      "version": "portal",
+      "date": "2026-12-15",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 15/12/2026: notícias novas de Piracicaba (Rio Piracicaba acima de 5 metros, transbordamento e bloqueios) e de Limeira (Rodovia José Santa Rosa liberada após 110 milímetros de chuva em seis horas; Mostra de Dança do SESI e Kids Pop na terça-feira) com resumos reescritos, títulos próprios, pontos principais, crédito e link para a fonte original, junto das notícias anteriores da edição de 15/12. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }

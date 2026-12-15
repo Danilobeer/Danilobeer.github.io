@@ -3,6 +3,13 @@
   "items": [
     {
       "data": "2026-12-15",
+      "titulo": "PiraCidade — Rio Piracicaba acima de 5 metros e rodovia liberada em Limeira em 15/12/2026",
+      "texto": "Novas notícias no PiraCidade: o Rio Piracicaba passou de 5 metros e transbordou, com interdições no trânsito; em Limeira, a Rodovia José Santa Rosa foi liberada após 110 milímetros de chuva em seis horas e a terça-feira (15) tem Mostra de Dança do SESI e Kids Pop, com crédito e link para a fonte original de cada notícia.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-15",
       "titulo": "PiraCidade — acessos de Botucatu para Piracicaba interditados em 15/12/2026",
       "texto": "Nova notícia no PiraCidade: os acessos de Botucatu e região para Piracicaba seguem interditados, sem previsão de liberação informada, com crédito e link para a fonte original.",
       "link": "/piracidade",
