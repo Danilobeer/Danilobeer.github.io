@@ -1156,6 +1156,14 @@
       "route": "/#ecossistema",
       "title": "Jogos novos — lote 1",
       "version": "v1.0.0"
+    },
+    {
+      "title": "PiraCidade — notícias da região de 14/12/2026",
+      "version": "portal",
+      "date": "2026-12-14",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada com a edição de 14/12/2026: 8 notícias novas de Piracicaba, Araras e Limeira com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos; contadores intactos."
     }
   ]
 }

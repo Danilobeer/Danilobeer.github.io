@@ -3,6 +3,13 @@
   "items": [
     {
       "data": "2026-12-14",
+      "titulo": "PiraCidade — notícias da região de 14/12/2026",
+      "texto": "Edição de 14/12/2026 do PiraCidade: ajuda do Fundo Social às famílias atingidas pelas cheias, limpeza na Rua do Porto e nos bairros Morumbi e Maracanã, obra no córrego Itapeva, nova rede de água em Santa Teresinha, 55º SAC na Pinacoteca, curso para feirantes e notícias de Araras e Limeira, com crédito e link para a fonte original.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-14",
       "titulo": "10 jogos novos no catálogo (lote 1)",
       "texto": "Soma!, Trilha Verde, Empilha!, Quebra-Muro, Pingue-Pongue, Campo Limpo, Nove Certo, Pares do Quintal, Palavra do Dia e Quatro em Linha: identidade própria, pt/en/es, offline e sem conta obrigatória.",
       "link": "/#ecossistema",
