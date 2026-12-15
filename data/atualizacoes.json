@@ -1268,6 +1268,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas da região sincronizada em 15/12/2026: alagamentos no Morumbi (Piracicaba) e rio transbordando em Capivari após as chuvas, Limeira (Sebrae-SP e SAMU/Defesa Civil), Águas de São Pedro (Aprecesp) e Paixão de Cristo 2027, além das notícias que aguardavam publicação, com resumos reescritos, títulos próprios, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — mutirão de saúde em Piracicaba passa de 3,7 mil procedimentos em 15/12/2026",
+      "version": "portal",
+      "date": "2026-12-15",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 15/12/2026: mutirão de saúde em Piracicaba com mais de 3.700 procedimentos em sete bairros atingidos por enchentes, além das notícias que aguardavam publicação, com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }
