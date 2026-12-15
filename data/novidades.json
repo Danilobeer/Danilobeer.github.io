@@ -3,6 +3,13 @@
   "items": [
     {
       "data": "2026-12-14",
+      "titulo": "Arrobas oficiais alinhados: PiraCidade @piracidadeoficial e RBCTC @rbctc.oficial",
+      "texto": "Textos do portal alinhados aos arrobas oficiais: PiraCidade no Instagram @piracidadeoficial e revista RBCTC no Instagram @rbctc.oficial, com botões ativados na home, no contato e no portfólio.",
+      "link": "/portfolio",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-14",
       "titulo": "PiraCidade — Previdência de Piracicaba e Turismo de Limeira em 14/12/2026",
       "texto": "Novas notícias no PiraCidade: Câmara de Piracicaba aprova em definitivo a reforma da Previdência municipal e Limeira define Ricardo Victoreti como secretário interino de Turismo e Eventos, com crédito e link para a fonte original.",
       "link": "/piracidade",

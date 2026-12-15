@@ -1172,6 +1172,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas da região sincronizada na noite de 14/12/2026: 2 notícias novas (reforma da Previdência de Piracicaba e nomeação interina em Limeira) com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "Arrobas oficiais alinhados: PiraCidade @piracidadeoficial e RBCTC @rbctc.oficial",
+      "version": "portal",
+      "date": "2026-12-14",
+      "route": "/portfolio",
+      "kind": "atualizacao",
+      "changes": "Alinhamento de arrobas em 14/12/2026: PiraCidade passa a @piracidadeoficial (antes @piracidades) e a RBCTC estreia @rbctc.oficial; llms.txt, home, contato, portfólio, página da revista e data/grupo.json atualizados. Registros históricos datados mantidos como estavam na época."
     }
   ]
 }
