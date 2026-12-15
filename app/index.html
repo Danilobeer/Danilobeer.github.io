@@ -605,6 +605,19 @@
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
       animation: fadeSlideIn 0.2s ease;
     }
+  
+    /* Apresentacao (15/12/2026) */
+    .hero-banner { border-radius: 20px; padding: 22px; box-shadow: 0 12px 32px rgba(0,0,0,.35); }
+    .card, .module-card { border-radius: 18px; }
+    .module-card { padding: 16px; display: block; }
+    .btn-download { display:inline-flex; align-items:center; gap:6px; margin-top:12px; padding:10px 16px; border-radius:12px; border:none; cursor:pointer; font-weight:800; font-size:.85rem; background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:var(--accent-fg); text-decoration:none; }
+    .btn-command { display:inline-flex; align-items:center; gap:6px; margin-top:12px; padding:10px 16px; border-radius:12px; border:1px solid var(--accent); cursor:pointer; font-weight:800; font-size:.85rem; background:transparent; color:var(--accent); }
+    .pend-badge { display:inline-block; padding:3px 10px; border-radius:999px; font-size:.66rem; font-weight:800; font-family:'JetBrains Mono',monospace; text-transform:uppercase; letter-spacing:.06em; }
+    .pend-aprovacao { background:rgba(245,158,11,.16); color:var(--warn); border:1px solid var(--warn); }
+    .pend-acao { background:rgba(0,242,254,.12); color:var(--accent); border:1px solid var(--accent); }
+    .pend-pendencia { background:rgba(0,230,118,.12); color:var(--ok); border:1px solid var(--ok); }
+    .pend-erro { background:rgba(255,42,95,.14); color:var(--crit); border:1px solid var(--crit); }
+    .bottom-nav-inner { grid-template-columns: repeat(6, 1fr); }
   </style>
   <link rel="stylesheet" href="/assets/css/dp-consoles.css" />
 </head>
@@ -625,6 +638,7 @@
         <button type="button" class="sb-item active" data-view="home"><span class="sb-icon">🏠</span><span class="sb-label">Início &amp; Gráficos</span></button>
         <button type="button" class="sb-item" data-view="consoles"><span class="sb-icon">⚡</span><span class="sb-label">7 Consoles</span></button>
         <button type="button" class="sb-item" data-view="assets"><span class="sb-icon">🧩</span><span class="sb-label">81 ativos</span></button>
+        <button type="button" class="sb-item" data-view="pendencias"><span class="sb-icon">📌</span><span class="sb-label">Pendências &amp; Ações</span></button>
         <button type="button" class="sb-item" data-view="admin"><span class="sb-icon">🛡️</span><span class="sb-label">Admin &amp; Backup</span></button>
         <button type="button" class="sb-item" data-view="settings"><span class="sb-icon">⚙️</span><span class="sb-label">Configurações</span></button>
 
@@ -754,6 +768,17 @@
             <div id="assetCats" class="seg-group"></div>
           </div>
           <div class="grid-cards" id="assetsGrid"></div>
+        </section>
+
+
+        <!-- VIEW: PENDENCIAS & ACOES (15/12/2026) -->
+        <section id="view-pendencias" class="section-wrap hidden animate-view">
+          <div class="card">
+            <h2 style="font-size:1.05rem;font-weight:800;">📌 Pendências &amp; Ações</h2>
+            <p style="font-size:0.82rem;color:var(--muted);line-height:1.55;margin-top:6px;">O que aguarda você, o que está em andamento e o comando pronto para mandar ao Rafa. Toque em <b>Mandar comando</b>: o texto é copiado (e compartilhado, se o aparelho permitir) para você colar no chat com o Rafa — a Central não envia sozinha.</p>
+            <p id="pendMeta" class="mono" style="font-size:0.68rem;color:var(--accent);margin-top:8px;"></p>
+          </div>
+          <div id="pendList" style="display:flex;flex-direction:column;gap:12px;"></div>
         </section>
 
         <!-- VIEW 4: ADMIN & BACKUP -->
@@ -891,6 +916,7 @@
           <button type="button" class="bn-item active" data-view="home"><span class="bn-ico">🏠</span><span>Início</span></button>
           <button type="button" class="bn-item" data-view="consoles"><span class="bn-ico">⚡</span><span>Consoles</span></button>
           <button type="button" class="bn-item" data-view="assets"><span class="bn-ico">🧩</span><span>Ativos</span></button>
+          <button type="button" class="bn-item" data-view="pendencias"><span class="bn-ico">📌</span><span>Pendências</span></button>
           <button type="button" class="bn-item" data-view="admin"><span class="bn-ico">🛡️</span><span>Admin</span></button>
           <button type="button" class="bn-item" data-view="settings"><span class="bn-ico">⚙️</span><span>Ajustes</span></button>
         </div>
@@ -989,13 +1015,14 @@
       home: 'Início · Super App DPCorp',
       consoles: 'Consoles Operacionais',
       assets: 'Catálogo · 81 ativos DPCorp',
+      pendencias: 'Pendências & Ações',
       admin: 'Admin & Backup Geral',
       settings: 'Configurações do Aplicativo'
     };
 
     function switchView(view) {
       currentView = view;
-      ['home', 'consoles', 'assets', 'admin', 'settings'].forEach(v => {
+      ['home', 'consoles', 'assets', 'pendencias', 'admin', 'settings'].forEach(v => {
         const el = document.getElementById(`view-${v}`);
         if (el) {
           el.classList.toggle('hidden', v !== view);
@@ -1015,6 +1042,7 @@
       if (view === 'home') { renderHomeKpis(); if (!registryAssets.length) fetchRegistry(); }
       if (view === 'consoles' && !consoleLoaded) loadConsole(currentConsole);
       if (view === 'assets' && !registryAssets.length) fetchRegistry();
+      if (view === 'pendencias') fetchPendencias();
       if (view === 'admin') renderStorageStats();
       if (view === 'settings') updatePinStatus();
     }
@@ -1148,8 +1176,12 @@
       document.getElementById('assetsGrid').innerHTML = filtered.map(a => {
         const href = a.url || (a.slug ? `/projetos/${a.slug}` : '/');
         const logo = a.logo || '/assets/logo-mark.webp';
+        const dl = a.apk_download_url
+          ? `<button type="button" class="btn-download" data-download-apk="${a.apk_download_url}" data-apk-name="${a.apk_file || (a.slug + '.apk')}">⬇ Baixar APK${a.apk_size_mb ? ' · ' + a.apk_size_mb + ' MB' : ''}</button>`
+          : '';
         return `
-          <a href="${href}" class="module-card" style="text-decoration:none;">
+          <div class="module-card">
+            <a href="${href}" style="text-decoration:none;color:inherit;display:block;">
             <div class="module-head">
               <img src="${logo}" alt="${a.name || ''}" decoding="async" loading="lazy" />
               <div>
@@ -1158,7 +1190,9 @@
               </div>
             </div>
             <div class="module-sub">${a.summary || a.tagline || ''}</div>
-          </a>
+            </a>
+            ${dl}
+          </div>
         `;
       }).join('') || '<div class="card mono" style="font-size:0.8rem;color:var(--muted);">Nenhum ativo encontrado.</div>';
     }
@@ -1183,6 +1217,53 @@
       }
       document.getElementById('btnQuickLock').classList.toggle('hidden', !has);
     }
+
+
+    /* Baixar APK (15/12/2026): so onde ja ha download liberado no registry
+       (jogos). No app, abre no navegador do aparelho, que baixa o arquivo;
+       a instalacao e confirmada pelo Android. */
+    document.getElementById('assetsGrid').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-download-apk]');
+      if (!btn) return;
+      const url = btn.dataset.downloadApk;
+      toast('Baixando ' + (btn.dataset.apkName || 'APK') + '…');
+      if (window.AndroidBridge && AndroidBridge.openUrl) AndroidBridge.openUrl(url);
+      else window.open(url, '_blank');
+    });
+
+    /* Pendencias & Acoes: fonte unica data/pendencias.json */
+    let pendLoaded = false;
+    async function fetchPendencias() {
+      if (pendLoaded) return;
+      const list = document.getElementById('pendList');
+      try {
+        const res = await fetch('/data/pendencias.json');
+        const data = await res.json();
+        pendLoaded = true;
+        document.getElementById('pendMeta').textContent =
+          'Atualizado em ' + (data.atualizado_em || '') + ' · ' + (data.itens || []).length + ' itens';
+        const labels = { aprovacao: 'Aguardando você', acao: 'Sua ação', pendencia: 'Em andamento', erro: 'Erro conhecido' };
+        list.innerHTML = (data.itens || []).map(it => `
+          <div class="card">
+            <span class="pend-badge pend-${it.tipo}">${labels[it.tipo] || it.tipo}</span>
+            <h3 style="font-size:0.98rem;font-weight:800;margin-top:10px;">${it.titulo}</h3>
+            <p style="font-size:0.84rem;color:var(--muted);line-height:1.55;margin-top:6px;">${it.detalhe}</p>
+            <button type="button" class="btn-command" data-comando="${(it.comando || '').replace(/"/g, '&quot;')}">📩 Mandar comando ao Rafa</button>
+          </div>`).join('') || '<div class="card">Nenhuma pendência registrada. 🎉</div>';
+      } catch (_) {
+        list.innerHTML = '<div class="card" style="color:var(--muted);font-size:0.85rem;">Não consegui carregar as pendências agora (sem conexão?). Tente de novo ao abrir esta aba.</div>';
+      }
+    }
+    document.getElementById('pendList').addEventListener('click', async e => {
+      const btn = e.target.closest('button[data-comando]');
+      if (!btn) return;
+      const texto = btn.dataset.comando;
+      try { await navigator.clipboard.writeText(texto); } catch (_) {}
+      if (navigator.share) {
+        try { await navigator.share({ text: texto }); return; } catch (_) {}
+      }
+      toast('Comando copiado — cole no chat com o Rafa.');
+    });
 
     // Event Wiring
     document.querySelectorAll('.sb-item[data-view], .bn-item[data-view]').forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
