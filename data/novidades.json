@@ -3,6 +3,13 @@
   "items": [
     {
       "data": "2026-12-15",
+      "titulo": "PiraCidade — chuvas afetam unidades de saúde de Limeira e alerta amarelo em Piracicaba em 15/12/2026",
+      "texto": "Novas notícias no PiraCidade: chuvas afetam aparelhos e abastecimento de água em unidades de saúde de Limeira, Piracicaba entra em alerta amarelo de tempestade e a agenda de Natal terá 13 atividades gratuitas, com crédito e link para as fontes originais.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-15",
       "titulo": "PiraCidade — mutirão de saúde em Piracicaba passa de 3,7 mil procedimentos em 15/12/2026",
       "texto": "Nova notícia no PiraCidade: mutirão de saúde em bairros de Piracicaba afetados por alagamentos passou de 3,7 mil procedimentos, com crédito e link para a fonte original.",
       "link": "/piracidade",
