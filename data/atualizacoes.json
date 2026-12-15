@@ -1204,6 +1204,38 @@
       "route": "/projetos/comeca-certo",
       "kind": "lancamento",
       "changes": "Lançamento do Começa Certo v1.0.0: APK de demonstração/piloto com página do negócio, agendamento, agenda, caixa, comissões, cadastros, personalização de marca, relatórios e planos sem comissão; página completa com galeria e manual visual anotado, version.json próprio sem download público nesta etapa de testes e contadores em 81 ativos (79 públicos, 2 hubs internos)."
+    },
+    {
+      "title": "Começa Certo v1.1.0 (visual e completude)",
+      "version": "v1.1.0",
+      "date": "2026-12-15",
+      "route": "/projetos/comeca-certo",
+      "kind": "atualizacao",
+      "changes": "Melhoria visual e de completude: hero ilustrado por categoria com avaliação, horários, WhatsApp simulado, mini-mapa, serviços com ícone/descrição, equipe com avatar/avaliação, avaliações e clube/pacotes; agendamento em 5 passos com grade de dias, horários livres/ocupados, resumo e código; agenda em linha do tempo; caixa com gráfico e barras de comissão; relatórios com comparativo; temas prontos por categoria com prévia rica; manual visual anotado e galeria recapturados. Sem download público nesta etapa de testes."
+    },
+    {
+      "title": "PiraCidade — Chuva forte e alagamentos em Limeira em 15/12/2026",
+      "version": "portal",
+      "date": "2026-12-15",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada na manhã de 15/12/2026: 1 notícia nova (chuva forte e alagamentos em Limeira) com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — Força Tática detém procurado em Araras em 15/12/2026",
+      "version": "portal",
+      "date": "2026-12-15",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 15/12/2026: notícia nova de Araras (Força Tática detém procurado com pena superior a nove anos) com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original, junto da edição de 15/12 com a chuva forte em Limeira. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — acessos de Botucatu para Piracicaba interditados em 15/12/2026",
+      "version": "portal",
+      "date": "2026-12-15",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 15/12/2026: notícia nova de Piracicaba (interdição continua nos caminhos de Botucatu e entorno rumo a Piracicaba) com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original, junto das notícias de Araras e da chuva forte em Limeira da edição de 15/12. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }

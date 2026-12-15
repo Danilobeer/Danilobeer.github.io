@@ -3,6 +3,34 @@
   "items": [
     {
       "data": "2026-12-15",
+      "titulo": "PiraCidade — acessos de Botucatu para Piracicaba interditados em 15/12/2026",
+      "texto": "Nova notícia no PiraCidade: os acessos de Botucatu e região para Piracicaba seguem interditados, sem previsão de liberação informada, com crédito e link para a fonte original.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "PiraCidade — Força Tática detém procurado em Araras em 15/12/2026",
+      "texto": "Nova notícia no PiraCidade: em Araras, a Força Tática deteve um procurado pela Justiça com condenação superior a nove anos, com crédito e link para a fonte original.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "PiraCidade — Chuva forte e alagamentos em Limeira em 15/12/2026",
+      "texto": "Nova notícia no PiraCidade: Limeira registra 110 mm de chuva em menos de seis horas e tem alagamentos, com crédito e link para a fonte original.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "Começa Certo v1.1.0: página do negócio com personalidade",
+      "texto": "Capa ilustrada própria por categoria, agendamento em passos com código de reserva, agenda em linha do tempo, caixa com gráfico de 7 dias, comissões em barras e temas prontos por categoria — nos dois negócios de exemplo, Barbearia do Zé e Unhas da Bia. Demonstração/piloto offline, sem conta obrigatória e sem comissão.",
+      "link": "/projetos/comeca-certo",
+      "categoria": "Comercial"
+    },
+    {
+      "data": "2026-12-15",
       "titulo": "Começa Certo: agendamento e gestão para quem está começando",
       "texto": "Novo departamento para pequenos comerciantes iniciantes — barbearia, unhas, salão, estética e pet — com a marca de cada negócio, agenda, caixa e comissões, sem comissão nenhuma e grátis para começar. Primeira versão em demonstração/piloto offline, sem conta obrigatória. Ecossistema vai a 81 ativos (79 públicos).",
       "link": "/projetos/comeca-certo",
