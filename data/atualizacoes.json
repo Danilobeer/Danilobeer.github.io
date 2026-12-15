@@ -1332,6 +1332,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas da região sincronizada em 15/12/2026: primeira unidade do Oba Hortifruti em Rio Claro, com proposta Farm, com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — Waze for Cities em Limeira e Rua do Porto em 15/12/2026",
+      "version": "portal",
+      "date": "2026-12-15",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 15/12/2026: Waze for Cities em Limeira em períodos de chuva e comerciantes da Rua do Porto cobrando planejamento após alagamento, com resumos reescritos, títulos próprios, pontos principais, crédito e link para as fontes originais. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }

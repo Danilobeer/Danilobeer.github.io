@@ -3,6 +3,13 @@
   "items": [
     {
       "data": "2026-12-15",
+      "titulo": "PiraCidade — Waze for Cities em Limeira e Rua do Porto em 15/12/2026",
+      "texto": "Novas notícias no PiraCidade: reforço do Waze for Cities para motoristas de Limeira em períodos de chuva e comerciantes cobrando planejamento após alagamento na Rua do Porto, em Piracicaba, com crédito e link para as fontes originais.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-15",
       "titulo": "PiraCidade — Primeira unidade do Oba Hortifruti em Rio Claro em 15/12/2026",
       "texto": "Nova notícia no PiraCidade: Rio Claro recebe a primeira unidade do Oba Hortifruti, com proposta Farm, com crédito e link para a fonte original.",
       "link": "/piracidade",
