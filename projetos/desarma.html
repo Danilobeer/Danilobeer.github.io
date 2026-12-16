@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Desarma! (v1.0.10) — DP Corp</title>
   <meta name="description" content="O clássico campo minado do ecossistema DPCorp: 3 níveis, primeiro toque sempre seguro, bandeiras e melhores tempos por nível — 100% offline, sem conta e sem nuvem obrigatória." />
-  <meta name="theme-color" content="#03060d" />
+  <meta name="theme-color" content="#161c03" />
   <link rel="canonical" href="https://danilobeer.github.io/projetos/desarma" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/webp" href="/assets/logos/desarma.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -70,6 +70,59 @@
 }
   </script>
   <link rel="stylesheet" href="/assets/css/padrao-home.css?v=1" />
+
+
+<style id="identidade-app">
+/* identidade-app 16/12/2026 — paleta do logo oficial de desarma */
+:root{--app-ink:#161c03;--app-accent:#a6d91d;--app-accent2:#ffb601;--app-paper:#f8fced;--app-soft:#f6fbe8;--app-line:#e6f4c0}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,#f8fced 0%,#ffffff 520px)!important;color:#161c03!important}
+.proj-wrap,.wrap,main.contain{color:#161c03}
+.proj-hero,.hero{background:linear-gradient(135deg,#161c03 0%,#3e510a 58%,#678712 130%)!important;border:1px solid #e6f4c0!important;border-radius:26px!important;box-shadow:0 24px 60px -24px #14190355!important;color:#fff!important;padding:36px!important}
+.proj-hero h1,.hero h1{color:#fff!important;letter-spacing:-.02em}
+.proj-hero p,.hero p{color:rgba(255,255,255,.88)!important}
+.proj-hero a:not(.btn){color:#ffd773!important}
+.proj-head img,.hero>img,.hero img:first-of-type{width:88px!important;height:88px!important;border-radius:22px!important;border:2px solid rgba(255,255,255,.35)!important;box-shadow:0 12px 30px -10px rgba(0,0,0,.55)}
+.proj-badge,.badge,.pill,.tag{background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.35)!important}
+.proj-card,.card,.feat-card,.step-card,.mod-card,.rel-card,.scope-box,.ficha{background:#fff!important;border:1px solid #e6f4c0!important;border-radius:20px!important;box-shadow:0 10px 34px -18px #14190355!important;color:#161c03!important}
+.proj-card h2,.card h2,.feat-card h3,.step-card h3,section>h2{color:#161c03!important}
+.proj-card p,.card p,.proj-list li,.feat-card p,td,figcaption,.legenda{color:#575c4a!important}
+.proj-card .mono,.mono,.proj-kicker,.kicker,.eyebrow{color:#678712!important}
+.proj-card span[style],.proj-card a[style],.card span[style]{color:#678712!important}
+.proj-card p[style],.proj-card li[style]{color:#575c4a!important}
+.proj-hero .mono{color:#ffd773!important}
+a{color:#678712}
+.hero a,.proj-hero a{color:#ffffff!important} .hero a.btn,.proj-hero a.btn{color:#161c03!important}
+.btn-cyan,.btn-primary,a.btn{background:linear-gradient(135deg,#a6d91d,#ffb601)!important;color:#161c03!important;border:none!important;border-radius:999px!important;font-weight:800!important;box-shadow:0 10px 24px -10px #14190355!important}
+.btn-outline{background:transparent!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.55)!important;border-radius:999px!important}
+.proj-card .btn-outline,.card .btn-outline{color:#678712!important;border-color:#a6d91d!important}
+.stack-pill,.swatch{background:#f6fbe8!important;color:#678712!important;border:1px solid #e6f4c0!important}
+.gal-card,.manual-fig{background:#f6fbe8!important;border:1px solid #e6f4c0!important;border-radius:16px!important;overflow:hidden}
+.manual-badge,.pin-badge,.manual-step-head .manual-badge{background:#a6d91d!important;color:#161c03!important}
+.manual-step{border-left:3px solid #a6d91d!important}
+.spec-row{border-bottom:1px solid #e6f4c0!important}
+table td{border-bottom:1px solid #e6f4c0!important}
+.proj-cover img,.proj-cover-box img{border-radius:18px!important;border:1px solid rgba(255,255,255,.25)!important}
+::selection{background:#a6d91d;color:#161c03}
+
+/* largura, leitura e galeria (exemplo Proa Livre 16/12) */
+html,body{overflow-x:hidden!important}
+body{font-size:17px!important;line-height:1.65!important}
+main,.proj-wrap,.wrap,.contain{max-width:1120px!important;margin-left:auto!important;margin-right:auto!important;width:100%!important;box-sizing:border-box}
+p,li,td{font-size:1.02rem!important;line-height:1.7!important}
+h1{font-size:clamp(2rem,5vw,3rem)!important} h2{font-size:clamp(1.35rem,3vw,1.7rem)!important}
+img{max-width:100%!important;height:auto}
+figure img{width:100%!important}
+.galeria-grid,.gallery-grid,.manual-grid,.proj-grid,.feats-grid,.steps-grid,.spec-grid,.scope-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))!important;gap:16px!important}
+.card>figure,.proj-card>figure{display:inline-block!important;width:calc(50% - 14px)!important;vertical-align:top!important;margin:6px!important;box-sizing:border-box}
+table{max-width:100%!important} pre,code{overflow-x:auto!important;max-width:100%}
+@media(max-width:700px){body{font-size:16.5px!important}main,.proj-wrap{padding:18px 14px 56px!important}
+.galeria-grid,.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+.manual-grid,.proj-grid,.feats-grid,.steps-grid{grid-template-columns:minmax(0,1fr)!important}
+.card>figure,.proj-card>figure{width:calc(50% - 10px)!important;margin:4px!important}
+figcaption,.legenda{font-size:.86rem!important;line-height:1.5!important}}
+@media(max-width:640px){.proj-hero,.hero{padding:24px 18px!important;border-radius:20px!important}.proj-head img{width:68px!important;height:68px!important}}
+</style>
 </head>
 <body>
   <main class="proj-wrap">
@@ -104,7 +157,7 @@
       <h2 style="margin-top:6px;">O que é o Desarma!</h2>
       <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;">O clássico campo minado do ecossistema DPCorp: revele as casas, marque as minas com bandeiras e limpe o campo sem explodir — 100% offline, sem conta e sem envio de dados.</p>
       <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;margin-top:12px;">O Desarma! é o jogo de lógica da frente arcade: treina dedução, memória e paciência em 3 níveis — Fácil (9×9, 10 minas), Médio (16×16, 40 minas) e Difícil (30×16, 99 minas). O primeiro toque é sempre seguro e o cronômetro registra o melhor tempo de cada nível, só no aparelho.</p>
-      <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:12px;">Ativo #41 de 81 do ecossistema DPCorp · Android · Jogos Arcade · <a href="/status" style="color:#00f2fe;">ver na matriz de status</a>.</p>
+      <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:12px;">Ativo #41 de 84 do ecossistema DPCorp · Android · Jogos Arcade · <a href="/status" style="color:#00f2fe;">ver na matriz de status</a>.</p>
     </section>
 
     <div class="proj-grid">

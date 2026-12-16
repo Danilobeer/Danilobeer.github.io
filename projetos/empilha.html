@@ -2,7 +2,60 @@
 <title>Empilha! (v1.0.1) — DPCorp</title><meta name="description" content="Blocos de construção caindo: encaixe, complete fileiras e suba de nível com guindaste e obra. 100% offline, sem conta.">
 <link rel="canonical" href="https://danilobeer.github.io/projetos/empilha"><link rel="stylesheet" href="/assets/css/main.css?v=2"><link rel="stylesheet" href="/assets/css/padrao-home.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Empilha!","description":"Blocos de construção caindo: encaixe, complete fileiras e suba de nível com guindaste e obra.","url":"https://danilobeer.github.io/projetos/empilha","applicationCategory":"Jogos & Lógica","operatingSystem":"Android","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"author":{"@type":"Person","name":"Danilo"},"publisher":{"@type":"Organization","name":"DPCorp — Grupo DP","url":"https://danilobeer.github.io/"},"softwareVersion":"1.0.0"}</script>
-<style>.proj-wrap{max-width:1040px;margin:0 auto;padding:112px 20px 80px}.proj-hero{background:#0a111f;border:1px solid rgba(0,242,254,.2);border-radius:20px;padding:32px}.proj-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.proj-head img{width:64px;height:64px;border-radius:16px}.proj-card{background:#0a111f;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:24px}.proj-card h2{font-size:1.08rem;color:#00f2fe;margin-bottom:12px}</style></head>
+<style>.proj-wrap{max-width:1040px;margin:0 auto;padding:112px 20px 80px}.proj-hero{background:#0a111f;border:1px solid rgba(0,242,254,.2);border-radius:20px;padding:32px}.proj-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.proj-head img{width:64px;height:64px;border-radius:16px}.proj-card{background:#0a111f;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:24px}.proj-card h2{font-size:1.08rem;color:#00f2fe;margin-bottom:12px}</style>
+
+<style id="identidade-app">
+/* identidade-app 16/12/2026 — paleta do logo oficial de empilha */
+:root{--app-ink:#273e2c;--app-accent:#c45433;--app-accent2:#477050;--app-paper:#fff3e0;--app-soft:#f9eeeb;--app-line:#eecfc6}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,#fff3e0 0%,#ffffff 520px)!important;color:#273e2c!important}
+.proj-wrap,.wrap,main.contain{color:#273e2c}
+.proj-hero,.hero{background:linear-gradient(135deg,#273e2c 0%,#53442e 58%,#c45433 130%)!important;border:1px solid #eecfc6!important;border-radius:26px!important;box-shadow:0 24px 60px -24px #23382855!important;color:#fff!important;padding:36px!important}
+.proj-hero h1,.hero h1{color:#fff!important;letter-spacing:-.02em}
+.proj-hero p,.hero p{color:rgba(255,255,255,.88)!important}
+.proj-hero a:not(.btn){color:#9ab09f!important}
+.proj-head img,.hero>img,.hero img:first-of-type{width:88px!important;height:88px!important;border-radius:22px!important;border:2px solid rgba(255,255,255,.35)!important;box-shadow:0 12px 30px -10px rgba(0,0,0,.55)}
+.proj-badge,.badge,.pill,.tag{background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.35)!important}
+.proj-card,.card,.feat-card,.step-card,.mod-card,.rel-card,.scope-box,.ficha{background:#fff!important;border:1px solid #eecfc6!important;border-radius:20px!important;box-shadow:0 10px 34px -18px #23382855!important;color:#273e2c!important}
+.proj-card h2,.card h2,.feat-card h3,.step-card h3,section>h2{color:#273e2c!important}
+.proj-card p,.card p,.proj-list li,.feat-card p,td,figcaption,.legenda{color:#637467!important}
+.proj-card .mono,.mono,.proj-kicker,.kicker,.eyebrow{color:#c45433!important}
+.proj-card span[style],.proj-card a[style],.card span[style]{color:#c45433!important}
+.proj-card p[style],.proj-card li[style]{color:#637467!important}
+.proj-hero .mono{color:#9ab09f!important}
+a{color:#c45433}
+.hero a,.proj-hero a{color:#ffffff!important} .hero a.btn,.proj-hero a.btn{color:#ffffff!important}
+.btn-cyan,.btn-primary,a.btn{background:linear-gradient(135deg,#c45433,#477050)!important;color:#ffffff!important;border:none!important;border-radius:999px!important;font-weight:800!important;box-shadow:0 10px 24px -10px #23382855!important}
+.btn-outline{background:transparent!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.55)!important;border-radius:999px!important}
+.proj-card .btn-outline,.card .btn-outline{color:#c45433!important;border-color:#c45433!important}
+.stack-pill,.swatch{background:#f9eeeb!important;color:#c45433!important;border:1px solid #eecfc6!important}
+.gal-card,.manual-fig{background:#f9eeeb!important;border:1px solid #eecfc6!important;border-radius:16px!important;overflow:hidden}
+.manual-badge,.pin-badge,.manual-step-head .manual-badge{background:#c45433!important;color:#ffffff!important}
+.manual-step{border-left:3px solid #c45433!important}
+.spec-row{border-bottom:1px solid #eecfc6!important}
+table td{border-bottom:1px solid #eecfc6!important}
+.proj-cover img,.proj-cover-box img{border-radius:18px!important;border:1px solid rgba(255,255,255,.25)!important}
+::selection{background:#c45433;color:#ffffff}
+
+/* largura, leitura e galeria (exemplo Proa Livre 16/12) */
+html,body{overflow-x:hidden!important}
+body{font-size:17px!important;line-height:1.65!important}
+main,.proj-wrap,.wrap,.contain{max-width:1120px!important;margin-left:auto!important;margin-right:auto!important;width:100%!important;box-sizing:border-box}
+p,li,td{font-size:1.02rem!important;line-height:1.7!important}
+h1{font-size:clamp(2rem,5vw,3rem)!important} h2{font-size:clamp(1.35rem,3vw,1.7rem)!important}
+img{max-width:100%!important;height:auto}
+figure img{width:100%!important}
+.galeria-grid,.gallery-grid,.manual-grid,.proj-grid,.feats-grid,.steps-grid,.spec-grid,.scope-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))!important;gap:16px!important}
+.card>figure,.proj-card>figure{display:inline-block!important;width:calc(50% - 14px)!important;vertical-align:top!important;margin:6px!important;box-sizing:border-box}
+table{max-width:100%!important} pre,code{overflow-x:auto!important;max-width:100%}
+@media(max-width:700px){body{font-size:16.5px!important}main,.proj-wrap{padding:18px 14px 56px!important}
+.galeria-grid,.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+.manual-grid,.proj-grid,.feats-grid,.steps-grid{grid-template-columns:minmax(0,1fr)!important}
+.card>figure,.proj-card>figure{width:calc(50% - 10px)!important;margin:4px!important}
+figcaption,.legenda{font-size:.86rem!important;line-height:1.5!important}}
+@media(max-width:640px){.proj-hero,.hero{padding:24px 18px!important;border-radius:20px!important}.proj-head img{width:68px!important;height:68px!important}}
+</style>
+</head>
 <body><main class="proj-wrap"><p><a href="/#ecossistema">← Voltar ao Ecossistema</a></p>
 <section class="proj-hero"><div class="proj-head"><img src="data:image/webp;base64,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" alt="Logo Empilha!"><div><h1>Empilha!</h1><div>Android · Jogos &amp; Lógica · v1.0.1</div></div></div>
 <p>Blocos de construção caindo: encaixe, complete fileiras e suba de nível com guindaste e obra.</p><p>Identidade visual própria, português/inglês/espanhol, tema claro/escuro/automático, manual visual anotado dentro do app, rodapé do grupo e aviso de atualização ao abrir. Funciona offline, sem conta obrigatória, sem anúncios e sem rastreadores. Parte da receita futura dos jogos apoia o Projeto Olhar Atento.</p>

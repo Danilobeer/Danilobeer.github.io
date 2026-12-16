@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Desliza (v1.0.10) — DP Corp</title>
   <meta name="description" content="Quebra-cabeça deslizante do DPCorp para Android: o clássico jogo do 15 em 3×3, 4×4 e 5×5, sempre solucionável — com desfazer, timer e recordes por tamanho, 100% offline, sem conta." />
-  <meta name="theme-color" content="#03060d" />
+  <meta name="theme-color" content="#0a1d29" />
   <link rel="canonical" href="https://danilobeer.github.io/projetos/desliza" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/webp" href="/assets/logos/desliza.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -70,6 +70,59 @@
 }
   </script>
   <link rel="stylesheet" href="/assets/css/padrao-home.css?v=1" />
+
+
+<style id="identidade-app">
+/* identidade-app 16/12/2026 — paleta do logo oficial de desliza */
+:root{--app-ink:#0a1d29;--app-accent:#39bcf9;--app-accent2:#7ed3fb;--app-paper:#effaff;--app-soft:#ebf8fe;--app-line:#c8ecfd}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,#effaff 0%,#ffffff 520px)!important;color:#0a1d29!important}
+.proj-wrap,.wrap,main.contain{color:#0a1d29}
+.proj-hero,.hero{background:linear-gradient(135deg,#0a1d29 0%,#174a63 58%,#23759a 130%)!important;border:1px solid #c8ecfd!important;border-radius:26px!important;box-shadow:0 24px 60px -24px #091a2555!important;color:#fff!important;padding:36px!important}
+.proj-hero h1,.hero h1{color:#fff!important;letter-spacing:-.02em}
+.proj-hero p,.hero p{color:rgba(255,255,255,.88)!important}
+.proj-hero a:not(.btn){color:#b8e7fd!important}
+.proj-head img,.hero>img,.hero img:first-of-type{width:88px!important;height:88px!important;border-radius:22px!important;border:2px solid rgba(255,255,255,.35)!important;box-shadow:0 12px 30px -10px rgba(0,0,0,.55)}
+.proj-badge,.badge,.pill,.tag{background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.35)!important}
+.proj-card,.card,.feat-card,.step-card,.mod-card,.rel-card,.scope-box,.ficha{background:#fff!important;border:1px solid #c8ecfd!important;border-radius:20px!important;box-shadow:0 10px 34px -18px #091a2555!important;color:#0a1d29!important}
+.proj-card h2,.card h2,.feat-card h3,.step-card h3,section>h2{color:#0a1d29!important}
+.proj-card p,.card p,.proj-list li,.feat-card p,td,figcaption,.legenda{color:#4f5c65!important}
+.proj-card .mono,.mono,.proj-kicker,.kicker,.eyebrow{color:#23759a!important}
+.proj-card span[style],.proj-card a[style],.card span[style]{color:#23759a!important}
+.proj-card p[style],.proj-card li[style]{color:#4f5c65!important}
+.proj-hero .mono{color:#b8e7fd!important}
+a{color:#23759a}
+.hero a,.proj-hero a{color:#ffffff!important} .hero a.btn,.proj-hero a.btn{color:#0a1d29!important}
+.btn-cyan,.btn-primary,a.btn{background:linear-gradient(135deg,#39bcf9,#7ed3fb)!important;color:#0a1d29!important;border:none!important;border-radius:999px!important;font-weight:800!important;box-shadow:0 10px 24px -10px #091a2555!important}
+.btn-outline{background:transparent!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.55)!important;border-radius:999px!important}
+.proj-card .btn-outline,.card .btn-outline{color:#23759a!important;border-color:#39bcf9!important}
+.stack-pill,.swatch{background:#ebf8fe!important;color:#23759a!important;border:1px solid #c8ecfd!important}
+.gal-card,.manual-fig{background:#ebf8fe!important;border:1px solid #c8ecfd!important;border-radius:16px!important;overflow:hidden}
+.manual-badge,.pin-badge,.manual-step-head .manual-badge{background:#39bcf9!important;color:#0a1d29!important}
+.manual-step{border-left:3px solid #39bcf9!important}
+.spec-row{border-bottom:1px solid #c8ecfd!important}
+table td{border-bottom:1px solid #c8ecfd!important}
+.proj-cover img,.proj-cover-box img{border-radius:18px!important;border:1px solid rgba(255,255,255,.25)!important}
+::selection{background:#39bcf9;color:#0a1d29}
+
+/* largura, leitura e galeria (exemplo Proa Livre 16/12) */
+html,body{overflow-x:hidden!important}
+body{font-size:17px!important;line-height:1.65!important}
+main,.proj-wrap,.wrap,.contain{max-width:1120px!important;margin-left:auto!important;margin-right:auto!important;width:100%!important;box-sizing:border-box}
+p,li,td{font-size:1.02rem!important;line-height:1.7!important}
+h1{font-size:clamp(2rem,5vw,3rem)!important} h2{font-size:clamp(1.35rem,3vw,1.7rem)!important}
+img{max-width:100%!important;height:auto}
+figure img{width:100%!important}
+.galeria-grid,.gallery-grid,.manual-grid,.proj-grid,.feats-grid,.steps-grid,.spec-grid,.scope-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))!important;gap:16px!important}
+.card>figure,.proj-card>figure{display:inline-block!important;width:calc(50% - 14px)!important;vertical-align:top!important;margin:6px!important;box-sizing:border-box}
+table{max-width:100%!important} pre,code{overflow-x:auto!important;max-width:100%}
+@media(max-width:700px){body{font-size:16.5px!important}main,.proj-wrap{padding:18px 14px 56px!important}
+.galeria-grid,.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+.manual-grid,.proj-grid,.feats-grid,.steps-grid{grid-template-columns:minmax(0,1fr)!important}
+.card>figure,.proj-card>figure{width:calc(50% - 10px)!important;margin:4px!important}
+figcaption,.legenda{font-size:.86rem!important;line-height:1.5!important}}
+@media(max-width:640px){.proj-hero,.hero{padding:24px 18px!important;border-radius:20px!important}.proj-head img{width:68px!important;height:68px!important}}
+</style>
 </head>
 <body>
   <main class="proj-wrap">
@@ -104,7 +157,7 @@
       <h2 style="margin-top:6px;">O que é o Desliza</h2>
       <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;">O Desliza é o quebra-cabeça deslizante clássico com identidade própria de azulejos de água (azul-oceano): as peças numeradas começam embaralhadas e você desliza uma peça por vez para o espaço vazio, até deixá-las em ordem crescente, com o vazio na última casa.</p>
       <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;margin-top:12px;">O embaralhamento é feito por movimentos válidos a partir do tabuleiro resolvido — por isso todo puzzle tem solução garantida, sem armadilha. O jogo treina raciocínio espacial e planejamento: no 3×3 é um aquecimento, no 5×5 (24 peças) é um desafio de verdade. A referência “Como fica pronto” mostra o objetivo na tela.</p>
-      <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:12px;">Ativo #46 de 81 do ecossistema DPCorp · Android · Jogos &amp; Lógica · <a href="/status" style="color:#00f2fe;">ver na matriz de status</a>.</p>
+      <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:12px;">Ativo #46 de 84 do ecossistema DPCorp · Android · Jogos &amp; Lógica · <a href="/status" style="color:#00f2fe;">ver na matriz de status</a>.</p>
     </section>
 
     <div class="proj-grid">
