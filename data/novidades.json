@@ -3,6 +3,11 @@
  "items": [
   {
    "data": "2026-12-15",
+   "titulo": "⛵ Proa Livre v1.2.2: Transmitir com resposta",
+   "texto": "O botão Transmitir (DLNA) não fica mais sem ação: a busca de TVs tem prazo, mostra procurando/nenhuma TV com instrução/enviando/transmitindo e erro com motivo. Página comum não é enviada como vídeo — para abrir página na TV, envie o link pelo Controle entre aparelhos."
+  },
+  {
+   "data": "2026-12-15",
    "titulo": "⛵ Proa Livre v1.2.1: selecionar aparelho preenche sozinho",
    "texto": "No controle entre aparelhos, tocar num aparelho descoberto preenche endereço e porta automaticamente: você digita só o código mostrado nele. A atualização também passou a explicar o caminho de instalação em vez de não ter ação."
   },

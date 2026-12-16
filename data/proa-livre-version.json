@@ -1,10 +1,10 @@
 {
   "app": "Proa Livre",
   "package": "br.com.dpcorp.proalivre",
-  "version": "1.2.1",
-  "versionName": "1.2.1",
-  "versionCode": 4,
+  "version": "1.2.2",
+  "versionName": "1.2.2",
+  "versionCode": 5,
   "date": "2026-12-15",
-  "apk": "ProaLivre-v1.2.1-SemAuth.apk",
-  "changelog": "Proa Livre v1.2.1: ao selecionar um aparelho descoberto na rede, endereço e porta são preenchidos automaticamente e o foco vai para o código — você digita só o código mostrado no outro aparelho (o código não é anunciado na rede). Atualização sem download público agora explica o caminho (pasta 00 do Drive, instalar por cima) em vez de botão sem ação. Mantém descoberta mDNS, QR de pareamento, QR/imagem locais, DLNA, bloqueio, abas, downloads, PiP, senha opcional, pt/en/es, tema e selo Pronto para Fire TV."
+  "apk": "ProaLivre-v1.2.2-SemAuth.apk",
+  "changelog": "Proa Livre v1.2.2: Transmitir (DLNA) corrigido — a busca de TVs não trava mais sem resposta (prazo e timeouts), toda ação mostra estado (procurando, nenhuma TV com instrução, enviando, transmitindo ou erro com motivo) e página comum não é mais enviada como se fosse vídeo. Mantém v1.2.1: selecionar aparelho preenche endereço/porta e foco vai ao código; atualização sem download público explica o caminho pela pasta 00 do Drive. Descoberta mDNS, QR, DLNA, bloqueio, abas, downloads, PiP, senha opcional, pt/en/es, tema e selo Pronto para Fire TV."
 }

@@ -1412,6 +1412,14 @@
    "route": "/projetos/proa-livre",
    "title": "Proa Livre v1.2.1 — preenchimento automático",
    "version": "v1.2.1"
+  },
+  {
+   "changes": "DLNA corrigido: descrição do aparelho com timeout (busca não trava sem resposta), prazo total de busca, resposta sempre emitida (lista/vazio/erro), estado da transmissão na tela e recusa clara de página HTML como vídeo. APK v1.2.2 no Drive principal + 00, anteriores no backup, sem download público. Selo Fire TV revalidado D-pad 1920x1080 + celular 412px, zero erros JS.",
+   "date": "2026-12-15",
+   "kind": "atualizacao",
+   "route": "/projetos/proa-livre",
+   "title": "Proa Livre v1.2.2 — Transmitir (DLNA) com resposta",
+   "version": "v1.2.2"
   }
  ]
 }

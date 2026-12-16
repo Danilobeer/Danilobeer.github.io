@@ -293,9 +293,9 @@ $('sAdblock').onchange=e=>{cfg.adblock=e.target.checked;saveCfg()};
 $('sDesktop').onchange=e=>{cfg.desktop=e.target.checked;saveCfg()};
 $('sVk').onchange=e=>{cfg.vk=e.target.checked;saveCfg()};
 $('sClear').onclick=()=>{hist=[];store.set('hist',hist);renderLists();toast('Histórico apagado deste aparelho')};
-$('sCheck').onclick=async()=>{try{const r=await fetch('https://danilobeer.github.io/data/proa-livre-version.json');const d=await r.json();$('verNew').textContent=d.version;const cmp=(a,b)=>{a=a.split('.').map(Number);b=b.split('.').map(Number);for(let i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))return(a[i]||0)-(b[i]||0)}return 0};if(cmp(d.version,'1.2.1')>0){if(window.DPCorpUpdate)DPCorpUpdate.check(true);toast('Versão '+d.version+' disponível — sem download público: baixe o APK na pasta 00 do Drive e instale por cima')}else toast('Você já está na versão mais recente (v1.2.1)')}catch(e){toast('Sem conexão para verificar')}};
+$('sCheck').onclick=async()=>{try{const r=await fetch('https://danilobeer.github.io/data/proa-livre-version.json');const d=await r.json();$('verNew').textContent=d.version;const cmp=(a,b)=>{a=a.split('.').map(Number);b=b.split('.').map(Number);for(let i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))return(a[i]||0)-(b[i]||0)}return 0};if(cmp(d.version,'1.2.2')>0){if(window.DPCorpUpdate)DPCorpUpdate.check(true);toast('Versão '+d.version+' disponível — sem download público: baixe o APK na pasta 00 do Drive e instale por cima')}else toast('Você já está na versão mais recente (v1.2.2)')}catch(e){toast('Sem conexão para verificar')}};
 $('limits').textContent='Limites honestos: o bloqueio corta domínios conhecidos de anúncio/rastreador e esconde caixas comuns — anúncio servido pelo próprio site ou vídeo pode passar. O controle entre aparelhos funciona só na mesma rede, sem nuvem. Na versão web, alguns sites recusam abrir dentro de outra página; no aplicativo Android/Fire TV eles abrem normalmente.';
-$('about').textContent='Proa Livre v1.2.1 · Pronto para Fire TV · Sem conta obrigatória, sem Firebase, sem telemetria nossa. Favoritos e histórico ficam só neste aparelho. Base de referência aberta: mrowser (MIT, navegador TV/D-pad), ESearch (Apache-2.0), Pure Browser (MIT, PiP/DLNA) e go2tv/LeanCast (MIT/Apache-2.0, DLNA) e ZXing (Apache-2.0, leitura local de QR/código de barras); implementação própria da casa, sem código copiado.';
+$('about').textContent='Proa Livre v1.2.2 · Pronto para Fire TV · Sem conta obrigatória, sem Firebase, sem telemetria nossa. Favoritos e histórico ficam só neste aparelho. Base de referência aberta: mrowser (MIT, navegador TV/D-pad), ESearch (Apache-2.0), Pure Browser (MIT, PiP/DLNA) e go2tv/LeanCast (MIT/Apache-2.0, DLNA) e ZXing (Apache-2.0, leitura local de QR/código de barras); implementação própria da casa, sem código copiado.';
 /* teclado na tela */
 const KEYS='1234567890qwertyuiopasdfghjklçzxcvbnm.-/'.split('');
 $('vkKeys').innerHTML=KEYS.map(k=>`<button type="button" data-k="${k}">${k}</button>`).join('');
@@ -320,10 +320,37 @@ window.dpGrupoLang=()=>cfg.lang;
 
 /* PiP + cast DLNA */
 $('bPip').onclick=()=>{const n=native();if(n)n.enterPip();else toast('PiP completo no aplicativo Android')};
-$('castFind').onclick=()=>{const n=native();if(!n){toast('DLNA completo no aplicativo Android/Fire TV');return}$('castList').innerHTML='<p class="muted">Procurando na rede…</p>';n.discoverDlna()};
-window.__proaCast=function(list){try{const d=typeof list==='string'?JSON.parse(list):list;
- $('castList').innerHTML=d.length?d.map((c,i)=>`<div class="item"><div class="grow"><b>${escapeHtml(c.name)}</b><small>${escapeHtml(c.host)}</small></div><button class="btn" data-cast="${i}">Transmitir</button></div>`).join(''):'<p class="muted">Nenhuma TV DLNA encontrada. Confira mesma rede Wi-Fi, DLNA/UPnP ligado na TV e roteador sem isolamento de clientes. Alternativa: abra o Proa Livre na TV e envie o link pelo Controle entre aparelhos.</p>';
- document.querySelectorAll('[data-cast]').forEach(e=>e.onclick=()=>{native()&&native().castDlna(+e.dataset.cast,cur.url||'');toast('Enviando para a TV…')})}catch(e){}};
+let castWatch=null;
+function castStatus(msg){$('rStatus').textContent=msg}
+$('castFind').onclick=()=>{const n=native();const btn=$('castFind');
+ if(!n||!n.discoverDlna){$('castList').innerHTML='<p class="muted">Transmitir (DLNA) funciona no aplicativo Android/Fire TV, na mesma rede da TV. Na versão web, abra o Proa Livre na TV e envie o link pelo Controle entre aparelhos.</p>';castStatus('DLNA indisponível na versão web.');return}
+ btn.disabled=true;btn.textContent='Procurando TVs…';
+ $('castList').innerHTML='<p class="muted">Procurando TVs DLNA na rede… (até 7 s)</p>';
+ castStatus('Procurando… mesma rede Wi-Fi e DLNA/UPnP ligado na TV.');
+ clearTimeout(castWatch);
+ castWatch=setTimeout(()=>{btn.disabled=false;btn.textContent='Procurar TVs (DLNA)';
+  $('castList').innerHTML='<p class="muted">A busca não respondeu. Confira mesma rede Wi-Fi (não rede de visitas), DLNA/UPnP ligado na TV e roteador sem isolamento de clientes — e procure de novo. Alternativa: abra o Proa Livre na TV e envie o link pelo Controle entre aparelhos.</p>';
+  castStatus('Nenhuma resposta da busca DLNA.')},9000);
+ try{n.discoverDlna()}catch(e){clearTimeout(castWatch);btn.disabled=false;btn.textContent='Procurar TVs (DLNA)';
+  castStatus('Não consegui iniciar a busca DLNA neste aparelho.')}};
+window.__proaCast=function(list){clearTimeout(castWatch);
+ const btn=$('castFind');btn.disabled=false;btn.textContent='Procurar TVs (DLNA)';
+ try{let d=typeof list==='string'?JSON.parse(list):list;
+  const devs=Array.isArray(d)?d:(d.devices||[]);const err=Array.isArray(d)?'':(d.error||'');
+  if(devs.length){
+   $('castList').innerHTML=devs.map((c,i)=>`<div class="item"><div class="grow"><b>${escapeHtml(c.name)}</b><small>${escapeHtml(c.host)}</small></div><button class="btn" data-cast="${i}">Transmitir</button></div>`).join('');
+   castStatus(devs.length+(devs.length===1?' TV encontrada.':' TVs encontradas.')+' Abra um vídeo e toque em Transmitir.');
+   document.querySelectorAll('[data-cast]').forEach(e=>e.onclick=()=>{const n=native();if(!n)return;
+    e.disabled=true;e.textContent='Enviando…';castStatus('Enviando para a TV…');
+    try{n.castDlna(+e.dataset.cast,cur.url||'')}catch(x){e.disabled=false;e.textContent='Transmitir';castStatus('Não consegui chamar a transmissão.')}});
+   const first=document.querySelector('[data-cast]');if(first)first.focus();
+  }else{
+   $('castList').innerHTML='<p class="muted">Nenhuma TV DLNA encontrada'+(err?' ('+escapeHtml(err)+')':'')+'. Confira: mesma rede Wi-Fi (não rede de visitas), DLNA/UPnP ligado na TV e roteador sem isolamento de clientes/AP. Alternativa que sempre funciona: abra o Proa Livre na TV e envie o link pelo Controle entre aparelhos, acima.</p>';
+   castStatus('Nenhuma TV DLNA encontrada nesta rede.');btn.focus();}
+ }catch(e){castStatus('Resposta inválida da busca DLNA. Procure de novo.')}};
+window.__proaCastState=function(state,msg){
+ castStatus(msg);toast(msg);
+ document.querySelectorAll('[data-cast]').forEach(e=>{e.disabled=false;e.textContent='Transmitir'})};
 /* senha opcional local */
 async function hashPw(pw,salt){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pw));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function pwState(){$('pwState').textContent=store.get('lock',null)?'Senha ativada neste aparelho.':'Sem senha: abre direto.'}
