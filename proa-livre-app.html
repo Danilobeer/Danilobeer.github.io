@@ -135,11 +135,13 @@ body.webmode #webframe{display:block}body.webmode main{display:none}
   <label data-i="rLink">Abrir link lá</label>
   <input type="text" id="rUrl" placeholder="https://…" style="width:100%">
   <div class="row"><button class="btn" id="rSend" data-i="rSend">Enviar link</button></div>
+  <div class="row"><button class="btn" id="rMirror" style="flex:1;min-height:56px;font-size:17px">🪞 Espelhar minha tela lá (ao vivo)</button></div>
+  <p class="muted">Espelhamento de verdade entre aparelhos Proa Livre pareados: a tela que você está usando aqui aparece ao vivo lá, acompanhando sua navegação (quadros contínuos, leves). Toque de novo para parar. Na TV, Voltar fecha o espelho.</p>
   <label>Enviar texto para o campo focado lá</label>
   <input type="text" id="rText" placeholder="Digite aqui e envie" style="width:100%">
   <div class="row"><button class="btn2" id="rType">Enviar texto</button></div>
  </div><h2>Transmitir (DLNA)</h2>
- <p class="muted">Procura TVs e aparelhos DLNA/UPnP na mesma rede e envia o vídeo/página atual para tocar lá. Chromecast e espelhamento de tela inteira não entram nesta versão: Chromecast exige o SDK do Google e espelhar a tela exige captura do sistema — o caminho real aqui é DLNA + enviar link para o Proa Livre do outro aparelho.</p>
+ <p class="muted">DLNA/UPnP toca arquivo/stream de vídeo na TV — ele não espelha sua tela (por isso antes parecia imagem parada). Para ver sua navegação ao vivo na TV, pareie com o Proa Livre dela acima e toque em “Espelhar minha tela lá”. Aqui embaixo, Transmitir (DLNA) é só para vídeo.</p>
  <div class="row"><button class="btn" id="castFind">Procurar TVs (DLNA)</button></div>
  <div class="list" id="castList"></div>
  <p class="muted" id="rStatus"></p>
@@ -158,7 +160,7 @@ body.webmode #webframe{display:block}body.webmode main{display:none}
  <button class="btn2" id="pwSet">Ativar senha</button><button class="btn2" id="pwOff">Remover</button></div>
  <p class="muted" id="pwState"></p>
  <label data-i="update">Atualização</label>
- <p class="muted"><span data-i="installed">Instalada</span>: <b id="verNow">1.1.0</b> · <span data-i="latest">Mais recente</span>: <b id="verNew">—</b></p>
+ <p class="muted"><span data-i="installed">Instalada</span>: <b id="verNow">1.2.5</b> · <span data-i="latest">Mais recente</span>: <b id="verNew">—</b></p>
  <div class="row"><button class="btn2" id="sCheck" data-i="check">Verificar agora</button>
  <button class="btn2" id="sClear" data-i="clear">Limpar histórico</button></div>
  <p class="muted" id="about"></p>
@@ -250,7 +252,7 @@ function setPairedUI(){const d=knownDevice;if(!d||!d.token)return;
  $('rPaired').style.display='block';$('rPaired').textContent='✓ Pareado com '+(d.name||d.host)+' — controle aberto. Não precisa digitar endereço de novo.';
  $('rPairBox').style.display='none';$('rControlBox').style.display='block';
  $('rStatus').textContent='Controle pronto: setas, OK, voltar, rolar, link e texto.'}
-function clearPaired(msg){if(knownDevice)localStorage.removeItem('proaTok_'+knownDevice.host+'_'+knownDevice.port);
+function clearPaired(msg){const _n=native();if(_n&&_n.stopMirror)_n.stopMirror();mirrorUI=false;if(knownDevice)localStorage.removeItem('proaTok_'+knownDevice.host+'_'+knownDevice.port);
  knownDevice=null;localStorage.removeItem('proaKnownDevice');
  $('rPaired').style.display='none';$('rPairBox').style.display='block';$('rControlBox').style.display='none';
  if(msg)$('rStatus').textContent=msg}
@@ -265,6 +267,15 @@ async function pairNow(){const ip=$('rIp').value.trim(),port=$('rPort').value||8
  try{await pairDevice(ip,port,code,window.__proaSelName||ip)}catch(e){$('rStatus').textContent=(e&&e.message&&!/fetch|network/i.test(e.message))?e.message:'Não alcancei o outro aparelho. Mesma rede Wi-Fi e controle ligado lá?'}}
 $('rPair').onclick=pairNow;
 $('rCodeIn').addEventListener('keydown',e=>{if(e.key==='Enter')pairNow()});
+let mirrorUI=false;
+window.__proaMirror=function(on,msg){mirrorUI=!!on;
+ const b=$('rMirror');if(b)b.textContent=on?'⏹ Parar espelhamento':'🪞 Espelhar minha tela lá (ao vivo)';
+ if(msg){$('rStatus').textContent=msg;toast(msg)}};
+$('rMirror').onclick=()=>{const n=native();
+ if(!n||!n.startMirror){toast('Espelhamento completo no aplicativo Android/Fire TV');return}
+ if(mirrorUI){n.stopMirror();return}
+ if(!knownDevice||!knownDevice.token){toast('Pareie com o aparelho primeiro');return}
+ n.startMirror(knownDevice.host,knownDevice.port||8777,knownDevice.token)};
 $('rForget').onclick=()=>clearPaired('Despareado. Selecione o aparelho e digite o código para parear de novo.');
 async function pingKnown(){if(!knownDevice||!knownDevice.token)return;
  setPairedUI();
@@ -346,9 +357,9 @@ $('sAdblock').onchange=e=>{cfg.adblock=e.target.checked;saveCfg()};
 $('sDesktop').onchange=e=>{cfg.desktop=e.target.checked;saveCfg()};
 $('sVk').onchange=e=>{cfg.vk=e.target.checked;saveCfg()};
 $('sClear').onclick=()=>{hist=[];store.set('hist',hist);renderLists();toast('Histórico apagado deste aparelho')};
-$('sCheck').onclick=async()=>{try{const r=await fetch('https://danilobeer.github.io/data/proa-livre-version.json');const d=await r.json();$('verNew').textContent=d.version;const cmp=(a,b)=>{a=a.split('.').map(Number);b=b.split('.').map(Number);for(let i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))return(a[i]||0)-(b[i]||0)}return 0};if(cmp(d.version,'1.2.3')>0){if(window.DPCorpUpdate)DPCorpUpdate.check(true);toast('Versão '+d.version+' disponível — sem download público: baixe o APK na pasta 00 do Drive e instale por cima')}else toast('Você já está na versão mais recente (v1.2.3)')}catch(e){toast('Sem conexão para verificar')}};
+$('sCheck').onclick=async()=>{try{const r=await fetch('https://danilobeer.github.io/data/proa-livre-version.json');const d=await r.json();$('verNew').textContent=d.version;const cmp=(a,b)=>{a=a.split('.').map(Number);b=b.split('.').map(Number);for(let i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))return(a[i]||0)-(b[i]||0)}return 0};if(cmp(d.version,'1.2.5')>0){if(window.DPCorpUpdate)DPCorpUpdate.check(true);toast('Versão '+d.version+' disponível — sem download público: baixe o APK na pasta 00 do Drive e instale por cima')}else toast('Você já está na versão mais recente (v1.2.5)')}catch(e){toast('Sem conexão para verificar')}};
 $('limits').textContent='Limites honestos: o bloqueio corta domínios conhecidos de anúncio/rastreador e esconde caixas comuns — anúncio servido pelo próprio site ou vídeo pode passar. O controle entre aparelhos funciona só na mesma rede, sem nuvem: código de uso único por 5 minutos, bloqueio após 5 erros, confirmação na tela do aparelho controlado e sessão de 2 horas; ainda é HTTP na rede local, então use só em rede de casa confiável. Na versão web, alguns sites recusam abrir dentro de outra página; no aplicativo Android/Fire TV eles abrem normalmente.';
-$('about').textContent='Proa Livre v1.2.3 · Pronto para Fire TV · Sem conta obrigatória, sem Firebase, sem telemetria nossa. Favoritos e histórico ficam só neste aparelho. Base de referência aberta: mrowser (MIT, navegador TV/D-pad), ESearch (Apache-2.0), Pure Browser (MIT, PiP/DLNA) e go2tv/LeanCast (MIT/Apache-2.0, DLNA) e ZXing (Apache-2.0, leitura local de QR/código de barras); implementação própria da casa, sem código copiado.';
+$('about').textContent='Proa Livre v1.2.5 · Pronto para Fire TV · Sem conta obrigatória, sem Firebase, sem telemetria nossa. Favoritos e histórico ficam só neste aparelho. Base de referência aberta: mrowser (MIT, navegador TV/D-pad), ESearch (Apache-2.0), Pure Browser (MIT, PiP/DLNA) e go2tv/LeanCast (MIT/Apache-2.0, DLNA) e ZXing (Apache-2.0, leitura local de QR/código de barras); implementação própria da casa, sem código copiado.';
 /* teclado na tela */
 const KEYS='1234567890qwertyuiopasdfghjklçzxcvbnm.-/'.split('');
 $('vkKeys').innerHTML=KEYS.map(k=>`<button type="button" data-k="${k}">${k}</button>`).join('');

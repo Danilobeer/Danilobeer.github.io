@@ -1428,6 +1428,14 @@
    "route": "/projetos/proa-livre",
    "title": "Proa Livre v1.2.3 — controle entre aparelhos endurecido",
    "version": "v1.2.3"
+  },
+  {
+   "title": "Proa Livre v1.2.4 — parear abre o controle direto",
+   "version": "v1.2.4",
+   "date": "2026-12-15",
+   "route": "/projetos/proa-livre",
+   "kind": "atualizacao",
+   "changes": "Proa Livre v1.2.4: parear abre o controle direto — selecione o aparelho, digite só o código, toque em Parear e controlar e confirme em Permitir no outro; o formulário de endereço some e fica o controle grande (setas de foco, OK, voltar, rolar, abrir link e enviar texto). Aparelho conhecido reconecta sozinho sem endereço/código. Mantém o endurecimento da v1.2.3 (código de uso único por 5 minutos, bloqueio após 5 erros, confirmação na tela, sessão de 2 horas), QR/imagem locais, descoberta, DLNA, bloqueio, abas, downloads, PiP, pt/en/es, tema e selo Pronto para Fire TV."
   }
  ]
 }

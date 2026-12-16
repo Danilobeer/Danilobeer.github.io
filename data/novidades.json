@@ -3,6 +3,16 @@
  "items": [
   {
    "data": "2026-12-15",
+   "titulo": "⛵ Proa Livre v1.2.4 — pareou, controlou",
+   "type": "app",
+   "version": "v1.2.4",
+   "cover": "/assets/proa-livre.webp",
+   "route": "/projetos/proa-livre",
+   "summary": "Selecione o aparelho, digite só o código e toque em Parear e controlar: o controle grande abre direto, sem pedir endereço de novo, e o aparelho conhecido reconecta sozinho.",
+   "badge": "Atualização"
+  },
+  {
+   "data": "2026-12-15",
    "titulo": "⛵ Proa Livre v1.2.3: controle entre aparelhos endurecido",
    "texto": "O código de pareamento agora vale 5 minutos, é de uso único, 5 erros bloqueiam por 5 minutos e a TV pede confirmação Permitir antes de liberar o controle por 2 horas. Selecionar o aparelho continua preenchendo o endereço: você digita só o código, ou usa o QR."
   },

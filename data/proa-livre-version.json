@@ -1,10 +1,10 @@
 {
   "app": "Proa Livre",
   "package": "br.com.dpcorp.proalivre",
-  "version": "1.2.3",
-  "versionName": "1.2.3",
-  "versionCode": 6,
+  "version": "1.2.4",
+  "versionName": "1.2.4",
+  "versionCode": 7,
   "date": "2026-12-15",
-  "apk": "ProaLivre-v1.2.3-SemAuth.apk",
-  "changelog": "Proa Livre v1.2.3: controle entre aparelhos endurecido (auditoria de seguranca) — codigo de pareamento gerado com SecureRandom, uso unico, expira em 5 minutos, 5 erros bloqueiam aquele aparelho por 5 minutos e o codigo certo ainda pede confirmacao Permitir/Recusar na tela do aparelho controlado; depois disso a sessao usa token longo por 2 horas, sem digitar de novo. Selecionar aparelho continua preenchendo endereco/porta (so digita o codigo) e o QR continua. Tambem: abas sem acesso a file/content e sem conteudo misto, navigate so http/https, teto no XML DLNA e no download de atualizacao (200 MB). Limite honesto: o controle segue HTTP na rede local — use so em rede de casa confiavel. Mantem DLNA com resposta, descoberta mDNS, QR, bloqueio, abas, downloads, PiP, senha opcional, pt/en/es, tema e selo Pronto para Fire TV."
+  "apk": "ProaLivre-v1.2.4-SemAuth.apk",
+  "changelog": "Proa Livre v1.2.4: parear abre o controle direto — selecione o aparelho, digite só o código, toque em Parear e controlar e confirme em Permitir no outro; o formulário de endereço some e fica o controle grande (setas de foco, OK, voltar, rolar, abrir link e enviar texto). Aparelho conhecido reconecta sozinho sem endereço/código. Mantém o endurecimento da v1.2.3 (código de uso único por 5 minutos, bloqueio após 5 erros, confirmação na tela, sessão de 2 horas), QR/imagem locais, descoberta, DLNA, bloqueio, abas, downloads, PiP, pt/en/es, tema e selo Pronto para Fire TV."
 }
