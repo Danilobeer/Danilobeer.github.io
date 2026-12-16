@@ -1,11 +1,12 @@
 {
   "app": "Aconchego",
   "package": "br.com.dpcorp.smarthome",
-  "version": "1.6.9",
-  "versionName": "1.6.9",
-  "versionCode": 25,
-  "date": "2026-12-13",
-  "apk": "DPSmartHome-v1.6.9-SemAuth.apk",
-  "changelog": "Segurança reforçada: a atualização automática agora só baixa de fontes autorizadas e confere pacote e assinatura antes de instalar; backup automático e tráfego sem criptografia desligados. Instala por cima da versão anterior, com dados e configurações preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1edHGGeMN47-DztZdPyJsjF8VxNi8Fa-1&export=download&confirm=t"
+  "version": "1.6.11",
+  "versionName": "1.6.11",
+  "versionCode": 27,
+  "date": "2026-12-16",
+  "apk": "DPSmartHome-v1.6.11-SemAuth.apk",
+  "changelog": "Rodapé do grupo DPCorp em Configurações/Sobre: logo, portal e redes sociais lidos da fonte única do portal (data/grupo.json), com cache local e funcionamento offline. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1nb17E8DFUCmIr0NKTAu-GVxk6kr1wEXr&export=download&confirm=t",
+  "fire_tv": true
 }

@@ -6,7 +6,8 @@
   "versionCode": 37,
   "date": "2026-12-16",
   "apk": "DPFiles-v2.4.13-SemAuth.apk",
-  "changelog": "Correção completa: agora acha e age nos arquivos. Permissão de mídia com botão Permitir acesso, Escolher pasta/arquivo para liberar qualquer pasta, abas Downloads, Documentos, Imagens, Vídeos e Músicas, busca sem acento, Abrir, Visualizar (prévia de imagem e texto), Compartilhar/enviar, Renomear e Excluir com confirmação. Tela vazia explica o motivo e mostra o caminho. Verificar atualização baixa a nova versão e abre o instalador (confirmação final do Android).",
+  "changelog": "Correção completa: agora acha e age nos arquivos. Permissão de mídia com botão Permitir acesso, Escolher pasta/arquivo para liberar qualquer pasta, abas Downloads, Documentos, Imagens, Vídeos e Músicas, busca sem acento, Abrir, Visualizar (prévia de imagem e texto), Compartilhar/enviar, Renomear e Excluir com confirmação. Tela vazia explica o motivo e mostra o caminho. Verificar atualização baixa a nova versão e abre o instalador (confirmação final do Android). Manual visual anotado novo, com prints reais, pinos numerados e legenda botão a botão em pt/en/es (Fire TV, configurações/atualização e Resumo), e galeria recapturada.",
   "fire_tv": true,
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1jYx9xvWoK5Jdeh7njuWk_cKji2uDOvll&export=download&confirm=t"
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1jYx9xvWoK5Jdeh7njuWk_cKji2uDOvll&export=download&confirm=t",
+  "apkSize": 2785887
 }
