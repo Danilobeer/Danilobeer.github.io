@@ -1,12 +1,12 @@
 {
   "app": "Vira-Vira",
   "package": "br.com.dpcorp.viravira",
-  "version": "1.0.1",
-  "versionName": "1.0.1",
-  "versionCode": 2,
+  "version": "1.1.0",
+  "versionName": "1.1.0",
+  "versionCode": 3,
   "date": "2026-12-16",
-  "apk": "ViraVira-v1.0.1-SemAuth.apk",
-  "changelog": "Vira-Vira v1.0.1: Login local com senha ao abrir: criar conta, entrar ou continuar como visitante. Conta 100% local (hash SHA-256 com salt), sem Firebase, sem nuvem e sem conta padrao; sessao lembrada por 30 dias neste aparelho e botao Perfil local para entrar/sair. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1ZlNVytq3JOMENIFT23O0_tfmgbMIpVUL&export=download&confirm=t",
-  "apkSize": 2515551
+  "apk": "ViraVira-v1.1.0-SemAuth.apk",
+  "changelog": "Vira-Vira v1.1.0: Identidade visual nova e propria: logo desenhado (sem monograma), cores e tipografia proprias, inicio convidativo ilustrado, tema claro/escuro/automatico, pt/en/es, conta DPCorp/local/visitante, atualizacao automatica ao abrir, manual visual recapturado e Fire TV (D-pad). Instala por cima, recordes e dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1eYoMqVBGTDueNyKx0L1IWHVNHEcXusOX&export=download&confirm=t",
+  "apkSize": 2601567
 }
