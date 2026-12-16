@@ -365,7 +365,7 @@
           <span class="pill" style="color:#00f2fe;border-color:color-mix(in srgb, #00f2fe 45%, transparent);">Ecossistema DPCorp</span>
           <span class="pill" style="color:#00f2fe;">v2.5.8</span> <span class="pill" style="color:#1A1000;background:#F59E0B;border-color:#F59E0B;font-weight:800;">📺 Pronto para Fire TV</span>
         </div>
-        <p class="proj-lead">Hub de comando do ecossistema DPCorp v2.5.2: lançar apps, validar de verdade um APK antes de instalar (pacote, versão, assinatura, espaço), atalhos Rafael e Ponto de Partida, saúde do aparelho e perfis locais — sem conta e sem nuvem obrigatória.</p>
+        <p class="proj-lead">Hub de comando do ecossistema DPCorp v2.5.8: ao abrir, consulta o registro público do portal e baixa sozinho as versões novas dos apps instalados (sem URL manual; você só confirma cada instalação no Android), valida de verdade um APK antes de instalar (pacote, versão, assinatura, espaço), login local com senha, atalhos Rafael e Ponto de Partida, saúde do aparelho e perfis locais — sem nuvem obrigatória. Pronto para Fire TV (controle remoto).</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px;">
           <a href="/#ecossistema" class="btn btn-outline" data-i18n="proj.back">← Todos os <span class="dp-public-count">58</span> Projetos</a>
           <a href="/engenharia" class="btn btn-outline" data-i18n="proj.eng">Padrão de Engenharia</a>
@@ -428,7 +428,7 @@
     <section class="sec" id="manual">
       <span class="tag" data-i18n="proj.sec.man.tag">// Documentação</span>
       <h2 data-i18n="proj.sec.man.h2">Manual de Uso &amp; Guia Operacional</h2>
-            <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">Manual completo do DPCorp Command Center (v2.5.2) em 16 passos: o hub de comando do ecossistema — abrir apps, atalhos Rafael e Ponto de Partida, validação real de APK antes de instalar, saúde do aparelho, perfis por empresa, Configurações (tema, idioma e atualizações) e limites honestos. A v2.5.2 atualiza por cima da v2.5.0 (mesma assinatura, perfis preservados); quem ainda está na v2.4.2 precisa exportar os perfis, desinstalar a v2.4.2 e instalar a atual.</p>
+            <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">Manual completo do DPCorp Command Center (v2.5.8) em 17 passos: o hub de comando do ecossistema — abrir apps, atalhos Rafael e Ponto de Partida, validação real de APK antes de instalar, saúde do aparelho, perfis por empresa, Configurações (tema, idioma e atualizações) e limites honestos. A v2.5.2 atualiza por cima da v2.5.0 (mesma assinatura, perfis preservados); quem ainda está na v2.4.2 precisa exportar os perfis, desinstalar a v2.4.2 e instalar a atual.</p>
       <div class="manual-steps">
         <div class="manual-step">
           <div class="manual-step-head">
@@ -487,9 +487,9 @@
         <div class="manual-step">
           <div class="manual-step-head">
             <span class="manual-badge">PASSO 07</span>
-            <h3>Atualizar por URL ou manifesto JSON</h3>
+            <h3>Atualização automática (sem URL) e opção avançada</h3>
           </div>
-          <p>Cole uma URL de <strong>manifesto JSON</strong> (um arquivo de texto com o endereço do APK) ou de um <strong>.apk</strong> e toque em <strong>Baixar e validar</strong>. O app baixa, valida (pacote, versão, assinatura, espaço) e só oferece instalar depois que você vê a validação e confirma — nada instala direto.</p>
+          <p>Não precisa colar URL para atualizar: ao abrir, o app consulta o registro do portal e baixa sozinho as versões novas dos apps instalados. A URL de <strong>manifesto JSON</strong> ou de um <strong>.apk</strong> continua só como <strong>opção avançada</strong> na aba Instalar: o app baixa, valida (pacote, versão, assinatura, espaço) e só oferece instalar depois que você vê a validação e confirma — nada instala direto.</p>
         </div>
         <div class="manual-step">
           <div class="manual-step-head">
@@ -533,9 +533,9 @@
             <span class="manual-badge">PASSO 12</span>
             <h3>Configurações: verificar atualizações</h3>
           </div>
-          <p>Em <strong>Configurações</strong>, toque em <strong>Verificar atualizações</strong>. Sem backend (sem servidor próprio), o app consulta o arquivo de versão próprio dele no portal e compara com a versão instalada de verdade.</p>
+          <p>Em <strong>Configurações</strong>, toque em <strong>Verificar atualizações</strong>: o app consulta o registro do portal e compara a própria versão e as dos outros apps instalados.</p>
           <ul>
-            <li>Se houver versão nova, a atualização é manual: baixe o APK e instale pela aba Instalar — o app nunca finge que atualizou sozinho.</li><li>Sem internet, o app diz que não foi possível verificar — nunca afirma que está atualizado sem comparar.</li>
+            <li>Se houver versão nova, ele baixa sozinho do registro oficial e abre o instalador do Android para você confirmar — nenhum app instala silenciosamente.</li><li>Sem internet, o app diz que não foi possível verificar — nunca afirma que está atualizado sem comparar.</li>
           </ul>
         </div>
         <div class="manual-step">
