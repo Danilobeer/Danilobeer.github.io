@@ -3,6 +3,11 @@
  "items": [
   {
    "data": "2026-12-15",
+   "titulo": "⛵ Proa Livre v1.2.1: selecionar aparelho preenche sozinho",
+   "texto": "No controle entre aparelhos, tocar num aparelho descoberto preenche endereço e porta automaticamente: você digita só o código mostrado nele. A atualização também passou a explicar o caminho de instalação em vez de não ter ação."
+  },
+  {
+   "data": "2026-12-15",
    "titulo": "⛵ Proa Livre v1.2.0: acha os aparelhos da rede",
    "texto": "Procurar aparelhos encontra outro Proa Livre sozinho na mesma rede, pareamento por QR code e endereço+código de reserva. DLNA com busca mais forte e aviso claro quando o roteador isola os aparelhos."
   },

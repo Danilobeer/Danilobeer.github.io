@@ -1404,6 +1404,14 @@
    "route": "/projetos/proa-livre",
    "title": "Proa Livre v1.2.0 — descoberta de aparelhos",
    "version": "v1.2.0"
+  },
+  {
+   "changes": "Seleção de aparelho descoberto preenche endereço/porta automaticamente e foca no código (só digitar o código; ele não é anunciado na rede). Aviso de atualização explica instalação pela pasta 00 do Drive. APK v1.2.1 Drive principal + 00, sem download público. Validado celular 412px + TV 1920x1080, zero erros JS.",
+   "date": "2026-12-15",
+   "kind": "atualizacao",
+   "route": "/projetos/proa-livre",
+   "title": "Proa Livre v1.2.1 — preenchimento automático",
+   "version": "v1.2.1"
   }
  ]
 }

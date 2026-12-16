@@ -113,8 +113,8 @@ body.webmode #webframe{display:block}body.webmode main{display:none}
  <div class="list" id="rDevices"></div>
  <p class="muted">Não achou? Confira: mesma rede Wi-Fi (não rede de visitas), controle ligado no outro aparelho e roteador sem isolamento de clientes/AP. Reserva que sempre funciona: digite o endereço e o código mostrados no outro aparelho, ou escaneie o QR dele.</p>
  <label data-i="rAddr">Endereço do outro aparelho (ex.: 192.168.0.10)</label>
- <input type="text" id="rIp" placeholder="192.168.0.10" style="width:100%">
- <label data-i="rCode">Código de pareamento</label>
+ <input type="text" id="rIp" placeholder="192.168.0.10" style="width:100%"><input type="hidden" id="rPort" value="8777">
+ <label data-i="rCode">Código de pareamento (só isto você digita)</label>
  <input type="text" id="rCodeIn" placeholder="000000" style="width:100%">
  <label data-i="rLink">Enviar link para abrir lá</label>
  <input type="text" id="rUrl" placeholder="https://…" style="width:100%">
@@ -225,19 +225,20 @@ $('rFind').onclick=()=>{const n=native();if(!n||!n.discoverDevices){toast('Busca
 $('rScanPair').onclick=()=>{const n=native();if(n&&n.hasCamera&&n.hasCamera())n.scanCode();else toast('Sem câmera aqui: use Procurar aparelhos ou digite endereço e código')};
 window.__proaDevices=function(list){try{const d=typeof list==='string'?JSON.parse(list):list;
  $('rDevices').innerHTML=d.length?d.map((c,i)=>`<div class="item"><div class="grow"><b>${escapeHtml(c.name)}</b><small>${escapeHtml(c.host)}:${c.port||8777}</small></div><button class="btn" data-dev="${i}">Parear</button></div>`).join(''):'<p class="muted">Nenhum aparelho Proa Livre encontrado. Ligue o controle no outro aparelho, na mesma rede Wi-Fi, e procure de novo — ou pareie por QR/endereço abaixo.</p>';
- document.querySelectorAll('[data-dev]').forEach(e=>e.onclick=()=>{const c=d[+e.dataset.dev];$('rIp').value=c.host;if(c.code)$('rCodeIn').value=c.code;$('rStatus').textContent='Pareado com '+c.name+' ✓ Agora envie um link ou use as setas.'})}catch(e){}};
+ document.querySelectorAll('[data-dev]').forEach(e=>e.onclick=()=>{const c=d[+e.dataset.dev];$('rIp').value=c.host;$('rPort').value=c.port||8777;$('rCodeIn').value='';$('rStatus').textContent='Aparelho selecionado: '+c.name+' ('+c.host+':'+(c.port||8777)+') ✓ Endereço preenchido automaticamente — agora digite só o código mostrado nele.';$('rCodeIn').focus();$('rCodeIn').scrollIntoView({behavior:'smooth',block:'center'})})}catch(e){}};
 
-async function sendCmd(params){const ip=$('rIp').value.trim(),code=$('rCodeIn').value.trim();
- if(!ip||!code){toast('Preencha endereço e código');return}
+async function sendCmd(params){const ip=$('rIp').value.trim(),code=$('rCodeIn').value.trim(),port=$('rPort').value||8777;
+ if(!ip){toast('Selecione um aparelho na lista ou digite o endereço');return}
+ if(!code){toast('Digite só o código mostrado no outro aparelho');$('rCodeIn').focus();return}
  const qs=new URLSearchParams(Object.assign({code},params)).toString();
- try{const r=await fetch(`http://${ip}:8777/cmd?${qs}`);$('rStatus').textContent=r.ok?'Comando enviado ✓':'O outro aparelho recusou (código?)'}
+ try{const r=await fetch(`http://${ip}:${port}/cmd?${qs}`);$('rStatus').textContent=r.ok?'Comando enviado ✓':'O outro aparelho recusou (código?)'}
  catch(e){$('rStatus').textContent='Não alcancei o outro aparelho. Mesma rede Wi-Fi? Na versão web https o navegador pode bloquear o envio local — use o aplicativo.'}}
 $('rSend').onclick=()=>sendCmd({a:'open',url:$('rUrl').value.trim()});
 document.querySelectorAll('[data-key]').forEach(e=>e.onclick=()=>sendCmd({a:'key',k:e.dataset.key}));
 
 /* QR/código de barras + imagem (local) */
 let lastScan=null;
-function showScanResult(d){if(d.text&&d.text.indexOf('proalivre://pair')===0){try{const u=new URL(d.text);$('rIp').value=u.searchParams.get('ip')||'';$('rCodeIn').value=u.searchParams.get('code')||'';show('p-remote');$('rStatus').textContent='Pareado por QR ✓ Agora envie um link ou use as setas.';return}catch(e){}}
+function showScanResult(d){if(d.text&&d.text.indexOf('proalivre://pair')===0){try{const u=new URL(d.text);$('rIp').value=u.searchParams.get('ip')||'';$('rPort').value=u.searchParams.get('port')||8777;$('rCodeIn').value=u.searchParams.get('code')||'';show('p-remote');$('rStatus').textContent='Pareado por QR ✓ Agora envie um link ou use as setas.';return}catch(e){}}
  lastScan=d;const isUrl=/^https?:\/\//i.test(d.text||'');
  $('scanResult').innerHTML=`<div class="item" style="display:block">
   ${d.thumb?`<img src="data:image/jpeg;base64,${d.thumb}" alt="" style="max-width:100%;border-radius:12px;margin-bottom:10px">`:''}
@@ -292,9 +293,9 @@ $('sAdblock').onchange=e=>{cfg.adblock=e.target.checked;saveCfg()};
 $('sDesktop').onchange=e=>{cfg.desktop=e.target.checked;saveCfg()};
 $('sVk').onchange=e=>{cfg.vk=e.target.checked;saveCfg()};
 $('sClear').onclick=()=>{hist=[];store.set('hist',hist);renderLists();toast('Histórico apagado deste aparelho')};
-$('sCheck').onclick=async()=>{try{const r=await fetch('https://danilobeer.github.io/data/proa-livre-version.json');const d=await r.json();$('verNew').textContent=d.version;toast(d.version==='1.1.0'?'Você já está na versão mais recente':'Versão '+d.version+' disponível')}catch(e){toast('Sem conexão para verificar')}};
+$('sCheck').onclick=async()=>{try{const r=await fetch('https://danilobeer.github.io/data/proa-livre-version.json');const d=await r.json();$('verNew').textContent=d.version;const cmp=(a,b)=>{a=a.split('.').map(Number);b=b.split('.').map(Number);for(let i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))return(a[i]||0)-(b[i]||0)}return 0};if(cmp(d.version,'1.2.1')>0){if(window.DPCorpUpdate)DPCorpUpdate.check(true);toast('Versão '+d.version+' disponível — sem download público: baixe o APK na pasta 00 do Drive e instale por cima')}else toast('Você já está na versão mais recente (v1.2.1)')}catch(e){toast('Sem conexão para verificar')}};
 $('limits').textContent='Limites honestos: o bloqueio corta domínios conhecidos de anúncio/rastreador e esconde caixas comuns — anúncio servido pelo próprio site ou vídeo pode passar. O controle entre aparelhos funciona só na mesma rede, sem nuvem. Na versão web, alguns sites recusam abrir dentro de outra página; no aplicativo Android/Fire TV eles abrem normalmente.';
-$('about').textContent='Proa Livre v1.2.0 · Pronto para Fire TV · Sem conta obrigatória, sem Firebase, sem telemetria nossa. Favoritos e histórico ficam só neste aparelho. Base de referência aberta: mrowser (MIT, navegador TV/D-pad), ESearch (Apache-2.0), Pure Browser (MIT, PiP/DLNA) e go2tv/LeanCast (MIT/Apache-2.0, DLNA) e ZXing (Apache-2.0, leitura local de QR/código de barras); implementação própria da casa, sem código copiado.';
+$('about').textContent='Proa Livre v1.2.1 · Pronto para Fire TV · Sem conta obrigatória, sem Firebase, sem telemetria nossa. Favoritos e histórico ficam só neste aparelho. Base de referência aberta: mrowser (MIT, navegador TV/D-pad), ESearch (Apache-2.0), Pure Browser (MIT, PiP/DLNA) e go2tv/LeanCast (MIT/Apache-2.0, DLNA) e ZXing (Apache-2.0, leitura local de QR/código de barras); implementação própria da casa, sem código copiado.';
 /* teclado na tela */
 const KEYS='1234567890qwertyuiopasdfghjklçzxcvbnm.-/'.split('');
 $('vkKeys').innerHTML=KEYS.map(k=>`<button type="button" data-k="${k}">${k}</button>`).join('');
