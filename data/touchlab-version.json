@@ -1,11 +1,11 @@
 {
-  "app": "TouchLab",
+  "app": "Toque Certo",
   "package": "br.com.dpcorp.pulsetap",
-  "version": "1.0.13",
-  "versionName": "1.0.13",
-  "versionCode": 14,
+  "version": "1.1.0",
+  "versionName": "1.1.0",
+  "versionCode": 15,
   "date": "2026-12-16",
-  "apk": "PulseTap_AOSP-v1.0.13-SemAuth.apk",
-  "changelog": "Rodapé do grupo DPCorp em Configurações/Sobre: logo, portal e redes sociais lidos da fonte única do portal (data/grupo.json), com cache local e funcionamento offline. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1A9loZq50c4rUZEGUkJffv_pdvHd-3C5X&export=download&confirm=t"
+  "apk": "ToqueCerto-v1.1.0-SemAuth.apk",
+  "changelog": "Novo nome e nova identidade: Toque Certo (antes TouchLab), logo de dedo com ondulações em coral/índigo/creme. Testes completos: latência, tempo de reação, multitoque, arrasto/desenho, grade de pontos mortos em tela cheia e medição nativa; estatísticas com gráfico, sessões salvas comparáveis, relatório compartilhável/exportável, tema claro/escuro/automático, pt/en/es, manual visual anotado e selo Pronto para Fire TV. Mesmo pacote e assinatura: instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1KnjGw6FcLZqzxl5kKj8vqyt0-ESGq8pi&export=download&confirm=t"
 }
