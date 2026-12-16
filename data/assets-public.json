@@ -582,11 +582,11 @@
       "apk_size_mb": 2.51
     },
     {
-      "apk_file": "DPRafael-v1.0.12-SemAuth.apk",
+      "apk_file": "DPRafael-v1.0.13-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.85,
+      "apk_size_mb": 2.9,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.12",
+      "apk_version": "v1.0.13",
       "brand": "DPCorp",
       "cat_key": "ia",
       "category": "IA · Assistente Pessoal",
@@ -598,9 +598,9 @@
       "route": "/projetos/rafael",
       "slug": "rafael",
       "summary": "Assistente pessoal com conversa contínua por voz: toque em Conversar e ele ouve, responde falando e volta a ouvir, com comandos básicos de fábrica (hora, data, cálculos, conversão, alarmes e timers), estética verde jardim 3D, manual e interface em português, inglês e espanhol, busca web real, notas, listas, lembretes e hub de apps — tudo no aparelho, sem conta e sem nuvem obrigatória.",
-      "version": "v1.0.12",
+      "version": "v1.0.13",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1LjuL2nqzrP9xW5A5Q6WYoftZt5-iRKTY&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1OwxkO2G-M3HSTPNtbY4he9hVb4ckQWh9&export=download&confirm=t"
     },
     {
       "apk_file": "DPFinancas-v1.0.9-SemAuth.apk",
