@@ -1,12 +1,10 @@
 {
   "app": "Proa Livre",
   "package": "br.com.dpcorp.proalivre",
-  "version": "1.2.7",
-  "versionName": "1.2.7",
-  "versionCode": 10,
+  "version": "1.2.8",
+  "versionName": "1.2.8",
+  "versionCode": 11,
   "date": "2026-12-15",
-  "apk": "ProaLivre-v1.2.7-SemAuth.apk",
-  "changelog": "Proa Livre v1.2.7: verificar atualizacao agora baixa a nova versao sozinho e abre o instalador do Android (confirmacao final e do Android). Download liberado por decisao do Danilo em 15/12/2026, hospedado na pasta publica isolada DPCorp_Downloads_Publicos. Mantem tamanho da letra/zoom, espelhamento ao vivo, bloqueio de anuncios, controle direto apos parear, QR/imagem locais, pt/en/es, tema e selo Pronto para Fire TV.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1c6Tg-EynzeelswZhOAOGxWBSMwQlm0pn&export=download&confirm=t",
-  "apkSize": 2982495
+  "apk": "ProaLivre-v1.2.8-SemAuth.apk",
+  "changelog": "Proa Livre v1.2.8: Arquivos do aparelho — procure em Downloads, Documentos, Imagens, Vídeos e Músicas ou em qualquer pasta que você escolher (permissão de mídia só ao usar). Abra/reproduza com o app certo do aparelho, instale APK com a confirmação do Android e envie arquivo para o aparelho pareado, que confirma em Receber lá e salva em Downloads (até 200 MB, mesma rede). Filtro pelo nome e D-pad na Fire TV. Mantém espelhamento ao vivo, controle direto após parear, QR/imagem locais, descoberta, DLNA, abas, downloads, PiP, letra/zoom, pt/en/es, tema e selo Pronto para Fire TV."
 }

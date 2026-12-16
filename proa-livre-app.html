@@ -125,6 +125,7 @@ body.webmode #webframe{display:block}body.webmode main{display:none}
  <div class="row"><button class="btn" id="rStart" data-i="rStart">Ligar controle neste aparelho</button>
  <button class="btn2" id="rStop" data-i="rStop">Desligar</button></div>
  <p id="rInfo" class="muted"></p><div id="rQr" style="text-align:center"></div>
+ <p id="rStatusTop" class="paired" style="display:none" role="status" aria-live="polite"></p>
  <div class="row"><button class="btn" id="rFind">🔎 Procurar aparelhos na rede</button><button class="btn2" id="rScanPair">▦ Parear por QR</button></div>
  <div class="list" id="rDevices"></div>
  <p class="muted">Não achou? Confira: mesma rede Wi-Fi (não rede de visitas), controle ligado no outro aparelho e roteador sem isolamento de clientes/AP. Reserva que sempre funciona: digite o endereço e o código mostrados no outro aparelho, ou escaneie o QR dele.</p>
@@ -301,7 +302,7 @@ $('fileSearch').addEventListener('input',renderFiles);
 $('rStart').onclick=()=>{const n=native();if(!n){toast('Controle completo no aplicativo Android/Fire TV');return}$('rInfo').textContent=n.startRemote();const q=n.pairQr&&n.pairQr();$('rQr').innerHTML=q?`<img alt="QR de pareamento" src="${q}" style="width:220px;max-width:80%;background:#fff;padding:8px;border-radius:16px"><p class="muted">Aponte a câmera do outro aparelho (Proa Livre → Parear por QR)</p>`:''};
 $('rStop').onclick=()=>{const n=native();if(n)n.stopRemote();$('rInfo').textContent='Controle desligado.';$('rQr').innerHTML=''};
 $('rFind').onclick=()=>{const n=native();if(!n||!n.discoverDevices){toast('Busca de aparelhos no aplicativo Android/Fire TV');return}$('rDevices').innerHTML='<p class="muted">Procurando aparelhos Proa Livre na rede… (até 6 s)</p>';n.discoverDevices()};
-$('rScanPair').onclick=()=>{const n=native();if(n&&n.hasCamera&&n.hasCamera())n.scanCode();else toast('Sem câmera aqui: use Procurar aparelhos ou digite endereço e código')};
+$('rScanPair').onclick=()=>{const n=native();if(n&&n.hasCamera&&n.hasCamera()){pairStatus('Abrindo a câmera… aponte para o QR mostrado no outro aparelho.',true);toast('Abrindo a câmera…');n.scanCode()}else{pairStatus('✗ Sem câmera neste aparelho: use Procurar aparelhos ou digite endereço e código.',true);toast('Sem câmera aqui')}};
 window.__proaDevices=function(list){try{const d=typeof list==='string'?JSON.parse(list):list;
  $('rDevices').innerHTML=d.length?d.map((c,i)=>`<div class="item"><div class="grow"><b>${escapeHtml(c.name)}</b><small>${escapeHtml(c.host)}:${c.port||8777}</small></div><button class="btn" data-dev="${i}">Parear</button></div>`).join(''):'<p class="muted">Nenhum aparelho Proa Livre encontrado. Ligue o controle no outro aparelho, na mesma rede Wi-Fi, e procure de novo — ou pareie por QR/endereço abaixo.</p>';
  document.querySelectorAll('[data-dev]').forEach(e=>e.onclick=()=>{const c=d[+e.dataset.dev];window.__proaSelName=c.name;$('rIp').value=c.host;$('rPort').value=c.port||8777;$('rCodeIn').value='';if(knownDevice&&knownDevice.host===c.host&&knownDevice.token){knownDevice.name=c.name;saveKnown(knownDevice);setPairedUI();pingKnown();return}$('rPairBox').style.display='block';$('rControlBox').style.display='none';$('rPaired').style.display='none';$('rStatus').textContent='Aparelho selecionado: '+c.name+' ✓ Endereço automático — digite só o código e toque em Parear e controlar.';$('rCodeIn').focus();$('rCodeIn').scrollIntoView({behavior:'smooth',block:'center'})})}catch(e){}};
@@ -318,15 +319,26 @@ function clearPaired(msg){const _n=native();if(_n&&_n.stopMirror)_n.stopMirror()
  knownDevice=null;localStorage.removeItem('proaKnownDevice');
  $('rPaired').style.display='none';$('rPairBox').style.display='block';$('rControlBox').style.display='none';
  if(msg)$('rStatus').textContent=msg}
-async function pairDevice(ip,port,code,name){$('rStatus').textContent='Pareando… confirme em Permitir no outro aparelho.';
- const r=await fetch(`http://${ip}:${port}/pair?code=${encodeURIComponent(code)}`);
- if(!r.ok)throw new Error(await r.text());
- const d=await r.json();saveKnown({name:name||ip,host:ip,port:+port||8777,token:d.token,pairedAt:Date.now()});
- setPairedUI();toast('Pareado ✓ Controle aberto');return d.token}
+function pairStatus(msg,scroll){const t=$('rStatusTop');if(t){t.style.display='block';t.textContent=msg;if(scroll)t.scrollIntoView({behavior:'smooth',block:'center'})}$('rStatus').textContent=msg}
+let pairing=false;
+async function pairDevice(ip,port,code,name){if(pairing)throw new Error('Já estou pareando… aguarde a resposta do outro aparelho.');
+ pairing=true;const btn=$('rPair');btn.disabled=true;btn.textContent='Pareando…';
+ pairStatus('Conectando com '+ip+'…',true);toast('Conectando com o outro aparelho…');
+ const tWait=setTimeout(()=>{pairStatus('Aguardando você tocar em Permitir no outro aparelho (TV)…');toast('Toque em Permitir na TV')},2500);
+ try{const ctl=('AbortController' in window)?new AbortController():null;
+  const tOut=ctl?setTimeout(()=>ctl.abort(),70000):null;
+  let r;try{r=await fetch(`http://${ip}:${port}/pair?code=${encodeURIComponent(code)}`,ctl?{signal:ctl.signal}:undefined)}
+  finally{if(tOut)clearTimeout(tOut)}
+  if(!r.ok)throw new Error((await r.text())||('O outro aparelho recusou (HTTP '+r.status+').'));
+  const d=await r.json();if(!d.token)throw new Error('O outro aparelho respondeu sem liberar o controle. Gere um código novo e tente de novo.');
+  saveKnown({name:name||ip,host:ip,port:+port||8777,token:d.token,pairedAt:Date.now()});
+  setPairedUI();pairStatus('✓ Pareado com '+(name||ip)+' — controle aberto abaixo.');toast('Pareado ✓ Controle aberto');
+  $('rControlBox').scrollIntoView({behavior:'smooth',block:'start'});return d.token}
+ finally{clearTimeout(tWait);pairing=false;btn.disabled=false;btn.textContent='Parear e controlar'}}
 async function pairNow(){const ip=$('rIp').value.trim(),port=$('rPort').value||8777,code=$('rCodeIn').value.trim();
  if(!ip){toast('Selecione o aparelho na lista primeiro');return}
  if(!code){toast('Digite só o código mostrado no outro aparelho');$('rCodeIn').focus();return}
- try{await pairDevice(ip,port,code,window.__proaSelName||ip)}catch(e){$('rStatus').textContent=(e&&e.message&&!/fetch|network/i.test(e.message))?e.message:'Não alcancei o outro aparelho. Mesma rede Wi-Fi e controle ligado lá?'}}
+ try{await pairDevice(ip,port,code,window.__proaSelName||ip)}catch(e){const m=(e&&e.name==='AbortError')?'O outro aparelho não respondeu em 70 s. Confira se o controle está ligado lá, na mesma rede Wi-Fi, e tente de novo com código novo.':(e&&e.message&&!/fetch|network/i.test(e.message))?e.message:'Não alcancei o outro aparelho. Mesma rede Wi-Fi (não rede de visitas) e controle ligado lá?';pairStatus('✗ '+m,true);toast('Não pareou: veja o motivo na tela')}}
 $('rPair').onclick=pairNow;
 $('rCodeIn').addEventListener('keydown',e=>{if(e.key==='Enter')pairNow()});
 let mirrorUI=false;
@@ -364,7 +376,13 @@ document.querySelectorAll('[data-key]').forEach(e=>e.onclick=()=>sendCmd({a:'key
 pingKnown();
 /* QR/código de barras + imagem (local) */
 let lastScan=null;
-function showScanResult(d){if(d.text&&d.text.indexOf('proalivre://pair')===0){try{const u=new URL(d.text);$('rIp').value=u.searchParams.get('ip')||'';$('rPort').value=u.searchParams.get('port')||8777;$('rCodeIn').value=u.searchParams.get('code')||'';show('p-remote');window.__proaSelName='Aparelho do QR';$('rStatus').textContent='QR lido ✓ Pareando… confirme em Permitir no outro aparelho.';pairNow();return}catch(e){}}
+function showScanResult(d){if(d.text&&d.text.indexOf('proalivre://pair')===0){show('p-remote');toast('QR lido ✓');
+  try{const u=new URL(d.text);const ip=u.searchParams.get('ip')||'',code=u.searchParams.get('code')||'';
+   $('rIp').value=ip;$('rPort').value=u.searchParams.get('port')||8777;$('rCodeIn').value=code;
+   window.__proaSelName='Aparelho do QR';$('rPairBox').style.display='block';$('rControlBox').style.display='none';
+   if(!ip||!code){pairStatus('✗ QR lido, mas incompleto (sem '+(ip?'código':'endereço')+'). No outro aparelho, ligue o controle de novo para gerar um QR novo e escaneie outra vez.',true);return}
+   pairStatus('QR lido ✓ Endereço e código preenchidos sozinhos. Conectando…',true);pairNow();return}
+  catch(e){pairStatus('✗ QR lido, mas não entendi o conteúdo dele. Gere um QR novo no outro aparelho (Ligar controle) e escaneie de novo.',true);return}}
  lastScan=d;const isUrl=/^https?:\/\//i.test(d.text||'');
  $('scanResult').innerHTML=`<div class="item" style="display:block">
   ${d.thumb?`<img src="data:image/jpeg;base64,${d.thumb}" alt="" style="max-width:100%;border-radius:12px;margin-bottom:10px">`:''}
