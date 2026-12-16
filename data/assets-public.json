@@ -1223,12 +1223,13 @@
       "route": "/projetos/vira-vira",
       "slug": "vira-vira",
       "summary": "Vira-Vira: Vire as peças do adversário e domine o tabuleiro contra a IA em 3 níveis. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.1",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_file": "ViraVira-v1.0.1-SemAuth.apk",
-      "apk_version": "v1.0.1",
-      "apk_size_mb": 2.4,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1ZlNVytq3JOMENIFT23O0_tfmgbMIpVUL&export=download&confirm=t"
+      "apk_file": "ViraVira-v1.1.0-SemAuth.apk",
+      "apk_version": "v1.1.0",
+      "apk_size_mb": 2.48,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1eYoMqVBGTDueNyKx0L1IWHVNHEcXusOX&export=download&confirm=t",
+      "fire_tv": true
     },
     {
       "brand": "DPCorp",
@@ -1342,12 +1343,13 @@
       "route": "/projetos/trinca-doce",
       "slug": "trinca-doce",
       "summary": "Trinca Doce: Troque doces brasileiros, faça trincas e cascatas e bata a meta antes dos movimentos acabarem. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.1",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_file": "TrincaDoce-v1.0.1-SemAuth.apk",
-      "apk_version": "v1.0.1",
-      "apk_size_mb": 2.5,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1ZC4irna1msAM3-LlfpqPWMdET7nLehEe&export=download&confirm=t"
+      "apk_file": "TrincaDoce-v1.1.0-SemAuth.apk",
+      "apk_version": "v1.1.0",
+      "apk_size_mb": 2.57,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1Ydj3s95na6jqFNoZ8PGqtjsyO-PQbrM-&export=download&confirm=t",
+      "fire_tv": true
     },
     {
       "brand": "DPCorp",

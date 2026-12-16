@@ -147,6 +147,20 @@
       "version": "1.1.0",
       "validated": "2026-12-16",
       "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
+    },
+    {
+      "slug": "trinca-doce",
+      "name": "Trinca Doce",
+      "version": "1.1.0",
+      "validated": "2026-12-16",
+      "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
+    },
+    {
+      "slug": "vira-vira",
+      "name": "Vira-Vira",
+      "version": "1.1.0",
+      "validated": "2026-12-16",
+      "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
     }
   ]
 }
