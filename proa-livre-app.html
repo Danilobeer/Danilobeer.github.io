@@ -45,7 +45,7 @@ label{display:block;font-weight:700;margin:16px 0 6px}
 figure{margin:16px 0}figure img{width:100%;border-radius:16px;border:1px solid var(--border)}figcaption{color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px}
 #webframe{width:100%;height:calc(100vh - 150px);border:0;display:none;background:#fff}
 body.webmode #webframe{display:block}body.webmode main{display:none}
-@media(max-width:560px){#bBack,#bFwd,#bReload,#bDesk{display:none}.ibtn{width:40px;height:40px}}
+.dpad{display:grid;grid-template-columns:repeat(3,minmax(76px,120px));gap:10px;justify-content:center;margin:16px auto}.dpad button{min-height:68px;font-size:24px;border-radius:18px}.dpad .ok{font-size:20px}.paired{background:var(--surface2);border:2px solid var(--accent);border-radius:16px;padding:14px;font-weight:800;margin:12px 0}@media(max-width:560px){#bBack,#bFwd,#bReload,#bDesk{display:none}.ibtn{width:40px;height:40px}}
 @media(min-width:1100px){body{font-size:19px}.hero h1{font-size:46px}.ibtn{width:54px;height:54px;font-size:22px}#addr{height:54px;font-size:19px}.card{padding:22px}main{padding:34px 48px 60px}}
 </style></head><body>
 <header id="bar">
@@ -105,24 +105,39 @@ body.webmode #webframe{display:block}body.webmode main{display:none}
  <button class="btn2" id="dlTest" data-i="dlTest">Baixar arquivo de teste</button></div>
 </section>
 <section class="panel" id="p-remote"><h2 data-i="remote">Controle entre aparelhos</h2>
- <p class="muted" data-i="remoteNote">Sem nuvem e sem conta: os dois aparelhos precisam estar na mesma rede Wi-Fi. Ligue o controle neste aparelho, anote o código e use o outro aparelho para enviar links e comandar setas/OK/voltar.</p>
+ <p class="muted" data-i="remoteNote">Sem nuvem e sem conta: os dois aparelhos precisam estar na mesma rede Wi-Fi. Ligue o controle neste aparelho e anote o código (vale 5 minutos, uso único). No outro aparelho, selecione este na lista — o endereço preenche sozinho — digite só o código e confirme em Permitir aqui na tela. Depois disso a sessão dura 2 horas sem digitar de novo. Errar o código 5 vezes bloqueia aquele aparelho por 5 minutos.</p>
  <div class="row"><button class="btn" id="rStart" data-i="rStart">Ligar controle neste aparelho</button>
  <button class="btn2" id="rStop" data-i="rStop">Desligar</button></div>
  <p id="rInfo" class="muted"></p><div id="rQr" style="text-align:center"></div>
  <div class="row"><button class="btn" id="rFind">🔎 Procurar aparelhos na rede</button><button class="btn2" id="rScanPair">▦ Parear por QR</button></div>
  <div class="list" id="rDevices"></div>
  <p class="muted">Não achou? Confira: mesma rede Wi-Fi (não rede de visitas), controle ligado no outro aparelho e roteador sem isolamento de clientes/AP. Reserva que sempre funciona: digite o endereço e o código mostrados no outro aparelho, ou escaneie o QR dele.</p>
- <label data-i="rAddr">Endereço do outro aparelho (ex.: 192.168.0.10)</label>
- <input type="text" id="rIp" placeholder="192.168.0.10" style="width:100%"><input type="hidden" id="rPort" value="8777">
- <label data-i="rCode">Código de pareamento (só isto você digita)</label>
- <input type="text" id="rCodeIn" placeholder="000000" style="width:100%">
- <label data-i="rLink">Enviar link para abrir lá</label>
- <input type="text" id="rUrl" placeholder="https://…" style="width:100%">
- <div class="row"><button class="btn" id="rSend" data-i="rSend">Enviar link</button></div>
- <div class="row" aria-label="Controle remoto">
-  <button class="btn2" data-key="left">←</button><button class="btn2" data-key="up">↑</button>
-  <button class="btn" data-key="ok">OK</button><button class="btn2" data-key="down">↓</button>
-  <button class="btn2" data-key="right">→</button><button class="btn2" data-key="back" data-i="back">Voltar</button>
+ <div id="rPaired" class="paired" style="display:none"></div>
+ <div id="rPairBox">
+  <label data-i="rAddr">Aparelho selecionado (endereço automático)</label>
+  <input type="text" id="rIp" placeholder="Selecione um aparelho acima" style="width:100%"><input type="hidden" id="rPort" value="8777">
+  <label data-i="rCode">Código mostrado no outro aparelho (só isto você digita)</label>
+  <input type="text" id="rCodeIn" inputmode="numeric" autocomplete="one-time-code" placeholder="000000" style="width:100%">
+  <div class="row"><button class="btn" id="rPair" style="flex:1;min-height:56px;font-size:18px">Parear e controlar</button></div>
+ </div>
+ <div id="rControlBox" style="display:none">
+  <div class="dpad" aria-label="Controle remoto">
+   <span></span><button class="btn2" data-key="up" aria-label="Cima">↑</button><span></span>
+   <button class="btn2" data-key="left" aria-label="Esquerda">←</button><button class="btn ok" data-key="ok">OK</button><button class="btn2" data-key="right" aria-label="Direita">→</button>
+   <span></span><button class="btn2" data-key="down" aria-label="Baixo">↓</button><span></span>
+  </div>
+  <div class="row" style="justify-content:center">
+   <button class="btn2" data-key="back">↩ Voltar</button>
+   <button class="btn2" data-key="scrollup">⇞ Rolar ↑</button>
+   <button class="btn2" data-key="scrolldown">⇟ Rolar ↓</button>
+   <button class="btn2" id="rForget">Desparear</button>
+  </div>
+  <label data-i="rLink">Abrir link lá</label>
+  <input type="text" id="rUrl" placeholder="https://…" style="width:100%">
+  <div class="row"><button class="btn" id="rSend" data-i="rSend">Enviar link</button></div>
+  <label>Enviar texto para o campo focado lá</label>
+  <input type="text" id="rText" placeholder="Digite aqui e envie" style="width:100%">
+  <div class="row"><button class="btn2" id="rType">Enviar texto</button></div>
  </div><h2>Transmitir (DLNA)</h2>
  <p class="muted">Procura TVs e aparelhos DLNA/UPnP na mesma rede e envia o vídeo/página atual para tocar lá. Chromecast e espelhamento de tela inteira não entram nesta versão: Chromecast exige o SDK do Google e espelhar a tela exige captura do sistema — o caminho real aqui é DLNA + enviar link para o Proa Livre do outro aparelho.</p>
  <div class="row"><button class="btn" id="castFind">Procurar TVs (DLNA)</button></div>
@@ -225,20 +240,58 @@ $('rFind').onclick=()=>{const n=native();if(!n||!n.discoverDevices){toast('Busca
 $('rScanPair').onclick=()=>{const n=native();if(n&&n.hasCamera&&n.hasCamera())n.scanCode();else toast('Sem câmera aqui: use Procurar aparelhos ou digite endereço e código')};
 window.__proaDevices=function(list){try{const d=typeof list==='string'?JSON.parse(list):list;
  $('rDevices').innerHTML=d.length?d.map((c,i)=>`<div class="item"><div class="grow"><b>${escapeHtml(c.name)}</b><small>${escapeHtml(c.host)}:${c.port||8777}</small></div><button class="btn" data-dev="${i}">Parear</button></div>`).join(''):'<p class="muted">Nenhum aparelho Proa Livre encontrado. Ligue o controle no outro aparelho, na mesma rede Wi-Fi, e procure de novo — ou pareie por QR/endereço abaixo.</p>';
- document.querySelectorAll('[data-dev]').forEach(e=>e.onclick=()=>{const c=d[+e.dataset.dev];$('rIp').value=c.host;$('rPort').value=c.port||8777;$('rCodeIn').value='';$('rStatus').textContent='Aparelho selecionado: '+c.name+' ('+c.host+':'+(c.port||8777)+') ✓ Endereço preenchido automaticamente — agora digite só o código mostrado nele.';$('rCodeIn').focus();$('rCodeIn').scrollIntoView({behavior:'smooth',block:'center'})})}catch(e){}};
+ document.querySelectorAll('[data-dev]').forEach(e=>e.onclick=()=>{const c=d[+e.dataset.dev];window.__proaSelName=c.name;$('rIp').value=c.host;$('rPort').value=c.port||8777;$('rCodeIn').value='';if(knownDevice&&knownDevice.host===c.host&&knownDevice.token){knownDevice.name=c.name;saveKnown(knownDevice);setPairedUI();pingKnown();return}$('rPairBox').style.display='block';$('rControlBox').style.display='none';$('rPaired').style.display='none';$('rStatus').textContent='Aparelho selecionado: '+c.name+' ✓ Endereço automático — digite só o código e toque em Parear e controlar.';$('rCodeIn').focus();$('rCodeIn').scrollIntoView({behavior:'smooth',block:'center'})})}catch(e){}};
 
-async function sendCmd(params){const ip=$('rIp').value.trim(),code=$('rCodeIn').value.trim(),port=$('rPort').value||8777;
- if(!ip){toast('Selecione um aparelho na lista ou digite o endereço');return}
+let knownDevice=null;try{knownDevice=JSON.parse(localStorage.getItem('proaKnownDevice')||'null')}catch(e){}
+function saveKnown(d){knownDevice=d;localStorage.setItem('proaKnownDevice',JSON.stringify(d));
+ localStorage.setItem('proaTok_'+d.host+'_'+d.port,d.token)}
+function setPairedUI(){const d=knownDevice;if(!d||!d.token)return;
+ $('rIp').value=d.host;$('rPort').value=d.port||8777;
+ $('rPaired').style.display='block';$('rPaired').textContent='✓ Pareado com '+(d.name||d.host)+' — controle aberto. Não precisa digitar endereço de novo.';
+ $('rPairBox').style.display='none';$('rControlBox').style.display='block';
+ $('rStatus').textContent='Controle pronto: setas, OK, voltar, rolar, link e texto.'}
+function clearPaired(msg){if(knownDevice)localStorage.removeItem('proaTok_'+knownDevice.host+'_'+knownDevice.port);
+ knownDevice=null;localStorage.removeItem('proaKnownDevice');
+ $('rPaired').style.display='none';$('rPairBox').style.display='block';$('rControlBox').style.display='none';
+ if(msg)$('rStatus').textContent=msg}
+async function pairDevice(ip,port,code,name){$('rStatus').textContent='Pareando… confirme em Permitir no outro aparelho.';
+ const r=await fetch(`http://${ip}:${port}/pair?code=${encodeURIComponent(code)}`);
+ if(!r.ok)throw new Error(await r.text());
+ const d=await r.json();saveKnown({name:name||ip,host:ip,port:+port||8777,token:d.token,pairedAt:Date.now()});
+ setPairedUI();toast('Pareado ✓ Controle aberto');return d.token}
+async function pairNow(){const ip=$('rIp').value.trim(),port=$('rPort').value||8777,code=$('rCodeIn').value.trim();
+ if(!ip){toast('Selecione o aparelho na lista primeiro');return}
  if(!code){toast('Digite só o código mostrado no outro aparelho');$('rCodeIn').focus();return}
- const qs=new URLSearchParams(Object.assign({code},params)).toString();
- try{const r=await fetch(`http://${ip}:${port}/cmd?${qs}`);$('rStatus').textContent=r.ok?'Comando enviado ✓':'O outro aparelho recusou (código?)'}
- catch(e){$('rStatus').textContent='Não alcancei o outro aparelho. Mesma rede Wi-Fi? Na versão web https o navegador pode bloquear o envio local — use o aplicativo.'}}
+ try{await pairDevice(ip,port,code,window.__proaSelName||ip)}catch(e){$('rStatus').textContent=(e&&e.message&&!/fetch|network/i.test(e.message))?e.message:'Não alcancei o outro aparelho. Mesma rede Wi-Fi e controle ligado lá?'}}
+$('rPair').onclick=pairNow;
+$('rCodeIn').addEventListener('keydown',e=>{if(e.key==='Enter')pairNow()});
+$('rForget').onclick=()=>clearPaired('Despareado. Selecione o aparelho e digite o código para parear de novo.');
+async function pingKnown(){if(!knownDevice||!knownDevice.token)return;
+ setPairedUI();
+ try{const r=await fetch(`http://${knownDevice.host}:${knownDevice.port}/cmd?token=${encodeURIComponent(knownDevice.token)}&a=ping`);
+  if(r.ok)$('rStatus').textContent='✓ Reconectado automaticamente a '+(knownDevice.name||knownDevice.host)+'. Controle pronto.';
+  else if(r.status===401)clearPaired('Sessão expirada: selecione o aparelho e digite o código novo. O endereço continua salvo.');
+ }catch(e){$('rStatus').textContent='Aparelho conhecido salvo ('+(knownDevice.name||knownDevice.host)+'), mas não respondeu agora. Confira a mesma rede Wi-Fi e toque numa seta para tentar de novo.'}}
+async function sendCmd(params){let ip=(knownDevice&&knownDevice.host)||$('rIp').value.trim();
+ let port=(knownDevice&&knownDevice.port)||$('rPort').value||8777;
+ const code=$('rCodeIn').value.trim();
+ if(!ip){toast('Selecione um aparelho na lista primeiro');return}
+ let tok=(knownDevice&&knownDevice.token)||localStorage.getItem('proaTok_'+ip+'_'+port)||'';
+ try{if(!tok){if(!code){toast('Digite só o código e toque em Parear e controlar');$('rCodeIn').focus();return}
+   tok=await pairDevice(ip,port,code,window.__proaSelName||ip)}
+  const qs=new URLSearchParams(Object.assign({token:tok},params)).toString();
+  let r=await fetch(`http://${ip}:${port}/cmd?${qs}`);
+  if(r.status===401){clearPaired('Sessão expirada: digite o código novo mostrado no outro aparelho.');$('rIp').value=ip;$('rPort').value=port;$('rCodeIn').focus();return}
+  $('rStatus').textContent=r.ok?'Comando enviado ✓ Pareado — controle aberto.':await r.text();
+  if(r.ok)setPairedUI()}
+ catch(e){$('rStatus').textContent=(e&&e.message&&!/fetch|network/i.test(e.message))?e.message:'Não alcancei o outro aparelho. Mesma rede Wi-Fi? Use o aplicativo.'}}
 $('rSend').onclick=()=>sendCmd({a:'open',url:$('rUrl').value.trim()});
+$('rType').onclick=()=>sendCmd({a:'type',text:$('rText').value});
 document.querySelectorAll('[data-key]').forEach(e=>e.onclick=()=>sendCmd({a:'key',k:e.dataset.key}));
-
+pingKnown();
 /* QR/código de barras + imagem (local) */
 let lastScan=null;
-function showScanResult(d){if(d.text&&d.text.indexOf('proalivre://pair')===0){try{const u=new URL(d.text);$('rIp').value=u.searchParams.get('ip')||'';$('rPort').value=u.searchParams.get('port')||8777;$('rCodeIn').value=u.searchParams.get('code')||'';show('p-remote');$('rStatus').textContent='Pareado por QR ✓ Agora envie um link ou use as setas.';return}catch(e){}}
+function showScanResult(d){if(d.text&&d.text.indexOf('proalivre://pair')===0){try{const u=new URL(d.text);$('rIp').value=u.searchParams.get('ip')||'';$('rPort').value=u.searchParams.get('port')||8777;$('rCodeIn').value=u.searchParams.get('code')||'';show('p-remote');window.__proaSelName='Aparelho do QR';$('rStatus').textContent='QR lido ✓ Pareando… confirme em Permitir no outro aparelho.';pairNow();return}catch(e){}}
  lastScan=d;const isUrl=/^https?:\/\//i.test(d.text||'');
  $('scanResult').innerHTML=`<div class="item" style="display:block">
   ${d.thumb?`<img src="data:image/jpeg;base64,${d.thumb}" alt="" style="max-width:100%;border-radius:12px;margin-bottom:10px">`:''}
@@ -293,9 +346,9 @@ $('sAdblock').onchange=e=>{cfg.adblock=e.target.checked;saveCfg()};
 $('sDesktop').onchange=e=>{cfg.desktop=e.target.checked;saveCfg()};
 $('sVk').onchange=e=>{cfg.vk=e.target.checked;saveCfg()};
 $('sClear').onclick=()=>{hist=[];store.set('hist',hist);renderLists();toast('Histórico apagado deste aparelho')};
-$('sCheck').onclick=async()=>{try{const r=await fetch('https://danilobeer.github.io/data/proa-livre-version.json');const d=await r.json();$('verNew').textContent=d.version;const cmp=(a,b)=>{a=a.split('.').map(Number);b=b.split('.').map(Number);for(let i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))return(a[i]||0)-(b[i]||0)}return 0};if(cmp(d.version,'1.2.2')>0){if(window.DPCorpUpdate)DPCorpUpdate.check(true);toast('Versão '+d.version+' disponível — sem download público: baixe o APK na pasta 00 do Drive e instale por cima')}else toast('Você já está na versão mais recente (v1.2.2)')}catch(e){toast('Sem conexão para verificar')}};
-$('limits').textContent='Limites honestos: o bloqueio corta domínios conhecidos de anúncio/rastreador e esconde caixas comuns — anúncio servido pelo próprio site ou vídeo pode passar. O controle entre aparelhos funciona só na mesma rede, sem nuvem. Na versão web, alguns sites recusam abrir dentro de outra página; no aplicativo Android/Fire TV eles abrem normalmente.';
-$('about').textContent='Proa Livre v1.2.2 · Pronto para Fire TV · Sem conta obrigatória, sem Firebase, sem telemetria nossa. Favoritos e histórico ficam só neste aparelho. Base de referência aberta: mrowser (MIT, navegador TV/D-pad), ESearch (Apache-2.0), Pure Browser (MIT, PiP/DLNA) e go2tv/LeanCast (MIT/Apache-2.0, DLNA) e ZXing (Apache-2.0, leitura local de QR/código de barras); implementação própria da casa, sem código copiado.';
+$('sCheck').onclick=async()=>{try{const r=await fetch('https://danilobeer.github.io/data/proa-livre-version.json');const d=await r.json();$('verNew').textContent=d.version;const cmp=(a,b)=>{a=a.split('.').map(Number);b=b.split('.').map(Number);for(let i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))return(a[i]||0)-(b[i]||0)}return 0};if(cmp(d.version,'1.2.3')>0){if(window.DPCorpUpdate)DPCorpUpdate.check(true);toast('Versão '+d.version+' disponível — sem download público: baixe o APK na pasta 00 do Drive e instale por cima')}else toast('Você já está na versão mais recente (v1.2.3)')}catch(e){toast('Sem conexão para verificar')}};
+$('limits').textContent='Limites honestos: o bloqueio corta domínios conhecidos de anúncio/rastreador e esconde caixas comuns — anúncio servido pelo próprio site ou vídeo pode passar. O controle entre aparelhos funciona só na mesma rede, sem nuvem: código de uso único por 5 minutos, bloqueio após 5 erros, confirmação na tela do aparelho controlado e sessão de 2 horas; ainda é HTTP na rede local, então use só em rede de casa confiável. Na versão web, alguns sites recusam abrir dentro de outra página; no aplicativo Android/Fire TV eles abrem normalmente.';
+$('about').textContent='Proa Livre v1.2.3 · Pronto para Fire TV · Sem conta obrigatória, sem Firebase, sem telemetria nossa. Favoritos e histórico ficam só neste aparelho. Base de referência aberta: mrowser (MIT, navegador TV/D-pad), ESearch (Apache-2.0), Pure Browser (MIT, PiP/DLNA) e go2tv/LeanCast (MIT/Apache-2.0, DLNA) e ZXing (Apache-2.0, leitura local de QR/código de barras); implementação própria da casa, sem código copiado.';
 /* teclado na tela */
 const KEYS='1234567890qwertyuiopasdfghjklçzxcvbnm.-/'.split('');
 $('vkKeys').innerHTML=KEYS.map(k=>`<button type="button" data-k="${k}">${k}</button>`).join('');
@@ -313,6 +366,8 @@ window.__proa=function(ev){try{const d=typeof ev==='string'?JSON.parse(ev):ev;
  if(d.type==='reader'){$('reader').textContent=d.text||'Não achei texto principal nesta página.';show('p-reader')}
  if(d.type==='downloads')renderDownloads(d.list);
  if(d.type==='toast')toast(d.msg);
+ if(d.type==='remotePaired'){$('rPaired').style.display='block';$('rPaired').textContent=d.info;$('rStatus').textContent='Controle remoto ativo neste aparelho.'}
+ if(d.type==='remoteCode'){$('rInfo').textContent=d.info;$('rQr').innerHTML=d.qr?`<img alt="QR de pareamento" src="${d.qr}" style="width:220px;max-width:80%;background:#fff;padding:8px;border-radius:16px"><p class="muted">Código novo para o próximo aparelho (5 minutos)</p>`:''}
  if(d.type==='home')show('p-home');
  if(d.type==='scan'||d.type==='image')showScanResult(d);
 }catch(e){}};

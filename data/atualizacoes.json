@@ -1420,6 +1420,14 @@
    "route": "/projetos/proa-livre",
    "title": "Proa Livre v1.2.2 — Transmitir (DLNA) com resposta",
    "version": "v1.2.2"
+  },
+  {
+   "changes": "Auditoria de segurança: código SecureRandom de uso único (5 min), bloqueio após 5 tentativas (5 min), confirmação Permitir/Recusar na tela do aparelho controlado e token longo de sessão por 2 h preso ao IP; comandos só com token. Abas sem file/content e sem conteúdo misto, navigate só http/https, teto DLNA XML e downloadUpdate 200 MB. APK v1.2.3 mesma assinatura no Drive principal + 00, anterior no backup, sem download público. Validado TV 1920x1080 D-pad + celular 412px, zero erro JS. Limite: HTTP na rede local, só rede de casa confiável.",
+   "date": "2026-12-15",
+   "kind": "atualizacao",
+   "route": "/projetos/proa-livre",
+   "title": "Proa Livre v1.2.3 — controle entre aparelhos endurecido",
+   "version": "v1.2.3"
   }
  ]
 }

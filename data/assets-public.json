@@ -1536,11 +1536,11 @@
    "route": "/projetos/proa-livre",
    "slug": "proa-livre",
    "summary": "Navegador leve para celular, computador e Fire TV: bloqueio de anúncios, QR code/imagem locais, descoberta e pareamento de aparelhos na rede, abas, favoritos, downloads, PiP e DLNA — sem conta e sem rastreador nosso.",
-   "version": "v1.2.2",
+   "version": "v1.2.3",
    "visibility": "public",
-   "apk_file": "ProaLivre-v1.2.2-SemAuth.apk",
-   "apk_version": "v1.2.2",
-   "apk_size_mb": 2.94,
+   "apk_file": "ProaLivre-v1.2.3-SemAuth.apk",
+   "apk_version": "v1.2.3",
+   "apk_size_mb": 2.82,
    "fire_tv": true
   }
  ]

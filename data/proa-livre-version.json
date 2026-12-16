@@ -1,10 +1,10 @@
 {
   "app": "Proa Livre",
   "package": "br.com.dpcorp.proalivre",
-  "version": "1.2.2",
-  "versionName": "1.2.2",
-  "versionCode": 5,
+  "version": "1.2.3",
+  "versionName": "1.2.3",
+  "versionCode": 6,
   "date": "2026-12-15",
-  "apk": "ProaLivre-v1.2.2-SemAuth.apk",
-  "changelog": "Proa Livre v1.2.2: Transmitir (DLNA) corrigido — a busca de TVs não trava mais sem resposta (prazo e timeouts), toda ação mostra estado (procurando, nenhuma TV com instrução, enviando, transmitindo ou erro com motivo) e página comum não é mais enviada como se fosse vídeo. Mantém v1.2.1: selecionar aparelho preenche endereço/porta e foco vai ao código; atualização sem download público explica o caminho pela pasta 00 do Drive. Descoberta mDNS, QR, DLNA, bloqueio, abas, downloads, PiP, senha opcional, pt/en/es, tema e selo Pronto para Fire TV."
+  "apk": "ProaLivre-v1.2.3-SemAuth.apk",
+  "changelog": "Proa Livre v1.2.3: controle entre aparelhos endurecido (auditoria de seguranca) — codigo de pareamento gerado com SecureRandom, uso unico, expira em 5 minutos, 5 erros bloqueiam aquele aparelho por 5 minutos e o codigo certo ainda pede confirmacao Permitir/Recusar na tela do aparelho controlado; depois disso a sessao usa token longo por 2 horas, sem digitar de novo. Selecionar aparelho continua preenchendo endereco/porta (so digita o codigo) e o QR continua. Tambem: abas sem acesso a file/content e sem conteudo misto, navigate so http/https, teto no XML DLNA e no download de atualizacao (200 MB). Limite honesto: o controle segue HTTP na rede local — use so em rede de casa confiavel. Mantem DLNA com resposta, descoberta mDNS, QR, bloqueio, abas, downloads, PiP, senha opcional, pt/en/es, tema e selo Pronto para Fire TV."
 }
