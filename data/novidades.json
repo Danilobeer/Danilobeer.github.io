@@ -3,19 +3,6 @@
   "items": [
     {
       "data": "2026-12-16",
-      "titulo": "Manda Verbo! v1.0.0 — inglês falando desde o dia 1",
-      "texto": "Novo app de idiomas da casa: trilhas Viagem e Estudo, 24 missões reais, fala no microfone, revisão espaçada, offline e Fire TV.",
-      "title": "Manda Verbo! v1.0.0",
-      "type": "app",
-      "version": "1.0.0",
-      "date": "2026-12-16",
-      "cover": "/assets/manda-verbo.webp",
-      "route": "/projetos/manda-verbo",
-      "summary": "Inglês para brasileiros em missões reais: ouvir, montar, falar e revisar — celular e Fire TV.",
-      "badge": "Novo"
-    },
-    {
-      "data": "2026-12-16",
       "titulo": "PiraCidade — Saema conclui esgoto na Vila São Jorge, em Araras, em 15/12/2026",
       "texto": "Nova notícia no PiraCidade: em Araras, o Saema concluiu a obra de esgoto na Vila São Jorge e prepara a rede de água para 59 famílias do Jardim Esperança, com crédito e link para a fonte original.",
       "link": "/piracidade",

@@ -1524,14 +1524,6 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas da região sincronizada em 16/12/2026: em Araras, o Saema concluiu a obra de esgoto na Vila São Jorge e prepara a rede de água para 59 famílias do Jardim Esperança (notícia de 15/12/2026), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
-    },
-    {
-      "changes": "Estreia do Manda Verbo! v1.0.0: inglês falando desde o dia 1, trilhas Viagem e Estudo, 24 missões, microfone, revisão espaçada, offline e Fire TV.",
-      "date": "2026-12-16",
-      "kind": "novo",
-      "route": "/projetos/manda-verbo",
-      "title": "Manda Verbo!",
-      "version": "1.0.0"
     }
   ]
 }
