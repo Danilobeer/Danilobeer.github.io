@@ -25,7 +25,13 @@
     {
       "slug": "manda-verbo",
       "name": "Manda Verbo!",
-      "version": "1.0.0",
+      "version": "1.0.1",
+      "validated": "2026-12-16"
+    },
+    {
+      "slug": "dpsysdoctor",
+      "name": "Doutor do Aparelho",
+      "version": "1.4.0",
       "validated": "2026-12-16"
     }
   ]
