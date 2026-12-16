@@ -18,12 +18,12 @@
       "route": "/projetos/dpcorp-command-center",
       "slug": "dpcorp-command-center",
       "summary": "Hub de comando do ecossistema: lançar e instalar apps, saúde do aparelho, perfis locais e Configurações — tudo offline, sem conta e sem nuvem obrigatória.",
-      "version": "v2.5.4 (Suite v6.0)",
+      "version": "v2.5.8",
       "visibility": "public",
-      "apk_file": "DPCorpCommandCenter-v2.5.6-SemAuth.apk",
-      "apk_version": "v2.5.6",
-      "apk_size_mb": 2.32,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=19f7EjHXglL5fHwi44VqUVfKGStu3_4o1&export=download&confirm=t"
+      "apk_file": "DPCorpCommandCenter-v2.5.8-SemAuth.apk",
+      "apk_version": "v2.5.8",
+      "apk_size_mb": 2.35,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1XcBilNCSFI_J_W7LBmRe6u23aZKhfS6N&export=download&confirm=t"
     },
     {
       "apk_file": "AEGIS_CORE-v1.0.13-SemAuth.apk",
