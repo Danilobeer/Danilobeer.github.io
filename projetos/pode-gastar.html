@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pode Gastar (v1.0.9) — DP Corp</title>
   <meta name="description" content="Controle financeiro pessoal offline da DPCorp: Safe-to-Spend semanal, patrimônio líquido, planejador de dívidas avalanche/bola de neve, contas fixas, metas e valores emprestados — em reais, sem conta e sem nuvem obrigatória." />
-  <meta name="theme-color" content="#03060d" />
+  <meta name="theme-color" content="#0e4725" />
   <link rel="canonical" href="https://danilobeer.github.io/projetos/pode-gastar" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/webp" href="/assets/logos/pode-gastar.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -70,6 +70,59 @@
 }
   </script>
   <link rel="stylesheet" href="/assets/css/padrao-home.css?v=1" />
+
+
+<style id="identidade-app">
+/* identidade-app 16/12/2026 — paleta do logo oficial de pode-gastar */
+:root{--app-ink:#0e4725;--app-accent:#2f6e49;--app-accent2:#b3d67f;--app-paper:#ffffff;--app-soft:#eaf0ed;--app-line:#c5d6cc}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,#ffffff 0%,#ffffff 520px)!important;color:#0e4725!important}
+.proj-wrap,.wrap,main.contain{color:#0e4725}
+.proj-hero,.hero{background:linear-gradient(135deg,#0e4725 0%,#17522f 58%,#2f6e49 130%)!important;border:1px solid #c5d6cc!important;border-radius:26px!important;box-shadow:0 24px 60px -24px #0d402155!important;color:#fff!important;padding:36px!important}
+.proj-hero h1,.hero h1{color:#fff!important;letter-spacing:-.02em}
+.proj-hero p,.hero p{color:rgba(255,255,255,.88)!important}
+.proj-hero a:not(.btn){color:#d5e8b9!important}
+.proj-head img,.hero>img,.hero img:first-of-type{width:88px!important;height:88px!important;border-radius:22px!important;border:2px solid rgba(255,255,255,.35)!important;box-shadow:0 12px 30px -10px rgba(0,0,0,.55)}
+.proj-badge,.badge,.pill,.tag{background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.35)!important}
+.proj-card,.card,.feat-card,.step-card,.mod-card,.rel-card,.scope-box,.ficha{background:#fff!important;border:1px solid #c5d6cc!important;border-radius:20px!important;box-shadow:0 10px 34px -18px #0d402155!important;color:#0e4725!important}
+.proj-card h2,.card h2,.feat-card h3,.step-card h3,section>h2{color:#0e4725!important}
+.proj-card p,.card p,.proj-list li,.feat-card p,td,figcaption,.legenda{color:#517b62!important}
+.proj-card .mono,.mono,.proj-kicker,.kicker,.eyebrow{color:#2f6e49!important}
+.proj-card span[style],.proj-card a[style],.card span[style]{color:#2f6e49!important}
+.proj-card p[style],.proj-card li[style]{color:#517b62!important}
+.proj-hero .mono{color:#d5e8b9!important}
+a{color:#2f6e49}
+.hero a,.proj-hero a{color:#ffffff!important} .hero a.btn,.proj-hero a.btn{color:#ffffff!important}
+.btn-cyan,.btn-primary,a.btn{background:linear-gradient(135deg,#2f6e49,#b3d67f)!important;color:#ffffff!important;border:none!important;border-radius:999px!important;font-weight:800!important;box-shadow:0 10px 24px -10px #0d402155!important}
+.btn-outline{background:transparent!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.55)!important;border-radius:999px!important}
+.proj-card .btn-outline,.card .btn-outline{color:#2f6e49!important;border-color:#2f6e49!important}
+.stack-pill,.swatch{background:#eaf0ed!important;color:#2f6e49!important;border:1px solid #c5d6cc!important}
+.gal-card,.manual-fig{background:#eaf0ed!important;border:1px solid #c5d6cc!important;border-radius:16px!important;overflow:hidden}
+.manual-badge,.pin-badge,.manual-step-head .manual-badge{background:#2f6e49!important;color:#ffffff!important}
+.manual-step{border-left:3px solid #2f6e49!important}
+.spec-row{border-bottom:1px solid #c5d6cc!important}
+table td{border-bottom:1px solid #c5d6cc!important}
+.proj-cover img,.proj-cover-box img{border-radius:18px!important;border:1px solid rgba(255,255,255,.25)!important}
+::selection{background:#2f6e49;color:#ffffff}
+
+/* largura, leitura e galeria (exemplo Proa Livre 16/12) */
+html,body{overflow-x:hidden!important}
+body{font-size:17px!important;line-height:1.65!important}
+main,.proj-wrap,.wrap,.contain{max-width:1120px!important;margin-left:auto!important;margin-right:auto!important;width:100%!important;box-sizing:border-box}
+p,li,td{font-size:1.02rem!important;line-height:1.7!important}
+h1{font-size:clamp(2rem,5vw,3rem)!important} h2{font-size:clamp(1.35rem,3vw,1.7rem)!important}
+img{max-width:100%!important;height:auto}
+figure img{width:100%!important}
+.galeria-grid,.gallery-grid,.manual-grid,.proj-grid,.feats-grid,.steps-grid,.spec-grid,.scope-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))!important;gap:16px!important}
+.card>figure,.proj-card>figure{display:inline-block!important;width:calc(50% - 14px)!important;vertical-align:top!important;margin:6px!important;box-sizing:border-box}
+table{max-width:100%!important} pre,code{overflow-x:auto!important;max-width:100%}
+@media(max-width:700px){body{font-size:16.5px!important}main,.proj-wrap{padding:18px 14px 56px!important}
+.galeria-grid,.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+.manual-grid,.proj-grid,.feats-grid,.steps-grid{grid-template-columns:minmax(0,1fr)!important}
+.card>figure,.proj-card>figure{width:calc(50% - 10px)!important;margin:4px!important}
+figcaption,.legenda{font-size:.86rem!important;line-height:1.5!important}}
+@media(max-width:640px){.proj-hero,.hero{padding:24px 18px!important;border-radius:20px!important}.proj-head img{width:68px!important;height:68px!important}}
+</style>
 </head>
 <body>
   <main class="proj-wrap">
@@ -105,7 +158,7 @@
       <h2 style="margin-top:6px;">O que é o Pode Gastar</h2>
       <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;">O Pode Gastar é o controle financeiro pessoal do ecossistema DPCorp. Ele nasceu de uma constatação simples: a maioria dos apps de finanças quer o login do banco, uma assinatura mensal e a confiança de que o servidor vai continuar existindo. O Pode Gastar faz o oposto — seus números vivem só no seu aparelho, num arquivo JSON que você exporta quando quiser.</p>
       <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;margin-top:12px;">Para quem serve: para quem organiza o salário e as contas da casa sem planilha complicada; para quem está quitando dívidas e precisa de um plano com data para terminar; e para pequenos comércios que querem separar o dinheiro da empresa do dinheiro pessoal e acompanhar metas e valores emprestados sem depender de sistema em nuvem.</p>
-      <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:12px;">Ativo #33 de 81 do ecossistema DPCorp · Android · Finanças Pessoais &amp; PME · <a href="/status" style="color:#00f2fe;">ver na matriz de status</a>.</p>
+      <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:12px;">Ativo #33 de 84 do ecossistema DPCorp · Android · Finanças Pessoais &amp; PME · <a href="/status" style="color:#00f2fe;">ver na matriz de status</a>.</p>
     </section>
 
     <div class="proj-grid">
