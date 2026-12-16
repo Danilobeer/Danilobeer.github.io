@@ -25,20 +25,23 @@
       "rede": "Instagram",
       "handle": "@grupodpcorp",
       "url": "https://www.instagram.com/grupodpcorp/",
-      "status": "ativo"
+      "status": "ativo",
+      "requisito_cadastro": true
     },
     {
       "rede": "Facebook",
       "handle": null,
       "url": "https://www.facebook.com/profile.php?id=61597219213300",
       "status": "ativo",
-      "nome_pagina": "DPCorp - Grupo DP"
+      "nome_pagina": "DPCorp - Grupo DP",
+      "requisito_cadastro": true
     },
     {
       "rede": "Threads",
       "handle": null,
       "url": null,
-      "status": "em_breve"
+      "status": "em_breve",
+      "requisito_cadastro": false
     }
   ],
   "portfolio": {
@@ -95,5 +98,15 @@
         "nota": "Causa social ligada à Look Beer® (cordão de girassol, direitos e instituições de apoio); jogos e atividades calmas gratuitos, sem coleta de dados. Sem valor monetário divulgado e sem promessa terapêutica."
       }
     ]
+  },
+  "requisito_seguir_redes": {
+    "versao": "redes-v1-2026-12-16",
+    "obrigatorio_para": "conta_gratis_e_pro",
+    "redes": [
+      "instagram",
+      "facebook"
+    ],
+    "verificacao": "autodeclaracao_do_usuario",
+    "nota": "As redes nao permitem conferir automaticamente quem segue sem login na rede; a pessoa confirma no cadastro. Nao pedimos @ nem senha das redes. Visitante em degustacao nao precisa; a conta grátis/Pro sim."
   }
 }

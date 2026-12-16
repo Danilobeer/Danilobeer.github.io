@@ -63,6 +63,9 @@
         if (meta.lgpd_versao) data.lgpd_versao = String(meta.lgpd_versao);
         if (meta.lgpd_consentido_em) data.lgpd_consentido_em = String(meta.lgpd_consentido_em);
         if (meta.marketing !== undefined) data.marketing = !!meta.marketing;
+        if (meta.redes_versao) data.redes_versao = String(meta.redes_versao);
+        if (meta.redes_lista) data.redes_lista = String(meta.redes_lista);
+        if (meta.redes_confirmado_em) data.redes_confirmado_em = String(meta.redes_confirmado_em);
       }
       return auth('signup', { email: email, password: password, data: data });
     },
@@ -95,6 +98,12 @@
     listarCadastros: function () { return request('/rest/v1/rpc/listar_cadastros', { method: 'POST', auth: true, body: {} }); },
     definirPlano: function (userId, plano) {
       return request('/rest/v1/rpc/definir_plano', { method: 'POST', auth: true, body: { p_uid: userId, p_plano: plano } });
+    },
+    /* Requisito seguir redes (SQL 05): registra a confirmacao da propria
+       pessoa (autodeclaracao honesta; rede nao permite conferir sozinha). */
+    confirmarRedes: function (versao, lista) {
+      return request('/rest/v1/rpc/confirmar_redes', { method: 'POST', auth: true,
+        body: { p_versao: String(versao || ''), p_lista: String(lista || '') } });
     },
     definirStatus: function (userId, status) {
       return request('/rest/v1/rpc/definir_status', { method: 'POST', auth: true, body: { p_uid: userId, p_status: status } });

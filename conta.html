@@ -65,6 +65,11 @@
     input::placeholder{color:#64748B}
     .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.9rem;color:var(--sub)}
     .check input{width:20px;height:20px;margin-top:2px;flex-shrink:0;accent-color:var(--cyan)}
+    .redes-box{border:1px solid rgba(0,242,254,.4);border-radius:12px;padding:14px 15px;display:grid;gap:10px}
+    .redes-box legend{font-weight:700;font-size:.92rem;padding:0 6px;color:var(--cyan)}
+    .redes-box p{font-size:.9rem}
+    .redes-links{display:flex;gap:9px;flex-wrap:wrap}
+    .redes-nota{color:var(--muted);font-size:.84rem}
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:11px;
       border:1px solid rgba(0,242,254,.4);background:transparent;color:var(--cyan);font-weight:700;font-size:.95rem;cursor:pointer;font-family:inherit}
     .btn:hover{background:var(--cyan-dim)}
@@ -129,6 +134,19 @@
         <div class="dado"><div class="rotulo">Status</div><div class="valor" id="mcStatus">—</div></div>
       </div>
       <p id="mcPlanoNota">Assinatura Pro <strong>em breve</strong>: a cobrança ainda não abriu, então não há botão de pagar por aqui. Quando abrir, avisamos nesta página e pelo e-mail da conta.</p>
+      <div id="mcRedes" class="redes-box hidden" style="margin-top:14px;">
+        <p><strong>Falta um passo para liberar tudo:</strong> siga a DPCorp nas redes oficiais e confirme aqui.</p>
+        <div class="redes-links">
+          <a class="btn" href="https://www.instagram.com/grupodpcorp/" target="_blank" rel="noopener">Instagram @grupodpcorp</a>
+          <a class="btn" href="https://www.facebook.com/profile.php?id=61597219213300" target="_blank" rel="noopener">Facebook DPCorp - Grupo DP</a>
+        </div>
+        <p class="redes-nota">As redes não permitem conferir automaticamente quem segue; vale a sua confirmação, sem pedir @ nem senha.</p>
+        <label class="check" for="mcCheckRedes">
+          <input id="mcCheckRedes" type="checkbox" />
+          <span>Confirmo que já sigo a DPCorp no Instagram e no Facebook.</span>
+        </label>
+        <button type="button" class="btn primario" id="btnConfirmarRedes">Confirmar e liberar</button>
+      </div>
       <div id="mcAviso" class="aviso hidden" role="status" aria-live="polite"></div>
       <div class="acoes">
         <button type="button" class="btn" id="btnSair">Sair da conta</button>
@@ -177,6 +195,19 @@
             <label for="criarSenha">Senha <span class="dica">Mínimo de 8 caracteres. Use uma senha que você não usa em outros lugares.</span></label>
             <input id="criarSenha" name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="Crie uma senha" />
           </div>
+          <fieldset class="redes-box">
+            <legend>Passo obrigatório: siga a DPCorp nas redes</legend>
+            <p>Para liberar a conta grátis (e o Pro), siga os canais oficiais dos jogos e do portal:</p>
+            <div class="redes-links" id="redesLinks">
+              <a class="btn" href="https://www.instagram.com/grupodpcorp/" target="_blank" rel="noopener">Instagram @grupodpcorp</a>
+              <a class="btn" href="https://www.facebook.com/profile.php?id=61597219213300" target="_blank" rel="noopener">Facebook DPCorp - Grupo DP</a>
+            </div>
+            <p class="redes-nota">Transparência: Instagram e Facebook não deixam a gente conferir automaticamente quem segue — por isso pedimos a sua confirmação, sem pedir seu @ nem sua senha das redes. Guardamos só a data e a versão desta confirmação.</p>
+            <label class="check" for="checkRedes">
+              <input id="checkRedes" type="checkbox" required />
+              <span>Confirmo que já sigo a DPCorp no Instagram e no Facebook. <strong>Obrigatório para criar a conta.</strong></span>
+            </label>
+          </fieldset>
           <label class="check" for="checkLgpd">
             <input id="checkLgpd" type="checkbox" required />
             <span>Li e aceito a <a href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a> e autorizo o uso dos meus dados (nome e e-mail) para criar e manter minha conta, conforme a LGPD. <strong>Obrigatório.</strong></span>
@@ -216,6 +247,7 @@
           <li>Continue de onde parou, em qualquer aparelho</li>
           <li>Preferências guardadas (idioma, tema e ajustes)</li>
           <li>Sem cartão e sem cobrança escondida</li>
+          <li>Requisito: seguir a DPCorp no Instagram e no Facebook (confirmação no cadastro)</li>
         </ul>
       </section>
 
@@ -260,6 +292,20 @@
       'use strict';
       var sb = window.DPCorpSupabase;
       var LGPD_VERSAO = '2026-12-16';
+      var REDES_VERSAO = 'redes-v1-2026-12-16';
+      var REDES_LISTA = 'instagram,facebook';
+      /* Links vêm da fonte única data/grupo.json; os do HTML são reserva. */
+      fetch('/data/grupo.json').then(function (r) { return r.json(); }).then(function (g) {
+        var req = (g.redes_sociais || []).filter(function (r) { return r.requisito_cadastro && r.url; });
+        if (!req.length) return;
+        if (g.requisito_seguir_redes && g.requisito_seguir_redes.versao) REDES_VERSAO = g.requisito_seguir_redes.versao;
+        REDES_LISTA = req.map(function (r) { return String(r.rede).toLowerCase(); }).join(',');
+        var html = req.map(function (r) {
+          var rotulo = r.rede + (r.handle ? ' ' + r.handle : (r.nome_pagina ? ' ' + r.nome_pagina : ''));
+          return '<a class="btn" href="' + r.url + '" target="_blank" rel="noopener">' + rotulo + '</a>';
+        }).join('');
+        document.querySelectorAll('.redes-links').forEach(function (el) { el.innerHTML = html; });
+      }).catch(function () { /* reserva do HTML segue valendo */ });
       function $(id) { return document.getElementById(id); }
       function aviso(id, texto, tipo) {
         var el = $(id);
@@ -326,6 +372,9 @@
         $('mcEmail').textContent = campo(dados, ['email']) || '—';
         $('mcPlano').textContent = rotuloPlano(campo(dados, ['plano', 'plan']));
         $('mcStatus').textContent = rotuloStatus(campo(dados, ['status']));
+        if (dados && 'redes_confirmado_em' in dados && !dados.redes_confirmado_em) {
+          $('mcRedes').classList.remove('hidden');
+        }
         if (rotuloStatus(campo(dados, ['status'])) === 'Bloqueado') {
           aviso('mcAviso', 'Sua conta está bloqueada no momento. Se acha que é engano, fale com grupodpcore@gmail.com.', 'atencao');
         }
@@ -390,6 +439,11 @@
         if (!nome) { aviso('criarAviso', 'Informe seu nome para criar a conta.', 'erro'); $('criarNome').focus(); return; }
         if (!email || email.indexOf('@') < 1) { aviso('criarAviso', 'Informe um e-mail válido.', 'erro'); $('criarEmail').focus(); return; }
         if (!senha || senha.length < 8) { aviso('criarAviso', 'A senha precisa de pelo menos 8 caracteres.', 'erro'); $('criarSenha').focus(); return; }
+        if (!$('checkRedes').checked) {
+          aviso('criarAviso', 'Falta o passo obrigatório: siga a DPCorp no Instagram e no Facebook (botões acima) e marque a confirmação para criar a conta.', 'erro');
+          $('checkRedes').focus();
+          return;
+        }
         if (!$('checkLgpd').checked) {
           aviso('criarAviso', 'Para criar a conta é preciso aceitar a Política de Privacidade (consentimento LGPD). O e-mail de novidades continua opcional.', 'erro');
           $('checkLgpd').focus();
@@ -402,7 +456,10 @@
           lgpd_consentimento: true,
           lgpd_versao: LGPD_VERSAO,
           lgpd_consentido_em: new Date().toISOString(),
-          marketing: $('checkMarketing').checked
+          marketing: $('checkMarketing').checked,
+          redes_versao: REDES_VERSAO,
+          redes_lista: REDES_LISTA,
+          redes_confirmado_em: new Date().toISOString()
         }).then(function (r) {
           ocupado(btn, false, 'Criar minha conta grátis');
           $('criarSenha').value = '';
@@ -419,6 +476,26 @@
         }).catch(function (e) {
           ocupado(btn, false, 'Criar minha conta grátis');
           aviso('criarAviso', mensagemErro(e, 'criar'), 'erro');
+        });
+      });
+
+      $('btnConfirmarRedes').addEventListener('click', function () {
+        if (!$('mcCheckRedes').checked) {
+          aviso('mcAviso', 'Siga a DPCorp no Instagram e no Facebook e marque a confirmação para liberar.', 'erro');
+          $('mcCheckRedes').focus(); return;
+        }
+        var btn = $('btnConfirmarRedes');
+        ocupado(btn, true, 'Confirmando…');
+        sb.confirmarRedes(REDES_VERSAO, REDES_LISTA).then(function () {
+          $('mcRedes').classList.add('hidden');
+          aviso('mcAviso', 'Pronto: redes confirmadas e conta liberada. Obrigado por seguir a DPCorp!', 'ok');
+        }).catch(function (e) {
+          ocupado(btn, false, 'Confirmar e liberar');
+          if (sb.rpcAusente && sb.rpcAusente(e)) {
+            aviso('mcAviso', 'Confirmação anotada aqui, mas o registro no servidor ainda está sendo ativado. Tente de novo em breve — sua conta segue funcionando.', 'atencao');
+          } else {
+            aviso('mcAviso', mensagemErro(e, 'entrar'), 'erro');
+          }
         });
       });
 

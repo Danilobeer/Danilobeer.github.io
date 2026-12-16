@@ -184,7 +184,7 @@
           <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
             <div>
               <h4 style="font-size:0.98rem;">👥 Cadastros (conta central)</h4>
-              <p class="mono" style="font-size:0.76rem;color:#8A99AD;margin-top:3px;">Quem criou conta no portal — plano, status e consentimento LGPD. Só o dono vê (RPC + RLS).</p>
+              <p class="mono" style="font-size:0.76rem;color:#8A99AD;margin-top:3px;">Quem criou conta no portal — plano, status, consentimento LGPD e confirmação de seguir as redes. Só o dono vê (RPC + RLS).</p>
             </div>
             <button id="btnCadastrosRecarregar" type="button" class="btn-outline">↻ Recarregar cadastros</button>
           </div>
@@ -486,8 +486,10 @@
           var status = String(cadCampo(c, ['status']) || 'ativo').toLowerCase();
           var consent = cadCampo(c, ['consentimento_lgpd', 'lgpd_consentimento', 'consentimento']);
           var marketing = cadCampo(c, ['marketing']);
-          var consentTxt = (consent === true || consent === 'true' || consent === 1 ? 'LGPD ✓' : 'LGPD —') +
-            (marketing === true || marketing === 'true' || marketing === 1 ? ' · novidades ✓' : '');
+          var redes = cadCampo(c, ['redes_confirmado_em']);
+          var consentTxt = (consent === true || consent === 'true' || consent === 1 || cadCampo(c, ['consentimento_lgpd_em']) ? 'LGPD ✓' : 'LGPD —') +
+            (marketing === true || marketing === 'true' || marketing === 1 || cadCampo(c, ['marketing_optin']) === true ? ' · novidades ✓' : '') +
+            (redes ? ' · redes ✓' : ' · redes pendente');
           var opcoes = ['gratis', 'pro', 'empresa'].map(function (p) {
             return '<option value="' + p + '"' + (p === plano ? ' selected' : '') + '>' + p + '</option>';
           }).join('');
