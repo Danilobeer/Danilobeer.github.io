@@ -1,11 +1,11 @@
 {
   "app": "Rede em Foco",
   "package": "br.com.dpcorp.netcontrol",
-  "version": "2.1.12",
-  "versionName": "2.1.12",
-  "versionCode": 33,
-  "date": "2026-12-13",
-  "apk": "DPNetControl-v2.1.12-SemAuth.apk",
-  "changelog": "Correção da versão exibida nas configurações: o aplicativo agora mostra a versão instalada correta e não indica atualização disponível sem necessidade. Mantém a segurança reforçada da versão anterior (atualização automática só de fontes autorizadas, com conferência de pacote e assinatura). Instala por cima da versão anterior, com dados e configurações preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1Ur3KNZokEFSbHrxEE_XLVFmwTUGy3jtj&export=download&confirm=t"
+  "version": "2.1.14",
+  "versionName": "2.1.14",
+  "versionCode": 35,
+  "date": "2026-12-16",
+  "apk": "DPNetControl-v2.1.14-SemAuth.apk",
+  "changelog": "Rodapé do grupo DPCorp em Configurações/Sobre: logo, portal e redes sociais lidos da fonte única do portal (data/grupo.json), com cache local e funcionamento offline. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1_Q7EHbkDHeoQ-tNKUZ3-IzL6J8CSgtsI&export=download&confirm=t"
 }
