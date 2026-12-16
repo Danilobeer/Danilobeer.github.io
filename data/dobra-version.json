@@ -1,11 +1,12 @@
 {
   "app": "Dobra!",
   "package": "br.com.dpcorp.dp2048",
-  "version": "1.0.8",
-  "versionName": "1.0.8",
-  "versionCode": 9,
-  "date": "2026-12-13",
-  "apk": "DP2048-v1.0.8-SemAuth.apk",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1_6PgynaIg_fO5f5lUF6yhoTnC0A95fqZ&export=download&confirm=t",
-  "changelog": "Correção: a versão exibida nas configurações agora acompanha a versão instalada, e o aviso de atualização só aparece quando há versão nova de verdade. Mantém a segurança reforçada — atualização automática só de fontes autorizadas, com conferência de pacote e assinatura antes de instalar. Dados e configurações preservados."
+  "version": "1.0.9",
+  "versionName": "1.0.9",
+  "versionCode": 10,
+  "date": "2026-12-16",
+  "apk": "DP2048-v1.0.9-SemAuth.apk",
+  "apkSize": 2486879,
+  "changelog": "Manual visual anotado com prints reais botão a botão (pt/en/es) dentro do app e no portal; galeria atualizada. Dados e configurações preservados — instala por cima da versão anterior.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1FPEP7iTfr5_UUAxR6gJ6zlaGygaztv9P&export=download&confirm=t"
 }

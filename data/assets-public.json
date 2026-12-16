@@ -130,9 +130,9 @@
       "visibility": "public"
     },
     {
-      "apk_file": "AuraCastTV-v1.4.5-SemAuth.apk",
-      "apk_size_mb": 2.4,
-      "apk_version": "v1.4.5",
+      "apk_file": "AuraCastTV-v1.4.7-SemAuth.apk",
+      "apk_size_mb": 2.78,
+      "apk_version": "v1.4.7",
       "brand": "DPCorp",
       "cat_key": "android",
       "category": "Streaming · Smart TV",
@@ -144,10 +144,10 @@
       "route": "/projetos/auracast-tv",
       "slug": "auracast-tv",
       "summary": "Cinema em casa (v1.4.5): biblioteca e fila local, explorador de arquivos do aparelho com permissão, player próprio e do aparelho, Modo TV, e aba Transmitir — receber com endereço + código e enviar para outro CineCasa na mesma rede de casa. Sem Chromecast/DLNA, sem conta. Pronto para Fire TV.",
-      "version": "v1.4.5",
+      "version": "v1.4.7",
       "visibility": "public",
       "fire_tv": true,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1b7D5GoOMutTvM1BMjSSMeyBZaUyzuhqL&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=11SEVgsKP19NsMOO6_g0kvMsB_phDsmBj&export=download&confirm=t"
     },
     {
       "apk_file": "TelaEmCena-v2.4.0-SemAuth.apk",
@@ -289,11 +289,11 @@
       "apk_download_url": "https://drive.usercontent.google.com/download?id=1WBM3TDfyr__sAimdB8eX_pV2FLd_Vy-K&export=download&confirm=t"
     },
     {
-      "apk_file": "RBCTC_Journal-v1.0.12-SemAuth.apk",
+      "apk_file": "RBCTC_Journal-v1.0.13-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.38,
+      "apk_size_mb": 2.52,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.12 / v1.1.3",
+      "apk_version": "v1.0.13 / v1.1.4",
       "brand": "RBCTC",
       "cat_key": "midia",
       "category": "Ciência · Diamond Open Access",
@@ -306,7 +306,8 @@
       "slug": "rbctc",
       "summary": "Revista Brasileira de Ciência e Tecnologia Cervejeira — Diamond Open Access em PT/EN/ES. Apps Journal v1.0.11 e Portal v1.1.2, com importação BibTeX, dados de brassagem anonimizados, 28 referências internacionais e 30 artigos republicados em acesso aberto (CC-BY 4.0).",
       "version": "Journal v1.0.12 · Portal v1.1.3",
-      "visibility": "public"
+      "visibility": "public",
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1ztgAa-JcDrSLG2gYZqHijYH3DLx35FAb&export=download&confirm=t"
     },
     {
       "apk_file": "DPVoIPCloudComm-v1.0.9-SemAuth.apk",
@@ -372,11 +373,11 @@
       "apk_download_url": "https://drive.usercontent.google.com/download?id=1E02KZxMMNq97N4oXaLNIQxZyPKCJLAD4&export=download&confirm=t"
     },
     {
-      "apk_file": "CoreStudioFlow-v1.0.13-SemAuth.apk",
+      "apk_file": "CoreStudioFlow-v1.0.14-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.37,
+      "apk_size_mb": 2.38,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.13",
+      "apk_version": "v1.0.14",
       "brand": "Core Studios",
       "cat_key": "midia",
       "category": "Mídia · Esteira FFmpeg & SHA-256",
@@ -388,9 +389,9 @@
       "route": "/projetos/decupagem",
       "slug": "decupagem",
       "summary": "Organize vídeos do roteiro à entrega (v1.0.11): começo guiado em linguagem simples, exemplo pronto de um toque, projetos com modelos, quadro de tarefas e fila de entrega (simulação local, sem render real) — offline, sem conta.",
-      "version": "v1.0.11",
+      "version": "v1.0.14",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1q7KEcqu4FRtm_4NTgrRIuOAbGnC7o8H-&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1mcR81mFRPytZhgf63G-COH2UaS83wNP3&export=download&confirm=t"
     },
     {
       "apk_file": "DPOmniDeskIA-v1.0.10-SemAuth.apk",
@@ -623,11 +624,11 @@
       "apk_download_url": "https://drive.usercontent.google.com/download?id=1emW6Cdj4EtQLyWktvRwurvjWpmv0DlYX&export=download&confirm=t"
     },
     {
-      "apk_file": "DPCurta-v1.0.8-SemAuth.apk",
+      "apk_file": "DPCurta-v1.0.10-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.27,
+      "apk_size_mb": 2.37,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.8",
+      "apk_version": "v1.0.10",
       "brand": "DPCorp",
       "cat_key": "android",
       "category": "Android · Edição de Vídeo",
@@ -639,9 +640,9 @@
       "route": "/projetos/corta-cena",
       "slug": "corta-cena",
       "summary": "Editor de vídeo offline que se explica sozinho (v1.0.8): começo guiado com exemplo pronto, corte por toque (dividir no ponto, aparar deslizando), volume/velocidade/fade por clipe, música de fundo, desfazer e exportação MP4/WebM com compartilhar — sem conta.",
-      "version": "v1.0.8",
+      "version": "v1.0.10",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1jDtqX3Bzls9sk-LHZKJuIbYcOLWVJxwF&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1vmjSZSIf_RGGxSy7CEyrVP0obZ26RC8g&export=download&confirm=t"
     },
     {
       "apk_file": "DPEditorFoto-v1.0.10-SemAuth.apk",
@@ -665,11 +666,11 @@
       "apk_download_url": "https://drive.usercontent.google.com/download?id=1avLFiBG5MUVNyGjFvA41xVxiqd4x78-i&export=download&confirm=t"
     },
     {
-      "apk_file": "DPCapas-v1.0.7-SemAuth.apk",
+      "apk_file": "DPCapas-v1.0.8-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.4,
+      "apk_size_mb": 2.41,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.7",
+      "apk_version": "v1.0.8",
       "brand": "DPCorp",
       "cat_key": "android",
       "category": "Android · Design & Capas",
@@ -681,9 +682,9 @@
       "route": "/projetos/capa-pronta",
       "slug": "capa-pronta",
       "summary": "Criador de capas e thumbnails offline com identidade “Estúdio de Capas” (v1.0.7): 12 estilos prontos, molduras de dispositivo, formatos por destino e exportação em lote.",
-      "version": "v1.0.7",
+      "version": "v1.0.8",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1vbatub98Vp2N4nXTvAYxg0FzfeIbns7-&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1ka3EVGWGaZ8MiWzkg_CmiNddhmy66oRQ&export=download&confirm=t"
     },
     {
       "apk_file": "DPJogos-v1.0.7-SemAuth.apk",
@@ -792,11 +793,11 @@
       "apk_download_url": "https://drive.usercontent.google.com/download?id=1P-y8Ci2SP8rtM_LT-4JTMGzeTuk0WpgR&export=download&confirm=t"
     },
     {
-      "apk_file": "DPBlocos-v1.0.6-SemAuth.apk",
+      "apk_file": "DPBlocos-v1.0.7-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.24,
+      "apk_size_mb": 2.38,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.6",
+      "apk_version": "v1.0.7",
       "brand": "DPCorp",
       "cat_key": "jogos",
       "category": "Android · Jogos Arcade",
@@ -810,14 +811,14 @@
       "summary": "Peças que caem com personalidade neon e controle por toque na tela: arrastar move, tocar gira, deslizar cai/guarda. Fantasma, próximas 5, 4 velocidades, sem conta e sem nuvem obrigatória.",
       "version": "v1.0.6",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1PFitz9R9lBMyvIe_ScUGmTRBiKGzA5Fo&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=12KZJ73G89HeQ4wlSOTlKSm0iEmRN2yUT&export=download&confirm=t"
     },
     {
-      "apk_file": "DP2048-v1.0.8-SemAuth.apk",
+      "apk_file": "DP2048-v1.0.9-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.27,
+      "apk_size_mb": 2.37,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.8",
+      "apk_version": "v1.0.9",
       "brand": "DPCorp",
       "cat_key": "jogos",
       "category": "Android · Jogos & Lógica",
@@ -831,7 +832,7 @@
       "summary": "Clássico 2048 offline com identidade “Forno de Peças” (v1.0.4): some as peças no tabuleiro 4×4, chegue ao 2048 e continue além — desfazer, recorde salvo, manual com mapa anotado e rodapé do grupo DPCorp, sem conta e sem nuvem obrigatória.",
       "version": "v1.0.8",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1_6PgynaIg_fO5f5lUF6yhoTnC0A95fqZ&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1FPEP7iTfr5_UUAxR6gJ6zlaGygaztv9P&export=download&confirm=t"
     },
     {
       "apk_file": "DPSudoku-v1.0.10-SemAuth.apk",
@@ -918,11 +919,11 @@
       "apk_download_url": "https://drive.usercontent.google.com/download?id=1XFf8X5MmHw353CSRAmuGDIw56NGEJTza&export=download&confirm=t"
     },
     {
-      "apk_file": "DPComercio-v1.0.6-SemAuth.apk",
+      "apk_file": "DPComercio-v1.0.7-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.48,
+      "apk_size_mb": 2.49,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.6",
+      "apk_version": "v1.0.7",
       "brand": "DPCorp",
       "cat_key": "operacoes",
       "category": "Comercial · Gestão & PDV",
@@ -934,9 +935,9 @@
       "route": "/projetos/caixa-pronta",
       "slug": "caixa-pronta",
       "summary": "PDV e gestão comercial offline com identidade “Balcão Vivo” (v1.0.6): vender no balcão, estoque, fiado, orçamentos, contas e relatórios em reais — sem conta e sem nuvem obrigatória.",
-      "version": "v1.0.6",
+      "version": "v1.0.7",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1ORbRAfMX907-S-rYKemerG7OiNb_ASVE&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1f8DxZcd16-LmlHnE9NbB7Mo3b_YnI_ga&export=download&confirm=t"
     },
     {
       "apk_file": "DPPontoDePartida-v1.0.6-SemAuth.apk",
@@ -1087,12 +1088,12 @@
       "route": "/projetos/campo-limpo",
       "slug": "campo-limpo",
       "summary": "Campo Limpo: jogo novo do lote 1, identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.0",
+      "version": "v1.0.1",
       "visibility": "public",
-      "apk_file": "CampoLimpo-v1.0.0-SemAuth.apk",
-      "apk_version": "v1.0.0",
-      "apk_size_mb": 2.38,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1BwDhmIoDU6F4oIOv4ikPjOVYPUr9-3M5&export=download&confirm=t"
+      "apk_file": "CampoLimpo-v1.0.1-SemAuth.apk",
+      "apk_version": "v1.0.1",
+      "apk_size_mb": 2.45,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1Uohy0BnQ101jCX83j3pEwHXqPjYfBQRz&export=download&confirm=t"
     },
     {
       "brand": "DPCorp",
@@ -1201,12 +1202,12 @@
       "route": "/projetos/damas-da-feira",
       "slug": "damas-da-feira",
       "summary": "Damas da Feira: Damas brasileiras contra a IA: captura obrigatória, lei da maioria e dama voadora. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.0",
+      "version": "v1.0.1",
       "visibility": "public",
-      "apk_file": "DamasDaFeira-v1.0.0-SemAuth.apk",
-      "apk_version": "v1.0.0",
-      "apk_size_mb": 2.37,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1y90id6WFOzASzUEivKL-gUw8HnoT9Fl7&export=download&confirm=t"
+      "apk_file": "DamasDaFeira-v1.0.1-SemAuth.apk",
+      "apk_version": "v1.0.1",
+      "apk_size_mb": 2.43,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1PhZ2FLiqv2QDFoXTZq3TZcGWD1GHJMJR&export=download&confirm=t"
     },
     {
       "brand": "DPCorp",
@@ -1315,12 +1316,12 @@
       "route": "/projetos/bolhas-do-ceu",
       "slug": "bolhas-do-ceu",
       "summary": "Bolhas do Céu: Atire bolhas coloridas, junte 3 ou mais e derrube as que ficarem soltas. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.0",
+      "version": "v1.0.1",
       "visibility": "public",
-      "apk_file": "BolhasDoCeu-v1.0.0-SemAuth.apk",
-      "apk_version": "v1.0.0",
-      "apk_size_mb": 2.35,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1hCbO3KIvfmYCqarZA31Ps1nK4K4IpDCa&export=download&confirm=t"
+      "apk_file": "BolhasDoCeu-v1.0.1-SemAuth.apk",
+      "apk_version": "v1.0.1",
+      "apk_size_mb": 2.41,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1I-WZ6hsilim7eki3KyjtJpzSrn2uBQB4&export=download&confirm=t"
     },
     {
       "brand": "DPCorp",
@@ -1353,12 +1354,12 @@
       "route": "/projetos/caminho-curto",
       "slug": "caminho-curto",
       "summary": "Caminho Curto: Ligue desenhos iguais com caminho de até 2 curvas, inclusive contornando a borda. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.0",
+      "version": "v1.0.1",
       "visibility": "public",
-      "apk_file": "CaminhoCurto-v1.0.0-SemAuth.apk",
-      "apk_version": "v1.0.0",
-      "apk_size_mb": 2.43,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=19PW369IsQNGVnPp1ppLYTxzwFLYwrWN-&export=download&confirm=t"
+      "apk_file": "CaminhoCurto-v1.0.1-SemAuth.apk",
+      "apk_version": "v1.0.1",
+      "apk_size_mb": 2.49,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1i0k2XwmC6sJVXDS7VCT7bnchz6Q0sdNH&export=download&confirm=t"
     },
     {
       "brand": "DPCorp",
@@ -1372,12 +1373,12 @@
       "route": "/projetos/corre-dino",
       "slug": "corre-dino",
       "summary": "Corre, Dino!: Runner no deserto: pule cactos e pedras, abaixe para o pterodátilo e corra cada vez mais rápido. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.0",
+      "version": "v1.0.1",
       "visibility": "public",
-      "apk_file": "CorreDino-v1.0.0-SemAuth.apk",
-      "apk_version": "v1.0.0",
-      "apk_size_mb": 2.32,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1PxPpE_cW1QNfeK-pgojXPIHuFXI7Iok5&export=download&confirm=t"
+      "apk_file": "CorreDino-v1.0.1-SemAuth.apk",
+      "apk_version": "v1.0.1",
+      "apk_size_mb": 2.39,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1edbq30FbJsELDWlXM1wxMLFxalU2KdFz&export=download&confirm=t"
     },
     {
       "brand": "DPCorp",
@@ -1410,12 +1411,12 @@
       "route": "/projetos/cinco-em-linha",
       "slug": "cinco-em-linha",
       "summary": "Cinco em Linha: Cinco pedras em linha contra a IA em 3 níveis ou em 2 jogadores no mesmo aparelho. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.0",
+      "version": "v1.0.1",
       "visibility": "public",
-      "apk_file": "CincoEmLinha-v1.0.0-SemAuth.apk",
-      "apk_version": "v1.0.0",
-      "apk_size_mb": 2.44,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1fZr-VjDssX2vmZ5eVJyAdKc2XZ4R6xOU&export=download&confirm=t"
+      "apk_file": "CincoEmLinha-v1.0.1-SemAuth.apk",
+      "apk_version": "v1.0.1",
+      "apk_size_mb": 2.5,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1U9qBvle0uycukDv4aEGTS1ISaOsra0Du&export=download&confirm=t"
     },
     {
       "brand": "DPCorp",
@@ -1429,12 +1430,12 @@
       "route": "/projetos/bate-toupeira",
       "slug": "bate-toupeira",
       "summary": "Bate Toupeira: Reflexo puro: acerte as toupeiras em 60 segundos, fuja da abelha e pegue a dourada. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.0",
+      "version": "v1.0.1",
       "visibility": "public",
-      "apk_file": "BateToupeira-v1.0.0-SemAuth.apk",
-      "apk_version": "v1.0.0",
-      "apk_size_mb": 2.4,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1ZxHXxRtF2ljh1VQc3-PnrFYSlVHxCWY0&export=download&confirm=t"
+      "apk_file": "BateToupeira-v1.0.1-SemAuth.apk",
+      "apk_version": "v1.0.1",
+      "apk_size_mb": 2.46,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1WFt5xJhpNUyyMJ-7Zh3mMoqz_gD6Ch5h&export=download&confirm=t"
     },
     {
       "brand": "DPCorp",
@@ -1486,12 +1487,12 @@
       "route": "/projetos/cesta-certa",
       "slug": "cesta-certa",
       "summary": "Cesta Certa: Arremesse com o dedo, emende sequências e encare a cesta que se move. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.0",
+      "version": "v1.0.1",
       "visibility": "public",
-      "apk_file": "CestaCerta-v1.0.0-SemAuth.apk",
-      "apk_version": "v1.0.0",
-      "apk_size_mb": 2.34,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1AP7PoWAg_Fqz3Gk16ZsB1NrkFzdwrK6L&export=download&confirm=t"
+      "apk_file": "CestaCerta-v1.0.1-SemAuth.apk",
+      "apk_version": "v1.0.1",
+      "apk_size_mb": 2.4,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1d_tNq0XBZSv-vHgx23gq7HKqcdAllU1Y&export=download&confirm=t"
     },
     {
       "brand": "DPCorp",
@@ -1505,12 +1506,12 @@
       "route": "/projetos/banana-voadora",
       "slug": "banana-voadora",
       "summary": "Banana Voadora: Segure para subir, solte para descer: colete estrelas e desvie das nuvens de tempestade. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.0",
+      "version": "v1.0.1",
       "visibility": "public",
-      "apk_file": "BananaVoadora-v1.0.0-SemAuth.apk",
-      "apk_version": "v1.0.0",
-      "apk_size_mb": 2.36,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1lDuzelwVDRUtqGpbOpxFPc42LIswtC8K&export=download&confirm=t"
+      "apk_file": "BananaVoadora-v1.0.1-SemAuth.apk",
+      "apk_version": "v1.0.1",
+      "apk_size_mb": 2.42,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1gGzuohNLdogUFhr2F5caKJ8l_4vppIIp&export=download&confirm=t"
     },
     {
       "brand": "DPCorp",
@@ -1543,12 +1544,12 @@
       "route": "/projetos/defende-a-horta",
       "slug": "defende-a-horta",
       "summary": "Defende a Horta: Tower defense na horta: espantalho, regador e joaninha contra 12 ondas de pragas. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.0",
+      "version": "v1.0.1",
       "visibility": "public",
-      "apk_file": "DefendeAHorta-v1.0.0-SemAuth.apk",
-      "apk_version": "v1.0.0",
-      "apk_size_mb": 2.31,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1MVXvVgMJuR0S7j9wvg7zX4Mk3GRttNft&export=download&confirm=t"
+      "apk_file": "DefendeAHorta-v1.0.1-SemAuth.apk",
+      "apk_version": "v1.0.1",
+      "apk_size_mb": 2.37,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1ud2lXZc5OpV3I_kv4YlHNa76SVlaLS19&export=download&confirm=t"
     },
     {
       "brand": "DPCorp",
@@ -1562,12 +1563,12 @@
       "route": "/projetos/comeca-certo",
       "slug": "comeca-certo",
       "summary": "Agendamento e gestão para pequenos comerciantes iniciantes, com a marca de cada negócio e sem comissão: página pública, agenda, caixa, comissões e planos a partir de R$ 29,90 (demonstração/piloto offline, sem conta obrigatória).",
-      "version": "v1.1.0",
+      "version": "v1.1.1",
       "visibility": "public",
-      "apk_file": "ComecaCerto-v1.1.0-SemAuth.apk",
-      "apk_version": "v1.1.0",
-      "apk_size_mb": 2.31,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1l0wpyDoR3snmj6ryLNnZ-NZZfmwnb8wU&export=download&confirm=t"
+      "apk_file": "ComecaCerto-v1.1.1-SemAuth.apk",
+      "apk_version": "v1.1.1",
+      "apk_size_mb": 2.37,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1drmZaXRpwTEGrq_kn-mJ-bCU_Jp-CHR2&export=download&confirm=t"
     },
     {
       "brand": "DPCorp",
@@ -1621,14 +1622,14 @@
       "route": "/projetos/aegis-lab-rede",
       "slug": "aegis-lab-rede",
       "summary": "Laboratório de auditoria defensiva da sua rede Wi-Fi (v1.0.1): varredura real, você indica a sua rede e confirma autorização, e o app avalia criptografia, WPS, canal, sinal, clones Evil Twin e força da senha — nota e correções passo a passo, offline, sem login.",
-      "version": "v1.0.1",
+      "version": "v1.0.2",
       "visibility": "public",
-      "apk_file": "AegisLabRede-v1.0.1-SemAuth.apk",
-      "apk_version": "v1.0.1",
-      "apk_size_mb": 2.24,
+      "apk_file": "AegisLabRede-v1.0.2-SemAuth.apk",
+      "apk_version": "v1.0.2",
+      "apk_size_mb": 2.3,
       "apk_min_sdk": 24,
       "apk_target_sdk": 34,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1dgJw7QJJdvC12uOtZVB5hwCPMBq6W9uQ&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=11hIvax9liKKdXXYe5MB4Z-HGf1NMvllI&export=download&confirm=t"
     }
   ]
 }

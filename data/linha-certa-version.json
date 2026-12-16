@@ -1,11 +1,12 @@
 {
   "app": "Linha Certa",
   "package": "br.com.dpcorp.dpblocos",
-  "version": "1.0.6",
-  "versionName": "1.0.6",
-  "versionCode": 7,
-  "date": "2026-12-13",
-  "apk": "DPBlocos-v1.0.6-SemAuth.apk",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1PFitz9R9lBMyvIe_ScUGmTRBiKGzA5Fo&export=download&confirm=t",
-  "changelog": "Atualização automática: ao abrir, o app verifica se há versão nova, avisa com as novidades e baixa a atualização; você só confirma a instalação no Android. Dados e configurações preservados."
+  "version": "1.0.7",
+  "versionName": "1.0.7",
+  "versionCode": 8,
+  "date": "2026-12-16",
+  "apk": "DPBlocos-v1.0.7-SemAuth.apk",
+  "apkSize": 2495071,
+  "changelog": "Manual visual anotado com prints reais botão a botão (pt/en/es) dentro do app e no portal; galeria atualizada. Dados e configurações preservados — instala por cima da versão anterior.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=12KZJ73G89HeQ4wlSOTlKSm0iEmRN2yUT&export=download&confirm=t"
 }

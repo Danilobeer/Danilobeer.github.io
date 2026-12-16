@@ -1,11 +1,11 @@
 {
   "app": "RBCTC Journal",
   "package": "org.rbctc.journal",
-  "version": "1.0.12",
-  "apk": "RBCTC_Journal-v1.0.12-SemAuth.apk",
-  "versionName": "1.0.12",
-  "versionCode": 13,
-  "date": "2026-12-13",
-  "changelog": "Identidade visual da revista restaurada e elevada: Azul Petróleo Institucional #004B87, Âmbar Cervejeiro #B86B1B e Verde Biotecnologia #2D7A4C com gradientes azul→verde, marca hexagonal (balão, cevada e lúpulo), faixa tricolor, manual visual anotado botão a botão em pt/en/es, rodapé do grupo nas Configurações lendo a fonte única e aviso de atualização ao abrir. Separação editorial da Look Beer mantida. Instala por cima da versão anterior, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1Kc3SWwlkhHgq9WuU6K821KRk1lxxWx8S&export=download&confirm=t"
+  "version": "1.0.13",
+  "apk": "RBCTC_Journal-v1.0.13-SemAuth.apk",
+  "versionName": "1.0.13",
+  "versionCode": 14,
+  "date": "2026-12-16",
+  "changelog": "Manual visual anotado botão a botão (prints reais com pinos numerados e legenda em português, inglês e espanhol), disponível no app mesmo sem internet e na página do portal. Versão exibida alinhada à versão instalada. Instala por cima da versão anterior, com dados e configurações preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1ztgAa-JcDrSLG2gYZqHijYH3DLx35FAb&export=download&confirm=t"
 }
