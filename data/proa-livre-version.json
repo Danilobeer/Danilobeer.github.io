@@ -6,5 +6,7 @@
   "versionCode": 10,
   "date": "2026-12-15",
   "apk": "ProaLivre-v1.2.7-SemAuth.apk",
-  "changelog": "Proa Livre v1.2.7: verificar atualizacao agora sempre responde — ao tocar, mostra Verificando atualizacao na hora e deixa o resultado fixo na tela: ja esta na versao mais recente, nova versao com o caminho da pasta 00 do Drive para instalar por cima, ou erro com o motivo (sem conexao/portal nao respondeu em 10 segundos). Sem botao morto. O modulo de atualizacao da casa tambem mostra Verificando no clique. Mantem tamanho da letra/zoom, espelhamento ao vivo, bloqueio de anuncios, controle direto apos parear, QR/imagem locais, pt/en/es, tema e selo Pronto para Fire TV."
+  "changelog": "Proa Livre v1.2.7: verificar atualizacao agora baixa a nova versao sozinho e abre o instalador do Android (confirmacao final e do Android). Download liberado por decisao do Danilo em 15/12/2026, hospedado na pasta publica isolada DPCorp_Downloads_Publicos. Mantem tamanho da letra/zoom, espelhamento ao vivo, bloqueio de anuncios, controle direto apos parear, QR/imagem locais, pt/en/es, tema e selo Pronto para Fire TV.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1c6Tg-EynzeelswZhOAOGxWBSMwQlm0pn&export=download&confirm=t",
+  "apkSize": 2982495
 }
