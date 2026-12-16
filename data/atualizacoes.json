@@ -1596,6 +1596,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas da região sincronizada em 16/12/2026: morte de jovem de 16 anos após esfaqueamento por adolescente em Rio Claro (notícia de 16/12/2026), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — Agenda cultural de Limeira até 23 de dezembro, em 16/12/2026",
+      "version": "portal",
+      "date": "2026-12-16",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 16/12/2026: agenda cultural de Limeira com música, teatro e dança até 23 de dezembro (notícia de 16/12/2026), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }
