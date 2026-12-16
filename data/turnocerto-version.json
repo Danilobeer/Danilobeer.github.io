@@ -6,5 +6,6 @@
   "versionCode": 19,
   "date": "2026-12-13",
   "apk": "DPShiftOps-v1.0.9-SemAuth.apk",
-  "changelog": "Segurança reforçada: a atualização automática agora só baixa de fontes autorizadas e confere pacote e assinatura antes de instalar; backup automático e tráfego sem criptografia desligados. Instala por cima da versão anterior, com dados e configurações preservados."
+  "changelog": "Segurança reforçada: a atualização automática agora só baixa de fontes autorizadas e confere pacote e assinatura antes de instalar; backup automático e tráfego sem criptografia desligados. Instala por cima da versão anterior, com dados e configurações preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=12eXeBV_jclw6VT1VfV1TW13p2MNunuo3&export=download&confirm=t"
 }

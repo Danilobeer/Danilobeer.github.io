@@ -7,5 +7,6 @@
   "date": "2026-12-15",
   "apk": "AuraCastTV-v1.4.4-SemAuth.apk",
   "changelog": "Pronto para Fire TV: navegação completa pelo controle remoto, foco visível grande, layout de TV, selo Fire TV e novo botão Explorar arquivos do aparelho — escolha o vídeo/áudio com as setas e OK para abrir no player da TV. Sem download público: instale o APK da pasta 00 do Drive por cima desta versão.",
-  "fire_tv": true
+  "fire_tv": true,
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1b7D5GoOMutTvM1BMjSSMeyBZaUyzuhqL&export=download&confirm=t"
 }

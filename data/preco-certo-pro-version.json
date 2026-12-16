@@ -6,5 +6,6 @@
   "versionCode": 17,
   "date": "2026-12-13",
   "apk": "PrecoCertoPro-v1.4.3-release.apk",
-  "changelog": "Segurança: atualização só de fonte autorizada, com conferência de pacote e assinatura antes de instalar. Dados e configurações preservados."
+  "changelog": "Segurança: atualização só de fonte autorizada, com conferência de pacote e assinatura antes de instalar. Dados e configurações preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1mxYyT0HgukhSQkoNKJsrEj9Mfe2EybF0&export=download&confirm=t"
 }

@@ -6,5 +6,6 @@
   "versionCode": 4,
   "date": "2026-12-15",
   "apk": "DPCorpSuperApp-v2.0.3-SemAuth.apk",
-  "changelog": "Correção de carregamento: a Central agora carrega catálogo (82 ativos), gráfico, Pendências & Ações e aba Fire TV dentro do aplicativo, com dados embutidos e atualização pela fonte do portal. Dados preservados."
+  "changelog": "Correção de carregamento: a Central agora carrega catálogo (82 ativos), gráfico, Pendências & Ações e aba Fire TV dentro do aplicativo, com dados embutidos e atualização pela fonte do portal. Dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=16BIwmRtrPF4u8opCttxgnk_7iSlNF3Uv&export=download&confirm=t"
 }

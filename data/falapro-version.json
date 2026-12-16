@@ -6,5 +6,6 @@
   "versionCode": 17,
   "date": "2026-12-13",
   "apk": "DPVoIPCloudComm-v1.0.7-SemAuth.apk",
-  "changelog": "Segurança reforçada: a atualização automática agora só baixa de fontes autorizadas e confere pacote e assinatura antes de instalar; backup automático e tráfego sem criptografia desligados. Instala por cima da versão anterior, com dados e configurações preservados."
+  "changelog": "Segurança reforçada: a atualização automática agora só baixa de fontes autorizadas e confere pacote e assinatura antes de instalar; backup automático e tráfego sem criptografia desligados. Instala por cima da versão anterior, com dados e configurações preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1sZccAqzZJaMHif5qvUpSKokXrZzROnq5&export=download&confirm=t"
 }

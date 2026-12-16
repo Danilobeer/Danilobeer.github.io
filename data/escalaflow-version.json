@@ -6,5 +6,6 @@
   "versionCode": 20,
   "date": "2026-12-13",
   "apk": "EscalaFlow5x2-v1.3.7-SemAuth.apk",
-  "changelog": "Segurança reforçada: a atualização automática agora só baixa de fontes autorizadas e confere pacote e assinatura antes de instalar; backup automático e tráfego sem criptografia desligados. Instala por cima da versão anterior, com dados e configurações preservados."
+  "changelog": "Segurança reforçada: a atualização automática agora só baixa de fontes autorizadas e confere pacote e assinatura antes de instalar; backup automático e tráfego sem criptografia desligados. Instala por cima da versão anterior, com dados e configurações preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1_R0A8xQiQpRYJxBnDvZPBVrb2HBBJ85b&export=download&confirm=t"
 }

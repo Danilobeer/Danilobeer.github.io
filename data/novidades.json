@@ -1,1022 +1,1032 @@
 {
- "_comment": "Fonte de dados da aba Novidades (/novidades). Ordem: do lançamento MAIS RECENTE para o mais antigo. Para anunciar um lançamento novo, adicione um objeto no TOPO desta lista (e, se quiser, um <item> no feed.xml). Campos: title, type (app|jogo|projeto|portal), version, date (AAAA-MM-DD), cover (capa em /assets — exibida quando o arquivo já estiver no GitHub; sem o arquivo, o cartão mostra o monograma), route, summary, badge.",
- "items": [
-  {
-   "data": "2026-12-15",
-   "titulo": "⛵ Proa Livre v1.2.7: verificar atualização sempre responde",
-   "texto": "Ao tocar em Verificar agora, o Proa mostra na hora que está verificando e deixa o resultado na tela: já atualizado, nova versão com o caminho para instalar, ou o erro com o motivo. Nada de clique sem resposta."
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "PiraCidade — instrutor de rope jump em Limeira em 15/12/2026",
-   "texto": "Nova notícia no PiraCidade: instrutor acusado em salto de rope jump sem cordas, em caso relacionado a Limeira, será solto por ordem judicial, com crédito e link para a fonte original.",
-   "link": "/piracidade",
-   "categoria": "Portal"
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "⛵ Proa Livre v1.2.6: tamanho da letra e zoom",
-   "texto": "Em Configurações, A− e A+ ajustam a letra de 70% a 200% com percentual e prévia na tela. Vale para a página aberta e para os menus, fica salvo no aparelho e funciona com o controle da Fire TV."
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "⛵ Proa Livre v1.2.5: espelhar a tela ao vivo na TV",
-   "texto": "Pareie com o Proa Livre da TV e toque em Espelhar minha tela lá: sua navegação aparece ao vivo na TV, acompanhando o que você faz no celular. DLNA segue só para vídeo — ele não espelha tela."
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "⛵ Proa Livre v1.2.4 — pareou, controlou",
-   "type": "app",
-   "version": "v1.2.4",
-   "cover": "/assets/proa-livre.webp",
-   "route": "/projetos/proa-livre",
-   "summary": "Selecione o aparelho, digite só o código e toque em Parear e controlar: o controle grande abre direto, sem pedir endereço de novo, e o aparelho conhecido reconecta sozinho.",
-   "badge": "Atualização"
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "⛵ Proa Livre v1.2.3: controle entre aparelhos endurecido",
-   "texto": "O código de pareamento agora vale 5 minutos, é de uso único, 5 erros bloqueiam por 5 minutos e a TV pede confirmação Permitir antes de liberar o controle por 2 horas. Selecionar o aparelho continua preenchendo o endereço: você digita só o código, ou usa o QR."
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "⛵ Proa Livre v1.2.2: Transmitir com resposta",
-   "texto": "O botão Transmitir (DLNA) não fica mais sem ação: a busca de TVs tem prazo, mostra procurando/nenhuma TV com instrução/enviando/transmitindo e erro com motivo. Página comum não é enviada como vídeo — para abrir página na TV, envie o link pelo Controle entre aparelhos."
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "⛵ Proa Livre v1.2.1: selecionar aparelho preenche sozinho",
-   "texto": "No controle entre aparelhos, tocar num aparelho descoberto preenche endereço e porta automaticamente: você digita só o código mostrado nele. A atualização também passou a explicar o caminho de instalação em vez de não ter ação."
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "⛵ Proa Livre v1.2.0: acha os aparelhos da rede",
-   "texto": "Procurar aparelhos encontra outro Proa Livre sozinho na mesma rede, pareamento por QR code e endereço+código de reserva. DLNA com busca mais forte e aviso claro quando o roteador isola os aparelhos."
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "⛵ Proa Livre v1.1.0: QR code e imagem",
-   "texto": "Agora o navegador lê QR code e código de barras pela câmera (permissão só ao usar, leitura local, link só abre com confirmação) e reconhece imagem no aparelho: código da imagem, tamanho e cores. Sem enviar imagem para servidor nosso. Na Fire TV, escaneie pelo celular."
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "PiraCidade — merenda escolar de Araras em 15/12/2026",
-   "texto": "Nova notícia no PiraCidade: merenda escolar de Araras tem 53,73% das compras vindas da agricultura familiar, com crédito e link para a fonte original.",
-   "link": "/piracidade",
-   "categoria": "Portal"
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "Central DPCorp v2.0.3 — informações carregando por completo",
-   "texto": "Correção na Central DPCorp: catálogo de 82 ativos, gráfico por categoria, Pendências & Ações e aba Funciona na Fire TV agora carregam dentro do aplicativo, mesmo sem conexão, e atualizam pela fonte do portal quando há rede.",
-   "link": "/app/",
-   "categoria": "Aplicativos"
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "⛵ Proa Livre: nosso navegador para celular, computador e Fire TV",
-   "texto": "Navegador leve e rápido, feito para a Fire TV não travar: bloqueio de anúncios, abas, favoritos, downloads com instalar APK, modo desktop/celular, vídeo em miniatura, controle do celular para a TV na mesma rede, transmissão DLNA e senha opcional local. Sem conta, sem rastreador nosso. Selo Pronto para Fire TV."
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "PiraCidade — três notícias de Araras em 15/12/2026",
-   "texto": "Novas notícias no PiraCidade: em Araras, patrulhamento tático localiza homem procurado pela Justiça, moradores registram descarte irregular de lixo na Avenida Francisco Borges e denúncia leva à localização de criança de 2 anos com hematomas, com crédito e link para a fonte original.",
-   "link": "/piracidade",
-   "categoria": "Portal"
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "📺 Funciona na Fire TV: Arquivo Fácil e CineCasa prontos para o controle remoto",
-   "texto": "Nova aba Funciona na Fire TV no portal e na Central, com o selo Pronto para Fire TV. Arquivo Fácil v2.4.11 e CineCasa v1.4.4 ganharam navegação completa pelas setas, OK e Voltar, foco visível grande e layout de TV leve e rápido. Os demais aplicativos entram em lotes, só com o selo depois de validados no controle.",
-   "link": "/fire-tv",
-   "categoria": "Fire TV"
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "PiraCidade — atendimento odontológico para autistas em Leme em 15/12/2026",
-   "texto": "Nova notícia no PiraCidade: Leme amplia o atendimento odontológico voltado a pessoas autistas, com crédito e link para a fonte original.",
-   "link": "/piracidade",
-   "categoria": "Portal"
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "PiraCidade — Waze for Cities em Limeira e Rua do Porto em 15/12/2026",
-   "texto": "Novas notícias no PiraCidade: reforço do Waze for Cities para motoristas de Limeira em períodos de chuva e comerciantes cobrando planejamento após alagamento na Rua do Porto, em Piracicaba, com crédito e link para as fontes originais.",
-   "link": "/piracidade",
-   "categoria": "Portal"
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "PiraCidade — Primeira unidade do Oba Hortifruti em Rio Claro em 15/12/2026",
-   "texto": "Nova notícia no PiraCidade: Rio Claro recebe a primeira unidade do Oba Hortifruti, com proposta Farm, com crédito e link para a fonte original.",
-   "link": "/piracidade",
-   "categoria": "Portal"
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "PiraCidade — Brinquedos para 36 mil alunos, Poupatempo Móvel e auxílio emergencial ampliado em Piracicaba em 15/12/2026",
-   "texto": "Novas notícias no PiraCidade: brinquedos chegam a 36 mil estudantes da rede municipal de Piracicaba, o Poupatempo Móvel atende a partir de 16/12 moradores atingidos pelas cheias e a Prefeitura propõe estender o auxílio emergencial de até R$ 3 mil à Rua do Porto e à Zona Rural, com crédito e link para as fontes originais.",
-   "link": "/piracidade",
-   "categoria": "Portal"
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "PiraCidade — Varejão da Paulista ganhará praça de alimentação e Limeira prepara Defesa Civil para o El Niño em 15/12/2026",
-   "texto": "Novas notícias no PiraCidade: o Varejão Municipal da Paulista ganhará uma praça de alimentação coberta em Piracicaba, e Limeira mobilizou a Defesa Civil municipal para preparar a resposta ao El Niño, com crédito e link para as fontes originais.",
-   "link": "/piracidade",
-   "categoria": "Portal"
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "PiraCidade — Piracicaba fecha três avenidas após chuvas e OSP encerra temporada com O Quebra-Nozes em 15/12/2026",
-   "texto": "Novas notícias no PiraCidade: Piracicaba fecha três avenidas após 65,8 mm de chuva e mantém limpeza nos bairros, e a OSP encerra a Temporada 2026 com O Quebra-Nozes ao lado da Cedan, com crédito e link para as fontes originais.",
-   "link": "/piracidade",
-   "categoria": "Portal"
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "PiraCidade — Piracicaba campeã no triatlo e no Interpraias e ponte interditada em Limeira em 15/12/2026",
-   "texto": "Novas notícias no PiraCidade: Piracicaba campeã da Copa Interior de Triatlon e de duas categorias do Interpraias, e ponte destruída pela chuva com interdição na LIM-462, em Limeira, com crédito e link para as fontes originais.",
-   "link": "/piracidade",
-   "categoria": "Portal"
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "PiraCidade — temporal em Limeira é atribuído a microexplosão atmosférica em 15/12/2026",
-   "texto": "Nova notícia no PiraCidade: o temporal com alagamentos em Limeira é atribuído a uma microexplosão atmosférica, com crédito e link para a fonte original.",
-   "link": "/piracidade",
-   "categoria": "Portal"
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "PiraCidade — chuvas afetam unidades de saúde de Limeira e alerta amarelo em Piracicaba em 15/12/2026",
-   "texto": "Novas notícias no PiraCidade: chuvas afetam aparelhos e abastecimento de água em unidades de saúde de Limeira, Piracicaba entra em alerta amarelo de tempestade e a agenda de Natal terá 13 atividades gratuitas, com crédito e link para as fontes originais.",
-   "link": "/piracidade",
-   "categoria": "Portal"
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "PiraCidade — mutirão de saúde em Piracicaba passa de 3,7 mil procedimentos em 15/12/2026",
-   "texto": "Nova notícia no PiraCidade: mutirão de saúde em bairros de Piracicaba afetados por alagamentos passou de 3,7 mil procedimentos, com crédito e link para a fonte original.",
-   "link": "/piracidade",
-   "categoria": "Portal"
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "PiraCidade — alagamentos no Morumbi em Piracicaba e rio transbordando em Capivari em 15/12/2026",
-   "texto": "Novas notícias no PiraCidade: alagamentos no Morumbi em Piracicaba e rio transbordando em Capivari após as chuvas, além de Limeira, Águas de São Pedro e Paixão de Cristo 2027, com crédito e link para a fonte original de cada notícia.",
-   "link": "/piracidade",
-   "categoria": "Portal"
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "PiraCidade — procurado detido em Pirassununga, armas apreendidas em Rio Claro e mulher morta após agressão em Piracicaba em 15/12/2026",
-   "texto": "Novas notícias no PiraCidade: procurado detido pela PM em Pirassununga durante a Operação Impacto; armas e munições apreendidas em Rio Claro em operação do 10º BAEP com o GAECO; e mulher morta após agressão em motel de Piracicaba, com crédito e link para a fonte original de cada notícia.",
-   "link": "/piracidade",
-   "categoria": "Portal"
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "PiraCidade — serviços do Semae em Piracicaba e adolescente apreendido em Araras em 15/12/2026",
-   "texto": "Novas notícias no PiraCidade: o Semae divulgou onde fará manutenções e reparos nesta terça-feira (15) em Piracicaba; em Araras, um adolescente de 17 anos foi apreendido sob suspeita de matar um jovem com um golpe de faca, com crédito e link para a fonte original de cada notícia.",
-   "link": "/piracidade",
-   "categoria": "Portal"
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "PiraCidade — Rio Piracicaba acima de 5 metros e rodovia liberada em Limeira em 15/12/2026",
-   "texto": "Novas notícias no PiraCidade: o Rio Piracicaba passou de 5 metros e transbordou, com interdições no trânsito; em Limeira, a Rodovia José Santa Rosa foi liberada após 110 milímetros de chuva em seis horas e a terça-feira (15) tem Mostra de Dança do SESI e Kids Pop, com crédito e link para a fonte original de cada notícia.",
-   "link": "/piracidade",
-   "categoria": "Portal"
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "PiraCidade — acessos de Botucatu para Piracicaba interditados em 15/12/2026",
-   "texto": "Nova notícia no PiraCidade: os acessos de Botucatu e região para Piracicaba seguem interditados, sem previsão de liberação informada, com crédito e link para a fonte original.",
-   "link": "/piracidade",
-   "categoria": "Portal"
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "PiraCidade — Força Tática detém procurado em Araras em 15/12/2026",
-   "texto": "Nova notícia no PiraCidade: em Araras, a Força Tática deteve um procurado pela Justiça com condenação superior a nove anos, com crédito e link para a fonte original.",
-   "link": "/piracidade",
-   "categoria": "Portal"
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "PiraCidade — Chuva forte e alagamentos em Limeira em 15/12/2026",
-   "texto": "Nova notícia no PiraCidade: Limeira registra 110 mm de chuva em menos de seis horas e tem alagamentos, com crédito e link para a fonte original.",
-   "link": "/piracidade",
-   "categoria": "Portal"
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "Começa Certo v1.1.0: página do negócio com personalidade",
-   "texto": "Capa ilustrada própria por categoria, agendamento em passos com código de reserva, agenda em linha do tempo, caixa com gráfico de 7 dias, comissões em barras e temas prontos por categoria — nos dois negócios de exemplo, Barbearia do Zé e Unhas da Bia. Demonstração/piloto offline, sem conta obrigatória e sem comissão.",
-   "link": "/projetos/comeca-certo",
-   "categoria": "Comercial"
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "Começa Certo: agendamento e gestão para quem está começando",
-   "texto": "Novo departamento para pequenos comerciantes iniciantes — barbearia, unhas, salão, estética e pet — com a marca de cada negócio, agenda, caixa e comissões, sem comissão nenhuma e grátis para começar. Primeira versão em demonstração/piloto offline, sem conta obrigatória. Ecossistema vai a 81 ativos (79 públicos).",
-   "link": "/projetos/comeca-certo",
-   "categoria": "Comercial"
-  },
-  {
-   "data": "2026-12-15",
-   "titulo": "Lote 3: mais 10 jogos com download liberado",
-   "texto": "Chegaram Corre, Dino!, Voo Curto, Cinco em Linha, Bate Toupeira, Saída Certa, Libera o Rei, Cesta Certa, Banana Voadora, Peixe Faminto, Defende a Horta. Todos com identidade própria, pt/en/es, tema claro/escuro/automático, manual visual anotado, offline e sem conta obrigatória. Catálogo de jogos vai a 41 e o ecossistema a 80 ativos (78 públicos).",
-   "link": "/#ecossistema",
-   "categoria": "Jogos"
-  },
-  {
-   "data": "2026-12-14",
-   "titulo": "Lote 2: 10 novos jogos com download liberado",
-   "texto": "Chegaram Rei da Praça, Damas da Feira, Vira-Vira, Paciência Boa, Liga Peças, Pinta Grade, Empurra Caixa, Bolhas do Céu, Trinca Doce, Caminho Curto. Todos com identidade própria, pt/en/es, tema claro/escuro/automático, manual visual anotado, offline e sem conta obrigatória. Catálogo de jogos vai a 31 e o ecossistema a 70 ativos (68 públicos).",
-   "link": "/#ecossistema",
-   "categoria": "Jogos"
-  },
-  {
-   "data": "2026-12-14",
-   "titulo": "Arrobas oficiais alinhados: PiraCidade @piracidadeoficial e RBCTC @rbctc.oficial",
-   "texto": "Textos do portal alinhados aos arrobas oficiais: PiraCidade no Instagram @piracidadeoficial e revista RBCTC no Instagram @rbctc.oficial, com botões ativados na home, no contato e no portfólio.",
-   "link": "/portfolio",
-   "categoria": "Portal"
-  },
-  {
-   "data": "2026-12-14",
-   "titulo": "PiraCidade — Previdência de Piracicaba e Turismo de Limeira em 14/12/2026",
-   "texto": "Novas notícias no PiraCidade: Câmara de Piracicaba aprova em definitivo a reforma da Previdência municipal e Limeira define Ricardo Victoreti como secretário interino de Turismo e Eventos, com crédito e link para a fonte original.",
-   "link": "/piracidade",
-   "categoria": "Portal"
-  },
-  {
-   "data": "2026-12-14",
-   "titulo": "PiraCidade — notícias da região de 14/12/2026",
-   "texto": "Edição de 14/12/2026 do PiraCidade: ajuda do Fundo Social às famílias atingidas pelas cheias, limpeza na Rua do Porto e nos bairros Morumbi e Maracanã, obra no córrego Itapeva, nova rede de água em Santa Teresinha, 55º SAC na Pinacoteca, curso para feirantes e notícias de Araras e Limeira, com crédito e link para a fonte original.",
-   "link": "/piracidade",
-   "categoria": "Portal"
-  },
-  {
-   "data": "2026-12-14",
-   "titulo": "10 jogos novos no catálogo (lote 1)",
-   "texto": "Soma!, Trilha Verde, Empilha!, Quebra-Muro, Pingue-Pongue, Campo Limpo, Nove Certo, Pares do Quintal, Palavra do Dia e Quatro em Linha: identidade própria, pt/en/es, offline e sem conta obrigatória.",
-   "link": "/#ecossistema",
-   "categoria": "Jogos"
-  },
-  {
-   "data": "2026-12-13",
-   "titulo": "Textos do portal atualizados: backend próprio no Supabase",
-   "texto": "Revisamos os textos de todo o portal: os aplicativos seguem offline-first, sem login obrigatório e sem nuvem obrigatória, e o backend do ecossistema é o Supabase, com login opcional.",
-   "link": "/atualizacoes",
-   "categoria": "Portal"
-  },
-  {
-   "data": "2026-12-13",
-   "titulo": "Segurança reforçada em toda a frota de aplicativos",
-   "texto": "Todos os aplicativos foram rebuildados com download de atualização só de fonte autorizada e conferência de pacote e assinatura antes de instalar. Instale por cima: dados e configurações ficam preservados.",
-   "link": "/atualizacoes",
-   "categoria": "Segurança"
-  },
-  {
-   "title": "Versão exibida corrigida nos 8 jogos",
-   "version": "8 jogos",
-   "date": "2026-12-13",
-   "type": "portal",
-   "route": "/projetos/dobra",
-   "cover": "/assets/logos/dobra.webp",
-   "summary": "Dobra!, Desarma!, Sucuri, Desliza, Lembra!, Rebate!, Grade Nove e Sabe Mais ganharam uma correção: a versão exibida nas configurações agora acompanha a versão instalada, e o aviso de atualização só aparece quando há versão nova de verdade. Download direto na página de cada jogo, grátis e sem conta.",
-   "badge": "NOVIDADE"
-  },
-  {
-   "title": "Correção da versão exibida em 10 aplicativos",
-   "version": "10 apps",
-   "date": "2026-12-13",
-   "type": "portal",
-   "route": "/projetos/aegis-core",
-   "cover": "/assets/logos/aegis-core.webp",
-   "summary": "Correção para Higiene Digital, Silêncio Total, CineCasa, Decupagem, CortaCena, Pode Gastar, MultiTela, Rede em Foco, Protocolo, Ponto de Partida: as configurações passam a mostrar a versão instalada correta, sem indicar atualização disponível sem necessidade. Instala por cima, dados preservados.",
-   "badge": "ATUALIZAÇÃO"
-  },
-  {
-   "title": "Segurança reforçada em 13 aplicativos",
-   "version": "13 apps",
-   "date": "2026-12-13",
-   "type": "portal",
-   "route": "/projetos/rafael",
-   "cover": "/assets/logos/rafael.webp",
-   "summary": "Nova versão com segurança reforçada para TurnoCerto, Aconchego, Rascunho, FalaPro, Dpify, EscalaFlow 5x2, Look Beer®, Look BrewLab 4.0, NoAr, Rafael, GiroSync Global, KineticPulse, TouchLab: atualização automática só de fontes autorizadas, com conferência de pacote e assinatura antes de instalar. Instala por cima, dados preservados.",
-   "badge": "ATUALIZAÇÃO"
-  },
-  {
-   "title": "Segurança reforçada em 12 aplicativos",
-   "version": "12 apps",
-   "date": "2026-12-13",
-   "type": "portal",
-   "route": "/projetos/aegis-core",
-   "cover": "/assets/logos/aegis-core.webp",
-   "summary": "Nova versão com segurança reforçada para Higiene Digital, Silêncio Total, CineCasa, Decupagem, CortaCena, Arquivo Fácil, Pode Gastar, Margem Livre, MultiTela, Rede em Foco, Protocolo, Ponto de Partida: atualização automática só de fontes autorizadas, com conferência de pacote e assinatura antes de instalar. Instala por cima, dados preservados.",
-   "badge": "ATUALIZAÇÃO"
-  },
-  {
-   "title": "Segurança reforçada nos jogos e no Command Center",
-   "version": "8 jogos + Command Center",
-   "date": "2026-12-13",
-   "type": "portal",
-   "route": "/projetos/dobra",
-   "cover": "/assets/logos/dobra.webp",
-   "summary": "Dobra!, Desarma!, Sucuri, Desliza, Lembra!, Rebate!, Grade Nove, Sabe Mais e o Command Center ganharam atualização de segurança: download de atualização só de fontes autorizadas, com conferência de pacote e assinatura antes de instalar. Jogos com download direto na página de cada um, grátis e sem conta.",
-   "badge": "NOVIDADE"
-  },
-  {
-   "title": "Capas e logos novos em todas as páginas",
-   "version": "portal",
-   "date": "2026-12-13",
-   "type": "portal",
-   "route": "/",
-   "cover": "/assets/mesa-de-jogos.webp",
-   "summary": "As capas e logos novos dos cards agora aparecem também nas páginas internas: outros projetos da frente, anterior/próximo, status e novidades, sem escudo repetido nem imagem quebrada.",
-   "badge": "NOVIDADE"
-  },
-  {
-   "title": "Backend Fase 2 ligado: Supabase no painel do dono",
-   "version": "portal",
-   "date": "2026-12-13",
-   "type": "portal",
-   "route": "/admin/",
-   "summary": "O painel do dono ganhou a seção do Supabase: projeto próprio ligado com chave pública e login opcional, com a Fase 1 (Apps Script + Planilhas) mantida como fallback.",
-   "badge": "NOVIDADE"
-  },
-  {
-   "title": "Sobre e páginas institucionais no padrão visual da home",
-   "version": "portal",
-   "date": "2026-12-13",
-   "type": "portal",
-   "route": "/sobre",
-   "cover": "/assets/command-center.webp",
-   "summary": "A página Sobre e as demais páginas institucionais ganharam o estilo da página inicial: hero com respiro, cards visuais das cinco frentes e cor de identidade em cada seção.",
-   "badge": "NOVIDADE"
-  },
-  {
-   "title": "Portal próprio da RBCTC no ar",
-   "version": "portal",
-   "date": "2026-12-13",
-   "type": "portal",
-   "route": "/rbctc",
-   "cover": "/assets/logos/rbctc.webp",
-   "summary": "A Revista Brasileira de Ciência e Tecnologia Cervejeira ganhou portal próprio em endereço temporário, com identidade editorial completa, 30 artigos republicados em acesso aberto com crédito, 28 referências internacionais, normas de submissão e leitura dentro do portal.",
-   "badge": "NOVIDADE"
-  },
-  {
-   "title": "Cards do portal com logo e capa próprios",
-   "version": "portal",
-   "date": "2026-12-13",
-   "type": "portal",
-   "route": "/",
-   "cover": "/assets/mesa-de-jogos.webp",
-   "summary": "Auditoria dos 48 cards públicos: nenhum logo repetido, nenhum monograma genérico e nenhuma capa cortada, pálida ou vazia. Higiene Digital e Silêncio Total ganharam símbolos distintos e Rede em Foco saiu do escudo repetido.",
-   "badge": "NOVIDADE"
-  },
-  {
-   "title": "Home do portal vira vitrine das cinco frentes",
-   "version": "portal",
-   "date": "2026-12-13",
-   "type": "portal",
-   "route": "/",
-   "cover": "/assets/command-center.webp",
-   "summary": "A página principal ganhou seção visual das cinco frentes do grupo (Aplicativos, Look Beer®, RBCTC, PiraCidade e Olhar Atento), cards de projeto com a cor de identidade de cada app e contadores conferidos.",
-   "badge": "NOVIDADE"
-  },
-  {
-   "title": "Selo novo do Projeto Olhar Atento",
-   "version": "portal",
-   "date": "2026-12-13",
-   "type": "portal",
-   "route": "/projetos/olhar-atento",
-   "summary": "O Projeto Olhar Atento ganhou selo novo desenhado: círculo verde e amarelo do cordão de girassol, infinito arco-íris e o nome do projeto legível, no card da home, na página da causa e na galeria da Look Beer.",
-   "badge": "NOVIDADE"
-  },
-  {
-   "title": "🌻 Girassol Calmo — jardim sensorial do Olhar Atento",
-   "version": "v1.0.0",
-   "date": "2026-12-13",
-   "type": "lancamento",
-   "route": "/projetos/girassol-calmo",
-   "cover": "/assets/girassol-calmo.webp",
-   "summary": "Primeira atividade calma do Projeto Olhar Atento: plante flores por toque, mude o céu e ouça sons suaves se quiser — sem pontos, sem tempo, sem como perder. Grátis, offline, sem login e sem coleta. Download liberado na página.",
-   "badge": "NOVIDADE"
-  },
-  {
-   "title": "Olhar Atento em destaque na home do portal",
-   "version": "portal",
-   "date": "2026-12-13",
-   "type": "portal",
-   "route": "/projetos/olhar-atento",
-   "cover": "data:image/webp;base64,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",
-   "summary": "O card do Projeto Olhar Atento na home ganhou fundo personalizado da causa: ilustração do cordão de girassol sobre o infinito arco-íris, selo do projeto visível, faixa do cordão e contraste forte.",
-   "badge": "NOVIDADE"
-  },
-  {
-   "title": "PiraCidade — modo escuro e idiomas",
-   "version": "portal",
-   "date": "2026-12-13",
-   "type": "portal",
-   "route": "/piracidade",
-   "cover": "/assets/piracidade-capa.webp",
-   "summary": "O PiraCidade ganhou tema claro, escuro e automático e idiomas português, inglês e espanhol, com a escolha salva no aparelho.",
-   "badge": "NOVIDADE"
-  },
-  {
-   "title": "Projeto Olhar Atento — página da causa redesenhada",
-   "version": "portal",
-   "date": "2026-12-13",
-   "type": "portal",
-   "route": "/projetos/olhar-atento",
-   "cover": "data:image/webp;base64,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",
-   "summary": "A página do Projeto Olhar Atento ganhou identidade própria da causa: cordão de girassol como fio condutor, infinito arco-íris, quebra-cabeça, imagens ilustrativas acolhedoras e tema claro/escuro acessível.",
-   "badge": "NOVIDADE"
-  },
-  {
-   "title": "PiraCidade — imagem e notícia de cada cidade",
-   "version": "portal",
-   "date": "2026-12-13",
-   "type": "portal",
-   "route": "/piracidade",
-   "cover": "/assets/piracidade-capa.webp",
-   "summary": "Cada uma das 24 cidades da RMP ganhou imagem própria no banner da sua página e notícia recente da cidade, lida dentro do PiraCidade com resumo, pontos principais e crédito à fonte.",
-   "badge": "NOVIDADE"
-  },
-  {
-   "title": "PiraCidade — página de cada cidade",
-   "version": "portal",
-   "date": "2026-12-13",
-   "type": "portal",
-   "route": "/piracidade",
-   "cover": "/assets/piracidade-capa.webp",
-   "summary": "As 24 cidades da RMP agora abrem a página de cada cidade dentro do PiraCidade: cor e motivo da bandeira, apelido verificado quando existe, tempo da cidade e só as notícias dela nesta edição.",
-   "badge": "NOVIDADE"
-  },
-  {
-   "title": "DPCorp agora se apresenta de São Paulo/SP, Brasil",
-   "version": "portal",
-   "date": "2026-12-13",
-   "type": "portal",
-   "route": "/contato",
-   "cover": "/assets/logo-dpcorp.webp",
-   "summary": "A localização pública do grupo passa a ser São Paulo/SP, Brasil em todo o portal e na fonte única dos apps. As frentes com identidade própria não mudam: o PiraCidade segue sendo o portal de notícias de Piracicaba e da RMP e a Look Beer® segue cervejaria artesanal de Piracicaba/SP.",
-   "badge": "NOVIDADE"
-  },
-  {
-   "title": "Página do Facebook da DPCorp no ar",
-   "version": "portal",
-   "date": "2026-12-13",
-   "type": "portal",
-   "route": "/contato",
-   "cover": "/assets/logo-dpcorp.webp",
-   "summary": "A DPCorp — Grupo DP agora também está no Facebook: página oficial com lançamentos e atualizações dos apps e jogos. Siga em https://www.facebook.com/profile.php?id=61597219213300",
-   "badge": "NOVIDADE"
-  },
-  {
-   "title": "Dobra! VR — piloto Meta Quest",
-   "version": "WebXR",
-   "date": "2026-12-13",
-   "type": "jogo",
-   "route": "/quest/dobra",
-   "cover": "/assets/logos/dobra.webp",
-   "summary": "Piloto WebXR do Dobra! para Meta Quest: tabuleiro 2048 flutuante, apontar e clicar com controle ou mãos; funciona também no navegador comum, sem login e sem telemetria. Vitrine para testar a plataforma — ainda não é o jogo da loja Meta Horizon.",
-   "badge": "NOVO"
-  },
-  {
-   "title": "CapaPronta",
-   "version": "v1.0.7",
-   "date": "2026-12-13",
-   "type": "app",
-   "route": "/projetos/capa-pronta",
-   "cover": "/assets/logos/capa-pronta.webp",
-   "summary": "Nova identidade “Estúdio de Capas”: logo próprio, tela inicial explicativa, tema automático, manual visual anotado e rodapé do grupo.",
-   "badge": "ATUALIZAÇÃO"
-  },
-  {
-   "title": "Mesa de Jogos",
-   "version": "v1.0.7",
-   "date": "2026-12-13",
-   "type": "app",
-   "route": "/projetos/mesa-de-jogos",
-   "cover": "/assets/logos/mesa-de-jogos.webp",
-   "summary": "Nova identidade “Mesa de Feltro”: logo próprio, tela inicial explicativa, tema automático, manual visual anotado e rodapé do grupo.",
-   "badge": "ATUALIZAÇÃO"
-  },
-  {
-   "title": "CaixaPronta",
-   "version": "v1.0.6",
-   "date": "2026-12-13",
-   "type": "app",
-   "route": "/projetos/caixa-pronta",
-   "cover": "/assets/logos/caixa-pronta.webp",
-   "summary": "Nova identidade “Balcão Vivo”: logo próprio, tela inicial explicativa, tema automático, manual visual anotado e rodapé do grupo.",
-   "badge": "ATUALIZAÇÃO"
-  },
-  {
-   "title": "DPCorp no Instagram",
-   "version": "@grupodpcorp",
-   "date": "2026-12-13",
-   "type": "portal",
-   "route": "/portfolio",
-   "cover": "/assets/logo-dpcorp.webp",
-   "summary": "Perfil oficial do grupo no ar: foto, bio e link do portal atualizados.",
-   "badge": "NOVO"
-  },
-  {
-   "title": "Retoca",
-   "version": "v1.0.8",
-   "date": "2026-12-13",
-   "type": "app",
-   "route": "/projetos/retoca",
-   "cover": "/assets/logos/retoca.webp",
-   "summary": "Painel de Configurações com botão fechar visível, aviso de atualização ao abrir e versão coerente.",
-   "badge": "ATUALIZAÇÃO"
-  },
-  {
-   "title": "RBCTC",
-   "version": "Journal v1.0.12 · Portal v1.1.3",
-   "date": "2026-12-13",
-   "type": "app",
-   "route": "/projetos/rbctc",
-   "cover": "/assets/logos/rbctc.webp",
-   "summary": "Identidade visual da revista restaurada: azul petróleo, âmbar cervejeiro e verde biotecnologia, marca hexagonal e manual visual anotado — na página, no Journal e no Portal.",
-   "badge": "ATUALIZAÇÃO"
-  },
-  {
-   "title": "PiraCidade — endereço temporário",
-   "version": "portal",
-   "date": "2026-12-13",
-   "type": "portal",
-   "route": "/piracidade",
-   "cover": "/assets/piracidade-capa.webp",
-   "summary": "O portal de notícias de Piracicaba e das 24 cidades da RMP ganhou um endereço temporário dentro do portal do grupo, com identidade própria, notícias da região com crédito e link para a fonte original, tempo e Instagram @piracidades, enquanto o domínio definitivo não vem.",
-   "badge": "NOVIDADE"
-  },
-  {
-   "title": "Jogos DPCorp — download liberado",
-   "version": "10 jogos",
-   "date": "2026-12-13",
-   "type": "portal",
-   "route": "/projetos/mesa-de-jogos",
-   "cover": "/assets/logos/mesa-de-jogos.webp",
-   "summary": "Os 10 jogos do grupo agora têm download direto do APK na página de cada um: Mesa de Jogos, Sabe Mais, Sucuri, Rebate!, Desarma!, Linha Certa, Dobra!, Grade Nove, Lembra! e Desliza. Grátis, offline e sem conta.",
-   "badge": "NOVIDADE"
-  },
-  {
-   "title": "PingRadar",
-   "version": "v1.3.9",
-   "date": "2026-12-13",
-   "type": "app",
-   "route": "/projetos/dpradar",
-   "cover": "/assets/logos/dpradar.webp",
-   "summary": "Nova identidade “Sinal Vivo”: logo radar com varredura, tela inicial que explica o que mede, tema automático, manual visual anotado e rodapé do grupo.",
-   "badge": "ATUALIZAÇÃO"
-  },
-  {
-   "title": "Dobra!",
-   "version": "v1.0.4",
-   "date": "2026-12-13",
-   "type": "app",
-   "route": "/projetos/dobra",
-   "cover": "/assets/logos/dobra.webp",
-   "summary": "Nova cara “Forno de Peças”, logo 2+2=4, manual com mapa anotado e o padrão novo do grupo: rodapé DPCorp com portal e redes vindos da fonte única data/grupo.json.",
-   "badge": "ATUALIZAÇÃO"
-  },
-  {
-   "title": "CortaCena",
-   "version": "v1.0.6",
-   "date": "2026-12-13",
-   "type": "app",
-   "route": "/projetos/corta-cena",
-   "cover": "/assets/logos/corta-cena.webp",
-   "summary": "Editor que se explica sozinho: exemplo pronto, corte por toque, música de fundo, desfazer e exportação MP4/WebM com compartilhar.",
-   "badge": "ATUALIZAÇÃO"
-  },
-  {
-   "title": "Portfólio do grupo",
-   "version": "portal",
-   "date": "2026-12-13",
-   "type": "portal",
-   "route": "/portfolio",
-   "cover": "/assets/logo-dpcorp.webp",
-   "summary": "Nova seção do portal reunindo as frentes do grupo com identidade própria: aplicativos DPCorp, Look Beer® / Look BrewLab 4.0, revista RBCTC e o PiraCidade, portal de notícias de Piracicaba e das 24 cidades da RMP, como projeto independente debaixo do grupo.",
-   "badge": "NOVIDADE"
-  },
-  {
-   "title": "Pode Gastar",
-   "version": "v1.0.5",
-   "date": "2026-12-13",
-   "type": "app",
-   "route": "/projetos/pode-gastar",
-   "cover": "/assets/logos/pode-gastar.webp",
-   "summary": "Nova identidade Semáforo do bolso: o envelope da semana em verde/amarelo/vermelho, abas com ícones, começo em 1 minuto e manual visual anotado com prints numerados botão a botão.",
-   "badge": "ATUALIZAÇÃO"
-  },
-  {
-   "title": "Ícones novos nos apps",
-   "version": "39 apps",
-   "date": "2026-12-13",
-   "type": "portal",
-   "route": "/atualizacoes",
-   "cover": "/assets/logos/dpcorp-command-center.webp",
-   "summary": "Os ícones instalados agora são o logo de cada app: símbolo próprio em adaptive icon (igual ao portal) e nome corrigido no launcher, em 39 apps. Instale por cima, sem desinstalar.",
-   "badge": "ATUALIZAÇÃO"
-  },
-  {
-   "title": "Linha Certa",
-   "version": "v1.0.4",
-   "date": "2026-12-13",
-   "type": "jogo",
-   "route": "/projetos/linha-certa",
-   "cover": "/assets/logos/linha-certa.webp",
-   "summary": "Personalidade neon violeta/rosa e controle por toque na tela: arraste para mover, toque para girar, deslize para cair ou guardar a peça.",
-   "badge": "ATUALIZAÇÃO"
-  },
-  {
-   "title": "Decupagem",
-   "version": "v1.0.7",
-   "date": "2026-12-13",
-   "type": "app",
-   "route": "/projetos/decupagem",
-   "cover": "/assets/logos/decupagem.webp",
-   "summary": "Nova cara “Claquete” e começo guiado: primeira tela explica o app, exemplo pronto de um toque e aba Entrega sem jargão — organizar vídeos ficou óbvio.",
-   "badge": "ATUALIZAÇÃO"
-  },
-  {
-   "title": "CineCasa",
-   "version": "v1.4.0",
-   "date": "2026-12-13",
-   "type": "app",
-   "route": "/projetos/auracast-tv",
-   "cover": "/assets/logos/auracast-tv.webp",
-   "summary": "Nova cara: identidade “Sessão em Casa” com letreiro âmbar e cortina bordô, ícone novo, tema claro/escuro/automático, fonte ajustável e verificação de atualização honesta — mesmas funções, com personalidade.",
-   "badge": "ATUALIZAÇÃO"
-  },
-  {
-   "title": "Retoca",
-   "version": "v1.0.6",
-   "date": "2026-12-13",
-   "type": "app",
-   "route": "/projetos/retoca",
-   "cover": "/assets/logos/retoca.webp",
-   "summary": "Nova cara: identidade própria coral e violeta, tela inicial “Sua foto, do seu jeito” com projetos recentes, abas com ícones e controles redesenhados — mesmas funções, com personalidade.",
-   "badge": "ATUALIZAÇÃO"
-  },
-  {
-   "title": "Rafael",
-   "version": "v1.0.7",
-   "date": "2026-12-13",
-   "type": "app",
-   "route": "/projetos/rafael",
-   "cover": "/assets/logos/rafael.webp",
-   "summary": "Conversa contínua por voz: toque em Conversar e o Rafael ouve, responde falando e volta a ouvir sozinho, com indicador Ouvindo/Pensando/Falando, botão Parar sempre visível e erros de voz explicados no chat.",
-   "badge": "ATUALIZAÇÃO"
-  },
-  {
-   "title": "GiroSync Global",
-   "version": "v2.0.5",
-   "date": "2026-12-12",
-   "type": "app",
-   "route": "/projetos/girosync",
-   "cover": "/assets/logos/girosync.webp",
-   "summary": "Sem sincronização remota e sem simulação: inventário 100% local e offline, exportar/importar por arquivo de verdade, sem CDN. A única rede é a verificação de atualização.",
-   "badge": "ATUALIZAÇÃO"
-  },
-  {
-   "title": "Higiene Digital",
-   "version": "v1.0.7",
-   "date": "2026-12-12",
-   "type": "app",
-   "route": "/projetos/aegis-core",
-   "cover": "/assets/logos/aegis-core.webp",
-   "summary": "Auditoria real do aparelho: apps e permissões sensíveis, instalador, bloqueio de tela, criptografia, patch, VPN/DNS — cada achado abre o ajuste certo. Lembrete em segundo plano com alarme e notificação. Sem promessa de CVE.",
-   "badge": "ATUALIZAÇÃO"
-  },
-  {
-   "title": "Silêncio Total",
-   "version": "v1.0.7",
-   "date": "2026-12-12",
-   "type": "app",
-   "route": "/projetos/aegis-core",
-   "cover": "/assets/logos/aegis-core.webp",
-   "summary": "Foco real: liga e desliga o Não Perturbe do Android com temporizador e agendamento diário em segundo plano. Não bloqueia outros apps nem anúncios dentro deles — declarado.",
-   "badge": "ATUALIZAÇÃO"
-  },
-  {
-   "title": "KineticPulse",
-   "version": "v1.0.8",
-   "date": "2026-12-12",
-   "type": "app",
-   "route": "/projetos/kinetic-pulse",
-   "cover": "/assets/logos/kinetic-pulse.webp",
-   "summary": "Sensores reais de movimento (acelerômetro/giroscópio com taxa medida), medição nativa de tela/toque, painel recolhível e Parar tudo que encerra sensores e testes.",
-   "badge": "ATUALIZAÇÃO"
-  },
-  {
-   "title": "TouchLab",
-   "version": "v1.0.8",
-   "date": "2026-12-12",
-   "type": "app",
-   "route": "/projetos/touchlab",
-   "cover": "/assets/logos/touchlab.webp",
-   "summary": "Medição nativa real: taxa de atualização da tela, frames e toque com timestamps do Android, painel recolhível e botão Parar tudo. Estimativas rotuladas, sem calibração falsa.",
-   "badge": "ATUALIZAÇÃO"
-  },
-  {
-   "title": "DPCorp Command Center",
-   "version": "v2.5.1",
-   "date": "2026-12-12",
-   "type": "app",
-   "route": "/projetos/dpcorp-command-center",
-   "cover": "/assets/logos/dpcorp-command-center.webp",
-   "summary": "Agora valida o APK de verdade antes de instalar: arquivo válido, pacote esperado, versão × instalada (downgrade só com aviso), assinatura × instalada e espaço livre. Atalhos Rafael e Ponto de Partida no Início.",
-   "badge": "ATUALIZAÇÃO"
-  },
-  {
-   "title": "Rede em Foco",
-   "version": "v2.1.8",
-   "date": "2026-12-12",
-   "type": "app",
-   "route": "/projetos/dpnetcontrol",
-   "cover": "/assets/logos/dpnetcontrol.webp",
-   "summary": "Agora avisa de verdade quando há VPN ou DNS privado ativos e isso pode mudar ping, resolução DNS e varredura — com atalhos para os ajustes do Android. O app não é uma VPN.",
-   "badge": "ATUALIZAÇÃO"
-  },
-  {
-   "title": "Dpify",
-   "version": "v1.0.7",
-   "date": "2026-12-12",
-   "type": "app",
-   "route": "/projetos/dpify",
-   "cover": "/assets/logos/dpify.webp",
-   "summary": "Agora abre arquivos de verdade: seletor oficial do Android, navegação em pastas autorizadas, compartilhar o arquivo em si, favoritos, recentes e pré-visualização — sem permissão ampla e sem conta.",
-   "badge": "ATUALIZAÇÃO"
-  },
-  {
-   "title": "Preço Certo Pro",
-   "version": "v1.4.1",
-   "date": "2026-12-11",
-   "type": "app",
-   "route": "/projetos/preco-certo-pro",
-   "cover": "/assets/logos/preco-certo-pro.webp",
-   "badge": "ATUALIZAÇÃO",
-   "summary": "Leitor com foco corrigido: a câmera não fica mais borrada — foco contínuo de verdade, toque no código para focar, zoom para código pequeno e a barrinha verde de varredura subindo e descendo na moldura enquanto procura."
-  },
-  {
-   "title": "Preço Certo Pro",
-   "version": "v1.4.0",
-   "date": "2026-12-11",
-   "type": "app",
-   "route": "/projetos/preco-certo-pro",
-   "cover": "/assets/logos/preco-certo-pro.webp",
-   "badge": "ATUALIZAÇÃO",
-   "summary": "Foto do produto maior e galeria em tela cheia ao tocar nela (todas as fotos do catálogo Ri Happy, com setas, swipe, miniaturas, contador e zoom). Leitor de código de barras corrigido — antes procurava as barras na direção errada e não reconhecia — e agora também lê QR Code no mesmo leitor, sem abrir link automaticamente. Nova aba Configurações: buscar atualização, modo escuro, tamanho de fonte e idioma pt/en/es."
-  },
-  {
-   "title": "Retoca",
-   "version": "v1.0.5",
-   "date": "2026-12-08",
-   "type": "app",
-   "route": "/projetos/retoca",
-   "cover": "/assets/logos/retoca.webp",
-   "badge": "ATUALIZAÇÃO",
-   "summary": "Nova aba Troca de Rosto Simples: detecção de rostos no aparelho, alinhamento pelos olhos e ajuste fino — 100% offline, só com o próprio rosto. Não é deepfake: é fotomontagem guiada."
-  },
-  {
-   "title": "Rafael",
-   "version": "v1.0.6",
-   "date": "2026-12-08",
-   "type": "app",
-   "route": "/projetos/rafael",
-   "cover": "/assets/logos/rafael.webp",
-   "badge": "ATUALIZAÇÃO",
-   "summary": "Já sabe o básico de fábrica: hora, data, cálculos, conversão, alarmes e timers — sem precisar ensinar nada. Tudo embutido num único APK."
-  },
-  {
-   "badge": "ATUALIZAÇÃO",
-   "cover": "/assets/logos/rafael.webp",
-   "date": "2026-12-08",
-   "route": "/projetos/rafael",
-   "summary": "Auditoria completa: atualização corrigida, busca sem limite com resposta direta, hub com 47 apps + apps externos, alarmes e timer, rotinas próprias, perfil local e voz nativa do aparelho.",
-   "title": "Rafael",
-   "type": "app",
-   "version": "v1.0.5"
-  },
-  {
-   "badge": "NOVO",
-   "cover": "/assets/ponto-de-partida.webp",
-   "date": "2026-12-08",
-   "route": "/projetos/ponto-de-partida",
-   "summary": "Planejador de viagens com identidade própria Mapa de Papel: roteiro dia a dia, voos, hotéis, aeroporto, câmbio, salas VIP, tradução, milhas e orçamento — 100% offline no núcleo, sem conta e sem nuvem obrigatória. As funções de viagem chegam depois ao Rafael.",
-   "title": "Ponto de Partida — novo app de viagem",
-   "type": "app",
-   "version": "v1.0.0"
-  },
-  {
-   "badge": "NOVO",
-   "cover": "/og-image.webp",
-   "date": "2026-12-07",
-   "route": "/#ecossistema",
-   "summary": "Mesa de Jogos, Sabe Mais, Sucuri, Rebate!, Desarma!, Linha Certa, Dobra!, Grade Nove, Lembra! e Desliza: os 10 jogos ganharam nome próprio, mundo visual próprio e identidade independente — sem o padrão do grupo; o vínculo fica só no crédito discreto “por DPCorp”. Mesmos pacotes e dados salvos; atualizam por cima.",
-   "title": "Identidades independentes — 10 jogos com nome próprio",
-   "type": "jogo",
-   "version": "novas versões"
-  },
-  {
-   "badge": "NOVO",
-   "cover": "/og-image.webp",
-   "date": "2026-12-07",
-   "route": "/#ecossistema",
-   "summary": "Pode Gastar, CortaCena, Retoca, CapaPronta, CaixaPronta e Rafael: as 6 ferramentas ganharam nome próprio e identidade própria, com paleta, monograma e mundo próprios. Mesmos pacotes e dados salvos; atualizam por cima.",
-   "title": "Identidades independentes — 6 ferramentas com nome próprio",
-   "type": "app",
-   "version": "novas versões"
-  },
-  {
-   "badge": "NOVO",
-   "cover": "/og-image.webp",
-   "date": "2026-12-07",
-   "route": "/#ecossistema",
-   "summary": "Higiene Digital, Silêncio Total, Rede em Foco, PingRadar, MultiTela, CineCasa, Arquivo Fácil, TurnoCerto e Margem Livre (Dpify, EscalaFlow 5x2 e GiroSync Global mantiveram o nome): identidade própria por app, tema claro como padrão e crédito discreto “por DPCorp”.",
-   "title": "Identidades independentes — 12 apps com nome próprio",
-   "type": "app",
-   "version": "novas versões"
-  },
-  {
-   "badge": "NOVO",
-   "cover": "/og-image.webp",
-   "date": "2026-12-07",
-   "route": "/#ecossistema",
-   "summary": "Decupagem, Rascunho, NoAr, TouchLab, Protocolo, Aconchego e FalaPro: os 7 apps ganharam nome próprio e identidade própria; KineticPulse, Look Beer®, Look BrewLab 4.0 e RBCTC mantiveram o nome, com paleta aprofundada.",
-   "title": "Identidades independentes — 7 apps com nome próprio",
-   "type": "app",
-   "version": "novas versões"
-  },
-  {
-   "badge": "NOVO",
-   "cover": "/assets/dp-comercio.webp",
-   "date": "2026-12-07",
-   "route": "/projetos/dp-comercio",
-   "summary": "Gestão comercial e PDV offline para lojas: vender no balcão, controlar estoque, fiado, orçamentos, contas e relatórios — em reais, sem conta e sem nuvem obrigatória.",
-   "title": "DPComércio",
-   "type": "app",
-   "version": "v1.0.1"
-  },
-  {
-   "badge": "NOVO",
-   "cover": "/assets/dp2048.webp",
-   "date": "2026-12-07",
-   "route": "/projetos/dp2048",
-   "summary": "Clássico 2048 offline: some as peças, chegue ao 2048 e continue além — desfazer, recorde salvo e partida retomada.",
-   "title": "DP2048",
-   "type": "app",
-   "version": "v1.0.1"
-  },
-  {
-   "badge": "NOVO",
-   "cover": "/assets/dpsudoku.webp",
-   "date": "2026-12-07",
-   "route": "/projetos/dpsudoku",
-   "summary": "Sudoku 9×9 com gerador próprio e solução única: 3 dificuldades, modo notas, dicas e recordes por dificuldade.",
-   "title": "DPSudoku",
-   "type": "app",
-   "version": "v1.0.1"
-  },
-  {
-   "badge": "NOVO",
-   "cover": "/assets/dpmemoria.webp",
-   "date": "2026-12-07",
-   "route": "/projetos/dpmemoria",
-   "summary": "Jogo da memória offline: vire as cartas e encontre todos os pares — 3 tamanhos de tabuleiro, timer e recordes por nível.",
-   "title": "DPMemória",
-   "type": "app",
-   "version": "v1.0.1"
-  },
-  {
-   "badge": "NOVO",
-   "cover": "/assets/dpdesliza.webp",
-   "date": "2026-12-07",
-   "route": "/projetos/dpdesliza",
-   "summary": "Quebra-cabeça deslizante: o clássico jogo do 15 em 3×3, 4×4 e 5×5, sempre solucionável — desfazer, timer e recordes.",
-   "title": "DPDesliza",
-   "type": "app",
-   "version": "v1.0.1"
-  },
-  {
-   "badge": "NOVO",
-   "cover": "/assets/dp-cobra.webp",
-   "date": "2026-12-07",
-   "route": "/projetos/dp-cobra",
-   "summary": "Jogo da cobrinha offline: coma, cresça e desvie — grade 20×20, 3 velocidades, sons sintetizados e recorde local.",
-   "title": "DPCobra",
-   "type": "app",
-   "version": "v1.0.0"
-  },
-  {
-   "badge": "NOVO",
-   "cover": "/assets/dp-quebra-blocos.webp",
-   "date": "2026-12-07",
-   "route": "/projetos/dp-quebra-blocos",
-   "summary": "Quebra-blocos neon: 5 fases, 8 poderes, 3 raquetes com habilidades e multibola.",
-   "title": "DPQuebra-Blocos",
-   "type": "app",
-   "version": "v1.0.0"
-  },
-  {
-   "badge": "NOVO",
-   "cover": "/assets/dp-campo-minado.webp",
-   "date": "2026-12-07",
-   "route": "/projetos/dp-campo-minado",
-   "summary": "O clássico campo minado: 3 níveis, primeiro toque sempre seguro e melhores tempos por nível.",
-   "title": "DPCampoMinado",
-   "type": "app",
-   "version": "v1.0.0"
-  },
-  {
-   "badge": "NOVO",
-   "cover": "/assets/dp-blocos.webp",
-   "date": "2026-12-07",
-   "route": "/projetos/dp-blocos",
-   "summary": "Peças que caem: rotações com impulsos de parede, peça fantasma, guardar peça e 4 velocidades.",
-   "title": "DPBlocos",
-   "type": "app",
-   "version": "v1.0.0"
-  },
-  {
-   "badge": "NOVO",
-   "cover": "/assets/dp-jogos.webp",
-   "date": "2026-12-07",
-   "route": "/projetos/dp-jogos",
-   "summary": "Hub com 7 jogos clássicos offline: Empurra-Caixas, Reversi, Cinco em Linha, Nonograma, Combina 3, Pingue-Pongue e Sequência de Cores, com recordes locais por jogo.",
-   "title": "DPJogos",
-   "type": "app",
-   "version": "v1.0.1"
-  },
-  {
-   "badge": "NOVO",
-   "cover": "/assets/dp-quiz.webp",
-   "date": "2026-12-07",
-   "route": "/projetos/dp-quiz",
-   "summary": "Quiz de conhecimentos gerais em português: 8 categorias, 3 dificuldades, timer, explicações, conquistas e recordes por categoria — 100% offline.",
-   "title": "DPQuiz",
-   "type": "app",
-   "version": "v1.0.0"
-  },
-  {
-   "badge": "NOVO",
-   "cover": "/assets/dp-curta.webp",
-   "date": "2026-12-07",
-   "route": "/projetos/dp-curta",
-   "summary": "Editor de vídeo 100% offline: linha do tempo com vídeos e fotos, cortes por clipe, filtros, textos sobre o vídeo, formatos 16:9/9:16/1:1 e exportação WebM em tempo real.",
-   "title": "DPCurta",
-   "type": "app",
-   "version": "v1.0.2"
-  },
-  {
-   "badge": "RENOMEADO",
-   "cover": "/assets/dp-rafael.webp",
-   "date": "2026-12-07",
-   "route": "/projetos/dp-rafael",
-   "summary": "Assistente pessoal do ecossistema (antes DP Anselmo): conversa por voz e texto em português, busca web real, notas, listas, lembretes, rascunhos e resumos salvos no aparelho, e skills novas em JSON.",
-   "title": "DP Rafael",
-   "type": "app",
-   "version": "v1.0.2"
-  },
-  {
-   "badge": "NOVO",
-   "cover": "/assets/dp-financas.webp",
-   "date": "2026-12-07",
-   "route": "/projetos/dp-financas",
-   "summary": "Controle financeiro pessoal offline: Safe-to-Spend semanal, patrimônio líquido, planejador de dívidas, contas fixas, metas e valores emprestados — em reais, sem conta.",
-   "title": "DPFinanças",
-   "type": "app",
-   "version": "v1.0.2"
-  },
-  {
-   "badge": "NOVA VERSÃO",
-   "cover": "/assets/command-center.webp",
-   "date": "2026-12-07",
-   "route": "/projetos/dpcorp-command-center",
-   "summary": "Redesign completo: 5 abas, lançador com detecção de instalado, instalador local de APKs, Configurações com tema claro/escuro e idioma pt/en/es, e manual interno em 13 passos.",
-   "title": "DPCorp Command Center",
-   "type": "app",
-   "version": "v2.5.0"
-  },
-  {
-   "badge": "RELANÇAMENTO",
-   "cover": "/assets/logos/preco-certo-pro.webp",
-   "date": "2026-12-07",
-   "route": "/projetos/preco-certo-pro",
-   "summary": "Relançamento com a verdade corrigida: scanner EAN offline de verdade, consulta à Loja e ao Ri Happy Digital, manual completo em 10 passos, prints reais e destaque na home.",
-   "title": "Preço Certo Pro",
-   "type": "app",
-   "version": "v1.3.0"
-  }
- ]
+  "_comment": "Fonte de dados da aba Novidades (/novidades). Ordem: do lançamento MAIS RECENTE para o mais antigo. Para anunciar um lançamento novo, adicione um objeto no TOPO desta lista (e, se quiser, um <item> no feed.xml). Campos: title, type (app|jogo|projeto|portal), version, date (AAAA-MM-DD), cover (capa em /assets — exibida quando o arquivo já estiver no GitHub; sem o arquivo, o cartão mostra o monograma), route, summary, badge.",
+  "items": [
+    {
+      "title": "Download liberado para todos os aplicativos",
+      "version": "35 apps",
+      "date": "2026-12-15",
+      "type": "portal",
+      "route": "/projetos/proa-livre",
+      "cover": "/assets/logos/proa-livre.webp",
+      "summary": "Agora todos os aplicativos do grupo têm download direto do APK na página de cada um e atualização que baixa sozinha no app, com confirmação do Android. Sem conta obrigatória.",
+      "badge": "NOVIDADE"
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "⛵ Proa Livre v1.2.7: verificar atualização sempre responde",
+      "texto": "Ao tocar em Verificar agora, o Proa mostra na hora que está verificando e deixa o resultado na tela: já atualizado, nova versão com o caminho para instalar, ou o erro com o motivo. Nada de clique sem resposta."
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "PiraCidade — instrutor de rope jump em Limeira em 15/12/2026",
+      "texto": "Nova notícia no PiraCidade: instrutor acusado em salto de rope jump sem cordas, em caso relacionado a Limeira, será solto por ordem judicial, com crédito e link para a fonte original.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "⛵ Proa Livre v1.2.6: tamanho da letra e zoom",
+      "texto": "Em Configurações, A− e A+ ajustam a letra de 70% a 200% com percentual e prévia na tela. Vale para a página aberta e para os menus, fica salvo no aparelho e funciona com o controle da Fire TV."
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "⛵ Proa Livre v1.2.5: espelhar a tela ao vivo na TV",
+      "texto": "Pareie com o Proa Livre da TV e toque em Espelhar minha tela lá: sua navegação aparece ao vivo na TV, acompanhando o que você faz no celular. DLNA segue só para vídeo — ele não espelha tela."
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "⛵ Proa Livre v1.2.4 — pareou, controlou",
+      "type": "app",
+      "version": "v1.2.4",
+      "cover": "/assets/proa-livre.webp",
+      "route": "/projetos/proa-livre",
+      "summary": "Selecione o aparelho, digite só o código e toque em Parear e controlar: o controle grande abre direto, sem pedir endereço de novo, e o aparelho conhecido reconecta sozinho.",
+      "badge": "Atualização"
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "⛵ Proa Livre v1.2.3: controle entre aparelhos endurecido",
+      "texto": "O código de pareamento agora vale 5 minutos, é de uso único, 5 erros bloqueiam por 5 minutos e a TV pede confirmação Permitir antes de liberar o controle por 2 horas. Selecionar o aparelho continua preenchendo o endereço: você digita só o código, ou usa o QR."
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "⛵ Proa Livre v1.2.2: Transmitir com resposta",
+      "texto": "O botão Transmitir (DLNA) não fica mais sem ação: a busca de TVs tem prazo, mostra procurando/nenhuma TV com instrução/enviando/transmitindo e erro com motivo. Página comum não é enviada como vídeo — para abrir página na TV, envie o link pelo Controle entre aparelhos."
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "⛵ Proa Livre v1.2.1: selecionar aparelho preenche sozinho",
+      "texto": "No controle entre aparelhos, tocar num aparelho descoberto preenche endereço e porta automaticamente: você digita só o código mostrado nele. A atualização também passou a explicar o caminho de instalação em vez de não ter ação."
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "⛵ Proa Livre v1.2.0: acha os aparelhos da rede",
+      "texto": "Procurar aparelhos encontra outro Proa Livre sozinho na mesma rede, pareamento por QR code e endereço+código de reserva. DLNA com busca mais forte e aviso claro quando o roteador isola os aparelhos."
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "⛵ Proa Livre v1.1.0: QR code e imagem",
+      "texto": "Agora o navegador lê QR code e código de barras pela câmera (permissão só ao usar, leitura local, link só abre com confirmação) e reconhece imagem no aparelho: código da imagem, tamanho e cores. Sem enviar imagem para servidor nosso. Na Fire TV, escaneie pelo celular."
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "PiraCidade — merenda escolar de Araras em 15/12/2026",
+      "texto": "Nova notícia no PiraCidade: merenda escolar de Araras tem 53,73% das compras vindas da agricultura familiar, com crédito e link para a fonte original.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "Central DPCorp v2.0.3 — informações carregando por completo",
+      "texto": "Correção na Central DPCorp: catálogo de 82 ativos, gráfico por categoria, Pendências & Ações e aba Funciona na Fire TV agora carregam dentro do aplicativo, mesmo sem conexão, e atualizam pela fonte do portal quando há rede.",
+      "link": "/app/",
+      "categoria": "Aplicativos"
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "⛵ Proa Livre: nosso navegador para celular, computador e Fire TV",
+      "texto": "Navegador leve e rápido, feito para a Fire TV não travar: bloqueio de anúncios, abas, favoritos, downloads com instalar APK, modo desktop/celular, vídeo em miniatura, controle do celular para a TV na mesma rede, transmissão DLNA e senha opcional local. Sem conta, sem rastreador nosso. Selo Pronto para Fire TV."
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "PiraCidade — três notícias de Araras em 15/12/2026",
+      "texto": "Novas notícias no PiraCidade: em Araras, patrulhamento tático localiza homem procurado pela Justiça, moradores registram descarte irregular de lixo na Avenida Francisco Borges e denúncia leva à localização de criança de 2 anos com hematomas, com crédito e link para a fonte original.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "📺 Funciona na Fire TV: Arquivo Fácil e CineCasa prontos para o controle remoto",
+      "texto": "Nova aba Funciona na Fire TV no portal e na Central, com o selo Pronto para Fire TV. Arquivo Fácil v2.4.11 e CineCasa v1.4.4 ganharam navegação completa pelas setas, OK e Voltar, foco visível grande e layout de TV leve e rápido. Os demais aplicativos entram em lotes, só com o selo depois de validados no controle.",
+      "link": "/fire-tv",
+      "categoria": "Fire TV"
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "PiraCidade — atendimento odontológico para autistas em Leme em 15/12/2026",
+      "texto": "Nova notícia no PiraCidade: Leme amplia o atendimento odontológico voltado a pessoas autistas, com crédito e link para a fonte original.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "PiraCidade — Waze for Cities em Limeira e Rua do Porto em 15/12/2026",
+      "texto": "Novas notícias no PiraCidade: reforço do Waze for Cities para motoristas de Limeira em períodos de chuva e comerciantes cobrando planejamento após alagamento na Rua do Porto, em Piracicaba, com crédito e link para as fontes originais.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "PiraCidade — Primeira unidade do Oba Hortifruti em Rio Claro em 15/12/2026",
+      "texto": "Nova notícia no PiraCidade: Rio Claro recebe a primeira unidade do Oba Hortifruti, com proposta Farm, com crédito e link para a fonte original.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "PiraCidade — Brinquedos para 36 mil alunos, Poupatempo Móvel e auxílio emergencial ampliado em Piracicaba em 15/12/2026",
+      "texto": "Novas notícias no PiraCidade: brinquedos chegam a 36 mil estudantes da rede municipal de Piracicaba, o Poupatempo Móvel atende a partir de 16/12 moradores atingidos pelas cheias e a Prefeitura propõe estender o auxílio emergencial de até R$ 3 mil à Rua do Porto e à Zona Rural, com crédito e link para as fontes originais.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "PiraCidade — Varejão da Paulista ganhará praça de alimentação e Limeira prepara Defesa Civil para o El Niño em 15/12/2026",
+      "texto": "Novas notícias no PiraCidade: o Varejão Municipal da Paulista ganhará uma praça de alimentação coberta em Piracicaba, e Limeira mobilizou a Defesa Civil municipal para preparar a resposta ao El Niño, com crédito e link para as fontes originais.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "PiraCidade — Piracicaba fecha três avenidas após chuvas e OSP encerra temporada com O Quebra-Nozes em 15/12/2026",
+      "texto": "Novas notícias no PiraCidade: Piracicaba fecha três avenidas após 65,8 mm de chuva e mantém limpeza nos bairros, e a OSP encerra a Temporada 2026 com O Quebra-Nozes ao lado da Cedan, com crédito e link para as fontes originais.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "PiraCidade — Piracicaba campeã no triatlo e no Interpraias e ponte interditada em Limeira em 15/12/2026",
+      "texto": "Novas notícias no PiraCidade: Piracicaba campeã da Copa Interior de Triatlon e de duas categorias do Interpraias, e ponte destruída pela chuva com interdição na LIM-462, em Limeira, com crédito e link para as fontes originais.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "PiraCidade — temporal em Limeira é atribuído a microexplosão atmosférica em 15/12/2026",
+      "texto": "Nova notícia no PiraCidade: o temporal com alagamentos em Limeira é atribuído a uma microexplosão atmosférica, com crédito e link para a fonte original.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "PiraCidade — chuvas afetam unidades de saúde de Limeira e alerta amarelo em Piracicaba em 15/12/2026",
+      "texto": "Novas notícias no PiraCidade: chuvas afetam aparelhos e abastecimento de água em unidades de saúde de Limeira, Piracicaba entra em alerta amarelo de tempestade e a agenda de Natal terá 13 atividades gratuitas, com crédito e link para as fontes originais.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "PiraCidade — mutirão de saúde em Piracicaba passa de 3,7 mil procedimentos em 15/12/2026",
+      "texto": "Nova notícia no PiraCidade: mutirão de saúde em bairros de Piracicaba afetados por alagamentos passou de 3,7 mil procedimentos, com crédito e link para a fonte original.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "PiraCidade — alagamentos no Morumbi em Piracicaba e rio transbordando em Capivari em 15/12/2026",
+      "texto": "Novas notícias no PiraCidade: alagamentos no Morumbi em Piracicaba e rio transbordando em Capivari após as chuvas, além de Limeira, Águas de São Pedro e Paixão de Cristo 2027, com crédito e link para a fonte original de cada notícia.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "PiraCidade — procurado detido em Pirassununga, armas apreendidas em Rio Claro e mulher morta após agressão em Piracicaba em 15/12/2026",
+      "texto": "Novas notícias no PiraCidade: procurado detido pela PM em Pirassununga durante a Operação Impacto; armas e munições apreendidas em Rio Claro em operação do 10º BAEP com o GAECO; e mulher morta após agressão em motel de Piracicaba, com crédito e link para a fonte original de cada notícia.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "PiraCidade — serviços do Semae em Piracicaba e adolescente apreendido em Araras em 15/12/2026",
+      "texto": "Novas notícias no PiraCidade: o Semae divulgou onde fará manutenções e reparos nesta terça-feira (15) em Piracicaba; em Araras, um adolescente de 17 anos foi apreendido sob suspeita de matar um jovem com um golpe de faca, com crédito e link para a fonte original de cada notícia.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "PiraCidade — Rio Piracicaba acima de 5 metros e rodovia liberada em Limeira em 15/12/2026",
+      "texto": "Novas notícias no PiraCidade: o Rio Piracicaba passou de 5 metros e transbordou, com interdições no trânsito; em Limeira, a Rodovia José Santa Rosa foi liberada após 110 milímetros de chuva em seis horas e a terça-feira (15) tem Mostra de Dança do SESI e Kids Pop, com crédito e link para a fonte original de cada notícia.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "PiraCidade — acessos de Botucatu para Piracicaba interditados em 15/12/2026",
+      "texto": "Nova notícia no PiraCidade: os acessos de Botucatu e região para Piracicaba seguem interditados, sem previsão de liberação informada, com crédito e link para a fonte original.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "PiraCidade — Força Tática detém procurado em Araras em 15/12/2026",
+      "texto": "Nova notícia no PiraCidade: em Araras, a Força Tática deteve um procurado pela Justiça com condenação superior a nove anos, com crédito e link para a fonte original.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "PiraCidade — Chuva forte e alagamentos em Limeira em 15/12/2026",
+      "texto": "Nova notícia no PiraCidade: Limeira registra 110 mm de chuva em menos de seis horas e tem alagamentos, com crédito e link para a fonte original.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "Começa Certo v1.1.0: página do negócio com personalidade",
+      "texto": "Capa ilustrada própria por categoria, agendamento em passos com código de reserva, agenda em linha do tempo, caixa com gráfico de 7 dias, comissões em barras e temas prontos por categoria — nos dois negócios de exemplo, Barbearia do Zé e Unhas da Bia. Demonstração/piloto offline, sem conta obrigatória e sem comissão.",
+      "link": "/projetos/comeca-certo",
+      "categoria": "Comercial"
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "Começa Certo: agendamento e gestão para quem está começando",
+      "texto": "Novo departamento para pequenos comerciantes iniciantes — barbearia, unhas, salão, estética e pet — com a marca de cada negócio, agenda, caixa e comissões, sem comissão nenhuma e grátis para começar. Primeira versão em demonstração/piloto offline, sem conta obrigatória. Ecossistema vai a 81 ativos (79 públicos).",
+      "link": "/projetos/comeca-certo",
+      "categoria": "Comercial"
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "Lote 3: mais 10 jogos com download liberado",
+      "texto": "Chegaram Corre, Dino!, Voo Curto, Cinco em Linha, Bate Toupeira, Saída Certa, Libera o Rei, Cesta Certa, Banana Voadora, Peixe Faminto, Defende a Horta. Todos com identidade própria, pt/en/es, tema claro/escuro/automático, manual visual anotado, offline e sem conta obrigatória. Catálogo de jogos vai a 41 e o ecossistema a 80 ativos (78 públicos).",
+      "link": "/#ecossistema",
+      "categoria": "Jogos"
+    },
+    {
+      "data": "2026-12-14",
+      "titulo": "Lote 2: 10 novos jogos com download liberado",
+      "texto": "Chegaram Rei da Praça, Damas da Feira, Vira-Vira, Paciência Boa, Liga Peças, Pinta Grade, Empurra Caixa, Bolhas do Céu, Trinca Doce, Caminho Curto. Todos com identidade própria, pt/en/es, tema claro/escuro/automático, manual visual anotado, offline e sem conta obrigatória. Catálogo de jogos vai a 31 e o ecossistema a 70 ativos (68 públicos).",
+      "link": "/#ecossistema",
+      "categoria": "Jogos"
+    },
+    {
+      "data": "2026-12-14",
+      "titulo": "Arrobas oficiais alinhados: PiraCidade @piracidadeoficial e RBCTC @rbctc.oficial",
+      "texto": "Textos do portal alinhados aos arrobas oficiais: PiraCidade no Instagram @piracidadeoficial e revista RBCTC no Instagram @rbctc.oficial, com botões ativados na home, no contato e no portfólio.",
+      "link": "/portfolio",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-14",
+      "titulo": "PiraCidade — Previdência de Piracicaba e Turismo de Limeira em 14/12/2026",
+      "texto": "Novas notícias no PiraCidade: Câmara de Piracicaba aprova em definitivo a reforma da Previdência municipal e Limeira define Ricardo Victoreti como secretário interino de Turismo e Eventos, com crédito e link para a fonte original.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-14",
+      "titulo": "PiraCidade — notícias da região de 14/12/2026",
+      "texto": "Edição de 14/12/2026 do PiraCidade: ajuda do Fundo Social às famílias atingidas pelas cheias, limpeza na Rua do Porto e nos bairros Morumbi e Maracanã, obra no córrego Itapeva, nova rede de água em Santa Teresinha, 55º SAC na Pinacoteca, curso para feirantes e notícias de Araras e Limeira, com crédito e link para a fonte original.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-14",
+      "titulo": "10 jogos novos no catálogo (lote 1)",
+      "texto": "Soma!, Trilha Verde, Empilha!, Quebra-Muro, Pingue-Pongue, Campo Limpo, Nove Certo, Pares do Quintal, Palavra do Dia e Quatro em Linha: identidade própria, pt/en/es, offline e sem conta obrigatória.",
+      "link": "/#ecossistema",
+      "categoria": "Jogos"
+    },
+    {
+      "data": "2026-12-13",
+      "titulo": "Textos do portal atualizados: backend próprio no Supabase",
+      "texto": "Revisamos os textos de todo o portal: os aplicativos seguem offline-first, sem login obrigatório e sem nuvem obrigatória, e o backend do ecossistema é o Supabase, com login opcional.",
+      "link": "/atualizacoes",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-13",
+      "titulo": "Segurança reforçada em toda a frota de aplicativos",
+      "texto": "Todos os aplicativos foram rebuildados com download de atualização só de fonte autorizada e conferência de pacote e assinatura antes de instalar. Instale por cima: dados e configurações ficam preservados.",
+      "link": "/atualizacoes",
+      "categoria": "Segurança"
+    },
+    {
+      "title": "Versão exibida corrigida nos 8 jogos",
+      "version": "8 jogos",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/projetos/dobra",
+      "cover": "/assets/logos/dobra.webp",
+      "summary": "Dobra!, Desarma!, Sucuri, Desliza, Lembra!, Rebate!, Grade Nove e Sabe Mais ganharam uma correção: a versão exibida nas configurações agora acompanha a versão instalada, e o aviso de atualização só aparece quando há versão nova de verdade. Download direto na página de cada jogo, grátis e sem conta.",
+      "badge": "NOVIDADE"
+    },
+    {
+      "title": "Correção da versão exibida em 10 aplicativos",
+      "version": "10 apps",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/projetos/aegis-core",
+      "cover": "/assets/logos/aegis-core.webp",
+      "summary": "Correção para Higiene Digital, Silêncio Total, CineCasa, Decupagem, CortaCena, Pode Gastar, MultiTela, Rede em Foco, Protocolo, Ponto de Partida: as configurações passam a mostrar a versão instalada correta, sem indicar atualização disponível sem necessidade. Instala por cima, dados preservados.",
+      "badge": "ATUALIZAÇÃO"
+    },
+    {
+      "title": "Segurança reforçada em 13 aplicativos",
+      "version": "13 apps",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/projetos/rafael",
+      "cover": "/assets/logos/rafael.webp",
+      "summary": "Nova versão com segurança reforçada para TurnoCerto, Aconchego, Rascunho, FalaPro, Dpify, EscalaFlow 5x2, Look Beer®, Look BrewLab 4.0, NoAr, Rafael, GiroSync Global, KineticPulse, TouchLab: atualização automática só de fontes autorizadas, com conferência de pacote e assinatura antes de instalar. Instala por cima, dados preservados.",
+      "badge": "ATUALIZAÇÃO"
+    },
+    {
+      "title": "Segurança reforçada em 12 aplicativos",
+      "version": "12 apps",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/projetos/aegis-core",
+      "cover": "/assets/logos/aegis-core.webp",
+      "summary": "Nova versão com segurança reforçada para Higiene Digital, Silêncio Total, CineCasa, Decupagem, CortaCena, Arquivo Fácil, Pode Gastar, Margem Livre, MultiTela, Rede em Foco, Protocolo, Ponto de Partida: atualização automática só de fontes autorizadas, com conferência de pacote e assinatura antes de instalar. Instala por cima, dados preservados.",
+      "badge": "ATUALIZAÇÃO"
+    },
+    {
+      "title": "Segurança reforçada nos jogos e no Command Center",
+      "version": "8 jogos + Command Center",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/projetos/dobra",
+      "cover": "/assets/logos/dobra.webp",
+      "summary": "Dobra!, Desarma!, Sucuri, Desliza, Lembra!, Rebate!, Grade Nove, Sabe Mais e o Command Center ganharam atualização de segurança: download de atualização só de fontes autorizadas, com conferência de pacote e assinatura antes de instalar. Jogos com download direto na página de cada um, grátis e sem conta.",
+      "badge": "NOVIDADE"
+    },
+    {
+      "title": "Capas e logos novos em todas as páginas",
+      "version": "portal",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/",
+      "cover": "/assets/mesa-de-jogos.webp",
+      "summary": "As capas e logos novos dos cards agora aparecem também nas páginas internas: outros projetos da frente, anterior/próximo, status e novidades, sem escudo repetido nem imagem quebrada.",
+      "badge": "NOVIDADE"
+    },
+    {
+      "title": "Backend Fase 2 ligado: Supabase no painel do dono",
+      "version": "portal",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/admin/",
+      "summary": "O painel do dono ganhou a seção do Supabase: projeto próprio ligado com chave pública e login opcional, com a Fase 1 (Apps Script + Planilhas) mantida como fallback.",
+      "badge": "NOVIDADE"
+    },
+    {
+      "title": "Sobre e páginas institucionais no padrão visual da home",
+      "version": "portal",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/sobre",
+      "cover": "/assets/command-center.webp",
+      "summary": "A página Sobre e as demais páginas institucionais ganharam o estilo da página inicial: hero com respiro, cards visuais das cinco frentes e cor de identidade em cada seção.",
+      "badge": "NOVIDADE"
+    },
+    {
+      "title": "Portal próprio da RBCTC no ar",
+      "version": "portal",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/rbctc",
+      "cover": "/assets/logos/rbctc.webp",
+      "summary": "A Revista Brasileira de Ciência e Tecnologia Cervejeira ganhou portal próprio em endereço temporário, com identidade editorial completa, 30 artigos republicados em acesso aberto com crédito, 28 referências internacionais, normas de submissão e leitura dentro do portal.",
+      "badge": "NOVIDADE"
+    },
+    {
+      "title": "Cards do portal com logo e capa próprios",
+      "version": "portal",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/",
+      "cover": "/assets/mesa-de-jogos.webp",
+      "summary": "Auditoria dos 48 cards públicos: nenhum logo repetido, nenhum monograma genérico e nenhuma capa cortada, pálida ou vazia. Higiene Digital e Silêncio Total ganharam símbolos distintos e Rede em Foco saiu do escudo repetido.",
+      "badge": "NOVIDADE"
+    },
+    {
+      "title": "Home do portal vira vitrine das cinco frentes",
+      "version": "portal",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/",
+      "cover": "/assets/command-center.webp",
+      "summary": "A página principal ganhou seção visual das cinco frentes do grupo (Aplicativos, Look Beer®, RBCTC, PiraCidade e Olhar Atento), cards de projeto com a cor de identidade de cada app e contadores conferidos.",
+      "badge": "NOVIDADE"
+    },
+    {
+      "title": "Selo novo do Projeto Olhar Atento",
+      "version": "portal",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/projetos/olhar-atento",
+      "summary": "O Projeto Olhar Atento ganhou selo novo desenhado: círculo verde e amarelo do cordão de girassol, infinito arco-íris e o nome do projeto legível, no card da home, na página da causa e na galeria da Look Beer.",
+      "badge": "NOVIDADE"
+    },
+    {
+      "title": "🌻 Girassol Calmo — jardim sensorial do Olhar Atento",
+      "version": "v1.0.0",
+      "date": "2026-12-13",
+      "type": "lancamento",
+      "route": "/projetos/girassol-calmo",
+      "cover": "/assets/girassol-calmo.webp",
+      "summary": "Primeira atividade calma do Projeto Olhar Atento: plante flores por toque, mude o céu e ouça sons suaves se quiser — sem pontos, sem tempo, sem como perder. Grátis, offline, sem login e sem coleta. Download liberado na página.",
+      "badge": "NOVIDADE"
+    },
+    {
+      "title": "Olhar Atento em destaque na home do portal",
+      "version": "portal",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/projetos/olhar-atento",
+      "cover": "data:image/webp;base64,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",
+      "summary": "O card do Projeto Olhar Atento na home ganhou fundo personalizado da causa: ilustração do cordão de girassol sobre o infinito arco-íris, selo do projeto visível, faixa do cordão e contraste forte.",
+      "badge": "NOVIDADE"
+    },
+    {
+      "title": "PiraCidade — modo escuro e idiomas",
+      "version": "portal",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/piracidade",
+      "cover": "/assets/piracidade-capa.webp",
+      "summary": "O PiraCidade ganhou tema claro, escuro e automático e idiomas português, inglês e espanhol, com a escolha salva no aparelho.",
+      "badge": "NOVIDADE"
+    },
+    {
+      "title": "Projeto Olhar Atento — página da causa redesenhada",
+      "version": "portal",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/projetos/olhar-atento",
+      "cover": "data:image/webp;base64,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",
+      "summary": "A página do Projeto Olhar Atento ganhou identidade própria da causa: cordão de girassol como fio condutor, infinito arco-íris, quebra-cabeça, imagens ilustrativas acolhedoras e tema claro/escuro acessível.",
+      "badge": "NOVIDADE"
+    },
+    {
+      "title": "PiraCidade — imagem e notícia de cada cidade",
+      "version": "portal",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/piracidade",
+      "cover": "/assets/piracidade-capa.webp",
+      "summary": "Cada uma das 24 cidades da RMP ganhou imagem própria no banner da sua página e notícia recente da cidade, lida dentro do PiraCidade com resumo, pontos principais e crédito à fonte.",
+      "badge": "NOVIDADE"
+    },
+    {
+      "title": "PiraCidade — página de cada cidade",
+      "version": "portal",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/piracidade",
+      "cover": "/assets/piracidade-capa.webp",
+      "summary": "As 24 cidades da RMP agora abrem a página de cada cidade dentro do PiraCidade: cor e motivo da bandeira, apelido verificado quando existe, tempo da cidade e só as notícias dela nesta edição.",
+      "badge": "NOVIDADE"
+    },
+    {
+      "title": "DPCorp agora se apresenta de São Paulo/SP, Brasil",
+      "version": "portal",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/contato",
+      "cover": "/assets/logo-dpcorp.webp",
+      "summary": "A localização pública do grupo passa a ser São Paulo/SP, Brasil em todo o portal e na fonte única dos apps. As frentes com identidade própria não mudam: o PiraCidade segue sendo o portal de notícias de Piracicaba e da RMP e a Look Beer® segue cervejaria artesanal de Piracicaba/SP.",
+      "badge": "NOVIDADE"
+    },
+    {
+      "title": "Página do Facebook da DPCorp no ar",
+      "version": "portal",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/contato",
+      "cover": "/assets/logo-dpcorp.webp",
+      "summary": "A DPCorp — Grupo DP agora também está no Facebook: página oficial com lançamentos e atualizações dos apps e jogos. Siga em https://www.facebook.com/profile.php?id=61597219213300",
+      "badge": "NOVIDADE"
+    },
+    {
+      "title": "Dobra! VR — piloto Meta Quest",
+      "version": "WebXR",
+      "date": "2026-12-13",
+      "type": "jogo",
+      "route": "/quest/dobra",
+      "cover": "/assets/logos/dobra.webp",
+      "summary": "Piloto WebXR do Dobra! para Meta Quest: tabuleiro 2048 flutuante, apontar e clicar com controle ou mãos; funciona também no navegador comum, sem login e sem telemetria. Vitrine para testar a plataforma — ainda não é o jogo da loja Meta Horizon.",
+      "badge": "NOVO"
+    },
+    {
+      "title": "CapaPronta",
+      "version": "v1.0.7",
+      "date": "2026-12-13",
+      "type": "app",
+      "route": "/projetos/capa-pronta",
+      "cover": "/assets/logos/capa-pronta.webp",
+      "summary": "Nova identidade “Estúdio de Capas”: logo próprio, tela inicial explicativa, tema automático, manual visual anotado e rodapé do grupo.",
+      "badge": "ATUALIZAÇÃO"
+    },
+    {
+      "title": "Mesa de Jogos",
+      "version": "v1.0.7",
+      "date": "2026-12-13",
+      "type": "app",
+      "route": "/projetos/mesa-de-jogos",
+      "cover": "/assets/logos/mesa-de-jogos.webp",
+      "summary": "Nova identidade “Mesa de Feltro”: logo próprio, tela inicial explicativa, tema automático, manual visual anotado e rodapé do grupo.",
+      "badge": "ATUALIZAÇÃO"
+    },
+    {
+      "title": "CaixaPronta",
+      "version": "v1.0.6",
+      "date": "2026-12-13",
+      "type": "app",
+      "route": "/projetos/caixa-pronta",
+      "cover": "/assets/logos/caixa-pronta.webp",
+      "summary": "Nova identidade “Balcão Vivo”: logo próprio, tela inicial explicativa, tema automático, manual visual anotado e rodapé do grupo.",
+      "badge": "ATUALIZAÇÃO"
+    },
+    {
+      "title": "DPCorp no Instagram",
+      "version": "@grupodpcorp",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/portfolio",
+      "cover": "/assets/logo-dpcorp.webp",
+      "summary": "Perfil oficial do grupo no ar: foto, bio e link do portal atualizados.",
+      "badge": "NOVO"
+    },
+    {
+      "title": "Retoca",
+      "version": "v1.0.8",
+      "date": "2026-12-13",
+      "type": "app",
+      "route": "/projetos/retoca",
+      "cover": "/assets/logos/retoca.webp",
+      "summary": "Painel de Configurações com botão fechar visível, aviso de atualização ao abrir e versão coerente.",
+      "badge": "ATUALIZAÇÃO"
+    },
+    {
+      "title": "RBCTC",
+      "version": "Journal v1.0.12 · Portal v1.1.3",
+      "date": "2026-12-13",
+      "type": "app",
+      "route": "/projetos/rbctc",
+      "cover": "/assets/logos/rbctc.webp",
+      "summary": "Identidade visual da revista restaurada: azul petróleo, âmbar cervejeiro e verde biotecnologia, marca hexagonal e manual visual anotado — na página, no Journal e no Portal.",
+      "badge": "ATUALIZAÇÃO"
+    },
+    {
+      "title": "PiraCidade — endereço temporário",
+      "version": "portal",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/piracidade",
+      "cover": "/assets/piracidade-capa.webp",
+      "summary": "O portal de notícias de Piracicaba e das 24 cidades da RMP ganhou um endereço temporário dentro do portal do grupo, com identidade própria, notícias da região com crédito e link para a fonte original, tempo e Instagram @piracidades, enquanto o domínio definitivo não vem.",
+      "badge": "NOVIDADE"
+    },
+    {
+      "title": "Jogos DPCorp — download liberado",
+      "version": "10 jogos",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/projetos/mesa-de-jogos",
+      "cover": "/assets/logos/mesa-de-jogos.webp",
+      "summary": "Os 10 jogos do grupo agora têm download direto do APK na página de cada um: Mesa de Jogos, Sabe Mais, Sucuri, Rebate!, Desarma!, Linha Certa, Dobra!, Grade Nove, Lembra! e Desliza. Grátis, offline e sem conta.",
+      "badge": "NOVIDADE"
+    },
+    {
+      "title": "PingRadar",
+      "version": "v1.3.9",
+      "date": "2026-12-13",
+      "type": "app",
+      "route": "/projetos/dpradar",
+      "cover": "/assets/logos/dpradar.webp",
+      "summary": "Nova identidade “Sinal Vivo”: logo radar com varredura, tela inicial que explica o que mede, tema automático, manual visual anotado e rodapé do grupo.",
+      "badge": "ATUALIZAÇÃO"
+    },
+    {
+      "title": "Dobra!",
+      "version": "v1.0.4",
+      "date": "2026-12-13",
+      "type": "app",
+      "route": "/projetos/dobra",
+      "cover": "/assets/logos/dobra.webp",
+      "summary": "Nova cara “Forno de Peças”, logo 2+2=4, manual com mapa anotado e o padrão novo do grupo: rodapé DPCorp com portal e redes vindos da fonte única data/grupo.json.",
+      "badge": "ATUALIZAÇÃO"
+    },
+    {
+      "title": "CortaCena",
+      "version": "v1.0.6",
+      "date": "2026-12-13",
+      "type": "app",
+      "route": "/projetos/corta-cena",
+      "cover": "/assets/logos/corta-cena.webp",
+      "summary": "Editor que se explica sozinho: exemplo pronto, corte por toque, música de fundo, desfazer e exportação MP4/WebM com compartilhar.",
+      "badge": "ATUALIZAÇÃO"
+    },
+    {
+      "title": "Portfólio do grupo",
+      "version": "portal",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/portfolio",
+      "cover": "/assets/logo-dpcorp.webp",
+      "summary": "Nova seção do portal reunindo as frentes do grupo com identidade própria: aplicativos DPCorp, Look Beer® / Look BrewLab 4.0, revista RBCTC e o PiraCidade, portal de notícias de Piracicaba e das 24 cidades da RMP, como projeto independente debaixo do grupo.",
+      "badge": "NOVIDADE"
+    },
+    {
+      "title": "Pode Gastar",
+      "version": "v1.0.5",
+      "date": "2026-12-13",
+      "type": "app",
+      "route": "/projetos/pode-gastar",
+      "cover": "/assets/logos/pode-gastar.webp",
+      "summary": "Nova identidade Semáforo do bolso: o envelope da semana em verde/amarelo/vermelho, abas com ícones, começo em 1 minuto e manual visual anotado com prints numerados botão a botão.",
+      "badge": "ATUALIZAÇÃO"
+    },
+    {
+      "title": "Ícones novos nos apps",
+      "version": "39 apps",
+      "date": "2026-12-13",
+      "type": "portal",
+      "route": "/atualizacoes",
+      "cover": "/assets/logos/dpcorp-command-center.webp",
+      "summary": "Os ícones instalados agora são o logo de cada app: símbolo próprio em adaptive icon (igual ao portal) e nome corrigido no launcher, em 39 apps. Instale por cima, sem desinstalar.",
+      "badge": "ATUALIZAÇÃO"
+    },
+    {
+      "title": "Linha Certa",
+      "version": "v1.0.4",
+      "date": "2026-12-13",
+      "type": "jogo",
+      "route": "/projetos/linha-certa",
+      "cover": "/assets/logos/linha-certa.webp",
+      "summary": "Personalidade neon violeta/rosa e controle por toque na tela: arraste para mover, toque para girar, deslize para cair ou guardar a peça.",
+      "badge": "ATUALIZAÇÃO"
+    },
+    {
+      "title": "Decupagem",
+      "version": "v1.0.7",
+      "date": "2026-12-13",
+      "type": "app",
+      "route": "/projetos/decupagem",
+      "cover": "/assets/logos/decupagem.webp",
+      "summary": "Nova cara “Claquete” e começo guiado: primeira tela explica o app, exemplo pronto de um toque e aba Entrega sem jargão — organizar vídeos ficou óbvio.",
+      "badge": "ATUALIZAÇÃO"
+    },
+    {
+      "title": "CineCasa",
+      "version": "v1.4.0",
+      "date": "2026-12-13",
+      "type": "app",
+      "route": "/projetos/auracast-tv",
+      "cover": "/assets/logos/auracast-tv.webp",
+      "summary": "Nova cara: identidade “Sessão em Casa” com letreiro âmbar e cortina bordô, ícone novo, tema claro/escuro/automático, fonte ajustável e verificação de atualização honesta — mesmas funções, com personalidade.",
+      "badge": "ATUALIZAÇÃO"
+    },
+    {
+      "title": "Retoca",
+      "version": "v1.0.6",
+      "date": "2026-12-13",
+      "type": "app",
+      "route": "/projetos/retoca",
+      "cover": "/assets/logos/retoca.webp",
+      "summary": "Nova cara: identidade própria coral e violeta, tela inicial “Sua foto, do seu jeito” com projetos recentes, abas com ícones e controles redesenhados — mesmas funções, com personalidade.",
+      "badge": "ATUALIZAÇÃO"
+    },
+    {
+      "title": "Rafael",
+      "version": "v1.0.7",
+      "date": "2026-12-13",
+      "type": "app",
+      "route": "/projetos/rafael",
+      "cover": "/assets/logos/rafael.webp",
+      "summary": "Conversa contínua por voz: toque em Conversar e o Rafael ouve, responde falando e volta a ouvir sozinho, com indicador Ouvindo/Pensando/Falando, botão Parar sempre visível e erros de voz explicados no chat.",
+      "badge": "ATUALIZAÇÃO"
+    },
+    {
+      "title": "GiroSync Global",
+      "version": "v2.0.5",
+      "date": "2026-12-12",
+      "type": "app",
+      "route": "/projetos/girosync",
+      "cover": "/assets/logos/girosync.webp",
+      "summary": "Sem sincronização remota e sem simulação: inventário 100% local e offline, exportar/importar por arquivo de verdade, sem CDN. A única rede é a verificação de atualização.",
+      "badge": "ATUALIZAÇÃO"
+    },
+    {
+      "title": "Higiene Digital",
+      "version": "v1.0.7",
+      "date": "2026-12-12",
+      "type": "app",
+      "route": "/projetos/aegis-core",
+      "cover": "/assets/logos/aegis-core.webp",
+      "summary": "Auditoria real do aparelho: apps e permissões sensíveis, instalador, bloqueio de tela, criptografia, patch, VPN/DNS — cada achado abre o ajuste certo. Lembrete em segundo plano com alarme e notificação. Sem promessa de CVE.",
+      "badge": "ATUALIZAÇÃO"
+    },
+    {
+      "title": "Silêncio Total",
+      "version": "v1.0.7",
+      "date": "2026-12-12",
+      "type": "app",
+      "route": "/projetos/aegis-core",
+      "cover": "/assets/logos/aegis-core.webp",
+      "summary": "Foco real: liga e desliga o Não Perturbe do Android com temporizador e agendamento diário em segundo plano. Não bloqueia outros apps nem anúncios dentro deles — declarado.",
+      "badge": "ATUALIZAÇÃO"
+    },
+    {
+      "title": "KineticPulse",
+      "version": "v1.0.8",
+      "date": "2026-12-12",
+      "type": "app",
+      "route": "/projetos/kinetic-pulse",
+      "cover": "/assets/logos/kinetic-pulse.webp",
+      "summary": "Sensores reais de movimento (acelerômetro/giroscópio com taxa medida), medição nativa de tela/toque, painel recolhível e Parar tudo que encerra sensores e testes.",
+      "badge": "ATUALIZAÇÃO"
+    },
+    {
+      "title": "TouchLab",
+      "version": "v1.0.8",
+      "date": "2026-12-12",
+      "type": "app",
+      "route": "/projetos/touchlab",
+      "cover": "/assets/logos/touchlab.webp",
+      "summary": "Medição nativa real: taxa de atualização da tela, frames e toque com timestamps do Android, painel recolhível e botão Parar tudo. Estimativas rotuladas, sem calibração falsa.",
+      "badge": "ATUALIZAÇÃO"
+    },
+    {
+      "title": "DPCorp Command Center",
+      "version": "v2.5.1",
+      "date": "2026-12-12",
+      "type": "app",
+      "route": "/projetos/dpcorp-command-center",
+      "cover": "/assets/logos/dpcorp-command-center.webp",
+      "summary": "Agora valida o APK de verdade antes de instalar: arquivo válido, pacote esperado, versão × instalada (downgrade só com aviso), assinatura × instalada e espaço livre. Atalhos Rafael e Ponto de Partida no Início.",
+      "badge": "ATUALIZAÇÃO"
+    },
+    {
+      "title": "Rede em Foco",
+      "version": "v2.1.8",
+      "date": "2026-12-12",
+      "type": "app",
+      "route": "/projetos/dpnetcontrol",
+      "cover": "/assets/logos/dpnetcontrol.webp",
+      "summary": "Agora avisa de verdade quando há VPN ou DNS privado ativos e isso pode mudar ping, resolução DNS e varredura — com atalhos para os ajustes do Android. O app não é uma VPN.",
+      "badge": "ATUALIZAÇÃO"
+    },
+    {
+      "title": "Dpify",
+      "version": "v1.0.7",
+      "date": "2026-12-12",
+      "type": "app",
+      "route": "/projetos/dpify",
+      "cover": "/assets/logos/dpify.webp",
+      "summary": "Agora abre arquivos de verdade: seletor oficial do Android, navegação em pastas autorizadas, compartilhar o arquivo em si, favoritos, recentes e pré-visualização — sem permissão ampla e sem conta.",
+      "badge": "ATUALIZAÇÃO"
+    },
+    {
+      "title": "Preço Certo Pro",
+      "version": "v1.4.1",
+      "date": "2026-12-11",
+      "type": "app",
+      "route": "/projetos/preco-certo-pro",
+      "cover": "/assets/logos/preco-certo-pro.webp",
+      "badge": "ATUALIZAÇÃO",
+      "summary": "Leitor com foco corrigido: a câmera não fica mais borrada — foco contínuo de verdade, toque no código para focar, zoom para código pequeno e a barrinha verde de varredura subindo e descendo na moldura enquanto procura."
+    },
+    {
+      "title": "Preço Certo Pro",
+      "version": "v1.4.0",
+      "date": "2026-12-11",
+      "type": "app",
+      "route": "/projetos/preco-certo-pro",
+      "cover": "/assets/logos/preco-certo-pro.webp",
+      "badge": "ATUALIZAÇÃO",
+      "summary": "Foto do produto maior e galeria em tela cheia ao tocar nela (todas as fotos do catálogo Ri Happy, com setas, swipe, miniaturas, contador e zoom). Leitor de código de barras corrigido — antes procurava as barras na direção errada e não reconhecia — e agora também lê QR Code no mesmo leitor, sem abrir link automaticamente. Nova aba Configurações: buscar atualização, modo escuro, tamanho de fonte e idioma pt/en/es."
+    },
+    {
+      "title": "Retoca",
+      "version": "v1.0.5",
+      "date": "2026-12-08",
+      "type": "app",
+      "route": "/projetos/retoca",
+      "cover": "/assets/logos/retoca.webp",
+      "badge": "ATUALIZAÇÃO",
+      "summary": "Nova aba Troca de Rosto Simples: detecção de rostos no aparelho, alinhamento pelos olhos e ajuste fino — 100% offline, só com o próprio rosto. Não é deepfake: é fotomontagem guiada."
+    },
+    {
+      "title": "Rafael",
+      "version": "v1.0.6",
+      "date": "2026-12-08",
+      "type": "app",
+      "route": "/projetos/rafael",
+      "cover": "/assets/logos/rafael.webp",
+      "badge": "ATUALIZAÇÃO",
+      "summary": "Já sabe o básico de fábrica: hora, data, cálculos, conversão, alarmes e timers — sem precisar ensinar nada. Tudo embutido num único APK."
+    },
+    {
+      "badge": "ATUALIZAÇÃO",
+      "cover": "/assets/logos/rafael.webp",
+      "date": "2026-12-08",
+      "route": "/projetos/rafael",
+      "summary": "Auditoria completa: atualização corrigida, busca sem limite com resposta direta, hub com 47 apps + apps externos, alarmes e timer, rotinas próprias, perfil local e voz nativa do aparelho.",
+      "title": "Rafael",
+      "type": "app",
+      "version": "v1.0.5"
+    },
+    {
+      "badge": "NOVO",
+      "cover": "/assets/ponto-de-partida.webp",
+      "date": "2026-12-08",
+      "route": "/projetos/ponto-de-partida",
+      "summary": "Planejador de viagens com identidade própria Mapa de Papel: roteiro dia a dia, voos, hotéis, aeroporto, câmbio, salas VIP, tradução, milhas e orçamento — 100% offline no núcleo, sem conta e sem nuvem obrigatória. As funções de viagem chegam depois ao Rafael.",
+      "title": "Ponto de Partida — novo app de viagem",
+      "type": "app",
+      "version": "v1.0.0"
+    },
+    {
+      "badge": "NOVO",
+      "cover": "/og-image.webp",
+      "date": "2026-12-07",
+      "route": "/#ecossistema",
+      "summary": "Mesa de Jogos, Sabe Mais, Sucuri, Rebate!, Desarma!, Linha Certa, Dobra!, Grade Nove, Lembra! e Desliza: os 10 jogos ganharam nome próprio, mundo visual próprio e identidade independente — sem o padrão do grupo; o vínculo fica só no crédito discreto “por DPCorp”. Mesmos pacotes e dados salvos; atualizam por cima.",
+      "title": "Identidades independentes — 10 jogos com nome próprio",
+      "type": "jogo",
+      "version": "novas versões"
+    },
+    {
+      "badge": "NOVO",
+      "cover": "/og-image.webp",
+      "date": "2026-12-07",
+      "route": "/#ecossistema",
+      "summary": "Pode Gastar, CortaCena, Retoca, CapaPronta, CaixaPronta e Rafael: as 6 ferramentas ganharam nome próprio e identidade própria, com paleta, monograma e mundo próprios. Mesmos pacotes e dados salvos; atualizam por cima.",
+      "title": "Identidades independentes — 6 ferramentas com nome próprio",
+      "type": "app",
+      "version": "novas versões"
+    },
+    {
+      "badge": "NOVO",
+      "cover": "/og-image.webp",
+      "date": "2026-12-07",
+      "route": "/#ecossistema",
+      "summary": "Higiene Digital, Silêncio Total, Rede em Foco, PingRadar, MultiTela, CineCasa, Arquivo Fácil, TurnoCerto e Margem Livre (Dpify, EscalaFlow 5x2 e GiroSync Global mantiveram o nome): identidade própria por app, tema claro como padrão e crédito discreto “por DPCorp”.",
+      "title": "Identidades independentes — 12 apps com nome próprio",
+      "type": "app",
+      "version": "novas versões"
+    },
+    {
+      "badge": "NOVO",
+      "cover": "/og-image.webp",
+      "date": "2026-12-07",
+      "route": "/#ecossistema",
+      "summary": "Decupagem, Rascunho, NoAr, TouchLab, Protocolo, Aconchego e FalaPro: os 7 apps ganharam nome próprio e identidade própria; KineticPulse, Look Beer®, Look BrewLab 4.0 e RBCTC mantiveram o nome, com paleta aprofundada.",
+      "title": "Identidades independentes — 7 apps com nome próprio",
+      "type": "app",
+      "version": "novas versões"
+    },
+    {
+      "badge": "NOVO",
+      "cover": "/assets/dp-comercio.webp",
+      "date": "2026-12-07",
+      "route": "/projetos/dp-comercio",
+      "summary": "Gestão comercial e PDV offline para lojas: vender no balcão, controlar estoque, fiado, orçamentos, contas e relatórios — em reais, sem conta e sem nuvem obrigatória.",
+      "title": "DPComércio",
+      "type": "app",
+      "version": "v1.0.1"
+    },
+    {
+      "badge": "NOVO",
+      "cover": "/assets/dp2048.webp",
+      "date": "2026-12-07",
+      "route": "/projetos/dp2048",
+      "summary": "Clássico 2048 offline: some as peças, chegue ao 2048 e continue além — desfazer, recorde salvo e partida retomada.",
+      "title": "DP2048",
+      "type": "app",
+      "version": "v1.0.1"
+    },
+    {
+      "badge": "NOVO",
+      "cover": "/assets/dpsudoku.webp",
+      "date": "2026-12-07",
+      "route": "/projetos/dpsudoku",
+      "summary": "Sudoku 9×9 com gerador próprio e solução única: 3 dificuldades, modo notas, dicas e recordes por dificuldade.",
+      "title": "DPSudoku",
+      "type": "app",
+      "version": "v1.0.1"
+    },
+    {
+      "badge": "NOVO",
+      "cover": "/assets/dpmemoria.webp",
+      "date": "2026-12-07",
+      "route": "/projetos/dpmemoria",
+      "summary": "Jogo da memória offline: vire as cartas e encontre todos os pares — 3 tamanhos de tabuleiro, timer e recordes por nível.",
+      "title": "DPMemória",
+      "type": "app",
+      "version": "v1.0.1"
+    },
+    {
+      "badge": "NOVO",
+      "cover": "/assets/dpdesliza.webp",
+      "date": "2026-12-07",
+      "route": "/projetos/dpdesliza",
+      "summary": "Quebra-cabeça deslizante: o clássico jogo do 15 em 3×3, 4×4 e 5×5, sempre solucionável — desfazer, timer e recordes.",
+      "title": "DPDesliza",
+      "type": "app",
+      "version": "v1.0.1"
+    },
+    {
+      "badge": "NOVO",
+      "cover": "/assets/dp-cobra.webp",
+      "date": "2026-12-07",
+      "route": "/projetos/dp-cobra",
+      "summary": "Jogo da cobrinha offline: coma, cresça e desvie — grade 20×20, 3 velocidades, sons sintetizados e recorde local.",
+      "title": "DPCobra",
+      "type": "app",
+      "version": "v1.0.0"
+    },
+    {
+      "badge": "NOVO",
+      "cover": "/assets/dp-quebra-blocos.webp",
+      "date": "2026-12-07",
+      "route": "/projetos/dp-quebra-blocos",
+      "summary": "Quebra-blocos neon: 5 fases, 8 poderes, 3 raquetes com habilidades e multibola.",
+      "title": "DPQuebra-Blocos",
+      "type": "app",
+      "version": "v1.0.0"
+    },
+    {
+      "badge": "NOVO",
+      "cover": "/assets/dp-campo-minado.webp",
+      "date": "2026-12-07",
+      "route": "/projetos/dp-campo-minado",
+      "summary": "O clássico campo minado: 3 níveis, primeiro toque sempre seguro e melhores tempos por nível.",
+      "title": "DPCampoMinado",
+      "type": "app",
+      "version": "v1.0.0"
+    },
+    {
+      "badge": "NOVO",
+      "cover": "/assets/dp-blocos.webp",
+      "date": "2026-12-07",
+      "route": "/projetos/dp-blocos",
+      "summary": "Peças que caem: rotações com impulsos de parede, peça fantasma, guardar peça e 4 velocidades.",
+      "title": "DPBlocos",
+      "type": "app",
+      "version": "v1.0.0"
+    },
+    {
+      "badge": "NOVO",
+      "cover": "/assets/dp-jogos.webp",
+      "date": "2026-12-07",
+      "route": "/projetos/dp-jogos",
+      "summary": "Hub com 7 jogos clássicos offline: Empurra-Caixas, Reversi, Cinco em Linha, Nonograma, Combina 3, Pingue-Pongue e Sequência de Cores, com recordes locais por jogo.",
+      "title": "DPJogos",
+      "type": "app",
+      "version": "v1.0.1"
+    },
+    {
+      "badge": "NOVO",
+      "cover": "/assets/dp-quiz.webp",
+      "date": "2026-12-07",
+      "route": "/projetos/dp-quiz",
+      "summary": "Quiz de conhecimentos gerais em português: 8 categorias, 3 dificuldades, timer, explicações, conquistas e recordes por categoria — 100% offline.",
+      "title": "DPQuiz",
+      "type": "app",
+      "version": "v1.0.0"
+    },
+    {
+      "badge": "NOVO",
+      "cover": "/assets/dp-curta.webp",
+      "date": "2026-12-07",
+      "route": "/projetos/dp-curta",
+      "summary": "Editor de vídeo 100% offline: linha do tempo com vídeos e fotos, cortes por clipe, filtros, textos sobre o vídeo, formatos 16:9/9:16/1:1 e exportação WebM em tempo real.",
+      "title": "DPCurta",
+      "type": "app",
+      "version": "v1.0.2"
+    },
+    {
+      "badge": "RENOMEADO",
+      "cover": "/assets/dp-rafael.webp",
+      "date": "2026-12-07",
+      "route": "/projetos/dp-rafael",
+      "summary": "Assistente pessoal do ecossistema (antes DP Anselmo): conversa por voz e texto em português, busca web real, notas, listas, lembretes, rascunhos e resumos salvos no aparelho, e skills novas em JSON.",
+      "title": "DP Rafael",
+      "type": "app",
+      "version": "v1.0.2"
+    },
+    {
+      "badge": "NOVO",
+      "cover": "/assets/dp-financas.webp",
+      "date": "2026-12-07",
+      "route": "/projetos/dp-financas",
+      "summary": "Controle financeiro pessoal offline: Safe-to-Spend semanal, patrimônio líquido, planejador de dívidas, contas fixas, metas e valores emprestados — em reais, sem conta.",
+      "title": "DPFinanças",
+      "type": "app",
+      "version": "v1.0.2"
+    },
+    {
+      "badge": "NOVA VERSÃO",
+      "cover": "/assets/command-center.webp",
+      "date": "2026-12-07",
+      "route": "/projetos/dpcorp-command-center",
+      "summary": "Redesign completo: 5 abas, lançador com detecção de instalado, instalador local de APKs, Configurações com tema claro/escuro e idioma pt/en/es, e manual interno em 13 passos.",
+      "title": "DPCorp Command Center",
+      "type": "app",
+      "version": "v2.5.0"
+    },
+    {
+      "badge": "RELANÇAMENTO",
+      "cover": "/assets/logos/preco-certo-pro.webp",
+      "date": "2026-12-07",
+      "route": "/projetos/preco-certo-pro",
+      "summary": "Relançamento com a verdade corrigida: scanner EAN offline de verdade, consulta à Loja e ao Ri Happy Digital, manual completo em 10 passos, prints reais e destaque na home.",
+      "title": "Preço Certo Pro",
+      "type": "app",
+      "version": "v1.3.0"
+    }
+  ]
 }

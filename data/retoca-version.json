@@ -6,5 +6,6 @@
   "versionCode": 9,
   "date": "2026-12-13",
   "apk": "DPEditorFoto-v1.0.8-SemAuth.apk",
-  "changelog": "Correção a partir do print do dono: o painel de Configurações/Atualizações não fechava — o card de atualização do módulo padrão ia parar dentro do botão ⚙ Configurações, virando uma pílula oval sem botão fechar. Agora o painel fecha pelo ✕, pelo botão Fechar, tocando fora ou com Esc/voltar; o aviso de nova versão também ganhou ✕. Corrigida a versão contraditória (instalada v1.0.7 × 'mais recente' v1.0.6): arquivo de versão sincronizado e mensagem coerente. Título do topo com espaço (Retoca · Offline-first). Instala por cima da v1.0.7."
+  "changelog": "Correção a partir do print do dono: o painel de Configurações/Atualizações não fechava — o card de atualização do módulo padrão ia parar dentro do botão ⚙ Configurações, virando uma pílula oval sem botão fechar. Agora o painel fecha pelo ✕, pelo botão Fechar, tocando fora ou com Esc/voltar; o aviso de nova versão também ganhou ✕. Corrigida a versão contraditória (instalada v1.0.7 × 'mais recente' v1.0.6): arquivo de versão sincronizado e mensagem coerente. Título do topo com espaço (Retoca · Offline-first). Instala por cima da v1.0.7.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1zWrcKrNZIVK8xqDkUZ6W2Fx9ikdJlpk8&export=download&confirm=t"
 }

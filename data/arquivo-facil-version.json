@@ -7,5 +7,6 @@
   "date": "2026-12-15",
   "apk": "DPFiles-v2.4.11-SemAuth.apk",
   "changelog": "Pronto para Fire TV: navegação completa pelo controle remoto (setas, OK e Voltar fecha as Configurações), foco visível grande, layout de TV, tema automático e selo Fire TV. Sem download público: instale o APK da pasta 00 do Drive por cima desta versão.",
-  "fire_tv": true
+  "fire_tv": true,
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1oeyFW_LZYiV8Dlh6ULTkYgi5L6fZ_sHO&export=download&confirm=t"
 }
