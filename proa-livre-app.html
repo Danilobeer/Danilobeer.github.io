@@ -45,8 +45,18 @@ label{display:block;font-weight:700;margin:16px 0 6px}
 figure{margin:16px 0}figure img{width:100%;border-radius:16px;border:1px solid var(--border)}figcaption{color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px}
 #webframe{width:100%;height:calc(100vh - 150px);border:0;display:none;background:#fff}
 body.webmode #webframe{display:block}body.webmode main{display:none}
-.dpad{display:grid;grid-template-columns:repeat(3,minmax(76px,120px));gap:10px;justify-content:center;margin:16px auto}.dpad button{min-height:68px;font-size:24px;border-radius:18px}.dpad .ok{font-size:20px}.paired{background:var(--surface2);border:2px solid var(--accent);border-radius:16px;padding:14px;font-weight:800;margin:12px 0}@media(max-width:560px){#bBack,#bFwd,#bReload,#bDesk{display:none}.ibtn{width:40px;height:40px}}
+.dpad{display:grid;grid-template-columns:repeat(3,minmax(76px,120px));gap:10px;justify-content:center;margin:16px auto}.dpad button{min-height:68px;font-size:24px;border-radius:18px}.dpad .ok{font-size:20px}.paired{background:var(--surface2);border:2px solid var(--accent);border-radius:16px;padding:14px;font-weight:800;margin:12px 0}@media(max-width:560px){#bar .logo,#bFav,#bPip{display:none}.ibtn{width:38px;height:38px;font-size:16px}#bar{gap:4px;padding:6px}#addr{padding:0 12px}}
 .fzrow{display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap}.fzrow .btn2{min-width:64px;flex:1;min-height:56px;font-size:20px;font-weight:800;padding:0 10px}.fzval{flex:1.2;min-width:90px;text-align:center;font-size:22px;font-weight:800;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:12px 8px}.fzprev{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin:8px 0}
+
+#dpFireTvBadge{display:none!important}
+body.barmode main#main{display:none!important}
+body.barmode{overflow:hidden}
+@media(min-width:1100px){
+ header#bar{padding:10px 14px;max-width:none}
+ nav#tabs{padding:6px 14px;max-width:none}
+ main#main{padding:24px 48px 60px}
+ .hero{padding-top:10px}
+}
 @media(min-width:1100px){body{font-size:19px}.hero h1{font-size:46px}.ibtn{width:54px;height:54px;font-size:22px}#addr{height:54px;font-size:19px}.card{padding:22px}main{padding:34px 48px 60px}}
 </style></head><body>
 <header id="bar">
@@ -79,6 +89,16 @@ body.webmode #webframe{display:block}body.webmode main{display:none}
  <h2 data-i="recent">Recentes</h2><div class="list" id="histList"></div>
 </section>
 <section class="panel" id="p-menu">
+ <h2>Opções da página</h2><div class="grid">
+  <button class="card" id="mShare"><b>↗ Compartilhar página</b><small>Enviar o link para outro app ou aparelho</small></button>
+  <button class="card" id="mCast"><b>📺 Transmitir / espelhar</b><small>Controle entre aparelhos e DLNA</small></button>
+  <button class="card" id="mFont"><b>Aa Tamanho da letra</b><small>A− / A+ e zoom da página</small></button>
+  <button class="card" id="mAdblock"><b>🛡 Bloqueio de anúncios</b><small id="mAdblockState">Ligado</small></button>
+  <button class="card" id="mFav"><b>☆ Favoritar página</b><small>Guardar nos favoritos deste aparelho</small></button>
+  <button class="card" id="mPip"><b>▣ Vídeo em miniatura</b><small>PiP: vídeo flutuando sobre outros apps</small></button>
+  <button class="card" id="mReceive"><b>⬇ Receber arquivo</b><small>De outro aparelho pareado, com confirmação</small></button>
+  <button class="card" id="mReload"><b>↻ Recarregar página</b><small>Atualizar a página aberta</small></button>
+ </div>
  <h2>Menu</h2><div class="grid">
   <button class="card" data-open="p-files"><b>🗂 <span data-i="files">Arquivos do aparelho</span></b><small data-i="filesSub">Procurar, abrir, reproduzir, instalar e enviar</small></button>
   <button class="card" data-open="p-downloads"><b>⬇ Downloads</b><small data-i="dlSub">Arquivos baixados, progresso e instalar APK</small></button>
@@ -181,7 +201,7 @@ body.webmode #webframe{display:block}body.webmode main{display:none}
  <button class="btn2" id="pwSet">Ativar senha</button><button class="btn2" id="pwOff">Remover</button></div>
  <p class="muted" id="pwState"></p>
  <label data-i="update">Atualização</label>
- <p class="muted"><span data-i="installed">Instalada</span>: <b id="verNow">1.2.8</b> · <span data-i="latest">Mais recente</span>: <b id="verNew">—</b></p>
+ <p class="muted"><span data-i="installed">Instalada</span>: <b id="verNow">1.3.0</b> · <span data-i="latest">Mais recente</span>: <b id="verNew">—</b></p>
  <div class="row"><button class="btn2" id="sCheck" data-i="check">Verificar agora</button>
  <button class="btn2" id="sClear" data-i="clear">Limpar histórico</button></div>
  <p class="muted" id="updStatus" role="status" aria-live="polite"></p>
@@ -212,18 +232,17 @@ function applyLang(){const d=I[cfg.lang]||I.pt;document.querySelectorAll('[data-
 function applyTheme(){const dark=cfg.theme==='dark'||(cfg.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=dark?'dark':'light'}
 function applyFont(){cfg.fontZoom=Math.max(70,Math.min(200,Math.round((cfg.fontZoom||100)/10)*10));
  document.documentElement.style.fontSize=(16*cfg.fontZoom/100)+'px';
- document.body.style.zoom=cfg.fontZoom/100;
- const f=$('webframe');if(f)f.style.zoom=cfg.fontZoom/100;
+ const f=$('webframe');if(f)f.style.zoom=1;
  const v=$('fzVal');if(v)v.textContent=cfg.fontZoom+'%';
  const p=$('fzPrev');if(p)p.style.fontSize=(16*cfg.fontZoom/100)+'px';
  const n=native();if(n&&n.setTextZoom)n.setTextZoom(cfg.fontZoom)}
 function setFont(z){cfg.fontZoom=Math.max(70,Math.min(200,z));saveCfg();toast('Letra e zoom: '+cfg.fontZoom+'%')}
 function saveCfg(){store.set('cfg',cfg);applyTheme();applyLang();applyFont();const n=native();if(n){n.setAdblock(cfg.adblock);n.setDesktop(cfg.desktop)} $('bDesk').classList.toggle('on',cfg.desktop);$('vk').classList.toggle('on',cfg.vk)}
 function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3200)}
-function show(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===id));document.body.classList.remove('webmode');const n=native();if(n)n.setShellMode('full');window.scrollTo(0,0)}
+function show(id){document.body.classList.remove('barmode');document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===id));document.body.classList.remove('webmode');const n=native();if(n)n.setShellMode('full');window.scrollTo(0,0)}
 function normalize(v){v=(v||'').trim();if(!v)return'';if(/^https?:\/\//i.test(v))return v;if(/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(v))return'https://'+v;return cfg.search+encodeURIComponent(v)}
 function navigate(v){const url=normalize(v);if(!url)return;const n=native();
- if(n){n.navigate(url)}else{$('webframe').src=url;document.body.classList.add('webmode');cur={url,title:url};onPage(cur)}
+ cur={url,title:url};if(n){document.body.classList.add('barmode');window.scrollTo(0,0);n.navigate(url)}else{$('webframe').src=url;document.body.classList.add('webmode');cur={url,title:url};onPage(cur)}
  $('addr').value=url}
 function onPage(p){cur=p;$('addr').value=p.url||'';if(p.url){hist=[{url:p.url,title:p.title||p.url,t:Date.now()},...hist.filter(h=>h.url!==p.url)].slice(0,60);store.set('hist',hist);renderLists()}renderTabs();updFav()}
 function renderTabs(){$('tabs').innerHTML=tabs.map(t=>`<div class="tab ${t.id===activeTab?'on':''}"><span data-tab="${t.id}">${escapeHtml(t.title||'Aba')}</span><b data-close="${t.id}">×</b></div>`).join('')+`<button class="tab" id="tabPlus">＋</button>`;
@@ -254,6 +273,19 @@ $('bFav').onclick=()=>{if(!cur.url){toast('Abra um site primeiro');return}
 $('bDesk').onclick=()=>{cfg.desktop=!cfg.desktop;saveCfg();toast(cfg.desktop?'Modo desktop ligado':'Modo celular ligado');const n=native();if(n&&cur.url)n.reload()};
 document.querySelectorAll('[data-open]').forEach(e=>e.onclick=()=>{show(e.dataset.open);if(e.dataset.open==='p-downloads')loadDownloads();if(e.dataset.open==='p-files')loadFiles(fileCat)});
 $('mNewTab').onclick=newTab;$('mDesk').onclick=()=>$('bDesk').click();
+function updAdblockCard(){const e=$('mAdblockState');if(e)e.textContent=(cfg.adblock?'Ligado':'Desligado')+' · '+blocked+' bloqueados nesta sessão'}
+$('mShare').onclick=async()=>{if(!cur.url){toast('Abra uma página primeiro');return}const n=native();
+ if(n&&n.sharePage){n.sharePage(cur.url,cur.title||'Proa Livre');return}
+ try{if(navigator.share){await navigator.share({title:cur.title||'Proa Livre',url:cur.url});return}}catch(e){}
+ try{await navigator.clipboard.writeText(cur.url);toast('Link copiado: '+cur.url)}catch(e){toast(cur.url)}};
+$('mCast').onclick=()=>show('p-remote');
+$('mFont').onclick=()=>{show('p-settings');setTimeout(()=>{const e=$('fzMinus');if(e){e.scrollIntoView({block:'center'});e.focus()}},60)};
+$('mAdblock').onclick=()=>{cfg.adblock=!cfg.adblock;const c=$('sAdblock');if(c)c.checked=cfg.adblock;saveCfg();updAdblockCard();toast(cfg.adblock?'Bloqueio de anúncios ligado':'Bloqueio de anúncios desligado');const n=native();if(n&&cur.url)n.reload()};
+$('mFav').onclick=()=>$('bFav').click();
+$('mPip').onclick=()=>$('bPip').click();
+$('mReceive').onclick=()=>{show('p-remote');toast('Ligue o controle aqui e envie o arquivo do outro aparelho pareado; você confirma em Receber')};
+$('mReload').onclick=()=>$('bReload').click();
+updAdblockCard();
 $('mReader').onclick=()=>{const n=native();if(n)n.reader();else toast('Modo leitura completo no aplicativo')};
 /* downloads */
 function loadDownloads(){const n=native();if(!n){$('dlList').innerHTML='<p class="muted">Na versão web o download vai para a pasta do seu navegador. O gerenciador completo fica no aplicativo Android/Fire TV.</p>';return}
@@ -440,9 +472,9 @@ $('fzMinus').onclick=()=>setFont((cfg.fontZoom||100)-10);
 $('fzPlus').onclick=()=>setFont((cfg.fontZoom||100)+10);
 $('fzReset').onclick=()=>setFont(100);
 $('sClear').onclick=()=>{hist=[];store.set('hist',hist);renderLists();toast('Histórico apagado deste aparelho')};
-$('sCheck').onclick=async()=>{const b=$('sCheck'),st=$('updStatus');if(b.disabled)return;const L=(cfg.lang||'pt');const M={pt:{checking:'Verificando atualização…',latest:v=>'Você já está na versão mais recente (v'+v+').',newv:v=>'Versão '+v+' disponível. Sem download público (só jogos têm): baixe o APK novo na pasta 00_APKs_Para_Instalar_Testes do Drive e instale por cima — dados preservados.',err:'Não consegui verificar agora: sem conexão ou o portal não respondeu em 10 segundos. Confira a internet e toque de novo.'},en:{checking:'Checking for updates…',latest:v=>'You already have the latest version (v'+v+').',newv:v=>'Version '+v+' available. No public download (only games have one): get the new APK from the Drive folder 00_APKs_Para_Instalar_Testes and install it over this version — data preserved.',err:'Could not check now: offline or the portal did not answer within 10 seconds. Check your connection and tap again.'},es:{checking:'Buscando actualización…',latest:v=>'Ya tienes la versión más reciente (v'+v+').',newv:v=>'Versión '+v+' disponible. Sin descarga pública (solo los juegos): descarga el APK nuevo de la carpeta 00_APKs_Para_Instalar_Testes de Drive e instálalo sobre esta versión; datos conservados.',err:'No pude verificar ahora: sin conexión o el portal no respondió en 10 segundos. Revisa internet y toca de nuevo.'}}[L]||{};const say=m=>{st.textContent=m;toast(m)};b.disabled=true;const old=b.textContent;b.textContent=M.checking;say(M.checking);try{const ctrl=new AbortController();const to=setTimeout(()=>ctrl.abort(),10000);const r=await fetch('https://danilobeer.github.io/data/proa-livre-version.json?t='+Date.now(),{cache:'no-store',signal:ctrl.signal});clearTimeout(to);if(!r.ok)throw new Error('http '+r.status);const d=await r.json();const pub=d.version||d.versionName;if(!pub)throw new Error('sem versao');$('verNew').textContent=pub;const cmp=(a,b)=>{a=String(a).split('.').map(Number);b=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))return(a[i]||0)-(b[i]||0)}return 0};if(cmp(pub,'1.2.8')>0){say(M.newv(pub));if(window.DPCorpUpdate)DPCorpUpdate.check(true)}else say(M.latest('1.2.8'))}catch(e){say(M.err)}finally{b.disabled=false;b.textContent=old}};
+$('sCheck').onclick=async()=>{const b=$('sCheck'),st=$('updStatus');if(b.disabled)return;const L=(cfg.lang||'pt');const M={pt:{checking:'Verificando atualização…',latest:v=>'Você já está na versão mais recente (v'+v+').',newv:v=>'Versão '+v+' disponível. Sem download público (só jogos têm): baixe o APK novo na pasta 00_APKs_Para_Instalar_Testes do Drive e instale por cima — dados preservados.',err:'Não consegui verificar agora: sem conexão ou o portal não respondeu em 10 segundos. Confira a internet e toque de novo.'},en:{checking:'Checking for updates…',latest:v=>'You already have the latest version (v'+v+').',newv:v=>'Version '+v+' available. No public download (only games have one): get the new APK from the Drive folder 00_APKs_Para_Instalar_Testes and install it over this version — data preserved.',err:'Could not check now: offline or the portal did not answer within 10 seconds. Check your connection and tap again.'},es:{checking:'Buscando actualización…',latest:v=>'Ya tienes la versión más reciente (v'+v+').',newv:v=>'Versión '+v+' disponible. Sin descarga pública (solo los juegos): descarga el APK nuevo de la carpeta 00_APKs_Para_Instalar_Testes de Drive e instálalo sobre esta versión; datos conservados.',err:'No pude verificar ahora: sin conexión o el portal no respondió en 10 segundos. Revisa internet y toca de nuevo.'}}[L]||{};const say=m=>{st.textContent=m;toast(m)};b.disabled=true;const old=b.textContent;b.textContent=M.checking;say(M.checking);try{const ctrl=new AbortController();const to=setTimeout(()=>ctrl.abort(),10000);const r=await fetch('https://danilobeer.github.io/data/proa-livre-version.json?t='+Date.now(),{cache:'no-store',signal:ctrl.signal});clearTimeout(to);if(!r.ok)throw new Error('http '+r.status);const d=await r.json();const pub=d.version||d.versionName;if(!pub)throw new Error('sem versao');$('verNew').textContent=pub;const cmp=(a,b)=>{a=String(a).split('.').map(Number);b=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))return(a[i]||0)-(b[i]||0)}return 0};if(cmp(pub,'1.2.9')>0){say(M.newv(pub));if(window.DPCorpUpdate)DPCorpUpdate.check(true)}else say(M.latest('1.2.9'))}catch(e){say(M.err)}finally{b.disabled=false;b.textContent=old}};
 $('limits').textContent='Limites honestos: o bloqueio corta domínios e caminhos conhecidos de anúncio/rastreador (inclusive via service worker), barra pop-under para rede de anúncio e esconde caixas comuns — anúncio servido pelo próprio site (ex.: vídeo do YouTube) pode passar. O controle entre aparelhos funciona só na mesma rede, sem nuvem: código de uso único por 5 minutos, bloqueio após 5 erros, confirmação na tela do aparelho controlado e sessão de 2 horas; ainda é HTTP na rede local, então use só em rede de casa confiável. Na versão web, alguns sites recusam abrir dentro de outra página; no aplicativo Android/Fire TV eles abrem normalmente.';
-$('about').textContent='Proa Livre v1.2.8 · Pronto para Fire TV · Sem conta obrigatória, sem Firebase, sem telemetria nossa. Favoritos e histórico ficam só neste aparelho. Base de referência aberta: mrowser (MIT, navegador TV/D-pad), ESearch (Apache-2.0), Pure Browser (MIT, PiP/DLNA) e go2tv/LeanCast (MIT/Apache-2.0, DLNA) e ZXing (Apache-2.0, leitura local de QR/código de barras); implementação própria da casa, sem código copiado.';
+$('about').textContent='Proa Livre v1.3.0 · Pronto para Fire TV · Sem conta obrigatória, sem Firebase, sem telemetria nossa. Favoritos e histórico ficam só neste aparelho. Base de referência aberta: mrowser (MIT, navegador TV/D-pad), ESearch (Apache-2.0), Pure Browser (MIT, PiP/DLNA) e go2tv/LeanCast (MIT/Apache-2.0, DLNA) e ZXing (Apache-2.0, leitura local de QR/código de barras); implementação própria da casa, sem código copiado.';
 /* teclado na tela */
 const KEYS='1234567890qwertyuiopasdfghjklçzxcvbnm.-/'.split('');
 $('vkKeys').innerHTML=KEYS.map(k=>`<button type="button" data-k="${k}">${k}</button>`).join('');
@@ -463,6 +495,7 @@ window.__proa=function(ev){try{const d=typeof ev==='string'?JSON.parse(ev):ev;
  if(d.type==='remotePaired'){$('rPaired').style.display='block';$('rPaired').textContent=d.info;$('rStatus').textContent='Controle remoto ativo neste aparelho.'}
  if(d.type==='remoteCode'){$('rInfo').textContent=d.info;$('rQr').innerHTML=d.qr?`<img alt="QR de pareamento" src="${d.qr}" style="width:220px;max-width:80%;background:#fff;padding:8px;border-radius:16px"><p class="muted">Código novo para o próximo aparelho (5 minutos)</p>`:''}
  if(d.type==='home')show('p-home');
+ if(d.type==='shellmode'){document.body.classList.toggle('barmode',d.mode!=='full');window.scrollTo(0,0);if(d.mode!=='full')setTimeout(()=>{const b=$('bMenu');if(b)b.focus()},80)}
  if(d.type==='scan'||d.type==='image')showScanResult(d);
  if(d.type==='files'){fileCat=d.cat||fileCat;fileItems=d.list||[];
   $('fileStatus').textContent=d.note||(fileItems.length?fileItems.length+' arquivo(s). Toque em Abrir/Reproduzir, Instalar ou Enviar.':'');

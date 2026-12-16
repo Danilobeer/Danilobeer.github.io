@@ -1484,6 +1484,14 @@
    "route": "/projetos/proa-livre",
    "title": "Proa Livre v1.2.8 — arquivos do aparelho",
    "version": "v1.2.8"
+  },
+  {
+   "changes": "Correção do pareamento por QR (Danilo: QR lia, mas parear não fazia nada): o status ficava no fim da tela, fora da vista, sem limite de espera. Agora banner no topo do painel mostra abrindo câmera, QR lido, conectando, aguardando Permitir, pareado/controle aberto e erro com motivo (expirado, recusado, QR incompleto, sem resposta em 70 s); botão desabilita durante o pareamento. APK v1.2.9 mesma assinatura no Drive principal + 00, anterior no backup, sem download público. Validado simulando dois aparelhos, TV 1920x1080 + celular 412px, zero erro JS.",
+   "date": "2026-12-15",
+   "kind": "atualizacao",
+   "route": "/projetos/proa-livre",
+   "title": "Proa Livre v1.2.9 — parear por QR com feedback em cada etapa",
+   "version": "v1.2.9"
   }
  ]
 }

@@ -1,11 +1,10 @@
 {
   "app": "Proa Livre",
   "package": "br.com.dpcorp.proalivre",
-  "version": "1.2.8",
-  "versionName": "1.2.8",
-  "versionCode": 11,
+  "version": "1.2.9",
+  "versionName": "1.2.9",
+  "versionCode": 12,
   "date": "2026-12-15",
-  "apk": "ProaLivre-v1.2.8-SemAuth.apk",
-  "changelog": "Proa Livre v1.2.8: Arquivos do aparelho — procure em Downloads, Documentos, Imagens, Vídeos e Músicas ou em qualquer pasta que você escolher (permissão de mídia só ao usar). Abra/reproduza com o app certo do aparelho, instale APK com a confirmação do Android e envie arquivo para o aparelho pareado, que confirma em Receber lá e salva em Downloads (até 200 MB, mesma rede). Filtro pelo nome e D-pad na Fire TV. Mantém espelhamento ao vivo, controle direto após parear, QR/imagem locais, descoberta, DLNA, abas, downloads, PiP, letra/zoom, pt/en/es, tema e selo Pronto para Fire TV.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1geik5zpzwrUUniTTNS42zDOC8cfDIGM0&export=download&confirm=t"
+  "apk": "ProaLivre-v1.2.9-SemAuth.apk",
+  "changelog": "Proa Livre v1.2.9: parear por QR sem clique morto — cada etapa aparece na tela (abrindo a câmera, QR lido, conectando, aguardando Permitir no outro aparelho, pareado com controle aberto ou erro com o motivo, inclusive código expirado e QR incompleto). O aviso fica no topo do painel de controle, o botão Parear desabilita enquanto pareia e a espera tem limite de 70 segundos com explicação. Mantém arquivos do aparelho, espelhamento ao vivo, controle direto após parear, QR/imagem locais, descoberta, DLNA, abas, downloads, PiP, letra/zoom, pt/en/es, tema e selo Pronto para Fire TV."
 }

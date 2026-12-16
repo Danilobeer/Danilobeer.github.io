@@ -3,6 +3,11 @@
  "items": [
   {
    "data": "2026-12-15",
+   "titulo": "⛵ Proa Livre v1.2.9: parear por QR mostrando cada etapa",
+   "texto": "Ao parear por QR, agora a tela mostra cada etapa: QR lido, conectando, aguardando Permitir na TV, pareado — ou o motivo do erro. Nada de tocar e não acontecer nada."
+  },
+  {
+   "data": "2026-12-15",
    "titulo": "⛵ Proa Livre v1.2.8: arquivos do aparelho",
    "texto": "Novo painel Arquivos do aparelho: procure em Downloads, Documentos, Imagens, Vídeos, Músicas ou em qualquer pasta, abra/reproduza com o app certo, instale APK com confirmação e envie para o aparelho pareado."
   },
