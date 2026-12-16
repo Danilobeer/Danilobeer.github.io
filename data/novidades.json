@@ -3,6 +3,13 @@
   "items": [
     {
       "data": "2026-12-16",
+      "titulo": "PiraCidade — OagronomIA discute IA e produtividade agrícola em Piracicaba, em 16/12/2026",
+      "texto": "Nova notícia no PiraCidade: em Piracicaba, o OagronomIA discute os entraves para aplicar inteligência artificial na agricultura e os efeitos dessa tecnologia sobre a produtividade no campo, com crédito e link para a fonte original.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-16",
       "titulo": "Doutor do Aparelho v1.4.0 — o DPSysDoctor de cara nova",
       "texto": "Check-up honesto com nota, testes do aparelho, ficha e histórico, no celular e na Fire TV. Quem tinha a v1.3.0 desinstala a antiga uma vez; depois atualiza sozinho.",
       "title": "Doutor do Aparelho v1.4.0",
