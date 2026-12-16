@@ -24,7 +24,60 @@
 .ficha td{padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
 .ficha td:first-child{color:#94a3b8;width:34%}
 .ficha .mono{font-family:monospace;word-break:break-all}
-</style></head>
+</style>
+
+<style id="identidade-app">
+/* identidade-app 16/12/2026 — paleta do logo oficial de nove-certo */
+:root{--app-ink:#363532;--app-accent:#ac5b3b;--app-accent2:#c99480;--app-paper:#f7f1e3;--app-soft:#f7efeb;--app-line:#e8d1c8}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,#f7f1e3 0%,#ffffff 520px)!important;color:#363532!important}
+.proj-wrap,.wrap,main.contain{color:#363532}
+.proj-hero,.hero{background:linear-gradient(135deg,#363532 0%,#574035 58%,#ac5b3b 130%)!important;border:1px solid #e8d1c8!important;border-radius:26px!important;box-shadow:0 24px 60px -24px #31302d55!important;color:#fff!important;padding:36px!important}
+.proj-hero h1,.hero h1{color:#fff!important;letter-spacing:-.02em}
+.proj-hero p,.hero p{color:rgba(255,255,255,.88)!important}
+.proj-hero a:not(.btn){color:#e1c4b9!important}
+.proj-head img,.hero>img,.hero img:first-of-type{width:88px!important;height:88px!important;border-radius:22px!important;border:2px solid rgba(255,255,255,.35)!important;box-shadow:0 12px 30px -10px rgba(0,0,0,.55)}
+.proj-badge,.badge,.pill,.tag{background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.35)!important}
+.proj-card,.card,.feat-card,.step-card,.mod-card,.rel-card,.scope-box,.ficha{background:#fff!important;border:1px solid #e8d1c8!important;border-radius:20px!important;box-shadow:0 10px 34px -18px #31302d55!important;color:#363532!important}
+.proj-card h2,.card h2,.feat-card h3,.step-card h3,section>h2{color:#363532!important}
+.proj-card p,.card p,.proj-list li,.feat-card p,td,figcaption,.legenda{color:#6e6e6b!important}
+.proj-card .mono,.mono,.proj-kicker,.kicker,.eyebrow{color:#ac5b3b!important}
+.proj-card span[style],.proj-card a[style],.card span[style]{color:#ac5b3b!important}
+.proj-card p[style],.proj-card li[style]{color:#6e6e6b!important}
+.proj-hero .mono{color:#e1c4b9!important}
+a{color:#ac5b3b}
+.hero a,.proj-hero a{color:#ffffff!important} .hero a.btn,.proj-hero a.btn{color:#ffffff!important}
+.btn-cyan,.btn-primary,a.btn{background:linear-gradient(135deg,#ac5b3b,#c99480)!important;color:#ffffff!important;border:none!important;border-radius:999px!important;font-weight:800!important;box-shadow:0 10px 24px -10px #31302d55!important}
+.btn-outline{background:transparent!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.55)!important;border-radius:999px!important}
+.proj-card .btn-outline,.card .btn-outline{color:#ac5b3b!important;border-color:#ac5b3b!important}
+.stack-pill,.swatch{background:#f7efeb!important;color:#ac5b3b!important;border:1px solid #e8d1c8!important}
+.gal-card,.manual-fig{background:#f7efeb!important;border:1px solid #e8d1c8!important;border-radius:16px!important;overflow:hidden}
+.manual-badge,.pin-badge,.manual-step-head .manual-badge{background:#ac5b3b!important;color:#ffffff!important}
+.manual-step{border-left:3px solid #ac5b3b!important}
+.spec-row{border-bottom:1px solid #e8d1c8!important}
+table td{border-bottom:1px solid #e8d1c8!important}
+.proj-cover img,.proj-cover-box img{border-radius:18px!important;border:1px solid rgba(255,255,255,.25)!important}
+::selection{background:#ac5b3b;color:#ffffff}
+
+/* largura, leitura e galeria (exemplo Proa Livre 16/12) */
+html,body{overflow-x:hidden!important}
+body{font-size:17px!important;line-height:1.65!important}
+main,.proj-wrap,.wrap,.contain{max-width:1120px!important;margin-left:auto!important;margin-right:auto!important;width:100%!important;box-sizing:border-box}
+p,li,td{font-size:1.02rem!important;line-height:1.7!important}
+h1{font-size:clamp(2rem,5vw,3rem)!important} h2{font-size:clamp(1.35rem,3vw,1.7rem)!important}
+img{max-width:100%!important;height:auto}
+figure img{width:100%!important}
+.galeria-grid,.gallery-grid,.manual-grid,.proj-grid,.feats-grid,.steps-grid,.spec-grid,.scope-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))!important;gap:16px!important}
+.card>figure,.proj-card>figure{display:inline-block!important;width:calc(50% - 14px)!important;vertical-align:top!important;margin:6px!important;box-sizing:border-box}
+table{max-width:100%!important} pre,code{overflow-x:auto!important;max-width:100%}
+@media(max-width:700px){body{font-size:16.5px!important}main,.proj-wrap{padding:18px 14px 56px!important}
+.galeria-grid,.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+.manual-grid,.proj-grid,.feats-grid,.steps-grid{grid-template-columns:minmax(0,1fr)!important}
+.card>figure,.proj-card>figure{width:calc(50% - 10px)!important;margin:4px!important}
+figcaption,.legenda{font-size:.86rem!important;line-height:1.5!important}}
+@media(max-width:640px){.proj-hero,.hero{padding:24px 18px!important;border-radius:20px!important}.proj-head img{width:68px!important;height:68px!important}}
+</style>
+</head>
 <body><main class="proj-wrap"><p><a href="/#ecossistema">← Voltar ao Ecossistema</a></p>
 <section class="proj-hero"><div class="proj-head"><img src="data:image/webp;base64,UklGRtgJAABXRUJQVlA4IMwJAAAwPgCdASoAAQABPm00lkikIqIhIvN6yIANiWVu6dDM5foA4gI4Bn1nGBB9Dmdz/X+rzbZ+Y39nfVq/5Hrb9ADphPRE6XTIj/Mf+Z7dMdvOLz2/xX6h+MsqeHf+1tQJXWNI8pz4AcPMpl9HYlALp0iwF040DDdIsBdOkWAunSKbP74jbwE/HVZlAE9EHSRNKWFgVrDtbsZLuMGHLdQ9WF9BHYYLu9PEwL9RVweQAFwt4PlkUGETRVkJPrjTyP3UTAiH1aXqILu9PXGRw+3MTZlw//dMb3pjUCnqJ0SvSewDo5jszUMaj9g3L/X9aXapv6UCn29zIgjEKAH4MTv64K8EgFJpb6wP9VDHGF0PcYSAeFTErcmcRlLzjrv6BlL89Sp6qbIszvXclmIwfEF82nYF0zT6T/Xf08QZYoLd4Q8b6RqWwJQVzufj0GEhch9sHRU2RD6d1Tq2jq+hBMXWB+2bIJqG6WPRiUSyIr6dLODDxoXpez8OW26aBwa9I6uG8z3mMcjSAvrnZa/OILqy1vxoGzeVb1ej+TwipGlqQPNtgoee/LgAw9w/5n0mLPhKnZUk/bODkKuNCVHWlNsbn4fFN8AjPvUsFFeoe76d6xrmwE8Dpnb8RnBw1Tbud8XJtW03Uf76T/ceVvUHT0O9boKpjr4tVEcoLjCQAAD+9Nm7UFzsFtUQl4Dr0lpFULO6Degz1jM15gAAAFGWSHtJRy/Ezo77qUOf6MMhVNEiW5D9eCJzg7RXtm+Riem6sVUsueopBrbKcrU0gRjxNpcX9mKMp6CKiZnQB3JPfIU6uYyG1f0kB0csdrXlxDK+TyjdVOsb/0U4JG0ChI3dZdS+xkvsYFKwNKvhPbqoEclAbCPCvJKs/YJSz5IkeZM5UicpJ/bQ89cQGyL4EKush3XfEuqSVQbh3fKXqgflFBnlOJpQM8NZGhu9pYJ73BkEOaofKScAndBF4h9zY7jWhAEtpew5ZNifSEhZgfJdiA/FRlcWR9rACfpoEqlJH+l+MHl4lmOqeeKWwX1wZCe+CpmK+7RpXKGc+rMVui23znroFTyhP5eayKzOkYX4Nk4G2T7tlhW7oj5/toZV/j6Hq7KpvdLpAdCuGzb4AZ5qPb5CjkL21xCiFOmO/RR1RJ8NNtoBalGBS5tcfY2rWKlEKylWtJCWKjhbGFEGfIMhyNtyCx/ferIbV4T6gEZpg0qx/o59paw+mycTYdAzkq8fvMN1NUc4rRzb2QU0Nh/6wi/aaz1UctJLuHt5cmDwU9NbKL0d5p6iVe0cJBlrayI4bTpje4rOHUGD/zFTGTloCcbe5Ve7uoDXXz2f0JkFZM457wQXmM5IlNHV5vGp7lN2Bjv61+ESwRO2Zjcp48Drfm1LPF5+SplWXRwH4at6Jc3eG1OkMzSQoG6MQTWhNU3njf+xnabMlHYvO7pB2P9gnAAjtPGzRyr3ObhED/ylsIgCiFkpVMW9fz/+jHS59jOXYC7o6xMptGPz0zgHPZJlUz+jb85C/wRA6FNvum++v+7wp0vZ9o4rOkMmBP5hdHLn856Ny4LYlUy8pV4floUixDZyiiCEw8zI5tkfD0UXhUppLFFZeQWFKzzuJzkyYCgWbqASY9CIm7Hr7xmujn6QEXSNr1G8Vg5GZDbAW/VJoa9D3aX3Jx7VaaARoZvk33nABrW6T7kGSy9I/ls+V/ZmVrsPGNEHBiIKvGmVHOMQ86FKDojixyfjDsajiIP53NO5futkqC4xsqRJcLWp/atGy83yN96uhxy/9rfr/cf583Iv/E7z3J+sz/4goMc/8m/1hrmQs4+r9RQVSjO0e1FekcOvTAlPnHooLyLaiDBLz/wOSup5xGy5sDmFYOmlQK7WFkmx2xmeeOZoK7Kymk+CEBZF8CFX1nisu/2rwiD4cCoFdW749ygHpmO30XNTy9xArfbcN+l0FGubR8LGaYe6m7bAWVIThbWfFanxa9XoN1irEuuHhIFh4k0MMm/dnD8XxAnBRGRHJja7f/jvl1/A/F7LmyUl7NvmwfHw/dXJnHuo03/DQ1n8I4TdkPW7oO4sW2FdUq0OAC2n/wONCLn+PravD1S+sC9wCAv4CtVWB3y2NMppusqCBbPyIA/A1CMbOe8wLPobAFHZlT7dBjtMUiQa6fUmVVjSSn6JIKJq3Bhz0O++1g7Gjs1Y/zt5+DfxYBcxoHIeq7E3DY4Q+rNF1SK562CAe8GXpQTQbvRgKRLfjz+OO9LbavD/KMeeVq42iKWr8iG5xwSWMY9wy1EB+4FiWm7ErAtgX2Q1jYbzQrzYaPqYiNSfhO0EqDmx2P0/wiqdgQL90b/WJ6z4v0UvroXJCZ6IWbAALSPnDv4/Ts0qfaNvwIUoQGI09wUbAfW26eIHBQgNu2+jSo5iQaAdtdLMC6Lwq5tTSvbZrQI+8iV7i8P5P1A+5y2wqYyka8fTeMg086YD5DE+r5ey3EImUN0eSDHf5gZqmttku39rWil82p0+YthmiNL3k00iI0pEebx6LkpaKkiMCUX6TmMWOVNxYMVzQNAF7CltuDOO7l6CukDev1+vCh1OQEVSwWIrxjG9MDidSj/TmU+mn27j04SLQ8upXWz4UQ1fgnfdtCflNwOwDIs+syXeNYw9rDtp/X+Z3J5SCy7XZPsqHAWwXCd9FnDBws3Z96jaU5blOxcyBBIvcSy9b92zSRYgvw944H6BGAXAtP3WDClnbAU6ZvbGlkIpRxHACIqtJkEirA28syRpZY/0zyQ27eC83xyctQC5a178+PJWgLE0Tn/fkaUYD8gJHYHfNrmUWAFwTtS3EVsU83pKb8ifcJzw1D/j94s0U9RG80Om4ZAPyFUFkHe1dF8EjuSE1bURwdaLkYSJt8aHhOaFEFl6ZDHFygmv2au46MRE1ySGsaikuZH+6uJsZjsS2OSx/SPC0qObOZlK7aYvcH58uNg9uThUNXrxaBsAw53nSe6WnQb1rb1E4G6FoXglrttrW65qes0PySt02p5KJU4q4ZHanN4nlsSPA309NlciEI9BVlz1sMmV7DFWKzx7wcUXqXDvdUEFKTsEb55HHBi35Dm3K4fwHL1giqg7nCGwUgUllx+FIQaaosPTuS80JvMAFuIPAtAgkWUsG76WxHAYC7Ksl/ga+vQESZcHYeYSwmG1Li0fpFYo+k/L6kqUCzti4Ixf0+vqwSspdU77Q12J//hQpR/w3uKhplpYmiRbJ9uhvgPsUEEOXRAzwNYI8+B4brp+q51NU5FwAXjjfXT6uUott+0hAorn2Od7qKjbPo1DSTsHb+Q+yxZi/hAz/3ls1jykmVoXZsGxRTIdgBFc5Uxs3aQAAAAAAAA=" alt="Logo Nove Certo"><div><h1>Nove Certo</h1><div>Android · Jogos &amp; Lógica · v1.0.1</div></div></div>
 <p>Sudoku clássico com solução única, níveis e anotações.</p><p>Identidade visual própria, português/inglês/espanhol, tema claro/escuro/automático, manual visual anotado dentro do app, rodapé do grupo e aviso de atualização ao abrir. Funciona offline, sem conta obrigatória, sem anúncios e sem rastreadores. Parte da receita futura dos jogos apoia o Projeto Olhar Atento.</p>
