@@ -1,10 +1,10 @@
 {
   "app": "Proa Livre",
   "package": "br.com.dpcorp.proalivre",
-  "version": "1.2.6",
-  "versionName": "1.2.6",
-  "versionCode": 9,
+  "version": "1.2.7",
+  "versionName": "1.2.7",
+  "versionCode": 10,
   "date": "2026-12-15",
-  "apk": "ProaLivre-v1.2.6-SemAuth.apk",
-  "changelog": "Proa Livre v1.2.6: tamanho da letra e zoom de verdade — em Configuracoes, botoes A- e A+ de 70% a 200% (de 10 em 10), percentual na tela, previa ao vivo e botao Padrao (100%). Aplica na pagina aberta (textZoom da WebView, vale para abas novas) e na interface/menus, fica salvo no aparelho e funciona com o D-pad da Fire TV; na pagina tambem da para dar zoom com dois dedos. Mantem espelhamento ao vivo e bloqueio de anuncios reforçado da v1.2.5, controle direto apos parear, endurecimento, QR/imagem locais, descoberta, DLNA, abas, downloads, PiP, pt/en/es, tema e selo Pronto para Fire TV."
+  "apk": "ProaLivre-v1.2.7-SemAuth.apk",
+  "changelog": "Proa Livre v1.2.7: verificar atualizacao agora sempre responde — ao tocar, mostra Verificando atualizacao na hora e deixa o resultado fixo na tela: ja esta na versao mais recente, nova versao com o caminho da pasta 00 do Drive para instalar por cima, ou erro com o motivo (sem conexao/portal nao respondeu em 10 segundos). Sem botao morto. O modulo de atualizacao da casa tambem mostra Verificando no clique. Mantem tamanho da letra/zoom, espelhamento ao vivo, bloqueio de anuncios, controle direto apos parear, QR/imagem locais, pt/en/es, tema e selo Pronto para Fire TV."
 }
