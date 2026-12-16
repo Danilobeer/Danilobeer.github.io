@@ -1,11 +1,12 @@
 {
   "app": "EscalaFlow 5x2",
   "package": "br.com.dpcorp.escalaflow",
-  "version": "1.3.9",
-  "versionName": "1.3.9",
-  "versionCode": 22,
+  "version": "1.3.10",
+  "versionName": "1.3.10",
+  "versionCode": 23,
   "date": "2026-12-16",
-  "apk": "EscalaFlow5x2-v1.3.9-SemAuth.apk",
-  "changelog": "Rodapé do grupo DPCorp em Configurações/Sobre: logo, portal e redes sociais lidos da fonte única do portal (data/grupo.json), com cache local e funcionamento offline. Agora também 100% offline sem CDN: layout, ícones e fontes embutidos. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1evIFTxs9-Y4ShsVjesUwGpzwD9UjuUqt&export=download&confirm=t"
+  "apk": "EscalaFlow5x2-v1.3.10-SemAuth.apk",
+  "changelog": "EscalaFlow 5x2 v1.3.10: Login local com senha ao abrir: criar conta, entrar ou continuar como visitante. Conta 100% local (hash SHA-256 com salt), sem Firebase, sem nuvem e sem conta padrao; sessao lembrada por 30 dias neste aparelho e botao Perfil local para entrar/sair. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1nV3Edt3Xxzduat8NMSqRduTyLOixMjqA&export=download&confirm=t",
+  "apkSize": 2609820
 }

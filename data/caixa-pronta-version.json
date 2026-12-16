@@ -1,11 +1,12 @@
 {
   "app": "CaixaPronta",
   "package": "br.com.dpcorp.dpcomercio",
-  "version": "1.0.6",
-  "versionName": "1.0.6",
-  "versionCode": 7,
-  "date": "2026-12-13",
-  "apk": "DPComercio-v1.0.6-SemAuth.apk",
-  "changelog": "Identidade visual nova “Balcão Vivo” (fila de revisão aprovada pelo dono): logo de caixa registradora com recibo desenhado (ícone launcher adaptive coerente), verde-dinheiro e âmbar sobre verde-petróleo, tela inicial que explica o PDV em 3 passos e números grandes no caixa. Tema claro/escuro/automático, idioma pt/en/es, manual visual anotado com prints reais e legenda botão a botão, rodapé do grupo DPCorp nas Configurações lendo a fonte única data/grupo.json e aviso de atualização ao abrir pelo arquivo próprio data/caixa-pronta-version.json (baixa e abre o instalador; confirmação final é do Android). “Ver um exemplo pronto” agora pede confirmação antes de mexer em dados reais. Funções e dados preservados; instala por cima sem desinstalar.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1ORbRAfMX907-S-rYKemerG7OiNb_ASVE&export=download&confirm=t"
+  "version": "1.0.7",
+  "versionName": "1.0.7",
+  "versionCode": 8,
+  "date": "2026-12-16",
+  "apk": "DPComercio-v1.0.7-SemAuth.apk",
+  "changelog": "CaixaPronta v1.0.7: Login local com senha ao abrir: criar conta, entrar ou continuar como visitante. Conta 100% local (hash SHA-256 com salt), sem Firebase, sem nuvem e sem conta padrao; sessao lembrada por 30 dias neste aparelho e botao Perfil local para entrar/sair. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1f8DxZcd16-LmlHnE9NbB7Mo3b_YnI_ga&export=download&confirm=t",
+  "apkSize": 2609759
 }

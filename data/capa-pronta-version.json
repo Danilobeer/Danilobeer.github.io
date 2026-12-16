@@ -1,11 +1,12 @@
 {
   "app": "CapaPronta",
   "package": "br.com.dpcorp.dpcapas",
-  "version": "1.0.7",
-  "versionName": "1.0.7",
-  "versionCode": 8,
-  "date": "2026-12-13",
-  "apk": "DPCapas-v1.0.7-SemAuth.apk",
-  "changelog": "Identidade visual nova “Estúdio de Capas” (fila de revisão aprovada pelo dono): logo desenhado de pilha de capas em violeta/magenta e dourado (ícone launcher adaptive coerente), tela inicial que explica o criador em 3 passos com estilos em destaque, tema claro/escuro/automático, idioma pt/en/es, manual visual anotado com prints reais e legenda botão a botão, rodapé do grupo DPCorp nas Configurações lendo a fonte única data/grupo.json e aviso de atualização ao abrir pelo arquivo próprio data/capa-pronta-version.json. Funções e dados preservados; instala por cima.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1vbatub98Vp2N4nXTvAYxg0FzfeIbns7-&export=download&confirm=t"
+  "version": "1.0.8",
+  "versionName": "1.0.8",
+  "versionCode": 9,
+  "date": "2026-12-16",
+  "apk": "DPCapas-v1.0.8-SemAuth.apk",
+  "changelog": "CapaPronta v1.0.8: Login local com senha ao abrir: criar conta, entrar ou continuar como visitante. Conta 100% local (hash SHA-256 com salt), sem Firebase, sem nuvem e sem conta padrao; sessao lembrada por 30 dias neste aparelho e botao Perfil local para entrar/sair. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1ka3EVGWGaZ8MiWzkg_CmiNddhmy66oRQ&export=download&confirm=t",
+  "apkSize": 2531935
 }

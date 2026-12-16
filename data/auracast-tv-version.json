@@ -1,13 +1,13 @@
 {
   "app": "CineCasa",
   "package": "br.com.dpcorp.auracast",
-  "version": "1.4.6",
-  "versionName": "1.4.6",
-  "versionCode": 26,
+  "version": "1.4.7",
+  "versionName": "1.4.7",
+  "versionCode": 27,
   "date": "2026-12-16",
-  "apk": "AuraCastTV-v1.4.6-SemAuth.apk",
-  "changelog": "Manual visual anotado recapturado e corrigido: pinos batendo com a legenda botão a botão em pt/en/es (biblioteca/explorar, explorador de arquivos, transmitir/receber) e galeria nova (biblioteca, explorar, transmitir, Fire TV). Mantém explorador de arquivos com permissão e MediaStore, tocar arquivo local no player do aparelho, aba Transmitir entre CineCasa na mesma rede de casa (endereço + código) e Pronto para Fire TV (D-pad validado). Sem Chromecast/DLNA. Verificar atualização baixa sozinho e abre o instalador (confirmação final do Android); dados e configurações preservados.",
+  "apk": "AuraCastTV-v1.4.7-SemAuth.apk",
+  "changelog": "CineCasa v1.4.7: Login local com senha ao abrir: criar conta, entrar ou continuar como visitante. Conta 100% local (hash SHA-256 com salt), sem Firebase, sem nuvem e sem conta padrao; sessao lembrada por 30 dias neste aparelho e botao Perfil local para entrar/sair. Instala por cima, dados preservados.",
   "fire_tv": true,
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1ySk7m6x7ZfJb6aqIsdBwlCCrst3DPYrG&export=download&confirm=t",
-  "apkSize": 2892383
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=11SEVgsKP19NsMOO6_g0kvMsB_phDsmBj&export=download&confirm=t",
+  "apkSize": 2916959
 }

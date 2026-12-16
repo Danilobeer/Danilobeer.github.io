@@ -1,12 +1,12 @@
 {
   "app": "AEGIS Lab Rede",
   "package": "br.com.dpcorp.aegislabrede",
-  "version": "1.0.1",
-  "versionName": "1.0.1",
-  "versionCode": 2,
-  "date": "2026-12-13",
-  "apk": "AegisLabRede-v1.0.1-SemAuth.apk",
-  "apkSize": 2347554,
-  "changelog": "AEGIS Lab Rede v1.0.1: checklist visual em 3 passos na tela Radar (Wi-Fi ligado, localizacao do aparelho ligada e permissao concedida, com estado real lido do Android), botoes diretos para ligar localizacao/Wi-Fi e permitir, rechecagem automatica ao voltar ao app e botao de varrer so habilitado com tudo verde, dizendo o que falta. Auditoria defensiva so de redes do dono ou autorizadas: criptografia, WPS, canal, sinal, clones Evil Twin e forca da propria senha avaliada no aparelho, com nota e correcoes passo a passo. pt/en/es, tema claro/escuro/automatico, offline, sem login obrigatorio. Instala por cima da v1.0.0, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1dgJw7QJJdvC12uOtZVB5hwCPMBq6W9uQ&export=download&confirm=t"
+  "version": "1.0.2",
+  "versionName": "1.0.2",
+  "versionCode": 3,
+  "date": "2026-12-16",
+  "apk": "AegisLabRede-v1.0.2-SemAuth.apk",
+  "apkSize": 2413090,
+  "changelog": "AEGIS Lab Rede v1.0.2: Login local com senha ao abrir: criar conta, entrar ou continuar como visitante. Conta 100% local (hash SHA-256 com salt), sem Firebase, sem nuvem e sem conta padrao; sessao lembrada por 30 dias neste aparelho e botao Perfil local para entrar/sair. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=11hIvax9liKKdXXYe5MB4Z-HGf1NMvllI&export=download&confirm=t"
 }

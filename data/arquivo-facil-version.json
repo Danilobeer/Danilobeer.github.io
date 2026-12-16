@@ -1,13 +1,13 @@
 {
   "app": "Arquivo Fácil",
   "package": "br.com.dpcorp.dpfiles",
-  "version": "2.4.13",
-  "versionName": "2.4.13",
-  "versionCode": 37,
+  "version": "2.4.14",
+  "versionName": "2.4.14",
+  "versionCode": 38,
   "date": "2026-12-16",
-  "apk": "DPFiles-v2.4.13-SemAuth.apk",
-  "changelog": "Correção completa: agora acha e age nos arquivos. Permissão de mídia com botão Permitir acesso, Escolher pasta/arquivo para liberar qualquer pasta, abas Downloads, Documentos, Imagens, Vídeos e Músicas, busca sem acento, Abrir, Visualizar (prévia de imagem e texto), Compartilhar/enviar, Renomear e Excluir com confirmação. Tela vazia explica o motivo e mostra o caminho. Verificar atualização baixa a nova versão e abre o instalador (confirmação final do Android). Manual visual anotado novo, com prints reais, pinos numerados e legenda botão a botão em pt/en/es (Fire TV, configurações/atualização e Resumo), e galeria recapturada.",
+  "apk": "DPFiles-v2.4.14-SemAuth.apk",
+  "changelog": "Arquivo Fácil v2.4.14: Login local com senha ao abrir: criar conta, entrar ou continuar como visitante. Conta 100% local (hash SHA-256 com salt), sem Firebase, sem nuvem e sem conta padrao; sessao lembrada por 30 dias neste aparelho e botao Perfil local para entrar/sair. Instala por cima, dados preservados.",
   "fire_tv": true,
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1jYx9xvWoK5Jdeh7njuWk_cKji2uDOvll&export=download&confirm=t",
-  "apkSize": 2785887
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1xHG_3x99VQqxjQ3t1JWWqEJiP27KtYrT&export=download&confirm=t",
+  "apkSize": 2789983
 }

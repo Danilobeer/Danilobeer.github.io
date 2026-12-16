@@ -7,6 +7,6 @@
   "date": "2026-12-16",
   "apk": "DP2048-v1.0.9-SemAuth.apk",
   "apkSize": 2486879,
-  "changelog": "Manual visual anotado com prints reais botão a botão (pt/en/es) dentro do app e no portal; galeria atualizada. Dados e configurações preservados — instala por cima da versão anterior.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1FPEP7iTfr5_UUAxR6gJ6zlaGygaztv9P&export=download&confirm=t"
+  "changelog": "Dobra! v1.0.9: Login local com senha ao abrir: criar conta, entrar ou continuar como visitante. Conta 100% local (hash SHA-256 com salt), sem Firebase, sem nuvem e sem conta padrao; sessao lembrada por 30 dias neste aparelho e botao Perfil local para entrar/sair. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1ndIUCraDLAoBDnDmtT0xLDbmNQlcuWiB&export=download&confirm=t"
 }

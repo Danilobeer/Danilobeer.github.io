@@ -1,11 +1,12 @@
 {
   "app": "Desarma!",
   "package": "br.com.dpcorp.dpcampominado",
-  "version": "1.0.9",
-  "versionName": "1.0.9",
-  "versionCode": 10,
+  "version": "1.0.10",
+  "versionName": "1.0.10",
+  "versionCode": 11,
   "date": "2026-12-16",
-  "apk": "DPCampoMinado-v1.0.9-SemAuth.apk",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1P-y8Ci2SP8rtM_LT-4JTMGzeTuk0WpgR&export=download&confirm=t",
-  "changelog": "Rodapé do grupo DPCorp em Configurações/Sobre: logo, portal e redes sociais lidos da fonte única do portal (data/grupo.json), com cache local e funcionamento offline. Instala por cima, dados preservados."
+  "apk": "DPCampoMinado-v1.0.10-SemAuth.apk",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1iG8cA97TPfJ8hx5cSsJss5tdPvhQ2gVv&export=download&confirm=t",
+  "changelog": "Desarma! v1.0.10: Login local com senha ao abrir: criar conta, entrar ou continuar como visitante. Conta 100% local (hash SHA-256 com salt), sem Firebase, sem nuvem e sem conta padrao; sessao lembrada por 30 dias neste aparelho e botao Perfil local para entrar/sair. Instala por cima, dados preservados.",
+  "apkSize": 2490975
 }
