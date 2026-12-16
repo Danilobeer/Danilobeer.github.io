@@ -1492,6 +1492,22 @@
    "route": "/projetos/proa-livre",
    "title": "Proa Livre v1.2.9 — parear por QR com feedback em cada etapa",
    "version": "v1.2.9"
+  },
+  {
+   "changes": "CineCasa v1.4.5: explorador MediaStore com permissão, tocar arquivo local, aba Transmitir (receber endereço+código / enviar entre aparelhos), atualização explicada pasta 00, manual anotado recapturado.",
+   "date": "2026-12-15",
+   "kind": "atualizacao",
+   "route": "/projetos/auracast-tv",
+   "title": "CineCasa",
+   "version": "1.4.5"
+  },
+  {
+   "changes": "Correção de renderização (Danilo: página não aparecia certo e não dava opção de nada): voltar/avançar/recarregar eram escondidos no celular por CSS; zoom da letra estourava a barra; página encolhia pelo modo overview; sites serviam versão quebrada pelo user-agent de WebView; conteúdo misto bloqueado quebrava layout. Agora barra completa sempre, Opções da página no menu (compartilhar, transmitir/espelhar, letra, bloqueio liga/desliga com contador, favoritar, PiP, receber arquivo, recarregar), erro de carga avisado. APK v1.3.0 mesma assinatura no Drive principal + 00 + pasta pública, anterior no backup. Validado celular 412px + TV 1920x1080, zero erro JS.",
+   "date": "2026-12-15",
+   "kind": "atualizacao",
+   "route": "/projetos/proa-livre",
+   "title": "Proa Livre v1.3.0 — página completa e opções visíveis",
+   "version": "v1.3.0"
   }
  ]
 }

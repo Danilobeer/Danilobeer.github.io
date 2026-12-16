@@ -3,6 +3,19 @@
  "items": [
   {
    "data": "2026-12-15",
+   "titulo": "⛵ Proa Livre v1.3.0: página completa, com voltar e opções visíveis",
+   "texto": "Voltar, avançar e recarregar agora aparecem sempre no celular, e o menu traz as Opções da página: compartilhar, transmitir/espelhar, letra, bloqueio de anúncios, favoritar e receber arquivo. A página também parou de encolher e de quebrar em sites pesados."
+  },
+  {
+   "data": "2026-12-15",
+   "titulo": "🎬 CineCasa v1.4.5: explorar, tocar e transmitir entre aparelhos",
+   "texto": "Explorador com permissão e vídeos/áudios do aparelho, tocar no player do aparelho e nova aba Transmitir: endereço + código grandes na TV e envio do celular para outro CineCasa na mesma rede de casa. Atualização explicada, sem download público.",
+   "route": "/projetos/auracast-tv",
+   "cover": "/assets/logos/auracast-tv.webp",
+   "badge": "NOVO"
+  },
+  {
+   "data": "2026-12-15",
    "titulo": "⛵ Proa Livre v1.2.9: parear por QR mostrando cada etapa",
    "texto": "Ao parear por QR, agora a tela mostra cada etapa: QR lido, conectando, aguardando Permitir na TV, pareado — ou o motivo do erro. Nada de tocar e não acontecer nada."
   },

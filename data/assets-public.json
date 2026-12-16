@@ -121,9 +121,9 @@
    "visibility": "public"
   },
   {
-   "apk_file": "AuraCastTV-v1.4.4-SemAuth.apk",
-   "apk_size_mb": 2.35,
-   "apk_version": "v1.4.4",
+   "apk_file": "AuraCastTV-v1.4.5-SemAuth.apk",
+   "apk_size_mb": 2.4,
+   "apk_version": "v1.4.5",
    "brand": "DPCorp",
    "cat_key": "android",
    "category": "Streaming · Smart TV",
@@ -134,8 +134,8 @@
    "package": "br.com.dpcorp.auracast",
    "route": "/projetos/auracast-tv",
    "slug": "auracast-tv",
-   "summary": "Cinema em casa com cara própria (v1.4.3): letreiro âmbar sobre cortina bordô, biblioteca e fila de mídia local, player próprio, Modo TV, favoritos, retomada, tema claro/escuro/automático e fonte ajustável — sem cast real, sem conta.",
-   "version": "v1.4.4",
+   "summary": "Cinema em casa (v1.4.5): biblioteca e fila local, explorador de arquivos do aparelho com permissão, player próprio e do aparelho, Modo TV, e aba Transmitir — receber com endereço + código e enviar para outro CineCasa na mesma rede de casa. Sem Chromecast/DLNA, sem conta. Pronto para Fire TV.",
+   "version": "v1.4.5",
    "visibility": "public",
    "fire_tv": true,
    "apk_download_url": "https://drive.usercontent.google.com/download?id=1b7D5GoOMutTvM1BMjSSMeyBZaUyzuhqL&export=download&confirm=t"
@@ -1565,13 +1565,13 @@
    "route": "/projetos/proa-livre",
    "slug": "proa-livre",
    "summary": "Navegador leve para celular, computador e Fire TV: bloqueio de anúncios, QR code/imagem locais, descoberta e pareamento de aparelhos na rede, abas, favoritos, downloads, PiP e DLNA — sem conta e sem rastreador nosso.",
-   "version": "v1.2.9",
+   "version": "v1.3.0",
    "visibility": "public",
-   "apk_file": "ProaLivre-v1.2.9-SemAuth.apk",
-   "apk_version": "v1.2.9",
+   "apk_file": "ProaLivre-v1.3.0-SemAuth.apk",
+   "apk_version": "v1.3.0",
    "apk_size_mb": 2.87,
    "fire_tv": true,
-   "apk_download_url": "https://drive.usercontent.google.com/download?id=1geik5zpzwrUUniTTNS42zDOC8cfDIGM0&export=download&confirm=t"
+   "apk_download_url": "https://drive.usercontent.google.com/download?id=1RbeqMxAL9W1Kqv20VHM29C2lny7fuGJa&export=download&confirm=t"
   }
  ]
 }
