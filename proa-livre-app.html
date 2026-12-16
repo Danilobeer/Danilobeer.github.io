@@ -38,9 +38,19 @@ label{display:block;font-weight:700;margin:16px 0 6px}
 .item .grow{flex:1;min-width:0}.item b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .item small{color:var(--muted);word-break:break-all}
 #reader{white-space:pre-wrap;line-height:1.75;font-size:18px;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px}
-#vk{display:none;margin:14px auto;max-width:760px}#vk.on{display:block}
-#vk .keys{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
-#vk button{height:52px;border-radius:12px;border:1px solid var(--border);background:var(--surface);font-size:18px;font-weight:700}
+#vk{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:80;width:min(1020px,100vw);max-height:72vh;overflow:auto;background:var(--bar);border-top:3px solid var(--accent);border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.35);padding:12px 14px calc(14px + env(safe-area-inset-bottom))}
+#vk.on{display:block}body.vkopen{padding-bottom:54vh}
+#vkHead{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+#vkLabel{font-weight:800;flex:none}
+#vkPreview{flex:1;min-width:0;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:10px 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:44px}
+#vk .vkrow{display:grid;gap:6px;margin-bottom:6px}
+#vk button{min-height:54px;border-radius:12px;border:1px solid var(--border);background:var(--surface);font-size:19px;font-weight:700;padding:0 6px}
+#vk button.act{background:var(--surface2);font-size:16px}
+#vk #vkPaste{background:var(--accent2);color:#231600;border-color:var(--accent2);font-size:17px}
+#vk #vkGo{background:var(--accent);color:#fff;border-color:var(--accent)}
+#vk button.on{background:var(--accent);color:#fff}
+#vkHint{margin:6px 2px 0;color:var(--muted);font-size:13px}
+@media(max-width:560px){#vk button{min-height:48px;font-size:16px}#vk button.act{font-size:13px}#vkActions{grid-template-columns:repeat(4,1fr)!important}#bVk{display:none}}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:12px 18px;border-radius:999px;display:none;z-index:50;max-width:92vw;text-align:center}
 figure{margin:16px 0}figure img{width:100%;border-radius:16px;border:1px solid var(--border)}figcaption{color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px}
 #webframe{width:100%;height:calc(100vh - 150px);border:0;display:none;background:#fff}
@@ -66,6 +76,8 @@ body.barmode{overflow:hidden}
 <button class="ibtn" id="bReload" title="Recarregar" aria-label="Recarregar">↻</button>
 <button class="ibtn" id="bHome" title="Início" aria-label="Início">⌂</button>
 <input id="addr" type="text" inputmode="url" autocomplete="off" placeholder="Buscar ou digitar endereço">
+<button class="ibtn" id="bPaste" title="Colar texto" aria-label="Colar texto">📋</button>
+<button class="ibtn" id="bVk" title="Teclado na tela" aria-label="Teclado na tela">⌨</button>
 <button class="ibtn" id="bFav" title="Favoritar" aria-label="Favoritar">☆</button>
 <button class="ibtn" id="bDesk" title="Modo desktop/celular" aria-label="Modo desktop ou celular">▭</button>
 <button class="ibtn" id="bPip" title="Vídeo em miniatura (PiP)" aria-label="Vídeo em miniatura">▣</button>
@@ -80,10 +92,6 @@ body.barmode{overflow:hidden}
  <h1>Proa Livre</h1><p data-i="tag">Navegue leve: sem anúncios no caminho, sem conta, sem rastreador nosso.</p>
  <span class="badge">✓ Pronto para Fire TV</span> <span class="badge" id="blockedBadge">🛡 0 bloqueados</span></div>
  <form id="bigsearch"><input id="q" type="text" placeholder="Para onde vamos?" autocomplete="off"><button class="btn" type="submit" data-i="go">Ir</button></form>
- <div id="vk"><div class="keys" id="vkKeys"></div><div class="row">
-  <button class="btn2" type="button" id="vkSpace" style="flex:1">Espaço</button>
-  <button class="btn2" type="button" id="vkDel">Apagar</button>
-  <button class="btn" type="button" id="vkGo">Ir</button></div></div>
  <h2 data-i="shortcuts">Atalhos</h2><div class="grid" id="shortcuts"></div>
  <h2 data-i="favs">Favoritos</h2><div class="list" id="favList"></div>
  <h2 data-i="recent">Recentes</h2><div class="list" id="histList"></div>
@@ -201,7 +209,7 @@ body.barmode{overflow:hidden}
  <button class="btn2" id="pwSet">Ativar senha</button><button class="btn2" id="pwOff">Remover</button></div>
  <p class="muted" id="pwState"></p>
  <label data-i="update">Atualização</label>
- <p class="muted"><span data-i="installed">Instalada</span>: <b id="verNow">1.3.0</b> · <span data-i="latest">Mais recente</span>: <b id="verNew">—</b></p>
+ <p class="muted"><span data-i="installed">Instalada</span>: <b id="verNow">1.3.1</b> · <span data-i="latest">Mais recente</span>: <b id="verNew">—</b></p>
  <div class="row"><button class="btn2" id="sCheck" data-i="check">Verificar agora</button>
  <button class="btn2" id="sClear" data-i="clear">Limpar histórico</button></div>
  <p class="muted" id="updStatus" role="status" aria-live="polite"></p>
@@ -216,6 +224,19 @@ body.barmode{overflow:hidden}
  <input type="password" id="lockPw" placeholder="Senha" style="height:54px;border-radius:999px;border:1px solid var(--border);padding:0 20px;background:var(--surface);text-align:center;font-size:18px">
  <button class="btn" type="submit" style="height:54px">Abrir</button></form>
  <button class="btn2" id="lockWipe">Esqueci — apagar dados locais e entrar</button>
+</div><div id="vk" role="group" aria-label="Teclado na tela">
+ <div id="vkHead"><span id="vkLabel">⌨ Teclado</span><div id="vkPreview"></div>
+ <button type="button" class="act" id="vkClose">✕ Fechar</button></div>
+ <div id="vkKeys"></div>
+ <div class="vkrow" id="vkActions" style="grid-template-columns:1.4fr 1.2fr 1.2fr 2fr 1.2fr 1fr 1.4fr">
+  <button type="button" id="vkPaste">📋 Colar</button>
+  <button type="button" class="act" id="vkShift">⇧ Maiúsculas</button>
+  <button type="button" class="act" id="vkSym">!# Símbolos</button>
+  <button type="button" class="act" id="vkSpace">Espaço</button>
+  <button type="button" class="act" id="vkDel">⌫ Apagar</button>
+  <button type="button" class="act" id="vkClear">Limpar</button>
+  <button type="button" id="vkGo">✓ Confirmar</button></div>
+ <p id="vkHint">Use as setas do controle e OK para digitar. 📋 Colar traz o texto copiado. Voltar/Fechar sai do teclado.</p>
 </div><div id="toast"></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -237,7 +258,7 @@ function applyFont(){cfg.fontZoom=Math.max(70,Math.min(200,Math.round((cfg.fontZ
  const p=$('fzPrev');if(p)p.style.fontSize=(16*cfg.fontZoom/100)+'px';
  const n=native();if(n&&n.setTextZoom)n.setTextZoom(cfg.fontZoom)}
 function setFont(z){cfg.fontZoom=Math.max(70,Math.min(200,z));saveCfg();toast('Letra e zoom: '+cfg.fontZoom+'%')}
-function saveCfg(){store.set('cfg',cfg);applyTheme();applyLang();applyFont();const n=native();if(n){n.setAdblock(cfg.adblock);n.setDesktop(cfg.desktop)} $('bDesk').classList.toggle('on',cfg.desktop);$('vk').classList.toggle('on',cfg.vk)}
+function saveCfg(){store.set('cfg',cfg);applyTheme();applyLang();applyFont();const n=native();if(n){n.setAdblock(cfg.adblock);n.setDesktop(cfg.desktop)} $('bDesk').classList.toggle('on',cfg.desktop);const sv=$('sVk');if(sv)sv.checked=!!cfg.vk}
 function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3200)}
 function show(id){document.body.classList.remove('barmode');document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===id));document.body.classList.remove('webmode');const n=native();if(n)n.setShellMode('full');window.scrollTo(0,0)}
 function normalize(v){v=(v||'').trim();if(!v)return'';if(/^https?:\/\//i.test(v))return v;if(/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(v))return'https://'+v;return cfg.search+encodeURIComponent(v)}
@@ -472,15 +493,84 @@ $('fzMinus').onclick=()=>setFont((cfg.fontZoom||100)-10);
 $('fzPlus').onclick=()=>setFont((cfg.fontZoom||100)+10);
 $('fzReset').onclick=()=>setFont(100);
 $('sClear').onclick=()=>{hist=[];store.set('hist',hist);renderLists();toast('Histórico apagado deste aparelho')};
-$('sCheck').onclick=async()=>{const b=$('sCheck'),st=$('updStatus');if(b.disabled)return;const L=(cfg.lang||'pt');const M={pt:{checking:'Verificando atualização…',latest:v=>'Você já está na versão mais recente (v'+v+').',newv:v=>'Versão '+v+' disponível. Sem download público (só jogos têm): baixe o APK novo na pasta 00_APKs_Para_Instalar_Testes do Drive e instale por cima — dados preservados.',err:'Não consegui verificar agora: sem conexão ou o portal não respondeu em 10 segundos. Confira a internet e toque de novo.'},en:{checking:'Checking for updates…',latest:v=>'You already have the latest version (v'+v+').',newv:v=>'Version '+v+' available. No public download (only games have one): get the new APK from the Drive folder 00_APKs_Para_Instalar_Testes and install it over this version — data preserved.',err:'Could not check now: offline or the portal did not answer within 10 seconds. Check your connection and tap again.'},es:{checking:'Buscando actualización…',latest:v=>'Ya tienes la versión más reciente (v'+v+').',newv:v=>'Versión '+v+' disponible. Sin descarga pública (solo los juegos): descarga el APK nuevo de la carpeta 00_APKs_Para_Instalar_Testes de Drive e instálalo sobre esta versión; datos conservados.',err:'No pude verificar ahora: sin conexión o el portal no respondió en 10 segundos. Revisa internet y toca de nuevo.'}}[L]||{};const say=m=>{st.textContent=m;toast(m)};b.disabled=true;const old=b.textContent;b.textContent=M.checking;say(M.checking);try{const ctrl=new AbortController();const to=setTimeout(()=>ctrl.abort(),10000);const r=await fetch('https://danilobeer.github.io/data/proa-livre-version.json?t='+Date.now(),{cache:'no-store',signal:ctrl.signal});clearTimeout(to);if(!r.ok)throw new Error('http '+r.status);const d=await r.json();const pub=d.version||d.versionName;if(!pub)throw new Error('sem versao');$('verNew').textContent=pub;const cmp=(a,b)=>{a=String(a).split('.').map(Number);b=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))return(a[i]||0)-(b[i]||0)}return 0};if(cmp(pub,'1.2.9')>0){say(M.newv(pub));if(window.DPCorpUpdate)DPCorpUpdate.check(true)}else say(M.latest('1.2.9'))}catch(e){say(M.err)}finally{b.disabled=false;b.textContent=old}};
+$('sCheck').onclick=async()=>{const b=$('sCheck'),st=$('updStatus');if(b.disabled)return;const L=(cfg.lang||'pt');const M={pt:{checking:'Verificando atualização…',latest:v=>'Você já está na versão mais recente (v'+v+').',newv:v=>'Versão '+v+' disponível. Baixando sozinho e abrindo o instalador — confirme no Android, dados preservados.',err:'Não consegui verificar agora: sem conexão ou o portal não respondeu em 10 segundos. Confira a internet e toque de novo.'},en:{checking:'Checking for updates…',latest:v=>'You already have the latest version (v'+v+').',newv:v=>'Version '+v+' available. Downloading automatically and opening the installer — confirm in Android, data preserved.',err:'Could not check now: offline or the portal did not answer within 10 seconds. Check your connection and tap again.'},es:{checking:'Buscando actualización…',latest:v=>'Ya tienes la versión más reciente (v'+v+').',newv:v=>'Versión '+v+' disponible. Descargando solo y abriendo el instalador: confirma en Android, datos conservados.',err:'No pude verificar ahora: sin conexión o el portal no respondió en 10 segundos. Revisa internet y toca de nuevo.'}}[L]||{};const say=m=>{st.textContent=m;toast(m)};b.disabled=true;const old=b.textContent;b.textContent=M.checking;say(M.checking);try{const ctrl=new AbortController();const to=setTimeout(()=>ctrl.abort(),10000);const r=await fetch('https://danilobeer.github.io/data/proa-livre-version.json?t='+Date.now(),{cache:'no-store',signal:ctrl.signal});clearTimeout(to);if(!r.ok)throw new Error('http '+r.status);const d=await r.json();const pub=d.version||d.versionName;if(!pub)throw new Error('sem versao');$('verNew').textContent=pub;const cmp=(a,b)=>{a=String(a).split('.').map(Number);b=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))return(a[i]||0)-(b[i]||0)}return 0};if(cmp(pub,'1.3.1')>0){say(M.newv(pub));if(window.DPCorpUpdate)DPCorpUpdate.check(true)}else say(M.latest('1.3.1'))}catch(e){say(M.err)}finally{b.disabled=false;b.textContent=old}};
 $('limits').textContent='Limites honestos: o bloqueio corta domínios e caminhos conhecidos de anúncio/rastreador (inclusive via service worker), barra pop-under para rede de anúncio e esconde caixas comuns — anúncio servido pelo próprio site (ex.: vídeo do YouTube) pode passar. O controle entre aparelhos funciona só na mesma rede, sem nuvem: código de uso único por 5 minutos, bloqueio após 5 erros, confirmação na tela do aparelho controlado e sessão de 2 horas; ainda é HTTP na rede local, então use só em rede de casa confiável. Na versão web, alguns sites recusam abrir dentro de outra página; no aplicativo Android/Fire TV eles abrem normalmente.';
-$('about').textContent='Proa Livre v1.3.0 · Pronto para Fire TV · Sem conta obrigatória, sem Firebase, sem telemetria nossa. Favoritos e histórico ficam só neste aparelho. Base de referência aberta: mrowser (MIT, navegador TV/D-pad), ESearch (Apache-2.0), Pure Browser (MIT, PiP/DLNA) e go2tv/LeanCast (MIT/Apache-2.0, DLNA) e ZXing (Apache-2.0, leitura local de QR/código de barras); implementação própria da casa, sem código copiado.';
-/* teclado na tela */
-const KEYS='1234567890qwertyuiopasdfghjklçzxcvbnm.-/'.split('');
-$('vkKeys').innerHTML=KEYS.map(k=>`<button type="button" data-k="${k}">${k}</button>`).join('');
-document.querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>{$('q').value+=e.dataset.k;$('q').focus()});
-$('vkSpace').onclick=()=>{$('q').value+=' '};$('vkDel').onclick=()=>{$('q').value=$('q').value.slice(0,-1)};
-$('vkGo').onclick=()=>navigate($('q').value);
+$('about').textContent='Proa Livre v1.3.1 · Pronto para Fire TV · Sem conta obrigatória, sem Firebase, sem telemetria nossa. Favoritos e histórico ficam só neste aparelho. Base de referência aberta: mrowser (MIT, navegador TV/D-pad), ESearch (Apache-2.0), Pure Browser (MIT, PiP/DLNA) e go2tv/LeanCast (MIT/Apache-2.0, DLNA) e ZXing (Apache-2.0, leitura local de QR/código de barras); implementação própria da casa, sem código copiado.';
+/* teclado virtual na tela (Fire TV/D-pad + colar) — v1.3.1
+   Causa do pedido: na TV nao havia como colar texto nem teclado proprio;
+   o antigo so aparecia na busca inicial, desligado por padrao e sem colar. */
+let vkTarget=null,vkShift=false,vkSym=false,vkClosedAt=0,vkClosedEl=null;
+const VK_LETTERS=['1234567890','qwertyuiop','asdfghjklç','zxcvbnm.-/'];
+const VK_SYMBOLS=['1234567890','!@#$%&*()_','áéíóúâêôãõ','àèìòùäëïöü','çñ:;,.?/\\|','-_=+<>\'"`~^'];
+const VK_L={pt:{paste:'📋 Colar',shift:'⇧ Maiúsculas',sym:'!# Símbolos',abc:'ABC Letras',space:'Espaço',del:'⌫ Apagar',clear:'Limpar',go:'✓ Confirmar',close:'✕ Fechar',kb:'⌨ Teclado',pasted:'Texto colado ✓',empty:'Área de transferência vazia: copie um texto primeiro e toque em Colar de novo.',denied:'Não consegui ler a área de transferência neste aparelho.'},
+en:{paste:'📋 Paste',shift:'⇧ Caps',sym:'!# Symbols',abc:'ABC Letters',space:'Space',del:'⌫ Delete',clear:'Clear',go:'✓ Confirm',close:'✕ Close',kb:'⌨ Keyboard',pasted:'Text pasted ✓',empty:'Clipboard is empty: copy some text first, then tap Paste again.',denied:'Could not read the clipboard on this device.'},
+es:{paste:'📋 Pegar',shift:'⇧ Mayúsculas',sym:'!# Símbolos',abc:'ABC Letras',space:'Espacio',del:'⌫ Borrar',clear:'Limpiar',go:'✓ Confirmar',close:'✕ Cerrar',kb:'⌨ Teclado',pasted:'Texto pegado ✓',empty:'Portapapeles vacío: copia un texto primero y toca Pegar de nuevo.',denied:'No pude leer el portapapeles en este dispositivo.'}};
+const vkL=()=>VK_L[cfg.lang]||VK_L.pt;
+const isTV=()=>matchMedia('(min-width:1100px)').matches;
+const vkWanted=()=>isTV()||!!cfg.vk;
+const vkOpen=()=>$('vk').classList.contains('on');
+function vkRender(){const L=vkL();const rows=vkSym?VK_SYMBOLS:VK_LETTERS;
+ $('vkKeys').innerHTML=rows.map(r=>{const ks=[...r];return `<div class="vkrow" style="grid-template-columns:repeat(${ks.length},1fr)">`+
+  ks.map(k=>{const ch=vkShift?k.toUpperCase():k;return `<button type="button" data-vk="${escapeHtml(ch)}">${escapeHtml(ch)}</button>`}).join('')+'</div>'}).join('');
+ document.querySelectorAll('[data-vk]').forEach(e=>e.onclick=()=>vkInsert(e.dataset.vk));
+ $('vkPaste').textContent=L.paste;$('vkShift').textContent=L.shift;$('vkShift').classList.toggle('on',vkShift);
+ $('vkSym').textContent=vkSym?L.abc:L.sym;$('vkSym').classList.toggle('on',vkSym);
+ $('vkSpace').textContent=L.space;$('vkDel').textContent=L.del;$('vkClear').textContent=L.clear;
+ $('vkGo').textContent=L.go;$('vkClose').textContent=L.close;$('vkLabel').textContent=L.kb;vkPreview()}
+function vkPreview(){const t=vkTarget;if(!t){$('vkPreview').textContent='';return}
+ $('vkPreview').textContent=t.type==='password'?'•'.repeat((t.value||'').length):(t.value||t.placeholder||'')}
+function vkEmit(){if(vkTarget)vkTarget.dispatchEvent(new Event('input',{bubbles:true}));vkPreview()}
+function vkInsert(txt){const t=vkTarget;if(!t||!txt)return;
+ let a=t.selectionStart,b=t.selectionEnd;if(a==null||a<0){a=b=(t.value||'').length}
+ t.value=(t.value||'').slice(0,a)+txt+(t.value||'').slice(b==null?a:b);
+ try{t.setSelectionRange(a+txt.length,a+txt.length)}catch(e){}vkEmit()}
+function vkBackspace(){const t=vkTarget;if(!t)return;let a=t.selectionStart,b=t.selectionEnd;
+ if(a==null){t.value=(t.value||'').slice(0,-1)}
+ else if(a!==b){t.value=t.value.slice(0,a)+t.value.slice(b);try{t.setSelectionRange(a,a)}catch(e){}}
+ else if(a>0){t.value=t.value.slice(0,a-1)+t.value.slice(a);try{t.setSelectionRange(a-1,a-1)}catch(e){}}
+ vkEmit()}
+async function vkPaste(){const L=vkL();let txt='';
+ const n=native();
+ try{if(n&&n.getClipboard)txt=n.getClipboard()||''}catch(e){}
+ if(!txt){try{if(navigator.clipboard&&navigator.clipboard.readText)txt=await navigator.clipboard.readText()}catch(e){}}
+ if(txt){vkInsert(txt);toast(L.pasted)}else toast(L.empty)}
+function openVk(input,focusKeys){if(input)vkTarget=input;if(!vkTarget)vkTarget=$('addr');
+ if(isTV()&&vkTarget&&!vkTarget.dataset.vkRo){vkTarget.dataset.vkRo='1';vkTarget.readOnly=true}
+ vkRender();$('vk').classList.add('on');document.body.classList.add('vkopen');
+ if(focusKeys)setTimeout(()=>{const f=$('vkKeys').querySelector('button');if(f)f.focus()},30)}
+function closeVk(refocus){$('vk').classList.remove('on');document.body.classList.remove('vkopen');
+ vkClosedAt=Date.now();vkClosedEl=vkTarget;
+ if(refocus&&vkTarget)vkTarget.focus()}
+function vkConfirm(){const t=vkTarget;closeVk(false);
+ if(!t)return;
+ if(t.id==='addr'||t.id==='q'){navigate(t.value);return}
+ const f=t.form;if(f&&f.requestSubmit){try{f.requestSubmit();return}catch(e){}}
+ vkClosedAt=Date.now();vkClosedEl=t;t.focus()}
+$('vkSpace').onclick=()=>vkInsert(' ');
+$('vkDel').onclick=vkBackspace;
+$('vkClear').onclick=()=>{if(vkTarget){vkTarget.value='';vkEmit()}};
+$('vkPaste').onclick=vkPaste;
+$('vkShift').onclick=()=>{vkShift=!vkShift;vkRender();$('vkShift').focus()};
+$('vkSym').onclick=()=>{vkSym=!vkSym;vkRender();$('vkSym').focus()};
+$('vkGo').onclick=vkConfirm;
+$('vkClose').onclick=()=>closeVk(true);
+$('bPaste').onclick=()=>{if(!vkTarget)vkTarget=$('addr');if(vkWanted())openVk(vkTarget,false);vkPaste()};
+$('bVk').onclick=()=>{const t=(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))?document.activeElement:(vkTarget||$('addr'));openVk(t,true)};
+const VK_SEL='input[type=text],input[type=password],input[type=url],input[type=search],textarea';
+document.addEventListener('focusin',e=>{const t=e.target;
+ if(!t.matches||!t.matches(VK_SEL))return;vkTarget=t;
+ if(!vkWanted())return;
+ if(t===vkClosedEl&&Date.now()-vkClosedAt<900)return;
+ openVk(t,false)});
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.matches&&t.matches(VK_SEL)&&vkWanted()){vkTarget=t;openVk(t,true)}},true);
+document.addEventListener('keydown',e=>{const t=e.target;
+ if(vkOpen()&&e.key==='Escape'){e.preventDefault();closeVk(true);return}
+ if(t.matches&&t.matches(VK_SEL)&&vkWanted()&&(e.key==='ArrowDown'||e.key==='Enter')&&!vkOpen()){
+  e.preventDefault();openVk(t,true)}});
+/* D-pad: a camada TV da casa trata #vk como overlay fixo e anda so entre as teclas */
+window.addEventListener('popstate',()=>{if(vkOpen())closeVk(false)});
+vkRender();
 /* manual (prints injetados no build) */
 window.__proaManual=function(html){$('manual').innerHTML=html};
 /* eventos do nativo */

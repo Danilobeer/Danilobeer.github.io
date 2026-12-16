@@ -2,6 +2,11 @@
  "_comment": "Fonte de dados da aba Novidades (/novidades). Ordem: do lançamento MAIS RECENTE para o mais antigo. Para anunciar um lançamento novo, adicione um objeto no TOPO desta lista (e, se quiser, um <item> no feed.xml). Campos: title, type (app|jogo|projeto|portal), version, date (AAAA-MM-DD), cover (capa em /assets — exibida quando o arquivo já estiver no GitHub; sem o arquivo, o cartão mostra o monograma), route, summary, badge.",
  "items": [
   {
+   "data": "2026-12-16",
+   "titulo": "⌨ Proa Livre v1.3.1: teclado na tela da TV, com botão Colar",
+   "texto": "Na Fire TV, ao focar o endereço ou a busca, abre o teclado virtual do Proa Livre: setas do controle, letras, números, símbolos, apagar, limpar e confirmar. E agora dá para colar texto: botão Colar visível na barra e no teclado."
+  },
+  {
    "data": "2026-12-15",
    "titulo": "⛵ Proa Livre v1.3.0: página completa, com voltar e opções visíveis",
    "texto": "Voltar, avançar e recarregar agora aparecem sempre no celular, e o menu traz as Opções da página: compartilhar, transmitir/espelhar, letra, bloqueio de anúncios, favoritar e receber arquivo. A página também parou de encolher e de quebrar em sites pesados."

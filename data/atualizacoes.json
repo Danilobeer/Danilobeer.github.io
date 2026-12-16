@@ -1508,6 +1508,14 @@
    "route": "/projetos/proa-livre",
    "title": "Proa Livre v1.3.0 — página completa e opções visíveis",
    "version": "v1.3.0"
+  },
+  {
+   "changes": "Pedido do Danilo (16/12 00:27): no navegador da TV nao deixava colar texto e nao tinha essa opcao; colocar teclado virtual na tela. Causa: o teclado antigo so aparecia na busca inicial, desligado por padrao, so letras e sem colar. Agora teclado proprio fixo embaixo abre ao focar endereco/busca/campo de texto na TV (ou pelo botao de teclado), D-pad pelas setas com foco preso nas teclas, letras com cedilha, numeros, maiusculas, simbolos/acentos, espaco, apagar, limpar, confirmar (endereco/busca navega) e fechar pelo Voltar. Botao Colar visivel na barra e no teclado le a area de transferencia do aparelho pela ponte nativa; vazio avisa. APK v1.3.1 mesma assinatura no Drive principal + 00 + pasta publica, v1.3.0 no backup. Validado TV 1920x1080 D-pad + celular 412px, zero erro JS.",
+   "date": "2026-12-16",
+   "kind": "atualizacao",
+   "route": "/projetos/proa-livre",
+   "title": "Proa Livre v1.3.1 — teclado virtual e colar na TV",
+   "version": "v1.3.1"
   }
  ]
 }
