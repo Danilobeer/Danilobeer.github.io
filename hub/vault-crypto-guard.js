@@ -1,9 +1,8 @@
 window.DPCORP_TOTAL_ASSETS = 31;
 /**
- * DPCorp Zero-Trust Vault & Internal Hub (v1.0.0-ZTVH)
- * Módulo Criptográfico do Cliente (AES-256-GCM + PBKDF2 600k + SHA-256)
- * & Guardião de Sessão In-Memory com timeout automático MONITORING_CLOSED.
- * Regime: Código Proprietário Fechado · Zero-Retention de Segredos em Plain-Text
+ * Cofre local de demonstração do hub interno: cifra texto só na memória
+ * desta aba (AES-256-GCM, chave derivada por PBKDF2 de 600 mil iterações).
+ * Nada é enviado nem guardado em servidor; não é um cofre de senhas.
  */
 
 export class VaultCryptoGuard {
@@ -114,7 +113,7 @@ export class VaultCryptoGuard {
 
   assertSessionActive() {
     if (!this.sessionKey || this.LOCK_STATE !== 'ACTIVE_SECURE') {
-      throw new Error('Sessão inválida ou expirada. Estado atual: MONITORING_CLOSED.');
+      throw new Error('Cofre local fechado. Abra o cofre na aba 1.');
     }
   }
 

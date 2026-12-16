@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DPCorp Zero-Trust Vault &amp; Internal Hub (v1.0.0-ZTVH)</title>
-  <meta name="description" content="18º Ativo DPCorp: Cofre AES-256-GCM em RAM, distribuição privada de builds com URLs efêmeras de 60s, Telemetria DP4, Kill-Switch Remoto e Auditoria Append-Only." />
+  <title>Hub interno DPCorp — ferramentas locais do dono</title>
+  <meta name="description" content="Área interna DPCorp protegida por PIN local: cofre de demonstração no navegador e atalhos do dono. Dados do servidor ficam atrás de login." />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#03060D" />
-  <meta property="og:image" content="https://danilobeer.github.io/assets/logos/dp-vault-hub.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -43,122 +42,114 @@
     input, button.act { background: #050A14; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; font-size: 0.85rem; }
     button.act { background: var(--cyan); color: var(--bg); font-weight: 700; cursor: pointer; border: none; }
     button.act.green { background: var(--green); }
-    button.act.crimson { background: var(--crimson); color: #fff; }
     button.act.outline { background: transparent; color: var(--cyan); border: 1px solid var(--cyan); }
     .log-box { background: #040812; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 12px; font-size: 0.78rem; margin-top: 12px; word-break: break-all; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
-    th, td { padding: 10px 8px; border-bottom: 1px solid rgba(255,255,255,0.06); text-align: left; }
-    th { color: var(--cyan); font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; }
-    /* Trava PIN local (ITEM 01): com PIN configurado e sessão não validada,
-       o DOM do hub fica oculto até a validação local do PIN. */
+    /* PIN local obrigatório: conteúdo oculto até o desbloqueio da aba. */
     html.pin-locked body { visibility: hidden; }
     html.pin-locked #dpcorpPinOverlay { visibility: visible; }
   </style>
   <script>
-    /* Trava PIN local (ITEM 01): mesma porta de entrada de /admin/ — o PIN
-       destrava a página; o Auth-Gate do cofre (passphrase PBKDF2) continua
-       dentro, intacto. Sem PIN configurado, nada muda; sem senha padrão. */
-    (function () {
-      function pinBloqueado() {
-        try {
-          return !!localStorage.getItem('dpcorp_local_pin_hash') && sessionStorage.getItem('dpcorp_pin_unlocked') !== '1';
-        } catch (_) { return false; }
+    /* PIN local OBRIGATÓRIO (auditoria 15/12/2026): sem PIN neste navegador,
+       a primeira visita pede a criação (sem senha padrão); com PIN, exige o
+       desbloqueio da aba. Lógica em /assets/js/local-pin-lock.js. */
+    document.documentElement.setAttribute('data-dp-pin-gate', 'required');
+    try {
+      if (sessionStorage.getItem('dpcorp_pin_unlocked') !== '1') {
+        document.documentElement.classList.add('pin-locked');
       }
-      function sync() { document.documentElement.classList.toggle('pin-locked', pinBloqueado()); }
-      sync();
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', function () { sync(); setInterval(sync, 500); });
-      } else { setInterval(sync, 500); }
-    })();
+    } catch (_) { document.documentElement.classList.add('pin-locked'); }
   </script>
 </head>
 <body>
   <div class="wrap">
     <div class="topbar">
       <div class="brand">
-        <img src="/assets/logos/dp-vault-hub.webp" alt="DPCorp Vault Hub" />
+        <img src="/assets/logos/dp-vault-hub.webp" alt="Hub interno DPCorp" />
         <div>
-          <h1 style="font-size:1.3rem;font-weight:800;">DPCorp Zero-Trust Vault &amp; Internal Hub <span class="mono" style="color:var(--cyan);font-size:0.8rem;">v1.0.0-ZTVH</span></h1>
-          <div class="mono" style="font-size:0.74rem;color:var(--muted);">18º Ativo DPCorp · br.com.dpcorp.vault · Zero-Retention Plain-Text</div>
+          <h1 style="font-size:1.3rem;font-weight:800;">Hub interno DPCorp</h1>
+          <div class="mono" style="font-size:0.74rem;color:var(--muted);">Ferramentas locais do dono · protegido por PIN neste navegador</div>
         </div>
       </div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-        <span id="lockBadge" class="pill crimson">ESTADO: MONITORING_CLOSED</span>
-        <button class="act outline" onclick="window.purgeVault()">🔒 Purgar RAM</button>
+        <span id="lockBadge" class="pill crimson">COFRE LOCAL: FECHADO</span>
+        <button class="act outline" onclick="window.purgeVault()">🔒 Fechar cofre local</button>
+        <a href="/admin/" class="mono" style="color:var(--cyan);text-decoration:none;font-size:0.82rem;">Painel do dono</a>
         <a href="/" class="mono" style="color:var(--cyan);text-decoration:none;font-size:0.82rem;">← Portal</a>
       </div>
     </div>
 
-    <div class="tabs">
-      <button class="tab-btn active" onclick="openTab('login', this)">1. Auth-Gate &amp; Passphrase</button>
-      <button class="tab-btn" onclick="openTab('dashboard', this)">2. Telemetria DP4 &amp; Kill-Switch</button>
-      <button class="tab-btn" onclick="openTab('releases', this)">3. Builds Privados (60s)</button>
-      <button class="tab-btn" onclick="openTab('secrets', this)">4. Cofre AES-256-GCM</button>
-      <button class="tab-btn" onclick="openTab('audit', this)">5. Auditoria Imutável</button>
+    <div class="card">
+      <h2>Como esta página funciona (sem promessa vazia)</h2>
+      <p style="font-size:0.86rem;color:var(--muted);">
+        Tudo aqui roda <strong>só neste navegador</strong>: o PIN é uma trava local de conveniência
+        (não substitui o login do backend) e o cofre abaixo é uma ferramenta de demonstração que cifra
+        texto em memória com AES-256-GCM — nada é enviado, sincronizado ou guardado em servidor.
+        Downloads de APK seguem nas páginas de cada jogo/app no portal; não existe link efêmero,
+        telemetria nem desligamento remoto nesta página. Dados do servidor continuam atrás de
+        login do dono e regras de acesso (RLS) no banco.
+      </p>
     </div>
 
-    <!-- TELA 1: AUTH-GATE -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('login', this)">1. Abrir cofre local</button>
+      <button class="tab-btn" onclick="openTab('resumo', this)">2. Resumo</button>
+      <button class="tab-btn" onclick="openTab('secrets', this)">3. Cifrar texto local</button>
+      <button class="tab-btn" onclick="openTab('audit', this)">4. Registro desta sessão</button>
+    </div>
+
+    <!-- TELA 1: ABRIR COFRE LOCAL -->
     <section id="tab-login" class="panel active">
       <div class="card">
-        <h2>Tela 1 · Portal Auth-Gate &amp; Derivação PBKDF2 (600.000 iterações)</h2>
+        <h2>Senha do cofre local (demonstração, só nesta aba)</h2>
         <p style="font-size:0.86rem;color:var(--muted);margin-bottom:14px;">
-          A Master Passphrase nunca é persistida em banco ou disco. Ela deriva a chave AES-256-GCM exclusivamente em RAM com bloqueio automático <code>MONITORING_CLOSED</code> após 15 min de inatividade.
+          A senha digitada aqui não é conferida em servidor nenhum: ela só deriva, neste aparelho,
+          a chave que cifra e decifra o texto da aba 3 (PBKDF2, 600 mil iterações). A chave fica
+          apenas na memória da aba e some ao fechar o cofre ou após 15 min sem uso. Não guarde
+          segredos reais aqui — é uma demonstração local, não um cofre de senhas.
         </p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <input id="passphrase" type="password" class="mono" placeholder="Master Passphrase do Cofre" style="min-width:280px;" />
-          <button class="act green" onclick="window.unlockVault()">🔐 Destravar Cofre em RAM</button>
+          <input id="passphrase" type="password" class="mono" placeholder="Senha do cofre local (mín. 6 caracteres)" style="min-width:300px;" autocomplete="off" />
+          <button class="act green" onclick="window.unlockVault()">🔐 Abrir cofre local</button>
         </div>
-        <div id="authStatus" class="log-box mono">Shield Status: MONITORING_CLOSED · Aguardando derivação PBKDF2.</div>
+        <div id="authStatus" class="log-box mono">Cofre local fechado. Aguardando senha.</div>
       </div>
     </section>
 
-    <!-- TELA 2: DASHBOARD TELEMETRIA & KILL-SWITCH -->
-    <section id="tab-dashboard" class="panel">
+    <!-- TELA 2: RESUMO -->
+    <section id="tab-resumo" class="panel">
       <div class="grid-3">
-        <div class="card"><h2>Ecossistema DPCorp</h2><div style="font-size:1.8rem;font-weight:800;color:var(--green);"><span class="dp-asset-count">82</span> Ativos</div><div style="font-size:0.8rem;color:var(--muted);">Telemetria DP4 nominal · Latência &lt;100ms</div></div>
-        <div class="card"><h2>Storage /private_builds</h2><div style="font-size:1.8rem;font-weight:800;color:var(--green);">100% Bloqueado</div><div style="font-size:0.8rem;color:var(--muted);">Leitura pública negada · Apenas Signed URL 60s</div></div>
-        <div class="card"><h2>Kill-Switch Remoto</h2><button class="act crimson" onclick="window.triggerKillSwitch()">☢ EMERGENCY KILL-SWITCH GLOBAL</button></div>
+        <div class="card"><h2>Ecossistema DPCorp</h2><div style="font-size:1.8rem;font-weight:800;color:var(--green);"><span class="dp-asset-count">82</span> ativos</div><div style="font-size:0.8rem;color:var(--muted);">Contagem pública do portal</div></div>
+        <div class="card"><h2>Área interna</h2><div style="font-size:1.1rem;font-weight:800;color:var(--green);">PIN local obrigatório</div><div style="font-size:0.8rem;color:var(--muted);">Criado pelo dono neste navegador, sem PIN padrão; trava após tentativas erradas</div></div>
+        <div class="card"><h2>Dados do servidor</h2><div style="font-size:1.1rem;font-weight:800;color:var(--green);">Atrás de login + RLS</div><div style="font-size:0.8rem;color:var(--muted);">Nada do servidor é exibido nesta página</div></div>
       </div>
-      <div id="killLog" class="log-box mono">Heartbeat de sessões ativo. Nenhuma revogação disparada.</div>
-    </section>
-
-    <!-- TELA 3: BUILDS PRIVADOS & SHA-256 -->
-    <section id="tab-releases" class="panel">
       <div class="card">
-        <h2>Tela 3 · Cofre de Builds &amp; Verificador SHA-256 Local</h2>
-        <p style="font-size:0.84rem;color:var(--muted);margin-bottom:12px;">
-          Nenhum link direto de APK é exposto. A liberação ocorre exclusivamente via Signed URL efêmera de 60s para admins autenticados na whitelist.
-        </p>
-        <table>
-          <thead><tr><th>Ativo</th><th>Package ID</th><th>Versão</th><th>Distribuição</th></tr></thead>
-          <tbody>
-            <tr><td>FalaPro</td><td class="mono">br.com.dpcorp.cloudcomm</td><td class="mono">v1.0.4</td><td><button class="act outline" onclick="window.simEphemeral('dp-cloudcomm')">Gerar Token 60s</button></td></tr>
-            <tr><td>TurnoCerto</td><td class="mono">br.com.dpcorp.shiftops</td><td class="mono">v1.0.4</td><td><button class="act outline" onclick="window.simEphemeral('dp-shiftops')">Gerar Token 60s</button></td></tr>
-            <tr><td>GiroSync Global</td><td class="mono">br.com.dpcorp.girosync</td><td class="mono">v2.0.4</td><td><button class="act outline" onclick="window.simEphemeral('girosync')">Gerar Token 60s</button></td></tr>
-          </tbody>
-        </table>
-        <div id="ephemeralBox" class="log-box mono">Aguardando solicitação de link efêmero (TTL: 60s).</div>
+        <h2>Atalhos do dono</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="/admin/" class="act outline" style="text-decoration:none;">Painel do dono</a>
+          <a href="/modulos/syncbridge/" class="act outline" style="text-decoration:none;">Auditoria de rotas</a>
+          <a href="/app/" class="act outline" style="text-decoration:none;">Central DPCorp</a>
+        </div>
       </div>
     </section>
 
-    <!-- TELA 4: COFRE AES-256-GCM -->
+    <!-- TELA 3: CIFRAR TEXTO LOCAL -->
     <section id="tab-secrets" class="panel">
       <div class="card">
-        <h2>Tela 4 · Cofre de Segredos AES-256-GCM (Web Crypto API em RAM)</h2>
+        <h2>Cifrar / decifrar texto neste navegador (AES-256-GCM)</h2>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
-          <input id="secretPlain" type="text" class="mono" placeholder="Valor sensível para cifrar em RAM" style="min-width:280px;" />
-          <button class="act" onclick="window.encryptDemo()">Cifrar AES-256-GCM</button>
-          <button class="act green" onclick="window.decryptDemo()">Decriptar em RAM (10s)</button>
+          <input id="secretPlain" type="text" class="mono" placeholder="Texto para cifrar localmente" style="min-width:280px;" autocomplete="off" />
+          <button class="act" onclick="window.encryptDemo()">Cifrar</button>
+          <button class="act green" onclick="window.decryptDemo()">Decifrar (mostra por 10s)</button>
         </div>
-        <div id="secretBox" class="log-box mono">Destrave o cofre na Tela 1 para cifrar/decriptar em memória volátil.</div>
+        <div id="secretBox" class="log-box mono">Abra o cofre local na aba 1 para cifrar/decifrar nesta aba.</div>
       </div>
     </section>
 
-    <!-- TELA 5: AUDITORIA IMUTÁVEL -->
+    <!-- TELA 4: REGISTRO DA SESSÃO -->
     <section id="tab-audit" class="panel">
       <div class="card">
-        <h2>Tela 5 · Trilha de Auditoria Imutável (Append-Only)</h2>
-        <div id="auditFeed" class="log-box mono">[INIT] VaultCryptoGuard inicializado em MONITORING_CLOSED.</div>
+        <h2>Registro desta sessão (só nesta aba, some ao fechar)</h2>
+        <div id="auditFeed" class="log-box mono">[início] Hub interno aberto.</div>
       </div>
     </section>
   </div>
@@ -167,28 +158,31 @@
     import { VaultCryptoGuard } from '/hub/vault-crypto-guard.js';
 
     const guard = new VaultCryptoGuard();
-    const salt = new TextEncoder().encode('DPCORP-ZTVH-SALT-v1.0.0');
+    const salt = new TextEncoder().encode('dpcorp-hub-local-demo');
     let lastCipher = null;
 
-    function appendAudit(sev, msg) {
-      const feed = document.getElementById('auditFeed');
-      feed.innerHTML = `[${new Date().toISOString()}] [${sev}] ${msg}<br/>` + feed.innerHTML;
+    function esc(v) {
+      return String(v == null ? '' : v).replace(/[&<>"']/g, c =>
+        ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
-
+    function appendAudit(msg) {
+      const feed = document.getElementById('auditFeed');
+      feed.innerHTML = `[${new Date().toISOString()}] ${esc(msg)}<br/>` + feed.innerHTML;
+    }
     function updateBadge() {
       const b = document.getElementById('lockBadge');
       if (guard.LOCK_STATE === 'ACTIVE_SECURE') {
         b.className = 'pill green';
-        b.textContent = 'ESTADO: ACTIVE_SECURE (RAM)';
+        b.textContent = 'COFRE LOCAL: ABERTO (só nesta aba)';
       } else {
         b.className = 'pill crimson';
-        b.textContent = 'ESTADO: MONITORING_CLOSED';
+        b.textContent = 'COFRE LOCAL: FECHADO';
       }
     }
 
     window.addEventListener('vault-auto-locked', () => {
       updateBadge();
-      appendAudit('WARN', 'Sessão purgada da RAM -> MONITORING_CLOSED');
+      appendAudit('Cofre local fechado (chave apagada da memória).');
     });
 
     window.openTab = (id, btn) => {
@@ -201,72 +195,51 @@
     window.unlockVault = async () => {
       const pass = document.getElementById('passphrase').value;
       if (!pass || pass.length < 6) {
-        document.getElementById('authStatus').textContent = 'REJECTED: Informe uma passphrase com pelo menos 6 caracteres.';
+        document.getElementById('authStatus').textContent = 'Informe uma senha com pelo menos 6 caracteres.';
         return;
       }
-      document.getElementById('authStatus').textContent = 'VALIDATING: Derivando chave AES-256-GCM (PBKDF2 600k)...';
+      document.getElementById('authStatus').textContent = 'Derivando a chave local (PBKDF2, 600 mil iterações)…';
       await guard.deriveMasterKey(pass, salt);
       document.getElementById('passphrase').value = '';
       updateBadge();
-      document.getElementById('authStatus').textContent = 'SAFE: Chave AES-256-GCM ativa exclusivamente em RAM (Timeout 15 min).';
-      appendAudit('INFO', 'Cofre destravado em RAM via PBKDF2-SHA256 (600.000 iterações).');
+      document.getElementById('authStatus').textContent = 'Cofre local aberto nesta aba. Fecha sozinho após 15 min sem uso.';
+      appendAudit('Cofre local aberto.');
     };
 
     window.purgeVault = () => {
       guard.purgeSessionInMemory();
       lastCipher = null;
-      document.getElementById('secretBox').textContent = 'Memória volátil purgada. Estado: MONITORING_CLOSED.';
+      document.getElementById('secretBox').textContent = 'Cofre local fechado; chave apagada da memória.';
+      updateBadge();
     };
 
     window.encryptDemo = async () => {
       try {
-        const val = document.getElementById('secretPlain').value || 'DP_SECRET_TOKEN_SAMPLE';
+        const val = document.getElementById('secretPlain').value;
+        if (!val) { document.getElementById('secretBox').textContent = 'Digite um texto para cifrar.'; return; }
         lastCipher = await guard.encryptSecret(val);
         document.getElementById('secretPlain').value = '';
-        document.getElementById('secretBox').innerHTML = `<b>CIPHERTEXT (AES-256-GCM):</b> ${lastCipher.cipherText}<br/><b>IV (96-bit):</b> ${lastCipher.iv}`;
-        appendAudit('INFO', 'Segredo cifrado localmente em AES-256-GCM antes de persistência.');
+        document.getElementById('secretBox').innerHTML =
+          `<b>Texto cifrado (AES-256-GCM):</b> ${esc(lastCipher.cipherText)}<br/><b>IV:</b> ${esc(lastCipher.iv)}`;
+        appendAudit('Texto cifrado localmente.');
       } catch (e) {
-        document.getElementById('secretBox').textContent = e.message;
+        document.getElementById('secretBox').textContent = 'Abra o cofre local na aba 1 primeiro.';
       }
     };
 
     window.decryptDemo = async () => {
       try {
-        if (!lastCipher) throw new Error('Nenhum segredo cifrado na sessão.');
+        if (!lastCipher) throw new Error('vazio');
         const plain = await guard.decryptSecret(lastCipher.cipherText, lastCipher.iv);
-        document.getElementById('secretBox').innerHTML = `<span style="color:var(--green);"><b>PLAIN-TEXT (auto-ocultação em 10s):</b></span> ${plain}`;
-        appendAudit('WARN', 'Segredo decriptado temporariamente em memória RAM (10s).');
+        document.getElementById('secretBox').innerHTML =
+          `<span style="color:var(--green);"><b>Texto original (some em 10s):</b></span> ${esc(plain)}`;
+        appendAudit('Texto decifrado localmente.');
         setTimeout(() => {
-          document.getElementById('secretBox').textContent = 'Segredo mascarado automaticamente (••••••••••••••••).';
+          document.getElementById('secretBox').textContent = 'Texto ocultado automaticamente.';
         }, 10000);
       } catch (e) {
-        document.getElementById('secretBox').textContent = e.message;
+        document.getElementById('secretBox').textContent = 'Nada cifrado nesta sessão, ou o cofre local está fechado.';
       }
-    };
-
-    window.simEphemeral = (app) => {
-      if (guard.LOCK_STATE !== 'ACTIVE_SECURE') {
-        document.getElementById('ephemeralBox').textContent = 'BLOQUEADO: Destrave o Auth-Gate na Tela 1 para gerar URL efêmera.';
-        return;
-      }
-      let sec = 60;
-      const box = document.getElementById('ephemeralBox');
-      appendAudit('INFO', `Solicitada URL assinada efêmera (60s) para /private_builds/${app}`);
-      const timer = setInterval(() => {
-        if (sec <= 0) {
-          clearInterval(timer);
-          box.textContent = `EXPIRADO: Link efêmero de ${app} revogado automaticamente.`;
-          return;
-        }
-        box.textContent = `SIGNED-URL (TTL ${sec}s): Requer Cloud Function autenticada · Artefato: /private_builds/${app} (Leitura pública 100% bloqueada)`;
-        sec--;
-      }, 1000);
-    };
-
-    window.triggerKillSwitch = () => {
-      guard.purgeSessionInMemory();
-      document.getElementById('killLog').innerHTML = '<span style="color:var(--crimson);">☢ KILL-SWITCH DISPARADO: Todas as sessões locais purgadas (MONITORING_CLOSED).</span>';
-      appendAudit('CRITICAL', 'EMERGENCY KILL-SWITCH GLOBAL acionado pelo operador.');
     };
   </script>
   <script src="/assets/js/local-pin-lock.js"></script>

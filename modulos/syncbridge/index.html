@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DPCorp SyncBridge v1.0.0 — Conector Drive ↔ GitHub Pages ↔ Search Console</title>
+  <title>SyncBridge — auditoria de rotas do portal | DPCorp</title>
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#03060D" />
   <link rel="icon" type="image/webp" href="/assets/logo-mark.webp" />
@@ -77,6 +77,20 @@
     }
   </style>
   <link rel="stylesheet" href="/assets/css/dp-consoles.css" />
+  <style>
+    html.pin-locked body { visibility: hidden; }
+    html.pin-locked #dpcorpPinOverlay { visibility: visible; }
+  </style>
+  <script>
+    /* PIN local OBRIGATÓRIO (auditoria 15/12/2026): área interna do dono.
+       Lógica em /assets/js/local-pin-lock.js. */
+    document.documentElement.setAttribute('data-dp-pin-gate', 'required');
+    try {
+      if (sessionStorage.getItem('dpcorp_pin_unlocked') !== '1') {
+        document.documentElement.classList.add('pin-locked');
+      }
+    } catch (_) { document.documentElement.classList.add('pin-locked'); }
+  </script>
 </head>
 <body>
   <main class="shell">
@@ -98,8 +112,8 @@
     <div class="grid-4">
       <div class="card">
         <div class="kpi-label">ATIVOS MONITORADOS</div>
-        <div class="kpi-val" id="kpiAssets">31</div>
-        <div class="mono" style="font-size:0.72rem;color:var(--muted);margin-top:3px;">68 ativos públicos</div>
+        <div class="kpi-val" id="kpiAssets">82</div>
+        <div class="mono" style="font-size:0.72rem;color:var(--muted);margin-top:3px;">80 ativos públicos</div>
       </div>
       <div class="card">
         <div class="kpi-label">ROTAS VERIFICADAS (HTTP 200)</div>
@@ -113,7 +127,7 @@
       </div>
       <div class="card">
         <div class="kpi-label">GOVERNANÇA &amp; PRIVACIDADE</div>
-        <div class="kpi-val" id="kpiGov" style="color:var(--ok);font-size:1.25rem;margin-top:8px;">ZERO-TRUST OK</div>
+        <div class="kpi-val" id="kpiGov" style="color:var(--ok);font-size:1.25rem;margin-top:8px;">CHECAGEM OK</div>
         <div class="mono" style="font-size:0.72rem;color:var(--muted);margin-top:5px;">Sem CNPJ · RBCTC ≠ Look Beer®</div>
       </div>
     </div>
@@ -188,7 +202,7 @@
       { prio: 'P1 - Alta', grupo: 'Indexação XML', path: '/sitemap.xml', action: 'Enviar na aba Sitemaps do GSC' },
       { prio: 'P1 - Alta', grupo: 'Feed RSS', path: '/feed.xml', action: 'Validar leitura RSS' },
       { prio: 'P1 - Alta', grupo: 'PWA / SW', path: '/sw.js', action: 'Validar Service Worker' },
-      { prio: 'P1 - Alta', grupo: 'Catálogo JSON', path: '/data/assets-public.json', action: 'Sincronizado com 68 ativos públicos' }
+      { prio: 'P1 - Alta', grupo: 'Catálogo JSON', path: '/data/assets-public.json', action: 'Sincronizado com 80 ativos públicos' }
     ];
 
     let lastReport = null;
@@ -303,7 +317,7 @@
       lastReport = {
         projeto: 'DPCorp SyncBridge v1.0.0',
         timestamp: new Date().toISOString(),
-        totalAssets: 31,
+        totalAssets: 82,
         publicAssets: dynamicAssets.length || 29,
         routesChecked: results.length,
         routesOk: okTotal,
@@ -319,7 +333,7 @@
       document.getElementById('kpiRoutesSub').textContent = okTotal === results.length ? '100% operacional' : 'Verificar rotas pendentes';
       document.getElementById('kpiSitemap').textContent = sitemapCount ? String(sitemapCount) : 'OK';
       const govEl = document.getElementById('kpiGov');
-      govEl.textContent = govClean ? 'ZERO-TRUST OK' : 'ALERTA GOV';
+      govEl.textContent = govClean ? 'CHECAGEM OK' : 'ALERTA GOV';
       govEl.style.color = govClean ? 'var(--ok)' : 'var(--crit)';
       document.getElementById('auditTimestamp').textContent = `Última auditoria: ${new Date().toLocaleString('pt-BR')}`;
 

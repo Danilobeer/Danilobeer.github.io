@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DPCorp Sentinel Admin (v1.0.0) · Governança IGA &amp; Kill-Switch | DPCorp</title>
+  <title>Área interna — Painel do dono | DPCorp</title>
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#03060D" />
   <link rel="icon" type="image/webp" href="/assets/logos/dp-sentinel-admin.webp" />
@@ -37,22 +37,15 @@
   </style>
   <link rel="manifest" href="/manifest.webmanifest" />
   <script>
-    /* Trava PIN local (ITEM 01): oculta o DOM administrativo até a validação
-       local do PIN (assets/js/local-pin-lock.js). Sem PIN configurado, nada
-       muda — não há senha padrão; o PIN só existe se o dono o definir aqui.
-       O login do backend (Apps Script) continua dentro da página, intacto. */
-    (function () {
-      function pinBloqueado() {
-        try {
-          return !!localStorage.getItem('dpcorp_local_pin_hash') && sessionStorage.getItem('dpcorp_pin_unlocked') !== '1';
-        } catch (_) { return false; }
+    /* PIN local OBRIGATÓRIO (auditoria 15/12/2026): sem PIN neste navegador,
+       a primeira visita pede a criação (sem senha padrão); com PIN, exige o
+       desbloqueio da aba. Lógica em /assets/js/local-pin-lock.js. */
+    document.documentElement.setAttribute('data-dp-pin-gate', 'required');
+    try {
+      if (sessionStorage.getItem('dpcorp_pin_unlocked') !== '1') {
+        document.documentElement.classList.add('pin-locked');
       }
-      function sync() { document.documentElement.classList.toggle('pin-locked', pinBloqueado()); }
-      sync();
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', function () { sync(); setInterval(sync, 500); });
-      } else { setInterval(sync, 500); }
-    })();
+    } catch (_) { document.documentElement.classList.add('pin-locked'); }
   </script>
 </head>
 <body>
@@ -61,25 +54,25 @@
       <div style="display:flex;align-items:center;gap:12px;">
         <img src="/assets/logos/dp-sentinel-admin.webp" alt="Sentinel Admin" style="width:46px;height:46px;border-radius:12px;border:1px solid #00F2FE;" decoding="async" />
         <div>
-          <span class="mono" style="font-size:0.72rem;color:#00F2FE;">ATIVO #21 · PAINEL ADMINISTRATIVO</span>
-          <h2 style="font-size:1.4rem;">DPCorp Sentinel Admin (SOC)</h2>
+          <span class="mono" style="font-size:0.72rem;color:#00F2FE;">PAINEL INTERNO DO DONO</span>
+          <h2 style="font-size:1.4rem;">Painel interno DPCorp</h2>
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:10px;">
-        <span id="adminEmail" class="mono" style="font-size:0.78rem;color:#00E676;">Modo Local (sem autenticação)</span>
-        <a href="/hub" class="btn-outline">Cofre #18</a>
+        <span id="adminEmail" class="mono" style="font-size:0.78rem;color:#00E676;">PIN local ativo · dados do servidor atrás de login</span>
+        <a href="/hub" class="btn-outline">Hub interno</a>
         <a href="/" class="btn-outline">← Portal</a>
       </div>
     </div>
 
     <div class="grid-3">
-      <div class="card"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">FROTA MONITORADA</div><div class="mono" style="font-size:1.7rem;font-weight:800;color:#00F2FE;margin-top:4px;">82 ativos</div></div>
+      <div class="card"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">ATIVOS DO ECOSSISTEMA</div><div class="mono" style="font-size:1.7rem;font-weight:800;color:#00F2FE;margin-top:4px;">82 ativos</div></div>
       <div class="card"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">DADOS LOCAIS (6 CONSOLES + CONTATO)</div><div id="localSummary" class="mono" style="font-size:0.92rem;font-weight:700;color:#00E676;margin-top:8px;line-height:1.45;">Carregando…</div></div>
-      <div class="card"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">TRILHA AUDIT_LOGS</div><div id="auditCount" class="mono" style="font-size:1.7rem;font-weight:800;color:#00E676;margin-top:4px;">LOCAL</div></div>
+      <div class="card"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">REGISTRO LOCAL DESTA PÁGINA</div><div id="auditCount" class="mono" style="font-size:1.7rem;font-weight:800;color:#00E676;margin-top:4px;">LOCAL</div></div>
     </div>
 
     <section class="card">
-      <h3 style="font-size:1rem;margin-bottom:12px;">Acesso Direto aos 7 Consoles Operacionais (Modo Local)</h3>
+      <h3 style="font-size:1rem;margin-bottom:12px;">Consoles web (dados locais no navegador de quem abre)</h3>
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
         <a href="/modulos/escalaflow/" class="btn-outline">📅 EscalaFlow 5x2</a>
         <a href="/modulos/girosync/" class="btn-outline">📦 GiroSync Global</a>
@@ -93,10 +86,10 @@
 
     <section class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-        <h3 style="font-size:1rem;">Trilha de Auditoria &amp; Backup Geral (Armazenamento Local)</h3>
+        <h3 style="font-size:1rem;">Registro local &amp; backup dos dados deste navegador</h3>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button id="btnExportBackup" type="button" class="btn-outline">⬇ Exportar Backup Geral (.json)</button>
-          <button id="btnRecordAudit" type="button" class="btn-crit">⚡ Registrar Checkup de Integridade</button>
+          <button id="btnRecordAudit" type="button" class="btn-crit">⚡ Registrar conferência manual</button>
         </div>
       </div>
       <div style="overflow-x:auto;">
@@ -110,30 +103,30 @@
     <section class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
         <div>
-          <h3 style="font-size:1rem;">🔐 Trava Opcional por PIN Local (Offline-First · SHA-256)</h3>
+          <h3 style="font-size:1rem;">🔐 PIN local obrigatório da área interna</h3>
           <p id="pinStatusText" class="mono" style="font-size:0.78rem;color:#8A99AD;margin-top:4px;">Verificando status…</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <input id="inpNewPin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN (4–8 dígitos)" class="input mono" style="width:170px;" />
-          <button id="btnSavePin" type="button" class="btn-cyan">Ativar / Alterar PIN</button>
+          <input id="inpNewPin" type="password" inputmode="numeric" maxlength="8" placeholder="Novo PIN (6–8 dígitos)" class="input mono" style="width:170px;" />
+          <button id="btnSavePin" type="button" class="btn-cyan">Alterar PIN</button>
           <button id="btnLockNow" type="button" class="btn-outline">🔒 Bloquear Agora</button>
-          <button id="btnClearPin" type="button" class="btn-crit">Desativar PIN</button>
+          <button id="btnClearPin" type="button" class="btn-crit">Redefinir PIN (criar outro)</button>
         </div>
       </div>
-      <p style="font-size:0.78rem;color:#8A99AD;">Quando ativado, protege <code>/admin/</code>, <code>/hub/</code> e todos os 6 consoles em <code>/modulos/</code> neste navegador (salvo apenas como hash SHA-256 local, sem servidor externo). Deixe desativado para acesso direto.</p>
+      <p style="font-size:0.78rem;color:#8A99AD;">Obrigatório em <code>/admin/</code>, <code>/hub/</code> e <code>/modulos/syncbridge/</code> neste navegador: na primeira visita você cria o PIN (não há PIN padrão), 5 erros seguidos travam temporariamente e a sessão religa após 30 min sem uso. Guardado só como derivação PBKDF2 com salt, sem servidor. É uma trava de conveniência deste aparelho — não substitui o login do backend, onde os dados do servidor continuam protegidos. Os consoles públicos em <code>/modulos/</code> seguem abertos porque guardam apenas dados locais de quem abre.</p>
     </section>
     <section class="card" id="backendSection">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
         <div>
-          <h3 style="font-size:1rem;">☁️ Backend DPCorp — Nuvem (Apps Script + Planilhas)</h3>
+          <h3 style="font-size:1rem;">☁️ Backend DPCorp — dados do servidor</h3>
           <p id="backendStatus" class="mono" style="font-size:0.78rem;color:#8A99AD;margin-top:4px;">Verificando conexão…</p>
         </div>
         <button id="btnBackendLogout" type="button" class="btn-outline hidden">Sair do backend</button>
       </div>
 
       <div id="backendNaoConfigurado" class="hidden">
-        <p style="font-size:0.85rem;color:#F59E0B;">○ BACKEND NÃO CONFIGURADO — Falta publicar o web app Apps Script e colar a URL em <code class="mono">/js/dpcorp-backend.js</code>.</p>
-        <p style="font-size:0.8rem;color:#8A99AD;margin-top:6px;">Projeto Apps Script: <code class="mono">DPCorp_Backend</code> (Drive: PROJETOS E TRABALHO / 01_Automacao_e_Lotes_Prontos). Planilha: <code class="mono">DPCorp_Backend_Controle</code>. Código pronto em <code class="mono">DPCorp_Backend_Code.gs</code> na mesma pasta. Deploy: Executar como <b>eu</b>, Acesso: <b>qualquer pessoa</b>. O login de visitante continua local e opcional — o backend serve só à área do dono.</p>
+        <p style="font-size:0.85rem;color:#F59E0B;">○ BACKEND NÃO CONFIGURADO neste portal.</p>
+        <p style="font-size:0.8rem;color:#8A99AD;margin-top:6px;">O backend serve só à área do dono, com login próprio. Detalhes de implantação ficam fora da página pública, na documentação interna.</p>
       </div>
 
       <div id="backendSetup" class="hidden">
@@ -164,19 +157,19 @@
         <div style="overflow-x:auto;margin-bottom:14px;"><table><thead><tr><th>Slug</th><th>Status</th><th>Ação</th></tr></thead><tbody id="bePendentesTable"></tbody></table></div>
         <h4 style="font-size:0.9rem;margin-bottom:8px;">Últimos eventos (servidor)</h4>
         <div style="overflow-x:auto;"><table><thead><tr><th>Quando</th><th>Usuário</th><th>Ação</th><th>Detalhe</th></tr></thead><tbody id="beLogTable"></tbody></table></div>
-        <p style="font-size:0.78rem;color:#8A99AD;margin-top:10px;">Os dados vivem na Planilha <code class="mono">DPCorp_Backend_Controle</code> no Drive. Para alterar um ativo, edite a planilha ou use a API do backend. Backup: copie a planilha no Drive.</p>
+        <p style="font-size:0.78rem;color:#8A99AD;margin-top:10px;">Os dados do servidor só aparecem depois do login do dono e ficam na planilha de controle no Drive.</p>
       </div>
     </section>
 
     <section class="card" id="supabaseSection">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
         <div>
-          <h3 style="font-size:1rem;">🗄️ Backend Fase 2 — Supabase</h3>
+          <h3 style="font-size:1rem;">🗄️ Banco de dados (Supabase)</h3>
           <p id="supabaseStatus" class="mono" style="font-size:0.78rem;color:#8A99AD;margin-top:4px;">Verificando conexão…</p>
         </div>
         <button id="btnSupabaseLogout" type="button" class="btn-outline hidden">Sair do Supabase</button>
       </div>
-      <p style="font-size:0.8rem;color:#8A99AD;margin-bottom:10px;">Projeto <code class="mono">dpcop-backend</code> ligado com chave pública (a segurança é a RLS no banco). Login <b>opcional</b>; a Fase 1 (Apps Script + Planilhas) acima continua como fallback até o aceite. Se o login falhar, provavelmente falta rodar o SQL de tabelas/RLS no painel do Supabase.</p>
+      <p style="font-size:0.8rem;color:#8A99AD;margin-bottom:10px;">Acesso com chave pública do navegador; a proteção real é o login do dono + regras de acesso (RLS) no banco — sem login, nenhum dado do servidor é exibido.</p>
       <div id="supabaseLogin">
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <input id="inpSupabaseEmail" type="email" placeholder="e-mail do dono" class="input mono" style="width:240px;" autocomplete="username" />
@@ -193,7 +186,13 @@
   <script src="/assets/js/local-pin-lock.js"></script>
   <script src="/js/dpcorp-backend.js"></script>
   <script>
-    /* ---------- Backend DPCorp (Apps Script + Planilhas) ---------- */
+    /* Escape para qualquer dado vindo do backend/registro local. */
+    function escHtml(v) {
+      return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+    /* ---------- Backend DPCorp (dados só após login do dono) ---------- */
     function beShow(id) { document.getElementById(id).classList.remove('hidden'); }
     function beHide(id) { document.getElementById(id).classList.add('hidden'); }
     function beStatus(txt, cor) {
@@ -216,8 +215,8 @@
         if (!r || !r.ok || !r.itens.length) { tb.innerHTML = '<tr><td colspan="3" class="mono" style="color:#8A99AD;">Nenhum pendente.</td></tr>'; return; }
         tb.innerHTML = r.itens.map(function (p) {
           var btn = String(p.status) === 'pendente'
-            ? '<button type="button" class="btn-outline" data-resolver="' + p.slug + '">Resolver</button>' : '—';
-          return '<tr><td class="mono">' + p.slug + '</td><td class="mono">' + p.status + '</td><td>' + btn + '</td></tr>';
+            ? '<button type="button" class="btn-outline" data-resolver="' + escHtml(p.slug) + '">Resolver</button>' : '—';
+          return '<tr><td class="mono">' + escHtml(p.slug) + '</td><td class="mono">' + escHtml(p.status) + '</td><td>' + btn + '</td></tr>';
         }).join('');
         tb.querySelectorAll('[data-resolver]').forEach(function (b) {
           b.addEventListener('click', function () {
@@ -229,7 +228,7 @@
         var tb = document.getElementById('beLogTable');
         if (!r || !r.ok || !r.itens.length) { tb.innerHTML = '<tr><td colspan="4" class="mono" style="color:#8A99AD;">Sem eventos.</td></tr>'; return; }
         tb.innerHTML = r.itens.map(function (x) {
-          return '<tr><td class="mono">' + x.quando + '</td><td class="mono">' + x.usuario + '</td><td class="mono" style="color:#00F2FE;">' + x.acao + '</td><td>' + (x.detalhe || '') + '</td></tr>';
+          return '<tr><td class="mono">' + escHtml(x.quando) + '</td><td class="mono">' + escHtml(x.usuario) + '</td><td class="mono" style="color:#00F2FE;">' + escHtml(x.acao) + '</td><td>' + escHtml(x.detalhe || '') + '</td></tr>';
         }).join('');
       }).catch(function () {});
     }
@@ -237,7 +236,7 @@
     function beInit() {
       var be = window.DPCorpBackend;
       if (!be || !be.configurado()) {
-        beStatus('○ BACKEND NÃO CONFIGURADO — falta a URL do web app em /js/dpcorp-backend.js.', '#F59E0B');
+        beStatus('○ BACKEND NÃO CONFIGURADO neste portal.', '#F59E0B');
         beShow('backendNaoConfigurado');
         return;
       }
@@ -313,7 +312,7 @@
       const active = window.DPCorpPinLock && window.DPCorpPinLock.hasPin();
       const el = document.getElementById('pinStatusText');
       if (el) {
-        el.textContent = active ? '● PIN ATIVO — Módulos internos protegidos neste navegador.' : '○ PIN DESATIVADO — Ative um PIN para proteger este painel neste navegador.';
+        el.textContent = active ? '● PIN ATIVO — Área interna protegida neste navegador.' : '○ PIN AINDA NÃO CRIADO — ele será pedido na próxima abertura da área interna.';
         el.style.color = active ? '#00E676' : '#8A99AD';
       }
     }
@@ -325,11 +324,11 @@
       updateSummary();
       updatePinUI();
       if (!logs.length) {
-        tbody.innerHTML = '<tr><td colspan="4" class="mono" style="color:#8A99AD;">Nenhum evento registrado ainda. Modo local ativo (sem autenticação externa).</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="4" class="mono" style="color:#8A99AD;">Nenhum evento registrado ainda neste navegador.</td></tr>';
         return;
       }
       tbody.innerHTML = logs.map(x =>
-        `<tr><td class="mono">${x.ts}</td><td class="mono">${x.actor}</td><td class="mono" style="color:#00F2FE;">${x.modulo}</td><td>${x.acao}</td></tr>`
+        `<tr><td class="mono">${escHtml(x.ts)}</td><td class="mono">${escHtml(x.actor)}</td><td class="mono" style="color:#00F2FE;">${escHtml(x.modulo)}</td><td>${escHtml(x.acao)}</td></tr>`
       ).join('');
     }
 
@@ -339,20 +338,20 @@
         await window.DPCorpPinLock.setPin(val);
         document.getElementById('inpNewPin').value = '';
         updatePinUI();
-        alert('PIN local salvo com hash SHA-256! Todos os módulos internos agora exigirão o PIN em novas sessões.');
+        alert('PIN atualizado! A área interna pedirá o novo PIN nas próximas sessões.');
       } catch (err) {
-        alert(err.message || 'Use de 4 a 8 dígitos numéricos.');
+        alert(err.message || 'Use de 6 a 8 dígitos numéricos.');
       }
     });
 
     document.getElementById('btnLockNow').addEventListener('click', () => {
-      if (!window.DPCorpPinLock.hasPin()) { alert('Defina um PIN primeiro antes de bloquear.'); return; }
+      if (!window.DPCorpPinLock.hasPin()) { window.DPCorpPinLock.lockNow(); return; }
       window.DPCorpPinLock.lockNow();
     });
 
     document.getElementById('btnClearPin').addEventListener('click', () => {
       if (!window.DPCorpPinLock.hasPin()) return;
-      if (!confirm('Desativar o PIN local e remover a proteção deste painel neste navegador?')) return;
+      if (!confirm('Redefinir o PIN? O atual é apagado e você cria outro na hora (não dá para ficar sem PIN).')) return;
       window.DPCorpPinLock.clearPin();
       updatePinUI();
     });
@@ -385,7 +384,7 @@
   <script src="/js/dpcorp-supabase-config.js?v=4"></script>
   <script src="/js/dpcorp-supabase.js?v=3"></script>
   <script>
-    /* ---------- Supabase Fase 2 (login opcional; Fase 1 = fallback) ---------- */
+    /* ---------- Supabase (dados só após login do dono + RLS) ---------- */
     (function () {
       var sb = window.DPCorpSupabase;
       var st = document.getElementById('supabaseStatus');
@@ -393,7 +392,7 @@
       if (!sb || !sb.configured()) { setStatus('○ SUPABASE NÃO CONFIGURADO', '#F59E0B'); return; }
       function checar(tentativa) {
         sb.health().then(function () {
-          setStatus('● SUPABASE ONLINE — aguardando login do dono (opcional).', '#00E676');
+          setStatus('● SUPABASE ONLINE — aguardando login do dono.', '#00E676');
         }).catch(function (e) {
           if (tentativa < 3) { setTimeout(function () { checar(tentativa + 1); }, 2500); return; }
           setStatus('● SUPABASE SEM RESPOSTA (' + (e && e.message ? e.message : 'sem detalhe') + ') — tente recarregar; a Fase 1 segue como fallback.', '#FF2A5F');

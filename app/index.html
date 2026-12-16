@@ -906,7 +906,7 @@
             <div class="setting-row">
               <div class="setting-info"><h4>Trava Opcional por PIN Local (SHA-256)</h4><p id="appPinStatus">Verificando status…</p></div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-                <input id="appPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="PIN (4–8 dígitos)" class="input mono" style="width:155px;" />
+                <input id="appPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="PIN (6–8 dígitos)" class="input mono" style="width:155px;" />
                 <button id="btnAppSavePin" type="button" class="btn-primary">Salvar PIN</button>
                 <button id="btnAppClearPin" type="button" class="btn-crit">Desativar</button>
               </div>
@@ -1284,7 +1284,7 @@
       const has = window.DPCorpPinLock && window.DPCorpPinLock.hasPin();
       const el = document.getElementById('appPinStatus');
       if (el) {
-        el.textContent = has ? '● PIN ATIVO — Módulos protegidos neste navegador.' : '○ PIN DESATIVADO — Acesso direto sem senha.';
+        el.textContent = has ? '● PIN ATIVO — Área interna protegida neste navegador.' : '○ PIN AINDA NÃO CRIADO — será pedido ao abrir a área interna.';
         el.style.color = has ? 'var(--ok)' : 'var(--muted)';
       }
       document.getElementById('btnQuickLock').classList.toggle('hidden', !has);
@@ -1417,14 +1417,14 @@
         await window.DPCorpPinLock.setPin(document.getElementById('appPinInput').value.trim());
         document.getElementById('appPinInput').value = '';
         updatePinStatus();
-        toast('PIN local (SHA-256) ativado!');
-      } catch (err) { toast(err.message || 'Use de 4 a 8 dígitos.'); }
+        toast('PIN local atualizado!');
+      } catch (err) { toast(err.message || 'Use de 6 a 8 dígitos.'); }
     });
     document.getElementById('btnAppClearPin').addEventListener('click', () => {
-      if (!window.DPCorpPinLock.hasPin() || !confirm('Desativar o PIN local?')) return;
+      if (!window.DPCorpPinLock.hasPin() || !confirm('Redefinir o PIN? O atual é apagado e um novo será pedido ao abrir a área interna.')) return;
       window.DPCorpPinLock.clearPin();
       updatePinStatus();
-      toast('PIN desativado.');
+      toast('PIN apagado. Crie um novo ao abrir a área interna.');
     });
 
     document.getElementById('btnExportAll').addEventListener('click', () => {
