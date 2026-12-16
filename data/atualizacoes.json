@@ -1604,6 +1604,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas da região sincronizada em 16/12/2026: agenda cultural de Limeira com música, teatro e dança até 23 de dezembro (notícia de 16/12/2026), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — Campanha União Solidária, Conchal e alagamentos em Piracicaba, em 16/12/2026",
+      "version": "portal",
+      "date": "2026-12-16",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 16/12/2026: Campanha União Solidária em Piracicaba, colisão entre motocicleta e caminhão na área de Conchal e alagamentos no Bairro Alto e na Avenida 31 de Março (notícias de 16/12/2026), com resumos reescritos, títulos próprios, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }
