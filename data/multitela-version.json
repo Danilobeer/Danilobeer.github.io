@@ -1,11 +1,11 @@
 {
-  "app": "MultiTela",
+  "app": "Tela em Cena",
   "package": "br.com.dpcorp.multitela",
-  "version": "2.3.12",
-  "versionName": "2.3.12",
-  "versionCode": 35,
+  "version": "2.4.0",
+  "versionName": "2.4.0",
+  "versionCode": 36,
   "date": "2026-12-16",
-  "apk": "DPMultiTela-v2.3.12-SemAuth.apk",
-  "changelog": "Rodapé do grupo DPCorp em Configurações/Sobre: logo, portal e redes sociais lidos da fonte única do portal (data/grupo.json), com cache local e funcionamento offline. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1K9PNgfXwjaiCjJ7XCuopJyE2SiZw47T0&export=download&confirm=t"
+  "apk": "TelaEmCena-v2.4.0-SemAuth.apk",
+  "changelog": "Nova identidade: Tela em Cena (antes DP Multitela) — logo de palco desenhado, creme/ameixa/coral/mostarda, tela inicial convidativa, modelos, mosaico da cena, apresentação em tela cheia, tema claro/escuro/automático, pt/en/es, manual visual anotado e selo Pronto para Fire TV. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1vhhQwv4Gn5AMRb7_LhKBiH_X-89m2lfF&export=download&confirm=t"
 }

@@ -150,23 +150,24 @@
    "apk_download_url": "https://drive.usercontent.google.com/download?id=1b7D5GoOMutTvM1BMjSSMeyBZaUyzuhqL&export=download&confirm=t"
   },
   {
-   "apk_file": "DPMultiTela-v2.3.12-SemAuth.apk",
-   "apk_size_mb": 2.35,
-   "apk_version": "v2.3.12",
+   "apk_file": "TelaEmCena-v2.4.0-SemAuth.apk",
+   "apk_size_mb": 2.41,
+   "apk_version": "v2.4.0",
    "brand": "DPCorp",
    "cat_key": "android",
    "category": "Produtividade · Multi-Display",
    "cover": "/assets/dpmultitela.webp",
    "id": "08",
    "logo": "/assets/logos/dpmultitela.webp",
-   "name": "MultiTela",
+   "name": "Tela em Cena",
    "package": "br.com.dpcorp.multitela",
    "route": "/projetos/dpmultitela",
    "slug": "dpmultitela",
-   "summary": "Planejador de setups multi-tela: modelos prontos, duplicação, modo apresentação e ordem por arrastar — sem cast real.",
-   "version": "v2.3.12",
+   "summary": "Suas telas em cena: planeje TVs, monitores e tablets, veja o mosaico do ambiente e apresente em tela cheia — offline, sem conta.",
+   "version": "v2.4.0",
    "visibility": "public",
-   "apk_download_url": "https://drive.usercontent.google.com/download?id=1K9PNgfXwjaiCjJ7XCuopJyE2SiZw47T0&export=download&confirm=t"
+   "apk_download_url": "https://drive.usercontent.google.com/download?id=1vhhQwv4Gn5AMRb7_LhKBiH_X-89m2lfF&export=download&confirm=t",
+   "fire_tv": true
   },
   {
    "apk_file": "DPSmartHome-v1.6.11-SemAuth.apk",

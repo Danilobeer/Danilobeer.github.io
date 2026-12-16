@@ -45,6 +45,12 @@
    "name": "Doutor do Aparelho",
    "version": "1.4.0",
    "validated": "2026-12-16"
+  },
+  {
+   "slug": "dpmultitela",
+   "name": "Tela em Cena",
+   "version": "2.4.0",
+   "validated": "2026-12-16"
   }
  ]
 }
