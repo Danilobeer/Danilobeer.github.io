@@ -1,10 +1,10 @@
 {
   "app": "Proa Livre",
   "package": "br.com.dpcorp.proalivre",
-  "version": "1.1.0",
-  "versionName": "1.1.0",
-  "versionCode": 2,
+  "version": "1.2.0",
+  "versionName": "1.2.0",
+  "versionCode": 3,
   "date": "2026-12-15",
-  "apk": "ProaLivre-v1.1.0-SemAuth.apk",
-  "changelog": "Proa Livre v1.1.0: leitor de QR code e código de barras pela câmera (permissão só ao usar, leitura 100% local, link só abre com sua confirmação) e reconhecimento de imagem no aparelho (lê código da imagem, mostra tamanho e cores principais; não identifica objetos nem lê texto de foto nesta versão — busca por imagem abre o Google Lens para você enviar, se quiser). Na Fire TV, sem câmera, escaneie pelo celular. Mantém bloqueio de anúncios, abas, downloads, PiP, controle LAN, DLNA, senha opcional, pt/en/es, tema e selo Pronto para Fire TV."
+  "apk": "ProaLivre-v1.2.0-SemAuth.apk",
+  "changelog": "Proa Livre v1.2.0: descoberta de aparelhos na rede. Procurar aparelhos acha outro Proa Livre sozinho (mDNS), pareamento por QR code, endereço+código como reserva, endereço de acesso mostrado ao ligar o controle, DLNA com busca mais forte (multicast liberado) e mensagens claras quando não acha (mesma rede, isolamento do roteador). Mantém QR/imagem locais da v1.1.0, bloqueio, abas, downloads, PiP, senha opcional, pt/en/es, tema e selo Pronto para Fire TV."
 }

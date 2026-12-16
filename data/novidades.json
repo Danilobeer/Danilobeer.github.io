@@ -3,6 +3,11 @@
  "items": [
   {
    "data": "2026-12-15",
+   "titulo": "⛵ Proa Livre v1.2.0: acha os aparelhos da rede",
+   "texto": "Procurar aparelhos encontra outro Proa Livre sozinho na mesma rede, pareamento por QR code e endereço+código de reserva. DLNA com busca mais forte e aviso claro quando o roteador isola os aparelhos."
+  },
+  {
+   "data": "2026-12-15",
    "titulo": "⛵ Proa Livre v1.1.0: QR code e imagem",
    "texto": "Agora o navegador lê QR code e código de barras pela câmera (permissão só ao usar, leitura local, link só abre com confirmação) e reconhece imagem no aparelho: código da imagem, tamanho e cores. Sem enviar imagem para servidor nosso. Na Fire TV, escaneie pelo celular."
   },

@@ -1396,6 +1396,14 @@
    "route": "/projetos/proa-livre",
    "title": "Proa Livre v1.1.0 — QR code e imagem",
    "version": "v1.1.0"
+  },
+  {
+   "changes": "Descoberta mDNS de aparelhos Proa Livre com lista e pareamento num toque, QR de pareamento, endereço de acesso ao ligar o controle, SSDP/DLNA com multicast lock e busca ampliada, estados de erro claros. APK v1.2.0 no Drive principal + 00, anterior no backup, sem download público. Manual anotado recapturado, selo Fire TV revalidado D-pad 1920x1080 + celular 412px, zero erros JS.",
+   "date": "2026-12-15",
+   "kind": "atualizacao",
+   "route": "/projetos/proa-livre",
+   "title": "Proa Livre v1.2.0 — descoberta de aparelhos",
+   "version": "v1.2.0"
   }
  ]
 }
