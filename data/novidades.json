@@ -3,6 +3,11 @@
  "items": [
   {
    "data": "2026-12-15",
+   "titulo": "⛵ Proa Livre v1.2.5: espelhar a tela ao vivo na TV",
+   "texto": "Pareie com o Proa Livre da TV e toque em Espelhar minha tela lá: sua navegação aparece ao vivo na TV, acompanhando o que você faz no celular. DLNA segue só para vídeo — ele não espelha tela."
+  },
+  {
+   "data": "2026-12-15",
    "titulo": "⛵ Proa Livre v1.2.4 — pareou, controlou",
    "type": "app",
    "version": "v1.2.4",

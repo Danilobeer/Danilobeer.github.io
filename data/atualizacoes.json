@@ -1436,6 +1436,14 @@
    "route": "/projetos/proa-livre",
    "kind": "atualizacao",
    "changes": "Proa Livre v1.2.4: parear abre o controle direto — selecione o aparelho, digite só o código, toque em Parear e controlar e confirme em Permitir no outro; o formulário de endereço some e fica o controle grande (setas de foco, OK, voltar, rolar, abrir link e enviar texto). Aparelho conhecido reconecta sozinho sem endereço/código. Mantém o endurecimento da v1.2.3 (código de uso único por 5 minutos, bloqueio após 5 erros, confirmação na tela, sessão de 2 horas), QR/imagem locais, descoberta, DLNA, bloqueio, abas, downloads, PiP, pt/en/es, tema e selo Pronto para Fire TV."
+  },
+  {
+   "changes": "Espelhamento ao vivo entre aparelhos Proa Livre pareados: frames JPEG contínuos (~3/s, máx. 960px, só com token de sessão na mesma rede) da tela em uso para o outro aparelho, que mostra em tela cheia com Voltar para fechar e fechamento automático sem quadros. DLNA declarado só para arquivo/stream de vídeo. APK v1.2.5 mesma assinatura no Drive principal + 00, anterior no backup, sem download público. Validado celular 412px + TV 1920x1080, zero erro JS; espelhamento real confirma na rede do Danilo.",
+   "date": "2026-12-15",
+   "kind": "atualizacao",
+   "route": "/projetos/proa-livre",
+   "title": "Proa Livre v1.2.5 — espelhamento ao vivo",
+   "version": "v1.2.5"
   }
  ]
 }
