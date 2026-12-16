@@ -1,89 +1,152 @@
 {
- "schema": 1,
- "updated": "2026-12-16",
- "badge": "Pronto para Fire TV",
- "criterio": "Validacao D-pad real (setas/OK/Voltar) em 1920x1080 + celular 412px, sem erros JS.",
- "apps": [
-  {
-   "slug": "dp-files",
-   "name": "Arquivo Fácil",
-   "version": "2.4.13",
-   "validated": "2026-12-16"
-  },
-  {
-   "slug": "auracast-tv",
-   "name": "CineCasa",
-   "version": "1.4.8",
-   "validated": "2026-12-16"
-  },
-  {
-   "slug": "proa-livre",
-   "name": "Proa Livre",
-   "version": "1.3.2",
-   "validated": "2026-12-16"
-  },
-  {
-   "slug": "manda-verbo",
-   "name": "Manda Verbo!",
-   "version": "1.1.0",
-   "validated": "2026-12-16"
-  },
-  {
-   "slug": "sabe-mais",
-   "name": "Sabe Mais",
-   "version": "1.0.9",
-   "validated": "2026-12-16"
-  },
-  {
-   "slug": "dpsysdoctor",
-   "name": "Doutor do Aparelho",
-   "version": "1.4.0",
-   "validated": "2026-12-16"
-  },
-  {
-   "slug": "dpmultitela",
-   "name": "Tela em Cena",
-   "version": "2.4.0",
-   "validated": "2026-12-16"
-  },
-  {
-   "slug": "touchlab",
-   "name": "Toque Certo",
-   "version": "1.1.0",
-   "validated": "2026-12-16"
-  },
-  {
-   "slug": "noar",
-   "name": "NoAr",
-   "version": "1.1.0",
-   "validated": "2026-12-16"
-  },
-  {
-   "slug": "dpify",
-   "name": "Mochila Boa",
-   "version": "1.1.0",
-   "validated": "2026-12-16",
-   "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
-  },
-  {
-   "slug": "rafael",
-   "name": "Rafael",
-   "version": "1.0.13",
-   "validated": "2026-12-16"
-  },
-  {
-   "slug": "dpcorp-command-center",
-   "name": "DPCorp Command Center",
-   "version": "2.5.8",
-   "validated": "2026-12-16",
-   "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
-  },
-  {
-   "slug": "aconchego",
-   "name": "Aconchego",
-   "version": "1.7.0",
-   "validated": "2026-12-16",
-   "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
-  }
- ]
+  "schema": 1,
+  "updated": "2026-12-16",
+  "badge": "Pronto para Fire TV",
+  "criterio": "Validacao D-pad real (setas/OK/Voltar) em 1920x1080 + celular 412px, sem erros JS.",
+  "apps": [
+    {
+      "slug": "dp-files",
+      "name": "Arquivo Fácil",
+      "version": "2.4.13",
+      "validated": "2026-12-16"
+    },
+    {
+      "slug": "auracast-tv",
+      "name": "CineCasa",
+      "version": "1.4.8",
+      "validated": "2026-12-16"
+    },
+    {
+      "slug": "proa-livre",
+      "name": "Proa Livre",
+      "version": "1.3.2",
+      "validated": "2026-12-16"
+    },
+    {
+      "slug": "manda-verbo",
+      "name": "Manda Verbo!",
+      "version": "1.1.0",
+      "validated": "2026-12-16"
+    },
+    {
+      "slug": "sabe-mais",
+      "name": "Sabe Mais",
+      "version": "1.0.9",
+      "validated": "2026-12-16"
+    },
+    {
+      "slug": "dpsysdoctor",
+      "name": "Doutor do Aparelho",
+      "version": "1.4.0",
+      "validated": "2026-12-16"
+    },
+    {
+      "slug": "dpmultitela",
+      "name": "Tela em Cena",
+      "version": "2.4.0",
+      "validated": "2026-12-16"
+    },
+    {
+      "slug": "touchlab",
+      "name": "Toque Certo",
+      "version": "1.1.0",
+      "validated": "2026-12-16"
+    },
+    {
+      "slug": "noar",
+      "name": "NoAr",
+      "version": "1.1.0",
+      "validated": "2026-12-16"
+    },
+    {
+      "slug": "dpify",
+      "name": "Mochila Boa",
+      "version": "1.1.0",
+      "validated": "2026-12-16",
+      "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
+    },
+    {
+      "slug": "rafael",
+      "name": "Rafael",
+      "version": "1.0.13",
+      "validated": "2026-12-16"
+    },
+    {
+      "slug": "dpcorp-command-center",
+      "name": "DPCorp Command Center",
+      "version": "2.5.8",
+      "validated": "2026-12-16",
+      "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
+    },
+    {
+      "slug": "aconchego",
+      "name": "Aconchego",
+      "version": "1.7.0",
+      "validated": "2026-12-16",
+      "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
+    },
+    {
+      "slug": "bolhas-do-ceu",
+      "name": "Bolhas do Céu",
+      "version": "1.1.0",
+      "validated": "2026-12-16",
+      "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
+    },
+    {
+      "slug": "caminho-curto",
+      "name": "Caminho Curto",
+      "version": "1.1.0",
+      "validated": "2026-12-16",
+      "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
+    },
+    {
+      "slug": "damas-da-feira",
+      "name": "Damas da Feira",
+      "version": "1.1.0",
+      "validated": "2026-12-16",
+      "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
+    },
+    {
+      "slug": "empurra-caixa",
+      "name": "Empurra Caixa",
+      "version": "1.1.0",
+      "validated": "2026-12-16",
+      "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
+    },
+    {
+      "slug": "liga-pecas",
+      "name": "Liga Peças",
+      "version": "1.1.0",
+      "validated": "2026-12-16",
+      "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
+    },
+    {
+      "slug": "paciencia-boa",
+      "name": "Paciência Boa",
+      "version": "1.1.0",
+      "validated": "2026-12-16",
+      "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
+    },
+    {
+      "slug": "look-beer",
+      "name": "Look Beer®",
+      "version": "1.1.0",
+      "validated": "2026-12-16",
+      "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
+    },
+    {
+      "slug": "pinta-grade",
+      "name": "Pinta Grade",
+      "version": "1.1.0",
+      "validated": "2026-12-16",
+      "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
+    },
+    {
+      "slug": "rei-da-praca",
+      "name": "Rei da Praça",
+      "version": "1.1.0",
+      "validated": "2026-12-16",
+      "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
+    }
+  ]
 }
