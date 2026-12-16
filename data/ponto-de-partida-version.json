@@ -1,11 +1,11 @@
 {
   "app": "Ponto de Partida",
   "package": "br.com.dpcorp.pontodepartida",
-  "version": "1.0.4",
-  "versionName": "1.0.4",
-  "versionCode": 5,
-  "date": "2026-12-13",
-  "apk": "DPPontoDePartida-v1.0.4-SemAuth.apk",
-  "changelog": "Correção da versão exibida nas configurações: o aplicativo agora mostra a versão instalada correta e não indica atualização disponível sem necessidade. Mantém a segurança reforçada da versão anterior (atualização automática só de fontes autorizadas, com conferência de pacote e assinatura). Instala por cima da versão anterior, com dados e configurações preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=19-14sXQ5kl15KQLRL7O729uM_7D_VnJe&export=download&confirm=t"
+  "version": "1.0.6",
+  "versionName": "1.0.6",
+  "versionCode": 7,
+  "date": "2026-12-16",
+  "apk": "DPPontoDePartida-v1.0.6-SemAuth.apk",
+  "changelog": "Rodapé do grupo DPCorp em Configurações/Sobre: logo, portal e redes sociais lidos da fonte única do portal (data/grupo.json), com cache local e funcionamento offline. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1G7auPWxIN1zu7K93s3qqPrkewbZTZBEw&export=download&confirm=t"
 }

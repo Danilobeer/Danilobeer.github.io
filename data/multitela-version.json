@@ -1,11 +1,11 @@
 {
   "app": "MultiTela",
   "package": "br.com.dpcorp.multitela",
-  "version": "2.3.10",
-  "versionName": "2.3.10",
-  "versionCode": 33,
-  "date": "2026-12-13",
-  "apk": "DPMultiTela-v2.3.10-SemAuth.apk",
-  "changelog": "Correção da versão exibida nas configurações: o aplicativo agora mostra a versão instalada correta e não indica atualização disponível sem necessidade. Mantém a segurança reforçada da versão anterior (atualização automática só de fontes autorizadas, com conferência de pacote e assinatura). Instala por cima da versão anterior, com dados e configurações preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1s5wX2zSO_9o_H89K-jt-msScY6fh6o2t&export=download&confirm=t"
+  "version": "2.3.12",
+  "versionName": "2.3.12",
+  "versionCode": 35,
+  "date": "2026-12-16",
+  "apk": "DPMultiTela-v2.3.12-SemAuth.apk",
+  "changelog": "Rodapé do grupo DPCorp em Configurações/Sobre: logo, portal e redes sociais lidos da fonte única do portal (data/grupo.json), com cache local e funcionamento offline. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1K9PNgfXwjaiCjJ7XCuopJyE2SiZw47T0&export=download&confirm=t"
 }

@@ -1,11 +1,11 @@
 {
   "app": "PreçoCerto Pro",
   "package": "br.com.grupoempresas.dp.consultorpreco",
-  "version": "1.4.3",
-  "versionName": "1.4.3",
-  "versionCode": 17,
-  "date": "2026-12-13",
-  "apk": "PrecoCertoPro-v1.4.3-release.apk",
-  "changelog": "Segurança: atualização só de fonte autorizada, com conferência de pacote e assinatura antes de instalar. Dados e configurações preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1mxYyT0HgukhSQkoNKJsrEj9Mfe2EybF0&export=download&confirm=t"
+  "version": "1.4.5",
+  "versionName": "1.4.5",
+  "versionCode": 19,
+  "date": "2026-12-16",
+  "apk": "PrecoCertoPro-v1.4.5-release.apk",
+  "changelog": "Rodapé do grupo DPCorp em Configurações/Sobre: logo, portal e redes sociais lidos da fonte única do portal (data/grupo.json), com cache local e funcionamento offline. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1au0ICUO-PkVUOj8W-M83Vwi6OJ_hy3y2&export=download&confirm=t"
 }
