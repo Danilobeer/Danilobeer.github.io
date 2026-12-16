@@ -1588,6 +1588,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Notícia urgente de 16/12/2026 no topo do PiraCidade: carro deslizou em trecho com lama da Avenida Jaime Pereira, em Piracicaba, e parou perto da margem do Rio Piracicaba, sem informação de vítimas até o momento. Resumo reescrito, título próprio, pontos principais e crédito ao Piracicaba Notícias."
+    },
+    {
+      "title": "PiraCidade — Jovem de 16 anos morre após esfaqueamento em Rio Claro, em 16/12/2026",
+      "version": "portal",
+      "date": "2026-12-16",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 16/12/2026: morte de jovem de 16 anos após esfaqueamento por adolescente em Rio Claro (notícia de 16/12/2026), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }
