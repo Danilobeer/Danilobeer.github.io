@@ -1,12 +1,12 @@
 {
   "app": "Grade Nove",
   "package": "br.com.dpcorp.dpsudoku",
-  "version": "1.0.11",
-  "versionName": "1.0.11",
-  "versionCode": 12,
+  "version": "1.1.0",
+  "versionName": "1.1.0",
+  "versionCode": 13,
   "date": "2026-12-16",
-  "apk": "DPSudoku-v1.0.11-SemAuth.apk",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1nWURqkQPJNuIz2ZOXDZgEzqVDYQmXjCv&export=download&confirm=t",
-  "changelog": "Grade Nove v1.0.11: Login local com senha ao abrir: criar conta, entrar ou continuar como visitante. Conta 100% local (hash SHA-256 com salt), sem Firebase, sem nuvem e sem conta padrao; sessao lembrada por 30 dias neste aparelho e botao Perfil local para entrar/sair. Instala por cima, dados preservados.",
-  "apkSize": 2495071
+  "apk": "DPSudoku-v1.1.0-SemAuth.apk",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1_tbsruogW2n5X13TshBHwO08VNAd9_Jp&export=download&confirm=t",
+  "changelog": "grade-nove v1.1.0: Identidade visual nova e propria: logo desenhado (sem monograma), cores e tipografia proprias, inicio convidativo ilustrado, tema claro/escuro/automatico, pt/en/es, conta DPCorp/local/visitante, atualizacao automatica ao abrir, manual visual recapturado e Fire TV (D-pad). Instala por cima, recordes e dados preservados.",
+  "apkSize": 2560607
 }
