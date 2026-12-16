@@ -951,6 +951,24 @@
       if (/^https?:\/\//.test(path)) return path;
       return DP_BASE + (path.startsWith('/') ? path : '/' + path);
     }
+    /* Campos vindos dos JSON remotos (catalogo/pendencias/Fire TV) nunca
+       entram crus em innerHTML: esc() em todo texto/atributo e safeUrl()
+       so aceita https ou caminho local do portal (sem javascript:/data:/
+       http://host externo). Auditoria 15/12/2026. */
+    function esc(v) {
+      return String(v == null ? '' : v).replace(/[&<>"']/g, c =>
+        ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function safeUrl(v, fallback) {
+      const s = String(v == null ? '' : v).trim();
+      if (/^https:\/\//i.test(s)) return s;
+      if (/^\/(?!\/)/.test(s)) return dpUrl(s);
+      return dpUrl(fallback || '/');
+    }
+    function httpsUrl(v) {
+      const s = String(v == null ? '' : v).trim();
+      return /^https:\/\//i.test(s) ? s : '';
+    }
     async function fetchData(name) {
       const key = 'dpcorp_central_cache_' + name;
       try {
@@ -1186,7 +1204,7 @@
       const max = sorted[0] ? sorted[0][1] : 1;
       box.innerHTML = sorted.map(([cat, n]) => `
         <div class="bar-row">
-          <div class="bar-meta"><span>${cat}</span><strong class="mono" style="color:var(--accent);">${n}</strong></div>
+          <div class="bar-meta"><span>${esc(cat)}</span><strong class="mono" style="color:var(--accent);">${esc(n)}</strong></div>
           <div class="bar-track"><div class="bar-fill" style="width:${Math.round((n / max) * 100)}%;"></div></div>
         </div>
       `).join('');
@@ -1205,12 +1223,12 @@
       try {
         const data = await fetchData('assets-public.json');
         registryAssets = Array.isArray(data.assets) ? data.assets : [];
-        registryMeta = { total: data.total_assets || registryAssets.length,
-                         public: data.public_assets || registryAssets.length };
+        registryMeta = { total: Number(data.total_assets) || registryAssets.length,
+                         public: Number(data.public_assets) || registryAssets.length };
         applyCounters();
         const cats = ['TODOS', ...Array.from(new Set(registryAssets.map(a => a.category).filter(Boolean)))];
         document.getElementById('assetCats').innerHTML = cats.map(c => `
-          <button type="button" class="seg-btn ${c === activeCat ? 'active' : ''}" data-cat="${c}">${c}</button>
+          <button type="button" class="seg-btn ${c === activeCat ? 'active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>
         `).join('');
         renderCategoryChart();
         renderAssets();
@@ -1227,22 +1245,23 @@
         return okCat && (!q || text.includes(q));
       });
       document.getElementById('assetsGrid').innerHTML = filtered.map(a => {
-        const href = dpUrl(a.url || a.route || (a.slug ? `/projetos/${a.slug}` : '/'));
-        const logo = dpUrl(a.logo || '/assets/logo-mark.webp');
-        const dl = a.apk_download_url
-          ? `<button type="button" class="btn-download" data-download-apk="${a.apk_download_url}" data-apk-name="${a.apk_file || (a.slug + '.apk')}">⬇ Baixar APK${a.apk_size_mb ? ' · ' + a.apk_size_mb + ' MB' : ''}</button>`
+        const href = safeUrl(a.url || a.route || (a.slug ? `/projetos/${encodeURIComponent(a.slug)}` : '/'), '/');
+        const logo = safeUrl(a.logo, '/assets/logo-mark.webp');
+        const dlUrl = httpsUrl(a.apk_download_url);
+        const dl = dlUrl
+          ? `<button type="button" class="btn-download" data-download-apk="${esc(dlUrl)}" data-apk-name="${esc(a.apk_file || ((a.slug || 'app') + '.apk'))}">⬇ Baixar APK${a.apk_size_mb ? ' · ' + esc(a.apk_size_mb) + ' MB' : ''}</button>`
           : '';
         return `
           <div class="module-card">
-            <a href="${href}" style="text-decoration:none;color:inherit;display:block;">
+            <a href="${esc(href)}" style="text-decoration:none;color:inherit;display:block;">
             <div class="module-head">
-              <img src="${logo}" alt="${a.name || ''}" decoding="async" loading="lazy" />
+              <img src="${esc(logo)}" alt="${esc(a.name || '')}" decoding="async" loading="lazy" />
               <div>
-                <div class="module-title">${a.name || a.id}</div>
-                <div class="mono" style="font-size:0.66rem;color:var(--accent);">${a.category || 'DPCorp'} · ${a.version || ''}</div>
+                <div class="module-title">${esc(a.name || a.id || '')}</div>
+                <div class="mono" style="font-size:0.66rem;color:var(--accent);">${esc(a.category || 'DPCorp')} · ${esc(a.version || '')}</div>
               </div>
             </div>
-            <div class="module-sub">${a.summary || a.tagline || ''}</div>
+            <div class="module-sub">${esc(a.summary || a.tagline || '')}</div>
             </a>
             ${dl}
           </div>
@@ -1278,7 +1297,8 @@
     document.getElementById('assetsGrid').addEventListener('click', e => {
       const btn = e.target.closest('button[data-download-apk]');
       if (!btn) return;
-      const url = btn.dataset.downloadApk;
+      const url = httpsUrl(btn.dataset.downloadApk);
+      if (!url) { toast('Link de download inválido.'); return; }
       toast('Baixando ' + (btn.dataset.apkName || 'APK') + '…');
       if (window.AndroidBridge && AndroidBridge.openUrl) AndroidBridge.openUrl(url);
       else window.open(url, '_blank');
@@ -1295,13 +1315,15 @@
         document.getElementById('pendMeta').textContent =
           'Atualizado em ' + (data.atualizado_em || '') + ' · ' + (data.itens || []).length + ' itens';
         const labels = { aprovacao: 'Aguardando você', acao: 'Sua ação', pendencia: 'Em andamento', erro: 'Erro conhecido' };
-        list.innerHTML = (data.itens || []).map(it => `
+        list.innerHTML = (data.itens || []).map(it => {
+          const tipo = labels[it.tipo] ? it.tipo : 'pendencia';
+          return `
           <div class="card">
-            <span class="pend-badge pend-${it.tipo}">${labels[it.tipo] || it.tipo}</span>
-            <h3 style="font-size:0.98rem;font-weight:800;margin-top:10px;">${it.titulo}</h3>
-            <p style="font-size:0.84rem;color:var(--muted);line-height:1.55;margin-top:6px;">${it.detalhe}</p>
-            <button type="button" class="btn-command" data-comando="${(it.comando || '').replace(/"/g, '&quot;')}">📩 Mandar comando ao Rafa</button>
-          </div>`).join('') || '<div class="card">Nenhuma pendência registrada. 🎉</div>';
+            <span class="pend-badge pend-${tipo}">${esc(labels[tipo])}</span>
+            <h3 style="font-size:0.98rem;font-weight:800;margin-top:10px;">${esc(it.titulo)}</h3>
+            <p style="font-size:0.84rem;color:var(--muted);line-height:1.55;margin-top:6px;">${esc(it.detalhe)}</p>
+            <button type="button" class="btn-command" data-comando="${esc(it.comando || '')}">📩 Mandar comando ao Rafa</button>
+          </div>`; }).join('') || '<div class="card">Nenhuma pendência registrada. 🎉</div>';
       } catch (_) {
         list.innerHTML = '<div class="card" style="color:var(--muted);font-size:0.85rem;">Não consegui carregar as pendências agora (sem conexão?). Tente de novo ao abrir esta aba.</div>';
       }
@@ -1333,13 +1355,15 @@
         const [ft, reg] = await Promise.all([
           fetchData('fire-tv.json'), fetchData('assets-public.json')]);
         const by = {}; (reg.assets || []).forEach(a => by[a.slug] = a);
-        document.getElementById('firetvMeta').textContent = ft.apps.length + ' aplicativo(s) pronto(s) · atualizado em ' + ft.updated;
-        list.innerHTML = ft.apps.map(a => { const r = by[a.slug] || {};
-          const dl = r.apk_download_url ? `<a class="btn-primary" href="${r.apk_download_url}">⬇ Baixar APK</a>` : '';
+        const ftApps = Array.isArray(ft.apps) ? ft.apps : [];
+        document.getElementById('firetvMeta').textContent = ftApps.length + ' aplicativo(s) pronto(s) · atualizado em ' + (ft.updated || '');
+        list.innerHTML = ftApps.map(a => { const r = by[a.slug] || {};
+          const dlUrl = httpsUrl(r.apk_download_url);
+          const dl = dlUrl ? `<a class="btn-primary" href="${esc(dlUrl)}">⬇ Baixar APK</a>` : '';
           return `<div class="card"><span style="background:#F59E0B;color:#1A1000;font-weight:800;border-radius:999px;padding:5px 12px;font-size:0.75rem;">📺 Pronto para Fire TV</span>
-            <h3 style="margin:12px 0 6px;">${a.name} <span class="mono" style="font-size:0.72rem;color:var(--accent);">v${a.version}</span></h3>
-            <p style="font-size:0.82rem;color:var(--muted);line-height:1.55;">${r.summary || ''}</p>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">${dl}<a class="btn-outline" href="${dpUrl(r.route || '/fire-tv')}">Ver no portal</a></div></div>`; }).join('');
+            <h3 style="margin:12px 0 6px;">${esc(a.name)} <span class="mono" style="font-size:0.72rem;color:var(--accent);">v${esc(a.version)}</span></h3>
+            <p style="font-size:0.82rem;color:var(--muted);line-height:1.55;">${esc(r.summary || '')}</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">${dl}<a class="btn-outline" href="${esc(safeUrl(r.route, '/fire-tv'))}">Ver no portal</a></div></div>`; }).join('');
         list.dataset.done = '1';
       } catch (e) { list.innerHTML = '<div class="card">Não foi possível carregar a lista agora.</div>'; }
     }

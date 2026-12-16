@@ -1,16 +1,76 @@
 {
   "atualizado_em": "2026-12-15",
-  "fonte": "Rafa — pendências reais registradas em 15/12/2026. Atualizar este arquivo quando algo fechar; a Central lê daqui.",
+  "fonte": "Pendências e ações registradas. Versão pública resumida, sem dados pessoais ou operacionais; a Central lê daqui.",
   "itens": [
-    {"id":"vero-cancelamento","tipo":"aprovacao","titulo":"Vero: falta o protocolo de cancelamento","detalhe":"Cancelamento pedido à Sidneia em 15/12; ainda sem protocolo nem confirmação escrita sem multa (propostas 225911 e 225912). Não aceitar nem ativar os chips se chegarem pelos Correios.","comando":"Rafa, cobre da Sidneia o protocolo e a confirmação escrita do cancelamento da Vero sem multa."},
-    {"id":"starlink-entrega","tipo":"pendencia","titulo":"Starlink: entrega do kit entre 23 e 28/12","detalhe":"Pedido ORD-DF-V4RUJAFUJ57ZHZMQ6D confirmado e pago; conta configurada, Pix Automático ativo, saldo R$ 0. Quando chegar, instalar e ativar.","comando":"Rafa, quando o kit Starlink chegar, me guie na instalação e ativação."},
-    {"id":"fluke-esim","tipo":"acao","titulo":"Fluke: instalar o eSIM novo no app","detalhe":"Um eSIM novo foi gerado e o anterior parou de funcionar; a instalação é pelo aplicativo da Fluke.","comando":"Rafa, já instalei o eSIM novo da Fluke, confere se está tudo certo."},
-    {"id":"comeca-certo-teste","tipo":"acao","titulo":"Começa Certo v1.1.0: testar no aparelho","detalhe":"Visual refeito após o retorno de que a v1.0.0 estava simples; APK na pasta 00 para instalar por cima. Falta o teste e o veredito.","comando":"Rafa, testei o Começa Certo v1.1.0. Veredito: (diga o que achou)."},
-    {"id":"jogos-teste","tipo":"acao","titulo":"Jogos novos (lotes 1 a 3): teste no aparelho","detalhe":"41 jogos no catálogo com download liberado; falta o teste no aparelho e a conferência dos nomes no INPI.","comando":"Rafa, testei os jogos novos. Problemas encontrados: (descreva ou mande print)."},
-    {"id":"imagens-portal","tipo":"pendencia","titulo":"Imagens do portal: levas 3 a 5 pelo celular","detalhe":"Levas 1 e 2 subiram (112 imagens). Restam galerias do lote 3, Começa Certo/antigas e capas/logos/og, pelo navegador do celular com seus cartões.","comando":"Rafa, pode continuar as levas de imagens do portal pelo navegador do celular."},
-    {"id":"instagram-ajustes","tipo":"acao","titulo":"Instagram: nome e categoria de PiraCidade/RBCTC","detalhe":"Faltam pelo aplicativo: @piracidadeoficial nome PiraCidade + categoria Notícias e mídia; @rbctc.oficial nome RBCTC | Ciência Cervejeira + categoria Revista; e-mail comercial da Look Beer.","comando":"Rafa, fiz os ajustes no Instagram, confere se ficou certo."},
-    {"id":"facebook-paginas","tipo":"acao","titulo":"Facebook: criar páginas RBCTC e PiraCidade","detalhe":"O conector não cria páginas novas; kit pronto com nome, bio, capa e foto. Depois de criar, mandar os links para registrar no portal.","comando":"Rafa, criei as páginas do Facebook. Links: (cole os links)."},
-    {"id":"supabase-admin","tipo":"aprovacao","titulo":"Supabase: confirmar o /admin/ como dono","detalhe":"URL corrigida e publicada, health 200. Falta abrir o /admin/, entrar como dono e confirmar que os dados aparecem.","comando":"Rafa, abri o /admin/ como dono e vi os dados. Pode fechar esse item."},
-    {"id":"drive-35gb","tipo":"aprovacao","titulo":"Drive: decidir os 35,6 GB de arquivos do celular","detalhe":"38 arquivos OTA/payload/bugreport ocupam 35,6 GB. Opções: lixeira, arquivar fora do Drive ou manter. Nada foi apagado.","comando":"Rafa, sobre os 35,6 GB do Drive, minha decisão é: (lixeira / arquivar / manter)."}
+    {
+      "id": "pendencia-01",
+      "tipo": "aprovacao",
+      "titulo": "Serviço contratado: aguardando confirmação de cancelamento",
+      "detalhe": "Aguardando a confirmação escrita do cancelamento solicitado.",
+      "comando": "Rafa, verifique o andamento do cancelamento solicitado e me atualize."
+    },
+    {
+      "id": "pendencia-02",
+      "tipo": "pendencia",
+      "titulo": "Equipamento encomendado: aguardando entrega",
+      "detalhe": "Entrega prevista; após o recebimento, seguir com a instalação e a ativação.",
+      "comando": "Rafa, quando o equipamento chegar, me guie na instalação e na ativação."
+    },
+    {
+      "id": "pendencia-03",
+      "tipo": "acao",
+      "titulo": "Linha móvel: concluir a ativação no aplicativo",
+      "detalhe": "A ativação deve ser concluída pelo aplicativo oficial do serviço.",
+      "comando": "Rafa, já concluí a ativação da linha móvel, confere se está tudo certo."
+    },
+    {
+      "id": "pendencia-04",
+      "tipo": "acao",
+      "titulo": "Aplicativo em teste: aguardando avaliação no aparelho",
+      "detalhe": "Nova versão disponível para teste; falta o teste e o veredito.",
+      "comando": "Rafa, testei a nova versão do aplicativo. Veredito: (diga o que achou)."
+    },
+    {
+      "id": "pendencia-05",
+      "tipo": "acao",
+      "titulo": "Jogos novos: teste no aparelho",
+      "detalhe": "Jogos novos no catálogo com download liberado; falta o teste no aparelho e a conferência dos nomes.",
+      "comando": "Rafa, testei os jogos novos. Problemas encontrados: (descreva ou mande print)."
+    },
+    {
+      "id": "pendencia-06",
+      "tipo": "pendencia",
+      "titulo": "Imagens do portal: levas restantes",
+      "detalhe": "Restam levas de imagens do portal para subir e conferir.",
+      "comando": "Rafa, pode continuar as levas de imagens do portal."
+    },
+    {
+      "id": "pendencia-07",
+      "tipo": "acao",
+      "titulo": "Redes sociais: ajustes de nome e categoria",
+      "detalhe": "Faltam ajustes de nome de exibição e categoria nos perfis oficiais, pelo aplicativo.",
+      "comando": "Rafa, fiz os ajustes nos perfis, confere se ficou certo."
+    },
+    {
+      "id": "pendencia-08",
+      "tipo": "acao",
+      "titulo": "Redes sociais: criar páginas oficiais",
+      "detalhe": "Kit pronto com nome, bio, capa e foto; depois de criar, registrar os links no portal.",
+      "comando": "Rafa, criei as páginas oficiais. Links: (cole os links)."
+    },
+    {
+      "id": "pendencia-09",
+      "tipo": "aprovacao",
+      "titulo": "Painel administrativo: confirmar o acesso",
+      "detalhe": "Falta abrir o painel, entrar com a conta responsável e confirmar que os dados aparecem.",
+      "comando": "Rafa, abri o painel administrativo e vi os dados. Pode fechar esse item."
+    },
+    {
+      "id": "pendencia-10",
+      "tipo": "aprovacao",
+      "titulo": "Armazenamento: decidir sobre arquivos grandes",
+      "detalhe": "Há arquivos grandes aguardando decisão: remover, arquivar fora ou manter. Nada foi apagado.",
+      "comando": "Rafa, sobre os arquivos grandes do armazenamento, minha decisão é: (remover / arquivar / manter)."
+    }
   ]
 }
