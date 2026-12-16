@@ -1380,6 +1380,14 @@
       "route": "/app/",
       "kind": "atualizacao",
       "changes": "Causa: no APK a Central roda em file:// e buscava os dados por caminho absoluto (/data/...), que não existe no aparelho; catálogo, gráfico, pendências e Fire TV ficavam vazios. Correção: fonte canônica https com retrato dos dados embutido no APK e cache local, contadores dinâmicos da fonte única (82/80/2), consoles e logos por endereço completo. Mesma assinatura, instala por cima, sem download público."
+    },
+    {
+      "title": "PiraCidade — merenda escolar de Araras em 15/12/2026",
+      "version": "portal",
+      "date": "2026-12-15",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 15/12/2026: merenda escolar de Araras com 53,73% das compras vindas da agricultura familiar, com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }

@@ -3,6 +3,13 @@
   "items": [
     {
       "data": "2026-12-15",
+      "titulo": "PiraCidade — merenda escolar de Araras em 15/12/2026",
+      "texto": "Nova notícia no PiraCidade: merenda escolar de Araras tem 53,73% das compras vindas da agricultura familiar, com crédito e link para a fonte original.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-15",
       "titulo": "Central DPCorp v2.0.3 — informações carregando por completo",
       "texto": "Correção na Central DPCorp: catálogo de 82 ativos, gráfico por categoria, Pendências & Ações e aba Funciona na Fire TV agora carregam dentro do aplicativo, mesmo sem conexão, e atualizam pela fonte do portal quando há rede.",
       "link": "/app/",
