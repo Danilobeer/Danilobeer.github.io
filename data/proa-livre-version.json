@@ -1,10 +1,10 @@
 {
   "app": "Proa Livre",
   "package": "br.com.dpcorp.proalivre",
-  "version": "1.2.5",
-  "versionName": "1.2.5",
-  "versionCode": 8,
+  "version": "1.2.6",
+  "versionName": "1.2.6",
+  "versionCode": 9,
   "date": "2026-12-15",
-  "apk": "ProaLivre-v1.2.5-SemAuth.apk",
-  "changelog": "Proa Livre v1.2.5: espelhamento ao vivo entre aparelhos pareados — toque em Espelhar minha tela lá e a tela que voce esta usando aparece ao vivo no outro Proa Livre (TV), acompanhando sua navegacao em quadros continuos e leves (~3 por segundo, so na mesma rede, com token de sessao). Na TV, Voltar fecha o espelho; sem quadros por 6 segundos ele fecha sozinho. DLNA continua so para arquivo/stream de video (DLNA nao espelha tela — era por isso que parecia imagem parada) e a tela agora explica isso. Mantem controle endurecido, descoberta mDNS, QR, bloqueio de anuncios, abas, downloads, PiP, senha opcional, pt/en/es, tema e selo Pronto para Fire TV."
+  "apk": "ProaLivre-v1.2.6-SemAuth.apk",
+  "changelog": "Proa Livre v1.2.6: tamanho da letra e zoom de verdade — em Configuracoes, botoes A- e A+ de 70% a 200% (de 10 em 10), percentual na tela, previa ao vivo e botao Padrao (100%). Aplica na pagina aberta (textZoom da WebView, vale para abas novas) e na interface/menus, fica salvo no aparelho e funciona com o D-pad da Fire TV; na pagina tambem da para dar zoom com dois dedos. Mantem espelhamento ao vivo e bloqueio de anuncios reforçado da v1.2.5, controle direto apos parear, endurecimento, QR/imagem locais, descoberta, DLNA, abas, downloads, PiP, pt/en/es, tema e selo Pronto para Fire TV."
 }

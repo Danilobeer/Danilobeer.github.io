@@ -3,6 +3,11 @@
  "items": [
   {
    "data": "2026-12-15",
+   "titulo": "⛵ Proa Livre v1.2.6: tamanho da letra e zoom",
+   "texto": "Em Configurações, A− e A+ ajustam a letra de 70% a 200% com percentual e prévia na tela. Vale para a página aberta e para os menus, fica salvo no aparelho e funciona com o controle da Fire TV."
+  },
+  {
+   "data": "2026-12-15",
    "titulo": "⛵ Proa Livre v1.2.5: espelhar a tela ao vivo na TV",
    "texto": "Pareie com o Proa Livre da TV e toque em Espelhar minha tela lá: sua navegação aparece ao vivo na TV, acompanhando o que você faz no celular. DLNA segue só para vídeo — ele não espelha tela."
   },

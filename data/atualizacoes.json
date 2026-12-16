@@ -1444,6 +1444,14 @@
    "route": "/projetos/proa-livre",
    "title": "Proa Livre v1.2.5 — espelhamento ao vivo",
    "version": "v1.2.5"
+  },
+  {
+   "changes": "Configurações ganham Tamanho da letra e zoom: A−/A+ de 70% a 200% (passo 10), percentual, prévia ao vivo e Padrão 100%, persistido no aparelho. Página aberta escala pelo textZoom nativo (abas novas herdam) e interface/menus pelo zoom do shell; zoom com dois dedos liberado nas páginas. pt/en/es. APK v1.2.6 mesma assinatura no Drive principal + 00, anterior no backup, sem download público. Validado TV 1920x1080 D-pad (foco+Enter+setas) + celular 412px, persistência após recarregar, zero erro JS.",
+   "date": "2026-12-15",
+   "kind": "atualizacao",
+   "route": "/projetos/proa-livre",
+   "title": "Proa Livre v1.2.6 — tamanho da letra e zoom",
+   "version": "v1.2.6"
   }
  ]
 }
