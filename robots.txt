@@ -3,3 +3,4 @@ Allow: /
 Disallow: /modulos/
 
 Sitemap: https://danilobeer.github.io/sitemap.xml
+Sitemap: https://danilobeer.github.io/sitemap-rbctc.xml
