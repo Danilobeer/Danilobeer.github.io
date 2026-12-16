@@ -687,11 +687,11 @@
       "apk_download_url": "https://drive.usercontent.google.com/download?id=1ka3EVGWGaZ8MiWzkg_CmiNddhmy66oRQ&export=download&confirm=t"
     },
     {
-      "apk_file": "DPJogos-v1.0.8-SemAuth.apk",
+      "apk_file": "DPJogos-v1.1.0-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.5,
+      "apk_size_mb": 2.48,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.8",
+      "apk_version": "v1.1.0",
       "brand": "DPCorp",
       "cat_key": "jogos",
       "category": "Android · Jogos & Entretenimento",
@@ -703,16 +703,17 @@
       "route": "/projetos/mesa-de-jogos",
       "slug": "mesa-de-jogos",
       "summary": "Hub com 7 jogos clássicos e identidade “Mesa de Feltro” (v1.0.7) — Empurra-Caixas, Reversi, Cinco em Linha, Nonograma, Combina 3, Pingue-Pongue e Sequência de Cores — recordes locais, sem conta e sem nuvem obrigatória. Download liberado.",
-      "version": "v1.0.8",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1-6tq1oP6b_8sPccqmo_JXT2rHE2ED4PY&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1cO4maRJjY28V_qQ_OohT4OoGS4Tzk8JD&export=download&confirm=t",
+      "fire_tv": true
     },
     {
-      "apk_file": "DPQuiz-v1.0.11-SemAuth.apk",
+      "apk_file": "DPQuiz-v1.1.0-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.38,
+      "apk_size_mb": 2.46,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.11",
+      "apk_version": "v1.1.0",
       "brand": "DPCorp",
       "cat_key": "jogos",
       "category": "Android · Jogos & Educação",
@@ -724,17 +725,17 @@
       "route": "/projetos/sabe-mais",
       "slug": "sabe-mais",
       "summary": "Quiz de conhecimentos gerais em português: 8 categorias, 3 dificuldades, timer, explicações, conquistas e recordes por categoria — 100% offline, sem conta e sem nuvem obrigatória.",
-      "version": "v1.0.11",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1xlll2H6EbJBgy1sTMc8KlJ_5veynW1cR&export=download&confirm=t",
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1MR5nrhi3uWIHg1mVCe_fJ_D0yeNMr0H3&export=download&confirm=t",
       "fire_tv": true
     },
     {
-      "apk_file": "DPCobra-v1.0.10-SemAuth.apk",
+      "apk_file": "DPCobra-v1.1.0-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.36,
+      "apk_size_mb": 2.44,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.10",
+      "apk_version": "v1.1.0",
       "brand": "DPCorp",
       "cat_key": "jogos",
       "category": "Android · Jogos Arcade",
@@ -746,16 +747,17 @@
       "route": "/projetos/sucuri",
       "slug": "sucuri",
       "summary": "Jogo da cobrinha offline: coma, cresça e desvie — grade 20×20, 3 velocidades, sons sintetizados e recorde local, sem conta e sem nuvem obrigatória.",
-      "version": "v1.0.10",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1qJncJJIgRDYOd-S3eJn0u5DZ5PrnVO3d&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1TEpVJzB3V_xcKelrp_ZEoV8ZyNGy1ncH&export=download&confirm=t",
+      "fire_tv": true
     },
     {
-      "apk_file": "DPQuebraBlocos-v1.0.11-SemAuth.apk",
+      "apk_file": "DPQuebraBlocos-v1.1.0-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.37,
+      "apk_size_mb": 2.43,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.11",
+      "apk_version": "v1.1.0",
       "brand": "DPCorp",
       "cat_key": "jogos",
       "category": "Android · Jogos Arcade",
@@ -767,16 +769,17 @@
       "route": "/projetos/rebate",
       "slug": "rebate",
       "summary": "Quebra-blocos neon: 5 fases, 8 poderes, 3 raquetes com habilidades próprias e multibola, sem conta e sem nuvem obrigatória.",
-      "version": "v1.0.11",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1msbnEFRM8hyJgloyQ0G9HGvAEBn_5NUH&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1vVlorxf--u6z40OjChBoubCFbCD7hcOE&export=download&confirm=t",
+      "fire_tv": true
     },
     {
-      "apk_file": "DPCampoMinado-v1.0.10-SemAuth.apk",
+      "apk_file": "DPCampoMinado-v1.1.0-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.38,
+      "apk_size_mb": 2.43,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.10",
+      "apk_version": "v1.1.0",
       "brand": "DPCorp",
       "cat_key": "jogos",
       "category": "Android · Jogos Arcade",
@@ -788,16 +791,17 @@
       "route": "/projetos/desarma",
       "slug": "desarma",
       "summary": "O clássico campo minado: 3 níveis, primeiro toque sempre seguro, modo bandeira e melhores tempos por nível, sem conta e sem nuvem obrigatória.",
-      "version": "v1.0.10",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1iG8cA97TPfJ8hx5cSsJss5tdPvhQ2gVv&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1dL0c3CsUg1wzTV5gwH4uZwG2ArWKqpc_&export=download&confirm=t",
+      "fire_tv": true
     },
     {
-      "apk_file": "DPBlocos-v1.0.7-SemAuth.apk",
+      "apk_file": "DPBlocos-v1.1.0-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.38,
+      "apk_size_mb": 2.44,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.7",
+      "apk_version": "v1.1.0",
       "brand": "DPCorp",
       "cat_key": "jogos",
       "category": "Android · Jogos Arcade",
@@ -809,16 +813,17 @@
       "route": "/projetos/linha-certa",
       "slug": "linha-certa",
       "summary": "Peças que caem com personalidade neon e controle por toque na tela: arrastar move, tocar gira, deslizar cai/guarda. Fantasma, próximas 5, 4 velocidades, sem conta e sem nuvem obrigatória.",
-      "version": "v1.0.6",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=12KZJ73G89HeQ4wlSOTlKSm0iEmRN2yUT&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1793Kfllz66i0Najoj4RCM07MWre89nhk&export=download&confirm=t",
+      "fire_tv": true
     },
     {
-      "apk_file": "DP2048-v1.0.9-SemAuth.apk",
+      "apk_file": "DP2048-v1.1.0-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.37,
+      "apk_size_mb": 2.45,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.9",
+      "apk_version": "v1.1.0",
       "brand": "DPCorp",
       "cat_key": "jogos",
       "category": "Android · Jogos & Lógica",
@@ -830,16 +835,17 @@
       "route": "/projetos/dobra",
       "slug": "dobra",
       "summary": "Clássico 2048 offline com identidade “Forno de Peças” (v1.0.4): some as peças no tabuleiro 4×4, chegue ao 2048 e continue além — desfazer, recorde salvo, manual com mapa anotado e rodapé do grupo DPCorp, sem conta e sem nuvem obrigatória.",
-      "version": "v1.0.9",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1ndIUCraDLAoBDnDmtT0xLDbmNQlcuWiB&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1XXLM1FL98WdNvk22cDe_PKOSLpB__V5w&export=download&confirm=t",
+      "fire_tv": true
     },
     {
-      "apk_file": "DPSudoku-v1.0.11-SemAuth.apk",
+      "apk_file": "DPSudoku-v1.1.0-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.38,
+      "apk_size_mb": 2.44,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.11",
+      "apk_version": "v1.1.0",
       "brand": "DPCorp",
       "cat_key": "jogos",
       "category": "Android · Jogos & Lógica",
@@ -851,16 +857,17 @@
       "route": "/projetos/grade-nove",
       "slug": "grade-nove",
       "summary": "Sudoku 9×9 com gerador próprio e solução única garantida: 3 dificuldades, modo notas, dicas e recordes por dificuldade — 100% offline, sem conta e sem nuvem obrigatória.",
-      "version": "v1.0.11",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1nWURqkQPJNuIz2ZOXDZgEzqVDYQmXjCv&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1_tbsruogW2n5X13TshBHwO08VNAd9_Jp&export=download&confirm=t",
+      "fire_tv": true
     },
     {
-      "apk_file": "DPMemoria-v1.0.11-SemAuth.apk",
+      "apk_file": "DPMemoria-v1.1.0-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.36,
+      "apk_size_mb": 2.44,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.11",
+      "apk_version": "v1.1.0",
       "brand": "DPCorp",
       "cat_key": "jogos",
       "category": "Android · Jogos & Memória",
@@ -872,16 +879,17 @@
       "route": "/projetos/lembra",
       "slug": "lembra",
       "summary": "Jogo da memória offline: vire as cartas e encontre todos os pares — 3 tamanhos de tabuleiro (4×4, 6×5 e 8×5), timer e recordes por nível, sem conta e sem nuvem obrigatória.",
-      "version": "v1.0.11",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1UA9HrvW-hU4PPfdsIW3M_PaNXMIdMAgo&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1_3B5806EQN1kxms0vA5K0ZmmUwMZe2-1&export=download&confirm=t",
+      "fire_tv": true
     },
     {
-      "apk_file": "DPDesliza-v1.0.10-SemAuth.apk",
+      "apk_file": "DPDesliza-v1.1.0-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.37,
+      "apk_size_mb": 2.43,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.10",
+      "apk_version": "v1.1.0",
       "brand": "DPCorp",
       "cat_key": "jogos",
       "category": "Android · Jogos & Lógica",
@@ -893,9 +901,10 @@
       "route": "/projetos/desliza",
       "slug": "desliza",
       "summary": "Quebra-cabeça deslizante offline: o clássico jogo do 15 em 3×3, 4×4 e 5×5, sempre solucionável — desfazer, timer e recordes por tamanho, sem conta e sem nuvem obrigatória.",
-      "version": "v1.0.10",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1DDMEpXKAcl9KsIdcyd-xpnb7Gkyghelp&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1ZbheBiqImLC7NnNxOHLPLuFghkNi7Kan&export=download&confirm=t",
+      "fire_tv": true
     },
     {
       "apk_file": "Dpify-v1.0.13-SemAuth.apk",
@@ -961,11 +970,11 @@
       "apk_download_url": "https://drive.usercontent.google.com/download?id=1BzrQ8JUMyrwbtnK_ZmBnNnyJVtQ9dOsV&export=download&confirm=t"
     },
     {
-      "apk_file": "GirassolCalmo-v1.0.1-SemAuth.apk",
+      "apk_file": "GirassolCalmo-v1.1.0-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.45,
+      "apk_size_mb": 2.57,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.1",
+      "apk_version": "v1.1.0",
       "brand": "DPCorp",
       "cat_key": "jogos",
       "category": "Android · Jogos & Bem-estar",
@@ -977,9 +986,10 @@
       "route": "/projetos/girassol-calmo",
       "slug": "girassol-calmo",
       "summary": "Jardim sensorial gratuito do Projeto Olhar Atento (v1.0.0): plantar flores por toque, céu manhã/tarde/noite, sons suaves sintetizados começando desligados e movimento controlável — sem pontos, sem tempo, sem como perder, offline, sem login e sem coleta. Atividade de bem-estar e brincadeira; não é terapia.",
-      "version": "v1.0.1",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1ElfHCbla3Oh1S3qepPekv5uE3NUkjQr1&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=12isppyRLWr3Vig5olQilaI7Fb_0xzq8W&export=download&confirm=t",
+      "fire_tv": true
     },
     {
       "brand": "DPCorp",
@@ -993,12 +1003,13 @@
       "route": "/projetos/soma",
       "slug": "soma",
       "summary": "Soma!: jogo novo do lote 1, identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.1",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_file": "Soma-v1.0.1-SemAuth.apk",
-      "apk_version": "v1.0.1",
-      "apk_size_mb": 2.37,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1tYccuHZOFO1vnvWqRcLLLvnvfNfzi8xJ&export=download&confirm=t"
+      "apk_file": "Soma-v1.1.0-SemAuth.apk",
+      "apk_version": "v1.1.0",
+      "apk_size_mb": 2.47,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1RacPUCAowtzgI7tGLIBnl-oDy-cTBl2c&export=download&confirm=t",
+      "fire_tv": true
     },
     {
       "brand": "DPCorp",
@@ -1012,12 +1023,13 @@
       "route": "/projetos/trilha-verde",
       "slug": "trilha-verde",
       "summary": "Trilha Verde: jogo novo do lote 1, identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.1",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_file": "TrilhaVerde-v1.0.1-SemAuth.apk",
-      "apk_version": "v1.0.1",
-      "apk_size_mb": 2.39,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1jDP1Om58YNbwGXHFajvD6baYjKY2dBwx&export=download&confirm=t"
+      "apk_file": "TrilhaVerde-v1.1.0-SemAuth.apk",
+      "apk_version": "v1.1.0",
+      "apk_size_mb": 2.44,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1HCy7o8gLGYBN_BIFtvRgynhqoi5NF4z-&export=download&confirm=t",
+      "fire_tv": true
     },
     {
       "brand": "DPCorp",
@@ -1031,12 +1043,13 @@
       "route": "/projetos/empilha",
       "slug": "empilha",
       "summary": "Empilha!: jogo novo do lote 1, identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.1",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_file": "Empilha-v1.0.1-SemAuth.apk",
-      "apk_version": "v1.0.1",
-      "apk_size_mb": 2.44,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1_m9F2fHvTbrjSZlEVo7ype-Tp-YWCjUP&export=download&confirm=t"
+      "apk_file": "Empilha-v1.1.0-SemAuth.apk",
+      "apk_version": "v1.1.0",
+      "apk_size_mb": 2.41,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1Xg1tnF8iXJ2nXrdN37FuTUhKuLfHHEQG&export=download&confirm=t",
+      "fire_tv": true
     },
     {
       "brand": "DPCorp",
@@ -1050,12 +1063,13 @@
       "route": "/projetos/quebra-muro",
       "slug": "quebra-muro",
       "summary": "Quebra-Muro: jogo novo do lote 1, identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.1",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_file": "QuebraMuro-v1.0.1-SemAuth.apk",
-      "apk_version": "v1.0.1",
-      "apk_size_mb": 2.44,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1miUF4SiI3OQb3Mgl7RK-8N50POqdF4Kb&export=download&confirm=t"
+      "apk_file": "QuebraMuro-v1.1.0-SemAuth.apk",
+      "apk_version": "v1.1.0",
+      "apk_size_mb": 2.41,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1StC4jgUsOaGZIIXZJfco6f5ywMReA0LW&export=download&confirm=t",
+      "fire_tv": true
     },
     {
       "brand": "DPCorp",
@@ -1069,12 +1083,13 @@
       "route": "/projetos/pingue-pongue",
       "slug": "pingue-pongue",
       "summary": "Pingue-Pongue: jogo novo do lote 1, identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.1",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_file": "PinguePongue-v1.0.1-SemAuth.apk",
-      "apk_version": "v1.0.1",
-      "apk_size_mb": 2.51,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1AcMaPw3q04zd_CWuU4k87zyyK3Pn2Zh6&export=download&confirm=t"
+      "apk_file": "PinguePongue-v1.1.0-SemAuth.apk",
+      "apk_version": "v1.1.0",
+      "apk_size_mb": 2.45,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1wqMQjsESI9MQeBngpg09yPPgIC_nwpDO&export=download&confirm=t",
+      "fire_tv": true
     },
     {
       "brand": "DPCorp",
@@ -1088,12 +1103,13 @@
       "route": "/projetos/campo-limpo",
       "slug": "campo-limpo",
       "summary": "Campo Limpo: jogo novo do lote 1, identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.1",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_file": "CampoLimpo-v1.0.1-SemAuth.apk",
-      "apk_version": "v1.0.1",
+      "apk_file": "CampoLimpo-v1.1.0-SemAuth.apk",
+      "apk_version": "v1.1.0",
       "apk_size_mb": 2.45,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1Uohy0BnQ101jCX83j3pEwHXqPjYfBQRz&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1gGKTGckIRBHsJC9lLMaqbXrBjIzy9x4y&export=download&confirm=t",
+      "fire_tv": true
     },
     {
       "brand": "DPCorp",
@@ -1107,12 +1123,13 @@
       "route": "/projetos/nove-certo",
       "slug": "nove-certo",
       "summary": "Nove Certo: jogo novo do lote 1, identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.1",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_file": "NoveCerto-v1.0.1-SemAuth.apk",
-      "apk_version": "v1.0.1",
-      "apk_size_mb": 2.45,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=14znEZr6p6-psJaq69G5Kn8E58L94MCwb&export=download&confirm=t"
+      "apk_file": "NoveCerto-v1.1.0-SemAuth.apk",
+      "apk_version": "v1.1.0",
+      "apk_size_mb": 2.49,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1VcCZ6TXgOAHiRSM3AeMoqaFFQcI4wA-t&export=download&confirm=t",
+      "fire_tv": true
     },
     {
       "brand": "DPCorp",
@@ -1126,12 +1143,13 @@
       "route": "/projetos/pares-do-quintal",
       "slug": "pares-do-quintal",
       "summary": "Pares do Quintal: jogo novo do lote 1, identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.1",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_file": "ParesDoQuintal-v1.0.1-SemAuth.apk",
-      "apk_version": "v1.0.1",
-      "apk_size_mb": 2.56,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1ynkzWotsYvYJeelo6IU5nrjplehGSvBS&export=download&confirm=t"
+      "apk_file": "ParesDoQuintal-v1.1.0-SemAuth.apk",
+      "apk_version": "v1.1.0",
+      "apk_size_mb": 2.5,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1TDfSoNxnKN3vyL0mXkQ0WK5NIzgvo-7a&export=download&confirm=t",
+      "fire_tv": true
     },
     {
       "brand": "DPCorp",
@@ -1145,12 +1163,13 @@
       "route": "/projetos/palavra-do-dia",
       "slug": "palavra-do-dia",
       "summary": "Palavra do Dia: jogo novo do lote 1, identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.1",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_file": "PalavraDoDia-v1.0.1-SemAuth.apk",
-      "apk_version": "v1.0.1",
-      "apk_size_mb": 2.35,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1IsZhHaqnHh0WgrxQAAXeOPxUxXeQ_i90&export=download&confirm=t"
+      "apk_file": "PalavraDoDia-v1.1.0-SemAuth.apk",
+      "apk_version": "v1.1.0",
+      "apk_size_mb": 2.44,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1wLuIHnq70D-p2lRP8JjNfTEimLZlB0k5&export=download&confirm=t",
+      "fire_tv": true
     },
     {
       "brand": "DPCorp",
@@ -1164,12 +1183,13 @@
       "route": "/projetos/quatro-em-linha",
       "slug": "quatro-em-linha",
       "summary": "Quatro em Linha: jogo novo do lote 1, identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.1",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_file": "QuatroEmLinha-v1.0.1-SemAuth.apk",
-      "apk_version": "v1.0.1",
-      "apk_size_mb": 2.36,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1k6uUm9wiJkPzDBmeKsrBPR8TStNH4qZi&export=download&confirm=t"
+      "apk_file": "QuatroEmLinha-v1.1.0-SemAuth.apk",
+      "apk_version": "v1.1.0",
+      "apk_size_mb": 2.45,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1HmLGQGdViFcmLwFlH2YtOs3WtwOsf0-R&export=download&confirm=t",
+      "fire_tv": true
     },
     {
       "brand": "DPCorp",
@@ -1383,12 +1403,13 @@
       "route": "/projetos/corre-dino",
       "slug": "corre-dino",
       "summary": "Corre, Dino!: Runner no deserto: pule cactos e pedras, abaixe para o pterodátilo e corra cada vez mais rápido. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.1",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_file": "CorreDino-v1.0.1-SemAuth.apk",
-      "apk_version": "v1.0.1",
-      "apk_size_mb": 2.39,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1edbq30FbJsELDWlXM1wxMLFxalU2KdFz&export=download&confirm=t"
+      "apk_file": "CorreDino-v1.1.0-SemAuth.apk",
+      "apk_version": "v1.1.0",
+      "apk_size_mb": 2.41,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1v2uZBwVKbsubyynZ-LTqWZazZJPIsLwp&export=download&confirm=t",
+      "fire_tv": true
     },
     {
       "brand": "DPCorp",
@@ -1402,12 +1423,13 @@
       "route": "/projetos/voo-curto",
       "slug": "voo-curto",
       "summary": "Voo Curto: Um toque bate a asa do canarinho do cerrado entre troncos e galhos de ipê. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.1",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_file": "VooCurto-v1.0.1-SemAuth.apk",
-      "apk_version": "v1.0.1",
-      "apk_size_mb": 2.4,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1pNTL8qByV09DSy9lBWDw_uDtQbmEmZJW&export=download&confirm=t"
+      "apk_file": "VooCurto-v1.1.0-SemAuth.apk",
+      "apk_version": "v1.1.0",
+      "apk_size_mb": 2.41,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1OZ8p6YJetLJfjad3V5ZNlGQVr9DE5mzx&export=download&confirm=t",
+      "fire_tv": true
     },
     {
       "brand": "DPCorp",
@@ -1421,12 +1443,13 @@
       "route": "/projetos/cinco-em-linha",
       "slug": "cinco-em-linha",
       "summary": "Cinco em Linha: Cinco pedras em linha contra a IA em 3 níveis ou em 2 jogadores no mesmo aparelho. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.1",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_file": "CincoEmLinha-v1.0.1-SemAuth.apk",
-      "apk_version": "v1.0.1",
-      "apk_size_mb": 2.5,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1U9qBvle0uycukDv4aEGTS1ISaOsra0Du&export=download&confirm=t"
+      "apk_file": "CincoEmLinha-v1.1.0-SemAuth.apk",
+      "apk_version": "v1.1.0",
+      "apk_size_mb": 2.41,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1Hh14e_9koAmaChBQJK9BP38jBZsch13k&export=download&confirm=t",
+      "fire_tv": true
     },
     {
       "brand": "DPCorp",
@@ -1440,12 +1463,13 @@
       "route": "/projetos/bate-toupeira",
       "slug": "bate-toupeira",
       "summary": "Bate Toupeira: Reflexo puro: acerte as toupeiras em 60 segundos, fuja da abelha e pegue a dourada. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.1",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_file": "BateToupeira-v1.0.1-SemAuth.apk",
-      "apk_version": "v1.0.1",
-      "apk_size_mb": 2.46,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1WFt5xJhpNUyyMJ-7Zh3mMoqz_gD6Ch5h&export=download&confirm=t"
+      "apk_file": "BateToupeira-v1.1.0-SemAuth.apk",
+      "apk_version": "v1.1.0",
+      "apk_size_mb": 2.43,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1Lql5RlIs_C7sm4i2rLoCCDxuR4hgCVk1&export=download&confirm=t",
+      "fire_tv": true
     },
     {
       "brand": "DPCorp",
@@ -1459,12 +1483,13 @@
       "route": "/projetos/saida-certa",
       "slug": "saida-certa",
       "summary": "Saída Certa: Labirintos gerados na hora em 3 tamanhos, com cronômetro, passos e dica temporária. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.1",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_file": "SaidaCerta-v1.0.1-SemAuth.apk",
-      "apk_version": "v1.0.1",
+      "apk_file": "SaidaCerta-v1.1.0-SemAuth.apk",
+      "apk_version": "v1.1.0",
       "apk_size_mb": 2.41,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1DSNj07js1nJEggHlPv2x9Xi8Xe9vR_TT&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1pJUrIBWs6ecuUPBMv5q8rCcqU27lWTDH&export=download&confirm=t",
+      "fire_tv": true
     },
     {
       "brand": "DPCorp",
@@ -1478,12 +1503,13 @@
       "route": "/projetos/libera-o-rei",
       "slug": "libera-o-rei",
       "summary": "Libera o Rei: Deslize a corte e leve o rei até a saída em 6 fases com solução garantida. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.1",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_file": "LiberaORei-v1.0.1-SemAuth.apk",
-      "apk_version": "v1.0.1",
-      "apk_size_mb": 2.4,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=17awjLg18cFTqlsngtx09zpnQjHRfoxt5&export=download&confirm=t"
+      "apk_file": "LiberaORei-v1.1.0-SemAuth.apk",
+      "apk_version": "v1.1.0",
+      "apk_size_mb": 2.42,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1CcT2Vk0ZBY75KTvaOmzfYKZ-o6S2c-mx&export=download&confirm=t",
+      "fire_tv": true
     },
     {
       "brand": "DPCorp",
@@ -1497,12 +1523,13 @@
       "route": "/projetos/cesta-certa",
       "slug": "cesta-certa",
       "summary": "Cesta Certa: Arremesse com o dedo, emende sequências e encare a cesta que se move. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.1",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_file": "CestaCerta-v1.0.1-SemAuth.apk",
-      "apk_version": "v1.0.1",
-      "apk_size_mb": 2.4,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1d_tNq0XBZSv-vHgx23gq7HKqcdAllU1Y&export=download&confirm=t"
+      "apk_file": "CestaCerta-v1.1.0-SemAuth.apk",
+      "apk_version": "v1.1.0",
+      "apk_size_mb": 2.41,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1IA_45M6LGJGerhphqgbxQ79AAYacXPI9&export=download&confirm=t",
+      "fire_tv": true
     },
     {
       "brand": "DPCorp",
@@ -1516,12 +1543,13 @@
       "route": "/projetos/banana-voadora",
       "slug": "banana-voadora",
       "summary": "Banana Voadora: Segure para subir, solte para descer: colete estrelas e desvie das nuvens de tempestade. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.1",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_file": "BananaVoadora-v1.0.1-SemAuth.apk",
-      "apk_version": "v1.0.1",
-      "apk_size_mb": 2.42,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1gGzuohNLdogUFhr2F5caKJ8l_4vppIIp&export=download&confirm=t"
+      "apk_file": "BananaVoadora-v1.1.0-SemAuth.apk",
+      "apk_version": "v1.1.0",
+      "apk_size_mb": 2.43,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=12rl5i1XtNZS5CTAf4OYRapgxrLG_YcrU&export=download&confirm=t",
+      "fire_tv": true
     },
     {
       "brand": "DPCorp",
@@ -1535,12 +1563,13 @@
       "route": "/projetos/peixe-faminto",
       "slug": "peixe-faminto",
       "summary": "Peixe Faminto: Coma os menores para crescer e fuja dos grandões no fundo do rio. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.1",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_file": "PeixeFaminto-v1.0.1-SemAuth.apk",
-      "apk_version": "v1.0.1",
-      "apk_size_mb": 2.38,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=11JYiP_-vwZUfQmLmc2xi7cn3NMxCs_IS&export=download&confirm=t"
+      "apk_file": "PeixeFaminto-v1.1.0-SemAuth.apk",
+      "apk_version": "v1.1.0",
+      "apk_size_mb": 2.44,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1-9GvxhAWl8SyAXnfo07QnbVxTkIbow1-&export=download&confirm=t",
+      "fire_tv": true
     },
     {
       "brand": "DPCorp",
@@ -1554,12 +1583,13 @@
       "route": "/projetos/defende-a-horta",
       "slug": "defende-a-horta",
       "summary": "Defende a Horta: Tower defense na horta: espantalho, regador e joaninha contra 12 ondas de pragas. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.1",
+      "version": "v1.1.0",
       "visibility": "public",
-      "apk_file": "DefendeAHorta-v1.0.1-SemAuth.apk",
-      "apk_version": "v1.0.1",
-      "apk_size_mb": 2.37,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1ud2lXZc5OpV3I_kv4YlHNa76SVlaLS19&export=download&confirm=t"
+      "apk_file": "DefendeAHorta-v1.1.0-SemAuth.apk",
+      "apk_version": "v1.1.0",
+      "apk_size_mb": 2.4,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1z-dz12enx0DZgcmltYWHK4gU_sl-N261&export=download&confirm=t",
+      "fire_tv": true
     },
     {
       "brand": "DPCorp",
