@@ -1,13 +1,13 @@
 {
   "app": "Aconchego",
   "package": "br.com.dpcorp.smarthome",
-  "version": "1.6.12",
-  "versionName": "1.6.12",
-  "versionCode": 28,
+  "version": "1.7.0",
+  "versionName": "1.7.0",
+  "versionCode": 29,
   "date": "2026-12-16",
-  "apk": "DPSmartHome-v1.6.12-SemAuth.apk",
-  "changelog": "Aconchego v1.6.12: Login local com senha ao abrir: criar conta, entrar ou continuar como visitante. Conta 100% local (hash SHA-256 com salt), sem Firebase, sem nuvem e sem conta padrao; sessao lembrada por 30 dias neste aparelho e botao Perfil local para entrar/sair. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1H-IVKe3h9itWw0PirKtRlR0Hx8GXrQmG&export=download&confirm=t",
+  "apk": "Aconchego-v1.7.0-SemAuth.apk",
+  "changelog": "Nova identidade moderna: logo desenhado casa ao entardecer, inicio convidativo, modos da casa, cenas prontas e proprias, agendamentos por dia da semana, timer, energia com custo e historico, tema claro/escuro/automatico, pt/en/es, login local, atualizacao automatica e Fire TV. Instala por cima, dispositivos/cenas/agendamentos preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1LReg2MH3XxIHbcyhqV8mIl9f0RtIVPjz&export=download&confirm=t",
   "fire_tv": true,
-  "apkSize": 2654815
+  "apkSize": 2568906
 }

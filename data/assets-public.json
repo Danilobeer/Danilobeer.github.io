@@ -170,9 +170,9 @@
       "fire_tv": true
     },
     {
-      "apk_file": "DPSmartHome-v1.6.11-SemAuth.apk",
-      "apk_size_mb": 2.53,
-      "apk_version": "v1.6.11",
+      "apk_file": "Aconchego-v1.7.0-SemAuth.apk",
+      "apk_size_mb": 2.45,
+      "apk_version": "v1.7.0",
       "brand": "DPCorp",
       "cat_key": "android",
       "category": "Casa Conectada & IoT",
@@ -183,10 +183,10 @@
       "package": "br.com.dpcorp.smarthome",
       "route": "/projetos/aconchego",
       "slug": "aconchego",
-      "summary": "Gerenciador local da casa: cômodos, cenas, modos e agendamentos — agora também por nascer e pôr do sol. Sem hardware real.",
-      "version": "v1.6.9",
+      "summary": "Casa conectada local e moderna: dispositivos com brilho/temperatura/velocidade, modos, cenas, agendamentos, timer, energia com custo e historico — tudo no aparelho, sem nuvem.",
+      "version": "v1.7.0",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1nb17E8DFUCmIr0NKTAu-GVxk6kr1wEXr&export=download&confirm=t",
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1LReg2MH3XxIHbcyhqV8mIl9f0RtIVPjz&export=download&confirm=t",
       "fire_tv": true
     },
     {

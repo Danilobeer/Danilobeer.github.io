@@ -35,12 +35,6 @@
       "validated": "2026-12-16"
     },
     {
-      "slug": "aconchego",
-      "name": "Aconchego",
-      "version": "1.6.10",
-      "validated": "2026-12-16"
-    },
-    {
       "slug": "dpsysdoctor",
       "name": "Doutor do Aparelho",
       "version": "1.4.0",
@@ -81,6 +75,13 @@
       "slug": "dpcorp-command-center",
       "name": "DPCorp Command Center",
       "version": "2.5.8",
+      "validated": "2026-12-16",
+      "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
+    },
+    {
+      "slug": "aconchego",
+      "name": "Aconchego",
+      "version": "1.7.0",
       "validated": "2026-12-16",
       "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
     }
