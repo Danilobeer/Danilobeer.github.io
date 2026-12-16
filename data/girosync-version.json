@@ -1,11 +1,11 @@
 {
   "app": "GiroSync Global",
   "package": "br.com.dpcorp.girosync",
-  "version": "2.0.8",
-  "versionName": "2.0.8",
-  "versionCode": 28,
-  "date": "2026-12-13",
-  "apk": "GiroSyncGlobal-v2.0.8-SemAuth.apk",
-  "changelog": "Segurança reforçada: a atualização automática agora só baixa de fontes autorizadas e confere pacote e assinatura antes de instalar; backup automático e tráfego sem criptografia desligados. Instala por cima da versão anterior, com dados e configurações preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1dpIj8DqecsyIHX96gloc6ZjpALR8vXQm&export=download&confirm=t"
+  "version": "2.0.10",
+  "versionName": "2.0.10",
+  "versionCode": 30,
+  "date": "2026-12-16",
+  "apk": "GiroSyncGlobal-v2.0.10-SemAuth.apk",
+  "changelog": "Rodapé do grupo DPCorp em Configurações/Sobre: logo, portal e redes sociais lidos da fonte única do portal (data/grupo.json), com cache local e funcionamento offline. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1WBM3TDfyr__sAimdB8eX_pV2FLd_Vy-K&export=download&confirm=t"
 }

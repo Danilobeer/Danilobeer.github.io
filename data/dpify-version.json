@@ -1,11 +1,11 @@
 {
   "app": "Dpify",
   "package": "br.com.dpcorp.dpify",
-  "version": "1.0.10",
-  "versionName": "1.0.10",
-  "versionCode": 11,
-  "date": "2026-12-13",
-  "apk": "Dpify-v1.0.10-SemAuth.apk",
-  "changelog": "Segurança reforçada: a atualização automática agora só baixa de fontes autorizadas e confere pacote e assinatura antes de instalar; backup automático e tráfego sem criptografia desligados. Instala por cima da versão anterior, com dados e configurações preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1SLfxgQEmfwdtezbLPKolpvIeoXoWs4qt&export=download&confirm=t"
+  "version": "1.0.12",
+  "versionName": "1.0.12",
+  "versionCode": 13,
+  "date": "2026-12-16",
+  "apk": "Dpify-v1.0.12-SemAuth.apk",
+  "changelog": "Rodapé do grupo DPCorp em Configurações/Sobre: logo, portal e redes sociais lidos da fonte única do portal (data/grupo.json), com cache local e funcionamento offline. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1MLZ5pE2wYdw4pqQHf626vXEQB9B5q2XM&export=download&confirm=t"
 }
