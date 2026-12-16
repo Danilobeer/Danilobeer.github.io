@@ -1,12 +1,12 @@
 {
   "app": "Arquivo Fácil",
   "package": "br.com.dpcorp.dpfiles",
-  "version": "2.4.11",
-  "versionName": "2.4.11",
-  "versionCode": 35,
-  "date": "2026-12-15",
-  "apk": "DPFiles-v2.4.11-SemAuth.apk",
-  "changelog": "Pronto para Fire TV: navegação completa pelo controle remoto (setas, OK e Voltar fecha as Configurações), foco visível grande, layout de TV, tema automático e selo Fire TV. Sem download público: instale o APK da pasta 00 do Drive por cima desta versão.",
+  "version": "2.4.13",
+  "versionName": "2.4.13",
+  "versionCode": 37,
+  "date": "2026-12-16",
+  "apk": "DPFiles-v2.4.13-SemAuth.apk",
+  "changelog": "Correção completa: agora acha e age nos arquivos. Permissão de mídia com botão Permitir acesso, Escolher pasta/arquivo para liberar qualquer pasta, abas Downloads, Documentos, Imagens, Vídeos e Músicas, busca sem acento, Abrir, Visualizar (prévia de imagem e texto), Compartilhar/enviar, Renomear e Excluir com confirmação. Tela vazia explica o motivo e mostra o caminho. Verificar atualização baixa a nova versão e abre o instalador (confirmação final do Android).",
   "fire_tv": true,
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1oeyFW_LZYiV8Dlh6ULTkYgi5L6fZ_sHO&export=download&confirm=t"
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1jYx9xvWoK5Jdeh7njuWk_cKji2uDOvll&export=download&confirm=t"
 }
