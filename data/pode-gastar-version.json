@@ -1,11 +1,12 @@
 {
   "app": "Pode Gastar",
   "package": "br.com.dpcorp.dpfinancas",
-  "version": "1.0.8",
-  "versionName": "1.0.8",
-  "versionCode": 9,
+  "version": "1.0.9",
+  "versionName": "1.0.9",
+  "versionCode": 10,
   "date": "2026-12-16",
-  "apk": "DPFinancas-v1.0.8-SemAuth.apk",
-  "changelog": "Rodapé do grupo DPCorp em Configurações/Sobre: logo, portal e redes sociais lidos da fonte única do portal (data/grupo.json), com cache local e funcionamento offline. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1emW6Cdj4EtQLyWktvRwurvjWpmv0DlYX&export=download&confirm=t"
+  "apk": "DPFinancas-v1.0.9-SemAuth.apk",
+  "changelog": "Pode Gastar v1.0.9: Login local com senha ao abrir: criar conta, entrar ou continuar como visitante. Conta 100% local (hash SHA-256 com salt), sem Firebase, sem nuvem e sem conta padrao; sessao lembrada por 30 dias neste aparelho e botao Perfil local para entrar/sair. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1dr6XQjIyoFVY0c9Ksw1s4-FWDuWunhiw&export=download&confirm=t",
+  "apkSize": 3048031
 }

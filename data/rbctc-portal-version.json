@@ -6,6 +6,7 @@
   "versionCode": 15,
   "date": "2026-12-16",
   "apk": "RBCTC_Portal-v1.1.4-SemAuth.apk",
-  "changelog": "Manual visual anotado botão a botão (prints reais com pinos numerados e legenda em português, inglês e espanhol), disponível no app mesmo sem internet e na página do portal. Versão exibida alinhada à versão instalada. Instala por cima da versão anterior, com dados e configurações preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1oQ1KYe3tHUuAPr1vZ6fbttfdzE8AaOAn&export=download&confirm=t"
+  "changelog": "RBCTC Portal v1.1.4: Login local com senha ao abrir: criar conta, entrar ou continuar como visitante. Conta 100% local (hash SHA-256 com salt), sem Firebase, sem nuvem e sem conta padrao; sessao lembrada por 30 dias neste aparelho e botao Perfil local para entrar/sair. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1-Eg23j7QJoFU0Lu2Bcz-eMgChnHxxOg3&export=download&confirm=t",
+  "apkSize": 2650719
 }

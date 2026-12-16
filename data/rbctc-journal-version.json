@@ -6,6 +6,7 @@
   "versionName": "1.0.13",
   "versionCode": 14,
   "date": "2026-12-16",
-  "changelog": "Manual visual anotado botão a botão (prints reais com pinos numerados e legenda em português, inglês e espanhol), disponível no app mesmo sem internet e na página do portal. Versão exibida alinhada à versão instalada. Instala por cima da versão anterior, com dados e configurações preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1ztgAa-JcDrSLG2gYZqHijYH3DLx35FAb&export=download&confirm=t"
+  "changelog": "RBCTC Journal v1.0.13: Login local com senha ao abrir: criar conta, entrar ou continuar como visitante. Conta 100% local (hash SHA-256 com salt), sem Firebase, sem nuvem e sem conta padrao; sessao lembrada por 30 dias neste aparelho e botao Perfil local para entrar/sair. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1BABXvVg2ph7AAoYNCLXh4lvOxNPSVclU&export=download&confirm=t",
+  "apkSize": 2638431
 }

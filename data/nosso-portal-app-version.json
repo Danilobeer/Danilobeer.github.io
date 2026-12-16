@@ -1,11 +1,12 @@
 {
   "app": "DPCorp App — Super App",
   "package": "br.com.dpcorp.superapp",
-  "version": "2.0.3",
-  "versionName": "2.0.3",
-  "versionCode": 4,
-  "date": "2026-12-15",
-  "apk": "DPCorpSuperApp-v2.0.3-SemAuth.apk",
-  "changelog": "Correção de carregamento: a Central agora carrega catálogo (82 ativos), gráfico, Pendências & Ações e aba Fire TV dentro do aplicativo, com dados embutidos e atualização pela fonte do portal. Dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=16BIwmRtrPF4u8opCttxgnk_7iSlNF3Uv&export=download&confirm=t"
+  "version": "2.0.5",
+  "versionName": "2.0.5",
+  "versionCode": 6,
+  "date": "2026-12-16",
+  "apk": "DPCorpSuperApp-v2.0.5-SemAuth.apk",
+  "changelog": "Central DPCorp v2.0.5: Login local com senha ao abrir: criar conta, entrar ou continuar como visitante. Conta 100% local (hash SHA-256 com salt), sem Firebase, sem nuvem e sem conta padrao; sessao lembrada por 30 dias neste aparelho e botao Perfil local para entrar/sair. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1v_QuvTGVqGuwSVDkbHTr9Qk-JlzTPxXU&export=download&confirm=t",
+  "apkSize": 2626911
 }

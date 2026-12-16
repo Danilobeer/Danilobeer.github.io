@@ -1,11 +1,12 @@
 {
   "app": "Rede em Foco",
   "package": "br.com.dpcorp.netcontrol",
-  "version": "2.1.14",
-  "versionName": "2.1.14",
-  "versionCode": 35,
+  "version": "2.1.15",
+  "versionName": "2.1.15",
+  "versionCode": 36,
   "date": "2026-12-16",
-  "apk": "DPNetControl-v2.1.14-SemAuth.apk",
-  "changelog": "Rodapé do grupo DPCorp em Configurações/Sobre: logo, portal e redes sociais lidos da fonte única do portal (data/grupo.json), com cache local e funcionamento offline. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1_Q7EHbkDHeoQ-tNKUZ3-IzL6J8CSgtsI&export=download&confirm=t"
+  "apk": "DPNetControl-v2.1.15-SemAuth.apk",
+  "changelog": "Rede em Foco v2.1.15: Login local com senha ao abrir: criar conta, entrar ou continuar como visitante. Conta 100% local (hash SHA-256 com salt), sem Firebase, sem nuvem e sem conta padrao; sessao lembrada por 30 dias neste aparelho e botao Perfil local para entrar/sair. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1k4EWjMEZYJBsTs9LGc_dJXoEMOSiynMk&export=download&confirm=t",
+  "apkSize": 2507359
 }

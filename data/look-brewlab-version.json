@@ -1,11 +1,12 @@
 {
   "app": "Look BrewLab 4.0",
   "package": "br.com.lookbeer.brewlab40",
-  "version": "1.1.10",
-  "versionName": "1.1.10",
-  "versionCode": 21,
+  "version": "1.1.11",
+  "versionName": "1.1.11",
+  "versionCode": 22,
   "date": "2026-12-16",
-  "apk": "LookBrewLab40-v1.1.10-SemAuth.apk",
-  "changelog": "Rodapé do grupo DPCorp em Configurações/Sobre: logo, portal e redes sociais lidos da fonte única do portal (data/grupo.json), com cache local e funcionamento offline. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1uKrPx6WMgQfBxPEKHsSwyB6Xrhu52OJz&export=download&confirm=t"
+  "apk": "LookBrewLab40-v1.1.11-SemAuth.apk",
+  "changelog": "Look BrewLab 4.0 v1.1.11: Login local com senha ao abrir: criar conta, entrar ou continuar como visitante. Conta 100% local (hash SHA-256 com salt), sem Firebase, sem nuvem e sem conta padrao; sessao lembrada por 30 dias neste aparelho e botao Perfil local para entrar/sair. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1wDNkdkKYIcl0cblilsII-mfYME7IjWpE&export=download&confirm=t",
+  "apkSize": 2589349
 }
