@@ -6,5 +6,6 @@
   "versionCode": 11,
   "date": "2026-12-15",
   "apk": "ProaLivre-v1.2.8-SemAuth.apk",
-  "changelog": "Proa Livre v1.2.8: Arquivos do aparelho — procure em Downloads, Documentos, Imagens, Vídeos e Músicas ou em qualquer pasta que você escolher (permissão de mídia só ao usar). Abra/reproduza com o app certo do aparelho, instale APK com a confirmação do Android e envie arquivo para o aparelho pareado, que confirma em Receber lá e salva em Downloads (até 200 MB, mesma rede). Filtro pelo nome e D-pad na Fire TV. Mantém espelhamento ao vivo, controle direto após parear, QR/imagem locais, descoberta, DLNA, abas, downloads, PiP, letra/zoom, pt/en/es, tema e selo Pronto para Fire TV."
+  "changelog": "Proa Livre v1.2.8: Arquivos do aparelho — procure em Downloads, Documentos, Imagens, Vídeos e Músicas ou em qualquer pasta que você escolher (permissão de mídia só ao usar). Abra/reproduza com o app certo do aparelho, instale APK com a confirmação do Android e envie arquivo para o aparelho pareado, que confirma em Receber lá e salva em Downloads (até 200 MB, mesma rede). Filtro pelo nome e D-pad na Fire TV. Mantém espelhamento ao vivo, controle direto após parear, QR/imagem locais, descoberta, DLNA, abas, downloads, PiP, letra/zoom, pt/en/es, tema e selo Pronto para Fire TV.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1geik5zpzwrUUniTTNS42zDOC8cfDIGM0&export=download&confirm=t"
 }
