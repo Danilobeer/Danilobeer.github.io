@@ -1,12 +1,12 @@
 {
   "app": "RBCTC Portal",
   "package": "br.com.rbctc.journal",
-  "version": "1.1.4",
-  "versionName": "1.1.4",
-  "versionCode": 15,
+  "version": "1.1.5",
+  "apk": "RBCTC_Portal-v1.1.5-SemAuth.apk",
+  "versionName": "1.1.5",
+  "versionCode": 16,
   "date": "2026-12-16",
-  "apk": "RBCTC_Portal-v1.1.4-SemAuth.apk",
-  "changelog": "RBCTC Portal v1.1.4: Login local com senha ao abrir: criar conta, entrar ou continuar como visitante. Conta 100% local (hash SHA-256 com salt), sem Firebase, sem nuvem e sem conta padrao; sessao lembrada por 30 dias neste aparelho e botao Perfil local para entrar/sair. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1-Eg23j7QJoFU0Lu2Bcz-eMgChnHxxOg3&export=download&confirm=t",
-  "apkSize": 2650719
+  "changelog": "RBCTC Portal v1.1.5: Identidade definida da RBCTC restaurada e moderna: Azul Petroleo, Ambar Cervejeiro e Verde Biotecnologia, marca hexagonal de balao/cevada/lupulo, papel editorial claro (escuro azul profundo), inicio convidativo, conta central/local/visitante, atualizacao automatica baixando sozinha, manual visual recapturado e selo Fire TV validado no D-pad. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1zPHvO35EQ9kID569uBSZpSVMMCMw4BHz&export=download&confirm=t",
+  "apkSize": 2659018
 }
