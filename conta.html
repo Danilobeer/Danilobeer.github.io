@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conta DPCorp — entrar, criar conta e planos</title>
+  <meta name="description" content="Conta central DPCorp: visitante joga em degustação, conta grátis salva seu progresso e o plano Pro libera tudo. Não vendemos nem fornecemos seus dados a terceiros." />
+  <meta name="theme-color" content="#03060D" />
+  <link rel="canonical" href="https://danilobeer.github.io/conta" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Conta DPCorp — entrar, criar conta e planos" />
+  <meta property="og:description" content="Visitante em degustação, conta grátis com progresso salvo e plano Pro. Privacidade levada a sério: não vendemos nem fornecemos dados a terceiros." />
+  <meta property="og:image" content="https://danilobeer.github.io/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --bg:#03060D; --card:#0A111F; --card2:#0C1526; --line:rgba(255,255,255,.09);
+      --cyan:#00F2FE; --cyan-dim:rgba(0,242,254,.12); --txt:#F3F5F8; --sub:#B7C2D4;
+      --muted:#8A99AD; --ok:#00E676; --warn:#F59E0B; --crit:#FF2A5F;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{max-width:100%;overflow-x:hidden}
+    body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.6}
+    a{color:var(--cyan);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .mono{font-family:"JetBrains Mono",monospace}
+    .hidden{display:none!important}
+    :focus-visible{outline:3px solid var(--cyan);outline-offset:2px;border-radius:6px}
+    header{position:sticky;top:0;z-index:60;background:rgba(3,6,13,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav{max-width:1120px;margin:0 auto;padding:0 20px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{display:flex;align-items:center;gap:11px;color:var(--txt);font-weight:800;font-size:1.12rem}
+    .brand img{width:40px;height:40px;border-radius:10px}
+    .brand span{color:var(--cyan)}
+    .nav-links{display:flex;gap:16px;flex-wrap:wrap}
+    .nav-links a{color:var(--sub);font-size:.9rem;font-weight:500}
+    .nav-links a:hover{color:var(--cyan);text-decoration:none}
+    main{max-width:1120px;margin:0 auto;padding:44px 20px 72px}
+    .tag{color:var(--cyan);font-size:.78rem;letter-spacing:.09em}
+    h1{font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.14;margin:8px 0 12px;overflow-wrap:break-word}
+    h1 .hl{color:var(--cyan)}
+    .lead{color:var(--sub);max-width:760px;font-size:1.02rem}
+    h2{font-size:1.35rem;margin:0 0 8px}
+    h3{font-size:1.05rem;margin-bottom:8px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:26px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+    .card.destaque{border-color:rgba(0,242,254,.45);box-shadow:0 0 0 1px rgba(0,242,254,.15),0 18px 44px rgba(0,0,0,.35)}
+    .card p,.card li{color:var(--sub);font-size:.95rem}
+    ul{padding-left:20px;margin-top:8px}
+    li{margin:5px 0}
+    .selo{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan);background:var(--cyan-dim);border:1px solid rgba(0,242,254,.35);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+    .selo.cinza{color:var(--muted);background:rgba(255,255,255,.04);border-color:var(--line)}
+    .preco{font-size:2rem;font-weight:800;margin:6px 0 2px}
+    .preco small{font-size:.9rem;color:var(--muted);font-weight:500}
+    .preco-nota{color:var(--warn);font-size:.88rem;font-weight:600}
+    form{margin-top:14px;display:grid;gap:13px}
+    label{font-size:.88rem;font-weight:600;display:block}
+    label .dica{display:block;font-weight:400;color:var(--muted);font-size:.8rem;margin-top:2px}
+    input[type="text"],input[type="email"],input[type="password"]{
+      width:100%;margin-top:5px;padding:12px 13px;border-radius:11px;border:1px solid rgba(0,242,254,.28);
+      background:#0F172A;color:var(--txt);font-size:1rem;font-family:inherit}
+    input::placeholder{color:#64748B}
+    .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.9rem;color:var(--sub)}
+    .check input{width:20px;height:20px;margin-top:2px;flex-shrink:0;accent-color:var(--cyan)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:11px;
+      border:1px solid rgba(0,242,254,.4);background:transparent;color:var(--cyan);font-weight:700;font-size:.95rem;cursor:pointer;font-family:inherit}
+    .btn:hover{background:var(--cyan-dim)}
+    .btn.primario{background:var(--cyan);color:#03060D;border-color:var(--cyan)}
+    .btn.primario:hover{filter:brightness(1.08)}
+    .btn.perigo{border-color:rgba(255,42,95,.55);color:var(--crit)}
+    .btn[disabled]{opacity:.55;cursor:wait}
+    .aviso{border-radius:12px;padding:13px 15px;font-size:.92rem;margin-top:14px;border:1px solid var(--line);background:var(--card2);color:var(--sub)}
+    .aviso.ok{border-color:rgba(0,230,118,.45);color:#B9F6D2}
+    .aviso.erro{border-color:rgba(255,42,95,.5);color:#FFC2D1}
+    .aviso.atencao{border-color:rgba(245,158,11,.5);color:#FDE3B3}
+    .conta-dados{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}
+    .dado{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+    .dado .rotulo{font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+    .dado .valor{font-weight:700;margin-top:3px;overflow-wrap:anywhere}
+    .acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+    details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+    summary{cursor:pointer;font-weight:600;color:var(--sub)}
+    details p{margin-top:8px;color:var(--sub);font-size:.92rem}
+    .privacidade{margin-top:26px;border-color:rgba(0,230,118,.35)}
+    footer{border-top:1px solid var(--line);padding:26px 20px;color:var(--muted);font-size:.86rem}
+    .footer-inner{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+    .footer-links{display:flex;gap:16px;flex-wrap:wrap}
+    .footer-links a{color:var(--sub)}
+    @media (max-width:640px){
+      .nav{height:auto;padding:12px 16px}
+      .nav-links{gap:11px}
+      main{padding:30px 16px 56px}
+      .card{padding:20px 17px}
+      .btn{width:100%}
+      .acoes .btn{width:auto;flex:1}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="/" class="brand"><img src="/assets/logo-mark.webp" alt="Logo DPCorp" /><span style="color:var(--txt);">DP<span>Corp</span></span></a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="/">Início</a>
+        <a href="/#ecossistema">Projetos</a>
+        <a href="/conta" aria-current="page">Conta</a>
+        <a href="/privacidade">Privacidade</a>
+        <a href="/contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="tag mono">// CONTA CENTRAL DPCORP</div>
+    <h1>Uma conta para <span class="hl">jogar, salvar e continuar</span> de onde parou.</h1>
+    <p class="lead">Sem conta, você é <strong>visitante</strong>: pode degustar os jogos, mas nada fica salvo. Com a <strong>conta grátis</strong>, seu progresso, recordes e preferências acompanham você. O <strong>Pro</strong> libera tudo — e 10% da receita dos jogos vai para o <strong>Projeto Olhar Atento</strong>.</p>
+
+    <!-- Minha conta (só aparece logado) -->
+    <section id="minhaConta" class="card destaque hidden" aria-labelledby="minhaContaTitulo" style="margin-top:26px;">
+      <span class="selo">Você está conectado</span>
+      <h2 id="minhaContaTitulo">Minha conta</h2>
+      <div class="conta-dados">
+        <div class="dado"><div class="rotulo">Nome</div><div class="valor" id="mcNome">—</div></div>
+        <div class="dado"><div class="rotulo">E-mail</div><div class="valor" id="mcEmail">—</div></div>
+        <div class="dado"><div class="rotulo">Plano</div><div class="valor" id="mcPlano">—</div></div>
+        <div class="dado"><div class="rotulo">Status</div><div class="valor" id="mcStatus">—</div></div>
+      </div>
+      <p id="mcPlanoNota">Assinatura Pro <strong>em breve</strong>: a cobrança ainda não abriu, então não há botão de pagar por aqui. Quando abrir, avisamos nesta página e pelo e-mail da conta.</p>
+      <div id="mcAviso" class="aviso hidden" role="status" aria-live="polite"></div>
+      <div class="acoes">
+        <button type="button" class="btn" id="btnSair">Sair da conta</button>
+        <a class="btn" href="/privacidade">Privacidade e seus dados</a>
+      </div>
+      <details>
+        <summary>Excluir minha conta</summary>
+        <p>Por enquanto a exclusão é feita pela equipe, para garantir que tudo seja apagado de verdade: envie um e-mail para <a href="mailto:grupodpcore@gmail.com?subject=Excluir%20minha%20conta%20DPCorp">grupodpcore@gmail.com</a> a partir do e-mail cadastrado, com o assunto “Excluir minha conta DPCorp”. Apagamos a conta e os dados ligados a ela e confirmamos por e-mail. É seu direito pela LGPD, sem custo e sem precisar justificar.</p>
+      </details>
+    </section>
+
+    <!-- Entrar / Criar conta -->
+    <div id="acessoGrid" class="grid">
+      <section class="card" aria-labelledby="entrarTitulo">
+        <span class="selo cinza">Já tem conta?</span>
+        <h2 id="entrarTitulo">Entrar</h2>
+        <p>Entre com o e-mail e a senha da sua conta central DPCorp.</p>
+        <form id="formEntrar" novalidate>
+          <div>
+            <label for="entrarEmail">E-mail</label>
+            <input id="entrarEmail" name="email" type="email" autocomplete="username" required placeholder="voce@exemplo.com" />
+          </div>
+          <div>
+            <label for="entrarSenha">Senha</label>
+            <input id="entrarSenha" name="password" type="password" autocomplete="current-password" required placeholder="Sua senha" />
+          </div>
+          <button type="submit" class="btn primario" id="btnEntrar">Entrar</button>
+        </form>
+        <div id="entrarAviso" class="aviso hidden" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="card destaque" aria-labelledby="criarTitulo">
+        <span class="selo">Grátis para começar</span>
+        <h2 id="criarTitulo">Criar conta grátis</h2>
+        <p>Só nome, e-mail e senha. Sem cartão, sem pegadinha.</p>
+        <form id="formCriar" novalidate>
+          <div>
+            <label for="criarNome">Nome</label>
+            <input id="criarNome" name="name" type="text" autocomplete="name" required maxlength="80" placeholder="Como quer ser chamado(a)" />
+          </div>
+          <div>
+            <label for="criarEmail">E-mail</label>
+            <input id="criarEmail" name="email" type="email" autocomplete="email" required placeholder="voce@exemplo.com" />
+          </div>
+          <div>
+            <label for="criarSenha">Senha <span class="dica">Mínimo de 8 caracteres. Use uma senha que você não usa em outros lugares.</span></label>
+            <input id="criarSenha" name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="Crie uma senha" />
+          </div>
+          <label class="check" for="checkLgpd">
+            <input id="checkLgpd" type="checkbox" required />
+            <span>Li e aceito a <a href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a> e autorizo o uso dos meus dados (nome e e-mail) para criar e manter minha conta, conforme a LGPD. <strong>Obrigatório.</strong></span>
+          </label>
+          <label class="check" for="checkMarketing">
+            <input id="checkMarketing" type="checkbox" />
+            <span>Quero receber novidades e lançamentos por e-mail. <em>Opcional</em> — dá para cancelar quando quiser.</span>
+          </label>
+          <button type="submit" class="btn primario" id="btnCriar">Criar minha conta grátis</button>
+        </form>
+        <div id="criarAviso" class="aviso hidden" role="status" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <!-- Visitante x Grátis x Pro -->
+    <h2 style="margin-top:44px;">Visitante, Grátis ou Pro?</h2>
+    <p style="color:var(--sub);max-width:760px;">A degustação é honesta: você prova antes de criar conta. A conta grátis já vale a pena. O Pro é para quem quer tudo, sem limites.</p>
+    <div class="grid">
+      <section class="card" aria-labelledby="planoVisitante">
+        <span class="selo cinza">Sem cadastro</span>
+        <h3 id="planoVisitante">Visitante</h3>
+        <div class="preco">R$ 0</div>
+        <ul>
+          <li><strong>Degustação:</strong> até <strong>3 partidas</strong> para conhecer os jogos</li>
+          <li>Sem salvar recorde nem ranking</li>
+          <li>Progresso não fica guardado ao sair</li>
+          <li>Baixar os aplicativos continua livre</li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="planoGratis">
+        <span class="selo">Conta grátis</span>
+        <h3 id="planoGratis">Grátis</h3>
+        <div class="preco">R$ 0 <small>para sempre</small></div>
+        <ul>
+          <li>Progresso, recordes e ranking salvos na sua conta</li>
+          <li>Continue de onde parou, em qualquer aparelho</li>
+          <li>Preferências guardadas (idioma, tema e ajustes)</li>
+          <li>Sem cartão e sem cobrança escondida</li>
+        </ul>
+      </section>
+
+      <section class="card destaque" aria-labelledby="planoPro">
+        <span class="selo">Tudo liberado</span>
+        <h3 id="planoPro">Pro</h3>
+        <div class="preco">R$ 14,90 <small>/mês</small></div>
+        <p class="preco-nota">Lançamento: −50% nos 3 primeiros meses (R$ 7,45/mês). Plano anual com −30%: R$ 125,16/ano.</p>
+        <ul>
+          <li>Tudo do Grátis, sem limites de partidas</li>
+          <li>Conteúdo e recursos exclusivos do Pro</li>
+          <li><strong>10% da receita dos jogos</strong> vai para o Projeto Olhar Atento</li>
+          <li>Cancele quando quiser, sem multa</li>
+        </ul>
+        <p style="margin-top:12px;"><strong>Assinatura em breve.</strong> A cobrança ainda não abriu — por isso não há botão de pagar aqui. Crie a conta grátis agora e avisamos quando o Pro abrir.</p>
+      </section>
+    </div>
+
+    <section class="card privacidade" aria-labelledby="privTitulo">
+      <h2 id="privTitulo">🔒 Seus dados são seus</h2>
+      <p><strong>Não vendemos nem fornecemos seus dados a terceiros.</strong> Pedimos só o mínimo para a conta funcionar — nome, e-mail e o seu consentimento — e usamos apenas para manter seu acesso, progresso e preferências. O consentimento é explícito, o e-mail de novidades é opcional e separado, e você pode pedir acesso, correção ou exclusão dos seus dados quando quiser, conforme a LGPD. Detalhes na <a href="/privacidade">Política de Privacidade</a>; dúvidas pelo e-mail <a href="mailto:grupodpcore@gmail.com">grupodpcore@gmail.com</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong style="color:var(--txt);">DPCorp</strong> · Grupo DP — conta central, jogos e aplicativos.</div>
+      <nav class="footer-links" aria-label="Links do rodapé">
+        <a href="/">Início</a>
+        <a href="/conta">Conta</a>
+        <a href="/privacidade">Privacidade</a>
+        <a href="/termos">Termos</a>
+        <a href="/contato">Contato</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/js/dpcorp-supabase-config.js?v=4"></script>
+  <script src="/js/dpcorp-supabase.js?v=4"></script>
+  <script>
+    (function () {
+      'use strict';
+      var sb = window.DPCorpSupabase;
+      var LGPD_VERSAO = '2026-12-16';
+      function $(id) { return document.getElementById(id); }
+      function aviso(id, texto, tipo) {
+        var el = $(id);
+        el.textContent = texto;
+        el.className = 'aviso' + (tipo ? ' ' + tipo : '');
+        el.classList.remove('hidden');
+      }
+      function ocupado(btn, sim, rotulo) {
+        btn.disabled = !!sim;
+        if (rotulo) btn.textContent = rotulo;
+      }
+      function campo(obj, nomes) {
+        if (!obj) return '';
+        for (var i = 0; i < nomes.length; i++) {
+          if (obj[nomes[i]] !== undefined && obj[nomes[i]] !== null && obj[nomes[i]] !== '') return obj[nomes[i]];
+        }
+        return '';
+      }
+      function rotuloPlano(p) {
+        p = String(p || 'gratis').toLowerCase();
+        if (p === 'pro') return 'Pro';
+        if (p === 'empresa') return 'Empresa';
+        return 'Grátis';
+      }
+      function rotuloStatus(s) {
+        s = String(s || 'ativo').toLowerCase();
+        if (s === 'bloqueado' || s === 'blocked' || s === 'suspenso') return 'Bloqueado';
+        return 'Ativo';
+      }
+      /* Traduz erros do servidor para mensagens honestas em pt-BR. */
+      function mensagemErro(e, contexto) {
+        var m = String((e && e.message) || e || '');
+        var baixo = m.toLowerCase();
+        if (/signups? (are |is )?(not allowed|disabled)|signup.*disabled|not allowed.*sign/.test(baixo) || (e && e.code === 'signup_disabled')) {
+          return 'O cadastro está abrindo em breve: a criação de contas ainda não foi liberada. Volte em alguns dias — enquanto isso, dá para jogar como visitante e baixar os aplicativos.';
+        }
+        if (/already registered|already exists|user already/.test(baixo)) {
+          return 'Este e-mail já tem conta. Tente entrar com ele — se esqueceu a senha, fale com grupodpcore@gmail.com.';
+        }
+        if (/password.*(short|weak|at least)|weak password/.test(baixo)) {
+          return 'Senha fraca ou curta demais. Use pelo menos 8 caracteres, misturando letras e números.';
+        }
+        if (/invalid login|invalid credentials/.test(baixo)) {
+          return 'E-mail ou senha incorretos. Confira e tente de novo.';
+        }
+        if (/email not confirmed|not confirmed/.test(baixo)) {
+          return 'Falta confirmar seu e-mail: abra a mensagem que enviamos e toque no link de confirmação, depois entre aqui.';
+        }
+        if (/rate limit|too many/.test(baixo) || (e && e.status === 429)) {
+          return 'Muitas tentativas em pouco tempo. Aguarde alguns minutos e tente novamente.';
+        }
+        if (/failed to fetch|network|load failed/.test(baixo)) {
+          return 'Sem conexão com o servidor da conta agora. Verifique sua internet e tente novamente.';
+        }
+        if (contexto === 'criar') return 'Não foi possível criar a conta agora (' + m + '). Tente novamente em instantes.';
+        if (contexto === 'entrar') return 'Não foi possível entrar agora (' + m + '). Tente novamente em instantes.';
+        return m;
+      }
+
+      function mostrarConta(dados) {
+        $('acessoGrid').classList.add('hidden');
+        $('minhaConta').classList.remove('hidden');
+        $('mcNome').textContent = campo(dados, ['nome', 'display_name', 'name']) || '—';
+        $('mcEmail').textContent = campo(dados, ['email']) || '—';
+        $('mcPlano').textContent = rotuloPlano(campo(dados, ['plano', 'plan']));
+        $('mcStatus').textContent = rotuloStatus(campo(dados, ['status']));
+        if (rotuloStatus(campo(dados, ['status'])) === 'Bloqueado') {
+          aviso('mcAviso', 'Sua conta está bloqueada no momento. Se acha que é engano, fale com grupodpcore@gmail.com.', 'atencao');
+        }
+      }
+
+      /* Carrega Minha conta: RPC meu_acesso; se ela ainda não existe
+         (SQL 04 pendente), cai para perfil + usuário da sessão. */
+      function carregarConta() {
+        if (!sb || !sb.configured() || !sb.temSessao()) return Promise.resolve(false);
+        return sb.meuAcesso().then(function (r) {
+          var dados = Array.isArray(r) ? r[0] : r;
+          if (!dados) throw new Error('sem dados');
+          mostrarConta(dados);
+          return true;
+        }).catch(function (e) {
+          if (e && e.status === 401) {
+            return sb.refresh().then(carregarConta).catch(function () { return false; });
+          }
+          return Promise.all([
+            sb.user().catch(function () { return null; }),
+            sb.profile().catch(function () { return null; })
+          ]).then(function (par) {
+            var u = par[0], perfis = par[1];
+            if (!u || !u.email) return false;
+            var perfil = Array.isArray(perfis) ? perfis[0] : perfis;
+            mostrarConta({
+              nome: (perfil && perfil.display_name) || (u.user_metadata && u.user_metadata.display_name) || '',
+              email: u.email,
+              plano: (perfil && perfil.plano) || 'gratis',
+              status: (perfil && perfil.status) || 'ativo'
+            });
+            return true;
+          });
+        });
+      }
+
+      $('formEntrar').addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var email = $('entrarEmail').value.trim();
+        var senha = $('entrarSenha').value;
+        if (!email || !senha) { aviso('entrarAviso', 'Preencha e-mail e senha para entrar.', 'erro'); return; }
+        if (!sb || !sb.configured()) { aviso('entrarAviso', 'A conta central ainda não está configurada neste portal. Tente novamente em breve.', 'atencao'); return; }
+        var btn = $('btnEntrar');
+        ocupado(btn, true, 'Entrando…');
+        sb.signIn(email, senha).then(function () {
+          ocupado(btn, false, 'Entrar');
+          $('entrarSenha').value = '';
+          return carregarConta();
+        }).then(function (ok) {
+          if (!ok) aviso('entrarAviso', 'Você entrou, mas não consegui carregar os dados da conta. Recarregue a página.', 'atencao');
+        }).catch(function (e) {
+          ocupado(btn, false, 'Entrar');
+          aviso('entrarAviso', mensagemErro(e, 'entrar'), 'erro');
+        });
+      });
+
+      $('formCriar').addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var nome = $('criarNome').value.trim();
+        var email = $('criarEmail').value.trim();
+        var senha = $('criarSenha').value;
+        if (!nome) { aviso('criarAviso', 'Informe seu nome para criar a conta.', 'erro'); $('criarNome').focus(); return; }
+        if (!email || email.indexOf('@') < 1) { aviso('criarAviso', 'Informe um e-mail válido.', 'erro'); $('criarEmail').focus(); return; }
+        if (!senha || senha.length < 8) { aviso('criarAviso', 'A senha precisa de pelo menos 8 caracteres.', 'erro'); $('criarSenha').focus(); return; }
+        if (!$('checkLgpd').checked) {
+          aviso('criarAviso', 'Para criar a conta é preciso aceitar a Política de Privacidade (consentimento LGPD). O e-mail de novidades continua opcional.', 'erro');
+          $('checkLgpd').focus();
+          return;
+        }
+        if (!sb || !sb.configured()) { aviso('criarAviso', 'O cadastro está abrindo em breve: a conta central ainda não está configurada neste portal.', 'atencao'); return; }
+        var btn = $('btnCriar');
+        ocupado(btn, true, 'Criando sua conta…');
+        sb.signUp(email, senha, nome, {
+          lgpd_consentimento: true,
+          lgpd_versao: LGPD_VERSAO,
+          lgpd_consentido_em: new Date().toISOString(),
+          marketing: $('checkMarketing').checked
+        }).then(function (r) {
+          ocupado(btn, false, 'Criar minha conta grátis');
+          $('criarSenha').value = '';
+          if (r && r.access_token) {
+            aviso('criarAviso', 'Conta criada e você já está conectado. Bem-vindo(a) à DPCorp!', 'ok');
+            return carregarConta();
+          }
+          if (r && r.user && Array.isArray(r.user.identities) && r.user.identities.length === 0) {
+            aviso('criarAviso', 'Este e-mail já tem conta (ou aguarda confirmação). Tente entrar com ele; se não lembrar a senha, fale com grupodpcore@gmail.com.', 'atencao');
+            return null;
+          }
+          aviso('criarAviso', 'Conta criada! Enviamos um e-mail de confirmação para ' + email + ' — abra a mensagem, toque no link e depois entre aqui. Se não chegar em alguns minutos, olhe a caixa de spam.', 'ok');
+          return null;
+        }).catch(function (e) {
+          ocupado(btn, false, 'Criar minha conta grátis');
+          aviso('criarAviso', mensagemErro(e, 'criar'), 'erro');
+        });
+      });
+
+      $('btnSair').addEventListener('click', function () {
+        var btn = $('btnSair');
+        ocupado(btn, true, 'Saindo…');
+        var fim = function () { location.reload(); };
+        if (sb) sb.signOut().then(fim).catch(fim); else fim();
+      });
+
+      carregarConta().catch(function () { /* visitante: formulários seguem visíveis */ });
+    })();
+  </script>
+</body>
+</html>

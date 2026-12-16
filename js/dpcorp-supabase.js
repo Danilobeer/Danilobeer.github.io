@@ -32,7 +32,12 @@
     }).then(function (r) {
       return r.text().then(function (t) {
         var data = null; try { data = t ? JSON.parse(t) : null; } catch (e) {}
-        if (!r.ok) throw new Error((data && (data.msg || data.message || data.error_description)) || ('HTTP ' + r.status));
+        if (!r.ok) {
+          var err = new Error((data && (data.msg || data.message || data.error_description)) || ('HTTP ' + r.status));
+          err.status = r.status;
+          err.code = (data && (data.code || data.error_code)) || '';
+          throw err;
+        }
         return data;
       });
     });
@@ -47,8 +52,19 @@
   window.DPCorpSupabase = {
     configured: configured,
     health: function () { return request('/auth/v1/health'); },
-    signUp: function (email, password, displayName) {
-      return auth('signup', { email: email, password: password, data: { display_name: displayName || '' } });
+    /* signUp(email, senha, nome, meta?) — meta opcional da conta central:
+       { lgpd_consentimento: true, lgpd_versao: '2026-12-16', marketing: false }
+       vai em raw_user_meta_data para o trigger/SQL 04 gravar o consentimento.
+       Compatível com a chamada antiga signUp(email, senha, nome). */
+    signUp: function (email, password, displayName, meta) {
+      var data = { display_name: displayName || '' };
+      if (meta && typeof meta === 'object') {
+        if (meta.lgpd_consentimento !== undefined) data.lgpd_consentimento = !!meta.lgpd_consentimento;
+        if (meta.lgpd_versao) data.lgpd_versao = String(meta.lgpd_versao);
+        if (meta.lgpd_consentido_em) data.lgpd_consentido_em = String(meta.lgpd_consentido_em);
+        if (meta.marketing !== undefined) data.marketing = !!meta.marketing;
+      }
+      return auth('signup', { email: email, password: password, data: data });
     },
     signIn: function (email, password) {
       return auth('token?grant_type=password', { email: email, password: password });
@@ -68,6 +84,28 @@
       return request('/rest/v1/profiles?id=eq.' + encodeURIComponent(s.user.id) + '&select=id,display_name,role', { auth: true });
     },
     resumoDono: function () { return request('/rest/v1/rpc/resumo_dono', { method: 'POST', auth: true, body: {} }); },
+    /* ---- Conta central (SQL 04) ----
+       Convenção das RPCs (o SQL deve seguir estes nomes/parâmetros):
+       meu_acesso() -> 1 registro {id,email,nome,plano,status,role,consentimento_lgpd,marketing,criado_em}
+       listar_cadastros() -> lista (só dono) {id,email,nome,plano,status,criado_em,ultimo_acesso,consentimento_lgpd,marketing}
+       definir_plano(p_uid uuid, p_plano text)   plano: gratis|pro|empresa
+       definir_status(p_uid uuid, p_status text) status: ativo|bloqueado
+       Se a RPC ainda não existe, o erro traz status 404 / code PGRST202. */
+    meuAcesso: function () { return request('/rest/v1/rpc/meu_acesso', { method: 'POST', auth: true, body: {} }); },
+    listarCadastros: function () { return request('/rest/v1/rpc/listar_cadastros', { method: 'POST', auth: true, body: {} }); },
+    definirPlano: function (userId, plano) {
+      return request('/rest/v1/rpc/definir_plano', { method: 'POST', auth: true, body: { p_uid: userId, p_plano: plano } });
+    },
+    definirStatus: function (userId, status) {
+      return request('/rest/v1/rpc/definir_status', { method: 'POST', auth: true, body: { p_uid: userId, p_status: status } });
+    },
+    /* true quando o erro indica RPC ainda não criada (SQL 04 pendente). */
+    rpcAusente: function (e) {
+      if (!e) return false;
+      return e.status === 404 || e.code === 'PGRST202' ||
+        /could not find the function|function .* does not exist/i.test(String(e.message || ''));
+    },
+    temSessao: function () { var s = session(); return !!(s && s.access_token); },
     listarAtivos: function () { return request('/rest/v1/ativos?select=*&order=id.asc', { auth: true }); },
     atualizarAtivo: function (id, campos) {
       var permitidos = ['versao','apk','frente_empresa','status','acao_marcador','observacoes'];

@@ -179,6 +179,31 @@
       </div>
       <div id="supabasePainel" class="hidden">
         <p id="supabaseResumo" class="mono" style="font-size:0.85rem;color:#00E676;">Carregando resumo…</p>
+
+        <div id="cadastrosBloco" style="margin-top:22px;border-top:1px solid rgba(255,255,255,0.08);padding-top:18px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+            <div>
+              <h4 style="font-size:0.98rem;">👥 Cadastros (conta central)</h4>
+              <p class="mono" style="font-size:0.76rem;color:#8A99AD;margin-top:3px;">Quem criou conta no portal — plano, status e consentimento LGPD. Só o dono vê (RPC + RLS).</p>
+            </div>
+            <button id="btnCadastrosRecarregar" type="button" class="btn-outline">↻ Recarregar cadastros</button>
+          </div>
+          <div class="grid-3" style="margin-bottom:12px;">
+            <div class="card" style="margin-bottom:0;"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">TOTAL DE CONTAS</div><div id="cadTotal" class="mono" style="font-size:1.5rem;font-weight:800;color:#00F2FE;margin-top:4px;">—</div></div>
+            <div class="card" style="margin-bottom:0;"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">GRÁTIS / PRO / EMPRESA</div><div id="cadPlanos" class="mono" style="font-size:1.1rem;font-weight:800;color:#00E676;margin-top:8px;">—</div></div>
+            <div class="card" style="margin-bottom:0;"><div class="mono" style="font-size:0.72rem;color:#8A99AD;">BLOQUEADAS</div><div id="cadBloqueadas" class="mono" style="font-size:1.5rem;font-weight:800;color:#FF2A5F;margin-top:4px;">—</div></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <input id="inpCadastrosBusca" type="search" placeholder="Buscar por nome ou e-mail…" class="input mono" style="width:320px;max-width:100%;" aria-label="Buscar cadastros por nome ou e-mail" />
+          </div>
+          <p id="cadastrosAviso" class="mono" style="font-size:0.8rem;color:#8A99AD;margin-bottom:8px;" role="status" aria-live="polite">Carregando cadastros…</p>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead><tr><th>E-mail</th><th>Nome</th><th>Plano</th><th>Status</th><th>Cadastro</th><th>Último acesso</th><th>Consentimento</th><th>Ações</th></tr></thead>
+              <tbody id="cadastrosTable"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -382,7 +407,7 @@
   </script>
   
   <script src="/js/dpcorp-supabase-config.js?v=4"></script>
-  <script src="/js/dpcorp-supabase.js?v=3"></script>
+  <script src="/js/dpcorp-supabase.js?v=4"></script>
   <script>
     /* ---------- Supabase (dados só após login do dono + RLS) ---------- */
     (function () {
@@ -411,7 +436,133 @@
             'Logado, mas o resumo falhou (' + e.message + '). Falta rodar o SQL de tabelas/RLS ou promover o dono.';
           document.getElementById('supabaseResumo').style.color = '#F59E0B';
         });
+        carregarCadastros();
       }
+      /* ---------- Cadastros da conta central (só dono; RPC listar_cadastros) ---------- */
+      var cadastrosCache = [];
+      function cadCampo(o, nomes) {
+        for (var i = 0; i < nomes.length; i++) {
+          if (o && o[nomes[i]] !== undefined && o[nomes[i]] !== null && o[nomes[i]] !== '') return o[nomes[i]];
+        }
+        return '';
+      }
+      function cadData(v) {
+        if (!v) return '—';
+        var d = new Date(v);
+        if (isNaN(d.getTime())) return String(v);
+        return d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      }
+      function cadAviso(txt, cor) {
+        var el = document.getElementById('cadastrosAviso');
+        el.textContent = txt;
+        el.style.color = cor || '#8A99AD';
+      }
+      function desenharCadastros() {
+        var busca = document.getElementById('inpCadastrosBusca').value.trim().toLowerCase();
+        var lista = cadastrosCache.filter(function (c) {
+          if (!busca) return true;
+          return (String(cadCampo(c, ['email'])) + ' ' + String(cadCampo(c, ['nome', 'display_name', 'name']))).toLowerCase().indexOf(busca) !== -1;
+        });
+        var cont = { gratis: 0, pro: 0, empresa: 0, bloqueadas: 0 };
+        cadastrosCache.forEach(function (c) {
+          var p = String(cadCampo(c, ['plano', 'plan']) || 'gratis').toLowerCase();
+          if (cont[p] !== undefined) cont[p]++; else cont.gratis++;
+          if (String(cadCampo(c, ['status']) || 'ativo').toLowerCase() === 'bloqueado') cont.bloqueadas++;
+        });
+        document.getElementById('cadTotal').textContent = cadastrosCache.length;
+        document.getElementById('cadPlanos').textContent = cont.gratis + ' / ' + cont.pro + ' / ' + cont.empresa;
+        document.getElementById('cadBloqueadas').textContent = cont.bloqueadas;
+        var tb = document.getElementById('cadastrosTable');
+        if (!lista.length) {
+          tb.innerHTML = '<tr><td colspan="8" class="mono" style="color:#8A99AD;">' +
+            (cadastrosCache.length ? 'Nenhum cadastro bate com a busca.' : 'Nenhuma conta criada ainda.') + '</td></tr>';
+          return;
+        }
+        tb.innerHTML = lista.map(function (c) {
+          var id = cadCampo(c, ['id', 'user_id']);
+          var email = cadCampo(c, ['email']);
+          var nome = cadCampo(c, ['nome', 'display_name', 'name']);
+          var plano = String(cadCampo(c, ['plano', 'plan']) || 'gratis').toLowerCase();
+          var status = String(cadCampo(c, ['status']) || 'ativo').toLowerCase();
+          var consent = cadCampo(c, ['consentimento_lgpd', 'lgpd_consentimento', 'consentimento']);
+          var marketing = cadCampo(c, ['marketing']);
+          var consentTxt = (consent === true || consent === 'true' || consent === 1 ? 'LGPD ✓' : 'LGPD —') +
+            (marketing === true || marketing === 'true' || marketing === 1 ? ' · novidades ✓' : '');
+          var opcoes = ['gratis', 'pro', 'empresa'].map(function (p) {
+            return '<option value="' + p + '"' + (p === plano ? ' selected' : '') + '>' + p + '</option>';
+          }).join('');
+          var acoes = id
+            ? '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
+              '<select class="input mono" style="width:104px;padding:7px 8px;" data-cad-plano="' + escHtml(id) + '" data-cad-email="' + escHtml(email) + '" aria-label="Plano de ' + escHtml(email) + '">' + opcoes + '</select>' +
+              (status === 'bloqueado'
+                ? '<button type="button" class="btn-outline" data-cad-status="ativo" data-cad-id="' + escHtml(id) + '" data-cad-email="' + escHtml(email) + '">Desbloquear</button>'
+                : '<button type="button" class="btn-crit" data-cad-status="bloqueado" data-cad-id="' + escHtml(id) + '" data-cad-email="' + escHtml(email) + '">Bloquear</button>') +
+              '</div>'
+            : '—';
+          return '<tr><td class="mono">' + escHtml(email || '—') + '</td><td>' + escHtml(nome || '—') + '</td>' +
+            '<td class="mono" style="color:#00F2FE;">' + escHtml(plano) + '</td>' +
+            '<td class="mono" style="color:' + (status === 'bloqueado' ? '#FF2A5F' : '#00E676') + ';">' + escHtml(status) + '</td>' +
+            '<td class="mono">' + escHtml(cadData(cadCampo(c, ['criado_em', 'created_at', 'cadastro_em']))) + '</td>' +
+            '<td class="mono">' + escHtml(cadData(cadCampo(c, ['ultimo_acesso', 'last_sign_in_at', 'ultimo_login']))) + '</td>' +
+            '<td class="mono">' + escHtml(consentTxt) + '</td><td>' + acoes + '</td></tr>';
+        }).join('');
+        tb.querySelectorAll('[data-cad-plano]').forEach(function (sel) {
+          sel.addEventListener('change', function () {
+            var novo = sel.value;
+            var email = sel.getAttribute('data-cad-email');
+            if (!confirm('Trocar o plano de ' + email + ' para "' + novo + '"?')) { desenharCadastros(); return; }
+            sel.disabled = true;
+            sb.definirPlano(sel.getAttribute('data-cad-plano'), novo).then(function () {
+              cadAviso('Plano de ' + email + ' agora é "' + novo + '".', '#00E676');
+              carregarCadastros();
+            }).catch(function (e) {
+              sel.disabled = false;
+              cadAviso('Não foi possível trocar o plano: ' + e.message, '#FF2A5F');
+              desenharCadastros();
+            });
+          });
+        });
+        tb.querySelectorAll('[data-cad-status]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var novo = b.getAttribute('data-cad-status');
+            var email = b.getAttribute('data-cad-email');
+            var pergunta = novo === 'bloqueado'
+              ? 'Bloquear a conta de ' + email + '? A pessoa perde o acesso até você desbloquear.'
+              : 'Desbloquear a conta de ' + email + '?';
+            if (!confirm(pergunta)) return;
+            b.disabled = true;
+            sb.definirStatus(b.getAttribute('data-cad-id'), novo).then(function () {
+              cadAviso('Conta de ' + email + ' agora está "' + novo + '".', '#00E676');
+              carregarCadastros();
+            }).catch(function (e) {
+              b.disabled = false;
+              cadAviso('Não foi possível mudar o status: ' + e.message, '#FF2A5F');
+            });
+          });
+        });
+      }
+      function carregarCadastros() {
+        if (!sb.listarCadastros) { cadAviso('Cliente Supabase antigo em cache — recarregue a página (Ctrl+F5).', '#F59E0B'); return; }
+        cadAviso('Carregando cadastros…');
+        sb.listarCadastros().then(function (r) {
+          cadastrosCache = Array.isArray(r) ? r : (r && Array.isArray(r.cadastros) ? r.cadastros : []);
+          cadAviso(cadastrosCache.length + ' conta(s) na conta central.');
+          desenharCadastros();
+        }).catch(function (e) {
+          cadastrosCache = [];
+          document.getElementById('cadTotal').textContent = '—';
+          document.getElementById('cadPlanos').textContent = '—';
+          document.getElementById('cadBloqueadas').textContent = '—';
+          document.getElementById('cadastrosTable').innerHTML = '';
+          if (sb.rpcAusente && sb.rpcAusente(e)) {
+            cadAviso('⏳ Passo pendente: a função listar_cadastros ainda não existe no banco — falta rodar o SQL 04 (conta central) no Supabase. O resto do painel segue funcionando; depois de rodar o SQL, toque em “Recarregar cadastros”.', '#F59E0B');
+          } else {
+            cadAviso('Não foi possível carregar os cadastros: ' + e.message + ' (confira se você entrou como dono).', '#FF2A5F');
+          }
+        });
+      }
+      document.getElementById('btnCadastrosRecarregar').addEventListener('click', carregarCadastros);
+      document.getElementById('inpCadastrosBusca').addEventListener('input', desenharCadastros);
       document.getElementById('btnSupabaseLogin').addEventListener('click', function () {
         var email = document.getElementById('inpSupabaseEmail').value.trim();
         var pass = document.getElementById('inpSupabasePass').value;
