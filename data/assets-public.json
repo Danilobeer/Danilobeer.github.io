@@ -226,11 +226,11 @@
    "apk_download_url": "https://drive.usercontent.google.com/download?id=1fXtkiDzg0ncY0aRqTeOO6woSdsgPulpi&export=download&confirm=t"
   },
   {
-   "apk_file": "TokLiveAssistantApp-v1.0.12-SemAuth.apk",
+   "apk_file": "TokLiveAssistantApp-v1.1.0-SemAuth.apk",
    "apk_min_sdk": 24,
-   "apk_size_mb": 2.53,
+   "apk_size_mb": 2.46,
    "apk_target_sdk": 34,
-   "apk_version": "v1.0.12",
+   "apk_version": "v1.1.0",
    "brand": "DPCorp",
    "cat_key": "ia",
    "category": "IA & Live Streaming",
@@ -241,10 +241,10 @@
    "package": "br.com.dpcorp.toklive",
    "route": "/projetos/noar",
    "slug": "noar",
-   "summary": "Assistente de live: teleprompter com rolagem por voz, cronômetro, cues e checklist pré-live — sem transmissão.",
-   "version": "v1.0.12",
+   "summary": "Assistente de live: teleprompter com roteiros salvos, cronômetro com cues que avisam, marcadores, checklist e histórico — sem transmissão. Pronto para Fire TV.",
+   "version": "v1.1.0",
    "visibility": "public",
-   "apk_download_url": "https://drive.usercontent.google.com/download?id=1mJwm5jESXVKdr4UJnqlF5RO-2ladIAJO&export=download&confirm=t"
+   "apk_download_url": "https://drive.usercontent.google.com/download?id=1y9AZze2LzQ-p3wzpCwgrRuAmZfBODsvE&export=download&confirm=t"
   },
   {
    "apk_file": "EscalaFlow5x2-v1.3.9-SemAuth.apk",
@@ -492,25 +492,25 @@
    "apk_download_url": "https://drive.usercontent.google.com/download?id=1Y3En3dOSmXiLQaLW4nU-4E9om8lePjVJ&export=download&confirm=t"
   },
   {
-   "apk_file": "PulseTap_AOSP-v1.0.13-SemAuth.apk",
+   "apk_file": "ToqueCerto-v1.1.0-SemAuth.apk",
    "apk_min_sdk": 24,
-   "apk_size_mb": 2.37,
+   "apk_size_mb": 2.47,
    "apk_target_sdk": 34,
-   "apk_version": "v1.0.13",
+   "apk_version": "v1.1.0",
    "brand": "DPCorp",
    "cat_key": "android",
-   "category": "Android · Utilitário AOSP",
+   "category": "Android · Teste de toque",
    "cover": "/assets/touchlab.webp",
    "id": "27",
    "logo": "/assets/logos/touchlab.webp",
-   "name": "TouchLab",
+   "name": "Toque Certo",
    "package": "br.com.dpcorp.pulsetap",
    "route": "/projetos/touchlab",
    "slug": "touchlab",
-   "summary": "Teste de toque minimalista: latência, estatísticas da sessão e multitoque ao vivo — sem calibração de hardware.",
-   "version": "v1.0.13",
+   "summary": "Sua tela responde? Latência, reação, multitoque, arrasto, grade de pontos mortos e medição nativa — sessões comparáveis, sem calibração de hardware.",
+   "version": "v1.1.0",
    "visibility": "public",
-   "apk_download_url": "https://drive.usercontent.google.com/download?id=1A9loZq50c4rUZEGUkJffv_pdvHd-3C5X&export=download&confirm=t"
+   "apk_download_url": "https://drive.usercontent.google.com/download?id=1KnjGw6FcLZqzxl5kKj8vqyt0-ESGq8pi&export=download&confirm=t"
   },
   {
    "brand": "DPGames",

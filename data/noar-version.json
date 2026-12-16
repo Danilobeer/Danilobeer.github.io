@@ -1,11 +1,11 @@
 {
   "app": "NoAr",
   "package": "br.com.dpcorp.toklive",
-  "version": "1.0.12",
-  "versionName": "1.0.12",
-  "versionCode": 13,
+  "version": "1.1.0",
+  "versionName": "1.1.0",
+  "versionCode": 14,
   "date": "2026-12-16",
-  "apk": "TokLiveAssistantApp-v1.0.12-SemAuth.apk",
-  "changelog": "Rodapé do grupo DPCorp em Configurações/Sobre: logo, portal e redes sociais lidos da fonte única do portal (data/grupo.json), com cache local e funcionamento offline. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1mJwm5jESXVKdr4UJnqlF5RO-2ladIAJO&export=download&confirm=t"
+  "apk": "TokLiveAssistantApp-v1.1.0-SemAuth.apk",
+  "changelog": "Identidade nova de estúdio (logo desenhado, petróleo/menta/âmbar, sem monograma), roteiros salvos com importar/exportar .txt, tela cheia com contagem 3-2-1, contagem regressiva com meta, cues que apitam e vibram, marcadores com rótulo, histórico de lives, checklist editável com modelos, tema automático e selo Pronto para Fire TV. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1y9AZze2LzQ-p3wzpCwgrRuAmZfBODsvE&export=download&confirm=t"
 }

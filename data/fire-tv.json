@@ -51,6 +51,18 @@
    "name": "Tela em Cena",
    "version": "2.4.0",
    "validated": "2026-12-16"
+  },
+  {
+   "slug": "touchlab",
+   "name": "Toque Certo",
+   "version": "1.1.0",
+   "validated": "2026-12-16"
+  },
+  {
+   "slug": "noar",
+   "name": "NoAr",
+   "version": "1.1.0",
+   "validated": "2026-12-16"
   }
  ]
 }
