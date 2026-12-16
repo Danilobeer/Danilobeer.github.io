@@ -1,7 +1,7 @@
 {
   "schema": "dpcorp-grupo",
   "schema_version": 1,
-  "atualizado_em": "2026-12-14",
+  "atualizado_em": "2026-12-16",
   "grupo": {
     "nome": "DPCorp",
     "nome_completo": "DPCorp — Grupo DP",
@@ -32,8 +32,7 @@
       "handle": null,
       "url": "https://www.facebook.com/profile.php?id=61597219213300",
       "status": "ativo",
-      "nome_pagina": "DPCorp - Grupo DP",
-      "username_status": "pendente_computador"
+      "nome_pagina": "DPCorp - Grupo DP"
     },
     {
       "rede": "Threads",
@@ -42,10 +41,6 @@
       "status": "em_breve"
     }
   ],
-  "regras": {
-    "fonte_unica": "Este arquivo (data/grupo.json no portal) é a única fonte de nome, logo, endereço do portal e redes sociais do grupo. Apps consultam este arquivo, guardam cache local e usam fallback embutido coerente; nenhum app deve hardcodar endereço/logo/rede divergente.",
-    "mudanca": "Mudou endereço, logo ou rede social: atualizar só este arquivo (e a imagem do logo, se for o caso) e publicar o portal. Os apps passam a mostrar o novo dado na próxima consulta, sem rebuild."
-  },
   "portfolio": {
     "url": "https://danilobeer.github.io/portfolio",
     "nota": "Vitrine das frentes do grupo. Cada frente é projeto independente, com identidade e canais próprios; o portfólio não altera o contador de ativos (83 no total, 81 públicos, 2 hubs internos).",
@@ -67,10 +62,7 @@
         "instagram": "https://www.instagram.com/lookbeeroficial/",
         "facebook": "https://www.facebook.com/profile.php?id=61581573397743",
         "facebook_nome_pagina": "Cervejaria Look Beer",
-        "facebook_username_status": "sem_username",
-        "email": "lookbeer.adm@gmail.com",
-        "instagram_status": "ativo_conectado",
-        "facebook_status": "ativo_conectado"
+        "email": "lookbeer.adm@gmail.com"
       },
       {
         "nome": "RBCTC — Revista Brasileira de Ciência e Tecnologia Cervejeira",
@@ -82,9 +74,7 @@
         "email": "revistarbctc@gmail.com",
         "instagram": "https://www.instagram.com/rbctc.oficial/",
         "instagram_handle": "@rbctc.oficial",
-        "instagram_status": "ativo_conectado",
-        "facebook": null,
-        "facebook_status": "pendente_criacao_kit_pronto"
+        "facebook": null
       },
       {
         "nome": "PiraCidade",
@@ -92,12 +82,10 @@
         "selo": "Projeto independente do grupo",
         "url": "https://danilobeer.github.io/piracidade",
         "instagram": "https://www.instagram.com/piracidadeoficial/",
-        "nota": "Veículo privado, sem vínculo com a Prefeitura; endereço temporário dentro do portal do grupo, domínio definitivo em breve (domínios por último).",
+        "nota": "Veículo privado, sem vínculo com a Prefeitura; endereço temporário dentro do portal do grupo, domínio definitivo em breve.",
         "endereco_temporario": true,
         "instagram_handle": "@piracidadeoficial",
-        "facebook": null,
-        "facebook_status": "pendente_criacao_kit_pronto",
-        "instagram_status": "ativo_conectado"
+        "facebook": null
       },
       {
         "nome": "Projeto Olhar Atento",
@@ -107,17 +95,5 @@
         "nota": "Causa social ligada à Look Beer® (cordão de girassol, direitos e instituições de apoio); jogos e atividades calmas gratuitos, sem coleta de dados. Sem valor monetário divulgado e sem promessa terapêutica."
       }
     ]
-  },
-  "regras_publicacao": {
-    "regra": "Cada frente publica as suas atualizacoes nas proprias redes; o grupo DPCorp repercute todas as frentes em resumo (nao cada item); frente repercute o grupo so com relevancia para o seu publico. Separacao de marcas mantida: sem cerveja no PiraCidade, RBCTC independente.",
-    "frequencia": {
-      "piracidade": "ate 3 feeds/dia + 5 stories/dia, so manchete relevante",
-      "rbctc": "por artigo novo, teto 2 feeds/semana",
-      "look_beer": "2-3 posts/semana",
-      "grupo": "1 resumo diario das frentes + lancamentos, ate 1 feed/dia"
-    },
-    "aprovacao": "Toda publicacao externa somente com cartao de aprovacao do Danilo; fila em social/fila_publicacoes/fila.json",
-    "facebook_pendente": "Paginas RBCTC e PiraCidade ainda nao existem (kit pronto); rotina vale ja para Instagram e entra no Facebook quando criadas.",
-    "atualizado_em": "2026-12-14"
   }
 }

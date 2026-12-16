@@ -280,7 +280,7 @@
     <span class="tag">// Canal Oficial · Zero-Trust</span>
     <h1 data-i18n="contact.h1">Fale com a DPCorp</h1>
     <p class="lead">
-      Escreva abaixo e envie: o botão abre o seu próprio aplicativo de e-mail com a mensagem pronta para o e-mail acadêmico do fundador (danilo.pinheiro@alunos.ifsuldeminas.edu.br). Você revê e envia por lá — este site não tem servidor de envio e não armazena a sua mensagem.
+      Escreva abaixo e envie: o botão abre o seu próprio aplicativo de e-mail com a mensagem pronta para o e-mail oficial do Grupo DP (grupodpcore@gmail.com). Você revê e envia por lá — este site não tem servidor de envio e não armazena a sua mensagem.
     </p>
 
     <div class="grid-contact">
@@ -324,11 +324,6 @@
           <p>Prefere escrever direto? O e-mail oficial do Grupo DP é:</p>
           <p style="margin-top:10px;"><a href="mailto:grupodpcore@gmail.com" style="color:var(--cyan);word-break:break-all;">grupodpcore@gmail.com</a><br />
           <button type="button" class="btn btn-outline" style="margin-top:8px;padding:6px 12px;font-size:0.8rem;" onclick="copyEmail('grupodpcore@gmail.com', this)">Copiar e-mail oficial</button></p>
-          <p style="margin-top:12px;">E-mail acadêmico do fundador:</p>
-          <p style="margin-top:10px;"><a href="mailto:danilo.pinheiro@alunos.ifsuldeminas.edu.br" style="color:var(--cyan);word-break:break-all;">danilo.pinheiro@alunos.ifsuldeminas.edu.br</a><br />
-          <button type="button" class="btn btn-outline" style="margin-top:8px;padding:6px 12px;font-size:0.8rem;" onclick="copyEmail('danilo.pinheiro@alunos.ifsuldeminas.edu.br', this)">Copiar e-mail acadêmico</button></p>
-          <p style="margin-top:12px;">E-mail pessoal: <a href="mailto:danilopinheiroar@gmail.com" style="color:var(--cyan);word-break:break-all;">danilopinheiroar@gmail.com</a><br />
-          <button type="button" class="btn btn-outline" style="margin-top:8px;padding:6px 12px;font-size:0.8rem;" onclick="copyEmail('danilopinheiroar@gmail.com', this)">Copiar e-mail pessoal</button></p>
         </div>
         <div class="side-card">
           <h3><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;flex-shrink:0;" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Proteção de Dados (LGPD)</h3>
@@ -415,7 +410,7 @@
       const assunto = document.getElementById("assunto").value.trim();
       const mensagem = document.getElementById("mensagem").value.trim();
 
-      if (nome.length < 2 || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || mensagem.length < 10) {
+      if (nome.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || mensagem.length < 10) {
         statusEl.textContent = "Preencha nome, e-mail válido e uma mensagem com pelo menos 10 caracteres.";
         statusEl.className = "status-msg err";
         return;

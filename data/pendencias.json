@@ -1,76 +1,34 @@
 {
-  "atualizado_em": "2026-12-15",
-  "fonte": "Pendências e ações registradas. Versão pública resumida, sem dados pessoais ou operacionais; a Central lê daqui.",
+  "atualizado_em": "2026-12-16",
+  "fonte": "Pendências de projeto registradas. Versão pública resumida, sem dados pessoais ou operacionais; a Central lê daqui.",
   "itens": [
     {
       "id": "pendencia-01",
-      "tipo": "aprovacao",
-      "titulo": "Serviço contratado: aguardando confirmação de cancelamento",
-      "detalhe": "Aguardando a confirmação escrita do cancelamento solicitado.",
-      "comando": "Rafa, verifique o andamento do cancelamento solicitado e me atualize."
-    },
-    {
-      "id": "pendencia-02",
-      "tipo": "pendencia",
-      "titulo": "Equipamento encomendado: aguardando entrega",
-      "detalhe": "Entrega prevista; após o recebimento, seguir com a instalação e a ativação.",
-      "comando": "Rafa, quando o equipamento chegar, me guie na instalação e na ativação."
-    },
-    {
-      "id": "pendencia-03",
-      "tipo": "acao",
-      "titulo": "Linha móvel: concluir a ativação no aplicativo",
-      "detalhe": "A ativação deve ser concluída pelo aplicativo oficial do serviço.",
-      "comando": "Rafa, já concluí a ativação da linha móvel, confere se está tudo certo."
-    },
-    {
-      "id": "pendencia-04",
-      "tipo": "acao",
-      "titulo": "Aplicativo em teste: aguardando avaliação no aparelho",
-      "detalhe": "Nova versão disponível para teste; falta o teste e o veredito.",
-      "comando": "Rafa, testei a nova versão do aplicativo. Veredito: (diga o que achou)."
-    },
-    {
-      "id": "pendencia-05",
       "tipo": "acao",
       "titulo": "Jogos novos: teste no aparelho",
       "detalhe": "Jogos novos no catálogo com download liberado; falta o teste no aparelho e a conferência dos nomes.",
       "comando": "Rafa, testei os jogos novos. Problemas encontrados: (descreva ou mande print)."
     },
     {
-      "id": "pendencia-06",
+      "id": "pendencia-02",
       "tipo": "pendencia",
       "titulo": "Imagens do portal: levas restantes",
       "detalhe": "Restam levas de imagens do portal para subir e conferir.",
       "comando": "Rafa, pode continuar as levas de imagens do portal."
     },
     {
-      "id": "pendencia-07",
+      "id": "pendencia-03",
       "tipo": "acao",
       "titulo": "Redes sociais: ajustes de nome e categoria",
       "detalhe": "Faltam ajustes de nome de exibição e categoria nos perfis oficiais, pelo aplicativo.",
       "comando": "Rafa, fiz os ajustes nos perfis, confere se ficou certo."
     },
     {
-      "id": "pendencia-08",
+      "id": "pendencia-04",
       "tipo": "acao",
       "titulo": "Redes sociais: criar páginas oficiais",
       "detalhe": "Kit pronto com nome, bio, capa e foto; depois de criar, registrar os links no portal.",
       "comando": "Rafa, criei as páginas oficiais. Links: (cole os links)."
-    },
-    {
-      "id": "pendencia-09",
-      "tipo": "aprovacao",
-      "titulo": "Painel administrativo: confirmar o acesso",
-      "detalhe": "Falta abrir o painel, entrar com a conta responsável e confirmar que os dados aparecem.",
-      "comando": "Rafa, abri o painel administrativo e vi os dados. Pode fechar esse item."
-    },
-    {
-      "id": "pendencia-10",
-      "tipo": "aprovacao",
-      "titulo": "Armazenamento: decidir sobre arquivos grandes",
-      "detalhe": "Há arquivos grandes aguardando decisão: remover, arquivar fora ou manter. Nada foi apagado.",
-      "comando": "Rafa, sobre os arquivos grandes do armazenamento, minha decisão é: (remover / arquivar / manter)."
     }
   ]
 }
