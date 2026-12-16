@@ -1,12 +1,12 @@
 {
   "app": "Manda Verbo!",
   "package": "br.com.dpcorp.mandaverbo",
-  "version": "1.0.1",
-  "versionName": "1.0.1",
-  "versionCode": 2,
+  "version": "1.1.0",
+  "versionName": "1.1.0",
+  "versionCode": 3,
   "date": "2026-12-16",
-  "apk": "MandaVerbo-v1.0.1-SemAuth.apk",
-  "apkSize": 2523850,
-  "changelog": "Manda Verbo! v1.0.1: voz encorpada. O app agora escolhe automaticamente a melhor voz instalada do aparelho (qualidade alta, local, sem voz compacta), com preferencia feminina/masculina, tom da voz ajustavel (mais grave/natural/mais agudo, padrao encorpado), ritmo natural e botoes para testar a voz em ingles e portugues nas configuracoes, mostrando qual voz esta em uso e orientando instalar voz do idioma quando nao houver.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1buaHfZUnmkLJOfsRDfV0ONQM9wjDWxPN&export=download&confirm=t"
+  "apk": "MandaVerbo-v1.1.0-SemAuth.apk",
+  "apkSize": 2527946,
+  "changelog": "Manda Verbo! v1.1.0: muito mais conteudo. Novas trilhas Trabalho (reuniao, cliente, e-mail, entrevista, negociacao) e Vida fora (moradia, banco, medico, amigos, rotina), mais Espanhol inicial com 8 missoes falando espanhol de verdade (voz e microfone em espanhol). Agora sao 56 missoes e 224 frases em 5 trilhas, com barra de progresso por trilha e selos no inicio. Voz encorpada mantida, com botao para testar a voz em espanhol. Progresso antigo preservado.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1dVFrUXLGVaFmXm-AKC1DkEH2mwzFdz3H&export=download&confirm=t"
 }

@@ -1591,7 +1591,7 @@
   {
    "brand": "DPCorp",
    "cat_key": "operacoes",
-   "category": "Idiomas · Inglês falando",
+   "category": "Idiomas · Inglês e espanhol falando",
    "cover": "/assets/manda-verbo.webp",
    "id": "83",
    "logo": "/assets/logos/manda-verbo.webp",
@@ -1599,14 +1599,14 @@
    "package": "br.com.dpcorp.mandaverbo",
    "route": "/projetos/manda-verbo",
    "slug": "manda-verbo",
-   "summary": "Inglês para brasileiros falando desde o dia 1: missões reais de Viagem e Estudo (24 missões, 96 frases), microfone com correção do que faltou, revisão espaçada, offline, celular e Fire TV.",
-   "version": "1.0.1",
+   "summary": "Inglês e espanhol para brasileiros falando desde o dia 1: 5 trilhas (Viagem, Estudo, Trabalho, Vida fora e Espanhol inicial), 56 missões e 224 frases, microfone com correção do que faltou, revisão espaçada, offline, celular e Fire TV.",
+   "version": "1.1.0",
    "visibility": "public",
-   "apk_file": "MandaVerbo-v1.0.0-SemAuth.apk",
-   "apk_version": "v1.0.0",
-   "apk_size_mb": 2.38,
+   "apk_file": "MandaVerbo-v1.1.0-SemAuth.apk",
+   "apk_version": "v1.1.0",
+   "apk_size_mb": 2.41,
    "fire_tv": true,
-   "apk_download_url": "https://drive.usercontent.google.com/download?id=1buaHfZUnmkLJOfsRDfV0ONQM9wjDWxPN&export=download&confirm=t"
+   "apk_download_url": "https://drive.usercontent.google.com/download?id=1dVFrUXLGVaFmXm-AKC1DkEH2mwzFdz3H&export=download&confirm=t"
   },
   {
    "brand": "DPCorp",
