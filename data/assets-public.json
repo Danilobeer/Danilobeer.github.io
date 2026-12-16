@@ -1535,12 +1535,12 @@
    "package": "br.com.dpcorp.proalivre",
    "route": "/projetos/proa-livre",
    "slug": "proa-livre",
-   "summary": "Navegador leve para celular, computador e Fire TV: bloqueio de anúncios, abas, favoritos, downloads, PiP, controle entre aparelhos na mesma rede e transmissão DLNA — sem conta e sem rastreador nosso.",
-   "version": "v1.0.0",
+   "summary": "Navegador leve para celular, computador e Fire TV: bloqueio de anúncios, QR code/código de barras e imagem locais, abas, favoritos, downloads, PiP, controle entre aparelhos na mesma rede e DLNA — sem conta e sem rastreador nosso.",
+   "version": "v1.1.0",
    "visibility": "public",
-   "apk_file": "ProaLivre-v1.0.0-SemAuth.apk",
-   "apk_version": "v1.0.0",
-   "apk_size_mb": 2.32,
+   "apk_file": "ProaLivre-v1.1.0-SemAuth.apk",
+   "apk_version": "v1.1.0",
+   "apk_size_mb": 2.89,
    "fire_tv": true
   }
  ]
