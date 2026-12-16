@@ -79,13 +79,13 @@
       "route": "/projetos/dpsysdoctor",
       "slug": "dpsysdoctor",
       "summary": "Check-up honesto do celular e da TV: nota de saúde com dados reais de bateria, memória, armazenamento, rede e sensores, testes do aparelho, histórico e relatório — sem cadastro.",
-      "version": "v1.4.0",
+      "version": "v1.4.1",
       "visibility": "public",
-      "apk_file": "DoutorDoAparelho-v1.4.0-SemAuth.apk",
-      "apk_version": "v1.4.0",
-      "apk_size_mb": 2.42,
+      "apk_file": "DoutorDoAparelho-v1.4.1-SemAuth.apk",
+      "apk_version": "v1.4.1",
+      "apk_size_mb": 2.3,
       "fire_tv": true,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=17HW058jMBBlgvn2gbLwvXvVDDUePHeAa&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=18tZd50bB2A1sjwwYfQMbxKUX8E7kiSlv&export=download&confirm=t"
     },
     {
       "apk_file": "DPFiles-v2.4.13-SemAuth.apk",
@@ -226,11 +226,11 @@
       "apk_download_url": "https://drive.usercontent.google.com/download?id=1fXtkiDzg0ncY0aRqTeOO6woSdsgPulpi&export=download&confirm=t"
     },
     {
-      "apk_file": "TokLiveAssistantApp-v1.1.0-SemAuth.apk",
+      "apk_file": "TokLiveAssistantApp-v1.0.13-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.46,
+      "apk_size_mb": 2.49,
       "apk_target_sdk": 34,
-      "apk_version": "v1.1.0",
+      "apk_version": "v1.0.13",
       "brand": "DPCorp",
       "cat_key": "ia",
       "category": "IA & Live Streaming",
@@ -242,16 +242,16 @@
       "route": "/projetos/noar",
       "slug": "noar",
       "summary": "Assistente de live: teleprompter com roteiros salvos, cronômetro com cues que avisam, marcadores, checklist e histórico — sem transmissão. Pronto para Fire TV.",
-      "version": "v1.1.0",
+      "version": "v1.0.13",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1y9AZze2LzQ-p3wzpCwgrRuAmZfBODsvE&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1tDDVXj7hhYyHjN8HLBaGWbZW1LUy4pdj&export=download&confirm=t"
     },
     {
-      "apk_file": "EscalaFlow5x2-v1.3.9-SemAuth.apk",
+      "apk_file": "EscalaFlow5x2-v1.3.10-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_size_mb": 2.49,
       "apk_target_sdk": 34,
-      "apk_version": "v1.3.9",
+      "apk_version": "v1.3.10",
       "brand": "DPCorp",
       "cat_key": "operacoes",
       "category": "Operações · Escalas 5x2",
@@ -263,16 +263,16 @@
       "route": "/projetos/escalaflow",
       "slug": "escalaflow",
       "summary": "Gestão de escalas 5x2 para lojas: geração automática, folga fixa semanal, trocas e envio por WhatsApp — sem login no app.",
-      "version": "v1.3.9",
+      "version": "v1.3.10",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1evIFTxs9-Y4ShsVjesUwGpzwD9UjuUqt&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1nV3Edt3Xxzduat8NMSqRduTyLOixMjqA&export=download&confirm=t"
     },
     {
-      "apk_file": "GiroSyncGlobal-v2.0.10-SemAuth.apk",
+      "apk_file": "GiroSyncGlobal-v2.0.11-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.41,
+      "apk_size_mb": 2.42,
       "apk_target_sdk": 34,
-      "apk_version": "v2.0.10",
+      "apk_version": "v2.0.11",
       "brand": "DPCorp",
       "cat_key": "operacoes",
       "category": "Operações · Inventário AR & SOC 1",
@@ -284,9 +284,9 @@
       "route": "/projetos/girosync",
       "slug": "girosync",
       "summary": "Inventário e giro de estoque: contagem cega por zona, Curva ABC e etiquetas de código de barras — dados só no aparelho.",
-      "version": "v2.0.10",
+      "version": "v2.0.11",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1WBM3TDfyr__sAimdB8eX_pV2FLd_Vy-K&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1YV5C83uTH2itcJREpLstPV_RZfD_-Y0X&export=download&confirm=t"
     },
     {
       "apk_file": "RBCTC_Journal-v1.0.13-SemAuth.apk",
@@ -310,11 +310,11 @@
       "apk_download_url": "https://drive.usercontent.google.com/download?id=1ztgAa-JcDrSLG2gYZqHijYH3DLx35FAb&export=download&confirm=t"
     },
     {
-      "apk_file": "DPVoIPCloudComm-v1.0.9-SemAuth.apk",
+      "apk_file": "DPVoIPCloudComm-v1.0.10-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_size_mb": 2.43,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.9",
+      "apk_version": "v1.0.10",
       "brand": "DPCorp",
       "cat_key": "seguranca",
       "category": "Segurança · Voz Zero-Trust (ZTV)",
@@ -326,16 +326,16 @@
       "route": "/projetos/falapro",
       "slug": "falapro",
       "summary": "Console de ramais multi-tenant com verificação SAS, PTT e TOTP do Gatekeeper — chamadas simuladas, sem servidor SIP.",
-      "version": "v1.0.9",
+      "version": "v1.0.10",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1sOSMVukJtvVVM7Nyu5ZvQsoJPBihKfO2&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1wFFL-XwHny4DqojnuFWS_n0nxc4panLk&export=download&confirm=t"
     },
     {
-      "apk_file": "LookBrewLab40-v1.1.10-SemAuth.apk",
+      "apk_file": "LookBrewLab40-v1.1.11-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_size_mb": 2.47,
       "apk_target_sdk": 34,
-      "apk_version": "v1.1.10",
+      "apk_version": "v1.1.11",
       "brand": "Look Beer®",
       "cat_key": "midia",
       "category": "Engenharia Cervejeira & IoT",
@@ -347,9 +347,9 @@
       "route": "/projetos/look-brewlab",
       "slug": "look-brewlab",
       "summary": "Console de brassagem: lotes com OG/FG, ABV, APPCC e SHA-256 — agora com IBU (Tinseth/Rager) e cor SRM/EBC, e exportação científica anonimizada para a RBCTC.",
-      "version": "v1.1.10",
+      "version": "v1.1.11",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1uKrPx6WMgQfBxPEKHsSwyB6Xrhu52OJz&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1wDNkdkKYIcl0cblilsII-mfYME7IjWpE&export=download&confirm=t"
     },
     {
       "apk_file": "DPShiftOps-v1.0.11-SemAuth.apk",
@@ -436,11 +436,11 @@
       "apk_download_url": "https://drive.usercontent.google.com/download?id=1yHvketeMLtpwGsf6vbMrsrr_vGhvQQD2&export=download&confirm=t"
     },
     {
-      "apk_file": "LookBeer-v1.0.11-SemAuth.apk",
+      "apk_file": "LookBeer-v1.0.12-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_size_mb": 2.47,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.11",
+      "apk_version": "v1.0.12",
       "brand": "Look Beer®",
       "cat_key": "midia",
       "category": "Marca · Cultura & Experiências",
@@ -452,9 +452,9 @@
       "route": "/projetos/look-beer",
       "slug": "look-beer",
       "summary": "Catálogo da Look Beer®: cervejas da casa, degustação por dimensão, Quero provar e radar do paladar — sem endereço divulgado.",
-      "version": "v1.0.11",
+      "version": "v1.0.12",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1wpiqeUVnCHV2m5z0-4aSTVshm1ZmvU5U&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1jGWoW4DNjJHLMi1A8KlgRl9G1Z-2ASwJ&export=download&confirm=t"
     },
     {
       "brand": "Core Studios",
@@ -555,12 +555,12 @@
       "route": "/projetos/preco-certo-pro",
       "slug": "preco-certo-pro",
       "summary": "Consultor mobile de preços e conferência operacional para varejo e equipes comerciais.",
-      "version": "1.4.5",
+      "version": "v1.4.6",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1au0ICUO-PkVUOj8W-M83Vwi6OJ_hy3y2&export=download&confirm=t",
-      "apk_file": "PrecoCertoPro-v1.4.5-release.apk",
-      "apk_version": "v1.4.5",
-      "apk_size_mb": 0.39
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1jizuPhzio7dCfSymiV3VB9AS9qYC7Rfh&export=download&confirm=t",
+      "apk_file": "PrecoCertoPro-v1.4.6-release.apk",
+      "apk_version": "v1.4.6",
+      "apk_size_mb": 0.4
     },
     {
       "brand": "DPCorp",
@@ -574,19 +574,19 @@
       "route": "/projetos/nosso-portal-app",
       "slug": "nosso-portal-app",
       "summary": "Aplicativo Android oficial do Portal DPCorp para acesso rápido às vitrines, consoles e status.",
-      "version": "v1.1.0",
+      "version": "v2.0.5",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=16BIwmRtrPF4u8opCttxgnk_7iSlNF3Uv&export=download&confirm=t",
-      "apk_file": "DPCorpSuperApp-v2.0.3-SemAuth.apk",
-      "apk_version": "v2.0.3",
-      "apk_size_mb": 2.34
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1v_QuvTGVqGuwSVDkbHTr9Qk-JlzTPxXU&export=download&confirm=t",
+      "apk_file": "DPCorpSuperApp-v2.0.5-SemAuth.apk",
+      "apk_version": "v2.0.5",
+      "apk_size_mb": 2.51
     },
     {
-      "apk_file": "DPRafael-v1.0.11-SemAuth.apk",
+      "apk_file": "DPRafael-v1.0.13-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.85,
+      "apk_size_mb": 2.9,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.11",
+      "apk_version": "v1.0.13",
       "brand": "DPCorp",
       "cat_key": "ia",
       "category": "IA · Assistente Pessoal",
@@ -598,16 +598,16 @@
       "route": "/projetos/rafael",
       "slug": "rafael",
       "summary": "Assistente pessoal com conversa contínua por voz: toque em Conversar e ele ouve, responde falando e volta a ouvir, com comandos básicos de fábrica (hora, data, cálculos, conversão, alarmes e timers), estética verde jardim 3D, manual e interface em português, inglês e espanhol, busca web real, notas, listas, lembretes e hub de apps — tudo no aparelho, sem conta e sem nuvem obrigatória.",
-      "version": "v1.0.11",
+      "version": "v1.0.13",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1VlbG7Sotx3parpheVbS8LReTPe3TcISM&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1OwxkO2G-M3HSTPNtbY4he9hVb4ckQWh9&export=download&confirm=t"
     },
     {
-      "apk_file": "DPFinancas-v1.0.8-SemAuth.apk",
+      "apk_file": "DPFinancas-v1.0.9-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.9,
+      "apk_size_mb": 2.91,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.8",
+      "apk_version": "v1.0.9",
       "brand": "DPCorp",
       "cat_key": "operacoes",
       "category": "Finanças · Pessoal & PME",
@@ -619,9 +619,9 @@
       "route": "/projetos/pode-gastar",
       "slug": "pode-gastar",
       "summary": "Controle financeiro pessoal offline com semáforo do bolso: o envelope da semana em verde/amarelo/vermelho, Safe-to-Spend, patrimônio líquido, planejador de dívidas avalanche/bola de neve, contas fixas, metas, valores emprestados e manual visual anotado com prints numerados — em reais, sem conta e sem nuvem obrigatória.",
-      "version": "v1.0.8",
+      "version": "v1.0.9",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1emW6Cdj4EtQLyWktvRwurvjWpmv0DlYX&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1dr6XQjIyoFVY0c9Ksw1s4-FWDuWunhiw&export=download&confirm=t"
     },
     {
       "apk_file": "DPCurta-v1.0.10-SemAuth.apk",
@@ -687,11 +687,11 @@
       "apk_download_url": "https://drive.usercontent.google.com/download?id=1ka3EVGWGaZ8MiWzkg_CmiNddhmy66oRQ&export=download&confirm=t"
     },
     {
-      "apk_file": "DPJogos-v1.0.7-SemAuth.apk",
+      "apk_file": "DPJogos-v1.0.8-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.54,
+      "apk_size_mb": 2.5,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.7",
+      "apk_version": "v1.0.8",
       "brand": "DPCorp",
       "cat_key": "jogos",
       "category": "Android · Jogos & Entretenimento",
@@ -703,9 +703,9 @@
       "route": "/projetos/mesa-de-jogos",
       "slug": "mesa-de-jogos",
       "summary": "Hub com 7 jogos clássicos e identidade “Mesa de Feltro” (v1.0.7) — Empurra-Caixas, Reversi, Cinco em Linha, Nonograma, Combina 3, Pingue-Pongue e Sequência de Cores — recordes locais, sem conta e sem nuvem obrigatória. Download liberado.",
-      "version": "v1.0.7",
+      "version": "v1.0.8",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=18JGNt0A2GB8RchnCMrt1f5itNn4jZg0n&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1-6tq1oP6b_8sPccqmo_JXT2rHE2ED4PY&export=download&confirm=t"
     },
     {
       "apk_file": "DPQuiz-v1.0.10-SemAuth.apk",
@@ -772,11 +772,11 @@
       "apk_download_url": "https://drive.usercontent.google.com/download?id=10OMILZtx_p3laIifHzv63i9IqofDYCZo&export=download&confirm=t"
     },
     {
-      "apk_file": "DPCampoMinado-v1.0.9-SemAuth.apk",
+      "apk_file": "DPCampoMinado-v1.0.10-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.37,
+      "apk_size_mb": 2.38,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.9",
+      "apk_version": "v1.0.10",
       "brand": "DPCorp",
       "cat_key": "jogos",
       "category": "Android · Jogos Arcade",
@@ -788,9 +788,9 @@
       "route": "/projetos/desarma",
       "slug": "desarma",
       "summary": "O clássico campo minado: 3 níveis, primeiro toque sempre seguro, modo bandeira e melhores tempos por nível, sem conta e sem nuvem obrigatória.",
-      "version": "v1.0.9",
+      "version": "v1.0.10",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1P-y8Ci2SP8rtM_LT-4JTMGzeTuk0WpgR&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1iG8cA97TPfJ8hx5cSsJss5tdPvhQ2gVv&export=download&confirm=t"
     },
     {
       "apk_file": "DPBlocos-v1.0.7-SemAuth.apk",
@@ -830,16 +830,16 @@
       "route": "/projetos/dobra",
       "slug": "dobra",
       "summary": "Clássico 2048 offline com identidade “Forno de Peças” (v1.0.4): some as peças no tabuleiro 4×4, chegue ao 2048 e continue além — desfazer, recorde salvo, manual com mapa anotado e rodapé do grupo DPCorp, sem conta e sem nuvem obrigatória.",
-      "version": "v1.0.8",
+      "version": "v1.0.9",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1FPEP7iTfr5_UUAxR6gJ6zlaGygaztv9P&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1ndIUCraDLAoBDnDmtT0xLDbmNQlcuWiB&export=download&confirm=t"
     },
     {
-      "apk_file": "DPSudoku-v1.0.10-SemAuth.apk",
+      "apk_file": "DPSudoku-v1.0.11-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_size_mb": 2.38,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.10",
+      "apk_version": "v1.0.11",
       "brand": "DPCorp",
       "cat_key": "jogos",
       "category": "Android · Jogos & Lógica",
@@ -851,16 +851,16 @@
       "route": "/projetos/grade-nove",
       "slug": "grade-nove",
       "summary": "Sudoku 9×9 com gerador próprio e solução única garantida: 3 dificuldades, modo notas, dicas e recordes por dificuldade — 100% offline, sem conta e sem nuvem obrigatória.",
-      "version": "v1.0.10",
+      "version": "v1.0.11",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1t8qVr5NRzGw06_kS-MQNbc_gOyUis9e9&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1nWURqkQPJNuIz2ZOXDZgEzqVDYQmXjCv&export=download&confirm=t"
     },
     {
-      "apk_file": "DPMemoria-v1.0.10-SemAuth.apk",
+      "apk_file": "DPMemoria-v1.0.11-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_size_mb": 2.36,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.10",
+      "apk_version": "v1.0.11",
       "brand": "DPCorp",
       "cat_key": "jogos",
       "category": "Android · Jogos & Memória",
@@ -872,16 +872,16 @@
       "route": "/projetos/lembra",
       "slug": "lembra",
       "summary": "Jogo da memória offline: vire as cartas e encontre todos os pares — 3 tamanhos de tabuleiro (4×4, 6×5 e 8×5), timer e recordes por nível, sem conta e sem nuvem obrigatória.",
-      "version": "v1.0.10",
+      "version": "v1.0.11",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1LCyfHN0NWf9wqbZ56S2B0UpY43ssyGSN&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1UA9HrvW-hU4PPfdsIW3M_PaNXMIdMAgo&export=download&confirm=t"
     },
     {
-      "apk_file": "DPDesliza-v1.0.9-SemAuth.apk",
+      "apk_file": "DPDesliza-v1.0.10-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.36,
+      "apk_size_mb": 2.37,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.9",
+      "apk_version": "v1.0.10",
       "brand": "DPCorp",
       "cat_key": "jogos",
       "category": "Android · Jogos & Lógica",
@@ -893,16 +893,16 @@
       "route": "/projetos/desliza",
       "slug": "desliza",
       "summary": "Quebra-cabeça deslizante offline: o clássico jogo do 15 em 3×3, 4×4 e 5×5, sempre solucionável — desfazer, timer e recordes por tamanho, sem conta e sem nuvem obrigatória.",
-      "version": "v1.0.9",
+      "version": "v1.0.10",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1Tz_tfJTx-uXutPwd7CAvLm08wYyKeHSK&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1DDMEpXKAcl9KsIdcyd-xpnb7Gkyghelp&export=download&confirm=t"
     },
     {
-      "apk_file": "MochilaBoa-v1.1.0-SemAuth.apk",
+      "apk_file": "Dpify-v1.0.13-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.56,
+      "apk_size_mb": 2.37,
       "apk_target_sdk": 34,
-      "apk_version": "v1.1.0",
+      "apk_version": "v1.0.13",
       "brand": "DPCorp",
       "cat_key": "android",
       "category": "Produtividade · Arquivos",
@@ -914,9 +914,9 @@
       "route": "/projetos/dpify",
       "slug": "dpify",
       "summary": "Arquivos, partilha e notas numa mochila so: pastas autorizadas pelo seletor do Android, busca, favoritos, recentes, pre-visualizacao e historico — tudo local, sem nuvem.",
-      "version": "v1.1.0",
+      "version": "v1.0.13",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1XFf8X5MmHw353CSRAmuGDIw56NGEJTza&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1TJcAwCHc0PZ21xUSHOgEqxMMpPzaxreA&export=download&confirm=t"
     },
     {
       "apk_file": "DPComercio-v1.0.7-SemAuth.apk",
@@ -940,11 +940,11 @@
       "apk_download_url": "https://drive.usercontent.google.com/download?id=1f8DxZcd16-LmlHnE9NbB7Mo3b_YnI_ga&export=download&confirm=t"
     },
     {
-      "apk_file": "DPPontoDePartida-v1.0.6-SemAuth.apk",
+      "apk_file": "DPPontoDePartida-v1.0.7-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.43,
+      "apk_size_mb": 2.44,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.6",
+      "apk_version": "v1.0.7",
       "brand": "DPCorp",
       "cat_key": "operacoes",
       "category": "Viagem · Planejamento & Roteiro",
@@ -956,16 +956,16 @@
       "route": "/projetos/ponto-de-partida",
       "slug": "ponto-de-partida",
       "summary": "Planejador de viagens offline: roteiro dia a dia, voos, hotéis, aeroporto, câmbio, salas VIP, tradução, milhas e orçamento — sem conta, sem nuvem obrigatória, identidade própria Mapa de Papel.",
-      "version": "v1.0.6",
+      "version": "v1.0.7",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1G7auPWxIN1zu7K93s3qqPrkewbZTZBEw&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1BzrQ8JUMyrwbtnK_ZmBnNnyJVtQ9dOsV&export=download&confirm=t"
     },
     {
-      "apk_file": "GirassolCalmo-v1.0.0-SemAuth.apk",
+      "apk_file": "GirassolCalmo-v1.0.1-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.38,
+      "apk_size_mb": 2.45,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.0",
+      "apk_version": "v1.0.1",
       "brand": "DPCorp",
       "cat_key": "jogos",
       "category": "Android · Jogos & Bem-estar",
@@ -977,9 +977,9 @@
       "route": "/projetos/girassol-calmo",
       "slug": "girassol-calmo",
       "summary": "Jardim sensorial gratuito do Projeto Olhar Atento (v1.0.0): plantar flores por toque, céu manhã/tarde/noite, sons suaves sintetizados começando desligados e movimento controlável — sem pontos, sem tempo, sem como perder, offline, sem login e sem coleta. Atividade de bem-estar e brincadeira; não é terapia.",
-      "version": "v1.0.0",
+      "version": "v1.0.1",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1OPuY1OSPLgCzFpiQLPj4dPqnK59WmapT&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1ElfHCbla3Oh1S3qepPekv5uE3NUkjQr1&export=download&confirm=t"
     },
     {
       "brand": "DPCorp",
@@ -1031,12 +1031,12 @@
       "route": "/projetos/empilha",
       "slug": "empilha",
       "summary": "Empilha!: jogo novo do lote 1, identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.0",
+      "version": "v1.0.1",
       "visibility": "public",
-      "apk_file": "Empilha-v1.0.0-SemAuth.apk",
-      "apk_version": "v1.0.0",
-      "apk_size_mb": 2.38,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1INGusiLA7NKJ68kSltFgjT4kcomT3MyA&export=download&confirm=t"
+      "apk_file": "Empilha-v1.0.1-SemAuth.apk",
+      "apk_version": "v1.0.1",
+      "apk_size_mb": 2.44,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1_m9F2fHvTbrjSZlEVo7ype-Tp-YWCjUP&export=download&confirm=t"
     },
     {
       "brand": "DPCorp",
@@ -1069,12 +1069,12 @@
       "route": "/projetos/pingue-pongue",
       "slug": "pingue-pongue",
       "summary": "Pingue-Pongue: jogo novo do lote 1, identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.0",
+      "version": "v1.0.1",
       "visibility": "public",
-      "apk_file": "PinguePongue-v1.0.0-SemAuth.apk",
-      "apk_version": "v1.0.0",
-      "apk_size_mb": 2.45,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=11aD-q9JGL4APqZ6XyGQaAsly9k6C-34z&export=download&confirm=t"
+      "apk_file": "PinguePongue-v1.0.1-SemAuth.apk",
+      "apk_version": "v1.0.1",
+      "apk_size_mb": 2.51,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1AcMaPw3q04zd_CWuU4k87zyyK3Pn2Zh6&export=download&confirm=t"
     },
     {
       "brand": "DPCorp",
@@ -1107,12 +1107,12 @@
       "route": "/projetos/nove-certo",
       "slug": "nove-certo",
       "summary": "Nove Certo: jogo novo do lote 1, identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.0",
+      "version": "v1.0.1",
       "visibility": "public",
-      "apk_file": "NoveCerto-v1.0.0-SemAuth.apk",
-      "apk_version": "v1.0.0",
-      "apk_size_mb": 2.39,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1iHcU-cDUnjXnLeeg-Ua6axcwrV9tFS2y&export=download&confirm=t"
+      "apk_file": "NoveCerto-v1.0.1-SemAuth.apk",
+      "apk_version": "v1.0.1",
+      "apk_size_mb": 2.45,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=14znEZr6p6-psJaq69G5Kn8E58L94MCwb&export=download&confirm=t"
     },
     {
       "brand": "DPCorp",
@@ -1126,12 +1126,12 @@
       "route": "/projetos/pares-do-quintal",
       "slug": "pares-do-quintal",
       "summary": "Pares do Quintal: jogo novo do lote 1, identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.0",
+      "version": "v1.0.1",
       "visibility": "public",
-      "apk_file": "ParesDoQuintal-v1.0.0-SemAuth.apk",
-      "apk_version": "v1.0.0",
-      "apk_size_mb": 2.5,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1naiF9xMLIKoCxHG5Xolg-Qk3AoVd6SjA&export=download&confirm=t"
+      "apk_file": "ParesDoQuintal-v1.0.1-SemAuth.apk",
+      "apk_version": "v1.0.1",
+      "apk_size_mb": 2.56,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1ynkzWotsYvYJeelo6IU5nrjplehGSvBS&export=download&confirm=t"
     },
     {
       "brand": "DPCorp",
@@ -1145,12 +1145,12 @@
       "route": "/projetos/palavra-do-dia",
       "slug": "palavra-do-dia",
       "summary": "Palavra do Dia: jogo novo do lote 1, identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.0",
+      "version": "v1.0.1",
       "visibility": "public",
-      "apk_file": "PalavraDoDia-v1.0.0-SemAuth.apk",
-      "apk_version": "v1.0.0",
-      "apk_size_mb": 2.29,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1qgtumMX0lK5GhIksQnf4lqMbocbWasSS&export=download&confirm=t"
+      "apk_file": "PalavraDoDia-v1.0.1-SemAuth.apk",
+      "apk_version": "v1.0.1",
+      "apk_size_mb": 2.35,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1IsZhHaqnHh0WgrxQAAXeOPxUxXeQ_i90&export=download&confirm=t"
     },
     {
       "brand": "DPCorp",
@@ -1240,12 +1240,12 @@
       "route": "/projetos/paciencia-boa",
       "slug": "paciencia-boa",
       "summary": "Paciência Boa: Paciência clássica com virar 1 ou 3 cartas, desfazer ilimitado e finalização automática. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.0",
+      "version": "v1.0.1",
       "visibility": "public",
-      "apk_file": "PacienciaBoa-v1.0.0-SemAuth.apk",
-      "apk_version": "v1.0.0",
-      "apk_size_mb": 2.34,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1CfjWHjRYOATZgqOc1C3iKWL7W9N3INBg&export=download&confirm=t"
+      "apk_file": "PacienciaBoa-v1.0.1-SemAuth.apk",
+      "apk_version": "v1.0.1",
+      "apk_size_mb": 2.4,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1jcDzVIayLJ72EMj64jinArj_U979mrR4&export=download&confirm=t"
     },
     {
       "brand": "DPCorp",
@@ -1259,12 +1259,12 @@
       "route": "/projetos/liga-pecas",
       "slug": "liga-pecas",
       "summary": "Liga Peças: Ligue pares de peças iguais com caminho de no máximo 2 curvas e limpe a mesa. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.0",
+      "version": "v1.0.1",
       "visibility": "public",
-      "apk_file": "LigaPecas-v1.0.0-SemAuth.apk",
-      "apk_version": "v1.0.0",
-      "apk_size_mb": 2.41,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1qf7b9AQK3uN2k7B-kuqyqak5-Dm1VUwy&export=download&confirm=t"
+      "apk_file": "LigaPecas-v1.0.1-SemAuth.apk",
+      "apk_version": "v1.0.1",
+      "apk_size_mb": 2.48,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1lx4jdLnqfJy4dC5L8ACZsX-Q42PsU8wH&export=download&confirm=t"
     },
     {
       "brand": "DPCorp",
@@ -1278,12 +1278,12 @@
       "route": "/projetos/pinta-grade",
       "slug": "pinta-grade",
       "summary": "Pinta Grade: Pinte a grade pelas dicas numéricas e revele o desenho; todo nível tem solução única. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.0",
+      "version": "v1.0.1",
       "visibility": "public",
-      "apk_file": "PintaGrade-v1.0.0-SemAuth.apk",
-      "apk_version": "v1.0.0",
-      "apk_size_mb": 2.38,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1giwuxAHQp7-V4SIsuFZKWYpqJfKxHKpz&export=download&confirm=t"
+      "apk_file": "PintaGrade-v1.0.1-SemAuth.apk",
+      "apk_version": "v1.0.1",
+      "apk_size_mb": 2.44,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=19vM65QUJETRAXzZx8g0d-kSSHh_fVfiE&export=download&confirm=t"
     },
     {
       "brand": "DPCorp",
@@ -1297,12 +1297,12 @@
       "route": "/projetos/empurra-caixa",
       "slug": "empurra-caixa",
       "summary": "Empurra Caixa: Empurre todas as caixas até os alvos em 10 fases com solução garantida. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.0",
+      "version": "v1.0.1",
       "visibility": "public",
-      "apk_file": "EmpurraCaixa-v1.0.0-SemAuth.apk",
-      "apk_version": "v1.0.0",
-      "apk_size_mb": 2.33,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1istTobZHy2d0MGCxswPOvcZFE0avZ7pe&export=download&confirm=t"
+      "apk_file": "EmpurraCaixa-v1.0.1-SemAuth.apk",
+      "apk_version": "v1.0.1",
+      "apk_size_mb": 2.4,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1KqH89QU_TScYxGMHtxw4Yqj_19oEthRf&export=download&confirm=t"
     },
     {
       "brand": "DPCorp",
@@ -1468,12 +1468,12 @@
       "route": "/projetos/libera-o-rei",
       "slug": "libera-o-rei",
       "summary": "Libera o Rei: Deslize a corte e leve o rei até a saída em 6 fases com solução garantida. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.0",
+      "version": "v1.0.1",
       "visibility": "public",
-      "apk_file": "LiberaORei-v1.0.0-SemAuth.apk",
-      "apk_version": "v1.0.0",
-      "apk_size_mb": 2.34,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=14jBIpL1kSotuXpAzTuYNOWOzg0TV17I8&export=download&confirm=t"
+      "apk_file": "LiberaORei-v1.0.1-SemAuth.apk",
+      "apk_version": "v1.0.1",
+      "apk_size_mb": 2.4,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=17awjLg18cFTqlsngtx09zpnQjHRfoxt5&export=download&confirm=t"
     },
     {
       "brand": "DPCorp",
@@ -1525,12 +1525,12 @@
       "route": "/projetos/peixe-faminto",
       "slug": "peixe-faminto",
       "summary": "Peixe Faminto: Coma os menores para crescer e fuja dos grandões no fundo do rio. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.0.0",
+      "version": "v1.0.1",
       "visibility": "public",
-      "apk_file": "PeixeFaminto-v1.0.0-SemAuth.apk",
-      "apk_version": "v1.0.0",
-      "apk_size_mb": 2.32,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1ty0tYotsGWV3MlY57hTGqKtXac165bVJ&export=download&confirm=t"
+      "apk_file": "PeixeFaminto-v1.0.1-SemAuth.apk",
+      "apk_version": "v1.0.1",
+      "apk_size_mb": 2.38,
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=11JYiP_-vwZUfQmLmc2xi7cn3NMxCs_IS&export=download&confirm=t"
     },
     {
       "brand": "DPCorp",
@@ -1602,13 +1602,13 @@
       "route": "/projetos/manda-verbo",
       "slug": "manda-verbo",
       "summary": "Inglês e espanhol para brasileiros falando desde o dia 1: 5 trilhas (Viagem, Estudo, Trabalho, Vida fora e Espanhol inicial), 56 missões e 224 frases, microfone com correção do que faltou, revisão espaçada, offline, celular e Fire TV.",
-      "version": "1.1.0",
+      "version": "v1.1.1",
       "visibility": "public",
-      "apk_file": "MandaVerbo-v1.1.0-SemAuth.apk",
-      "apk_version": "v1.1.0",
-      "apk_size_mb": 2.41,
+      "apk_file": "MandaVerbo-v1.1.1-SemAuth.apk",
+      "apk_version": "v1.1.1",
+      "apk_size_mb": 2.32,
       "fire_tv": true,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1dVFrUXLGVaFmXm-AKC1DkEH2mwzFdz3H&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1mz-jYvYhTIkxAN8xX2bXwQe8h2B0Y7xR&export=download&confirm=t"
     },
     {
       "brand": "DPCorp",
