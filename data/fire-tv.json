@@ -29,12 +29,6 @@
       "validated": "2026-12-16"
     },
     {
-      "slug": "dpsysdoctor",
-      "name": "Doutor do Aparelho",
-      "version": "1.4.0",
-      "validated": "2026-12-16"
-    },
-    {
       "slug": "sabe-mais",
       "name": "Sabe Mais",
       "version": "1.0.9",
@@ -44,6 +38,12 @@
       "slug": "aconchego",
       "name": "Aconchego",
       "version": "1.6.10",
+      "validated": "2026-12-16"
+    },
+    {
+      "slug": "dpsysdoctor",
+      "name": "Doutor do Aparelho",
+      "version": "1.4.0",
       "validated": "2026-12-16"
     }
   ]
