@@ -1,6 +1,6 @@
 window.DPCORP_TOTAL_ASSETS = 31;
 /* Portal DPCorp — Service Worker Offline-First v5.0 */
-const CACHE_NAME = 'dpcorp-portal-v7';
+const CACHE_NAME = 'dpcorp-portal-v8';
 const CORE_SHELL = [
   '/',
   '/index.html',
@@ -17,7 +17,6 @@ const CORE_SHELL = [
   '/hub/index.html',
   '/hub/sentinel.html',
   '/modulos/escalaflow/index.html',
-  '/modulos/escalaflow/logo.jpg',
   '/modulos/girosync/index.html',
   '/modulos/fiscal-margem/index.html',
   '/modulos/omnidesk/index.html',
