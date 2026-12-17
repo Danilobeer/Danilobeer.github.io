@@ -1,12 +1,12 @@
 {
   "app": "CaixaPronta",
   "package": "br.com.dpcorp.dpcomercio",
-  "version": "1.0.8",
-  "versionName": "1.0.8",
-  "versionCode": 9,
+  "version": "1.0.9",
+  "versionName": "1.0.9",
+  "versionCode": 10,
   "date": "2026-12-17",
-  "apk": "DPComercio-v1.0.8-SemAuth.apk",
-  "changelog": "CaixaPronta v1.0.8: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1yQgvwVj4tUv9ls7T4mUHtu8I188Fp8TH&export=download&confirm=t",
+  "apk": "DPComercio-v1.0.9-SemAuth.apk",
+  "changelog": "CaixaPronta v1.0.9: Identidade revisada e selo Pronto para Fire TV validado (D-pad 1920x1080 + celular 412px, zero erro JS); rodapé com a versão correta. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=11YdFpw9W7T5Y5hq_Qq_tnWlgo-zBvl_Z&export=download&confirm=t",
   "apkSize": 2634335
 }

@@ -1,12 +1,12 @@
 {
   "app": "CapaPronta",
   "package": "br.com.dpcorp.dpcapas",
-  "version": "1.0.9",
-  "versionName": "1.0.9",
-  "versionCode": 10,
+  "version": "1.0.10",
+  "versionName": "1.0.10",
+  "versionCode": 11,
   "date": "2026-12-17",
-  "apk": "DPCapas-v1.0.9-SemAuth.apk",
-  "changelog": "CapaPronta v1.0.9: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1mtRgD69K7RxagLpfCCPPGb-gxz-iceqL&export=download&confirm=t",
-  "apkSize": 2556511
+  "apk": "DPCapas-v1.0.10-SemAuth.apk",
+  "changelog": "CapaPronta v1.0.10: Identidade revisada e selo Pronto para Fire TV validado (D-pad 1920x1080 + celular 412px, zero erro JS); rodapé com a versão correta. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1XeyoRiHM6R3j66g39WeCH2WAwZEeL-Mj&export=download&confirm=t",
+  "apkSize": 2601567
 }

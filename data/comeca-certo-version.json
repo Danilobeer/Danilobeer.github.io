@@ -1,15 +1,12 @@
 {
   "app": "Começa Certo",
   "package": "br.com.dpcorp.comecacerto",
-  "version": "1.1.2",
-  "versionName": "1.1.2",
-  "versionCode": 4,
+  "version": "1.1.3",
+  "versionName": "1.1.3",
+  "versionCode": 5,
   "date": "2026-12-17",
-  "apk": "ComecaCerto-v1.1.2-SemAuth.apk",
-  "changelog": "Começa Certo v1.1.2: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados. Download publico liberado em 17/12/2026.",
-  "apkSize": 2507298,
-  "downloadPublico": "liberado",
-  "status": "liberado",
-  "nota": "Download público liberado por decisão de 17/12/2026, na hospedagem pública separada de APKs.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1984BxblRiJrfFrcPTbaews9o4tLbt5O2&export=download&confirm=t"
+  "apk": "ComecaCerto-v1.1.3-SemAuth.apk",
+  "changelog": "Começa Certo v1.1.3: Identidade revisada, tema automático, manual anotado recapturado, ícone adaptive e selo Pronto para Fire TV validado (D-pad + celular, zero erro JS). Instala por cima, dados preservados.",
+  "apkSize": 2598514,
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1i32CKaJKJMGdYKJ1qazp8KPABmXFkJZf&export=download&confirm=t"
 }

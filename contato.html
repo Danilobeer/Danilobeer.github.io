@@ -417,7 +417,7 @@
         return;
       }
 
-      const dest = ["danilo", "pinheiro"].join(".") + "@" + ["alunos", "ifsuldeminas", "edu", "br"].join(".");
+      const dest = "grupodpcore@gmail.com";
       const subject = encodeURIComponent("[DPCorp] " + assunto + " — " + nome);
       const body = encodeURIComponent("Nome: " + nome + "\nE-mail para retorno: " + email + "\nAssunto: " + assunto + "\n\n" + mensagem);
       window.location.href = "mailto:" + dest + "?subject=" + subject + "&body=" + body;

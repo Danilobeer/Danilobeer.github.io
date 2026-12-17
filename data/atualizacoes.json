@@ -1732,6 +1732,30 @@
       "route": "/projetos/comeca-certo",
       "kind": "atualizacao",
       "changes": "Download público do Começa Certo v1.1.2 liberado em 17/12/2026: botão Baixar APK na página, link na ficha técnica e nos dados do portal, APK na hospedagem pública separada."
+    },
+    {
+      "title": "PiraCidade — Em Araras, Operação Impacto captura pessoa condenada por tráfico de drogas, em 17/12/2026",
+      "version": "portal",
+      "date": "2026-12-17",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 17/12/2026: em Araras, Operação Impacto captura pessoa condenada por tráfico de drogas (notícia de 17/12/2026), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "Identidade visual revisada em 24 aplicativos + selo Fire TV",
+      "version": "17/12/2026",
+      "date": "2026-12-17",
+      "route": "/fire-tv",
+      "kind": "atualizacao",
+      "changes": "Pode Gastar, CaixaPronta, CapaPronta, Retoca, CortaCena, Decupagem, PreçoCerto Pro, PingRadar, Rede em Foco, Higiene Digital, Silêncio Total, TurnoCerto, EscalaFlow 5x2, GiroSync Global, Margem Livre, Protocolo, FalaPro, Rascunho, KineticPulse, Começa Certo, Look BrewLab 4.0, Ponto de Partida, AEGIS Lab Rede e Central DPCorp com identidade própria revisada, manual anotado e selo Pronto para Fire TV validado; Proa Livre, Arquivo Fácil, Mochila Boa, NoAr e Toque Certo revalidados. Instala por cima, dados preservados."
+    },
+    {
+      "title": "PiraCidade — Pelo segundo ano, graduação em Medicina de Piracicaba fica com avaliação baixa no Enamed, em 17/12/2026",
+      "version": "portal",
+      "date": "2026-12-17",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 17/12/2026: pelo segundo ano, graduação em Medicina de Piracicaba fica com avaliação baixa no Enamed (notícia de 17/12/2026), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }

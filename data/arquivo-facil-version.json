@@ -1,14 +1,14 @@
 {
   "app": "Arquivo Fácil",
   "package": "br.com.dpcorp.dpfiles",
-  "version": "2.5.0",
-  "versionName": "2.5.0",
-  "versionCode": 39,
+  "version": "2.5.1",
+  "versionName": "2.5.1",
+  "versionCode": 40,
   "date": "2026-12-17",
-  "apk": "DPFiles-v2.5.0-SemAuth.apk",
-  "changelog": "Arquivo Fácil v2.5.0: nova aba Aplicativos — lista os apps instalados com ícone, versão e tamanho, busca e ordenação, abrir, detalhes nas configurações, compartilhar APK e desinstalação em massa por fila (marque vários, confirme a lista; o Android confirma um por um, sem remoção silenciosa; apps de sistema protegidos). Instala por cima, dados preservados.",
+  "apk": "DPFiles-v2.5.1-SemAuth.apk",
+  "changelog": "Arquivo Fácil v2.5.1: Correção da deriva pós-rebuild: navegação D-pad do gate validada de novo (1920x1080 + celular 412px, zero erro JS), selo Pronto para Fire TV na versão atual e versão exibida sincronizada. Instala por cima, dados preservados.",
   "fire_tv": true,
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1WzKjb75h2crQ6pzvHDlTbYuwPXlVF5z0&export=download&confirm=t",
-  "apkSize": 2818655,
-  "sha256": "af4c32f539a2dc50af4b11976d7f74d2c46226b5c7b7a3ab9dc25b1cb3daba76"
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1brQN7DHIa31r_-BrCsMHmTHzndD_DxyJ&export=download&confirm=t",
+  "apkSize": 2814559,
+  "sha256": "475267f6aa938a68ef3d54002fa7d280a60f825251a5a0162c174a39bc7bbc8a"
 }

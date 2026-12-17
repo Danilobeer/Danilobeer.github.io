@@ -1,6 +1,6 @@
 {
   "canonical_origin": "https://danilobeer.github.io/",
-  "generated_at": "2026-12-16T02:00:00-03:00",
+  "generated_at": "2026-12-17T06:00:00-03:00",
   "public_assets": 82,
   "schema_version": "6.5-public",
   "total_assets": 84,
@@ -18,20 +18,20 @@
       "route": "/projetos/dpcorp-command-center",
       "slug": "dpcorp-command-center",
       "summary": "Hub de comando do ecossistema: lançar e instalar apps, saúde do aparelho, perfis locais e Configurações — tudo offline, sem conta e sem nuvem obrigatória.",
-      "version": "v2.5.8",
+      "version": "v2.5.9",
       "visibility": "public",
-      "apk_file": "DPCorpCommandCenter-v2.5.8-SemAuth.apk",
-      "apk_version": "v2.5.8",
+      "apk_file": "DPCorpCommandCenter-v2.5.9-SemAuth.apk",
+      "apk_version": "v2.5.9",
       "apk_size_mb": 2.35,
       "fire_tv": true,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1XcBilNCSFI_J_W7LBmRe6u23aZKhfS6N&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1XdCC7hQbqaZbAbyx9oGkuPuyOQjaQ65h&export=download&confirm=t"
     },
     {
-      "apk_file": "AEGIS_CORE-v1.0.15-SemAuth.apk",
+      "apk_file": "AEGIS_CORE-v1.0.16-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.41,
+      "apk_size_mb": 2.49,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.15",
+      "apk_version": "v1.0.16",
       "brand": "DPCorp",
       "cat_key": "seguranca",
       "category": "Segurança · Privacidade Mobile",
@@ -43,16 +43,17 @@
       "route": "/projetos/aegis-core",
       "slug": "aegis-core",
       "summary": "Auditoria local de higiene do aparelho (Higiene Digital) e gestor local de listas de bloqueio (Silêncio Total) — tudo offline, sem conta.",
-      "version": "Higiene Digital v1.0.15 · Silêncio Total v1.0.15",
+      "version": "Higiene Digital v1.0.16 · Silêncio Total v1.0.16",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1X_5Wl_7BQn5-FhQ27iPiaev6ElXaKS5t&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1QsxQeJz-FpaAS0rowF5c0r14bpsh7MMe&export=download&confirm=t",
+      "fire_tv": true
     },
     {
-      "apk_file": "DPNetControl-v2.1.16-SemAuth.apk",
+      "apk_file": "DPNetControl-v2.1.17-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.41,
+      "apk_size_mb": 2.45,
       "apk_target_sdk": 34,
-      "apk_version": "v2.1.16",
+      "apk_version": "v2.1.17",
       "brand": "DPCorp",
       "cat_key": "seguranca",
       "category": "Segurança & Rede",
@@ -64,9 +65,10 @@
       "route": "/projetos/dpnetcontrol",
       "slug": "dpnetcontrol",
       "summary": "Ferramentas de rede: ping real, teste rápido, varredura da LAN e calculadora de sub-rede — tudo local, sem conta.",
-      "version": "v2.1.16",
+      "version": "v2.1.17",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1g43Cr-ozaxVTdPL44aMuOvmZq1Yk--EM&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1PX4NCr2JOi7dW62ITDNRLtYyynlU-yWO&export=download&confirm=t",
+      "fire_tv": true
     },
     {
       "brand": "DPCorp",
@@ -89,11 +91,11 @@
       "apk_download_url": "https://drive.usercontent.google.com/download?id=1vMwOeA8hzxm8NYaGYjS2Y9Y1kfJDukIX&export=download&confirm=t"
     },
     {
-      "apk_file": "DPFiles-v2.5.0-SemAuth.apk",
+      "apk_file": "DPFiles-v2.5.1-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.69,
+      "apk_size_mb": 2.68,
       "apk_target_sdk": 34,
-      "apk_version": "v2.5.0",
+      "apk_version": "v2.5.1",
       "brand": "DPCorp",
       "cat_key": "android",
       "category": "Produtividade · Arquivos",
@@ -105,17 +107,17 @@
       "route": "/projetos/dp-files",
       "slug": "dp-files",
       "summary": "Gerenciador de arquivos e aplicativos: Downloads, Documentos, Imagens, Vídeos e Músicas, busca sem acento, abrir, visualizar, compartilhar, renomear, excluir e gerenciar apps instalados com desinstalação em massa por fila.",
-      "version": "v2.5.0",
+      "version": "v2.5.1",
       "visibility": "public",
       "fire_tv": true,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1WzKjb75h2crQ6pzvHDlTbYuwPXlVF5z0&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1brQN7DHIa31r_-BrCsMHmTHzndD_DxyJ&export=download&confirm=t"
     },
     {
-      "apk_file": "DPRadar-v1.3.9-SemAuth.apk",
+      "apk_file": "DPRadar-v1.3.12-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.44,
+      "apk_size_mb": 2.59,
       "apk_target_sdk": 34,
-      "apk_version": "v1.3.9",
+      "apk_version": "v1.3.12",
       "brand": "DPCorp",
       "cat_key": "android",
       "category": "Android · Scanner POS",
@@ -127,8 +129,10 @@
       "route": "/projetos/dpradar",
       "slug": "dpradar",
       "summary": "Radar da sua conexão com identidade “Sinal Vivo” (v1.3.9): latência real com gráfico temporal, jitter, perda, alvos e alertas — tudo local, sem conta.",
-      "version": "v1.3.9",
-      "visibility": "public"
+      "version": "v1.3.12",
+      "visibility": "public",
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=159kbvbFOpm3EIi7X80t3Reql5crP0hsC&export=download&confirm=t",
+      "fire_tv": true
     },
     {
       "apk_file": "AuraCastTV-v1.4.8-SemAuth.apk",
@@ -206,11 +210,11 @@
       "visibility": "public"
     },
     {
-      "apk_file": "DPStudioIA-v1.0.14-SemAuth.apk",
+      "apk_file": "DPStudioIA-v1.0.15-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.38,
+      "apk_size_mb": 2.46,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.14",
+      "apk_version": "v1.0.15",
       "brand": "DPCorp",
       "cat_key": "ia",
       "category": "IA Generativa · Criação",
@@ -222,16 +226,17 @@
       "route": "/projetos/rascunho",
       "slug": "rascunho",
       "summary": "Estúdio de conteúdo: ideias com nota e data, roteiros versionados com palavras-chave e presets — sem IA real.",
-      "version": "v1.0.14",
+      "version": "v1.0.15",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=18GXBge4bY2rg2xuH0raNGTD8hSeNhksf&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=193aPXTsMCPFEAZ4AvyH2KqNrcCQfuas6&export=download&confirm=t",
+      "fire_tv": true
     },
     {
-      "apk_file": "TokLiveAssistantApp-v1.0.14-SemAuth.apk",
+      "apk_file": "TokLiveAssistantApp-v1.0.15-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.51,
+      "apk_size_mb": 2.48,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.14",
+      "apk_version": "v1.0.15",
       "brand": "DPCorp",
       "cat_key": "ia",
       "category": "IA & Live Streaming",
@@ -243,17 +248,17 @@
       "route": "/projetos/noar",
       "slug": "noar",
       "summary": "Assistente de live: teleprompter com roteiros salvos, cronômetro com cues que avisam, marcadores, checklist e histórico — sem transmissão. Pronto para Fire TV.",
-      "version": "v1.0.14",
+      "version": "v1.0.15",
       "visibility": "public",
       "fire_tv": true,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1Nd3si30VgmgY_xiIl8FXkUPh3Fk1ViDx&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=18USdN3XsA0BzWPAVEphloiCUkys_3fYF&export=download&confirm=t"
     },
     {
-      "apk_file": "EscalaFlow5x2-v1.3.11-SemAuth.apk",
+      "apk_file": "EscalaFlow5x2-v1.3.12-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.51,
+      "apk_size_mb": 2.59,
       "apk_target_sdk": 34,
-      "apk_version": "v1.3.11",
+      "apk_version": "v1.3.12",
       "brand": "DPCorp",
       "cat_key": "operacoes",
       "category": "Operações · Escalas 5x2",
@@ -265,16 +270,17 @@
       "route": "/projetos/escalaflow",
       "slug": "escalaflow",
       "summary": "Gestão de escalas 5x2 para lojas: geração automática, folga fixa semanal, trocas e envio por WhatsApp — sem login no app.",
-      "version": "v1.3.11",
+      "version": "v1.3.12",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1zmalXqArBHfF_6MKvB2KZFPWi1qAEj96&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1okAXcX-RNdmBg9szWaD799sujWo2D5na&export=download&confirm=t",
+      "fire_tv": true
     },
     {
-      "apk_file": "GiroSyncGlobal-v2.0.12-SemAuth.apk",
+      "apk_file": "GiroSyncGlobal-v2.0.13-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.44,
+      "apk_size_mb": 2.59,
       "apk_target_sdk": 34,
-      "apk_version": "v2.0.12",
+      "apk_version": "v2.0.13",
       "brand": "DPCorp",
       "cat_key": "operacoes",
       "category": "Operações · Inventário AR & SOC 1",
@@ -286,9 +292,10 @@
       "route": "/projetos/girosync",
       "slug": "girosync",
       "summary": "Inventário e giro de estoque: contagem cega por zona, Curva ABC e etiquetas de código de barras — dados só no aparelho.",
-      "version": "v2.0.12",
+      "version": "v2.0.13",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1jm5z2FeOOlrPQ5qd_kIII7zOfWhir_Zc&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1afyVmFXYhciN91qqT3vbRBF6oNclWP64&export=download&confirm=t",
+      "fire_tv": true
     },
     {
       "apk_file": "RBCTC_Journal-v1.0.14-SemAuth.apk",
@@ -309,14 +316,15 @@
       "summary": "Revista Brasileira de Ciência e Tecnologia Cervejeira — Diamond Open Access em PT/EN/ES. Apps Journal v1.0.14 e Portal v1.1.5 na identidade definida (azul petróleo, âmbar e verde), 28 referências internacionais e 30 artigos republicados em acesso aberto (CC-BY 4.0).",
       "version": "Journal v1.0.14 · Portal v1.1.5",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1I0a38h0TDcVzbJyXDZFLWYyUq8usjfet&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1I0a38h0TDcVzbJyXDZFLWYyUq8usjfet&export=download&confirm=t",
+      "fire_tv": true
     },
     {
-      "apk_file": "DPVoIPCloudComm-v1.0.11-SemAuth.apk",
+      "apk_file": "DPVoIPCloudComm-v1.0.12-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.46,
+      "apk_size_mb": 2.53,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.11",
+      "apk_version": "v1.0.12",
       "brand": "DPCorp",
       "cat_key": "seguranca",
       "category": "Segurança · Voz Zero-Trust (ZTV)",
@@ -328,16 +336,17 @@
       "route": "/projetos/falapro",
       "slug": "falapro",
       "summary": "Console de ramais multi-tenant com verificação SAS, PTT e TOTP do Gatekeeper — chamadas simuladas, sem servidor SIP.",
-      "version": "v1.0.11",
+      "version": "v1.0.12",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1xJSrcUciIpb7jSZgifI2AW4rpNwLsAaG&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1KNfxSm8p6pLDk_Swm-STZTLrKPBGT-oL&export=download&confirm=t",
+      "fire_tv": true
     },
     {
-      "apk_file": "LookBrewLab40-v1.1.12-SemAuth.apk",
+      "apk_file": "LookBrewLab40-v1.1.13-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.49,
+      "apk_size_mb": 2.56,
       "apk_target_sdk": 34,
-      "apk_version": "v1.1.12",
+      "apk_version": "v1.1.13",
       "brand": "Look Beer®",
       "cat_key": "midia",
       "category": "Engenharia Cervejeira & IoT",
@@ -349,16 +358,17 @@
       "route": "/projetos/look-brewlab",
       "slug": "look-brewlab",
       "summary": "Console de brassagem: lotes com OG/FG, ABV, APPCC e SHA-256 — agora com IBU (Tinseth/Rager) e cor SRM/EBC, e exportação científica anonimizada para a RBCTC.",
-      "version": "v1.1.12",
+      "version": "v1.1.13",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1_6eXtfoRurHi_IzZlzWcv6rRrBLUyBop&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1DJlF0E0My5dH0513tc2HhhTdbeaPnACe&export=download&confirm=t",
+      "fire_tv": true
     },
     {
-      "apk_file": "DPShiftOps-v1.0.13-SemAuth.apk",
+      "apk_file": "DPShiftOps-v1.0.14-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.4,
+      "apk_size_mb": 2.45,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.13",
+      "apk_version": "v1.0.14",
       "brand": "DPCorp",
       "cat_key": "operacoes",
       "category": "Operações · Força de Trabalho 5x2",
@@ -370,16 +380,17 @@
       "route": "/projetos/dp-shift-ops",
       "slug": "dp-shift-ops",
       "summary": "Escalas 5x2 em rodízio: folgas semanais recorrentes, trocas com aprovação e validação de interjornada — sugestão operacional.",
-      "version": "v1.0.13",
+      "version": "v1.0.14",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1WJVrSgA13OhjXBpsRAMhuQ555M-oLOOs&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1LVrj82nLXTNSf9L4As6YykeHnNKmQIt8&export=download&confirm=t",
+      "fire_tv": true
     },
     {
-      "apk_file": "CoreStudioFlow-v1.0.15-SemAuth.apk",
+      "apk_file": "CoreStudioFlow-v1.0.16-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_size_mb": 2.4,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.15",
+      "apk_version": "v1.0.16",
       "brand": "Core Studios",
       "cat_key": "midia",
       "category": "Mídia · Esteira FFmpeg & SHA-256",
@@ -391,16 +402,17 @@
       "route": "/projetos/decupagem",
       "slug": "decupagem",
       "summary": "Organize vídeos do roteiro à entrega (v1.0.11): começo guiado em linguagem simples, exemplo pronto de um toque, projetos com modelos, quadro de tarefas e fila de entrega (simulação local, sem render real) — offline, sem conta.",
-      "version": "v1.0.15",
+      "version": "v1.0.16",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1w7JJAhWgx8kOn0DE2rg4HnKHeRZBJQrN&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1G7e_nN8ZvjO_2ogfb8rAqCqZ4nighYlf&export=download&confirm=t",
+      "fire_tv": true
     },
     {
-      "apk_file": "DPOmniDeskIA-v1.0.12-SemAuth.apk",
+      "apk_file": "DPOmniDeskIA-v1.0.13-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.41,
+      "apk_size_mb": 2.52,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.12",
+      "apk_version": "v1.0.13",
       "brand": "DPCorp",
       "cat_key": "ia",
       "category": "IA · Atendimento Multi-Fila Isolado",
@@ -412,16 +424,17 @@
       "route": "/projetos/protocolo",
       "slug": "protocolo",
       "summary": "Central de atendimento multi-fila: tickets com etiquetas, SLA, respostas prontas e copiloto local — sem IA real.",
-      "version": "v1.0.12",
+      "version": "v1.0.13",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1k4oJpo58lH8qweRVc66zeIaZd8lwxpqW&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1EqV4upNx92NffOJchdaovRcwgJPvkizM&export=download&confirm=t",
+      "fire_tv": true
     },
     {
-      "apk_file": "DPFiscalMargem-v1.0.11-SemAuth.apk",
+      "apk_file": "DPFiscalMargem-v1.0.12-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.39,
+      "apk_size_mb": 2.51,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.11",
+      "apk_version": "v1.0.12",
       "brand": "DPCorp",
       "cat_key": "operacoes",
       "category": "Operações · Fiscal NF-e & Margem",
@@ -433,9 +446,10 @@
       "route": "/projetos/fiscal-margem",
       "slug": "fiscal-margem",
       "summary": "Simulador fiscal e de margem com dinheiro exato em centavos: preço reverso, ponto de equilíbrio e matriz de SKUs.",
-      "version": "v1.0.11",
+      "version": "v1.0.12",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=19tK4cuWBIG2Gun5bZQIsUt2tvzpDnbLk&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1QekGT_1h_JzNPU8GtVROLRHH_u1wzdHG&export=download&confirm=t",
+      "fire_tv": true
     },
     {
       "apk_file": "LookBeer-v1.1.0-SemAuth.apk",
@@ -475,11 +489,11 @@
       "visibility": "public"
     },
     {
-      "apk_file": "KineticPulse-v1.0.15-SemAuth.apk",
+      "apk_file": "KineticPulse-v1.0.16-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.54,
+      "apk_size_mb": 2.69,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.15",
+      "apk_version": "v1.0.16",
       "brand": "DPCorp",
       "cat_key": "android",
       "category": "Android · Performance & Háptica",
@@ -491,16 +505,17 @@
       "route": "/projetos/kinetic-pulse",
       "slug": "kinetic-pulse",
       "summary": "Teste de toque e latência: gráfico de 30 medições, modo reação e sessão WALT de 20 toques — sem calibração de hardware.",
-      "version": "v1.0.15",
+      "version": "v1.0.16",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1TexhjuNS-0awBx2jvwlN8kfBbZ1qMqbk&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1JJHZzqUyDa3ZwEPo4Tl8SvbVMOk5ULVF&export=download&confirm=t",
+      "fire_tv": true
     },
     {
-      "apk_file": "PulseTap_AOSP-v1.0.15-SemAuth.apk",
+      "apk_file": "PulseTap_AOSP-v1.0.16-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.34,
+      "apk_size_mb": 2.49,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.15",
+      "apk_version": "v1.0.16",
       "brand": "DPCorp",
       "cat_key": "android",
       "category": "Android · Teste de toque",
@@ -512,10 +527,10 @@
       "route": "/projetos/touchlab",
       "slug": "touchlab",
       "summary": "Sua tela responde? Latência, reação, multitoque, arrasto, grade de pontos mortos e medição nativa — sessões comparáveis, sem calibração de hardware.",
-      "version": "v1.0.15",
+      "version": "v1.0.16",
       "visibility": "public",
       "fire_tv": true,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=17EnFKwxJMosh_ywAmgpaJc5VReWU1Mom&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=137JYhuIdNC56HWWvk1lVwm_ZRWPcW2Jf&export=download&confirm=t"
     },
     {
       "brand": "DPGames",
@@ -559,12 +574,13 @@
       "route": "/projetos/preco-certo-pro",
       "slug": "preco-certo-pro",
       "summary": "Consultor mobile de preços e conferência operacional para varejo e equipes comerciais.",
-      "version": "v1.4.7",
+      "version": "v1.4.8",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1q_6-15IIGiyVNGAJmKRXwVGchFOVWwXJ&export=download&confirm=t",
-      "apk_file": "PrecoCertoPro-v1.4.7-release.apk",
-      "apk_version": "v1.4.7",
-      "apk_size_mb": 0.4
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=16buIkqrg0i3a90PgVvLEt-pFE8J4-oqg&export=download&confirm=t",
+      "apk_file": "PrecoCertoPro-v1.4.8-release.apk",
+      "apk_version": "v1.4.8",
+      "apk_size_mb": 0.37,
+      "fire_tv": true
     },
     {
       "brand": "DPCorp",
@@ -578,12 +594,13 @@
       "route": "/projetos/nosso-portal-app",
       "slug": "nosso-portal-app",
       "summary": "Aplicativo Android oficial do Portal DPCorp para acesso rápido às vitrines, consoles e status.",
-      "version": "v2.0.6",
+      "version": "v2.0.7",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1BEP_fUwF6JwPJIYJaDmd-sC_HjHQhNyI&export=download&confirm=t",
-      "apk_file": "DPCorpSuperApp-v2.0.6-SemAuth.apk",
-      "apk_version": "v2.0.6",
-      "apk_size_mb": 2.52
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=11ziInYLYTiOPEr9YerggbbK8ZHgRwvJz&export=download&confirm=t",
+      "apk_file": "DPCorpSuperApp-v2.0.7-SemAuth.apk",
+      "apk_version": "v2.0.7",
+      "apk_size_mb": 2.61,
+      "fire_tv": true
     },
     {
       "apk_file": "DPRafael-v1.0.14-SemAuth.apk",
@@ -608,11 +625,11 @@
       "apk_download_url": "https://drive.usercontent.google.com/download?id=1YJ0uc5x-dF11wu4Q5kWrEZ0jV-Dk1sQL&export=download&confirm=t"
     },
     {
-      "apk_file": "DPFinancas-v1.0.10-SemAuth.apk",
+      "apk_file": "DPFinancas-v1.0.11-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_size_mb": 2.93,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.10",
+      "apk_version": "v1.0.11",
       "brand": "DPCorp",
       "cat_key": "operacoes",
       "category": "Finanças · Pessoal & PME",
@@ -624,16 +641,17 @@
       "route": "/projetos/pode-gastar",
       "slug": "pode-gastar",
       "summary": "Controle financeiro pessoal offline com semáforo do bolso: o envelope da semana em verde/amarelo/vermelho, Safe-to-Spend, patrimônio líquido, planejador de dívidas avalanche/bola de neve, contas fixas, metas, valores emprestados e manual visual anotado com prints numerados — em reais, sem conta e sem nuvem obrigatória.",
-      "version": "v1.0.10",
+      "version": "v1.0.11",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1vktfWhHI5cLr_0I0l-PXHMR132xVez7_&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1eR3bG6p_apOvrY3fOHkjRcDc48YvIRjV&export=download&confirm=t",
+      "fire_tv": true
     },
     {
-      "apk_file": "DPCurta-v1.0.11-SemAuth.apk",
+      "apk_file": "DPCurta-v1.0.12-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_size_mb": 2.4,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.11",
+      "apk_version": "v1.0.12",
       "brand": "DPCorp",
       "cat_key": "android",
       "category": "Android · Edição de Vídeo",
@@ -645,16 +663,17 @@
       "route": "/projetos/corta-cena",
       "slug": "corta-cena",
       "summary": "Editor de vídeo offline que se explica sozinho (v1.0.8): começo guiado com exemplo pronto, corte por toque (dividir no ponto, aparar deslizando), volume/velocidade/fade por clipe, música de fundo, desfazer e exportação MP4/WebM com compartilhar — sem conta.",
-      "version": "v1.0.11",
+      "version": "v1.0.12",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1Wcd3SE-PB2OFFgTELeNL3n0Q7kNRth23&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1YWhqq_JMBGhuQKktgoFPE9Ul2OrVXBt5&export=download&confirm=t",
+      "fire_tv": true
     },
     {
-      "apk_file": "DPEditorFoto-v1.0.12-SemAuth.apk",
+      "apk_file": "DPEditorFoto-v1.0.13-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 6.87,
+      "apk_size_mb": 6.86,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.12",
+      "apk_version": "v1.0.13",
       "brand": "DPCorp",
       "cat_key": "android",
       "category": "Android · Edição de Fotos",
@@ -666,16 +685,17 @@
       "route": "/projetos/retoca",
       "slug": "retoca",
       "summary": "Editor de fotos completo e offline (v1.0.8): identidade coral e violeta, tela inicial com projetos recentes, corte com proporções, desenho, formas, texto e 10 filtros — sem conta e sem nuvem obrigatória. Troca de Rosto Simples no aparelho. Configurações com botão fechar visível e aviso de atualização ao abrir.",
-      "version": "v1.0.12",
+      "version": "v1.0.13",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1nSt73YKBciaRoROYwItKkWqzc1LhgT7W&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1dSgWk6an8GR79UWAWRtYV8ybpv_x3fNv&export=download&confirm=t",
+      "fire_tv": true
     },
     {
-      "apk_file": "DPCapas-v1.0.9-SemAuth.apk",
+      "apk_file": "DPCapas-v1.0.10-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.44,
+      "apk_size_mb": 2.48,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.9",
+      "apk_version": "v1.0.10",
       "brand": "DPCorp",
       "cat_key": "android",
       "category": "Android · Design & Capas",
@@ -687,9 +707,10 @@
       "route": "/projetos/capa-pronta",
       "slug": "capa-pronta",
       "summary": "Criador de capas e thumbnails offline com identidade “Estúdio de Capas” (v1.0.7): 12 estilos prontos, molduras de dispositivo, formatos por destino e exportação em lote.",
-      "version": "v1.0.9",
+      "version": "v1.0.10",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1mtRgD69K7RxagLpfCCPPGb-gxz-iceqL&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1XeyoRiHM6R3j66g39WeCH2WAwZEeL-Mj&export=download&confirm=t",
+      "fire_tv": true
     },
     {
       "apk_file": "DPJogos-v1.1.0-SemAuth.apk",
@@ -912,11 +933,11 @@
       "fire_tv": true
     },
     {
-      "apk_file": "Dpify-v1.0.14-SemAuth.apk",
+      "apk_file": "Dpify-v1.0.15-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.32,
+      "apk_size_mb": 2.58,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.14",
+      "apk_version": "v1.0.15",
       "brand": "DPCorp",
       "cat_key": "android",
       "category": "Produtividade · Arquivos",
@@ -928,17 +949,17 @@
       "route": "/projetos/dpify",
       "slug": "dpify",
       "summary": "Arquivos, partilha e notas numa mochila so: pastas autorizadas pelo seletor do Android, busca, favoritos, recentes, pre-visualizacao e historico — tudo local, sem nuvem.",
-      "version": "v1.0.14",
+      "version": "v1.0.15",
       "visibility": "public",
       "fire_tv": true,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1PFqQWMelgYGPlFNRh5pFUwtDQqKojptW&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1XLsbvrpadwunfYD9QG-vlTxtbQS7eJbK&export=download&confirm=t"
     },
     {
-      "apk_file": "DPComercio-v1.0.8-SemAuth.apk",
+      "apk_file": "DPComercio-v1.0.9-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_size_mb": 2.51,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.8",
+      "apk_version": "v1.0.9",
       "brand": "DPCorp",
       "cat_key": "operacoes",
       "category": "Comercial · Gestão & PDV",
@@ -950,16 +971,17 @@
       "route": "/projetos/caixa-pronta",
       "slug": "caixa-pronta",
       "summary": "PDV e gestão comercial offline com identidade “Balcão Vivo” (v1.0.6): vender no balcão, estoque, fiado, orçamentos, contas e relatórios em reais — sem conta e sem nuvem obrigatória.",
-      "version": "v1.0.8",
+      "version": "v1.0.9",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1yQgvwVj4tUv9ls7T4mUHtu8I188Fp8TH&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=11YdFpw9W7T5Y5hq_Qq_tnWlgo-zBvl_Z&export=download&confirm=t",
+      "fire_tv": true
     },
     {
-      "apk_file": "DPPontoDePartida-v1.0.8-SemAuth.apk",
+      "apk_file": "DPPontoDePartida-v1.0.9-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.46,
+      "apk_size_mb": 2.54,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.8",
+      "apk_version": "v1.0.9",
       "brand": "DPCorp",
       "cat_key": "operacoes",
       "category": "Viagem · Planejamento & Roteiro",
@@ -971,9 +993,10 @@
       "route": "/projetos/ponto-de-partida",
       "slug": "ponto-de-partida",
       "summary": "Planejador de viagens offline: roteiro dia a dia, voos, hotéis, aeroporto, câmbio, salas VIP, tradução, milhas e orçamento — sem conta, sem nuvem obrigatória, identidade própria Mapa de Papel.",
-      "version": "v1.0.8",
+      "version": "v1.0.9",
       "visibility": "public",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1bLIYkN2cJkjchGQQjbeZz15hc0ijhwqO&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=10cjCjb7zXpCJvnscfF3T2m8K4e23AZ1m&export=download&confirm=t",
+      "fire_tv": true
     },
     {
       "apk_file": "GirassolCalmo-v1.1.0-SemAuth.apk",
@@ -1609,13 +1632,14 @@
       "route": "/projetos/comeca-certo",
       "slug": "comeca-certo",
       "summary": "Agendamento e gestão para pequenos comerciantes iniciantes, com a marca de cada negócio e sem comissão: página pública, agenda, caixa, comissões e planos a partir de R$ 29,90 (demonstração/piloto offline, sem conta obrigatória); v1.1.2 com download público liberado.",
-      "version": "v1.1.2",
+      "version": "v1.1.3",
       "visibility": "public",
-      "apk_file": "ComecaCerto-v1.1.2-SemAuth.apk",
-      "apk_version": "v1.1.2",
-      "apk_size_mb": 2.39,
+      "apk_file": "ComecaCerto-v1.1.3-SemAuth.apk",
+      "apk_version": "v1.1.3",
+      "apk_size_mb": 2.48,
       "download_publico": "liberado",
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1984BxblRiJrfFrcPTbaews9o4tLbt5O2&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1i32CKaJKJMGdYKJ1qazp8KPABmXFkJZf&export=download&confirm=t",
+      "fire_tv": true
     },
     {
       "brand": "DPCorp",
@@ -1629,13 +1653,13 @@
       "route": "/projetos/proa-livre",
       "slug": "proa-livre",
       "summary": "Navegador leve para celular, computador e Fire TV: bloqueio de anúncios, QR code/imagem locais, descoberta e pareamento de aparelhos na rede, abas, favoritos, downloads, PiP e DLNA — sem conta e sem rastreador nosso.",
-      "version": "v1.3.4",
+      "version": "v1.3.5",
       "visibility": "public",
-      "apk_file": "ProaLivre-v1.3.4-SemAuth.apk",
-      "apk_version": "v1.3.4",
+      "apk_file": "ProaLivre-v1.3.5-SemAuth.apk",
+      "apk_version": "v1.3.5",
       "apk_size_mb": 3.07,
       "fire_tv": true,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=13stgbjK2C0y-cKWVBMiq5P4-2dnRGzNZ&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1qadkWfIUGQxYXPL3HNCaCaGzRY5BnWhZ&export=download&confirm=t"
     },
     {
       "brand": "DPCorp",
@@ -1669,14 +1693,15 @@
       "route": "/projetos/aegis-lab-rede",
       "slug": "aegis-lab-rede",
       "summary": "Laboratório de auditoria defensiva da sua rede Wi-Fi (v1.0.1): varredura real, você indica a sua rede e confirma autorização, e o app avalia criptografia, WPS, canal, sinal, clones Evil Twin e força da senha — nota e correções passo a passo, offline, sem login.",
-      "version": "v1.0.3",
+      "version": "v1.0.4",
       "visibility": "public",
-      "apk_file": "AegisLabRede-v1.0.3-SemAuth.apk",
-      "apk_version": "v1.0.3",
-      "apk_size_mb": 2.32,
+      "apk_file": "AegisLabRede-v1.0.4-SemAuth.apk",
+      "apk_version": "v1.0.4",
+      "apk_size_mb": 2.5,
       "apk_min_sdk": 24,
       "apk_target_sdk": 34,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1m6q2SS2agfVTkMafJqOtAmdESMdYCNGD&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1ywtDJ8HZJjyXJpjVpU0FChCRZSerm0Ia&export=download&confirm=t",
+      "fire_tv": true
     }
   ]
 }

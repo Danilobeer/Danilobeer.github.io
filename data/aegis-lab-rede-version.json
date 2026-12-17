@@ -1,12 +1,12 @@
 {
   "app": "AEGIS Lab Rede",
   "package": "br.com.dpcorp.aegislabrede",
-  "version": "1.0.3",
-  "versionName": "1.0.3",
-  "versionCode": 4,
+  "version": "1.0.4",
+  "versionName": "1.0.4",
+  "versionCode": 5,
   "date": "2026-12-17",
-  "apk": "AegisLabRede-v1.0.3-SemAuth.apk",
-  "apkSize": 2433570,
-  "changelog": "AEGIS Lab Rede v1.0.3: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1m6q2SS2agfVTkMafJqOtAmdESMdYCNGD&export=download&confirm=t"
+  "apk": "AegisLabRede-v1.0.4-SemAuth.apk",
+  "apkSize": 2623090,
+  "changelog": "AEGIS Lab Rede v1.0.4: Identidade revisada, tema automático, manual anotado recapturado, ícone adaptive e selo Pronto para Fire TV validado (D-pad + celular, zero erro JS). Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1ywtDJ8HZJjyXJpjVpU0FChCRZSerm0Ia&export=download&confirm=t"
 }

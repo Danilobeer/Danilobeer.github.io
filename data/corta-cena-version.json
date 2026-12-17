@@ -1,12 +1,12 @@
 {
   "app": "CortaCena",
   "package": "br.com.dpcorp.dpcurta",
-  "version": "1.0.11",
-  "versionName": "1.0.11",
-  "versionCode": 12,
+  "version": "1.0.12",
+  "versionName": "1.0.12",
+  "versionCode": 13,
   "date": "2026-12-17",
-  "apk": "DPCurta-v1.0.11-SemAuth.apk",
-  "changelog": "CortaCena v1.0.11: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1Wcd3SE-PB2OFFgTELeNL3n0Q7kNRth23&export=download&confirm=t",
+  "apk": "DPCurta-v1.0.12-SemAuth.apk",
+  "changelog": "CortaCena v1.0.12: Identidade revisada e selo Pronto para Fire TV validado (D-pad 1920x1080 + celular 412px, zero erro JS); rodapé com a versão correta. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1YWhqq_JMBGhuQKktgoFPE9Ul2OrVXBt5&export=download&confirm=t",
   "apkSize": 2511455
 }
