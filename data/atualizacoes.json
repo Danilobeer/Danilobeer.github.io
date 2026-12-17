@@ -1772,6 +1772,14 @@
       "route": "/projetos/dp-files",
       "title": "Arquivo Fácil",
       "version": "v2.5.2"
+    },
+    {
+      "title": "PiraCidade — Adolescente morre a facadas e jovem é apreendido em Rio Claro, em 17/12/2026",
+      "version": "portal",
+      "date": "2026-12-17",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 17/12/2026: adolescente morre a facadas e jovem é apreendido em Rio Claro (notícia de 17/12/2026), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }

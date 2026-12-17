@@ -2,6 +2,27 @@
   "_comment": "Fonte de dados da aba Novidades (/novidades). Ordem: do lançamento MAIS RECENTE para o mais antigo. Para anunciar um lançamento novo, adicione um objeto no TOPO desta lista (e, se quiser, um <item> no feed.xml). Campos: title, type (app|jogo|projeto|portal), version, date (AAAA-MM-DD), cover (capa em /assets — exibida quando o arquivo já estiver no GitHub; sem o arquivo, o cartão mostra o monograma), route, summary, badge.",
   "items": [
     {
+      "data": "2026-12-17",
+      "titulo": "PiraCidade — Adolescente morre a facadas e jovem é apreendido em Rio Claro, em 17/12/2026",
+      "texto": "Nova notícia no PiraCidade: adolescente morre a facadas e jovem é apreendido em Rio Claro, com crédito e link para a fonte original.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-17",
+      "titulo": "PiraCidade — Pelo segundo ano, graduação em Medicina de Piracicaba fica com avaliação baixa no Enamed, em 17/12/2026",
+      "texto": "Nova notícia no PiraCidade: pelo segundo ano, graduação em Medicina de Piracicaba fica com avaliação baixa no Enamed, com crédito e link para a fonte original.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-17",
+      "titulo": "PiraCidade — Em Araras, Operação Impacto captura pessoa condenada por tráfico de drogas, em 17/12/2026",
+      "texto": "Nova notícia no PiraCidade: em Araras, Operação Impacto captura pessoa condenada por tráfico de drogas, com crédito e link para a fonte original.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
       "data": "2026-12-16",
       "titulo": "PiraCidade — Colisão entre moto e caminhão deixa jovem morto em Conchal e corpo de mulher é localizado em casa na zona leste de Araras, em 16/12/2026",
       "texto": "Novas notícias no PiraCidade: colisão entre moto e caminhão deixa jovem de 23 anos morto em Conchal e corpo de mulher é localizado em casa na zona leste de Araras, com crédito e link para as fontes originais.",
