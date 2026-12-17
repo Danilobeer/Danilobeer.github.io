@@ -1,9 +1,8 @@
 window.DPCORP_TOTAL_ASSETS = 31;
-const CACHE_NAME = 'girosync-pwa-v205';
+const CACHE_NAME = 'girosync-pwa-v206';
 const OFFLINE_ASSETS = [
   '/modulos/girosync/',
   '/modulos/girosync/index.html',
-  '/modulos/girosync/logo.webp',
   '/modulos/girosync/manifest.webmanifest',
   '/modulos/girosync/produtos/beb_101_pet2l.webp',
   '/modulos/girosync/produtos/beb_102_lata350.webp',
