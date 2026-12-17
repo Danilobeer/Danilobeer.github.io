@@ -1,12 +1,12 @@
 {
   "app": "CaixaPronta",
   "package": "br.com.dpcorp.dpcomercio",
-  "version": "1.0.7",
-  "versionName": "1.0.7",
-  "versionCode": 8,
-  "date": "2026-12-16",
-  "apk": "DPComercio-v1.0.7-SemAuth.apk",
-  "changelog": "CaixaPronta v1.0.7: Login local com senha ao abrir: criar conta, entrar ou continuar como visitante. Conta 100% local (hash SHA-256 com salt), sem Firebase, sem nuvem e sem conta padrao; sessao lembrada por 30 dias neste aparelho e botao Perfil local para entrar/sair. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1f8DxZcd16-LmlHnE9NbB7Mo3b_YnI_ga&export=download&confirm=t",
-  "apkSize": 2609759
+  "version": "1.0.8",
+  "versionName": "1.0.8",
+  "versionCode": 9,
+  "date": "2026-12-17",
+  "apk": "DPComercio-v1.0.8-SemAuth.apk",
+  "changelog": "CaixaPronta v1.0.8: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1yQgvwVj4tUv9ls7T4mUHtu8I188Fp8TH&export=download&confirm=t",
+  "apkSize": 2634335
 }

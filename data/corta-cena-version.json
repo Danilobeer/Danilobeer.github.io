@@ -1,12 +1,12 @@
 {
   "app": "CortaCena",
   "package": "br.com.dpcorp.dpcurta",
-  "version": "1.0.10",
-  "versionName": "1.0.10",
-  "versionCode": 11,
-  "date": "2026-12-16",
-  "apk": "DPCurta-v1.0.10-SemAuth.apk",
-  "changelog": "CortaCena v1.0.10: Login local com senha ao abrir: criar conta, entrar ou continuar como visitante. Conta 100% local (hash SHA-256 com salt), sem Firebase, sem nuvem e sem conta padrao; sessao lembrada por 30 dias neste aparelho e botao Perfil local para entrar/sair. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1vmjSZSIf_RGGxSy7CEyrVP0obZ26RC8g&export=download&confirm=t",
-  "apkSize": 2486879
+  "version": "1.0.11",
+  "versionName": "1.0.11",
+  "versionCode": 12,
+  "date": "2026-12-17",
+  "apk": "DPCurta-v1.0.11-SemAuth.apk",
+  "changelog": "CortaCena v1.0.11: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1Wcd3SE-PB2OFFgTELeNL3n0Q7kNRth23&export=download&confirm=t",
+  "apkSize": 2511455
 }
