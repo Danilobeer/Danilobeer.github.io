@@ -1,12 +1,12 @@
 {
   "app": "NoAr",
   "package": "br.com.dpcorp.toklive",
-  "version": "1.0.13",
-  "versionName": "1.0.13",
-  "versionCode": 14,
-  "date": "2026-12-16",
-  "apk": "TokLiveAssistantApp-v1.0.13-SemAuth.apk",
-  "changelog": "NoAr v1.0.13: Login local com senha ao abrir: criar conta, entrar ou continuar como visitante. Conta 100% local (hash SHA-256 com salt), sem Firebase, sem nuvem e sem conta padrao; sessao lembrada por 30 dias neste aparelho e botao Perfil local para entrar/sair. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1tDDVXj7hhYyHjN8HLBaGWbZW1LUy4pdj&export=download&confirm=t",
-  "apkSize": 2613855
+  "version": "1.0.14",
+  "versionName": "1.0.14",
+  "versionCode": 15,
+  "date": "2026-12-17",
+  "apk": "TokLiveAssistantApp-v1.0.14-SemAuth.apk",
+  "changelog": "NoAr v1.0.14: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1Nd3si30VgmgY_xiIl8FXkUPh3Fk1ViDx&export=download&confirm=t",
+  "apkSize": 2634335
 }

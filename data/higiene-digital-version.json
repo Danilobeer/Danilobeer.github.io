@@ -1,12 +1,12 @@
 {
   "app": "Higiene Digital",
   "package": "br.com.dpcorp.aegiscore",
-  "version": "1.0.14",
-  "versionName": "1.0.14",
-  "versionCode": 15,
-  "date": "2026-12-16",
-  "apk": "AEGIS_CORE-v1.0.14-SemAuth.apk",
-  "changelog": "Higiene Digital v1.0.14: Login local com senha ao abrir: criar conta, entrar ou continuar como visitante. Conta 100% local (hash SHA-256 com salt), sem Firebase, sem nuvem e sem conta padrao; sessao lembrada por 30 dias neste aparelho e botao Perfil local para entrar/sair. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1jtY2DD9eyoM2B5CUGvizxCyLjT5Me-qQ&export=download&confirm=t",
-  "apkSize": 2499167
+  "version": "1.0.15",
+  "versionName": "1.0.15",
+  "versionCode": 16,
+  "date": "2026-12-17",
+  "apk": "AEGIS_CORE-v1.0.15-SemAuth.apk",
+  "changelog": "Higiene Digital v1.0.15: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1X_5Wl_7BQn5-FhQ27iPiaev6ElXaKS5t&export=download&confirm=t",
+  "apkSize": 2523743
 }
