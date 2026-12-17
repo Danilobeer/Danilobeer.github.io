@@ -3,6 +3,13 @@
   "items": [
     {
       "data": "2026-12-17",
+      "titulo": "PiraCidade — mutirão de doações em Piracicaba e prisão por tráfico em Rio Claro, em 17/12/2026",
+      "texto": "Novas notícias no PiraCidade: mutirão em Piracicaba entrega doações a afetados por enchentes e busca liberar ginásio e PM detém homem em Rio Claro em ocorrência de tráfico de drogas, com crédito e link para as fontes originais.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-17",
       "titulo": "PiraCidade — doação em Limeira, colisão em Piracicaba e caminhonete em poste em Limeira, em 17/12/2026",
       "texto": "Novas notícias no PiraCidade: Dispensário Santa Isabel recebe doação de alimentos em Limeira, colisão contra defensa metálica deixa homem ferido e bloqueia rodovia em Piracicaba e caminhonete sobe na calçada e bate em poste em Limeira, com crédito e link para as fontes originais.",
       "link": "/piracidade",
