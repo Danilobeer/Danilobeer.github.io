@@ -1,10 +1,9 @@
 window.DPCORP_TOTAL_ASSETS = 31;
-const CACHE_NAME = 'escalaflow-commercial-v1.3';
+const CACHE_NAME = 'escalaflow-commercial-v1.4';
 const PRECACHE_URLS = [
   '/modulos/escalaflow/',
   '/modulos/escalaflow/index.html',
-  '/modulos/escalaflow/manifest.webmanifest',
-  '/modulos/escalaflow/logo.jpg'
+  '/modulos/escalaflow/manifest.webmanifest'
 ];
 
 self.addEventListener('install', (event) => {
