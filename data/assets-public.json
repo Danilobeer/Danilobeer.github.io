@@ -91,11 +91,11 @@
       "apk_download_url": "https://drive.usercontent.google.com/download?id=1vMwOeA8hzxm8NYaGYjS2Y9Y1kfJDukIX&export=download&confirm=t"
     },
     {
-      "apk_file": "DPFiles-v2.5.1-SemAuth.apk",
+      "apk_file": "DPFiles-v2.5.2-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_size_mb": 2.68,
       "apk_target_sdk": 34,
-      "apk_version": "v2.5.1",
+      "apk_version": "v2.5.2",
       "brand": "DPCorp",
       "cat_key": "android",
       "category": "Produtividade · Arquivos",
@@ -107,10 +107,10 @@
       "route": "/projetos/dp-files",
       "slug": "dp-files",
       "summary": "Gerenciador de arquivos e aplicativos: Downloads, Documentos, Imagens, Vídeos e Músicas, busca sem acento, abrir, visualizar, compartilhar, renomear, excluir e gerenciar apps instalados com desinstalação em massa por fila.",
-      "version": "v2.5.1",
+      "version": "v2.5.2",
       "visibility": "public",
       "fire_tv": true,
-      "apk_download_url": "https://drive.usercontent.google.com/download?id=1brQN7DHIa31r_-BrCsMHmTHzndD_DxyJ&export=download&confirm=t"
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1knEx6R3upnlW0i7mkI1aNcVf6_IW7CvO&export=download&confirm=t"
     },
     {
       "apk_file": "DPRadar-v1.3.12-SemAuth.apk",
