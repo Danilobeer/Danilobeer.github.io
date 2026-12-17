@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<script>try{var p=localStorage.getItem("dpcorp_theme")||"auto";var d=p==="dark"||(p==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-dp-theme",d?"dark":"light")}catch(e){}</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DP Retail Suite (EscalaFlow + GiroSync) — Ecossistema DP Corp</title>
@@ -123,6 +124,7 @@ table{max-width:100%!important} pre,code{overflow-x:auto!important;max-width:100
 figcaption,.legenda{font-size:.86rem!important;line-height:1.5!important}}
 @media(max-width:640px){.proj-hero,.hero{padding:24px 18px!important;border-radius:20px!important}.proj-head img{width:68px!important;height:68px!important}}
 </style>
+<link rel="stylesheet" href="/assets/css/dp-padrao.css?v=1" />
 </head>
 <body>
   <div class="wrap">
@@ -148,7 +150,7 @@ figcaption,.legenda{font-size:.86rem!important;line-height:1.5!important}}
           <div class="mod-card"><span class="mono" style="color:#00F2FE;font-size:0.75rem;">MÓDULO 04</span><p>Relatório Preditivo de Ruptura e Quebra Operacional</p></div>
     </div>
 
-    <h2 style="font-size:1.35rem;margin-bottom:16px;">O que é</h2>
+    <h2 style="font-size:1.35rem;margin-bottom:16px;" data-i18n="proj.sec.ctx.h2">O que é</h2>
     <p style="color:var(--muted);max-width:820px;margin-bottom:12px;">A DP Retail Suite não é um aplicativo único: é a integração operacional entre dois ativos do grupo — o <strong>EscalaFlow 5x2</strong>, motor de escalas, e o <strong>GiroSync Global</strong>, auditoria de estoque e validade — com alertas ao turno ativo via <strong>FalaPro</strong>.</p>
     <p style="color:var(--muted);max-width:820px;margin-bottom:32px;">Na prática, a suíte liga o turno (quem trabalha) ao estoque (o que vence): o lote próximo do vencimento vira tarefa do turno ativo, e o risco de ruptura vira alerta ao líder de seção — antes de virar perda.</p>
 
@@ -159,14 +161,14 @@ figcaption,.legenda{font-size:.86rem!important;line-height:1.5!important}}
       <div class="mod-card"><a href="/projetos/falapro" style="text-decoration:none;color:inherit;"><img src="/assets/falapro.webp" alt="Capa FalaPro" loading="lazy" decoding="async" style="width:100%;border-radius:12px;margin-bottom:12px;" /><span class="mono" style="color:var(--accent);font-size:0.75rem;">Voz Zero-Trust · v1.0.0</span><p style="margin-top:6px;"><strong>FalaPro →</strong></p><p style="color:var(--muted);font-size:0.85rem;">Console: /modulos/cloudcomm/</p></a></div>
     </div>
 
-    <h2 style="font-size:1.35rem;margin-bottom:16px;">Como funciona</h2>
+    <h2 style="font-size:1.35rem;margin-bottom:16px;" data-i18n="proj.sec.how.h2">Como funciona</h2>
     <div class="grid">
       <div class="mod-card"><span class="mono" style="color:var(--accent);font-size:0.75rem;">PASSO 01</span><p><strong>EscalaFlow monta o turno</strong></p><p style="color:var(--muted);font-size:0.9rem;">O motor 5x2 distribui a equipe do dia, com horários de pico, intervalos e impressão A4.</p></div>
       <div class="mod-card"><span class="mono" style="color:var(--accent);font-size:0.75rem;">PASSO 02</span><p><strong>GiroSync audita estoque e validade</strong></p><p style="color:var(--muted);font-size:0.9rem;">O inventário rotativo confere quantidades e validades com critério FEFO e coletor AR.</p></div>
       <div class="mod-card"><span class="mono" style="color:var(--accent);font-size:0.75rem;">PASSO 03</span><p><strong>Gatilho cruzado + alerta</strong></p><p style="color:var(--muted);font-size:0.9rem;">Lote próximo do vencimento cria tarefa imediata no turno ativo e dispara o alerta Ramal 200 via FalaPro.</p></div>
     </div>
 
-    <h2 id="manual" style="font-size:1.35rem;margin-bottom:16px;">Manual de uso</h2>
+    <h2 id="manual" style="font-size:1.35rem;margin-bottom:16px;" data-i18n="proj.sec.man.h2">Manual de uso</h2>
       <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">Manual completo da DP Retail Suite em 11 passos: EscalaFlow 5x2, GiroSync e FalaPro trabalhando juntos — escala, giro FEFO, alerta Ramal 200 e relatório preditivo de ruptura antes de fechar o turno.</p>
       <div class="manual-steps">
         <div class="manual-step">
@@ -304,7 +306,7 @@ figcaption,.legenda{font-size:.86rem!important;line-height:1.5!important}}
       </div>
     <div class="notice" style="margin-bottom:36px;"><div><strong>Distribuição &amp; Acesso Controlado</strong><p style="color:var(--muted);font-size:0.86rem;">Esta suíte opera sob regime proprietário fechado. Não há links públicos de download ou instalação externa nesta página — a distribuição oficial ocorre exclusivamente por canais controlados.</p></div><span class="badge mono">Disponibilização em breve / Acesso controlado</span></div>
 
-    <h2 style="font-size:1.35rem;margin-bottom:16px;">Galeria</h2>
+    <h2 style="font-size:1.35rem;margin-bottom:16px;" data-i18n="proj.sec.gal.h2">Galeria</h2>
     <div class="grid">
       <div class="mod-card" style="padding:12px;"><img src="/assets/escalaflow.webp" alt="Capa EscalaFlow 5x2" loading="lazy" decoding="async" style="width:100%;border-radius:10px;display:block;" /><p style="color:var(--muted);font-size:0.82rem;margin-top:8px;">EscalaFlow 5x2 — componente da suíte</p></div>
       <div class="mod-card" style="padding:12px;"><img src="/assets/girosync.webp" alt="Capa GiroSync Global" loading="lazy" decoding="async" style="width:100%;border-radius:10px;display:block;" /><p style="color:var(--muted);font-size:0.82rem;margin-top:8px;">GiroSync Global — componente da suíte</p></div>
@@ -313,7 +315,7 @@ figcaption,.legenda{font-size:.86rem!important;line-height:1.5!important}}
       <div class="mod-card" style="padding:12px;"><img src="/assets/galeria/fiscal-margem/04.webp" alt="Módulo Margem Livre — tela inicial" loading="lazy" decoding="async" style="width:100%;border-radius:10px;display:block;" /><p style="color:var(--muted);font-size:0.82rem;margin-top:8px;">Margem Livre — tela inicial (módulo da suíte)</p></div>
     </div>
 
-    <h2 style="font-size:1.35rem;margin-bottom:16px;">Ficha técnica</h2>
+    <h2 style="font-size:1.35rem;margin-bottom:16px;" data-i18n="proj.sec.spec.h2">Ficha técnica</h2>
     <table style="width:100%;border-collapse:collapse;font-size:0.92rem;margin-bottom:36px;">
       <tr><td style="padding:10px 14px;border-bottom:1px solid var(--border);color:var(--muted);">Tipo</td><td style="padding:10px 14px;border-bottom:1px solid var(--border);">Suíte — composição de módulos</td></tr>
       <tr><td style="padding:10px 14px;border-bottom:1px solid var(--border);color:var(--muted);">Componentes</td><td style="padding:10px 14px;border-bottom:1px solid var(--border);">EscalaFlow 5x2 (v1.3.0) · GiroSync Global (v2.0.0) · FalaPro (v1.0.0)</td></tr>
@@ -321,7 +323,7 @@ figcaption,.legenda{font-size:.86rem!important;line-height:1.5!important}}
       <tr><td style="padding:10px 14px;color:var(--muted);">Status</td><td style="padding:10px 14px;">Em produção · disponibilização controlada · <a href="/status" style="color:var(--accent);">matriz de status</a></td></tr>
     </table>
 
-    <h2 style="font-size:1.35rem;margin-bottom:16px;">Outros projetos desta frente</h2>
+    <h2 style="font-size:1.35rem;margin-bottom:16px;" data-i18n="proj.sec.rel.h2">Outros projetos desta frente</h2>
     <div class="grid">
       <div class="mod-card"><a href="/projetos/escalaflow" style="text-decoration:none;color:inherit;"><span class="mono" style="color:var(--accent);font-size:0.75rem;">#13 · Operações · Escalas 5x2</span><p style="margin-top:6px;"><strong>EscalaFlow 5x2 →</strong></p><p style="color:var(--muted);font-size:0.85rem;">Gestão comercial de escalas 5x2 (EC 141/2026 • 42h/40h), horários de pico, revezamento de almoço, feriados e impressão A4.</p></a></div>
       <div class="mod-card"><a href="/projetos/girosync" style="text-decoration:none;color:inherit;"><span class="mono" style="color:var(--accent);font-size:0.75rem;">#14 · Operações · Inventário AR & SOC 1</span><p style="margin-top:6px;"><strong>GiroSync Global →</strong></p><p style="color:var(--muted);font-size:0.85rem;">Plataforma global de inventário geral e rotativo offline-first com Coletor Android, DUN-14, OCR FEFO e trilha SOC 1.</p></a></div>
@@ -342,5 +344,6 @@ figcaption,.legenda{font-size:.86rem!important;line-height:1.5!important}}
   <script src="/assets/js/portal-ux.js?v=2" defer></script>
   <script src="/js/dpcorp-local-auth.js"></script>
   <script src="/data/card-art.js?v=6"></script>
+<script src="/assets/js/dp-padrao.js?v=1" defer></script>
 </body>
 </html>
