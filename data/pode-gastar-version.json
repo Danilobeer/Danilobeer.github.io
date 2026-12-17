@@ -1,12 +1,12 @@
 {
   "app": "Pode Gastar",
   "package": "br.com.dpcorp.dpfinancas",
-  "version": "1.0.10",
-  "versionName": "1.0.10",
-  "versionCode": 11,
+  "version": "1.0.11",
+  "versionName": "1.0.11",
+  "versionCode": 12,
   "date": "2026-12-17",
-  "apk": "DPFinancas-v1.0.10-SemAuth.apk",
-  "changelog": "Pode Gastar v1.0.10: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1vktfWhHI5cLr_0I0l-PXHMR132xVez7_&export=download&confirm=t",
+  "apk": "DPFinancas-v1.0.11-SemAuth.apk",
+  "changelog": "Pode Gastar v1.0.11: Identidade revisada e selo Pronto para Fire TV validado (D-pad 1920x1080 + celular 412px, zero erro JS); rodapé com a versão correta. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1eR3bG6p_apOvrY3fOHkjRcDc48YvIRjV&export=download&confirm=t",
   "apkSize": 3068511
 }

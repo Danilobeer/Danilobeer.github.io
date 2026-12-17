@@ -1,12 +1,13 @@
 {
   "app": "NoAr",
   "package": "br.com.dpcorp.toklive",
-  "version": "1.0.14",
-  "versionName": "1.0.14",
-  "versionCode": 15,
+  "version": "1.0.15",
+  "versionName": "1.0.15",
+  "versionCode": 16,
   "date": "2026-12-17",
-  "apk": "TokLiveAssistantApp-v1.0.14-SemAuth.apk",
-  "changelog": "NoAr v1.0.14: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1Nd3si30VgmgY_xiIl8FXkUPh3Fk1ViDx&export=download&confirm=t",
-  "apkSize": 2634335
+  "apk": "TokLiveAssistantApp-v1.0.15-SemAuth.apk",
+  "changelog": "NoAr v1.0.15: Correção da deriva pós-rebuild: navegação D-pad do gate validada de novo (1920x1080 + celular 412px, zero erro JS), selo Pronto para Fire TV na versão atual e versão exibida sincronizada. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=18USdN3XsA0BzWPAVEphloiCUkys_3fYF&export=download&confirm=t",
+  "apkSize": 2601674,
+  "sha256": "c68a61390d29cf41d939d2c805772cac2a9736fd70322202720545717f8b4e6f"
 }

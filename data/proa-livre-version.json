@@ -1,12 +1,13 @@
 {
   "app": "Proa Livre",
   "package": "br.com.dpcorp.proalivre",
-  "version": "1.3.4",
-  "versionName": "1.3.4",
-  "versionCode": 17,
+  "version": "1.3.5",
+  "versionName": "1.3.5",
+  "versionCode": 18,
   "date": "2026-12-17",
-  "apk": "ProaLivre-v1.3.4-SemAuth.apk",
+  "apk": "ProaLivre-v1.3.5-SemAuth.apk",
   "apkSize": 3215967,
-  "changelog": "Proa Livre v1.3.4: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=13stgbjK2C0y-cKWVBMiq5P4-2dnRGzNZ&export=download&confirm=t"
+  "changelog": "Proa Livre v1.3.5: Correção da deriva pós-rebuild: navegação D-pad do gate validada de novo (1920x1080 + celular 412px, zero erro JS), selo Pronto para Fire TV na versão atual e versão exibida sincronizada. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1qadkWfIUGQxYXPL3HNCaCaGzRY5BnWhZ&export=download&confirm=t",
+  "sha256": "6ba168ceb476cbaec8345c416b70ef0196cad54b6338ac80d83580a29e499677"
 }

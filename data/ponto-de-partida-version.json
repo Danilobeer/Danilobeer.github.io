@@ -1,12 +1,12 @@
 {
   "app": "Ponto de Partida",
   "package": "br.com.dpcorp.pontodepartida",
-  "version": "1.0.8",
-  "versionName": "1.0.8",
-  "versionCode": 9,
+  "version": "1.0.9",
+  "versionName": "1.0.9",
+  "versionCode": 10,
   "date": "2026-12-17",
-  "apk": "DPPontoDePartida-v1.0.8-SemAuth.apk",
-  "changelog": "Ponto de Partida v1.0.8: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1bLIYkN2cJkjchGQQjbeZz15hc0ijhwqO&export=download&confirm=t",
-  "apkSize": 2576991
+  "apk": "DPPontoDePartida-v1.0.9-SemAuth.apk",
+  "changelog": "Ponto de Partida v1.0.9: Identidade revisada, tema automático, manual anotado recapturado, ícone adaptive e selo Pronto para Fire TV validado (D-pad + celular, zero erro JS). Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=10cjCjb7zXpCJvnscfF3T2m8K4e23AZ1m&export=download&confirm=t",
+  "apkSize": 2668207
 }

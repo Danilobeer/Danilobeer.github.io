@@ -1,12 +1,12 @@
 {
   "app": "PreçoCerto Pro",
   "package": "br.com.grupoempresas.dp.consultorpreco",
-  "version": "1.4.7",
-  "versionName": "1.4.7",
-  "versionCode": 21,
+  "version": "1.4.8",
+  "versionName": "1.4.8",
+  "versionCode": 22,
   "date": "2026-12-17",
-  "apk": "PrecoCertoPro-v1.4.7-release.apk",
-  "changelog": "PreçoCerto Pro v1.4.7: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1q_6-15IIGiyVNGAJmKRXwVGchFOVWwXJ&export=download&confirm=t",
-  "apkSize": 422845
+  "apk": "PrecoCertoPro-v1.4.8-release.apk",
+  "changelog": "PreçoCerto Pro v1.4.8: Identidade própria revisada (logo desenhado, tela inicial explicativa, tema claro/escuro/automático, manual anotado recapturado) e selo Pronto para Fire TV validado (D-pad + celular, zero erro JS). Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=16buIkqrg0i3a90PgVvLEt-pFE8J4-oqg&export=download&confirm=t",
+  "apkSize": 390077
 }
