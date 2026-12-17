@@ -1820,6 +1820,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas da região sincronizada em 17/12/2026: mutirão de doações a afetados por enchentes em Piracicaba com liberação de ginásio e prisão por tráfico de drogas em Rio Claro (17/12), com resumos reescritos, títulos próprios, pontos principais, crédito e link para as fontes originais. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — alerta amarelo do Inmet para Piracicaba, em 17/12/2026",
+      "version": "portal",
+      "date": "2026-12-17",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 17/12/2026: alerta amarelo do Inmet para Piracicaba e outros dois municípios paulistas, com possibilidade de granizo e ventos de 60 km/h (17/12), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }
