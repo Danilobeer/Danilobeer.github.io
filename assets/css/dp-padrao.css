@@ -1,0 +1,49 @@
+/* DPCorp — padrão das páginas de projeto (17/12/2026)
+   Tema claro/escuro/automático na identidade do app (--app-*) +
+   rodapé do grupo (fonte única /data/grupo.json) + guardas 412px. */
+html[data-dp-theme="light"]{
+  --bg-primary:var(--app-paper,#fffaf0);
+  --bg-secondary:var(--app-soft,#f5efe4);
+  --bg-card:var(--app-soft,#f5efe4);
+  --bg-card-hover:var(--app-paper,#fffaf0);
+  --text-primary:var(--app-ink,#1c2430);
+  --text-secondary:color-mix(in srgb,var(--app-ink,#1c2430) 78%,transparent);
+  --text-muted:color-mix(in srgb,var(--app-ink,#1c2430) 58%,transparent);
+  --border-subtle:var(--app-line,#e3d9c8);
+  --cyan:var(--app-accent,#0e7490);
+  --cyan-dim:color-mix(in srgb,var(--app-accent,#0e7490) 12%,transparent);
+  --cyan-border:color-mix(in srgb,var(--app-accent,#0e7490) 38%,transparent);
+}
+html[data-dp-theme="light"] body{background:var(--bg-primary);color:var(--text-primary)}
+html[data-dp-theme="light"] header{background:color-mix(in srgb,var(--app-paper,#fffaf0) 90%,transparent)}
+html[data-dp-theme="light"] footer{background:var(--app-soft,#f5efe4)}
+html[data-dp-theme="light"] .btn-outline{background:rgba(0,0,0,.03)}
+html[data-dp-theme="light"] .pill{background:rgba(0,0,0,.03)}
+.dp-theme-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;
+  border:1px solid var(--border-subtle);background:transparent;color:var(--text-secondary);
+  font:600 .8rem 'Inter',system-ui,sans-serif;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.dp-theme-btn:hover{color:var(--cyan);border-color:var(--cyan-border)}
+.dp-theme-btn:focus-visible,.dp-grupo a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.dp-grupo{max-width:1220px;margin:0 auto;padding:8px 24px 30px;text-align:center}
+.dp-grupo-box{border:1px solid var(--border-subtle);border-radius:16px;padding:18px 16px;background:var(--bg-card)}
+.dp-grupo-logo{width:52px;height:52px;object-fit:contain;border-radius:12px}
+.dp-grupo-nome{font-weight:800;font-size:15px;margin-top:8px;color:var(--text-primary)}
+.dp-grupo-tag{font-size:12px;color:var(--text-muted);margin:3px 0 12px;line-height:1.45}
+.dp-grupo-links{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.dp-grupo-links a,.dp-grupo-links span{font-size:13px;font-weight:700;text-decoration:none;border-radius:999px;
+  padding:8px 13px;border:1px solid var(--cyan-border);color:var(--cyan)}
+.dp-grupo-links span{opacity:.55;border-style:dashed;font-weight:600;color:var(--text-muted)}
+.dp-grupo-src{font-size:10.5px;color:var(--text-muted);margin-top:10px}
+/* guardas mobile: nada estoura 412px */
+img,video,table{max-width:100%}
+table{display:block;overflow-x:auto}
+html[data-dp-theme="dark"] body{background:#03060d!important;color:#f3f5f8!important}
+@media (max-width:960px){
+  .nav-container .dp-theme-btn{position:fixed;right:12px;bottom:12px;z-index:99;background:var(--bg-card);box-shadow:0 8px 28px rgba(0,0,0,.35)}
+}
+@media (max-width:480px){
+  .wrap{padding:0 16px}
+  .proj-hero{grid-template-columns:1fr}
+  .two-col,.steps-grid,.feats-grid{grid-template-columns:1fr}
+  .dp-theme-btn{padding:6px 9px;font-size:.74rem}
+}
