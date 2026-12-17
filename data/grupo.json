@@ -42,6 +42,21 @@
       "url": null,
       "status": "em_breve",
       "requisito_cadastro": false
+    },
+    {
+      "rede": "YouTube",
+      "handle": "@grupodpcorp",
+      "url": "https://www.youtube.com/@grupodpcorp",
+      "status": "ativo",
+      "requisito_cadastro": false
+    },
+    {
+      "rede": "X",
+      "handle": null,
+      "url": null,
+      "status": "em_breve",
+      "requisito_cadastro": false,
+      "nota": "Conta em criação pelo Danilo; preencher handle e url aqui quando existir — não inventar arroba."
     }
   ],
   "portfolio": {
@@ -55,7 +70,13 @@
         "url": "https://danilobeer.github.io/#ecossistema",
         "instagram": "https://www.instagram.com/grupodpcorp/",
         "facebook": "https://www.facebook.com/profile.php?id=61597219213300",
-        "email": "grupodpcore@gmail.com"
+        "email": "grupodpcore@gmail.com",
+        "youtube": "https://www.youtube.com/@grupodpcorp",
+        "youtube_handle": "@grupodpcorp",
+        "youtube_status": "ativo",
+        "x": null,
+        "x_handle": null,
+        "x_status": "em_breve"
       },
       {
         "nome": "Look Beer® / Look BrewLab 4.0",
@@ -65,7 +86,13 @@
         "instagram": "https://www.instagram.com/lookbeeroficial/",
         "facebook": "https://www.facebook.com/profile.php?id=61581573397743",
         "facebook_nome_pagina": "Cervejaria Look Beer",
-        "email": "lookbeer.adm@gmail.com"
+        "email": "lookbeer.adm@gmail.com",
+        "youtube": null,
+        "youtube_handle": null,
+        "youtube_status": "em_breve",
+        "x": null,
+        "x_handle": null,
+        "x_status": "em_breve"
       },
       {
         "nome": "RBCTC — Revista Brasileira de Ciência e Tecnologia Cervejeira",
@@ -77,7 +104,13 @@
         "email": "revistarbctc@gmail.com",
         "instagram": "https://www.instagram.com/rbctc.oficial/",
         "instagram_handle": "@rbctc.oficial",
-        "facebook": null
+        "facebook": null,
+        "youtube": "https://www.youtube.com/@rbctc.oficial",
+        "youtube_handle": "@rbctc.oficial",
+        "youtube_status": "ativo",
+        "x": null,
+        "x_handle": null,
+        "x_status": "em_breve"
       },
       {
         "nome": "PiraCidade",
@@ -88,14 +121,26 @@
         "nota": "Veículo privado, sem vínculo com a Prefeitura; endereço temporário dentro do portal do grupo, domínio definitivo em breve.",
         "endereco_temporario": true,
         "instagram_handle": "@piracidadeoficial",
-        "facebook": null
+        "facebook": null,
+        "youtube": "https://www.youtube.com/@piracidadeoficial",
+        "youtube_handle": "@piracidadeoficial",
+        "youtube_status": "ativo",
+        "x": null,
+        "x_handle": null,
+        "x_status": "em_breve"
       },
       {
         "nome": "Projeto Olhar Atento",
         "tipo": "causa social · deficiências ocultas",
         "selo": "Frente social do grupo",
         "url": "https://danilobeer.github.io/projetos/olhar-atento",
-        "nota": "Causa social ligada à Look Beer® (cordão de girassol, direitos e instituições de apoio); jogos e atividades calmas gratuitos, sem coleta de dados. Sem valor monetário divulgado e sem promessa terapêutica."
+        "nota": "Causa social ligada à Look Beer® (cordão de girassol, direitos e instituições de apoio); jogos e atividades calmas gratuitos, sem coleta de dados. Sem valor monetário divulgado e sem promessa terapêutica.",
+        "youtube": null,
+        "youtube_handle": null,
+        "youtube_status": "em_breve",
+        "x": null,
+        "x_handle": null,
+        "x_status": "em_breve"
       }
     ]
   },
@@ -108,5 +153,63 @@
     ],
     "verificacao": "autodeclaracao_do_usuario",
     "nota": "As redes nao permitem conferir automaticamente quem segue sem login na rede; a pessoa confirma no cadastro. Nao pedimos @ nem senha das redes. Visitante em degustacao nao precisa; a conta grátis/Pro sim."
+  },
+  "canais_youtube": {
+    "nota": "Canais das frentes criados em 16/12/2026; logos/banners pendentes.",
+    "pessoal": {
+      "nome": "Danilo Pinheiro",
+      "handle": "@DaniloBeer",
+      "url": "https://www.youtube.com/@DaniloBeer",
+      "status": "ativo"
+    },
+    "frentes": [
+      {
+        "frente": "DPCorp",
+        "handle": "@grupodpcorp",
+        "url": "https://www.youtube.com/@grupodpcorp",
+        "status": "ativo"
+      },
+      {
+        "frente": "RBCTC",
+        "handle": "@rbctc.oficial",
+        "url": "https://www.youtube.com/@rbctc.oficial",
+        "status": "ativo"
+      },
+      {
+        "frente": "PiraCidade",
+        "handle": "@piracidadeoficial",
+        "url": "https://www.youtube.com/@piracidadeoficial",
+        "status": "ativo"
+      }
+    ]
+  },
+  "previsao_x": {
+    "nota": "X em criação pelo Danilo para as frentes; preencher handle/url quando existir. Nenhum arroba inventado.",
+    "frentes": [
+      {
+        "frente": "DPCorp",
+        "handle": null,
+        "url": null,
+        "status": "em_breve"
+      },
+      {
+        "frente": "RBCTC",
+        "handle": null,
+        "url": null,
+        "status": "em_breve"
+      },
+      {
+        "frente": "PiraCidade",
+        "handle": null,
+        "url": null,
+        "status": "em_breve"
+      },
+      {
+        "frente": "Look Beer®",
+        "handle": null,
+        "url": null,
+        "status": "em_breve"
+      }
+    ]
   }
 }
