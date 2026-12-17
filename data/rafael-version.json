@@ -1,12 +1,12 @@
 {
   "app": "Rafael",
   "package": "br.com.dpcorp.jarvis",
-  "version": "1.0.13",
-  "versionName": "1.0.13",
-  "versionCode": 14,
-  "date": "2026-12-16",
-  "apk": "DPRafael-v1.0.13-SemAuth.apk",
-  "changelog": "Rafael v1.0.13: Ponto de Partida embutido: planeje a viagem por comando, offline — voos, hotéis, roteiro, câmbio, milhas, frases em inglês/espanhol, orçamento, salas VIP, destinos e viagens salvas. Diga “ajuda viagem”. Preços e câmbio de referência; sem reserva real. Login local e atualização automática mantidos. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1OwxkO2G-M3HSTPNtbY4he9hVb4ckQWh9&export=download&confirm=t",
-  "apkSize": 3043935
+  "version": "1.0.14",
+  "versionName": "1.0.14",
+  "versionCode": 15,
+  "date": "2026-12-17",
+  "apk": "DPRafael-v1.0.14-SemAuth.apk",
+  "changelog": "Rafael v1.0.14: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1YJ0uc5x-dF11wu4Q5kWrEZ0jV-Dk1sQL&export=download&confirm=t",
+  "apkSize": 3064415
 }

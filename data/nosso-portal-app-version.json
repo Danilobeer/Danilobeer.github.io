@@ -1,12 +1,12 @@
 {
   "app": "DPCorp App — Super App",
   "package": "br.com.dpcorp.superapp",
-  "version": "2.0.5",
-  "versionName": "2.0.5",
-  "versionCode": 6,
-  "date": "2026-12-16",
-  "apk": "DPCorpSuperApp-v2.0.5-SemAuth.apk",
-  "changelog": "Central DPCorp v2.0.5: Login local com senha ao abrir: criar conta, entrar ou continuar como visitante. Conta 100% local (hash SHA-256 com salt), sem Firebase, sem nuvem e sem conta padrao; sessao lembrada por 30 dias neste aparelho e botao Perfil local para entrar/sair. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1v_QuvTGVqGuwSVDkbHTr9Qk-JlzTPxXU&export=download&confirm=t",
-  "apkSize": 2626911
+  "version": "2.0.6",
+  "versionName": "2.0.6",
+  "versionCode": 7,
+  "date": "2026-12-17",
+  "apk": "DPCorpSuperApp-v2.0.6-SemAuth.apk",
+  "changelog": "Central DPCorp v2.0.6: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1BEP_fUwF6JwPJIYJaDmd-sC_HjHQhNyI&export=download&confirm=t",
+  "apkSize": 2647391
 }

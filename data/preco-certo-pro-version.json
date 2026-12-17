@@ -1,12 +1,12 @@
 {
   "app": "PreçoCerto Pro",
   "package": "br.com.grupoempresas.dp.consultorpreco",
-  "version": "1.4.6",
-  "versionName": "1.4.6",
-  "versionCode": 20,
-  "date": "2026-12-16",
-  "apk": "PrecoCertoPro-v1.4.6-release.apk",
-  "changelog": "PreçoCerto Pro v1.4.6: Login local com senha ao abrir: criar conta, entrar ou continuar como visitante. Conta 100% local (hash SHA-256 com salt), sem Firebase, sem nuvem e sem conta padrao; sessao lembrada por 30 dias neste aparelho e botao Perfil local para entrar/sair. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1jizuPhzio7dCfSymiV3VB9AS9qYC7Rfh&export=download&confirm=t",
-  "apkSize": 414653
+  "version": "1.4.7",
+  "versionName": "1.4.7",
+  "versionCode": 21,
+  "date": "2026-12-17",
+  "apk": "PrecoCertoPro-v1.4.7-release.apk",
+  "changelog": "PreçoCerto Pro v1.4.7: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1q_6-15IIGiyVNGAJmKRXwVGchFOVWwXJ&export=download&confirm=t",
+  "apkSize": 422845
 }
