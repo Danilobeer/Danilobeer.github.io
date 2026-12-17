@@ -1,12 +1,12 @@
 {
   "app": "Look BrewLab 4.0",
   "package": "br.com.lookbeer.brewlab40",
-  "version": "1.1.12",
-  "versionName": "1.1.12",
-  "versionCode": 23,
+  "version": "1.1.13",
+  "versionName": "1.1.13",
+  "versionCode": 24,
   "date": "2026-12-17",
-  "apk": "LookBrewLab40-v1.1.12-SemAuth.apk",
-  "changelog": "Look BrewLab 4.0 v1.1.12: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1_6eXtfoRurHi_IzZlzWcv6rRrBLUyBop&export=download&confirm=t",
-  "apkSize": 2609829
+  "apk": "LookBrewLab40-v1.1.13-SemAuth.apk",
+  "changelog": "Look BrewLab 4.0 v1.1.13: Identidade revisada, tema automático, manual anotado recapturado, ícone adaptive e selo Pronto para Fire TV validado (D-pad + celular, zero erro JS). Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1DJlF0E0My5dH0513tc2HhhTdbeaPnACe&export=download&confirm=t",
+  "apkSize": 2684661
 }

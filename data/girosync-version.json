@@ -1,12 +1,12 @@
 {
   "app": "GiroSync Global",
   "package": "br.com.dpcorp.girosync",
-  "version": "2.0.12",
-  "versionName": "2.0.12",
-  "versionCode": 32,
+  "version": "2.0.13",
+  "versionName": "2.0.13",
+  "versionCode": 33,
   "date": "2026-12-17",
-  "apk": "GiroSyncGlobal-v2.0.12-SemAuth.apk",
-  "changelog": "GiroSync Global v2.0.12: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1jm5z2FeOOlrPQ5qd_kIII7zOfWhir_Zc&export=download&confirm=t",
-  "apkSize": 2560669
+  "apk": "GiroSyncGlobal-v2.0.13-SemAuth.apk",
+  "changelog": "GiroSync Global v2.0.13: Identidade própria revisada (logo desenhado sem monograma, início explicativo 1-2-3, tema claro/escuro/automático, manual anotado recapturado, ícone adaptive) e selo Pronto para Fire TV validado (D-pad + celular, zero erro JS). Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1afyVmFXYhciN91qqT3vbRBF6oNclWP64&export=download&confirm=t",
+  "apkSize": 2717443
 }

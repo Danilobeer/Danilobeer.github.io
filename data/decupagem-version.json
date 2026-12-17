@@ -1,12 +1,12 @@
 {
   "app": "Decupagem",
   "package": "br.com.corestudios.flow",
-  "version": "1.0.15",
-  "versionName": "1.0.15",
-  "versionCode": 25,
+  "version": "1.0.16",
+  "versionName": "1.0.16",
+  "versionCode": 26,
   "date": "2026-12-17",
-  "apk": "CoreStudioFlow-v1.0.15-SemAuth.apk",
-  "changelog": "Decupagem v1.0.15: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1w7JJAhWgx8kOn0DE2rg4HnKHeRZBJQrN&export=download&confirm=t",
-  "apkSize": 2511455
+  "apk": "CoreStudioFlow-v1.0.16-SemAuth.apk",
+  "changelog": "Decupagem v1.0.16: Identidade revisada e selo Pronto para Fire TV validado (D-pad 1920x1080 + celular 412px, zero erro JS); rodapé com a versão correta. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1G7e_nN8ZvjO_2ogfb8rAqCqZ4nighYlf&export=download&confirm=t",
+  "apkSize": 2515551
 }

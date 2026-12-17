@@ -1,12 +1,13 @@
 {
   "app": "Mochila Boa",
   "package": "br.com.dpcorp.dpify",
-  "version": "1.0.14",
-  "versionName": "1.0.14",
-  "versionCode": 15,
+  "version": "1.0.15",
+  "versionName": "1.0.15",
+  "versionCode": 16,
   "date": "2026-12-17",
-  "apk": "Dpify-v1.0.14-SemAuth.apk",
-  "changelog": "Mochila Boa v1.0.14: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1PFqQWMelgYGPlFNRh5pFUwtDQqKojptW&export=download&confirm=t",
-  "apkSize": 2437727
+  "apk": "Dpify-v1.0.15-SemAuth.apk",
+  "changelog": "Mochila Boa v1.0.15: Correção da deriva pós-rebuild: navegação D-pad do gate validada de novo (1920x1080 + celular 412px, zero erro JS), selo Pronto para Fire TV na versão atual e versão exibida sincronizada. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1XLsbvrpadwunfYD9QG-vlTxtbQS7eJbK&export=download&confirm=t",
+  "apkSize": 2708170,
+  "sha256": "22c212d27eadbd6275486b42d962eea5c0afef3c1476933a77d6b936767bdbdf"
 }

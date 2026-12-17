@@ -1,12 +1,12 @@
 {
   "app": "FalaPro",
   "package": "br.com.dpcorp.cloudcomm",
-  "version": "1.0.11",
-  "versionName": "1.0.11",
-  "versionCode": 21,
+  "version": "1.0.12",
+  "versionName": "1.0.12",
+  "versionCode": 22,
   "date": "2026-12-17",
-  "apk": "DPVoIPCloudComm-v1.0.11-SemAuth.apk",
-  "changelog": "FalaPro v1.0.11: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1xJSrcUciIpb7jSZgifI2AW4rpNwLsAaG&export=download&confirm=t",
-  "apkSize": 2577053
+  "apk": "DPVoIPCloudComm-v1.0.12-SemAuth.apk",
+  "changelog": "FalaPro v1.0.12: Identidade própria revisada (logo desenhado sem monograma, início explicativo 1-2-3, tema claro/escuro/automático, manual anotado recapturado, ícone adaptive) e selo Pronto para Fire TV validado (D-pad + celular, zero erro JS). Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1KNfxSm8p6pLDk_Swm-STZTLrKPBGT-oL&export=download&confirm=t",
+  "apkSize": 2651907
 }

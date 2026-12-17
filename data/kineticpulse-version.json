@@ -1,12 +1,12 @@
 {
   "app": "KineticPulse",
   "package": "br.com.dpcorp.kineticpulse",
-  "version": "1.0.15",
-  "versionName": "1.0.15",
-  "versionCode": 16,
+  "version": "1.0.16",
+  "versionName": "1.0.16",
+  "versionCode": 17,
   "date": "2026-12-17",
-  "apk": "KineticPulse-v1.0.15-SemAuth.apk",
-  "changelog": "KineticPulse v1.0.15: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1TexhjuNS-0awBx2jvwlN8kfBbZ1qMqbk&export=download&confirm=t",
-  "apkSize": 2663007
+  "apk": "KineticPulse-v1.0.16-SemAuth.apk",
+  "changelog": "KineticPulse v1.0.16: Identidade revisada, tema automático, manual anotado recapturado, ícone adaptive e selo Pronto para Fire TV validado (D-pad + celular, zero erro JS). Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1JJHZzqUyDa3ZwEPo4Tl8SvbVMOk5ULVF&export=download&confirm=t",
+  "apkSize": 2819759
 }
