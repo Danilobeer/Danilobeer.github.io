@@ -1,12 +1,12 @@
 {
   "app": "Rafa no Aparelho",
   "package": "br.com.dpcorp.rafanoaparelho",
-  "version": "0.9.0-auto-teste",
-  "versionName": "0.9.0-auto-teste",
-  "versionCode": 10,
+  "version": "0.9.1-auto-teste",
+  "versionName": "0.9.1-auto-teste",
+  "versionCode": 11,
   "date": "2026-12-17",
-  "apk": "RafaNoAparelho-v0.9.0-auto-teste.apk",
-  "changelog": "Correcao da interacao: tocar/rolar/voltar/print nao sao mais recusados por causa do cartao de aprovacao (alvo capturado antes do cartao); bloqueios banco/senha/autenticador/Settings/instalador mantidos mesmo aprovados. Pareamento automatico pela caixa HTTPS, sem QR/copiar/arquivo, codigo uso unico 10 min, resposta cifrada/assinada, confirmacao da impressao pelo dono. Atualizacao realmente automatica: verifica ao abrir e ao voltar ao app, baixa/prepara sozinha, botao grande de instalar e erro claro na tela. Sessao padrao 120 min, permissoes opcionais separadas. Ferramenta pessoal de teste.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1gyv_GzXUV7rtNFZElbATgSsxbaY4uG_j&export=download&confirm=t",
-  "sha256": "6877819c85f442fe658afd99e10c828ad27bd766b3e332bd3f58d9fac7c1da5d"
+  "apk": "RafaNoAparelho-v0.9.1-auto-teste.apk",
+  "changelog": "Correcao urgente: bolha/menu/cartao (overlays proprios) nao sao mais confundidos com a tela do proprio Rafa; ler/print/rolar/tocar/voltar voltam a funcionar em outro app, com alvo resolvido pelas janelas de aplicacao. Bloqueios banco/senha/autenticador/Settings/instalador mantidos mesmo aprovados, cartao Aprovar/Negar por acao com botoes maiores. Bolha verde com Ocultar bolha (sessao continua), Fechar menu e Parar sessao (bolha some na hora). Pareamento automatico e atualizacao automatica da v0.9.0 mantidos. Ferramenta pessoal de teste.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1f10nbvTQrY9TeDD0jLo1WWBO3ENO5ieo&export=download&confirm=t",
+  "sha256": "2981f6198512343c1f61d9c693c3ed99b3b209b643aecff86f143ea0ebdd6c40"
 }
