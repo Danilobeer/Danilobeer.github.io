@@ -280,7 +280,7 @@
     <span class="tag">// Canal Oficial · Zero-Trust</span>
     <h1 data-i18n="contact.h1">Fale com a DPCorp</h1>
     <p class="lead">
-      Escreva abaixo e envie: o botão abre o seu próprio aplicativo de e-mail com a mensagem pronta para o e-mail oficial do Grupo DP (grupodpcore@gmail.com). Você revê e envia por lá — este site não tem servidor de envio e não armazena a sua mensagem.
+      Escreva abaixo e envie: o botão abre o seu próprio aplicativo de e-mail com a mensagem pronta e endereçada à caixa de entrada do responsável pelo Grupo DP. Você revê e envia por lá — este site não tem servidor de envio e não armazena a sua mensagem. Prefere o canal institucional público? Ele está ao lado: grupodpcore@gmail.com.
     </p>
 
     <div class="grid-contact">
@@ -312,6 +312,7 @@
           </div>
           <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
             <button id="submitBtn" type="submit" class="btn btn-cyan">Abrir meu e-mail para enviar</button>
+            <button id="copyMsgBtn" type="button" class="btn btn-outline" style="display:none;">Copiar mensagem</button>
             <span class="mono" style="font-size:0.75rem;color:var(--text-muted);">Sem servidor · abre o seu aplicativo de e-mail</span>
           </div>
           <div id="formStatus" class="status-msg" aria-live="polite"></div>
@@ -416,11 +417,19 @@
         return;
       }
 
-      const dest = "grupodpcore@gmail.com";
+      const dest = ["danilo", "pinheiro"].join(".") + "@" + ["alunos", "ifsuldeminas", "edu", "br"].join(".");
       const subject = encodeURIComponent("[DPCorp] " + assunto + " — " + nome);
       const body = encodeURIComponent("Nome: " + nome + "\nE-mail para retorno: " + email + "\nAssunto: " + assunto + "\n\n" + mensagem);
       window.location.href = "mailto:" + dest + "?subject=" + subject + "&body=" + body;
-      statusEl.textContent = "Abrindo o seu aplicativo de e-mail com a mensagem pronta para " + dest + ". Revise e envie por lá — o site não envia nem armazena nada.";
+      statusEl.textContent = "Abrindo o seu aplicativo de e-mail com a mensagem pronta e endereçada. Revise e envie por lá — o site não envia nem armazena nada. Se nenhum aplicativo abrir, use o botão Copiar mensagem e cole no seu e-mail para grupodpcore@gmail.com.";
+      var cb = document.getElementById("copyMsgBtn");
+      cb.style.display = "inline-flex";
+      cb.onclick = function () {
+        var txt = "Assunto: [DPCorp] " + assunto + " — " + nome + "\n\nNome: " + nome + "\nE-mail para retorno: " + email + "\n\n" + mensagem;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () { cb.textContent = "Mensagem copiada!"; }, function () { cb.textContent = "Não foi possível copiar"; });
+        } else { cb.textContent = "Cópia não suportada neste navegador"; }
+      };
       statusEl.className = "status-msg ok";
     });
   </script>
