@@ -6,7 +6,9 @@
   "versionCode": 3,
   "date": "2026-12-16",
   "apk": "ComecaCerto-v1.1.1-SemAuth.apk",
-  "changelog": "Começa Certo v1.1.1: Login local com senha ao abrir: criar conta, entrar ou continuar como visitante. Conta 100% local (hash SHA-256 com salt), sem Firebase, sem nuvem e sem conta padrao; sessao lembrada por 30 dias neste aparelho e botao Perfil local para entrar/sair. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1drmZaXRpwTEGrq_kn-mJ-bCU_Jp-CHR2&export=download&confirm=t",
-  "apkSize": 2482722
+  "changelog": "Começa Certo v1.1.1: Login local com senha ao abrir: criar conta, entrar ou continuar como visitante. Conta 100% local (hash SHA-256 com salt), sem Firebase, sem nuvem e sem conta padrao; sessao lembrada por 30 dias neste aparelho e botao Perfil local para entrar/sair. Instala por cima, dados preservados. Versão em testes, ainda não liberada ao público.",
+  "apkSize": 2482722,
+  "downloadPublico": "segurado",
+  "status": "em_testes_nao_liberado",
+  "nota": "Download público da v1.1.1 segurado por decisão de 17/12/2026, aguardando teste e aprovação do responsável. Sem link público nesta etapa."
 }

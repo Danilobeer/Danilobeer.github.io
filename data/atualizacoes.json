@@ -1716,6 +1716,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas da região sincronizada em 16/12/2026: colisão entre moto e caminhão na Wilson Finardi deixa jovem morto em Conchal e corpo de mulher é localizado em casa na zona leste de Araras (notícias de 16/12/2026), com resumos reescritos, títulos próprios, pontos principais, crédito e link para as fontes originais. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "Começa Certo v1.1.1 — download público segurado (em testes)",
+      "version": "v1.1.1",
+      "date": "2026-12-17",
+      "route": "/projetos/comeca-certo",
+      "kind": "atualizacao",
+      "changes": "Por decisão de 17/12/2026, o download público do Começa Certo v1.1.1 fica segurado: botão e link público removidos da página, da ficha e dos dados do portal. A v1.1.1 segue em demonstração/piloto, em testes, ainda não liberada nem à venda, aguardando teste e aprovação do responsável."
     }
   ]
 }

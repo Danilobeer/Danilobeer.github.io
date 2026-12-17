@@ -23,6 +23,7 @@
    "apk_file": "DPCorpCommandCenter-v2.5.8-SemAuth.apk",
    "apk_version": "v2.5.8",
    "apk_size_mb": 2.35,
+   "fire_tv": true,
    "apk_download_url": "https://drive.usercontent.google.com/download?id=1XcBilNCSFI_J_W7LBmRe6u23aZKhfS6N&export=download&confirm=t"
   },
   {
@@ -244,6 +245,7 @@
    "summary": "Assistente de live: teleprompter com roteiros salvos, cronômetro com cues que avisam, marcadores, checklist e histórico — sem transmissão. Pronto para Fire TV.",
    "version": "v1.0.13",
    "visibility": "public",
+   "fire_tv": true,
    "apk_download_url": "https://drive.usercontent.google.com/download?id=1tDDVXj7hhYyHjN8HLBaGWbZW1LUy4pdj&export=download&confirm=t"
   },
   {
@@ -454,6 +456,7 @@
    "summary": "Beba com os olhos: galeria de rotulos onde a cerveja encontra arte e design, degustacao com paladar e ranking e o Projeto Olhar Atento.",
    "version": "v1.1.0",
    "visibility": "public",
+   "fire_tv": true,
    "apk_download_url": "https://drive.usercontent.google.com/download?id=1LNXwg3UpczSCbZJBXbjO2bg69tEi2VQ8&export=download&confirm=t"
   },
   {
@@ -511,6 +514,7 @@
    "summary": "Sua tela responde? Latência, reação, multitoque, arrasto, grade de pontos mortos e medição nativa — sessões comparáveis, sem calibração de hardware.",
    "version": "v1.0.14",
    "visibility": "public",
+   "fire_tv": true,
    "apk_download_url": "https://drive.usercontent.google.com/download?id=1Br5zTT0Jtn_hfFXd3bSmokYDJ0Zh6eue&export=download&confirm=t"
   },
   {
@@ -600,6 +604,7 @@
    "summary": "Assistente pessoal com conversa contínua por voz: toque em Conversar e ele ouve, responde falando e volta a ouvir, com comandos básicos de fábrica (hora, data, cálculos, conversão, alarmes e timers), estética verde jardim 3D, manual e interface em português, inglês e espanhol, busca web real, notas, listas, lembretes e hub de apps — tudo no aparelho, sem conta e sem nuvem obrigatória.",
    "version": "v1.0.13",
    "visibility": "public",
+   "fire_tv": true,
    "apk_download_url": "https://drive.usercontent.google.com/download?id=1OwxkO2G-M3HSTPNtbY4he9hVb4ckQWh9&export=download&confirm=t"
   },
   {
@@ -925,6 +930,7 @@
    "summary": "Arquivos, partilha e notas numa mochila so: pastas autorizadas pelo seletor do Android, busca, favoritos, recentes, pre-visualizacao e historico — tudo local, sem nuvem.",
    "version": "v1.0.13",
    "visibility": "public",
+   "fire_tv": true,
    "apk_download_url": "https://drive.usercontent.google.com/download?id=1TJcAwCHc0PZ21xUSHOgEqxMMpPzaxreA&export=download&confirm=t"
   },
   {
@@ -1602,13 +1608,13 @@
    "package": "br.com.dpcorp.comecacerto",
    "route": "/projetos/comeca-certo",
    "slug": "comeca-certo",
-   "summary": "Agendamento e gestão para pequenos comerciantes iniciantes, com a marca de cada negócio e sem comissão: página pública, agenda, caixa, comissões e planos a partir de R$ 29,90 (demonstração/piloto offline, sem conta obrigatória).",
+   "summary": "Agendamento e gestão para pequenos comerciantes iniciantes, com a marca de cada negócio e sem comissão: página pública, agenda, caixa, comissões e planos a partir de R$ 29,90 (demonstração/piloto offline, sem conta obrigatória); v1.1.1 em testes, download público ainda não liberado.",
    "version": "v1.1.1",
    "visibility": "public",
    "apk_file": "ComecaCerto-v1.1.1-SemAuth.apk",
    "apk_version": "v1.1.1",
    "apk_size_mb": 2.37,
-   "apk_download_url": "https://drive.usercontent.google.com/download?id=1drmZaXRpwTEGrq_kn-mJ-bCU_Jp-CHR2&export=download&confirm=t"
+   "download_publico": "segurado"
   },
   {
    "brand": "DPCorp",
