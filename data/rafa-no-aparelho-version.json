@@ -1,12 +1,12 @@
 {
   "app": "Rafa no Aparelho",
   "package": "br.com.dpcorp.rafanoaparelho",
-  "version": "0.8.0-interacao-teste",
-  "versionName": "0.8.0-interacao-teste",
-  "versionCode": 9,
-  "date": "2026-12-16",
-  "apk": "RafaNoAparelho-v0.8.0-interacao-teste.apk",
-  "changelog": "Fase 2b interacao com aprovacao: tocar/rolar/voltar somente com cartao Aprovar/Negar por acao no aparelho (timeout nega), sem digitar. Sessao padrao 120 min, bolha sempre visivel com etapa de sobreposicao no assistente. Permissoes opcionais separadas (contatos, localizacao, telefone, notificacoes, camera, agenda, fotos, microfone, SMS), so no toque do dono e so usadas com Aprovar por pedido. Bloqueios banco/senha/autenticador/Settings/instalador mantidos. Ferramenta pessoal de teste.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1S-zvFdUHhvYB3G_Tz7WedpseDa76TBWg&export=download&confirm=t",
-  "sha256": "ed52ac1202f6eeba99d5eaf452ca4acc96d56961e5b0c0365ae40eea90dd0b19"
+  "version": "0.9.0-auto-teste",
+  "versionName": "0.9.0-auto-teste",
+  "versionCode": 10,
+  "date": "2026-12-17",
+  "apk": "RafaNoAparelho-v0.9.0-auto-teste.apk",
+  "changelog": "Correcao da interacao: tocar/rolar/voltar/print nao sao mais recusados por causa do cartao de aprovacao (alvo capturado antes do cartao); bloqueios banco/senha/autenticador/Settings/instalador mantidos mesmo aprovados. Pareamento automatico pela caixa HTTPS, sem QR/copiar/arquivo, codigo uso unico 10 min, resposta cifrada/assinada, confirmacao da impressao pelo dono. Atualizacao realmente automatica: verifica ao abrir e ao voltar ao app, baixa/prepara sozinha, botao grande de instalar e erro claro na tela. Sessao padrao 120 min, permissoes opcionais separadas. Ferramenta pessoal de teste.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1gyv_GzXUV7rtNFZElbATgSsxbaY4uG_j&export=download&confirm=t",
+  "sha256": "6877819c85f442fe658afd99e10c828ad27bd766b3e332bd3f58d9fac7c1da5d"
 }
