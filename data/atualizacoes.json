@@ -2,6 +2,14 @@
   "_comment": "Fonte de dados da aba Atualizações (/atualizacoes) — o changelog do ecossistema. Ordem: do MAIS ANTIGO para o mais recente; o ÚLTIMO item da lista é sempre a atualização mais recente. Para registrar uma atualização nova, adicione um objeto no FIM desta lista (e, se quiser, um <item> no feed.xml). Campos: title, version, date (AAAA-MM-DD), route (pode ser vazio quando a mudança é só do portal), changes, kind (atualizacao|novo|portal).",
   "items": [
     {
+      "changes": "Corrigido o botão Escolher vídeo ou foto, que não abria o seletor de arquivos no celular; música, importar projeto e revincular mídia também voltam a funcionar.",
+      "date": "2026-12-17",
+      "kind": "atualizacao",
+      "route": "/projetos/corta-cena",
+      "title": "CortaCena",
+      "version": "v1.0.13"
+    },
+    {
       "changes": "Rótulos corrigidos nos dois apps da revista científica.",
       "date": "2026-12-06",
       "kind": "atualizacao",
@@ -1788,6 +1796,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas da região sincronizada em 17/12/2026: programação de serviços do Semae em Piracicaba (17/12) e tentativa de assalto a mercado em Corumbataí atendida pela PM (17/12), com resumos reescritos, títulos próprios, pontos principais, crédito e link para as fontes originais. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — confronto em Monte Mor/Rio Claro e testagem de ISTs em Limeira, em 17/12/2026",
+      "version": "portal",
+      "date": "2026-12-17",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 17/12/2026: confronto com a PM em Monte Mor com morte de suspeito de quatro mortes em Rio Claro (17/12) e testagem rápida de ISTs no Limeira Shopping (17/12), com resumos reescritos, títulos próprios, pontos principais, crédito e link para as fontes originais. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }

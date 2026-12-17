@@ -3,6 +3,13 @@
   "items": [
     {
       "data": "2026-12-17",
+      "titulo": "PiraCidade — confronto em Monte Mor/Rio Claro e testagem de ISTs em Limeira, em 17/12/2026",
+      "texto": "Novas notícias no PiraCidade: confronto com a PM em Monte Mor termina com morte de suspeito de quatro mortes em Rio Claro e Limeira leva testagem rápida de ISTs para dentro do shopping, com crédito e link para as fontes originais.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-17",
       "titulo": "PiraCidade — Semae em Piracicaba e tentativa de roubo em Corumbataí, em 17/12/2026",
       "texto": "Novas notícias no PiraCidade: programação de serviços do Semae em Piracicaba nesta quinta (17) e tentativa de assalto a mercado em Corumbataí atendida pela PM, com crédito e link para as fontes originais.",
       "link": "/piracidade",

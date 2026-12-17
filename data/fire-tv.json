@@ -424,7 +424,7 @@
     {
       "slug": "corta-cena",
       "name": "CortaCena",
-      "version": "1.0.12",
+      "version": "1.0.13",
       "validated": "2026-12-17",
       "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
     },
