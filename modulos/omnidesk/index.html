@@ -415,7 +415,7 @@ function dpOpenSettings(){var m=document.getElementById('dpSettingsModal');if(!m
 document.addEventListener('DOMContentLoaded',function(){dpApplyTheme();dpApplyLang();try{Object.keys(ticketsDb||{}).forEach(function(q){(ticketsDb[q]||[]).forEach(function(t){if(!t.createdAt)t.createdAt=Date.now()})});saveTickets(ticketsDb);var dq=dpPrefs().defQueue;if(dq&&dq!==activeQueue){document.querySelectorAll('.q-btn').forEach(function(x){x.classList.toggle('active',x.dataset.q===dq)});renderQueue(dq)}else{renderQueue(activeQueue)}}catch(e){}var sb=document.getElementById('dpSettingsBtnTop');if(sb)sb.addEventListener('click',dpOpenSettings);var s=document.getElementById('dpSearch');if(s)s.addEventListener('input',function(){renderQueue(activeQueue)});var f=document.getElementById('dpStatusFilter');if(f)f.addEventListener('change',function(){renderQueue(activeQueue)});var eb=document.getElementById('dpExportBtn');if(eb)eb.addEventListener('click',function(){var b=new Blob([JSON.stringify(ticketsDb,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='omnidesk-tickets.json';a.click()})});
 </script>
 
-  <script src="/data/card-art.js?v=5"></script>
+  <script src="/data/card-art.js?v=6"></script>
 
 <!-- dp-manual-visual-v1 -->
 <div id="dpManualVisual" hidden role="dialog" aria-label="Manual visual anotado" style="position:fixed;inset:0;z-index:99999;overflow:auto;background:rgba(10,12,16,.96);color:#f5f5f5;padding:18px;font-family:system-ui,sans-serif">
