@@ -1780,6 +1780,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas da região sincronizada em 17/12/2026: adolescente morre a facadas e jovem é apreendido em Rio Claro (notícia de 17/12/2026), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — Semae em Piracicaba e tentativa de roubo em Corumbataí, em 17/12/2026",
+      "version": "portal",
+      "date": "2026-12-17",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 17/12/2026: programação de serviços do Semae em Piracicaba (17/12) e tentativa de assalto a mercado em Corumbataí atendida pela PM (17/12), com resumos reescritos, títulos próprios, pontos principais, crédito e link para as fontes originais. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }

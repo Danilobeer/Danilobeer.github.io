@@ -3,6 +3,13 @@
   "items": [
     {
       "data": "2026-12-17",
+      "titulo": "PiraCidade — Semae em Piracicaba e tentativa de roubo em Corumbataí, em 17/12/2026",
+      "texto": "Novas notícias no PiraCidade: programação de serviços do Semae em Piracicaba nesta quinta (17) e tentativa de assalto a mercado em Corumbataí atendida pela PM, com crédito e link para as fontes originais.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-17",
       "titulo": "PiraCidade — Adolescente morre a facadas e jovem é apreendido em Rio Claro, em 17/12/2026",
       "texto": "Nova notícia no PiraCidade: adolescente morre a facadas e jovem é apreendido em Rio Claro, com crédito e link para a fonte original.",
       "link": "/piracidade",
