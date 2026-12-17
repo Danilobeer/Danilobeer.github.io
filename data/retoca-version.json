@@ -1,12 +1,12 @@
 {
   "app": "Retoca",
   "package": "br.com.dpcorp.dpeditorfoto",
-  "version": "1.0.11",
-  "versionName": "1.0.11",
-  "versionCode": 12,
-  "date": "2026-12-16",
-  "apk": "DPEditorFoto-v1.0.11-SemAuth.apk",
-  "changelog": "Retoca v1.0.11: Login local com senha ao abrir: criar conta, entrar ou continuar como visitante. Conta 100% local (hash SHA-256 com salt), sem Firebase, sem nuvem e sem conta padrao; sessao lembrada por 30 dias neste aparelho e botao Perfil local para entrar/sair. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1Bj28m56In07KVuOdyEupl1xzHKpWm2Gt&export=download&confirm=t",
-  "apkSize": 7176799
+  "version": "1.0.12",
+  "versionName": "1.0.12",
+  "versionCode": 13,
+  "date": "2026-12-17",
+  "apk": "DPEditorFoto-v1.0.12-SemAuth.apk",
+  "changelog": "Retoca v1.0.12: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1nSt73YKBciaRoROYwItKkWqzc1LhgT7W&export=download&confirm=t",
+  "apkSize": 7201375
 }
