@@ -1724,6 +1724,14 @@
       "route": "/projetos/comeca-certo",
       "kind": "atualizacao",
       "changes": "Por decisão de 17/12/2026, o download público do Começa Certo v1.1.1 fica segurado: botão e link público removidos da página, da ficha e dos dados do portal. A v1.1.1 segue em demonstração/piloto, em testes, ainda não liberada nem à venda, aguardando teste e aprovação do responsável."
+    },
+    {
+      "title": "Começa Certo v1.1.2 — download público liberado",
+      "version": "v1.1.2",
+      "date": "2026-12-17",
+      "route": "/projetos/comeca-certo",
+      "kind": "atualizacao",
+      "changes": "Download público do Começa Certo v1.1.2 liberado em 17/12/2026: botão Baixar APK na página, link na ficha técnica e nos dados do portal, APK na hospedagem pública separada."
     }
   ]
 }

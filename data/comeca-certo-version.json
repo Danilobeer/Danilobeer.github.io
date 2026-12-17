@@ -6,9 +6,10 @@
   "versionCode": 4,
   "date": "2026-12-17",
   "apk": "ComecaCerto-v1.1.2-SemAuth.apk",
-  "changelog": "Começa Certo v1.1.2: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados. Versao em testes, ainda nao liberada ao publico.",
+  "changelog": "Começa Certo v1.1.2: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados. Download publico liberado em 17/12/2026.",
   "apkSize": 2507298,
-  "downloadPublico": "segurado",
-  "status": "em_testes_nao_liberado",
-  "nota": "Download publico segurado por decisao de 17/12/2026, aguardando teste e aprovacao do responsavel. Sem link publico."
+  "downloadPublico": "liberado",
+  "status": "liberado",
+  "nota": "Download público liberado por decisão de 17/12/2026, na hospedagem pública separada de APKs.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1984BxblRiJrfFrcPTbaews9o4tLbt5O2&export=download&confirm=t"
 }
