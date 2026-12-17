@@ -1756,6 +1756,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas da região sincronizada em 17/12/2026: pelo segundo ano, graduação em Medicina de Piracicaba fica com avaliação baixa no Enamed (notícia de 17/12/2026), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+          "title": "Começa Certo v1.1.3 — identidade revisada, download público liberado",
+          "version": "v1.1.3",
+          "date": "2026-12-17",
+          "route": "/projetos/comeca-certo",
+          "kind": "atualizacao",
+          "changes": "Começa Certo v1.1.3: Identidade revisada, tema automático, manual anotado recapturado, ícone adaptive e selo Pronto para Fire TV validado (D-pad + celular, zero erro JS). Instala por cima, dados preservados. Download público liberado na hospedagem separada de APKs (2,48 MB)."
     }
   ]
 }

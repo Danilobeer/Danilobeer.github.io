@@ -1631,7 +1631,7 @@
       "package": "br.com.dpcorp.comecacerto",
       "route": "/projetos/comeca-certo",
       "slug": "comeca-certo",
-      "summary": "Agendamento e gestão para pequenos comerciantes iniciantes, com a marca de cada negócio e sem comissão: página pública, agenda, caixa, comissões e planos a partir de R$ 29,90 (demonstração/piloto offline, sem conta obrigatória); v1.1.2 com download público liberado.",
+      "summary": "Agendamento e gestão para pequenos comerciantes iniciantes, com a marca de cada negócio e sem comissão: página pública, agenda, caixa, comissões e planos a partir de R$ 29,90 (demonstração/piloto offline, sem conta obrigatória); v1.1.3 com download público liberado.",
       "version": "v1.1.3",
       "visibility": "public",
       "apk_file": "ComecaCerto-v1.1.3-SemAuth.apk",
