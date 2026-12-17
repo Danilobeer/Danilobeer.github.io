@@ -1852,6 +1852,150 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas da região sincronizada em 17/12/2026: em Limeira, PM arromba porta após ouvir socorro e prende marido; e procurada por tráfico é presa pela Romu na Vila Sônia, em Piracicaba, com resumos, pontos principais, crédito ao Pirapop e link para as fontes originais. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — Limpeza na Rua do Porto, alimentação nas escolas e 46 efetivações em Araras em 17/12/2026",
+      "version": "portal",
+      "date": "2026-12-17",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 17/12/2026: limpeza no entorno da Rua do Porto e Jaime Pereira liberada em Piracicaba, alimentação saudável nas escolas municipais e 46 efetivações da Nestlé em Araras, com resumos reescritos, títulos próprios, pontos principais, crédito e link para as fontes originais. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — confeitaria e ponte em Araras, FAC e Poupatempo em Piracicaba e dengue em Limeira em 17/12/2026",
+      "version": "portal",
+      "date": "2026-12-17",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 17/12/2026 com 8 notícias novas de Araras, Piracicaba e Limeira (confeitaria, ponte, cão, turismo, FAC 2026, Poupatempo Móvel, dengue e moto), com resumos reescritos, títulos próprios, pontos principais, crédito e link para as fontes originais. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — Encantos de Natal no Engenho Central e crédito para famílias da enchente, em 17/12/2026",
+      "version": "portal",
+      "date": "2026-12-17",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 17/12/2026: Encantos de Natal no Engenho Central e crédito para auxílio a famílias da enchente, com resumos, pontos principais, crédito ao Pirapop e link para as fontes originais."
+    },
+    {
+      "changes": "Corrigido o botão de escolher arquivo (escolher foto da galeria/arquivos), que não abria o seletor no celular; agora abre a galeria/arquivos.",
+      "date": "2026-12-17",
+      "kind": "atualizacao",
+      "route": "/projetos/retoca",
+      "title": "Retoca",
+      "version": "v1.0.14"
+    },
+    {
+      "changes": "Corrigido o botão de escolher arquivo (escolher imagem e capas em lote), que não abria o seletor no celular; agora abre a galeria/arquivos.",
+      "date": "2026-12-17",
+      "kind": "atualizacao",
+      "route": "/projetos/capa-pronta",
+      "title": "CapaPronta",
+      "version": "v1.0.11"
+    },
+    {
+      "changes": "Corrigido o botão de escolher arquivo (importar dados em JSON), que não abria o seletor no celular; agora abre a galeria/arquivos.",
+      "date": "2026-12-17",
+      "kind": "atualizacao",
+      "route": "/projetos/caixa-pronta",
+      "title": "CaixaPronta",
+      "version": "v1.0.10"
+    },
+    {
+      "changes": "Corrigido o botão de escolher arquivo (importar dados em JSON), que não abria o seletor no celular; agora abre a galeria/arquivos.",
+      "date": "2026-12-17",
+      "kind": "atualizacao",
+      "route": "/projetos/pode-gastar",
+      "title": "Pode Gastar",
+      "version": "v1.0.12"
+    },
+    {
+      "changes": "Corrigido o botão de escolher arquivo (importar dados em JSON), que não abria o seletor no celular; agora abre a galeria/arquivos.",
+      "date": "2026-12-17",
+      "kind": "atualizacao",
+      "route": "/projetos/ponto-de-partida",
+      "title": "Ponto de Partida",
+      "version": "v1.0.10"
+    },
+    {
+      "changes": "Corrigido o botão de escolher arquivo (importar arquivo anonimizado em JSON), que não abria o seletor no celular; agora abre a galeria/arquivos.",
+      "date": "2026-12-17",
+      "kind": "atualizacao",
+      "route": "/projetos/rbctc",
+      "title": "RBCTC Portal",
+      "version": "v1.1.6"
+    },
+    {
+      "changes": "Corrigido o botão de escolher arquivo (importar listas hosts e dados em JSON), que não abria o seletor no celular; agora abre a galeria/arquivos.",
+      "date": "2026-12-17",
+      "kind": "atualizacao",
+      "route": "/projetos/aegis-core",
+      "title": "Silêncio Total",
+      "version": "v1.0.17"
+    },
+    {
+      "changes": "Corrigido o botão de escolher arquivo (enviar arquivo nos sites e ler QR de imagem), que não abria o seletor no celular; agora abre a galeria/arquivos.",
+      "date": "2026-12-17",
+      "kind": "atualizacao",
+      "route": "/projetos/proa-livre",
+      "title": "Proa Livre",
+      "version": "v1.3.6"
+    },
+    {
+      "changes": "Corrigido o botão de escolher arquivo (importar dados em JSON), que não abria o seletor no celular; agora abre a galeria/arquivos.",
+      "date": "2026-12-17",
+      "kind": "atualizacao",
+      "route": "/projetos/touchlab",
+      "title": "Toque Certo",
+      "version": "v1.0.17"
+    },
+    {
+      "changes": "Corrigido o botão de escolher arquivo (importar dados em JSON), que não abria o seletor no celular; agora abre a galeria/arquivos.",
+      "date": "2026-12-17",
+      "kind": "atualizacao",
+      "route": "/projetos/look-beer",
+      "title": "Look Beer®",
+      "version": "v1.1.1"
+    },
+    {
+      "changes": "Corrigido o botão de escolher arquivo (importar texto e dados em JSON), que não abria o seletor no celular; agora abre a galeria/arquivos.",
+      "date": "2026-12-17",
+      "kind": "atualizacao",
+      "route": "/projetos/noar",
+      "title": "NoAr",
+      "version": "v1.0.16"
+    },
+    {
+      "changes": "Corrigido o botão de escolher arquivo (importar dados em JSON), que não abria o seletor no celular; agora abre a galeria/arquivos.",
+      "date": "2026-12-17",
+      "kind": "atualizacao",
+      "route": "/projetos/aconchego",
+      "title": "Aconchego",
+      "version": "v1.7.1"
+    },
+    {
+      "changes": "Corrigido o botão de escolher arquivo (importar notas em JSON), que não abria o seletor no celular; agora abre a galeria/arquivos.",
+      "date": "2026-12-17",
+      "kind": "atualizacao",
+      "route": "/projetos/dpify",
+      "title": "Mochila Boa",
+      "version": "v1.0.16"
+    },
+    {
+      "changes": "Corrigido o botão de escolher arquivo (importar dados em JSON), que não abria o seletor no celular; agora abre a galeria/arquivos.",
+      "date": "2026-12-17",
+      "kind": "atualizacao",
+      "route": "/projetos/dpmultitela",
+      "title": "Tela em Cena",
+      "version": "v2.4.3"
+    },
+    {
+      "title": "PiraCidade — Santa Casa de Araras e saúde mental em Limeira em 17/12/2026",
+      "version": "portal",
+      "date": "2026-12-17",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 17/12/2026 com 2 notícias novas de Araras e Limeira (ASSOCIAMA/Santa Casa e palestra de saúde mental), com resumos reescritos, títulos próprios, pontos principais, crédito e link para as fontes originais. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }
