@@ -1,14 +1,14 @@
 {
   "app": "Começa Certo",
   "package": "br.com.dpcorp.comecacerto",
-  "version": "1.1.1",
-  "versionName": "1.1.1",
-  "versionCode": 3,
-  "date": "2026-12-16",
-  "apk": "ComecaCerto-v1.1.1-SemAuth.apk",
-  "changelog": "Começa Certo v1.1.1: Login local com senha ao abrir: criar conta, entrar ou continuar como visitante. Conta 100% local (hash SHA-256 com salt), sem Firebase, sem nuvem e sem conta padrao; sessao lembrada por 30 dias neste aparelho e botao Perfil local para entrar/sair. Instala por cima, dados preservados. Versão em testes, ainda não liberada ao público.",
-  "apkSize": 2482722,
+  "version": "1.1.2",
+  "versionName": "1.1.2",
+  "versionCode": 4,
+  "date": "2026-12-17",
+  "apk": "ComecaCerto-v1.1.2-SemAuth.apk",
+  "changelog": "Começa Certo v1.1.2: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados. Versao em testes, ainda nao liberada ao publico.",
+  "apkSize": 2507298,
   "downloadPublico": "segurado",
   "status": "em_testes_nao_liberado",
-  "nota": "Download público da v1.1.1 segurado por decisão de 17/12/2026, aguardando teste e aprovação do responsável. Sem link público nesta etapa."
+  "nota": "Download publico segurado por decisao de 17/12/2026, aguardando teste e aprovacao do responsavel. Sem link publico."
 }
