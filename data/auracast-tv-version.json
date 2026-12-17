@@ -5,7 +5,7 @@
   "versionName": "1.4.8",
   "versionCode": 28,
   "date": "2026-12-16",
-  "apk": "AuraCastTV-v1.4.8-SemAuth.apk",
+  "apk": "CineCasa-v1.4.8-SemAuth.apk",
   "changelog": "CineCasa v1.4.8: explorador que acha a midia de verdade — permissao guiada por tipo (inclui acesso parcial do Android 14+), lista mesclando aparelho, Downloads e arquivos/pastas escolhidos por voce, busca e ordenacao; acoes em cada arquivo (tocar aqui, transmitir, biblioteca, fila, favorito, detalhes, compartilhar); continuar assistindo, historico e estatisticas; visual moderno no tema claro/escuro/automatico e Fire TV. Conta central/local e atualizacao automatica. Instala por cima, dados preservados.",
   "fire_tv": true,
   "downloadUrl": "https://drive.usercontent.google.com/download?id=1D4tE2Uun0JdR-G7-Jooz8CTBjrIRW0Kw&export=download&confirm=t",
