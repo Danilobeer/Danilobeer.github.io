@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR" class="dark">
 <head>
+<script>try{var p=localStorage.getItem("dpcorp_theme")||"auto";var d=p==="dark"||(p==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-dp-theme",d?"dark":"light")}catch(e){}</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Margem Livre (v1.0.12) — Ecossistema DP Corp</title>
@@ -23,7 +24,7 @@
     "name": "Margem Livre",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "Web Console (/modulos/fiscal-margem), Cloud Run FastAPI, Android Companion",
-    "softwareVersion": "v1.0.0",
+    "softwareVersion": "1.0.12",
     "author": {
       "@type": "Organization",
       "name": "DPCorp — Grupo DP",
@@ -223,6 +224,7 @@ table{max-width:100%!important} pre,code{overflow-x:auto!important;max-width:100
 figcaption,.legenda{font-size:.86rem!important;line-height:1.5!important}}
 @media(max-width:640px){.proj-hero,.hero{padding:24px 18px!important;border-radius:20px!important}.proj-head img{width:68px!important;height:68px!important}}
 </style>
+<link rel="stylesheet" href="/assets/css/dp-padrao.css?v=1" />
 </head>
 <body>
   <header>
@@ -261,7 +263,7 @@ figcaption,.legenda{font-size:.86rem!important;line-height:1.5!important}}
         </div>
         <div class="proj-pills">
           <span class="pill" style="color:#34d399;border-color:#34d39955;">● Em Produção (v1.1.0 · Offline-First)</span>
-          <span class="pill" style="color:#00f2fe;border-color:color-mix(in srgb, #00f2fe 45%, transparent);">v1.0.9</span>
+          <span class="pill" style="color:#00f2fe;border-color:color-mix(in srgb, #00f2fe 45%, transparent);">v1.0.12</span>
           <span class="pill" style="color:#00f2fe;border-color:#00f2fe55;">br.com.dpcorp.fiscal</span>
           <span class="pill" style="color:#00e676;border-color:#00e67655;">NF-e XML · Custeio Real · Zero-Trust</span>
         </div>
@@ -589,5 +591,6 @@ figcaption,.legenda{font-size:.86rem!important;line-height:1.5!important}}
   <script src="/assets/js/portal-ux.js?v=2" defer></script>
   <script src="/js/dpcorp-local-auth.js"></script>
   <script src="/data/card-art.js?v=6"></script>
+<script src="/assets/js/dp-padrao.js?v=1" defer></script>
 </body>
 </html>
