@@ -1,12 +1,12 @@
 {
   "app": "Silêncio Total",
   "package": "br.com.dpcorp.adsilence",
-  "version": "1.0.15",
-  "versionName": "1.0.15",
-  "versionCode": 16,
+  "version": "1.0.16",
+  "versionName": "1.0.16",
+  "versionCode": 17,
   "date": "2026-12-17",
-  "apk": "AdSilence-v1.0.15-SemAuth.apk",
-  "changelog": "Silêncio Total v1.0.15: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=16zzjdQfl4Rzya-gSd5GWcRsINGR6rxkd&export=download&confirm=t",
-  "apkSize": 2519647
+  "apk": "AdSilence-v1.0.16-SemAuth.apk",
+  "changelog": "Silêncio Total v1.0.16: Identidade própria revisada (logo desenhado, tela inicial explicativa, tema claro/escuro/automático, manual anotado recapturado) e selo Pronto para Fire TV validado (D-pad + celular, zero erro JS). Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=15rT3rJhyra7x43CJm_D13BuxzNpOoEo2&export=download&confirm=t",
+  "apkSize": 2614438
 }

@@ -1,12 +1,12 @@
 {
   "app": "TurnoCerto",
   "package": "br.com.dpcorp.shiftops",
-  "version": "1.0.13",
-  "versionName": "1.0.13",
-  "versionCode": 23,
+  "version": "1.0.14",
+  "versionName": "1.0.14",
+  "versionCode": 24,
   "date": "2026-12-17",
-  "apk": "DPShiftOps-v1.0.13-SemAuth.apk",
-  "changelog": "TurnoCerto v1.0.13: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1WJVrSgA13OhjXBpsRAMhuQ555M-oLOOs&export=download&confirm=t",
-  "apkSize": 2519647
+  "apk": "DPShiftOps-v1.0.14-SemAuth.apk",
+  "changelog": "TurnoCerto v1.0.14: Identidade própria revisada (logo desenhado, tela inicial explicativa, tema claro/escuro/automático, manual anotado recapturado) e selo Pronto para Fire TV validado (D-pad + celular, zero erro JS). Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1LVrj82nLXTNSf9L4As6YykeHnNKmQIt8&export=download&confirm=t",
+  "apkSize": 2573478
 }

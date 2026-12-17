@@ -1,12 +1,12 @@
 {
   "app": "Retoca",
   "package": "br.com.dpcorp.dpeditorfoto",
-  "version": "1.0.12",
-  "versionName": "1.0.12",
-  "versionCode": 13,
+  "version": "1.0.13",
+  "versionName": "1.0.13",
+  "versionCode": 14,
   "date": "2026-12-17",
-  "apk": "DPEditorFoto-v1.0.12-SemAuth.apk",
-  "changelog": "Retoca v1.0.12: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1nSt73YKBciaRoROYwItKkWqzc1LhgT7W&export=download&confirm=t",
-  "apkSize": 7201375
+  "apk": "DPEditorFoto-v1.0.13-SemAuth.apk",
+  "changelog": "Retoca v1.0.13: Identidade revisada e selo Pronto para Fire TV validado (D-pad 1920x1080 + celular 412px, zero erro JS); rodapé com a versão correta. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1dSgWk6an8GR79UWAWRtYV8ybpv_x3fNv&export=download&confirm=t",
+  "apkSize": 7193183
 }

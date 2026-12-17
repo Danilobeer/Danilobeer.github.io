@@ -1,12 +1,13 @@
 {
   "app": "Toque Certo",
   "package": "br.com.dpcorp.pulsetap",
-  "version": "1.0.15",
-  "versionName": "1.0.15",
-  "versionCode": 16,
+  "version": "1.0.16",
+  "versionName": "1.0.16",
+  "versionCode": 17,
   "date": "2026-12-17",
-  "apk": "PulseTap_AOSP-v1.0.15-SemAuth.apk",
-  "changelog": "Toque Certo v1.0.15: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=17EnFKwxJMosh_ywAmgpaJc5VReWU1Mom&export=download&confirm=t",
-  "apkSize": 2458207
+  "apk": "PulseTap_AOSP-v1.0.16-SemAuth.apk",
+  "changelog": "Toque Certo v1.0.16: Correção da deriva pós-rebuild: navegação D-pad do gate validada de novo (1920x1080 + celular 412px, zero erro JS), selo Pronto para Fire TV na versão atual e versão exibida sincronizada. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=137JYhuIdNC56HWWvk1lVwm_ZRWPcW2Jf&export=download&confirm=t",
+  "apkSize": 2613962,
+  "sha256": "501de6841f5024f98666566a97013bd145565fe9faedb476cbba6681d103984b"
 }
