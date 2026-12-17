@@ -1,12 +1,12 @@
 {
   "app": "Rafa no Aparelho",
   "package": "br.com.dpcorp.rafanoaparelho",
-  "version": "0.7.0-facil-teste",
-  "versionName": "0.7.0-facil-teste",
-  "versionCode": 8,
+  "version": "0.8.0-interacao-teste",
+  "versionName": "0.8.0-interacao-teste",
+  "versionCode": 9,
   "date": "2026-12-16",
-  "apk": "RafaNoAparelho-v0.7.0-facil-teste.apk",
-  "changelog": "Muito mais facil: um botao grande com o proximo passo, pareamento sem copiar/colar dificil (detectar resposta na area de transferencia ao voltar ao app e confirmar em 1 toque, botao Colar, importar arquivo .json, erro com motivo claro), iniciar sessao em 1 toque apos parear, tempo restante grande com +15 min e Parar, caixa HTTPS conferida sozinha sem pedir SQL. Somente leitura, Aprovar/Negar para print, bloqueios mantidos. Ferramenta pessoal de teste.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1b-FB9LouMTKkTuIyMT6E83ziiOS6-Ikn&export=download&confirm=t",
-  "sha256": "0fff70624c2fccb023a185b31d53befd0657870fd9362fd4210f0b831698000f"
+  "apk": "RafaNoAparelho-v0.8.0-interacao-teste.apk",
+  "changelog": "Fase 2b interacao com aprovacao: tocar/rolar/voltar somente com cartao Aprovar/Negar por acao no aparelho (timeout nega), sem digitar. Sessao padrao 120 min, bolha sempre visivel com etapa de sobreposicao no assistente. Permissoes opcionais separadas (contatos, localizacao, telefone, notificacoes, camera, agenda, fotos, microfone, SMS), so no toque do dono e so usadas com Aprovar por pedido. Bloqueios banco/senha/autenticador/Settings/instalador mantidos. Ferramenta pessoal de teste.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1S-zvFdUHhvYB3G_Tz7WedpseDa76TBWg&export=download&confirm=t",
+  "sha256": "ed52ac1202f6eeba99d5eaf452ca4acc96d56961e5b0c0365ae40eea90dd0b19"
 }
