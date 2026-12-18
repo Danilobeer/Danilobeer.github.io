@@ -2060,6 +2060,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas da região sincronizada em 18/12/2026 com 1 notícia nova (Rio Claro: desfile natalino de carros antigos iluminados), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — Limeira aparelhos auditivos, Piracicaba buscas e Limeira Samu em 18/12/2026",
+      "version": "portal",
+      "date": "2026-12-18",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 18/12/2026 com 3 notícias novas (Limeira: mutirão de aparelhos auditivos e balanço do Samu; Piracicaba: buscas por menino desaparecido em rio), com resumos reescritos, títulos próprios, pontos principais, crédito e link para as fontes originais. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }
