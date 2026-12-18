@@ -2068,6 +2068,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas da região sincronizada em 18/12/2026 com 3 notícias novas (Limeira: mutirão de aparelhos auditivos e balanço do Samu; Piracicaba: buscas por menino desaparecido em rio), com resumos reescritos, títulos próprios, pontos principais, crédito e link para as fontes originais. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — Piracicaba biblioteca natalina, Câmara aprova medidas e férias da rede municipal em 18/12/2026",
+      "version": "portal",
+      "date": "2026-12-18",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 18/12/2026 com 3 notícias novas de Piracicaba (programação natalina da Biblioteca Municipal, aprovação na Câmara da transição previdenciária e da ampliação do auxílio a atingidos por enchentes e férias da rede municipal), com resumos reescritos, títulos próprios, pontos principais, crédito e link para as fontes originais. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }
