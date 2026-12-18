@@ -2028,6 +2028,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas da região sincronizada em 18/12/2026 com notícia nova de Araras (cortejo de Natal com banda de jazz nas ruas do comércio) e os cartões pendentes da Câmara de Piracicaba e de São Pedro, com resumos reescritos, títulos próprios, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — Raquel Pavanelli e Natal de Todos os Sons em Limeira em 18/12/2026",
+      "version": "portal",
+      "date": "2026-12-18",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 18/12/2026 com notícia nova de Limeira (apresentações de Raquel Pavanelli e Natal de Todos os Sons nesta sexta-feira), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }
