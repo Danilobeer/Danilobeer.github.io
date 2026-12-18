@@ -3,6 +3,13 @@
   "items": [
     {
       "data": "2026-12-18",
+      "titulo": "PiraCidade — Semae em Piracicaba, Leme e Limeira em 18/12/2026",
+      "texto": "Novas notícias no PiraCidade: reparos do Semae em Piracicaba, caso em Leme e Limeira (digitalização e apreensão), com crédito e link para as fontes originais.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-18",
       "titulo": "PiraCidade — Raquel Pavanelli e Natal de Todos os Sons em Limeira em 18/12/2026",
       "texto": "Nova notícia no PiraCidade: Limeira recebe nesta sexta-feira apresentações de Raquel Pavanelli e Natal de Todos os Sons, com crédito e link para a fonte original.",
       "link": "/piracidade",
