@@ -2004,6 +2004,30 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas da região sincronizada em 17/12/2026 com 1 notícia nova de Rio Claro (concurso da SME com 47 vagas), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — São Pedro como Capital do Motociclismo em 18/12/2026",
+      "version": "portal",
+      "date": "2026-12-18",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 18/12/2026 com 1 notícia nova de São Pedro (Capital do Motociclismo, publicada pela fonte em 17/12/2026), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — Câmara de Piracicaba vota Previdência e auxílio das enchentes em 18/12/2026",
+      "version": "portal",
+      "date": "2026-12-18",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 18/12/2026 com notícia nova de Piracicaba (Câmara vota transição previdenciária e ampliação do auxílio a afetados pelas enchentes) e o cartão pendente de São Pedro (Capital do Motociclismo), com resumos reescritos, títulos próprios, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — cortejo de Natal com jazz em Araras em 18/12/2026",
+      "version": "portal",
+      "date": "2026-12-18",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 18/12/2026 com notícia nova de Araras (cortejo de Natal com banda de jazz nas ruas do comércio) e os cartões pendentes da Câmara de Piracicaba e de São Pedro, com resumos reescritos, títulos próprios, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }

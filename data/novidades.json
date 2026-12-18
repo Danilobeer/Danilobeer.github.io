@@ -2,6 +2,27 @@
   "_comment": "Fonte de dados da aba Novidades (/novidades). Ordem: do lançamento MAIS RECENTE para o mais antigo. Para anunciar um lançamento novo, adicione um objeto no TOPO desta lista (e, se quiser, um <item> no feed.xml). Campos: title, type (app|jogo|projeto|portal), version, date (AAAA-MM-DD), cover (capa em /assets — exibida quando o arquivo já estiver no GitHub; sem o arquivo, o cartão mostra o monograma), route, summary, badge.",
   "items": [
     {
+      "data": "2026-12-18",
+      "titulo": "PiraCidade — cortejo de Natal com jazz em Araras em 18/12/2026",
+      "texto": "Nova notícia no PiraCidade: cortejo de Natal com banda de jazz percorre ruas do comércio de Araras, com crédito e link para a fonte original. Também entram os cartões pendentes da Câmara de Piracicaba e de São Pedro.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-18",
+      "titulo": "PiraCidade — Câmara de Piracicaba vota Previdência e auxílio das enchentes em 18/12/2026",
+      "texto": "Nova notícia no PiraCidade: Câmara de Piracicaba vota transição previdenciária e ampliação do auxílio a afetados pelas enchentes, com crédito e link para a fonte original. Também entra o cartão de São Pedro como Capital do Motociclismo.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-18",
+      "titulo": "PiraCidade — São Pedro como Capital do Motociclismo em 18/12/2026",
+      "texto": "Nova notícia no PiraCidade: São Pedro passa a ser identificada como Capital do Motociclismo, com crédito e link para a fonte original.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
       "data": "2026-12-17",
       "titulo": "PiraCidade — Concurso da SME de Rio Claro com 47 vagas em 17/12/2026",
       "texto": "Nova notícia no PiraCidade: concurso da SME de Rio Claro reúne 47 vagas disponíveis, com crédito e link para a fonte original.",
