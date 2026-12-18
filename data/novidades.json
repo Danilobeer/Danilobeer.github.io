@@ -3,6 +3,13 @@
   "items": [
     {
       "data": "2026-12-18",
+      "titulo": "PiraCidade — Piracicaba em alerta amarelo do Inmet para tempestade em 18/12/2026",
+      "texto": "Nova notícia no PiraCidade: Piracicaba em alerta amarelo do Inmet para tempestade com granizo e ventos de até 60 km/h, com crédito e link para a fonte original.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-18",
       "titulo": "PiraCidade — Piracicaba biblioteca natalina, Câmara aprova medidas e férias da rede municipal em 18/12/2026",
       "texto": "Novas notícias no PiraCidade: programação natalina da Biblioteca Municipal, aprovação na Câmara de Piracicaba e férias da rede municipal, com crédito e link para as fontes originais.",
       "link": "/piracidade",
