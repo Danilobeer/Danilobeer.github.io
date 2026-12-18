@@ -1996,6 +1996,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas da região sincronizada em 17/12/2026 com 2 notícias novas de Araras e Limeira (ASSOCIAMA/Santa Casa e palestra de saúde mental), com resumos reescritos, títulos próprios, pontos principais, crédito e link para as fontes originais. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — Concurso da SME de Rio Claro com 47 vagas em 17/12/2026",
+      "version": "portal",
+      "date": "2026-12-17",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 17/12/2026 com 1 notícia nova de Rio Claro (concurso da SME com 47 vagas), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }
