@@ -1,12 +1,12 @@
 {
   "app": "PreçoCerto Pro",
   "package": "br.com.grupoempresas.dp.consultorpreco",
-  "version": "1.4.8",
-  "versionName": "1.4.8",
-  "versionCode": 22,
-  "date": "2026-12-17",
-  "apk": "PrecoCertoPro-v1.4.8-release.apk",
-  "changelog": "PreçoCerto Pro v1.4.8: Identidade própria revisada (logo desenhado, tela inicial explicativa, tema claro/escuro/automático, manual anotado recapturado) e selo Pronto para Fire TV validado (D-pad + celular, zero erro JS). Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=16buIkqrg0i3a90PgVvLEt-pFE8J4-oqg&export=download&confirm=t",
+  "version": "1.4.9",
+  "versionName": "1.4.9",
+  "versionCode": 23,
+  "date": "2026-12-18",
+  "apk": "PrecoCertoPro-v1.4.9-release.apk",
+  "changelog": "PreçoCerto Pro v1.4.9: cartão de ajuda inicial agora fecha (botão ✕/Entendi) e tem opção Não mostrar novamente, salva no aparelho; reabra em Configurações > Mostrar ajuda inicial. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1YH3bdvZ9R0A8pgVgmeBth_wVaOSCfrTi&export=download&confirm=t",
   "apkSize": 390077
 }
