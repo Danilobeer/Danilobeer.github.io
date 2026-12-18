@@ -2084,6 +2084,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas da região sincronizada em 18/12/2026 com 1 notícia nova de Piracicaba (alerta amarelo do Inmet para tempestade com granizo e ventos de até 60 km/h), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — motociclista ferido em Rio Claro e selo do Sebrae na região de Piracicaba em 18/12/2026",
+      "version": "portal",
+      "date": "2026-12-18",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 18/12/2026 com 2 notícias novas (motociclista ferido em colisão com ônibus em Rio Claro; quatro unidades do Sebrae Aqui da região de Piracicaba com selo de referência em atendimento), com resumos reescritos, títulos próprios, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }

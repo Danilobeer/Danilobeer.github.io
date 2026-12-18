@@ -3,6 +3,13 @@
   "items": [
     {
       "data": "2026-12-18",
+      "titulo": "PiraCidade — motociclista ferido em Rio Claro e selo do Sebrae na região de Piracicaba em 18/12/2026",
+      "texto": "Novas notícias no PiraCidade: motociclista ferido em colisão com ônibus em Rio Claro e quatro unidades do Sebrae Aqui da região de Piracicaba com selo de referência em atendimento, com crédito e link para a fonte original.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-18",
       "titulo": "PiraCidade — Piracicaba em alerta amarelo do Inmet para tempestade em 18/12/2026",
       "texto": "Nova notícia no PiraCidade: Piracicaba em alerta amarelo do Inmet para tempestade com granizo e ventos de até 60 km/h, com crédito e link para a fonte original.",
       "link": "/piracidade",
