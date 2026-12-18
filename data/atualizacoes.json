@@ -2148,6 +2148,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas da região sincronizada em 18/12/2026 com 1 notícia nova (mudança no IPTU aprovada sob protestos pela Câmara de Águas de São Pedro), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — Idosa desaparecida é encontrada morta às margens de rodovia em Leme em 18/12/2026",
+      "version": "portal",
+      "date": "2026-12-18",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 18/12/2026 com 1 notícia nova (idosa desaparecida encontrada morta às margens de rodovia em Leme), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }
