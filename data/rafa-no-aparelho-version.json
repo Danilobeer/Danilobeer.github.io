@@ -1,12 +1,12 @@
 {
   "app": "Rafa no Aparelho",
   "package": "br.com.dpcorp.rafanoaparelho",
-  "version": "0.9.3-auto-teste",
-  "versionName": "0.9.3-auto-teste",
-  "versionCode": 13,
+  "version": "0.9.4-auto-teste",
+  "versionName": "0.9.4-auto-teste",
+  "versionCode": 14,
   "date": "2026-12-18",
-  "apk": "RafaNoAparelho-v0.9.3-auto-teste.apk",
-  "changelog": "Botao Permitir Configuracoes (supervisionado) bem visivel no topo da tela principal, mesma politica da v0.9.2 (desligado por padrao, so o dono liga/desliga, cartao Aprovar/Negar por acao, banco/senha/autenticador/instalador sempre bloqueados, sem digitar). Nova secao Super desenvolvedor protegida por confirmacao no app: impressoes digitais publicas, validade do certificado, exportar so chave publica, revogar pareamento, gerar nova identidade (exige reparear) e logs de seguranca. Chave privada nunca exibida/exportada. Pedidos do Danilo em 18/12/2026.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1RTFKNldAOCQRAF_FdTvBb_raTNKXsaeJ&export=download&confirm=t",
-  "sha256": "593fee4c03c92921e56b995b478cda08b38ea765010bc7a4e1c49468e547b252"
+  "apk": "RafaNoAparelho-v0.9.4-auto-teste.apk",
+  "changelog": "Melhorias da busca de apps semelhantes (codigo proprio): log de auditoria local estruturado visivel no Super desenvolvedor (sem texto de tela/codigos), kill switch redundante (notificacao persistente com Parar sessao + tile nas configuracoes rapidas), sessao encerra ao bloquear a tela ou apos 45 min sem atividade, conferencia pre-toque (elemento relocalizado apos o Aprovar) e verificacao pos-acao (tela mudou ou nao), cartao de aprovacao em frase clara. Regras intactas: Configuracoes supervisionado desligado por padrao so o dono liga, Aprovar/Negar por acao, banco/senha/autenticador/instalador sempre bloqueados, sem digitar. Pedido do Danilo em 18/12/2026.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1WJOL9SahqphwMHtg3duSlhVKzbz0HQJb&export=download&confirm=t",
+  "sha256": "8c22e4299b7c1b9491bb7704a0fd08efc89aa580e0d9698068763b705cea55a0"
 }
