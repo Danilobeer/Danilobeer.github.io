@@ -2190,6 +2190,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas da região sincronizada em 19/12/2026 com 1 notícia nova (relação de falecimentos de Limeira), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — Limeira estima poupar R$ 17,3 milhões com serviços digitalizados (19/12/2026)",
+      "version": "portal",
+      "date": "2026-12-19",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 19/12/2026 com 1 notícia nova (Limeira estima poupar R$ 17,3 milhões com serviços digitalizados), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }
