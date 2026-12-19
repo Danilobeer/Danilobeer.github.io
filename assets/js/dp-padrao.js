@@ -130,7 +130,19 @@
       }).catch(function () {});
   }
 
-  function init() { initTheme(); initGrupo(); }
+
+  /* Downloads de APK desabilitados (19/12/2026, ordem do Danilo): nenhum botao/link
+     de download de APK fica ativo no portal. Arquivos preservados. */
+  function initSemDownloadApk() {
+    document.querySelectorAll('a[href*="drive.usercontent.google.com/download"], a[href$=".apk"]').forEach(function (a) {
+      var s = document.createElement("span");
+      s.className = a.className; s.setAttribute("aria-disabled", "true");
+      s.style.opacity = ".55"; s.style.cursor = "not-allowed"; s.style.pointerEvents = "none";
+      s.textContent = "Download temporariamente indisponível";
+      a.replaceWith(s);
+    });
+  }
+  function init() { initTheme(); initGrupo(); initSemDownloadApk(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();

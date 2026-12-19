@@ -4,7 +4,7 @@
 <link rel="canonical" href="https://danilobeer.github.io/fire-tv">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Funciona na Fire TV — DPCorp">
-<meta property="og:description" content="Só aplicativos validados com o controle remoto (D-pad) na Fire TV, com selo Pronto para Fire TV e download do APK.">
+<meta property="og:description" content="Só aplicativos validados com o controle remoto (D-pad) na Fire TV, com selo Pronto para Fire TV.">
 <meta property="og:image" content="https://danilobeer.github.io/og-image.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <style>body{margin:0;background:#03060D;color:#E8F6FF;font-family:system-ui,sans-serif;padding:28px 18px 60px}
@@ -27,7 +27,7 @@ Promise.all([fetch('/data/fire-tv.json',{cache:'no-store'}).then(r=>r.json()),
  document.getElementById('grid').innerHTML=ft.apps.map(a=>{const r=by[a.slug]||by[regAlias[a.slug]]||{};
   const route=r.route||fallbackRoute[a.slug]||'/';
   const ver=a.version||(r.apk_version||'').replace(/^v/,'');
-  const dl=r.apk_download_url?`<a href="${r.apk_download_url}" rel="noopener">⬇ Baixar APK</a>`:'';
+  const dl='<span aria-disabled="true" style="opacity:.55">Download indisponível</span>';
   return `<article class="card"><span class="badge">📺 Pronto para Fire TV</span><h2>${a.name}</h2>
   <p>${r.summary||''}</p><p>Versão v${ver} · validado em ${a.validated}</p>
   <a href="${route}">Ver o aplicativo →</a>${dl}</article>`;}).join('');})
