@@ -467,7 +467,7 @@ f2:"Portal del grupo",f3:"Portafolio del grupo",f4:"RBCTC en el portal del grupo
 let lang=localStorage.getItem("rbctc-idioma")||"pt";
 let tema=localStorage.getItem("rbctc-tema")||"auto";
 const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function t(k){return (I[lang]&&I[lang][k])||I.pt[k]||k}
+function t(k){return (I[lang]&&k in I[lang])?I[lang][k]:(k in I.pt?I.pt[k]:k)}
 function aplicarTema(){document.documentElement.dataset.theme=tema;localStorage.setItem("rbctc-tema",tema);
 document.querySelectorAll("[data-tema]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tema===tema))}
 function aplicarLang(){localStorage.setItem("rbctc-idioma",lang);
