@@ -135,10 +135,11 @@
      de download de APK fica ativo no portal. Arquivos preservados. */
   function initSemDownloadApk() {
     document.querySelectorAll('a[href*="drive.usercontent.google.com/download"], a[href$=".apk"]').forEach(function (a) {
-      var s = document.createElement("span");
-      s.className = a.className; s.setAttribute("aria-disabled", "true");
-      s.style.opacity = ".55"; s.style.cursor = "not-allowed"; s.style.pointerEvents = "none";
-      s.textContent = "Download temporariamente indisponível";
+      var s = document.createElement("a");
+      s.className = a.className;
+      var slug = (location.pathname.match(/\/projetos\/([^.\/]+)/) || [])[1] || "";
+      s.href = "/solicitar-demonstracao" + (slug ? "?app=" + encodeURIComponent(slug) : "");
+      s.textContent = "Solicite demonstração";
       a.replaceWith(s);
     });
   }

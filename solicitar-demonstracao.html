@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solicite uma demonstração — DPCorp</title>
+<meta name="description" content="Solicite uma demonstração dos aplicativos DPCorp: informe nome, empresa, e-mail, aplicativo de interesse e finalidade.">
+<link rel="canonical" href="https://danilobeer.github.io/solicitar-demonstracao">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="stylesheet" href="/assets/css/main.css?v=3">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#03060d;color:#e8f6ff;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.6}
+main{max-width:720px;margin:auto;padding:36px 18px 70px}
+h1{color:#00f2fe;line-height:1.2}.sub{color:#9fb8c8}
+form{display:grid;gap:16px;margin-top:26px;background:#0a1622;border:1px solid #12344a;border-radius:18px;padding:24px}
+label{display:grid;gap:6px;font-weight:700}
+input,select,textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #1d4a66;background:#06101c;color:#e8f6ff;font:inherit}
+input:focus,select:focus,textarea:focus{outline:3px solid #00f2fe;outline-offset:1px}
+button{padding:14px 20px;border:0;border-radius:12px;background:#00f2fe;color:#03202b;font:inherit;font-weight:800;cursor:pointer}
+button:hover{filter:brightness(1.1)}
+.note{color:#9fb8c8;font-size:.9rem}.status{min-height:1.5em;font-weight:700}
+a{color:#00f2fe}
+</style>
+</head>
+<body>
+<main>
+<p><a href="/">← Voltar ao portal DPCorp</a></p>
+<h1>Solicite uma demonstração</h1>
+<p class="sub">Os downloads de APK estão temporariamente indisponíveis. Preencha o cadastro abaixo e nossa equipe entra em contato para apresentar o aplicativo e liberar o acesso de demonstração.</p>
+<form id="demoForm" novalidate>
+<label>Nome completo *
+<input name="nome" id="nome" autocomplete="name" required placeholder="Seu nome"></label>
+<label>Empresa *
+<input name="empresa" id="empresa" autocomplete="organization" required placeholder="Nome da empresa"></label>
+<label>E-mail *
+<input name="email" id="email" type="email" autocomplete="email" required placeholder="voce@empresa.com.br"></label>
+<label>Aplicativo de interesse *
+<select name="aplicativo" id="aplicativo" required>
+<option value="">Selecione o aplicativo…</option>
+</select></label>
+<label>Finalidade *
+<textarea name="finalidade" id="finalidade" rows="4" required placeholder="Para que você pretende usar o aplicativo? Ex.: testar na minha loja, avaliar para a equipe, uso pessoal…"></textarea></label>
+<button type="submit">Enviar solicitação de demonstração</button>
+<div class="status" id="formStatus" aria-live="polite"></div>
+<p class="note">Ao enviar, seu aplicativo de e-mail abre com a solicitação pronta e endereçada a <a href="mailto:grupodpcore@gmail.com">grupodpcore@gmail.com</a> — você revisa e envia por lá. Este site não armazena os dados preenchidos. As informações são usadas exclusivamente para responder à sua solicitação, conforme nossa <a href="/privacidade">Política de Privacidade</a> (LGPD).</p>
+</form>
+</main>
+<script>
+(function(){
+  var sel=document.getElementById('aplicativo');
+  var wanted=new URLSearchParams(location.search).get('app')||'';
+  fetch('/data/assets-public.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(reg){
+    (reg.assets||[]).slice().sort(function(a,b){return a.name.localeCompare(b.name,'pt-BR');}).forEach(function(a){
+      var o=document.createElement('option');o.value=a.name;o.textContent=a.name;o.dataset.slug=a.slug;sel.appendChild(o);
+    });
+    var outro=document.createElement('option');outro.value='Outro / ainda não sei';outro.textContent='Outro / ainda não sei';sel.appendChild(outro);
+    if(wanted){for(var i=0;i<sel.options.length;i++){if(sel.options[i].dataset.slug===wanted){sel.selectedIndex=i;break;}}}
+  }).catch(function(){
+    var o=document.createElement('option');o.value='Aplicativo DPCorp';o.textContent='Aplicativo DPCorp';sel.appendChild(o);
+  });
+  document.getElementById('demoForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var nome=document.getElementById('nome').value.trim(),
+        empresa=document.getElementById('empresa').value.trim(),
+        email=document.getElementById('email').value.trim(),
+        app=sel.value,
+        finalidade=document.getElementById('finalidade').value.trim(),
+        st=document.getElementById('formStatus');
+    if(!nome||!empresa||!email||!app||!finalidade){st.textContent='Preencha todos os campos obrigatórios.';return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){st.textContent='Confira o e-mail informado.';return;}
+    var subject=encodeURIComponent('Solicitação de demonstração — '+app);
+    var body=encodeURIComponent('Solicitação de demonstração DPCorp\n\nNome: '+nome+'\nEmpresa: '+empresa+'\nE-mail: '+email+'\nAplicativo: '+app+'\nFinalidade: '+finalidade+'\n');
+    st.textContent='Abrindo seu aplicativo de e-mail com a solicitação pronta…';
+    window.location.href='mailto:grupodpcore@gmail.com?subject='+subject+'&body='+body;
+  });
+})();
+</script>
+<script src="/assets/js/dp-padrao.js?v=1"></script>
+</body>
+</html>

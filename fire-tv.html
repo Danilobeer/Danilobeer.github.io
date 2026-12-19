@@ -27,7 +27,7 @@ Promise.all([fetch('/data/fire-tv.json',{cache:'no-store'}).then(r=>r.json()),
  document.getElementById('grid').innerHTML=ft.apps.map(a=>{const r=by[a.slug]||by[regAlias[a.slug]]||{};
   const route=r.route||fallbackRoute[a.slug]||'/';
   const ver=a.version||(r.apk_version||'').replace(/^v/,'');
-  const dl='<span aria-disabled="true" style="opacity:.55">Download indisponível</span>';
+  const dl=`<a href="/solicitar-demonstracao?app=${a.slug}">Solicite demonstração</a>`;
   return `<article class="card"><span class="badge">📺 Pronto para Fire TV</span><h2>${a.name}</h2>
   <p>${r.summary||''}</p><p>Versão v${ver} · validado em ${a.validated}</p>
   <a href="${route}">Ver o aplicativo →</a>${dl}</article>`;}).join('');})
