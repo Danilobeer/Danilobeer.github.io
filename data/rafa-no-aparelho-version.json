@@ -1,12 +1,12 @@
 {
   "app": "Rafa no Aparelho",
   "package": "br.com.dpcorp.rafanoaparelho",
-  "version": "0.9.7-auto-teste",
-  "versionName": "0.9.7-auto-teste",
-  "versionCode": 17,
-  "date": "2026-12-18",
-  "apk": "RafaNoAparelho-v0.9.7-auto-teste.apk",
-  "changelog": "Espelhamento autorizado persistente (Danilo autorizou sempre ligado em 18/12/2026): so o dono liga/desliga no app, sem cartao por captura durante a sessao, indicador visivel, Parar sessao desliga, banco/senha/autenticador bloqueados. Correcao da falha de print (IllegalStateException) com copia software + retry, e captura continua sob demanda rapida (frames ate 5).",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1jcWg82j9rTA74VSNrCeLIeSe2QM7CJ-r&export=download&confirm=t",
-  "sha256": "b525cbc6883696b290114e17e10ce6cb40fa69ecf2fcce5de3a9f5c4bf253b1f"
+  "version": "0.9.8-auto-teste",
+  "versionName": "0.9.8-auto-teste",
+  "versionCode": 18,
+  "date": "2026-12-19",
+  "apk": "RafaNoAparelho-v0.9.8-auto-teste.apk",
+  "changelog": "Opcoes do dono: segundo plano (foreground service dataSync, notificacao visivel, retomada apos reinicio), presenca do dispositivo, deteccao de captura, rede local/multicast, mostrar notificacao, ler/enviar SMS, ligar direto, credenciais/passkeys, biometria/impressao digital, impedir modo inativo, fechar outros apps, atalhos, acesso a notificacoes, dispositivos proximos, camera, fotos, microfone, registro de chamadas e secao Hardware. Parar sessao desliga as opcoes de uso; banco/senha/autenticador/instalador bloqueados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1azHIumqejOOq8sYdDgye5DDZ5mYJdz4M&export=download&confirm=t",
+  "sha256": "3fc7ff396aef4d432f0e7504c5dbb681126ee01d8efd1dca207fcfa619e79217"
 }
