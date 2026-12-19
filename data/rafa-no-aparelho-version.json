@@ -1,12 +1,12 @@
 {
   "app": "Rafa no Aparelho",
   "package": "br.com.dpcorp.rafanoaparelho",
-  "version": "0.9.8-auto-teste",
-  "versionName": "0.9.8-auto-teste",
-  "versionCode": 18,
+  "version": "0.9.9-auto-teste",
+  "versionName": "0.9.9-auto-teste",
+  "versionCode": 19,
   "date": "2026-12-19",
-  "apk": "RafaNoAparelho-v0.9.8-auto-teste.apk",
-  "changelog": "Opcoes do dono: segundo plano (foreground service dataSync, notificacao visivel, retomada apos reinicio), presenca do dispositivo, deteccao de captura, rede local/multicast, mostrar notificacao, ler/enviar SMS, ligar direto, credenciais/passkeys, biometria/impressao digital, impedir modo inativo, fechar outros apps, atalhos, acesso a notificacoes, dispositivos proximos, camera, fotos, microfone, registro de chamadas e secao Hardware. Parar sessao desliga as opcoes de uso; banco/senha/autenticador/instalador bloqueados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1azHIumqejOOq8sYdDgye5DDZ5mYJdz4M&export=download&confirm=t",
-  "sha256": "3fc7ff396aef4d432f0e7504c5dbb681126ee01d8efd1dca207fcfa619e79217"
+  "apk": "RafaNoAparelho-v0.9.9-auto-teste.apk",
+  "changelog": "Visao continua supervisionada pelo dono: ligar/desligar no app, padrao 30 min (15 min opcional), expiracao automatica, indicador visivel, Parar encerra; visualizar+interagir+digitar sob supervisao; captura serializada corrigindo print_falhou_IllegalStateException; atualizacao conferida ao abrir com instalada x mais recente visivel e download/preparo automatico. Banco/senha/autenticador/instalador bloqueados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1ZsmYbzY1jRb7oLincjXOUVc-3N2Mn3Lu&export=download&confirm=t",
+  "sha256": "07d458702bbc4984bafc71a1eb6ce91aeb3d80e613cfc196b2a2844893536f0c"
 }
