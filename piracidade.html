@@ -1943,7 +1943,7 @@
       <p class="nv-corpo" id="nv-corpo"></p>
       <ul class="nv-pontos" id="nv-pontos"></ul>
       <p class="nv-credito" id="nv-credito"></p>
-      <a class="nv-fonte" id="nv-fonte" href="#" target="_blank" rel="noopener">Ler na fonte original →</a>
+      <a class="nv-fonte" id="nv-fonte" target="_blank" rel="noopener" hidden>Ler na fonte original →</a>
     </section>
     <!-- /banner-cidade-html -->
     <section class="cidade-view" id="cidade-view" hidden aria-live="polite">
@@ -2155,7 +2155,7 @@
       document.getElementById('nv-credito').textContent = card.querySelector('.credito').textContent;
       var fonte=card.querySelector('.fonte');
       var link=document.getElementById('nv-fonte');
-      link.href = fonte ? fonte.href : '#';
+      if(fonte&&fonte.href){link.href=fonte.href;link.hidden=false;}else{link.removeAttribute('href');link.hidden=true;}
       noticiaAnterior = document.getElementById('cidade-view').hidden ? 'lista' : 'cidade';
       view.hidden=false;
       view.scrollIntoView({behavior:'smooth',block:'start'});
