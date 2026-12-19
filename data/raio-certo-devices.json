@@ -1,0 +1,561 @@
+{
+ "version": 1,
+ "brands": [
+  {
+   "brand": "Samsung",
+   "aliases": [
+    "samsung"
+   ],
+   "types": {
+    "tv": [
+     "samsung-tv",
+     "lg-tv"
+    ],
+    "ac": [
+     "coolix-ac"
+    ],
+    "sound": [
+     "samsung-tv"
+    ]
+   }
+  },
+  {
+   "brand": "LG",
+   "aliases": [
+    "lg",
+    "lg electronics"
+   ],
+   "types": {
+    "tv": [
+     "lg-tv",
+     "samsung-tv"
+    ],
+    "ac": [
+     "coolix-ac"
+    ]
+   }
+  },
+  {
+   "brand": "Sony",
+   "aliases": [
+    "sony"
+   ],
+   "types": {
+    "tv": [
+     "sony-tv",
+     "lg-tv"
+    ],
+    "sound": [
+     "sony-tv"
+    ]
+   }
+  },
+  {
+   "brand": "Philips",
+   "aliases": [
+    "philips",
+    "philips tv"
+   ],
+   "types": {
+    "tv": [
+     "philips-tv",
+     "lg-tv"
+    ],
+    "sound": [
+     "philips-tv"
+    ]
+   }
+  },
+  {
+   "brand": "Panasonic",
+   "aliases": [
+    "panasonic",
+    "viera"
+   ],
+   "types": {
+    "tv": [
+     "panasonic-tv",
+     "lg-tv"
+    ],
+    "ac": [
+     "coolix-ac"
+    ],
+    "sound": [
+     "panasonic-tv"
+    ]
+   }
+  },
+  {
+   "brand": "TCL",
+   "aliases": [
+    "tcl",
+    "semp tcl",
+    "semp"
+   ],
+   "types": {
+    "tv": [
+     "lg-tv",
+     "samsung-tv",
+     "philips-tv"
+    ],
+    "ac": [
+     "coolix-ac"
+    ]
+   }
+  },
+  {
+   "brand": "Hisense",
+   "aliases": [
+    "hisense"
+   ],
+   "types": {
+    "tv": [
+     "lg-tv",
+     "samsung-tv"
+    ],
+    "ac": [
+     "coolix-ac"
+    ]
+   }
+  },
+  {
+   "brand": "Toshiba",
+   "aliases": [
+    "toshiba",
+    "semp toshiba"
+   ],
+   "types": {
+    "tv": [
+     "lg-tv",
+     "samsung-tv",
+     "panasonic-tv"
+    ]
+   }
+  },
+  {
+   "brand": "Sharp",
+   "aliases": [
+    "sharp",
+    "aquos"
+   ],
+   "types": {
+    "tv": [
+     "lg-tv",
+     "samsung-tv",
+     "sony-tv"
+    ]
+   }
+  },
+  {
+   "brand": "AOC",
+   "aliases": [
+    "aoc"
+   ],
+   "types": {
+    "tv": [
+     "lg-tv",
+     "philips-tv",
+     "samsung-tv"
+    ]
+   }
+  },
+  {
+   "brand": "Philco",
+   "aliases": [
+    "philco"
+   ],
+   "types": {
+    "tv": [
+     "lg-tv",
+     "samsung-tv",
+     "philips-tv"
+    ],
+    "ac": [
+     "coolix-ac"
+    ]
+   }
+  },
+  {
+   "brand": "Positivo",
+   "aliases": [
+    "positivo"
+   ],
+   "types": {
+    "tv": [
+     "lg-tv",
+     "samsung-tv"
+    ]
+   }
+  },
+  {
+   "brand": "Multilaser",
+   "aliases": [
+    "multilaser",
+    "multi"
+   ],
+   "types": {
+    "tv": [
+     "lg-tv",
+     "samsung-tv"
+    ],
+    "ac": [
+     "coolix-ac"
+    ]
+   }
+  },
+  {
+   "brand": "Midea",
+   "aliases": [
+    "midea",
+    "springer midea",
+    "springer",
+    "comfee",
+    "carrier"
+   ],
+   "types": {
+    "ac": [
+     "coolix-ac"
+    ]
+   }
+  },
+  {
+   "brand": "Daikin",
+   "aliases": [
+    "daikin"
+   ],
+   "types": {
+    "ac": [
+     "coolix-ac"
+    ]
+   }
+  },
+  {
+   "brand": "Fujitsu",
+   "aliases": [
+    "fujitsu",
+    "fujitsu general"
+   ],
+   "types": {
+    "ac": [
+     "coolix-ac"
+    ]
+   }
+  },
+  {
+   "brand": "Gree",
+   "aliases": [
+    "gree"
+   ],
+   "types": {
+    "ac": [
+     "coolix-ac"
+    ]
+   }
+  },
+  {
+   "brand": "Electrolux",
+   "aliases": [
+    "electrolux"
+   ],
+   "types": {
+    "ac": [
+     "coolix-ac"
+    ],
+    "tv": [
+     "lg-tv"
+    ]
+   }
+  },
+  {
+   "brand": "Consul",
+   "aliases": [
+    "consul",
+    "brastemp"
+   ],
+   "types": {
+    "ac": [
+     "coolix-ac"
+    ]
+   }
+  },
+  {
+   "brand": "Elgin",
+   "aliases": [
+    "elgin"
+   ],
+   "types": {
+    "ac": [
+     "coolix-ac"
+    ]
+   }
+  },
+  {
+   "brand": "Agratto",
+   "aliases": [
+    "agratto"
+   ],
+   "types": {
+    "ac": [
+     "coolix-ac"
+    ]
+   }
+  },
+  {
+   "brand": "JVC",
+   "aliases": [
+    "jvc"
+   ],
+   "types": {
+    "tv": [
+     "lg-tv",
+     "sony-tv"
+    ],
+    "sound": [
+     "sony-tv"
+    ]
+   }
+  },
+  {
+   "brand": "Xiaomi",
+   "aliases": [
+    "xiaomi",
+    "mi",
+    "redmi"
+   ],
+   "types": {
+    "tv": [
+     "lg-tv",
+     "samsung-tv"
+    ],
+    "ac": [
+     "coolix-ac"
+    ]
+   }
+  },
+  {
+   "brand": "Roku",
+   "aliases": [
+    "roku"
+   ],
+   "types": {
+    "tv": [
+     "lg-tv",
+     "samsung-tv"
+    ]
+   }
+  },
+  {
+   "brand": "Amazon Fire TV",
+   "aliases": [
+    "amazon",
+    "fire tv",
+    "firetv"
+   ],
+   "types": {
+    "tv": [
+     "lg-tv",
+     "samsung-tv"
+    ]
+   }
+  },
+  {
+   "brand": "Vizio",
+   "aliases": [
+    "vizio"
+   ],
+   "types": {
+    "tv": [
+     "lg-tv",
+     "samsung-tv"
+    ],
+    "sound": [
+     "lg-tv"
+    ]
+   }
+  },
+  {
+   "brand": "Aiwa",
+   "aliases": [
+    "aiwa"
+   ],
+   "types": {
+    "tv": [
+     "lg-tv",
+     "sony-tv"
+    ],
+    "sound": [
+     "sony-tv"
+    ]
+   }
+  },
+  {
+   "brand": "Pioneer",
+   "aliases": [
+    "pioneer"
+   ],
+   "types": {
+    "sound": [
+     "sony-tv",
+     "lg-tv"
+    ],
+    "tv": [
+     "lg-tv"
+    ]
+   }
+  },
+  {
+   "brand": "Yamaha",
+   "aliases": [
+    "yamaha"
+   ],
+   "types": {
+    "sound": [
+     "lg-tv",
+     "sony-tv"
+    ]
+   }
+  },
+  {
+   "brand": "Denon",
+   "aliases": [
+    "denon",
+    "marantz"
+   ],
+   "types": {
+    "sound": [
+     "lg-tv",
+     "sony-tv"
+    ]
+   }
+  },
+  {
+   "brand": "Bose",
+   "aliases": [
+    "bose"
+   ],
+   "types": {
+    "sound": [
+     "lg-tv",
+     "sony-tv"
+    ]
+   }
+  },
+  {
+   "brand": "Onkyo",
+   "aliases": [
+    "onkyo"
+   ],
+   "types": {
+    "sound": [
+     "lg-tv",
+     "sony-tv"
+    ]
+   }
+  },
+  {
+   "brand": "Mondial",
+   "aliases": [
+    "mondial"
+   ],
+   "types": {
+    "other": [
+     "lg-tv"
+    ],
+    "ac": [
+     "coolix-ac"
+    ]
+   }
+  },
+  {
+   "brand": "Britânia",
+   "aliases": [
+    "britania",
+    "britânia"
+   ],
+   "types": {
+    "tv": [
+     "lg-tv",
+     "samsung-tv"
+    ],
+    "ac": [
+     "coolix-ac"
+    ]
+   }
+  },
+  {
+   "brand": "CCE",
+   "aliases": [
+    "cce"
+   ],
+   "types": {
+    "tv": [
+     "lg-tv",
+     "philips-tv"
+    ]
+   }
+  },
+  {
+   "brand": "Gradiente",
+   "aliases": [
+    "gradiente"
+   ],
+   "types": {
+    "tv": [
+     "lg-tv",
+     "philips-tv"
+    ],
+    "sound": [
+     "philips-tv"
+    ]
+   }
+  },
+  {
+   "brand": "Sanyo",
+   "aliases": [
+    "sanyo"
+   ],
+   "types": {
+    "tv": [
+     "lg-tv",
+     "sony-tv"
+    ],
+    "ac": [
+     "coolix-ac"
+    ]
+   }
+  },
+  {
+   "brand": "Hitachi",
+   "aliases": [
+    "hitachi"
+   ],
+   "types": {
+    "tv": [
+     "lg-tv",
+     "panasonic-tv"
+    ],
+    "ac": [
+     "coolix-ac"
+    ]
+   }
+  },
+  {
+   "brand": "Mitsubishi",
+   "aliases": [
+    "mitsubishi",
+    "mitsubishi electric"
+   ],
+   "types": {
+    "ac": [
+     "coolix-ac"
+    ],
+    "tv": [
+     "lg-tv"
+    ]
+   }
+  }
+ ],
+ "app": "RaioCerto",
+ "updated": "2026-12-19",
+ "note": "Base aberta DPCorp: marcas ligadas a familias de protocolo documentadas (LIRC/IRremoteESP8266, codigos factuais, sem copia de codigo). Candidatos sao confirmados no teste guiado do app; nao e base proprietaria nem garante todos os modelos."
+}
