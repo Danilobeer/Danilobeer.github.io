@@ -1,12 +1,12 @@
 {
   "app": "KineticPulse",
   "package": "br.com.dpcorp.kineticpulse",
-  "version": "1.0.16",
-  "versionName": "1.0.16",
-  "versionCode": 17,
-  "date": "2026-12-17",
-  "apk": "KineticPulse-v1.0.16-SemAuth.apk",
-  "changelog": "KineticPulse v1.0.16: Identidade revisada, tema automático, manual anotado recapturado, ícone adaptive e selo Pronto para Fire TV validado (D-pad + celular, zero erro JS). Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1JJHZzqUyDa3ZwEPo4Tl8SvbVMOk5ULVF&export=download&confirm=t",
-  "apkSize": 2819759
+  "version": "1.0.17",
+  "versionName": "1.0.17",
+  "versionCode": 18,
+  "date": "2026-12-19",
+  "apk": "KineticPulse-v1.0.17-SemAuth.apk",
+  "changelog": "KineticPulse v1.0.17: ponte nativa de medicao restaurada (Display/MotionEvent/Choreographer/SensorManager — sensores, frames e toque nativo voltam a funcionar; a v1.0.16 tinha perdido a ponte), latencia do toque/WALT corrigida (sem acumular tempo entre toques, mouse e D-pad incluidos) e aviso 'Cedo demais' no modo reacao. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1RfJqY6JGSeThc_3pN6xD21Puap1hXzhf&export=download&confirm=t",
+  "apkSize": 2691786
 }
