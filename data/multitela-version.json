@@ -1,12 +1,12 @@
 {
   "app": "Tela em Cena",
   "package": "br.com.dpcorp.multitela",
-  "version": "2.4.2",
-  "versionName": "2.4.2",
-  "versionCode": 38,
+  "version": "2.4.3",
+  "versionName": "2.4.3",
+  "versionCode": 39,
   "date": "2026-12-17",
-  "apk": "TelaEmCena-v2.4.2-SemAuth.apk",
-  "changelog": "Tela em Cena v2.4.2: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1eHupI-wjaTINrEh4VnmPPrQqpjk5lH5n&export=download&confirm=t",
-  "apkSize": 2552522
+  "apk": "TelaEmCena-v2.4.3-SemAuth.apk",
+  "changelog": "Tela em Cena v2.4.3: corrigido o botão de escolher arquivo (importar dados em JSON), que não abria o seletor no celular — faltava o seletor nativo no WebView. Agora abre a galeria/arquivos do aparelho. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1MnduUdxSiP7aeNL5bLKTh7l2_dsrJSdF&export=download&confirm=t",
+  "apkSize": 2556618
 }

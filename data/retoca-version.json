@@ -1,12 +1,12 @@
 {
   "app": "Retoca",
   "package": "br.com.dpcorp.dpeditorfoto",
-  "version": "1.0.13",
-  "versionName": "1.0.13",
-  "versionCode": 14,
+  "version": "1.0.14",
+  "versionName": "1.0.14",
+  "versionCode": 15,
   "date": "2026-12-17",
-  "apk": "DPEditorFoto-v1.0.13-SemAuth.apk",
-  "changelog": "Retoca v1.0.13: Identidade revisada e selo Pronto para Fire TV validado (D-pad 1920x1080 + celular 412px, zero erro JS); rodapé com a versão correta. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1dSgWk6an8GR79UWAWRtYV8ybpv_x3fNv&export=download&confirm=t",
-  "apkSize": 7193183
+  "apk": "DPEditorFoto-v1.0.14-SemAuth.apk",
+  "changelog": "Retoca v1.0.14: corrigido o botão de escolher arquivo (escolher foto da galeria/arquivos), que não abria o seletor no celular — faltava o seletor nativo no WebView. Agora abre a galeria/arquivos do aparelho. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1DreFyPTif_x5m0tZzXhoXQzB9ltnw5zq&export=download&confirm=t",
+  "apkSize": 7201375
 }

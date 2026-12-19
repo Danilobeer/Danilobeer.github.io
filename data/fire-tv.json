@@ -20,7 +20,7 @@
     {
       "slug": "proa-livre",
       "name": "Proa Livre",
-      "version": "1.3.5",
+      "version": "1.3.6",
       "validated": "2026-12-17",
       "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
     },
@@ -41,28 +41,28 @@
     {
       "slug": "dpmultitela",
       "name": "Tela em Cena",
-      "version": "2.4.2",
+      "version": "2.4.3",
       "validated": "2026-12-17",
       "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
     },
     {
       "slug": "touchlab",
       "name": "Toque Certo",
-      "version": "1.0.16",
+      "version": "1.0.17",
       "validated": "2026-12-17",
       "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
     },
     {
       "slug": "noar",
       "name": "NoAr",
-      "version": "1.0.15",
+      "version": "1.0.16",
       "validated": "2026-12-17",
       "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
     },
     {
       "slug": "dpify",
       "name": "Mochila Boa",
-      "version": "1.0.15",
+      "version": "1.0.16",
       "validated": "2026-12-17",
       "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
     },
@@ -83,8 +83,8 @@
     {
       "slug": "aconchego",
       "name": "Aconchego",
-      "version": "1.7.0",
-      "validated": "2026-12-16",
+      "version": "1.7.1",
+      "validated": "2026-12-17",
       "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
     },
     {
@@ -132,8 +132,8 @@
     {
       "slug": "look-beer",
       "name": "Look Beer®",
-      "version": "1.1.0",
-      "validated": "2026-12-16",
+      "version": "1.1.1",
+      "validated": "2026-12-17",
       "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
     },
     {
@@ -390,34 +390,35 @@
     {
       "slug": "rbctc-portal",
       "name": "RBCTC Portal",
-      "version": "1.1.5",
-      "validated": "2026-12-16"
+      "version": "1.1.6",
+      "validated": "2026-12-17",
+      "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
     },
     {
       "slug": "pode-gastar",
       "name": "Pode Gastar",
-      "version": "1.0.11",
+      "version": "1.0.12",
       "validated": "2026-12-17",
       "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
     },
     {
       "slug": "caixa-pronta",
       "name": "CaixaPronta",
-      "version": "1.0.9",
+      "version": "1.0.10",
       "validated": "2026-12-17",
       "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
     },
     {
       "slug": "capa-pronta",
       "name": "CapaPronta",
-      "version": "1.0.10",
+      "version": "1.0.11",
       "validated": "2026-12-17",
       "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
     },
     {
       "slug": "retoca",
       "name": "Retoca",
-      "version": "1.0.13",
+      "version": "1.0.14",
       "validated": "2026-12-17",
       "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
     },
@@ -466,7 +467,7 @@
     {
       "slug": "silencio-total",
       "name": "Silêncio Total",
-      "version": "1.0.16",
+      "version": "1.0.17",
       "validated": "2026-12-17",
       "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
     },
@@ -543,7 +544,7 @@
     {
       "slug": "ponto-de-partida",
       "name": "Ponto de Partida",
-      "version": "1.0.9",
+      "version": "1.0.10",
       "validated": "2026-12-17",
       "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
     },

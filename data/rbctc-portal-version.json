@@ -1,12 +1,12 @@
 {
   "app": "RBCTC Portal",
   "package": "br.com.rbctc.journal",
-  "version": "1.1.5",
-  "apk": "RBCTC_Portal-v1.1.5-SemAuth.apk",
-  "versionName": "1.1.5",
-  "versionCode": 16,
-  "date": "2026-12-16",
-  "changelog": "RBCTC Portal v1.1.5: Identidade definida da RBCTC restaurada e moderna: Azul Petroleo, Ambar Cervejeiro e Verde Biotecnologia, marca hexagonal de balao/cevada/lupulo, papel editorial claro (escuro azul profundo), inicio convidativo, conta central/local/visitante, atualizacao automatica baixando sozinha, manual visual recapturado e selo Fire TV validado no D-pad. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1zPHvO35EQ9kID569uBSZpSVMMCMw4BHz&export=download&confirm=t",
-  "apkSize": 2659018
+  "version": "1.1.6",
+  "apk": "RBCTC_Portal-v1.1.6-SemAuth.apk",
+  "versionName": "1.1.6",
+  "versionCode": 17,
+  "date": "2026-12-17",
+  "changelog": "RBCTC Portal v1.1.6: corrigido o botão de escolher arquivo (importar arquivo anonimizado em JSON), que não abria o seletor no celular — faltava o seletor nativo no WebView. Agora abre a galeria/arquivos do aparelho. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=16iw5F7HZlblrOLT4O-vfPS9y1LY0B-eF&export=download&confirm=t",
+  "apkSize": 2671306
 }

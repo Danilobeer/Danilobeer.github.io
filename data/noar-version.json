@@ -1,13 +1,13 @@
 {
   "app": "NoAr",
   "package": "br.com.dpcorp.toklive",
-  "version": "1.0.15",
-  "versionName": "1.0.15",
-  "versionCode": 16,
+  "version": "1.0.16",
+  "versionName": "1.0.16",
+  "versionCode": 17,
   "date": "2026-12-17",
-  "apk": "TokLiveAssistantApp-v1.0.15-SemAuth.apk",
-  "changelog": "NoAr v1.0.15: Correção da deriva pós-rebuild: navegação D-pad do gate validada de novo (1920x1080 + celular 412px, zero erro JS), selo Pronto para Fire TV na versão atual e versão exibida sincronizada. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=18USdN3XsA0BzWPAVEphloiCUkys_3fYF&export=download&confirm=t",
-  "apkSize": 2601674,
-  "sha256": "c68a61390d29cf41d939d2c805772cac2a9736fd70322202720545717f8b4e6f"
+  "apk": "TokLiveAssistantApp-v1.0.16-SemAuth.apk",
+  "changelog": "NoAr v1.0.16: corrigido o botão de escolher arquivo (importar texto e dados em JSON), que não abria o seletor no celular — faltava o seletor nativo no WebView. Agora abre a galeria/arquivos do aparelho. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1zejE1P0OfDNpWNRFIqURov7mJ-G1ERK-&export=download&confirm=t",
+  "apkSize": 2605770,
+  "sha256": "6ed8dcb8481db48c6f595aa3f8c287ed26451c5dd7c7ee352db01469ac74c27e"
 }

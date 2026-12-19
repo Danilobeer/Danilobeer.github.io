@@ -1,12 +1,12 @@
 {
   "app": "Look Beer®",
   "package": "br.com.dpcorp.lookbeer",
-  "version": "1.1.0",
-  "versionName": "1.1.0",
-  "versionCode": 14,
-  "date": "2026-12-16",
-  "apk": "LookBeer-v1.1.0-SemAuth.apk",
-  "changelog": "Identidade oficial do projeto: preto, branco e dourado fino do logo LOOK BEER, Beba com os olhos. Galeria de rotulos como arte, degustacao com paladar e ranking, Projeto Olhar Atento, tema claro/escuro/automatico, pt/en/es, conta central/local, atualizacao automatica e Fire TV. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1LNXwg3UpczSCbZJBXbjO2bg69tEi2VQ8&export=download&confirm=t",
-  "apkSize": 2667210
+  "version": "1.1.1",
+  "versionName": "1.1.1",
+  "versionCode": 15,
+  "date": "2026-12-17",
+  "apk": "LookBeer-v1.1.1-SemAuth.apk",
+  "changelog": "Look Beer® v1.1.1: corrigido o botão de escolher arquivo (importar dados em JSON), que não abria o seletor no celular — faltava o seletor nativo no WebView. Agora abre a galeria/arquivos do aparelho. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1goUa59ffbDwGtvw9uzI-uWz7vHSO9z4s&export=download&confirm=t",
+  "apkSize": 2679498
 }

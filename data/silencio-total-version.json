@@ -1,12 +1,12 @@
 {
   "app": "Silêncio Total",
   "package": "br.com.dpcorp.adsilence",
-  "version": "1.0.16",
-  "versionName": "1.0.16",
-  "versionCode": 17,
+  "version": "1.0.17",
+  "versionName": "1.0.17",
+  "versionCode": 18,
   "date": "2026-12-17",
-  "apk": "AdSilence-v1.0.16-SemAuth.apk",
-  "changelog": "Silêncio Total v1.0.16: Identidade própria revisada (logo desenhado, tela inicial explicativa, tema claro/escuro/automático, manual anotado recapturado) e selo Pronto para Fire TV validado (D-pad + celular, zero erro JS). Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=15rT3rJhyra7x43CJm_D13BuxzNpOoEo2&export=download&confirm=t",
-  "apkSize": 2614438
+  "apk": "AdSilence-v1.0.17-SemAuth.apk",
+  "changelog": "Silêncio Total v1.0.17: corrigido o botão de escolher arquivo (importar listas hosts e dados em JSON), que não abria o seletor no celular — faltava o seletor nativo no WebView. Agora abre a galeria/arquivos do aparelho. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1hK9Gz3Dtn_J55ed1GwGuY0BGbM62Nv6a&export=download&confirm=t",
+  "apkSize": 2618534
 }

@@ -1,13 +1,13 @@
 {
   "app": "Aconchego",
   "package": "br.com.dpcorp.smarthome",
-  "version": "1.7.0",
-  "versionName": "1.7.0",
-  "versionCode": 29,
-  "date": "2026-12-16",
-  "apk": "Aconchego-v1.7.0-SemAuth.apk",
-  "changelog": "Nova identidade moderna: logo desenhado casa ao entardecer, inicio convidativo, modos da casa, cenas prontas e proprias, agendamentos por dia da semana, timer, energia com custo e historico, tema claro/escuro/automatico, pt/en/es, login local, atualizacao automatica e Fire TV. Instala por cima, dispositivos/cenas/agendamentos preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1LReg2MH3XxIHbcyhqV8mIl9f0RtIVPjz&export=download&confirm=t",
+  "version": "1.7.1",
+  "versionName": "1.7.1",
+  "versionCode": 30,
+  "date": "2026-12-17",
+  "apk": "Aconchego-v1.7.1-SemAuth.apk",
+  "changelog": "Aconchego v1.7.1: corrigido o botão de escolher arquivo (importar dados em JSON), que não abria o seletor no celular — faltava o seletor nativo no WebView. Agora abre a galeria/arquivos do aparelho. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1hiyrOx88RI4xUaXlM6Zs2XJKMI7hQ2-O&export=download&confirm=t",
   "fire_tv": true,
-  "apkSize": 2568906
+  "apkSize": 2589386
 }

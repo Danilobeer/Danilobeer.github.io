@@ -1,12 +1,12 @@
 {
   "app": "Ponto de Partida",
   "package": "br.com.dpcorp.pontodepartida",
-  "version": "1.0.9",
-  "versionName": "1.0.9",
-  "versionCode": 10,
+  "version": "1.0.10",
+  "versionName": "1.0.10",
+  "versionCode": 11,
   "date": "2026-12-17",
-  "apk": "DPPontoDePartida-v1.0.9-SemAuth.apk",
-  "changelog": "Ponto de Partida v1.0.9: Identidade revisada, tema automático, manual anotado recapturado, ícone adaptive e selo Pronto para Fire TV validado (D-pad + celular, zero erro JS). Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=10cjCjb7zXpCJvnscfF3T2m8K4e23AZ1m&export=download&confirm=t",
-  "apkSize": 2668207
+  "apk": "DPPontoDePartida-v1.0.10-SemAuth.apk",
+  "changelog": "Ponto de Partida v1.0.10: corrigido o botão de escolher arquivo (importar dados em JSON), que não abria o seletor no celular — faltava o seletor nativo no WebView. Agora abre a galeria/arquivos do aparelho. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=13Ju-OKs0QvZeBUYs3Rfgn_mndYutxqUS&export=download&confirm=t",
+  "apkSize": 2676399
 }

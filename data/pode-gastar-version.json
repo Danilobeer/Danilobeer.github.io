@@ -1,12 +1,12 @@
 {
   "app": "Pode Gastar",
   "package": "br.com.dpcorp.dpfinancas",
-  "version": "1.0.11",
-  "versionName": "1.0.11",
-  "versionCode": 12,
+  "version": "1.0.12",
+  "versionName": "1.0.12",
+  "versionCode": 13,
   "date": "2026-12-17",
-  "apk": "DPFinancas-v1.0.11-SemAuth.apk",
-  "changelog": "Pode Gastar v1.0.11: Identidade revisada e selo Pronto para Fire TV validado (D-pad 1920x1080 + celular 412px, zero erro JS); rodapé com a versão correta. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1eR3bG6p_apOvrY3fOHkjRcDc48YvIRjV&export=download&confirm=t",
-  "apkSize": 3068511
+  "apk": "DPFinancas-v1.0.12-SemAuth.apk",
+  "changelog": "Pode Gastar v1.0.12: corrigido o botão de escolher arquivo (importar dados em JSON), que não abria o seletor no celular — faltava o seletor nativo no WebView. Agora abre a galeria/arquivos do aparelho. Instala por cima, dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1ACwKW1uC08wWV9gbnysk9G4eLxgpT8zr&export=download&confirm=t",
+  "apkSize": 3076703
 }
