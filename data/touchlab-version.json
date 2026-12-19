@@ -4,10 +4,10 @@
   "version": "1.0.17",
   "versionName": "1.0.17",
   "versionCode": 18,
-  "date": "2026-12-17",
-  "apk": "PulseTap_AOSP-v1.0.17-SemAuth.apk",
+  "date": "2026-12-19",
+  "apk": "ToqueCerto-v1.0.17-SemAuth.apk",
   "changelog": "Toque Certo v1.0.17: corrigido o botão de escolher arquivo (importar dados em JSON), que não abria o seletor no celular — faltava o seletor nativo no WebView. Agora abre a galeria/arquivos do aparelho. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1r-8wETHJx45BZDpQssPNWaPmc7rOVVBZ&export=download&confirm=t",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1Dqnk78e-bKKAknBKn4s9BUsRyze7t3et&export=download&confirm=t",
   "apkSize": 2622154,
   "sha256": "e536e7635cf5b450a233e59e816d74c598ade1d0810ae206704b0b586779cc73"
 }
