@@ -3,6 +3,13 @@
   "items": [
     {
       "data": "2026-12-19",
+      "titulo": "PiraCidade — Sepultamento em Araras e acidente na Avenida Carola em 19/12/2026",
+      "texto": "Novas notícias no PiraCidade: sepultamento comunicado em Araras e jovem presa às ferragens após acidente na Avenida Carola, com crédito e link para a fonte original.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-19",
       "titulo": "RaioCerto v1.0.1 — novo controle remoto infravermelho",
       "texto": "O celular com emissor IR vira controle de TV e ar-condicionado: perfis Samsung, LG, Sony, Philips e Coolix/Midea, com importação Pronto Hex/.ir. Download público em preparação.",
       "title": "RaioCerto v1.0.1",

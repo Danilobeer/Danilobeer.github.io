@@ -2174,6 +2174,14 @@
       "changes": "Seção Últimas da região sincronizada em 18/12/2026 com 1 notícia nova (Rio Claro confirma três diagnósticos de mpox e tem paciente internado), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos.",
       "app": "Arquivo Fácil",
       "description": "Arquivo Fácil v2.5.3: pré-visualização corrigida e ampliada. Imagem (incl. HEIC pela miniatura do sistema), vídeo com quadro/duração/resolução, PDF com a 1ª página e total de páginas, áudio com capa/dados e texto (txt/md/csv/json/xml/código). Tipo detectado pela extensão quando o Android não informa; tocar no nome ou em Abrir mostra a prévia; erro explica o motivo. Instala por cima, dados preservados."
+    },
+    {
+      "title": "PiraCidade — Sepultamento em Araras e acidente na Avenida Carola em 19/12/2026",
+      "version": "portal",
+      "date": "2026-12-19",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 19/12/2026 com 2 notícias novas (sepultamento comunicado em Araras; jovem presa às ferragens após acidente na Avenida Carola, em Araras), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }
