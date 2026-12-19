@@ -8,5 +8,5 @@
   "apk": "RaioCerto-v1.0.1-SemAuth.apk",
   "apkSize": 2548437,
   "changelog": "RaioCerto v1.0.1: importa codigo Pronto Hex e arquivo .ir (Flipper parsed/raw) como favorito, frequencia ajustada as suportadas pelo aparelho, padrao limitado a menos de 2s e secao Fontes e licencas (LIRC/IRremoteESP8266 sem copia de codigo, Flipper-IRDB CC0 pos-commit 2319685, irdb nao incluida pela licenca). Perfis TV Samsung/LG/Sony/Philips e ar Coolix/Midea. So funciona em celular com emissor infravermelho.",
-  "downloadUrl": ""
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1K9UncBd0JnZprj_cX9pYgeukcft9DaQ7&export=download&confirm=t"
 }

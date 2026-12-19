@@ -1714,14 +1714,14 @@
       "package": "br.com.dpcorp.raiocerto",
       "route": "/projetos/raio-certo",
       "slug": "raio-certo",
-      "summary": "Controle remoto infravermelho no celular: detecta o emissor IR, perfis TV Samsung/LG/Sony/Philips e ar Coolix/Midea, favoritos, código personalizado e importação Pronto Hex/.ir. Só funciona em celular com emissor infravermelho. v1.0.1 em testes, download público em preparação.",
+      "summary": "Controle remoto infravermelho no celular: detecta o emissor IR, perfis TV Samsung/LG/Sony/Philips e ar Coolix/Midea, favoritos, código personalizado e importação Pronto Hex/.ir. Só funciona em celular com emissor infravermelho. v1.0.1 com download público liberado.",
       "version": "v1.0.1",
       "visibility": "public",
       "apk_file": "RaioCerto-v1.0.1-SemAuth.apk",
       "apk_version": "v1.0.1",
       "apk_size_mb": 2.43,
-      "download_publico": "em_testes",
-      "apk_download_url": "",
+      "download_publico": "liberado",
+      "apk_download_url": "https://drive.usercontent.google.com/download?id=1K9UncBd0JnZprj_cX9pYgeukcft9DaQ7&export=download&confirm=t",
       "fire_tv": false
     }
   ]
