@@ -2222,6 +2222,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas da região sincronizada em 19/12/2026 com 1 notícia nova (Piracicaba, Campinas e Mogi estão sob alerta da Defesa Civil para temporais), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — Pagamento de R$ 3 mil para guardar 12,6 kg de drogas é citado em caso de trio preso em Limeira (19/12/2026)",
+      "version": "portal",
+      "date": "2026-12-19",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 19/12/2026 com 1 notícia nova (Pagamento de R$ 3 mil para guardar 12,6 kg de drogas é citado em caso de trio preso em Limeira), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }
