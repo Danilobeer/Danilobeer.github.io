@@ -1,4 +1,4 @@
-window.DPCORP_TOTAL_ASSETS = 31;
+window.DPCORP_TOTAL_ASSETS = 85;
 /**
  * DPCorp Portal V6.4 — Dynamic Asset Registry Loader (Hardened Zero-Trust)
  * - Visitantes anônimos: consomem exclusivamente /data/assets-public.json (sem expor rotas vault_only).

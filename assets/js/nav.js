@@ -176,7 +176,7 @@ window.DPCORP_TOTAL_ASSETS = 81;
 
       <div class="dp-dd">
         <button type="button" class="dp-dd-trigger" aria-expanded="false">
-          <span data-i18n="nav.projects">Projetos</span> (<span class="dp-public-count">79</span>)<span class="dp-dd-caret">▾</span>
+          <span data-i18n="nav.projects">Projetos</span> (<span class="dp-public-count">83</span>)<span class="dp-dd-caret">▾</span>
         </button>
         <div class="dp-dd-panel dp-dd-mega" role="menu">
           <div class="dp-dd-group">
@@ -552,14 +552,14 @@ window.DPCORP_TOTAL_ASSETS = 81;
     document.addEventListener("DOMContentLoaded", initNav);
   }
 
-  // Carregamento dinâmico oficial V6.4 — atualiza .dp-asset-count (81) e .dp-public-count (79)
+  // Carregamento dinâmico oficial V6.4 — atualiza .dp-asset-count (85) e .dp-public-count (83)
   (async function syncDynamicAssetCount() {
     try {
       const res = await fetch('/data/assets-public.json', { cache: 'no-store' });
       if (!res.ok) return;
       const data = await res.json();
       const total = data.total_assets || (Array.isArray(data.assets) ? data.assets.length : 22);
-      const pub = data.public_assets || 79;
+      const pub = data.public_assets || 83;
       window.__DPCORP_TOTAL_ASSETS__ = total;
       window.DPCORP_TOTAL_ASSETS = total;
       window.__DPCORP_PUBLIC_ASSETS__ = pub;
@@ -567,8 +567,8 @@ window.DPCORP_TOTAL_ASSETS = 81;
       document.querySelectorAll('.dp-public-count').forEach(el => { el.textContent = String(pub); });
       document.querySelectorAll('#asset-counter, #dpcorp-total-assets').forEach(el => { el.textContent = total + ' Ativos'; });
     } catch (e) {
-      document.querySelectorAll('.dp-asset-count').forEach(el => { if (el.textContent === '--') el.textContent = '81'; });
-      document.querySelectorAll('.dp-public-count').forEach(el => { if (el.textContent === '--') el.textContent = '79'; });
+      document.querySelectorAll('.dp-asset-count').forEach(el => { if (el.textContent === '--') el.textContent = '85'; });
+      document.querySelectorAll('.dp-public-count').forEach(el => { if (el.textContent === '--') el.textContent = '83'; });
     }
   })();
 

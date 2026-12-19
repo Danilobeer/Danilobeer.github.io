@@ -235,6 +235,19 @@
       background: linear-gradient(180deg, transparent 55%, rgba(3,6,13,.55)); }
     .thumb-emblem, .thumb-version { z-index: 2; }
     .filter-btn[aria-pressed="true"] { background: rgba(0,242,254,.12); border-color: #00f2fe; color: #00f2fe; }
+    .catalog-tools { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    .search-wrap { position:relative; flex:1 1 320px; max-width:560px; margin-bottom:0; }
+    .search-clear { position:absolute; right:8px; top:50%; transform:translateY(-50%); border:0; background:transparent; color:#9aa7bd; font-size:1rem; cursor:pointer; padding:6px 8px; display:none; }
+    .search-clear.on { display:block; }
+    .result-count { font-family:'JetBrains Mono',monospace; font-size:.8rem; color:#8a97ad; }
+    .card-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+    .card-action { flex:1 1 120px; text-align:center; padding:9px 10px; border-radius:10px; font-size:.85rem; font-weight:700; text-decoration:none; border:1px solid rgba(0,242,254,.45); color:#00f2fe; background:rgba(0,242,254,.07); }
+    .card-action.primary { background:#00c2d1; border-color:#00c2d1; color:#02131a; }
+    .card-action:hover, .card-action:focus-visible { filter:brightness(1.15); outline:2px solid #00f2fe; outline-offset:2px; }
+    .card-badges { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+    .card-badge { font-size:.72rem; font-weight:700; padding:3px 8px; border-radius:999px; border:1px solid rgba(255,255,255,.14); color:#c7d2e0; }
+    .empty-state { grid-column:1/-1; text-align:center; padding:36px 20px; color:#9aa7bd; }
+    .empty-state button { margin-top:14px; }
     @media (max-width: 960px) {
       .projects-grid { grid-template-columns: repeat(2, 1fr); }
       .hero { padding: 44px 20px 36px; gap: 26px; }
@@ -268,7 +281,7 @@
       <nav class="nav-links" aria-label="Navegação principal">
         <a href="/">Início</a>
         <a href="/sobre">Sobre</a>
-        <a href="/#ecossistema">Projetos (<span class="dp-public-count">82</span>)</a>
+        <a href="/#ecossistema">Projetos (<span class="dp-public-count">83</span>)</a>
         <a href="/portfolio">Portfólio</a>
         <a href="/fire-tv">📺 Fire TV</a>
         <a href="/conta">Conta</a>
@@ -302,7 +315,7 @@
         </p>
         <div class="hero-actions">
           <a href="/app/" class="btn btn-cyan">📱 Abrir Super App v2.0</a>
-          <a href="#ecossistema" class="btn btn-outline">Explorar os <span class="dp-public-count">82</span> Projetos</a>
+          <a href="#ecossistema" class="btn btn-outline">Explorar os <span class="dp-public-count">83</span> Projetos</a>
           <a href="/sobre" class="btn btn-outline">Conheça a DP Corp</a>
           <a href="/modulos/syncbridge/" class="btn btn-outline">🔄 SyncBridge SEO</a>
         </div>
@@ -316,8 +329,8 @@
     <div class="kpi-strip">
       <div class="kpi-grid">
         <div class="kpi">
-          <div class="kpi-val"><span class="dp-asset-count">82</span><span> Ativos</span></div>
-          <div class="kpi-label"><span class="dp-asset-count">82</span> ativos · 83 vitrines públicas + 2 hubs internos Zero-Trust</div>
+          <div class="kpi-val"><span class="dp-asset-count">85</span><span> Ativos</span></div>
+          <div class="kpi-label"><span class="dp-asset-count">85</span> ativos · 83 vitrines públicas + 2 hubs internos Zero-Trust</div>
         </div>
         <div class="kpi">
           <div class="kpi-val">100<span>%</span></div>
@@ -392,7 +405,7 @@
         <a href="#ecossistema" class="frente-card" style="--fc:#00f2fe">
           <div class="frente-media"><img src="/assets/command-center.webp" alt="Aplicativos DPCorp" loading="lazy" decoding="async" /><img class="frente-logo" src="/assets/logo-dpcorp.webp" alt="Logotipo DPCorp" loading="lazy" decoding="async" /></div>
           <div class="frente-body"><span class="frente-tag">Tecnologia</span><strong>Aplicativos DPCorp</strong>
-          <span>82 projetos públicos, local-first, sem login obrigatório e sem nuvem obrigatória.</span>
+          <span>83 projetos públicos, local-first, sem login obrigatório e sem nuvem obrigatória.</span>
           <span class="frente-cta">Explorar os aplicativos →</span></div>
         </a>
         <a href="/projetos/look-beer" class="frente-card" style="--fc:#f2a541">
@@ -427,28 +440,40 @@
       <span class="section-tag">// Portfólio Oficial · 83 ativos públicos</span>
       <h2 class="section-title">Ecossistema DP Corp</h2>
       <p class="section-desc">
-        Explore os 82 projetos públicos padronizados com emblemas dedicados, especificações técnicas e guias rápidos de uso.
+        Explore os 83 projetos públicos padronizados com emblemas dedicados, especificações técnicas e guias rápidos de uso.
       </p>
 
-      <div class="search-wrap">
-        <input type="search" id="projectSearch" class="search-input" aria-label="Buscar projetos" placeholder="Buscar por nome, categoria ou pacote (ex.: GiroSync, EscalaFlow, RBCTC, KineticPulse)..." />
+      <div class="catalog-tools">
+        <div class="search-wrap">
+          <input type="search" id="projectSearch" class="search-input" aria-label="Buscar projetos" autocomplete="off" placeholder="Buscar app, jogo ou categoria — sem acento também funciona (tecla /)" />
+          <button type="button" id="projectSearchClear" class="search-clear" aria-label="Limpar busca">✕</button>
+        </div>
+        <span id="dpSearchCount" class="result-count" role="status" aria-live="polite">Carregando catálogo…</span>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:24px;">
         <label for="projectSort" class="mono" style="font-size:0.78rem;color:#8a97ad;">Ordenar:</label>
         <select id="projectSort" class="search-input" style="max-width:230px;" aria-label="Ordenar projetos">
           <option value="catalogo">Ordem do catálogo</option>
           <option value="nome">Nome (A–Z)</option>
+          <option value="categoria">Categoria</option>
+          <option value="apk">Com APK primeiro</option>
         </select>
-        <span class="mono" style="font-size:0.78rem;color:#8a97ad;">Jogos com APK liberado para baixar na página de cada jogo · demais apps em homologação — o manual de cada app está na página do projeto.</span>
+        <span class="mono" style="font-size:0.78rem;color:#8a97ad;">Cada card abre a página com manual e prints; quando há APK liberado, o botão Baixar APK vai direto no card.</span>
       </div>
       <div class="filter-bar" role="tablist" aria-label="Filtrar projetos por categoria">
-        <button class="filter-btn active" data-cat="all" aria-pressed="true">Todos (<span class="dp-public-count">82</span>)</button>
-        <button class="filter-btn" data-cat="operacoes" aria-pressed="false">Operações &amp; Varejo (9)</button>
-        <button class="filter-btn" data-cat="seguranca" aria-pressed="false">Segurança &amp; Ecossistema (6)</button>
+        <button class="filter-btn active" data-cat="all" aria-pressed="true">Todos (<span class="dp-public-count">83</span>)</button>
+        <button class="filter-btn" data-cat="operacoes" aria-pressed="false">Operações &amp; Varejo (12)</button>
+        <button class="filter-btn" data-cat="seguranca" aria-pressed="false">Segurança &amp; Ecossistema (7)</button>
         <button class="filter-btn" data-cat="android" aria-pressed="false">Android &amp; Casa Conectada (11)</button>
         <button class="filter-btn" data-cat="ia" aria-pressed="false">IA &amp; Criadores (5)</button>
         <button class="filter-btn" data-cat="midia" aria-pressed="false">Mídia, Ciência &amp; Marcas (6)</button>
-        <button class="filter-btn" data-cat="jogos" aria-pressed="false">Jogos &amp; Lógica (11)</button>
+        <button class="filter-btn" data-cat="jogos" aria-pressed="false">Jogos &amp; Lógica (41)</button>
+        <button class="filter-btn" data-cat="utilidades" aria-pressed="false">Utilidades (1)</button>
+      </div>
+      <div class="filter-bar" aria-label="Filtrar por disponibilidade">
+        <button class="filter-btn toggle-filter" data-flag="apk" aria-pressed="false">⬇ Com APK para baixar</button>
+        <button class="filter-btn toggle-filter" data-flag="firetv" aria-pressed="false">📺 Pronto para Fire TV</button>
+        <button class="filter-btn" id="clearFilters" type="button">Limpar busca e filtros</button>
       </div>
 
       <div id="projectsGrid" class="projects-grid"></div>
@@ -577,7 +602,7 @@
       </div>
       <div class="footer-links">
         <a href="/sobre">Sobre</a>
-        <a href="#ecossistema">Projetos (<span class="dp-public-count">82</span>)</a>
+        <a href="#ecossistema">Projetos (<span class="dp-public-count">83</span>)</a>
         <a href="/portfolio">Portfólio do grupo</a>
         <a href="/engenharia">Engenharia</a>
         <a href="/status">Status</a>
@@ -603,71 +628,109 @@
     let showAll = false;
     let sortMode = "catalogo";
 
+    const flags = { apk: false, firetv: false };
+    const norm = t => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+    function clearAll() {
+      searchInput.value = ""; currentCat = "all"; flags.apk = flags.firetv = false; showAll = false;
+      document.querySelectorAll(".filter-btn[data-cat]").forEach(b => { const on = b.dataset.cat === "all"; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on); });
+      document.querySelectorAll(".toggle-filter").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
+      renderProjects();
+    }
+
     function renderProjects() {
       grid.replaceChildren();
       toggleWrap.replaceChildren();
-      const q = (searchInput.value || "").trim().toLowerCase();
+      const terms = norm(searchInput.value).split(/\s+/).filter(Boolean);
+      document.getElementById("projectSearchClear").classList.toggle("on", !!searchInput.value);
       const filtered = allAssets.filter(a => {
         if (currentCat !== "all" && a.cat_key !== currentCat) return false;
-        if (!q) return true;
-        return `${a.name} ${a.category} ${a.package} ${a.summary || ""}`.toLowerCase().includes(q);
+        if (flags.apk && !a.apk_download_url) return false;
+        if (flags.firetv && !a.fire_tv) return false;
+        if (!terms.length) return true;
+        const hay = norm(`${a.name} ${a.category} ${a.package} ${a.slug} ${a.brand || ""} ${a.summary || ""}`);
+        return terms.every(t => hay.includes(t));
       });
-
+      const sc = document.getElementById("dpSearchCount");
+      if (sc) sc.textContent = filtered.length + (filtered.length === 1 ? " projeto encontrado" : " projetos encontrados");
       if (!filtered.length) {
-        grid.innerHTML = '<div class="mono" style="grid-column:1/-1;text-align:center;padding:32px;color:#64748b;">Nenhum projeto encontrado.</div>';
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.innerHTML = "<strong>Nenhum projeto encontrado.</strong><br>Tente outro nome ou limpe a busca e os filtros.<br>";
+        const btn = document.createElement("button");
+        btn.type = "button"; btn.className = "btn btn-outline btn-sm"; btn.textContent = "Limpar busca e filtros";
+        btn.addEventListener("click", clearAll);
+        empty.appendChild(btn); grid.appendChild(empty);
         return;
       }
-
-      const _sc = document.getElementById('dpSearchCount'); if (_sc) _sc.textContent = filtered.length + ' ativos visíveis';
       const sorted = [...filtered];
       if (sortMode === "nome") sorted.sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
-      const limit = (currentCat === "all" && !q && !showAll) ? 9 : sorted.length;
+      if (sortMode === "categoria") sorted.sort((a, b) => (a.category + a.name).localeCompare(b.category + b.name, "pt-BR"));
+      if (sortMode === "apk") sorted.sort((a, b) => (!!b.apk_download_url) - (!!a.apk_download_url));
+      const plain = currentCat === "all" && !terms.length && !flags.apk && !flags.firetv;
+      const limit = (plain && !showAll) ? 9 : sorted.length;
       sorted.slice(0, limit).forEach(a => {
-        const card = document.createElement("a");
+        const card = document.createElement("article");
         card.className = "project-card";
-        card.href = a.route;
         const cover = imgSrc(a.cover || a.logo);
         const logo = imgSrc(a.logo);
         card.style.setProperty("--acc", ACCENTS[a.slug] || CAT_ACCENTS[a.cat_key] || "#00f2fe");
+        const size = a.apk_size_mb ? ` · ${String(a.apk_size_mb).replace(".", ",")} MB` : "";
         card.innerHTML = `
+          <a href="${esc(a.route)}" aria-label="Abrir página de ${esc(a.name)}">
           <div class="project-thumb">
-            <img src="${cover}" alt="Capa de ${a.name}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${logo}'" />
-            <div class="thumb-emblem"><img src="${logo}" alt="Logo ${a.name}" loading="lazy" decoding="async" onerror="this.closest('.thumb-emblem').style.display='none'" /></div>
-            <span class="thumb-version">● ${a.version}</span>
-          </div>
+            <img src="${esc(cover)}" alt="Capa de ${esc(a.name)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${esc(logo)}'" />
+            <div class="thumb-emblem"><img src="${esc(logo)}" alt="Logo ${esc(a.name)}" loading="lazy" decoding="async" onerror="this.closest('.thumb-emblem').style.display='none'" /></div>
+            <span class="thumb-version">● ${esc(a.version)}</span>
+          </div></a>
           <div class="project-body">
-            <div class="project-cat">#${a.id} · ${a.category}</div>
-            <h3>${a.name}</h3>
-            <p>${a.summary || ""}</p>
-            <div class="project-foot">
-              <span class="mono">${a.package}</span>
-              <span style="color:#00f2fe;font-weight:600;">Abrir →</span>
+            <div class="project-cat">#${esc(a.id)} · ${esc(a.category)}</div>
+            <h3><a href="${esc(a.route)}" style="text-decoration:none;">${esc(a.name)}</a></h3>
+            <p>${esc(a.summary || "")}</p>
+            <div class="card-badges">
+              ${a.apk_download_url ? `<span class="card-badge">⬇ APK ${esc(a.apk_version || a.version)}${size}</span>` : `<span class="card-badge">Manual e prints na página</span>`}
+              ${a.fire_tv ? `<span class="card-badge">📺 Pronto para Fire TV</span>` : ``}
             </div>
-            <div class="project-apk">${a.apk_download_url ? "APK disponível para baixar na página do jogo" : "APK em homologação · manual na página"}</div>
-          </div>
-        `;
+            <div class="card-actions">
+              <a class="card-action" href="${esc(a.route)}">Ver demo e manual</a>
+              ${a.apk_download_url ? `<a class="card-action primary" href="${esc(a.apk_download_url)}" rel="noopener">Baixar APK</a>` : ``}
+            </div>
+            <div class="project-foot"><span class="mono">${esc(a.package)}</span></div>
+          </div>`;
         grid.appendChild(card);
       });
-
-      if (currentCat === "all" && !q && sorted.length > 9) {
+      if (plain && sorted.length > 9) {
         const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "btn btn-outline";
+        btn.type = "button"; btn.className = "btn btn-outline";
         btn.textContent = showAll ? "↑ Recolher para 9 destaques" : `+ Ver todos os ${sorted.length} projetos públicos`;
         btn.addEventListener("click", () => { showAll = !showAll; renderProjects(); });
         toggleWrap.appendChild(btn);
       }
     }
 
-    document.querySelectorAll(".filter-btn").forEach(btn => {
+    document.querySelectorAll(".filter-btn[data-cat]").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
+        document.querySelectorAll(".filter-btn[data-cat]").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
         btn.classList.add("active"); btn.setAttribute("aria-pressed", "true");
-        currentCat = btn.dataset.cat;
+        currentCat = btn.dataset.cat; renderProjects();
+      });
+    });
+    document.querySelectorAll(".toggle-filter").forEach(btn => {
+      btn.addEventListener("click", () => {
+        flags[btn.dataset.flag] = !flags[btn.dataset.flag];
+        btn.classList.toggle("active", flags[btn.dataset.flag]);
+        btn.setAttribute("aria-pressed", flags[btn.dataset.flag]);
         renderProjects();
       });
     });
-    searchInput.addEventListener("input", renderProjects);
+    document.getElementById("clearFilters").addEventListener("click", clearAll);
+    document.getElementById("projectSearchClear").addEventListener("click", () => { searchInput.value = ""; renderProjects(); searchInput.focus(); });
+    let searchTimer;
+    searchInput.addEventListener("input", () => { clearTimeout(searchTimer); searchTimer = setTimeout(renderProjects, 120); });
+    document.addEventListener("keydown", e => {
+      if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); searchInput.focus(); }
+    });
     document.getElementById("projectSort").addEventListener("change", (e) => { sortMode = e.target.value; renderProjects(); });
 
     (async () => {
@@ -677,14 +740,14 @@
           const data = await res.json();
           allAssets = Array.isArray(data.assets) ? data.assets : [];
           renderProjects();
-        }
-      } catch (_) {}
+        } else { document.getElementById("dpSearchCount").textContent = "Catálogo indisponível no momento — recarregue a página."; }
+      } catch (_) { document.getElementById("dpSearchCount").textContent = "Catálogo indisponível no momento — recarregue a página."; }
     })();
   </script>
-  <script src="/assets/js/nav.js?v=11" defer></script>
+  <script src="/assets/js/nav.js?v=12" defer></script>
   <script src="/assets/js/i18n.js?v=11" defer></script>
   <script src="/assets/js/portal-ux.js?v=2" defer></script>
-  <script src="/assets/js/portal-dynamic-loader.js?v=2" defer></script>
+  <script src="/assets/js/portal-dynamic-loader.js?v=3" defer></script>
   <script src="/js/dpcorp-local-auth.js"></script>
 </body>
 </html>
