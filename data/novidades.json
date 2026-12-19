@@ -3,6 +3,13 @@
   "items": [
     {
       "data": "2026-12-19",
+      "titulo": "PiraCidade — moradores de Piracicaba tentam retomar a rotina após enchentes (19/12/2026)",
+      "texto": "Nova notícia no PiraCidade: moradores de Piracicaba tentam retomar a rotina após temporais e enchentes, com crédito e link para a fonte original.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-19",
       "titulo": "PiraCidade — BAEP detém foragido em Rio Claro e PM detém condenado em Araras (19/12/2026)",
       "texto": "Novas notícias no PiraCidade: BAEP detém foragido em Rio Claro e PM detém condenado em Araras, com crédito e link para a fonte original.",
       "link": "/piracidade",
