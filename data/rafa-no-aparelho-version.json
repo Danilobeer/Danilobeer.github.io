@@ -1,12 +1,12 @@
 {
   "app": "Rafa no Aparelho",
   "package": "br.com.dpcorp.rafanoaparelho",
-  "version": "0.9.5-auto-teste",
-  "versionName": "0.9.5-auto-teste",
-  "versionCode": 15,
+  "version": "0.9.6-auto-teste",
+  "versionName": "0.9.6-auto-teste",
+  "versionCode": 16,
   "date": "2026-12-18",
-  "apk": "RafaNoAparelho-v0.9.5-auto-teste.apk",
-  "changelog": "Abrir aplicativo pelo nome ou pacote (ex.: TikTok) e trocar de app, digitar/colar texto comum (nunca senha/codigo/PIN nem campo de senha), abrir link https, Permitir tudo supervisionado (so o dono liga no app; piso banco/senha/autenticador/instalador sempre bloqueado), espelhamento autorizado com print anotado por pedido (sem transmissao continua nesta versao), tela inicial nova com estados claros. Cartao Aprovar/Negar por acao continua o padrao; Configuracoes supervisionadas como antes. Pedidos do Danilo em 18/12/2026.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1c2t7V6qZsVFvhnGRN43xuLpkdaRaHbTY&export=download&confirm=t",
-  "sha256": "c5c108b7b4de26ec19ea2e76776ad9b9351d028e72b9e9ad87df0492c1c93b01"
+  "apk": "RafaNoAparelho-v0.9.6-auto-teste.apk",
+  "changelog": "Mais agilidade: resposta rapida na sessao (polling adaptativo 650ms com Permitir tudo/comando recente, 1500ms ocioso; verificacao pos-acao sai assim que a tela muda) e selo de resposta rapida no cabecalho. Nenhuma regra muda: Aprovar/Negar por acao, Permitir tudo so o dono liga, banco/senha/autenticador/instalador sempre bloqueados. Pedido do Danilo em 18/12/2026.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1IWhlG6P2xWHD5MV2WMPyl7OHv_Lb_KzZ&export=download&confirm=t",
+  "sha256": "ba37772882019e80e3b3f890f134e8f5406100f6788494de8898ea9866aaa7f7"
 }
