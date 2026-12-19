@@ -489,7 +489,7 @@ footer {
 }
 
 /* === Logos & movimento (07/12/2026) — animacoes sutis, so transform/filter/opacity === */
-@keyframes dp-fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes dp-fade-up { from { opacity: .25; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes dp-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
 @keyframes dp-glow { 0%, 100% { filter: drop-shadow(0 0 6px rgba(0,242,254,.28)); } 50% { filter: drop-shadow(0 0 16px rgba(0,242,254,.55)); } }
 @keyframes dp-glow-blue { 0%, 100% { filter: drop-shadow(0 0 8px rgba(56,189,248,.35)); } 50% { filter: drop-shadow(0 0 20px rgba(56,189,248,.65)); } }
@@ -519,4 +519,67 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .proj-hero, .brand-logo, .proj-emblem-img, .hero-emblem-card img, .oa-seal, .oa-reveal, .gal-card img, .thumb-emblem img, .project-thumb img, .logo-showcase img, .proj-cover img, .sobre-photo img, .footer-brand img { animation: none !important; transition: none !important; }
   .oa-hero .proj-cover::before { animation: none !important; opacity: .5; }
+}
+
+/* ==========================================================================
+   Movimento leve (19/12/2026, pedido do Danilo): logo vivo, ícones
+   modernizados, hover nos cards e entrada suave. Só transform/opacity
+   (barato p/ GPU). Reduced-motion já desliga tudo acima; Fire TV
+   (tela grande sem hover / update lento) fica sem animação contínua.
+   ========================================================================== */
+@keyframes dp-logo-float { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-5px) rotate(-1.2deg); } }
+@keyframes dp-emblem-breathe { 0%,100% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 22px rgba(0,242,254,.22)); } 50% { transform: translateY(-9px) scale(1.025); filter: drop-shadow(0 0 38px rgba(0,242,254,.42)); } }
+@keyframes dp-fade-up { from { opacity: .25; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes dp-dot-pulse { 0%,100% { transform: scale(1); box-shadow: 0 0 8px #00f2fe; } 50% { transform: scale(1.45); box-shadow: 0 0 16px #00f2fe; } }
+@keyframes dp-grad-flow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+@keyframes dp-icon-wiggle { 0%,100% { transform: rotate(0deg) scale(1.08); } 35% { transform: rotate(-6deg) scale(1.12); } 70% { transform: rotate(5deg) scale(1.12); } }
+
+/* Logo do topo: flutua de leve; no hover/foco acena */
+.brand-logo { animation: dp-logo-float 4.5s ease-in-out infinite; transition: transform .25s ease, box-shadow .25s ease; will-change: transform; }
+.brand:hover .brand-logo, .brand:focus-visible .brand-logo { animation: dp-icon-wiggle .55s ease-in-out; box-shadow: 0 0 26px rgba(0,242,254,.5); }
+.footer-brand img { transition: transform .25s ease; }
+.footer-brand:hover img { transform: rotate(-6deg) scale(1.1); }
+
+/* Emblema grande do hero: respira/flutua com brilho */
+.hero-emblem-card img { animation: dp-emblem-breathe 5.5s ease-in-out infinite; will-change: transform, filter; }
+.pulse-dot { animation: dp-dot-pulse 1.8s ease-in-out infinite; }
+
+/* Título com gradiente vivo */
+.hero h1 .grad { background-size: 200% 200%; animation: dp-grad-flow 7s ease-in-out infinite; }
+
+/* Entrada suave do hero (escalonada) */
+.hero-pill, .hero h1, .hero-lead, .hero-actions, .hero-emblem-card, .kpi { animation: dp-fade-up .65s ease both; }
+.hero h1 { animation-delay: .07s; } .hero-lead { animation-delay: .14s; }
+.hero-actions { animation-delay: .21s; } .hero-emblem-card { animation-delay: .16s; }
+.kpi:nth-child(1){animation-delay:.24s}.kpi:nth-child(2){animation-delay:.31s}
+.kpi:nth-child(3){animation-delay:.38s}.kpi:nth-child(4){animation-delay:.45s}
+
+/* Seções surgem ao rolar (onde houver suporte; sem suporte, visíveis) */
+@supports (animation-timeline: view()) {
+  .section, .frente-card, .dp-social-card { animation: dp-fade-up .6s ease both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+}
+
+/* Cards: hover com elevação, ícone/logo acena e capa aproxima */
+.project-card, .frente-card, .internal-link, .kpi, .pillar, .about-card { transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+.project-card:hover, .frente-card:hover, .internal-link:hover, .kpi:hover, .pillar:hover { transform: translateY(-5px); box-shadow: 0 18px 42px rgba(0,0,0,.5), 0 0 0 1px rgba(0,242,254,.35); }
+.project-thumb img, .frente-media > img:first-child { transition: transform .45s ease; }
+.project-card:hover .project-thumb img, .frente-card:hover .frente-media > img:first-child { transform: scale(1.06); }
+.thumb-emblem, .frente-logo, .dp-social-card h3 img { transition: transform .25s ease, box-shadow .25s ease; }
+.project-card:hover .thumb-emblem, .frente-card:hover .frente-logo { animation: dp-icon-wiggle .55s ease-in-out; box-shadow: 0 8px 22px rgba(0,0,0,.5), 0 0 0 2px rgba(0,242,254,.55); }
+.dp-social-card:hover h3 img { transform: rotate(-6deg) scale(1.12); }
+
+/* Botões e filtros: resposta tátil moderna */
+.btn, .filter-btn, .card-action, .dp-social-btn { transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease, color .18s ease, filter .18s ease; }
+.btn:hover, .filter-btn:hover, .dp-social-btn:hover { transform: translateY(-2px); }
+.btn:active, .filter-btn:active, .card-action:active { transform: translateY(0) scale(.97); }
+.nav-links a { position: relative; transition: color .2s ease; }
+.nav-links a::after { content: ""; position: absolute; left: 0; bottom: -5px; height: 2px; width: 100%; border-radius: 2px; background: #00f2fe; transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+.nav-links a:hover::after, .nav-links a:focus-visible::after { transform: scaleX(1); }
+
+/* Fire TV / telas lentas: sem animação contínua, só foco/hover simples */
+@media (min-width: 1100px) and (hover: none), (update: slow) {
+  .brand-logo, .hero-emblem-card img, .pulse-dot, .hero h1 .grad,
+  .hero-pill, .hero h1, .hero-lead, .hero-actions, .hero-emblem-card, .kpi,
+  .section, .frente-card, .dp-social-card { animation: none !important; }
+  .project-card:hover, .frente-card:hover, .internal-link:hover, .kpi:hover, .pillar:hover { transform: none; }
 }
