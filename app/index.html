@@ -1333,9 +1333,7 @@
         const href = safeUrl(a.url || a.route || (a.slug ? `/projetos/${encodeURIComponent(a.slug)}` : '/'), '/');
         const logo = safeUrl(a.logo, '/assets/logo-mark.webp');
         const dlUrl = httpsUrl(a.apk_download_url);
-        const dl = dlUrl
-          ? `<button type="button" class="btn-download" data-download-apk="${esc(dlUrl)}" data-apk-name="${esc(a.apk_file || ((a.slug || 'app') + '.apk'))}">⬇ Baixar APK${a.apk_size_mb ? ' · ' + esc(a.apk_size_mb) + ' MB' : ''}</button>`
-          : '';
+        const dl = `<a class="btn-download" style="display:inline-block;text-decoration:none;text-align:center" href="/solicitar-demonstracao?app=${esc(a.slug||'')}">Solicite demonstração</a>`;
         return `
           <div class="module-card">
             <a href="${esc(href)}" style="text-decoration:none;color:inherit;display:block;">
@@ -1444,7 +1442,7 @@
         document.getElementById('firetvMeta').textContent = ftApps.length + ' aplicativo(s) pronto(s) · atualizado em ' + (ft.updated || '');
         list.innerHTML = ftApps.map(a => { const r = by[a.slug] || {};
           const dlUrl = httpsUrl(r.apk_download_url);
-          const dl = dlUrl ? `<a class="btn-primary" href="${esc(dlUrl)}">⬇ Baixar APK</a>` : '';
+          const dl = `<a class="btn-primary" href="/solicitar-demonstracao?app=${esc(a.slug||'')}">Solicite demonstração</a>`;
           return `<div class="card"><span style="background:#F59E0B;color:#1A1000;font-weight:800;border-radius:999px;padding:5px 12px;font-size:0.75rem;">📺 Pronto para Fire TV</span>
             <h3 style="margin:12px 0 6px;">${esc(a.name)} <span class="mono" style="font-size:0.72rem;color:var(--accent);">v${esc(a.version)}</span></h3>
             <p style="font-size:0.82rem;color:var(--muted);line-height:1.55;">${esc(r.summary || '')}</p>
