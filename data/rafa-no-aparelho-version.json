@@ -1,12 +1,12 @@
 {
   "app": "Rafa no Aparelho",
   "package": "br.com.dpcorp.rafanoaparelho",
-  "version": "0.9.6-auto-teste",
-  "versionName": "0.9.6-auto-teste",
-  "versionCode": 16,
+  "version": "0.9.7-auto-teste",
+  "versionName": "0.9.7-auto-teste",
+  "versionCode": 17,
   "date": "2026-12-18",
-  "apk": "RafaNoAparelho-v0.9.6-auto-teste.apk",
-  "changelog": "Mais agilidade: resposta rapida na sessao (polling adaptativo 650ms com Permitir tudo/comando recente, 1500ms ocioso; verificacao pos-acao sai assim que a tela muda) e selo de resposta rapida no cabecalho. Nenhuma regra muda: Aprovar/Negar por acao, Permitir tudo so o dono liga, banco/senha/autenticador/instalador sempre bloqueados. Pedido do Danilo em 18/12/2026.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1IWhlG6P2xWHD5MV2WMPyl7OHv_Lb_KzZ&export=download&confirm=t",
-  "sha256": "ba37772882019e80e3b3f890f134e8f5406100f6788494de8898ea9866aaa7f7"
+  "apk": "RafaNoAparelho-v0.9.7-auto-teste.apk",
+  "changelog": "Espelhamento autorizado persistente (Danilo autorizou sempre ligado em 18/12/2026): so o dono liga/desliga no app, sem cartao por captura durante a sessao, indicador visivel, Parar sessao desliga, banco/senha/autenticador bloqueados. Correcao da falha de print (IllegalStateException) com copia software + retry, e captura continua sob demanda rapida (frames ate 5).",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1jcWg82j9rTA74VSNrCeLIeSe2QM7CJ-r&export=download&confirm=t",
+  "sha256": "b525cbc6883696b290114e17e10ce6cb40fa69ecf2fcce5de3a9f5c4bf253b1f"
 }
