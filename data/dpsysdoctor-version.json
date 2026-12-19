@@ -1,13 +1,13 @@
 {
   "app": "Doutor do Aparelho",
   "package": "br.com.dpcorp.dpsysdoctor",
-  "version": "1.4.2",
-  "versionName": "1.4.2",
-  "versionCode": 16,
-  "date": "2026-12-17",
-  "apk": "DoutorDoAparelho-v1.4.2-SemAuth.apk",
-  "apkSize": 2568906,
-  "changelog": "Doutor do Aparelho v1.4.2: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados.",
+  "version": "1.5.0",
+  "versionName": "1.5.0",
+  "versionCode": 17,
+  "date": "2026-12-19",
+  "apk": "DoutorDoAparelho-v1.5.0-SemAuth.apk",
+  "apkSize": 2609866,
+  "changelog": "Doutor do Aparelho v1.5.0: botão Verificar atualização visível em Configurações com resposta na tela (instalada x mais recente, automática ao abrir baixa e prepara a instalação); aplicativos instalados com versão, tamanho e loja/atualização; teste real de impressão digital/biometria; arquivos e armazenamento com abrir arquivo/pasta; novos testes de desempenho, conectividade, som estéreo e bateria ao vivo; o que fazer agora e tendência do check-up. Instala por cima, dados preservados.",
   "fire_tv": true,
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1vMwOeA8hzxm8NYaGYjS2Y9Y1kfJDukIX&export=download&confirm=t"
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1d3sp7GJmZGEYLsu60bk0qYfGfxrWZbYF&export=download&confirm=t"
 }
