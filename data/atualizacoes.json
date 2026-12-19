@@ -2206,6 +2206,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas da região sincronizada em 19/12/2026 com 1 notícia nova (Limeira registra alta de 127,5% nos atendimentos veterinários da rede pública), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — SP-304 volta a ter serra fechada em Santa Maria da Serra por causa da chuva (19/12/2026)",
+      "version": "portal",
+      "date": "2026-12-19",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 19/12/2026 com 1 notícia nova (SP-304 volta a ter serra fechada em Santa Maria da Serra por causa da chuva), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }
