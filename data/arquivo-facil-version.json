@@ -1,14 +1,14 @@
 {
   "app": "Arquivo Fácil",
   "package": "br.com.dpcorp.dpfiles",
-  "version": "2.5.2",
-  "versionName": "2.5.2",
-  "versionCode": 41,
-  "date": "2026-12-17",
-  "apk": "DPFiles-v2.5.2-SemAuth.apk",
-  "changelog": "Arquivo Fácil v2.5.2: correção dos arquivos que não apareciam e da foto que não abria. Novo botão Todos os arquivos (acesso total do Android) para Downloads e Documentos aparecerem; fotos listadas pela coleção certa e abertas na prévia dentro do app, com Abrir no aparelho corrigido. Instala por cima, dados preservados.",
+  "version": "2.5.3",
+  "versionName": "2.5.3",
+  "versionCode": 42,
+  "date": "2026-12-19",
+  "apk": "DPFiles-v2.5.3-SemAuth.apk",
+  "changelog": "Arquivo Fácil v2.5.3: pré-visualização corrigida e ampliada. Imagem (incl. HEIC pela miniatura do sistema), vídeo com quadro/duração/resolução, PDF com a 1ª página e total de páginas, áudio com capa/dados e texto (txt/md/csv/json/xml/código). Tipo detectado pela extensão quando o Android não informa; tocar no nome ou em Abrir mostra a prévia; erro explica o motivo. Instala por cima, dados preservados.",
   "fire_tv": true,
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1knEx6R3upnlW0i7mkI1aNcVf6_IW7CvO&export=download&confirm=t",
-  "apkSize": 2818655,
-  "sha256": "dffb4ebdb8461725abcef1256e6e09d89caf599db944193f49857a1b21872015"
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1Lut-FJrn2jC_xjhWc4Vl2Oa4jpe-Q8SY&export=download&confirm=t",
+  "apkSize": 2835039,
+  "sha256": "4309ab76cf07bd21e326af3506cd3e1656a82b0c9fe08beb2d840436ca1aa5b3"
 }
