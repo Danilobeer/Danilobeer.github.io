@@ -456,9 +456,9 @@
           <option value="catalogo">Ordem do catálogo</option>
           <option value="nome">Nome (A–Z)</option>
           <option value="categoria">Categoria</option>
-          <option value="apk">Com APK primeiro</option>
+          
         </select>
-        <span class="mono" style="font-size:0.78rem;color:#8a97ad;">Cada card abre a página com manual e prints; quando há APK liberado, o botão Baixar APK vai direto no card.</span>
+        <span class="mono" style="font-size:0.78rem;color:#8a97ad;">Cada card abre a página com manual e prints. Solicite uma demonstração pelo botão de cada card.</span>
       </div>
       <div class="filter-bar" role="tablist" aria-label="Filtrar projetos por categoria">
         <button class="filter-btn active" data-cat="all" aria-pressed="true">Todos (<span class="dp-public-count">83</span>)</button>
@@ -471,7 +471,6 @@
         <button class="filter-btn" data-cat="utilidades" aria-pressed="false">Utilidades (1)</button>
       </div>
       <div class="filter-bar" aria-label="Filtrar por disponibilidade">
-        <button class="filter-btn toggle-filter" data-flag="apk" aria-pressed="false">⬇ Com APK para baixar</button>
         <button class="filter-btn toggle-filter" data-flag="firetv" aria-pressed="false">📺 Pronto para Fire TV</button>
         <button class="filter-btn" id="clearFilters" type="button">Limpar busca e filtros</button>
       </div>
@@ -689,12 +688,12 @@
             <h3><a href="${esc(a.route)}" style="text-decoration:none;">${esc(a.name)}</a></h3>
             <p>${esc(a.summary || "")}</p>
             <div class="card-badges">
-              ${a.apk_download_url ? `<span class="card-badge">⬇ APK ${esc(a.apk_version || a.version)}${size}</span>` : `<span class="card-badge">Manual e prints na página</span>`}
+              <span class="card-badge">Manual e prints na página</span>
               ${a.fire_tv ? `<span class="card-badge">📺 Pronto para Fire TV</span>` : ``}
             </div>
             <div class="card-actions">
               <a class="card-action" href="${esc(a.route)}">Ver demo e manual</a>
-              ${a.apk_download_url ? `<a class="card-action primary" href="${esc(a.apk_download_url)}" rel="noopener">Baixar APK</a>` : ``}
+              <a class="card-action primary" href="/solicitar-demonstracao?app=${esc(a.slug)}">Solicite demonstração</a>
             </div>
             <div class="project-foot"><span class="mono">${esc(a.package)}</span></div>
           </div>`;
