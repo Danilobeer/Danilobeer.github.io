@@ -2,6 +2,19 @@
   "_comment": "Fonte de dados da aba Novidades (/novidades). Ordem: do lançamento MAIS RECENTE para o mais antigo. Para anunciar um lançamento novo, adicione um objeto no TOPO desta lista (e, se quiser, um <item> no feed.xml). Campos: title, type (app|jogo|projeto|portal), version, date (AAAA-MM-DD), cover (capa em /assets — exibida quando o arquivo já estiver no GitHub; sem o arquivo, o cartão mostra o monograma), route, summary, badge.",
   "items": [
     {
+      "data": "2026-12-19",
+      "titulo": "RaioCerto v1.0.1 — novo controle remoto infravermelho",
+      "texto": "O celular com emissor IR vira controle de TV e ar-condicionado: perfis Samsung, LG, Sony, Philips e Coolix/Midea, com importação Pronto Hex/.ir. Download público em preparação.",
+      "title": "RaioCerto v1.0.1",
+      "type": "app",
+      "version": "1.0.1",
+      "date": "2026-12-19",
+      "cover": "/assets/raio-certo.webp",
+      "route": "/projetos/raio-certo",
+      "summary": "Controle remoto infravermelho com perfis abertos, importação Pronto/.ir, favoritos e manual anotado.",
+      "badge": "Novo"
+    },
+    {
       "data": "2026-12-18",
       "titulo": "PiraCidade — Rio Claro confirma três diagnósticos de mpox e tem paciente internado em 18/12/2026",
       "texto": "Nova notícia no PiraCidade: Rio Claro confirma três diagnósticos de mpox e tem paciente internado, com crédito e link para a fonte original.",
