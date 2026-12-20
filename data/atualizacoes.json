@@ -2262,6 +2262,36 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas da região sincronizada em 19/12/2026 com 1 notícia nova (Operação Impacto resulta em prisão por tráfico de drogas em Leme), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "Higiene Digital v1.0.17 — correção QA",
+      "version": "1.0.17",
+      "date": "2026-12-20",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 19/12/2026 com 1 notícia nova (Operação Impacto resulta em prisão por tráfico de drogas em Leme), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos.",
+      "app": "Higiene Digital",
+      "description": "Higiene Digital v1.0.17: corrigido erro que travava a lista de lembretes quando a ponte do aparelho devolvia formato inesperado (verificação de lista). Selo Pronto para Fire TV revalidado (D-pad + celular, zero erro JS). Instala por cima, dados preservados."
+    },
+    {
+      "title": "Silêncio Total v1.0.18 — correção QA",
+      "version": "1.0.18",
+      "date": "2026-12-20",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 19/12/2026 com 1 notícia nova (Operação Impacto resulta em prisão por tráfico de drogas em Leme), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos.",
+      "app": "Silêncio Total",
+      "description": "Silêncio Total v1.0.18: corrigido erro que travava a lista de lembretes quando a ponte do aparelho devolvia formato inesperado (verificação de lista). Selo Pronto para Fire TV revalidado (D-pad + celular, zero erro JS). Instala por cima, dados preservados."
+    },
+    {
+      "title": "Retoca v1.0.15 — correção QA",
+      "version": "1.0.15",
+      "date": "2026-12-20",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 19/12/2026 com 1 notícia nova (Operação Impacto resulta em prisão por tráfico de drogas em Leme), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos.",
+      "app": "Retoca",
+      "description": "Retoca v1.0.15: camada Fire TV (D-pad) e selo Pronto para Fire TV confirmados e revalidados (D-pad + celular, zero erro JS). Instala por cima, dados preservados."
     }
   ]
 }

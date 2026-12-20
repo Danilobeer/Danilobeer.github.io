@@ -42,7 +42,7 @@
       "route": "/projetos/aegis-core",
       "slug": "aegis-core",
       "summary": "Auditoria local de higiene do aparelho (Higiene Digital) e gestor local de listas de bloqueio (Silêncio Total) — tudo offline, sem conta.",
-      "version": "Higiene Digital v1.0.16 · Silêncio Total v1.0.17",
+      "version": "Higiene Digital v1.0.17 · Silêncio Total v1.0.18",
       "visibility": "public",
       "fire_tv": true
     },
@@ -657,7 +657,7 @@
       "route": "/projetos/retoca",
       "slug": "retoca",
       "summary": "Editor de fotos completo e offline (v1.0.8): identidade coral e violeta, tela inicial com projetos recentes, corte com proporções, desenho, formas, texto e 10 filtros — sem conta e sem nuvem obrigatória. Troca de Rosto Simples no aparelho. Configurações com botão fechar visível e aviso de atualização ao abrir.",
-      "version": "v1.0.14",
+      "version": "v1.0.15",
       "visibility": "public",
       "fire_tv": true
     },

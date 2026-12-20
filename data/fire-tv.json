@@ -418,9 +418,9 @@
     {
       "slug": "retoca",
       "name": "Retoca",
-      "version": "1.0.14",
-      "validated": "2026-12-17",
-      "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
+      "version": "1.0.15",
+      "validated": "2026-12-19",
+      "method": "D-pad 1920x1080 + celular 412px, zero erro JS (correcoes QA 19/12)"
     },
     {
       "slug": "corta-cena",
@@ -460,16 +460,16 @@
     {
       "slug": "higiene-digital",
       "name": "Higiene Digital",
-      "version": "1.0.16",
-      "validated": "2026-12-17",
-      "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
+      "version": "1.0.17",
+      "validated": "2026-12-19",
+      "method": "D-pad 1920x1080 + celular 412px, zero erro JS (correcoes QA 19/12)"
     },
     {
       "slug": "silencio-total",
       "name": "Silêncio Total",
-      "version": "1.0.17",
-      "validated": "2026-12-17",
-      "method": "D-pad 1920x1080 + celular 412px, zero erro JS"
+      "version": "1.0.18",
+      "validated": "2026-12-19",
+      "method": "D-pad 1920x1080 + celular 412px, zero erro JS (correcoes QA 19/12)"
     },
     {
       "slug": "turnocerto",
