@@ -2300,6 +2300,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas da região sincronizada em 20/12/2026 com 1 notícia nova (Prisão em Leme envolve adulteração de sinais identificadores de veículo), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — Mulher morre após estupro em motel de Piracicaba e suspeito diz que lesões eram simuladas, afirma polícia (20/12/2026)",
+      "version": "portal",
+      "date": "2026-12-20",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 20/12/2026 com 1 notícia nova (Mulher morre após estupro em motel de Piracicaba e suspeito diz que lesões eram simuladas, afirma polícia), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }
