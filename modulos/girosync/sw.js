@@ -1,5 +1,5 @@
-window.DPCORP_TOTAL_ASSETS = 31;
-const CACHE_NAME = 'girosync-pwa-v206';
+self.DPCORP_TOTAL_ASSETS = 85;
+const CACHE_NAME = 'girosync-pwa-v207';
 const OFFLINE_ASSETS = [
   '/modulos/girosync/',
   '/modulos/girosync/index.html',

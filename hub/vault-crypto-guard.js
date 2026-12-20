@@ -1,4 +1,4 @@
-window.DPCORP_TOTAL_ASSETS = 31;
+window.DPCORP_TOTAL_ASSETS = 85;
 /**
  * Cofre local de demonstração do hub interno: cifra texto só na memória
  * desta aba (AES-256-GCM, chave derivada por PBKDF2 de 600 mil iterações).

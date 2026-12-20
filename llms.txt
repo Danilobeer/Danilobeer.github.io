@@ -2,7 +2,7 @@
 > Holding independente de engenharia de software proprietário, segurança mobile Zero-Trust, inteligência artificial, operações comerciais, ciência aberta e produção audiovisual. Sede em São Paulo/SP, Brasil.
 
 ## Páginas Institucionais
-- [Portal Principal](https://danilobeer.github.io/): Visão geral do ecossistema (84 ativos em produção, sendo 82 vitrines públicas e 2 hubs internos Zero-Trust).
+- [Portal Principal](https://danilobeer.github.io/): Visão geral do ecossistema (85 ativos em produção, sendo 83 vitrines públicas e 2 hubs internos Zero-Trust).
 - [PiraCidade](https://danilobeer.github.io/piracidade): Portal de notícias de Piracicaba e das 24 cidades da RMP, em endereço temporário dentro do portal do grupo (domínio definitivo em breve). Veículo privado, sem vínculo com a Prefeitura; notícias resumidas com crédito e link para a fonte original; Instagram @piracidadeoficial.
 - [Dobra! VR — piloto Meta Quest](https://danilobeer.github.io/quest/dobra): Piloto WebXR por link do jogo Dobra! para o navegador do Meta Quest (tabuleiro 2048 flutuante, apontar e clicar com controle/mãos) com fallback 2D jogável em qualquer navegador, pt/en/es, sem login e sem telemetria. Vitrine para testar a plataforma; ainda não é o jogo da loja Meta Horizon e não entra no contador de aplicativos.
 - [Girassol Calmo](https://danilobeer.github.io/projetos/girassol-calmo): Jardim sensorial gratuito do Projeto Olhar Atento para Android (v1.0.0, ativo #50): plantar flores por toque, céu manhã/tarde/noite, sons suaves sintetizados começando desligados, movimento controlável, sem pontos/tempo/derrota, offline, sem login e sem coleta. Atividade de bem-estar e brincadeira; não é terapia, não diagnostica e não substitui profissionais. Download do APK liberado na página, como nos demais jogos.
@@ -11,11 +11,11 @@
 - [Soluções & Simuladores B2B](https://danilobeer.github.io/solucoes): Simuladores operacionais de varejo, indústria e precificação.
 - [Sobre o Grupo DP & Fundador](https://danilobeer.github.io/sobre): História, governança Zero-Trust, formação acadêmica e liderança de Danilo.
 - [Padrão de Engenharia](https://danilobeer.github.io/engenharia): Arquitetura técnica, criptografia, protocolo Auth-Gate e isolamento de dados.
-- [Status Operacional](https://danilobeer.github.io/status): Disponibilidade e matriz de versões dos 84 ativos.
+- [Status Operacional](https://danilobeer.github.io/status): Disponibilidade e matriz de versões dos 85 ativos.
 - [Novidades](https://danilobeer.github.io/novidades): Lançamentos mais recentes do ecossistema — apps, jogos e projetos novos, o mais recente no topo.
 - [Atualizações](https://danilobeer.github.io/atualizacoes): Histórico cronológico das atualizações dos projetos e APKs — o último item é sempre o mais recente.
 
-## Portfólio Público — 82 ativos públicos (84 ativos no total)
+## Portfólio Público — 83 ativos públicos (85 ativos no total)
 - **#01 DPCorp Command Center** (Governança · Core · `v2.5.0 (Suite v6.0)`): `https://danilobeer.github.io/projetos/dpcorp-command-center`
 - **#02 Higiene Digital & Silêncio Total** (Segurança · Privacidade Mobile · `Higiene Digital v1.0.4 · Silêncio Total v1.0.4`): `https://danilobeer.github.io/projetos/aegis-core`
 - **#03 Rede em Foco** (Segurança & Rede · `v2.1.5`): `https://danilobeer.github.io/projetos/dpnetcontrol`
