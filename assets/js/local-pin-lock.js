@@ -1,4 +1,4 @@
-window.DPCORP_TOTAL_ASSETS = 31;
+window.DPCORP_TOTAL_ASSETS = 85;
 /* DPCorp — Trava por PIN local OBRIGATÓRIA nas páginas internas do dono
  * (/admin/, /hub/, /modulos/syncbridge/ — páginas com data-dp-pin-gate="required").
  *

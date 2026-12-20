@@ -1,4 +1,4 @@
-window.DPCORP_TOTAL_ASSETS = 81;
+window.DPCORP_TOTAL_ASSETS = 85;
 /**
  * DPCorp Portal — Navegação Interativa Universal (Desktop Dropdowns + Mobile Drawer + Pulso Ciano)
  * Disparo imediato com verificação de document.readyState.

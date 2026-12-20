@@ -102,7 +102,12 @@
       .btn{width:100%}
       .acoes .btn{width:auto;flex:1}
     }
+    html[data-dp-theme="light"]{--bg:#f4f8fb;--card:#ffffff;--card2:#eef4f9;--line:#d5e2ec;--cyan:#0369a1;--cyan-dim:rgba(3,105,161,.10);--txt:#10202e;--sub:#3d5266;--muted:#5b7186}
+    html[data-dp-theme="light"] header{background:rgba(244,248,251,.92)}
+    html[data-dp-theme="light"] input[type="text"],html[data-dp-theme="light"] input[type="email"],html[data-dp-theme="light"] input[type="password"]{background:#fff}
+    html[data-dp-theme="light"] .btn.primario{color:#fff}
   </style>
+  <link rel="stylesheet" href="/assets/css/dp-padrao.css?v=1" />
 </head>
 <body>
   <header>
@@ -509,5 +514,6 @@
       carregarConta().catch(function () { /* visitante: formulários seguem visíveis */ });
     })();
   </script>
+<script src="/assets/js/dp-padrao.js?v=1"></script>
 </body>
 </html>
