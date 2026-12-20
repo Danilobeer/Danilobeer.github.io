@@ -2292,6 +2292,14 @@
       "changes": "Seção Últimas da região sincronizada em 19/12/2026 com 1 notícia nova (Operação Impacto resulta em prisão por tráfico de drogas em Leme), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos.",
       "app": "Retoca",
       "description": "Retoca v1.0.15: camada Fire TV (D-pad) e selo Pronto para Fire TV confirmados e revalidados (D-pad + celular, zero erro JS). Instala por cima, dados preservados."
+    },
+    {
+      "title": "PiraCidade — Prisão em Leme envolve adulteração de sinais identificadores de veículo (20/12/2026)",
+      "version": "portal",
+      "date": "2026-12-20",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas da região sincronizada em 20/12/2026 com 1 notícia nova (Prisão em Leme envolve adulteração de sinais identificadores de veículo), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }

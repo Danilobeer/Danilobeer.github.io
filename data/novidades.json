@@ -2,6 +2,13 @@
   "_comment": "Fonte de dados da aba Novidades (/novidades). Ordem: do lançamento MAIS RECENTE para o mais antigo. Para anunciar um lançamento novo, adicione um objeto no TOPO desta lista (e, se quiser, um <item> no feed.xml). Campos: title, type (app|jogo|projeto|portal), version, date (AAAA-MM-DD), cover (capa em /assets — exibida quando o arquivo já estiver no GitHub; sem o arquivo, o cartão mostra o monograma), route, summary, badge.",
   "items": [
     {
+      "data": "2026-12-20",
+      "titulo": "PiraCidade — Prisão em Leme envolve adulteração de sinais identificadores de veículo (20/12/2026)",
+      "texto": "Nova notícia no PiraCidade: Prisão em Leme envolve adulteração de sinais identificadores de veículo, com crédito e link para a fonte original.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
       "data": "2026-12-19",
       "titulo": "PiraCidade — Operação Impacto resulta em prisão por tráfico em Leme (19/12/2026)",
       "texto": "Nova notícia no PiraCidade: Operação Impacto resulta em prisão por tráfico de drogas em Leme, com crédito e link para a fonte original.",
