@@ -1,12 +1,13 @@
 {
   "app": "Pode Gastar",
   "package": "br.com.dpcorp.dpfinancas",
-  "version": "1.0.12",
-  "versionName": "1.0.12",
-  "versionCode": 13,
-  "date": "2026-12-17",
-  "apk": "DPFinancas-v1.0.12-SemAuth.apk",
-  "changelog": "Pode Gastar v1.0.12: corrigido o botão de escolher arquivo (importar dados em JSON), que não abria o seletor no celular — faltava o seletor nativo no WebView. Agora abre a galeria/arquivos do aparelho. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1ACwKW1uC08wWV9gbnysk9G4eLxgpT8zr&export=download&confirm=t",
-  "apkSize": 3076703
+  "version": "1.0.13",
+  "versionName": "1.0.13",
+  "versionCode": 14,
+  "date": "2026-12-21",
+  "apk": "DPFinancas-v1.0.13-SemAuth.apk",
+  "changelog": "Pode Gastar v1.0.13: ícone adaptativo completo (foreground na zona segura + fundo na cor própria do app, máscara redonda/quadrada do Android sem cortar o logo). Instala por cima, dados e configurações preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1VX9uVmM72iW9Trz04uP4SHmNSpVJz6zo&export=download&confirm=t",
+  "apkSize": 3122027,
+  "sha256": "53bdc15c98d4e8223f99d7eacc181628e4374f0ec4c18248b9ed61b9fd3bd704"
 }

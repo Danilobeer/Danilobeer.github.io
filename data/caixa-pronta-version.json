@@ -1,12 +1,13 @@
 {
   "app": "CaixaPronta",
   "package": "br.com.dpcorp.dpcomercio",
-  "version": "1.0.10",
-  "versionName": "1.0.10",
-  "versionCode": 11,
-  "date": "2026-12-17",
-  "apk": "DPComercio-v1.0.10-SemAuth.apk",
-  "changelog": "CaixaPronta v1.0.10: corrigido o botão de escolher arquivo (importar dados em JSON), que não abria o seletor no celular — faltava o seletor nativo no WebView. Agora abre a galeria/arquivos do aparelho. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1-BNcbycr2s6qX2QDX8vPWdq--d3IfYya&export=download&confirm=t",
-  "apkSize": 2638431
+  "version": "1.0.11",
+  "versionName": "1.0.11",
+  "versionCode": 12,
+  "date": "2026-12-21",
+  "apk": "DPComercio-v1.0.11-SemAuth.apk",
+  "changelog": "CaixaPronta v1.0.11: ícone adaptativo completo (foreground na zona segura + fundo na cor própria do app, máscara redonda/quadrada do Android sem cortar o logo). Instala por cima, dados e configurações preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1aoNlgwU-wwLOFHkSj6C1FXopRFbIiHUH&export=download&confirm=t",
+  "apkSize": 2671467,
+  "sha256": "b5d19ea76d33799ab151cfaf9fec6656d9753f46259b61301bba4fda162be709"
 }

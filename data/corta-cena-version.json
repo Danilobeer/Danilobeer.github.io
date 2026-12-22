@@ -1,12 +1,13 @@
 {
   "app": "CortaCena",
   "package": "br.com.dpcorp.dpcurta",
-  "version": "1.0.13",
-  "versionName": "1.0.13",
-  "versionCode": 14,
-  "date": "2026-12-17",
-  "apk": "DPCurta-v1.0.13-SemAuth.apk",
-  "changelog": "CortaCena v1.0.13: corrigido o botão Escolher vídeo ou foto, que não abria o seletor de arquivos no celular (faltava o seletor nativo no WebView). Agora abre a galeria/arquivos e cada arquivo vira um clipe; música, importar projeto e revincular mídia também voltam a funcionar. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1yv5o5i1b_-tRGJzngKlE1Ihmm1rV0yBa&export=download&confirm=t",
-  "apkSize": 2519647
+  "version": "1.0.14",
+  "versionName": "1.0.14",
+  "versionCode": 15,
+  "date": "2026-12-21",
+  "apk": "DPCurta-v1.0.14-SemAuth.apk",
+  "changelog": "CortaCena v1.0.14: ícone adaptativo completo (foreground na zona segura + fundo na cor própria do app, máscara redonda/quadrada do Android sem cortar o logo). Instala por cima, dados e configurações preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1-sm4cnPKAV2c38msI5LNji7Pt4PmSDMh&export=download&confirm=t",
+  "apkSize": 2552683,
+  "sha256": "af2e91ba02a9f84f86ccd89b29c48ddc1f432babb53fb076748f16aabb5a93f4"
 }

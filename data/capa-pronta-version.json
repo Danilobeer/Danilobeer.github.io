@@ -1,12 +1,13 @@
 {
   "app": "CapaPronta",
   "package": "br.com.dpcorp.dpcapas",
-  "version": "1.0.11",
-  "versionName": "1.0.11",
-  "versionCode": 12,
-  "date": "2026-12-17",
-  "apk": "DPCapas-v1.0.11-SemAuth.apk",
-  "changelog": "CapaPronta v1.0.11: corrigido o botão de escolher arquivo (escolher imagem e capas em lote), que não abria o seletor no celular — faltava o seletor nativo no WebView. Agora abre a galeria/arquivos do aparelho. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1L1Yj-JFA3d6qOV6LYhSaswmBpeOKyG17&export=download&confirm=t",
-  "apkSize": 2609759
+  "version": "1.0.12",
+  "versionName": "1.0.12",
+  "versionCode": 13,
+  "date": "2026-12-21",
+  "apk": "DPCapas-v1.0.12-SemAuth.apk",
+  "changelog": "CapaPronta v1.0.12: ícone adaptativo completo (foreground na zona segura + fundo na cor própria do app, máscara redonda/quadrada do Android sem cortar o logo). Instala por cima, dados e configurações preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1KcnSx_0TtT4jkE9i8m1y51N8LPpzWcC4&export=download&confirm=t",
+  "apkSize": 2646891,
+  "sha256": "1157b846dff57a11f743a2ce56f802a71f60a4419bb623ea72eec4f35cb797bf"
 }

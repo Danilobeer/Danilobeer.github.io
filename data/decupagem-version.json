@@ -1,12 +1,13 @@
 {
   "app": "Decupagem",
   "package": "br.com.corestudios.flow",
-  "version": "1.0.16",
-  "versionName": "1.0.16",
-  "versionCode": 26,
-  "date": "2026-12-17",
-  "apk": "CoreStudioFlow-v1.0.16-SemAuth.apk",
-  "changelog": "Decupagem v1.0.16: Identidade revisada e selo Pronto para Fire TV validado (D-pad 1920x1080 + celular 412px, zero erro JS); rodapé com a versão correta. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1G7e_nN8ZvjO_2ogfb8rAqCqZ4nighYlf&export=download&confirm=t",
-  "apkSize": 2515551
+  "version": "1.0.17",
+  "versionName": "1.0.17",
+  "versionCode": 27,
+  "date": "2026-12-21",
+  "apk": "CoreStudioFlow-v1.0.17-SemAuth.apk",
+  "changelog": "Decupagem v1.0.17: ícone adaptativo completo (foreground na zona segura + fundo na cor própria do app, máscara redonda/quadrada do Android sem cortar o logo). Instala por cima, dados e configurações preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=13IW9xI0WxtFmspMQvbU2IrAWKz6Vn3rU&export=download&confirm=t",
+  "apkSize": 2564971,
+  "sha256": "72be80421234bb7419797bbab64689fdabb0f043b1bf3c7cf3cbd67d7df5890c"
 }
