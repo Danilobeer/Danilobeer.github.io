@@ -1,13 +1,13 @@
 {
   "app": "Higiene Digital",
   "package": "br.com.dpcorp.aegiscore",
-  "version": "1.0.17",
-  "versionName": "1.0.17",
-  "versionCode": 18,
-  "date": "2026-12-20",
-  "apk": "AEGIS_CORE-v1.0.17-SemAuth.apk",
-  "changelog": "Higiene Digital v1.0.17: corrigido erro que travava a lista de lembretes quando a ponte do aparelho devolvia formato inesperado (verificação de lista). Selo Pronto para Fire TV revalidado (D-pad + celular, zero erro JS). Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1IiLtzmZzLUJTI9W4_x2ZpzWHXArvFfoK&export=download&confirm=t",
-  "apkSize": 2626726,
-  "sha256": "e07f3d82268c26fb33e4404f7d737ebc0fc03b863bfab59a31be31da4c185003"
+  "version": "1.0.18",
+  "versionName": "1.0.18",
+  "versionCode": 19,
+  "date": "2026-12-22",
+  "apk": "AEGIS_CORE-v1.0.18-SemAuth.apk",
+  "changelog": "Higiene Digital v1.0.18: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1-GNnj4w5bs9CNLBdLrKZ0cTiJUKXh687&export=download&confirm=t",
+  "apkSize": 2585183,
+  "sha256": "8ed0c6de31ea353d4d34fd05a6adce6fade3ed41db4814759c4f6cf5051dda19"
 }

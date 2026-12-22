@@ -1,12 +1,13 @@
 {
   "app": "KineticPulse",
   "package": "br.com.dpcorp.kineticpulse",
-  "version": "1.0.18",
-  "versionName": "1.0.18",
-  "versionCode": 19,
-  "date": "2026-12-19",
-  "apk": "KineticPulse-v1.0.18-SemAuth.apk",
-  "changelog": "KineticPulse v1.0.18: atualizacao corrigida — permissao de instalar pedida ANTES de baixar (com instrucao clara na tela), verificar manualmente baixa na hora sem espera, e o botao Atualizar nunca fica morto. Inclui a ponte nativa de medicao da v1.0.17. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1tKlIFLZ8MN5NJmcuLqPKt0gkbEXmzF_z&export=download&confirm=t",
-  "apkSize": 2691786
+  "version": "1.0.19",
+  "versionName": "1.0.19",
+  "versionCode": 20,
+  "date": "2026-12-22",
+  "apk": "KineticPulse-v1.0.19-SemAuth.apk",
+  "changelog": "KineticPulse v1.0.19: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=10NfCnmpVWNSc1q-1_87ZR7mei7EQ-s5a&export=download&confirm=t",
+  "apkSize": 2683487,
+  "sha256": "7955cd87b854512e1aac5bb7a19533110dd4d867d82deae7889eb9feabbda2b4"
 }

@@ -1,13 +1,13 @@
 {
   "app": "Mochila Boa",
   "package": "br.com.dpcorp.dpify",
-  "version": "1.0.16",
-  "versionName": "1.0.16",
-  "versionCode": 17,
-  "date": "2026-12-17",
-  "apk": "Dpify-v1.0.16-SemAuth.apk",
-  "changelog": "Mochila Boa v1.0.16: corrigido o botão de escolher arquivo (importar notas em JSON), que não abria o seletor no celular — faltava o seletor nativo no WebView. Agora abre a galeria/arquivos do aparelho. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1j36Mg1Dg2blk9cwZDdE-23tadnbOuqUR&export=download&confirm=t",
-  "apkSize": 2716362,
-  "sha256": "e6b70257ee14290d2660f48fd318e8eba136565e9898da7ce480616086b1236a"
+  "version": "1.0.17",
+  "versionName": "1.0.17",
+  "versionCode": 18,
+  "date": "2026-12-22",
+  "apk": "Dpify-v1.0.17-SemAuth.apk",
+  "changelog": "Mochila Boa v1.0.17: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=16YIA6hmfB0yfb927uQbSpv9EB1nuF2Eg&export=download&confirm=t",
+  "apkSize": 2462303,
+  "sha256": "0a7532317b756f4f8048ab2be3351e393fd81b316b08a0da2922ae54a650d3f0"
 }
