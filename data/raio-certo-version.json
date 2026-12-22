@@ -1,12 +1,13 @@
 {
   "app": "RaioCerto",
   "package": "br.com.dpcorp.raiocerto",
-  "version": "1.1.0",
-  "versionName": "1.1.0",
-  "versionCode": 3,
-  "date": "2026-12-19",
-  "apk": "RaioCerto-v1.1.0-SemAuth.apk",
-  "apkSize": 2573013,
-  "changelog": "RaioCerto v1.1.0: Adicionar dispositivo por tipo+marca+modelo com busca na base online do portal (data/raio-certo-devices.json, 39 marcas) e base embutida offline, teste guiado codigo a codigo, salvar por comodo; perfil TV Panasonic/Kaseikyo; cenas/macros, timer, teclado numerico, touchpad, backup/exportar-importar dispositivos. Pesquisa de semelhantes (Mi Remote/AnyMote/SURE) sem copiar codigo. Base aberta nao cobre todos os modelos; so funciona em celular com emissor infravermelho.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1o9ReSywKzo5ZO_FHjH7g8INgsThPMkr2&export=download&confirm=t"
+  "version": "1.1.1",
+  "versionName": "1.1.1",
+  "versionCode": 4,
+  "date": "2026-12-22",
+  "apk": "RaioCerto-v1.1.1-SemAuth.apk",
+  "apkSize": 2585390,
+  "changelog": "RaioCerto v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, dados e configurações preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1RZRUtGHjevnJAFZoA7pfScYVdjx6qQv8&export=download&confirm=t",
+  "sha256": "ec5bab46cd2fcd7a916e75da491ec609f169dfcb11c0edc705db9980ffb5f3c2"
 }

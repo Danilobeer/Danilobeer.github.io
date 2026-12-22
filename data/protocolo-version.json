@@ -1,12 +1,13 @@
 {
   "app": "Protocolo",
   "package": "br.com.dpcorp.omnidesk",
-  "version": "1.0.13",
-  "versionName": "1.0.13",
-  "versionCode": 23,
-  "date": "2026-12-17",
-  "apk": "DPOmniDeskIA-v1.0.13-SemAuth.apk",
-  "changelog": "Protocolo v1.0.13: Identidade própria revisada (logo desenhado sem monograma, início explicativo 1-2-3, tema claro/escuro/automático, manual anotado recapturado, ícone adaptive) e selo Pronto para Fire TV validado (D-pad + celular, zero erro JS). Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1EqV4upNx92NffOJchdaovRcwgJPvkizM&export=download&confirm=t",
-  "apkSize": 2639619
+  "version": "1.0.14",
+  "versionName": "1.0.14",
+  "versionCode": 24,
+  "date": "2026-12-22",
+  "apk": "DPOmniDeskIA-v1.0.14-SemAuth.apk",
+  "changelog": "Protocolo v1.0.14: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, dados e configurações preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1GexRzSTd63YDsG4TtqgO9PKGgeD0peWx&export=download&confirm=t",
+  "apkSize": 2572895,
+  "sha256": "891c944c4b993e1e57fb105322c92e9d89ceb2fb29cd1816bd91b63ce8bd9f0e"
 }

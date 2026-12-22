@@ -1,13 +1,13 @@
 {
   "app": "Toque Certo",
   "package": "br.com.dpcorp.pulsetap",
-  "version": "1.0.17",
-  "versionName": "1.0.17",
-  "versionCode": 18,
-  "date": "2026-12-19",
-  "apk": "ToqueCerto-v1.0.17-SemAuth.apk",
-  "changelog": "Toque Certo v1.0.17: corrigido o botão de escolher arquivo (importar dados em JSON), que não abria o seletor no celular — faltava o seletor nativo no WebView. Agora abre a galeria/arquivos do aparelho. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1Dqnk78e-bKKAknBKn4s9BUsRyze7t3et&export=download&confirm=t",
-  "apkSize": 2622154,
-  "sha256": "e536e7635cf5b450a233e59e816d74c598ade1d0810ae206704b0b586779cc73"
+  "version": "1.0.18",
+  "versionName": "1.0.18",
+  "versionCode": 19,
+  "date": "2026-12-22",
+  "apk": "ToqueCerto-v1.0.18-SemAuth.apk",
+  "changelog": "Toque Certo v1.0.18: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, dados e configurações preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1MmScyREFSlrYQvadk_06zWBxjCFaAa9T&export=download&confirm=t",
+  "apkSize": 2478687,
+  "sha256": "ced74b91e979012b2b0813391c284ad5665976eb32588e887eba11d172c7576f"
 }

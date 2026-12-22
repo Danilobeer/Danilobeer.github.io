@@ -1,12 +1,13 @@
 {
   "app": "Rascunho",
   "package": "br.com.dpcorp.dpmedia",
-  "version": "1.0.15",
-  "versionName": "1.0.15",
-  "versionCode": 16,
-  "date": "2026-12-17",
-  "apk": "DPStudioIA-v1.0.15-SemAuth.apk",
-  "changelog": "Rascunho v1.0.15: Identidade própria revisada (logo desenhado sem monograma, início explicativo 1-2-3, tema claro/escuro/automático, manual anotado recapturado, ícone adaptive) e selo Pronto para Fire TV validado (D-pad + celular, zero erro JS). Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=193aPXTsMCPFEAZ4AvyH2KqNrcCQfuas6&export=download&confirm=t",
-  "apkSize": 2582213
+  "version": "1.0.16",
+  "versionName": "1.0.16",
+  "versionCode": 17,
+  "date": "2026-12-22",
+  "apk": "DPStudioIA-v1.0.16-SemAuth.apk",
+  "changelog": "Rascunho v1.0.16: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, dados e configurações preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1-vmYxEn2yA4kuSMr0G8XzUuHkoSAcMM-&export=download&confirm=t",
+  "apkSize": 2536031,
+  "sha256": "f8ca7478569d76f9ee4c6ff558dbcd481e588046aeec5e8b885c982de84acb94"
 }

@@ -201,11 +201,11 @@
       "visibility": "public"
     },
     {
-      "apk_file": "DPStudioIA-v1.0.15-SemAuth.apk",
+      "apk_file": "DPStudioIA-v1.0.16-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.46,
+      "apk_size_mb": 2.42,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.15",
+      "apk_version": "v1.0.16",
       "brand": "DPCorp",
       "cat_key": "ia",
       "category": "IA Generativa · Criação",
@@ -217,7 +217,7 @@
       "route": "/projetos/rascunho",
       "slug": "rascunho",
       "summary": "Estúdio de conteúdo: ideias com nota e data, roteiros versionados com palavras-chave e presets — sem IA real.",
-      "version": "v1.0.15",
+      "version": "v1.0.16",
       "visibility": "public",
       "fire_tv": true
     },
@@ -390,11 +390,11 @@
       "fire_tv": true
     },
     {
-      "apk_file": "DPOmniDeskIA-v1.0.13-SemAuth.apk",
+      "apk_file": "DPOmniDeskIA-v1.0.14-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.52,
+      "apk_size_mb": 2.45,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.13",
+      "apk_version": "v1.0.14",
       "brand": "DPCorp",
       "cat_key": "ia",
       "category": "IA · Atendimento Multi-Fila Isolado",
@@ -406,7 +406,7 @@
       "route": "/projetos/protocolo",
       "slug": "protocolo",
       "summary": "Central de atendimento multi-fila: tickets com etiquetas, SLA, respostas prontas e copiloto local — sem IA real.",
-      "version": "v1.0.13",
+      "version": "v1.0.14",
       "visibility": "public",
       "fire_tv": true
     },
@@ -489,11 +489,11 @@
       "fire_tv": true
     },
     {
-      "apk_file": "ToqueCerto-v1.0.17-SemAuth.apk",
+      "apk_file": "ToqueCerto-v1.0.18-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.5,
+      "apk_size_mb": 2.36,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.17",
+      "apk_version": "v1.0.18",
       "brand": "DPCorp",
       "cat_key": "android",
       "category": "Android · Teste de toque",
@@ -505,7 +505,7 @@
       "route": "/projetos/touchlab",
       "slug": "touchlab",
       "summary": "Sua tela responde? Latência, reação, multitoque, arrasto, grade de pontos mortos e medição nativa — sessões comparáveis, sem calibração de hardware.",
-      "version": "v1.0.17",
+      "version": "v1.0.18",
       "visibility": "public",
       "fire_tv": true
     },
@@ -578,11 +578,11 @@
       "fire_tv": true
     },
     {
-      "apk_file": "DPRafael-v1.0.14-SemAuth.apk",
+      "apk_file": "DPRafael-v1.0.15-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.92,
+      "apk_size_mb": 2.94,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.14",
+      "apk_version": "v1.0.15",
       "brand": "DPCorp",
       "cat_key": "ia",
       "category": "IA · Assistente Pessoal",
@@ -594,16 +594,16 @@
       "route": "/projetos/rafael",
       "slug": "rafael",
       "summary": "Assistente pessoal com conversa contínua por voz: toque em Conversar e ele ouve, responde falando e volta a ouvir, com comandos básicos de fábrica (hora, data, cálculos, conversão, alarmes e timers), estética verde jardim 3D, manual e interface em português, inglês e espanhol, busca web real, notas, listas, lembretes e hub de apps — tudo no aparelho, sem conta e sem nuvem obrigatória.",
-      "version": "v1.0.14",
+      "version": "v1.0.15",
       "visibility": "public",
       "fire_tv": true
     },
     {
-      "apk_file": "DPFinancas-v1.0.13-SemAuth.apk",
+      "apk_file": "DPFinancas-v1.0.14-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_size_mb": 2.98,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.13",
+      "apk_version": "v1.0.14",
       "brand": "DPCorp",
       "cat_key": "operacoes",
       "category": "Finanças · Pessoal & PME",
@@ -615,7 +615,7 @@
       "route": "/projetos/pode-gastar",
       "slug": "pode-gastar",
       "summary": "Controle financeiro pessoal offline com semáforo do bolso: o envelope da semana em verde/amarelo/vermelho, Safe-to-Spend, patrimônio líquido, planejador de dívidas avalanche/bola de neve, contas fixas, metas, valores emprestados e manual visual anotado com prints numerados — em reais, sem conta e sem nuvem obrigatória.",
-      "version": "v1.0.13",
+      "version": "v1.0.14",
       "visibility": "public",
       "fire_tv": true
     },
@@ -641,11 +641,11 @@
       "fire_tv": true
     },
     {
-      "apk_file": "DPEditorFoto-v1.0.16-SemAuth.apk",
+      "apk_file": "DPEditorFoto-v1.0.17-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_size_mb": 6.91,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.16",
+      "apk_version": "v1.0.17",
       "brand": "DPCorp",
       "cat_key": "android",
       "category": "Android · Edição de Fotos",
@@ -657,7 +657,7 @@
       "route": "/projetos/retoca",
       "slug": "retoca",
       "summary": "Editor de fotos completo e offline (v1.0.15): identidade coral e violeta, tela inicial com projetos recentes, corte com proporções, desenho, formas, texto e 10 filtros — sem conta e sem nuvem obrigatória. Troca de Rosto Simples no aparelho. Configurações com botão fechar visível e aviso de atualização ao abrir.",
-      "version": "v1.0.16",
+      "version": "v1.0.17",
       "visibility": "public",
       "fire_tv": true
     },
@@ -935,11 +935,11 @@
       "fire_tv": true
     },
     {
-      "apk_file": "DPPontoDePartida-v1.0.10-SemAuth.apk",
+      "apk_file": "DPPontoDePartida-v1.0.11-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.55,
+      "apk_size_mb": 2.49,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.10",
+      "apk_version": "v1.0.11",
       "brand": "DPCorp",
       "cat_key": "operacoes",
       "category": "Viagem · Planejamento & Roteiro",
@@ -951,7 +951,7 @@
       "route": "/projetos/ponto-de-partida",
       "slug": "ponto-de-partida",
       "summary": "Planejador de viagens offline: roteiro dia a dia, voos, hotéis, aeroporto, câmbio, salas VIP, tradução, milhas e orçamento — sem conta, sem nuvem obrigatória, identidade própria Mapa de Papel.",
-      "version": "v1.0.10",
+      "version": "v1.0.11",
       "visibility": "public",
       "fire_tv": true
     },
@@ -1637,11 +1637,11 @@
       "route": "/projetos/raio-certo",
       "slug": "raio-certo",
       "summary": "Controle remoto infravermelho no celular: adicionar dispositivo por marca+modelo com busca online/embutida e teste guiado, perfis TV Samsung/LG/Sony/Philips/Panasonic e ar Coolix/Midea, comodos, cenas/macros, timer, teclado numerico, touchpad, backup, favoritos e importacao Pronto Hex/.ir. So funciona em celular com emissor infravermelho. v1.1.0 — solicite uma demonstração.",
-      "version": "v1.1.0",
+      "version": "v1.1.1",
       "visibility": "public",
-      "apk_file": "RaioCerto-v1.1.0-SemAuth.apk",
-      "apk_version": "v1.1.0",
-      "apk_size_mb": 2.45,
+      "apk_file": "RaioCerto-v1.1.1-SemAuth.apk",
+      "apk_version": "v1.1.1",
+      "apk_size_mb": 2.47,
       "download_publico": "desabilitado",
       "fire_tv": false
     }

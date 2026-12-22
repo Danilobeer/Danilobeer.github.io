@@ -1,13 +1,13 @@
 {
   "app": "Pode Gastar",
   "package": "br.com.dpcorp.dpfinancas",
-  "version": "1.0.13",
-  "versionName": "1.0.13",
-  "versionCode": 14,
-  "date": "2026-12-21",
-  "apk": "DPFinancas-v1.0.13-SemAuth.apk",
-  "changelog": "Pode Gastar v1.0.13: ícone adaptativo completo (foreground na zona segura + fundo na cor própria do app, máscara redonda/quadrada do Android sem cortar o logo). Instala por cima, dados e configurações preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1VX9uVmM72iW9Trz04uP4SHmNSpVJz6zo&export=download&confirm=t",
+  "version": "1.0.14",
+  "versionName": "1.0.14",
+  "versionCode": 15,
+  "date": "2026-12-22",
+  "apk": "DPFinancas-v1.0.14-SemAuth.apk",
+  "changelog": "Pode Gastar v1.0.14: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, dados e configurações preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1rG4k9TEI_xi5Sl112BjVTkSSZFkrpo5S&export=download&confirm=t",
   "apkSize": 3122027,
-  "sha256": "53bdc15c98d4e8223f99d7eacc181628e4374f0ec4c18248b9ed61b9fd3bd704"
+  "sha256": "fff8b672e31fb308abd459b63d43719205dbc827c6128ddedca6255a4d13b220"
 }
