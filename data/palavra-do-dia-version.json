@@ -1,12 +1,13 @@
 {
   "app": "Palavra do Dia",
   "package": "br.com.dpcorp.palavradodia",
-  "version": "1.1.0",
-  "versionName": "1.1.0",
-  "versionCode": 3,
-  "date": "2026-12-16",
-  "apk": "PalavraDoDia-v1.1.0-SemAuth.apk",
-  "changelog": "Palavra do Dia v1.1.0: Identidade visual nova e propria: logo desenhado (sem monograma), cores e tipografia proprias, inicio convidativo ilustrado, tema claro/escuro/automatico, pt/en/es, conta DPCorp/local/visitante, atualizacao automatica ao abrir, manual visual recapturado e Fire TV (D-pad). Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1wLuIHnq70D-p2lRP8JjNfTEimLZlB0k5&export=download&confirm=t",
-  "apkSize": 2556511
+  "version": "1.1.1",
+  "versionName": "1.1.1",
+  "versionCode": 4,
+  "date": "2026-12-22",
+  "apk": "PalavraDoDia-v1.1.1-SemAuth.apk",
+  "changelog": "Palavra do Dia v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1Dgzwn4CU2dbWJvwXnZ7PIwMn6LnLJ8Lq&export=download&confirm=t",
+  "apkSize": 2589279,
+  "sha256": "8353b971aef5ebcd7bc85f28124fb34768854527d558d35665a667a4cae6967e"
 }
