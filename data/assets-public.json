@@ -87,11 +87,11 @@
       "fire_tv": true
     },
     {
-      "apk_file": "DPFiles-v2.5.2-SemAuth.apk",
+      "apk_file": "DPFiles-v2.5.4-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.68,
+      "apk_size_mb": 2.71,
       "apk_target_sdk": 34,
-      "apk_version": "v2.5.2",
+      "apk_version": "v2.5.4",
       "brand": "DPCorp",
       "cat_key": "android",
       "category": "Produtividade · Arquivos",
@@ -103,7 +103,7 @@
       "route": "/projetos/dp-files",
       "slug": "dp-files",
       "summary": "Gerenciador de arquivos e aplicativos: Downloads, Documentos, Imagens, Vídeos e Músicas, busca sem acento, abrir, visualizar, compartilhar, renomear, excluir e gerenciar apps instalados com desinstalação em massa por fila.",
-      "version": "2.5.3",
+      "version": "v2.5.4",
       "visibility": "public",
       "fire_tv": true
     },
@@ -129,7 +129,7 @@
       "fire_tv": true
     },
     {
-      "apk_file": "CineCasa-v1.4.9-SemAuth.apk",
+      "apk_file": "AuraCastTV-v1.4.9-SemAuth.apk",
       "apk_size_mb": 2.83,
       "apk_version": "v1.4.9",
       "brand": "DPCorp",
@@ -143,7 +143,7 @@
       "route": "/projetos/auracast-tv",
       "slug": "auracast-tv",
       "summary": "Cinema em casa (v1.4.8): explorador que acha a mídia do aparelho com permissão guiada (inclui acesso parcial), ações em cada arquivo (tocar, transmitir, biblioteca, fila, favorito, detalhes, compartilhar), continuar assistindo, histórico, Modo TV e Transmitir entre CineCasa na mesma rede. Pronto para Fire TV.",
-      "version": "v1.4.8",
+      "version": "v1.4.9",
       "visibility": "public",
       "fire_tv": true
     },
@@ -167,9 +167,9 @@
       "fire_tv": true
     },
     {
-      "apk_file": "Aconchego-v1.7.1-SemAuth.apk",
-      "apk_size_mb": 2.47,
-      "apk_version": "v1.7.1",
+      "apk_file": "DPSmartHome-v1.7.2-SemAuth.apk",
+      "apk_size_mb": 2.51,
+      "apk_version": "v1.7.2",
       "brand": "DPCorp",
       "cat_key": "android",
       "category": "Casa Conectada & IoT",
@@ -181,7 +181,7 @@
       "route": "/projetos/aconchego",
       "slug": "aconchego",
       "summary": "Casa conectada local e moderna: dispositivos com brilho/temperatura/velocidade, modos, cenas, agendamentos, timer, energia com custo e historico — tudo no aparelho, sem nuvem.",
-      "version": "v1.7.1",
+      "version": "v1.7.2",
       "visibility": "public",
       "fire_tv": true
     },
@@ -620,11 +620,11 @@
       "fire_tv": true
     },
     {
-      "apk_file": "DPCurta-v1.0.14-SemAuth.apk",
+      "apk_file": "DPCurta-v1.0.15-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_size_mb": 2.43,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.14",
+      "apk_version": "v1.0.15",
       "brand": "DPCorp",
       "cat_key": "android",
       "category": "Android · Edição de Vídeo",
@@ -636,7 +636,7 @@
       "route": "/projetos/corta-cena",
       "slug": "corta-cena",
       "summary": "Editor de vídeo offline que se explica sozinho (v1.0.13): começo guiado com exemplo pronto, corte por toque (dividir no ponto, aparar deslizando), volume/velocidade/fade por clipe, música de fundo, desfazer e exportação MP4/WebM com compartilhar — sem conta.",
-      "version": "v1.0.14",
+      "version": "v1.0.15",
       "visibility": "public",
       "fire_tv": true
     },
@@ -662,11 +662,11 @@
       "fire_tv": true
     },
     {
-      "apk_file": "DPCapas-v1.0.12-SemAuth.apk",
+      "apk_file": "DPCapas-v1.0.13-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_size_mb": 2.52,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.12",
+      "apk_version": "v1.0.13",
       "brand": "DPCorp",
       "cat_key": "android",
       "category": "Android · Design & Capas",
@@ -678,7 +678,7 @@
       "route": "/projetos/capa-pronta",
       "slug": "capa-pronta",
       "summary": "Criador de capas e thumbnails offline com identidade “Estúdio de Capas” (v1.0.11): 12 estilos prontos, molduras de dispositivo, formatos por destino e exportação em lote.",
-      "version": "v1.0.12",
+      "version": "v1.0.13",
       "visibility": "public",
       "fire_tv": true
     },
@@ -914,11 +914,11 @@
       "fire_tv": true
     },
     {
-      "apk_file": "DPComercio-v1.0.11-SemAuth.apk",
+      "apk_file": "DPComercio-v1.0.12-SemAuth.apk",
       "apk_min_sdk": 24,
       "apk_size_mb": 2.55,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.11",
+      "apk_version": "v1.0.12",
       "brand": "DPCorp",
       "cat_key": "operacoes",
       "category": "Comercial · Gestão & PDV",
@@ -930,7 +930,7 @@
       "route": "/projetos/caixa-pronta",
       "slug": "caixa-pronta",
       "summary": "PDV e gestão comercial offline com identidade “Balcão Vivo” (v1.0.10): vender no balcão, estoque, fiado, orçamentos, contas e relatórios em reais — sem conta e sem nuvem obrigatória.",
-      "version": "v1.0.11",
+      "version": "v1.0.12",
       "visibility": "public",
       "fire_tv": true
     },
@@ -1558,11 +1558,11 @@
       "route": "/projetos/comeca-certo",
       "slug": "comeca-certo",
       "summary": "Agendamento e gestão para pequenos comerciantes iniciantes, com a marca de cada negócio e sem comissão: página pública, agenda, caixa, comissões e planos a partir de R$ 29,90 (demonstração/piloto offline, sem conta obrigatória); v1.1.3 — solicite uma demonstração.",
-      "version": "v1.1.3",
+      "version": "v1.1.4",
       "visibility": "public",
-      "apk_file": "ComecaCerto-v1.1.3-SemAuth.apk",
-      "apk_version": "v1.1.3",
-      "apk_size_mb": 2.48,
+      "apk_file": "ComecaCerto-v1.1.4-SemAuth.apk",
+      "apk_version": "v1.1.4",
+      "apk_size_mb": 2.41,
       "download_publico": "desabilitado",
       "fire_tv": true
     },
@@ -1616,11 +1616,11 @@
       "route": "/projetos/aegis-lab-rede",
       "slug": "aegis-lab-rede",
       "summary": "Laboratório de auditoria defensiva da sua rede Wi-Fi (v1.0.4): varredura real, você indica a sua rede e confirma autorização, e o app avalia criptografia, WPS, canal, sinal, clones Evil Twin e força da senha — nota e correções passo a passo, offline, sem login.",
-      "version": "v1.0.4",
+      "version": "v1.0.5",
       "visibility": "public",
-      "apk_file": "AegisLabRede-v1.0.4-SemAuth.apk",
-      "apk_version": "v1.0.4",
-      "apk_size_mb": 2.5,
+      "apk_file": "AegisLabRede-v1.0.5-SemAuth.apk",
+      "apk_version": "v1.0.5",
+      "apk_size_mb": 2.41,
       "apk_min_sdk": 24,
       "apk_target_sdk": 34,
       "fire_tv": true

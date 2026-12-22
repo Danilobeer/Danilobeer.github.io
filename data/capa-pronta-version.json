@@ -1,13 +1,13 @@
 {
   "app": "CapaPronta",
   "package": "br.com.dpcorp.dpcapas",
-  "version": "1.0.12",
-  "versionName": "1.0.12",
-  "versionCode": 13,
-  "date": "2026-12-21",
-  "apk": "DPCapas-v1.0.12-SemAuth.apk",
-  "changelog": "CapaPronta v1.0.12: ícone adaptativo completo (foreground na zona segura + fundo na cor própria do app, máscara redonda/quadrada do Android sem cortar o logo). Instala por cima, dados e configurações preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1KcnSx_0TtT4jkE9i8m1y51N8LPpzWcC4&export=download&confirm=t",
+  "version": "1.0.13",
+  "versionName": "1.0.13",
+  "versionCode": 14,
+  "date": "2026-12-22",
+  "apk": "DPCapas-v1.0.13-SemAuth.apk",
+  "changelog": "CapaPronta v1.0.13: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1XADz_Gdv2Ih2v8iBGRO1LG44TGRc1auX&export=download&confirm=t",
   "apkSize": 2646891,
-  "sha256": "1157b846dff57a11f743a2ce56f802a71f60a4419bb623ea72eec4f35cb797bf"
+  "sha256": "42d8cd769df44d81a31c6d7db201bf6b350c7685c3f402e61cb5e8ee789a4908"
 }

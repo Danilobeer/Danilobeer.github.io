@@ -1,13 +1,13 @@
 {
   "app": "CortaCena",
   "package": "br.com.dpcorp.dpcurta",
-  "version": "1.0.14",
-  "versionName": "1.0.14",
-  "versionCode": 15,
-  "date": "2026-12-21",
-  "apk": "DPCurta-v1.0.14-SemAuth.apk",
-  "changelog": "CortaCena v1.0.14: ícone adaptativo completo (foreground na zona segura + fundo na cor própria do app, máscara redonda/quadrada do Android sem cortar o logo). Instala por cima, dados e configurações preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1-sm4cnPKAV2c38msI5LNji7Pt4PmSDMh&export=download&confirm=t",
+  "version": "1.0.15",
+  "versionName": "1.0.15",
+  "versionCode": 16,
+  "date": "2026-12-22",
+  "apk": "DPCurta-v1.0.15-SemAuth.apk",
+  "changelog": "CortaCena v1.0.15: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=11K2DIhd8L8xpO_j0eUMM0ZOZNtrVsBgg&export=download&confirm=t",
   "apkSize": 2552683,
-  "sha256": "af2e91ba02a9f84f86ccd89b29c48ddc1f432babb53fb076748f16aabb5a93f4"
+  "sha256": "bff1e82c61b48cabfc23b731e051299cc408c53b8225ed81defe3d0ccdd34c84"
 }

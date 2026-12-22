@@ -1,13 +1,14 @@
 {
   "app": "CineCasa",
   "package": "br.com.dpcorp.auracast",
-  "version": "1.4.8",
-  "versionName": "1.4.8",
-  "versionCode": 28,
-  "date": "2026-12-16",
-  "apk": "CineCasa-v1.4.8-SemAuth.apk",
-  "changelog": "CineCasa v1.4.8: explorador que acha a midia de verdade — permissao guiada por tipo (inclui acesso parcial do Android 14+), lista mesclando aparelho, Downloads e arquivos/pastas escolhidos por voce, busca e ordenacao; acoes em cada arquivo (tocar aqui, transmitir, biblioteca, fila, favorito, detalhes, compartilhar); continuar assistindo, historico e estatisticas; visual moderno no tema claro/escuro/automatico e Fire TV. Conta central/local e atualizacao automatica. Instala por cima, dados preservados.",
+  "version": "1.4.9",
+  "versionName": "1.4.9",
+  "versionCode": 29,
+  "date": "2026-12-22",
+  "apk": "AuraCastTV-v1.4.9-SemAuth.apk",
+  "changelog": "CineCasa v1.4.9: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
   "fire_tv": true,
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1D4tE2Uun0JdR-G7-Jooz8CTBjrIRW0Kw&export=download&confirm=t",
-  "apkSize": 2962280
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1SW0c-7nQHjI4If3-XEtyuPHuWuAH7P_g&export=download&confirm=t",
+  "apkSize": 2970207,
+  "sha256": "876af04766ce80b753d6c57f1c355e927e4aedb5978fd99b3fe196f72177dd2c"
 }
