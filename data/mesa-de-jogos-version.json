@@ -1,12 +1,13 @@
 {
   "app": "Mesa de Jogos",
   "package": "br.com.dpcorp.dpjogos",
-  "version": "1.1.0",
-  "versionName": "1.1.0",
-  "versionCode": 10,
-  "date": "2026-12-16",
-  "apk": "DPJogos-v1.1.0-SemAuth.apk",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1cO4maRJjY28V_qQ_OohT4OoGS4Tzk8JD&export=download&confirm=t",
-  "changelog": "mesa-de-jogos v1.1.0: Identidade visual nova e propria: logo desenhado (sem monograma), cores e tipografia proprias, inicio convidativo ilustrado, tema claro/escuro/automatico, pt/en/es, conta DPCorp/local/visitante, atualizacao automatica ao abrir, manual visual recapturado e Fire TV (D-pad). Instala por cima, recordes e dados preservados.",
-  "apkSize": 2597471
+  "version": "1.1.1",
+  "versionName": "1.1.1",
+  "versionCode": 11,
+  "date": "2026-12-22",
+  "apk": "DPJogos-v1.1.1-SemAuth.apk",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1sOpNr_EsJpAI0HK2W2rvizo6RuAxUvHA&export=download&confirm=t",
+  "changelog": "Mesa de Jogos v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
+  "apkSize": 2626143,
+  "sha256": "909c8a1964bf2c7c4fa6447f788ed2f181b2d2ffd9af1a0cab13fb80db9d76af"
 }

@@ -1,12 +1,13 @@
 {
   "app": "Linha Certa",
   "package": "br.com.dpcorp.dpblocos",
-  "version": "1.1.0",
-  "versionName": "1.1.0",
-  "versionCode": 9,
-  "date": "2026-12-16",
-  "apk": "DPBlocos-v1.1.0-SemAuth.apk",
-  "apkSize": 2556511,
-  "changelog": "linha-certa v1.1.0: Identidade visual nova e propria: logo desenhado (sem monograma), cores e tipografia proprias, inicio convidativo ilustrado, tema claro/escuro/automatico, pt/en/es, conta DPCorp/local/visitante, atualizacao automatica ao abrir, manual visual recapturado e Fire TV (D-pad). Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1793Kfllz66i0Najoj4RCM07MWre89nhk&export=download&confirm=t"
+  "version": "1.1.1",
+  "versionName": "1.1.1",
+  "versionCode": 10,
+  "date": "2026-12-22",
+  "apk": "DPBlocos-v1.1.1-SemAuth.apk",
+  "apkSize": 2585183,
+  "changelog": "Linha Certa v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1H4_UEhlldxYXvym9P0L-wUdmXoAJc7PL&export=download&confirm=t",
+  "sha256": "3d6cedbf481c2d6915caf7e132bcbbf15a78460a578c8fd29d66bc2ea205c522"
 }
