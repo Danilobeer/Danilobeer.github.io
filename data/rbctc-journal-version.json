@@ -1,12 +1,13 @@
 {
   "app": "RBCTC Journal",
   "package": "org.rbctc.journal",
-  "version": "1.0.14",
-  "apk": "RBCTC_Journal-v1.0.14-SemAuth.apk",
-  "versionName": "1.0.14",
-  "versionCode": 15,
-  "date": "2026-12-16",
-  "changelog": "RBCTC Journal v1.0.14: Identidade definida da RBCTC restaurada e moderna: Azul Petroleo, Ambar Cervejeiro e Verde Biotecnologia, marca hexagonal de balao/cevada/lupulo, papel editorial claro (escuro azul profundo), inicio convidativo, conta central/local/visitante, atualizacao automatica baixando sozinha, manual visual recapturado e selo Fire TV validado no D-pad. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1I0a38h0TDcVzbJyXDZFLWYyUq8usjfet&export=download&confirm=t",
-  "apkSize": 2650826
+  "version": "1.0.15",
+  "apk": "RBCTC_Journal-v1.0.15-SemAuth.apk",
+  "versionName": "1.0.15",
+  "versionCode": 16,
+  "date": "2026-12-22",
+  "changelog": "RBCTC Journal v1.0.15: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1f576PrGZ2HPQJA_asS76MAYHWdpZcSuv&export=download&confirm=t",
+  "apkSize": 2671306,
+  "sha256": "ac803c1237160ae688d19887031dcf8da0f78e5bfef4803e9b4eaa4bdbe41771"
 }

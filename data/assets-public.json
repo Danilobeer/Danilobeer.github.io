@@ -18,11 +18,11 @@
       "route": "/projetos/dpcorp-command-center",
       "slug": "dpcorp-command-center",
       "summary": "Hub de comando do ecossistema: lançar e instalar apps, saúde do aparelho, perfis locais e Configurações — tudo offline, sem conta e sem nuvem obrigatória.",
-      "version": "v2.5.9",
+      "version": "v2.5.10",
       "visibility": "public",
-      "apk_file": "DPCorpCommandCenter-v2.5.9-SemAuth.apk",
-      "apk_version": "v2.5.9",
-      "apk_size_mb": 2.35,
+      "apk_file": "DPCorpCommandCenter-v2.5.10-SemAuth.apk",
+      "apk_version": "v2.5.10",
+      "apk_size_mb": 2.36,
       "fire_tv": true
     },
     {
@@ -47,11 +47,11 @@
       "fire_tv": true
     },
     {
-      "apk_file": "DPNetControl-v2.1.17-SemAuth.apk",
+      "apk_file": "DPNetControl-v2.1.18-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.45,
+      "apk_size_mb": 2.43,
       "apk_target_sdk": 34,
-      "apk_version": "v2.1.17",
+      "apk_version": "v2.1.18",
       "brand": "DPCorp",
       "cat_key": "seguranca",
       "category": "Segurança & Rede",
@@ -63,7 +63,7 @@
       "route": "/projetos/dpnetcontrol",
       "slug": "dpnetcontrol",
       "summary": "Ferramentas de rede: ping real, teste rápido, varredura da LAN e calculadora de sub-rede — tudo local, sem conta.",
-      "version": "v2.1.17",
+      "version": "v2.1.18",
       "visibility": "public",
       "fire_tv": true
     },
@@ -285,11 +285,11 @@
       "fire_tv": true
     },
     {
-      "apk_file": "RBCTC_Journal-v1.0.14-SemAuth.apk",
+      "apk_file": "RBCTC_Portal-v1.1.7-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.53,
+      "apk_size_mb": 2.56,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.14 / v1.1.6",
+      "apk_version": "v1.1.7",
       "brand": "RBCTC",
       "cat_key": "midia",
       "category": "Ciência · Diamond Open Access",
@@ -301,7 +301,7 @@
       "route": "/projetos/rbctc",
       "slug": "rbctc",
       "summary": "Revista Brasileira de Ciência e Tecnologia Cervejeira — Diamond Open Access em PT/EN/ES. Apps Journal v1.0.14 e Portal v1.1.6 na identidade definida (azul petróleo, âmbar e verde), 28 referências internacionais e 30 artigos republicados em acesso aberto (CC-BY 4.0).",
-      "version": "Journal v1.0.14 · Portal v1.1.6",
+      "version": "v1.1.7",
       "visibility": "public",
       "fire_tv": true
     },
@@ -348,11 +348,11 @@
       "fire_tv": true
     },
     {
-      "apk_file": "DPShiftOps-v1.0.14-SemAuth.apk",
+      "apk_file": "DPShiftOps-v1.0.15-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.45,
+      "apk_size_mb": 2.43,
       "apk_target_sdk": 34,
-      "apk_version": "v1.0.14",
+      "apk_version": "v1.0.15",
       "brand": "DPCorp",
       "cat_key": "operacoes",
       "category": "Operações · Força de Trabalho 5x2",
@@ -364,7 +364,7 @@
       "route": "/projetos/dp-shift-ops",
       "slug": "dp-shift-ops",
       "summary": "Escalas 5x2 em rodízio: folgas semanais recorrentes, trocas com aprovação e validação de interjornada — sugestão operacional.",
-      "version": "v1.0.14",
+      "version": "v1.0.15",
       "visibility": "public",
       "fire_tv": true
     },
@@ -551,11 +551,11 @@
       "route": "/projetos/preco-certo-pro",
       "slug": "preco-certo-pro",
       "summary": "Consultor mobile de preços e conferência operacional para varejo e equipes comerciais.",
-      "version": "v1.4.9",
+      "version": "v1.4.10",
       "visibility": "public",
-      "apk_file": "PrecoCertoPro-v1.4.9-release.apk",
-      "apk_version": "v1.4.9",
-      "apk_size_mb": 0.37,
+      "apk_file": "PrecoCertoPro-v1.4.10-release.apk",
+      "apk_version": "v1.4.10",
+      "apk_size_mb": 0.38,
       "fire_tv": true
     },
     {
@@ -1578,10 +1578,10 @@
       "route": "/projetos/proa-livre",
       "slug": "proa-livre",
       "summary": "Navegador leve para celular, computador e Fire TV: bloqueio de anúncios, QR code/imagem locais, descoberta e pareamento de aparelhos na rede, abas, favoritos, downloads, PiP e DLNA — sem conta e sem rastreador nosso.",
-      "version": "v1.3.6",
+      "version": "v1.3.7",
       "visibility": "public",
-      "apk_file": "ProaLivre-v1.3.6-SemAuth.apk",
-      "apk_version": "v1.3.6",
+      "apk_file": "ProaLivre-v1.3.7-SemAuth.apk",
+      "apk_version": "v1.3.7",
       "apk_size_mb": 3.07,
       "fire_tv": true
     },

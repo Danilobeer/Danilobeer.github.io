@@ -1,12 +1,13 @@
 {
   "app": "PreçoCerto Pro",
   "package": "br.com.grupoempresas.dp.consultorpreco",
-  "version": "1.4.9",
-  "versionName": "1.4.9",
-  "versionCode": 23,
-  "date": "2026-12-18",
-  "apk": "PrecoCertoPro-v1.4.9-release.apk",
-  "changelog": "PreçoCerto Pro v1.4.9: cartão de ajuda inicial agora fecha (botão ✕/Entendi) e tem opção Não mostrar novamente, salva no aparelho; reabra em Configurações > Mostrar ajuda inicial. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1YH3bdvZ9R0A8pgVgmeBth_wVaOSCfrTi&export=download&confirm=t",
-  "apkSize": 390077
+  "version": "1.4.10",
+  "versionName": "1.4.10",
+  "versionCode": 24,
+  "date": "2026-12-22",
+  "apk": "PrecoCertoPro-v1.4.10-release.apk",
+  "changelog": "PreçoCerto Pro v1.4.10: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1hA1N8YvMYjGc5K0qH-yKk53J89Qm-VuX&export=download&confirm=t",
+  "apkSize": 394173,
+  "sha256": "f535a8b681bb85c72f9083cc1cff38fbbb69d1a240b4e53deeffaaf82cc94404"
 }

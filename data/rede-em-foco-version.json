@@ -1,12 +1,13 @@
 {
   "app": "Rede em Foco",
   "package": "br.com.dpcorp.netcontrol",
-  "version": "2.1.17",
-  "versionName": "2.1.17",
-  "versionCode": 38,
-  "date": "2026-12-17",
-  "apk": "DPNetControl-v2.1.17-SemAuth.apk",
-  "changelog": "Rede em Foco v2.1.17: Identidade própria revisada (logo desenhado, tela inicial explicativa, tema claro/escuro/automático, manual anotado recapturado) e selo Pronto para Fire TV validado (D-pad + celular, zero erro JS). Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1PX4NCr2JOi7dW62ITDNRLtYyynlU-yWO&export=download&confirm=t",
-  "apkSize": 2573478
+  "version": "2.1.18",
+  "versionName": "2.1.18",
+  "versionCode": 39,
+  "date": "2026-12-22",
+  "apk": "DPNetControl-v2.1.18-SemAuth.apk",
+  "changelog": "Rede em Foco v2.1.18: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1_Y8l2mZn6gbI_VSvwK4HweCoHMPXGMj7&export=download&confirm=t",
+  "apkSize": 2544223,
+  "sha256": "bceaf87940c0a88a3bc0056f63073ade9a96eb531b882388ba9764055a6ea940"
 }

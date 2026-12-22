@@ -1,12 +1,13 @@
 {
   "app": "RBCTC Portal",
   "package": "br.com.rbctc.journal",
-  "version": "1.1.6",
-  "apk": "RBCTC_Portal-v1.1.6-SemAuth.apk",
-  "versionName": "1.1.6",
-  "versionCode": 17,
-  "date": "2026-12-17",
-  "changelog": "RBCTC Portal v1.1.6: corrigido o botão de escolher arquivo (importar arquivo anonimizado em JSON), que não abria o seletor no celular — faltava o seletor nativo no WebView. Agora abre a galeria/arquivos do aparelho. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=16iw5F7HZlblrOLT4O-vfPS9y1LY0B-eF&export=download&confirm=t",
-  "apkSize": 2671306
+  "version": "1.1.7",
+  "apk": "RBCTC_Portal-v1.1.7-SemAuth.apk",
+  "versionName": "1.1.7",
+  "versionCode": 18,
+  "date": "2026-12-22",
+  "changelog": "RBCTC Portal v1.1.7: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1Wwubeg5UtEj_9lybUGGsG6Jm-JRM5XgF&export=download&confirm=t",
+  "apkSize": 2683594,
+  "sha256": "303ec5fec238225f4a4ec0cca4476299d8fe4d8037a1f831d79649f2c09aa105"
 }

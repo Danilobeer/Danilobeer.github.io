@@ -1,13 +1,13 @@
 {
   "app": "Silêncio Total",
   "package": "br.com.dpcorp.adsilence",
-  "version": "1.0.18",
-  "versionName": "1.0.18",
-  "versionCode": 19,
-  "date": "2026-12-20",
-  "apk": "AdSilence-v1.0.18-SemAuth.apk",
-  "changelog": "Silêncio Total v1.0.18: corrigido erro que travava a lista de lembretes quando a ponte do aparelho devolvia formato inesperado (verificação de lista). Selo Pronto para Fire TV revalidado (D-pad + celular, zero erro JS). Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1TQK9nckOtrF3tymR6bktHTtvSELc3mcU&export=download&confirm=t",
-  "apkSize": 2630822,
-  "sha256": "e6f6e7e5d1b230f1efab7a9e5e86a1423cc2b0e9687493722e5d17b83ccdcdfc"
+  "version": "1.0.19",
+  "versionName": "1.0.19",
+  "versionCode": 20,
+  "date": "2026-12-22",
+  "apk": "AdSilence-v1.0.19-SemAuth.apk",
+  "changelog": "Silêncio Total v1.0.19: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1DWT0zRzVVmFfEjcjcpt3y-EhFD27pVKa&export=download&confirm=t",
+  "apkSize": 2585183,
+  "sha256": "693e261e9454a9c9e0a750c36e43751ae51158f0c697710906dceaf7414811ba"
 }
