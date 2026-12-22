@@ -1,12 +1,13 @@
 {
   "app": "Margem Livre",
   "package": "br.com.dpcorp.fiscal",
-  "version": "1.0.12",
-  "versionName": "1.0.12",
-  "versionCode": 22,
-  "date": "2026-12-17",
-  "apk": "DPFiscalMargem-v1.0.12-SemAuth.apk",
-  "changelog": "Margem Livre v1.0.12: Identidade própria revisada (logo desenhado sem monograma, início explicativo 1-2-3, tema claro/escuro/automático, manual anotado recapturado, ícone adaptive) e selo Pronto para Fire TV validado (D-pad + celular, zero erro JS). Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1QekGT_1h_JzNPU8GtVROLRHH_u1wzdHG&export=download&confirm=t",
-  "apkSize": 2631494
+  "version": "1.0.13",
+  "versionName": "1.0.13",
+  "versionCode": 23,
+  "date": "2026-12-22",
+  "apk": "DPFiscalMargem-v1.0.13-SemAuth.apk",
+  "changelog": "Margem Livre v1.0.13: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1qK-2jswgKeLWnh-gDP4QYRaN04VW9Ls7&export=download&confirm=t",
+  "apkSize": 2581154,
+  "sha256": "a80e367a60e04886142927cc9594a7325d82dbb85a720c7101faa670292e6286"
 }

@@ -1,12 +1,13 @@
 {
   "app": "Manda Verbo!",
   "package": "br.com.dpcorp.mandaverbo",
-  "version": "1.1.2",
-  "versionName": "1.1.2",
-  "versionCode": 5,
-  "date": "2026-12-17",
-  "apk": "MandaVerbo-v1.1.2-SemAuth.apk",
-  "apkSize": 2556618,
-  "changelog": "Manda Verbo! v1.1.2: Conta DPCorp ao abrir: entrar ou criar conta com e-mail e senha (confirmacao por e-mail, consentimento LGPD e requisito de seguir as redes do grupo), conta local deste aparelho como reserva ou continuar como visitante. Conta gratis guarda seu progresso; visitante e degustacao. Instala por cima, dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1u6SrW9cXAp6dChojd5o1DHpDJKe8Igca&export=download&confirm=t"
+  "version": "1.1.3",
+  "versionName": "1.1.3",
+  "versionCode": 6,
+  "date": "2026-12-22",
+  "apk": "MandaVerbo-v1.1.3-SemAuth.apk",
+  "apkSize": 2577098,
+  "changelog": "Manda Verbo! v1.1.3: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1vQLx6SlBWtJWQeTmkLapwbQx0_j8HQLa&export=download&confirm=t",
+  "sha256": "d039bc5cd965cadaa9d66971f28487680a62b5f3c92c42dcbf0d1a7341072ed5"
 }
