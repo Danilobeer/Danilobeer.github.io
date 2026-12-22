@@ -1,12 +1,13 @@
 {
   "app": "Banana Voadora",
   "package": "br.com.dpcorp.bananavoadora",
-  "version": "1.1.0",
-  "versionName": "1.1.0",
-  "versionCode": 3,
-  "date": "2026-12-16",
-  "apk": "BananaVoadora-v1.1.0-SemAuth.apk",
-  "changelog": "Banana Voadora v1.1.0: Identidade visual nova e propria: logo desenhado (sem monograma), cores e tipografia proprias, inicio convidativo ilustrado, tema claro/escuro/automatico, pt/en/es, conta DPCorp/local/visitante, atualizacao automatica ao abrir, manual visual recapturado e Fire TV (D-pad). Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=12rl5i1XtNZS5CTAf4OYRapgxrLG_YcrU&export=download&confirm=t",
-  "apkSize": 2548319
+  "version": "1.1.1",
+  "versionName": "1.1.1",
+  "versionCode": 4,
+  "date": "2026-12-22",
+  "apk": "BananaVoadora-v1.1.1-SemAuth.apk",
+  "changelog": "Banana Voadora v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=10acjGu9AqcIFvZkSz_BIvmU8N7MKM45m&export=download&confirm=t",
+  "apkSize": 2572895,
+  "sha256": "f185e92a9441a6553b4b89d8af3f452cb1f14de5d40235a443f153d1005fbde5"
 }

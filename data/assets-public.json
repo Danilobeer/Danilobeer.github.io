@@ -1311,11 +1311,11 @@
       "route": "/projetos/bolhas-do-ceu",
       "slug": "bolhas-do-ceu",
       "summary": "Bolhas do Céu: Atire bolhas coloridas, junte 3 ou mais e derrube as que ficarem soltas. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.1.0",
+      "version": "v1.1.1",
       "visibility": "public",
-      "apk_file": "BolhasDoCeu-v1.1.0-SemAuth.apk",
-      "apk_version": "v1.1.0",
-      "apk_size_mb": 2.51,
+      "apk_file": "BolhasDoCeu-v1.1.1-SemAuth.apk",
+      "apk_version": "v1.1.1",
+      "apk_size_mb": 2.53,
       "fire_tv": true
     },
     {
@@ -1349,11 +1349,11 @@
       "route": "/projetos/caminho-curto",
       "slug": "caminho-curto",
       "summary": "Caminho Curto: Ligue desenhos iguais com caminho de até 2 curvas, inclusive contornando a borda. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.1.0",
+      "version": "v1.1.1",
       "visibility": "public",
-      "apk_file": "CaminhoCurto-v1.1.0-SemAuth.apk",
-      "apk_version": "v1.1.0",
-      "apk_size_mb": 2.57,
+      "apk_file": "CaminhoCurto-v1.1.1-SemAuth.apk",
+      "apk_version": "v1.1.1",
+      "apk_size_mb": 2.59,
       "fire_tv": true
     },
     {
@@ -1425,11 +1425,11 @@
       "route": "/projetos/bate-toupeira",
       "slug": "bate-toupeira",
       "summary": "Bate Toupeira: Reflexo puro: acerte as toupeiras em 60 segundos, fuja da abelha e pegue a dourada. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.1.0",
+      "version": "v1.1.1",
       "visibility": "public",
-      "apk_file": "BateToupeira-v1.1.0-SemAuth.apk",
-      "apk_version": "v1.1.0",
-      "apk_size_mb": 2.43,
+      "apk_file": "BateToupeira-v1.1.1-SemAuth.apk",
+      "apk_version": "v1.1.1",
+      "apk_size_mb": 2.46,
       "fire_tv": true
     },
     {
@@ -1501,11 +1501,11 @@
       "route": "/projetos/banana-voadora",
       "slug": "banana-voadora",
       "summary": "Banana Voadora: Segure para subir, solte para descer: colete estrelas e desvie das nuvens de tempestade. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.1.0",
+      "version": "v1.1.1",
       "visibility": "public",
-      "apk_file": "BananaVoadora-v1.1.0-SemAuth.apk",
-      "apk_version": "v1.1.0",
-      "apk_size_mb": 2.43,
+      "apk_file": "BananaVoadora-v1.1.1-SemAuth.apk",
+      "apk_version": "v1.1.1",
+      "apk_size_mb": 2.45,
       "fire_tv": true
     },
     {
