@@ -956,11 +956,11 @@
       "fire_tv": true
     },
     {
-      "apk_file": "GirassolCalmo-v1.1.0-SemAuth.apk",
+      "apk_file": "GirassolCalmo-v1.1.1-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.57,
+      "apk_size_mb": 2.6,
       "apk_target_sdk": 34,
-      "apk_version": "v1.1.0",
+      "apk_version": "v1.1.1",
       "brand": "DPCorp",
       "cat_key": "jogos",
       "category": "Android · Jogos & Bem-estar",
@@ -972,7 +972,7 @@
       "route": "/projetos/girassol-calmo",
       "slug": "girassol-calmo",
       "summary": "Jardim sensorial gratuito do Projeto Olhar Atento (v1.1.0): plantar flores por toque, céu manhã/tarde/noite, sons suaves sintetizados começando desligados e movimento controlável — sem pontos, sem tempo, sem como perder, offline, sem login e sem coleta. Atividade de bem-estar e brincadeira; não é terapia.",
-      "version": "v1.1.0",
+      "version": "v1.1.1",
       "visibility": "public",
       "fire_tv": true
     },

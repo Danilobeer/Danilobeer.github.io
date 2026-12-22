@@ -1,12 +1,13 @@
 {
   "app": "Rafa no Aparelho",
   "package": "br.com.dpcorp.rafanoaparelho",
-  "version": "0.9.9-auto-teste",
-  "versionName": "0.9.9-auto-teste",
-  "versionCode": 19,
-  "date": "2026-12-19",
-  "apk": "RafaNoAparelho-v0.9.9-auto-teste.apk",
-  "changelog": "Visao continua supervisionada pelo dono: ligar/desligar no app, padrao 30 min (15 min opcional), expiracao automatica, indicador visivel, Parar encerra; visualizar+interagir+digitar sob supervisao; captura serializada corrigindo print_falhou_IllegalStateException; atualizacao conferida ao abrir com instalada x mais recente visivel e download/preparo automatico. Banco/senha/autenticador/instalador bloqueados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1ZsmYbzY1jRb7oLincjXOUVc-3N2Mn3Lu&export=download&confirm=t",
-  "sha256": "07d458702bbc4984bafc71a1eb6ce91aeb3d80e613cfc196b2a2844893536f0c"
+  "version": "1.0.1-auto-teste",
+  "versionName": "1.0.1-auto-teste",
+  "versionCode": 21,
+  "date": "2026-12-22",
+  "apk": "RafaNoAparelho-v1.0.1-auto-teste.apk",
+  "changelog": "Rafa no Aparelho v1.0.1-auto-teste: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, dados e configurações preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1NpUOe-eW6aECJryCqFnuTpLq_znNOAla&export=download&confirm=t",
+  "sha256": "0553658a75137bf351cb39d57e039112b01ec839df65f894d31ed949fde8f214",
+  "apkSize": 3244594
 }

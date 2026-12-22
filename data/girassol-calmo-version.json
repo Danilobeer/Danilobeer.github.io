@@ -1,12 +1,13 @@
 {
   "app": "Girassol Calmo",
   "package": "br.com.dpcorp.girassolcalmo",
-  "version": "1.1.0",
-  "versionCode": 3,
-  "date": "2026-12-16",
-  "apk": "GirassolCalmo-v1.1.0-SemAuth.apk",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=12isppyRLWr3Vig5olQilaI7Fb_0xzq8W&export=download&confirm=t",
-  "changelog": "girassol-calmo v1.1.0: Identidade visual nova e propria: logo desenhado (sem monograma), cores e tipografia proprias, inicio convidativo ilustrado, tema claro/escuro/automatico, pt/en/es, conta DPCorp/local/visitante, atualizacao automatica ao abrir, manual visual recapturado e Fire TV (D-pad). Instala por cima, recordes e dados preservados.",
-  "versionName": "1.1.0",
-  "apkSize": 2692744
+  "version": "1.1.1",
+  "versionCode": 4,
+  "date": "2026-12-22",
+  "apk": "GirassolCalmo-v1.1.1-SemAuth.apk",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1aFl1j-Aqb1Qkbn7FqWB1UfEo7Wc4llVO&export=download&confirm=t",
+  "changelog": "Girassol Calmo v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, dados e configurações preservados.",
+  "versionName": "1.1.1",
+  "apkSize": 2721416,
+  "sha256": "7aa26167a6e5093c16dde7d2efbfc338b9b229bd23e921922ac2b08e0f30d2a0"
 }
