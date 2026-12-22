@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "NoveCerto-v1.1.1-SemAuth.apk",
   "changelog": "Nove Certo v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=17PFQewCdBysX2PLr_D3tyAge4TsZ-syy&export=download&confirm=t",
   "apkSize": 2638431,
   "sha256": "d3540c5a52fff0abfd62e992ad956ffed69f16224e9916ce2b2e4e51c3e74bb3"
 }

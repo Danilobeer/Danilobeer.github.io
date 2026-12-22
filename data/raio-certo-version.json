@@ -8,6 +8,5 @@
   "apk": "RaioCerto-v1.1.1-SemAuth.apk",
   "apkSize": 2585390,
   "changelog": "RaioCerto v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, dados e configurações preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1RZRUtGHjevnJAFZoA7pfScYVdjx6qQv8&export=download&confirm=t",
   "sha256": "ec5bab46cd2fcd7a916e75da491ec609f169dfcb11c0edc705db9980ffb5f3c2"
 }

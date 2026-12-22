@@ -8,6 +8,5 @@
   "apk": "ComecaCerto-v1.1.4-SemAuth.apk",
   "changelog": "Começa Certo v1.1.4: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
   "apkSize": 2527778,
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1z0NHfisKiZSkXaw-BPkVgWjpdM7HnCRh&export=download&confirm=t",
   "sha256": "8107a1abf37ec5152ab3fbb48bd0f911fb5ced5574363eca25f6dbf2961765f1"
 }

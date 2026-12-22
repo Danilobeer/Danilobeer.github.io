@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "DamasDaFeira-v1.1.1-SemAuth.apk",
   "changelog": "Damas da Feira v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1eTyBZEUHX2xyXWLDajo6_LjbIq6c0WY-&export=download&confirm=t",
   "apkSize": 2658911,
   "sha256": "77cd49181b88baf832b4766c4b394b7fa201467065da6ca6f0018b1cb5be814b"
 }

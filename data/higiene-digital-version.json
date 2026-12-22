@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "AEGIS_CORE-v1.0.18-SemAuth.apk",
   "changelog": "Higiene Digital v1.0.18: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1-GNnj4w5bs9CNLBdLrKZ0cTiJUKXh687&export=download&confirm=t",
   "apkSize": 2585183,
   "sha256": "8ed0c6de31ea353d4d34fd05a6adce6fade3ed41db4814759c4f6cf5051dda19"
 }

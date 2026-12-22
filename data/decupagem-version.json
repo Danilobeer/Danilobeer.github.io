@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "CoreStudioFlow-v1.0.18-SemAuth.apk",
   "changelog": "Decupagem v1.0.18: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1ZVsdlkPRr3fn4VtkHQ663TrUx3gHgZF-&export=download&confirm=t",
   "apkSize": 2564971,
   "sha256": "995288640f1492605d68963ceee9725c0a5b3ec06f5d8b67ec5ad1796072d3da"
 }

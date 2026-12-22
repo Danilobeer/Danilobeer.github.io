@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "ReiDaPraca-v1.1.1-SemAuth.apk",
   "changelog": "Rei da Praça v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1B7Z-0E0AYEB2Qff0Rxb87o97qKZOkf8Y&export=download&confirm=t",
   "apkSize": 2626143,
   "sha256": "dd3af3fd9f176359526831f73a692ade64aeaa4b8b02d77c8e5e037247368fbe"
 }

@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "PeixeFaminto-v1.1.1-SemAuth.apk",
   "changelog": "Peixe Faminto v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1o6EstYAEtNY5d-K_J-b7wRthAjl8msSh&export=download&confirm=t",
   "apkSize": 2581087,
   "sha256": "e3a1abde05f5e2ef84f6691432ee52c3f432f01818307f148285f167ed73342e"
 }

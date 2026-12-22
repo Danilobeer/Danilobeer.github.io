@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "DPCapas-v1.0.13-SemAuth.apk",
   "changelog": "CapaPronta v1.0.13: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1XADz_Gdv2Ih2v8iBGRO1LG44TGRc1auX&export=download&confirm=t",
   "apkSize": 2646891,
   "sha256": "42d8cd769df44d81a31c6d7db201bf6b350c7685c3f402e61cb5e8ee789a4908"
 }

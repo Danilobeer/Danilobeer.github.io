@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "DefendeAHorta-v1.1.1-SemAuth.apk",
   "changelog": "Defende a Horta v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1cjHlwdt_DAxdL2kxSVq9amWoSHrSb5pO&export=download&confirm=t",
   "apkSize": 2540127,
   "sha256": "2f07db2c609841fe107327a4903d8c3c77e718f00518787910146d94b8e08335"
 }

@@ -8,6 +8,5 @@
   "apk": "AegisLabRede-v1.0.5-SemAuth.apk",
   "apkSize": 2527778,
   "changelog": "AEGIS Lab Rede v1.0.5: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1euOnRSE3Rb0AFEVX9sQEwUkMH93w1ckS&export=download&confirm=t",
   "sha256": "9c3dc1741f1b54d6cb90b29a7578eeb725e73fe75852ae43b574b04924c52a80"
 }

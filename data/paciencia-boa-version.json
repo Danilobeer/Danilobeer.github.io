@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "PacienciaBoa-v1.1.1-SemAuth.apk",
   "changelog": "Paciência Boa v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1h_80blXmzLoJwWgiltCfFvnrJZdFlTEE&export=download&confirm=t",
   "apkSize": 2650719,
   "sha256": "f8f5e4be2948d70ea72fb2c087df6637542dbe39624c37ef57c7dfc18c209ee7"
 }

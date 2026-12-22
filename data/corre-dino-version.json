@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "CorreDino-v1.1.1-SemAuth.apk",
   "changelog": "Corre Dino v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1t1jozK1YA3Y74W4XWXBXjZNi1PlVQZdu&export=download&confirm=t",
   "apkSize": 2548319,
   "sha256": "9d5272b9988bee9ff35541a120f8a1afd3e37ed8f966f159e45caf99ab10c5d9"
 }

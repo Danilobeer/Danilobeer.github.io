@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "DPEditorFoto-v1.0.17-SemAuth.apk",
   "changelog": "Retoca v1.0.17: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, dados e configurações preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1NGvQFDW4c2UrUtVMzS031Z6quzAneGVE&export=download&confirm=t",
   "apkSize": 7246699,
   "sha256": "aca65bd2e027c9f37c4efe8b5612db7183c500265b49cb2bb3919d96eada44d0"
 }

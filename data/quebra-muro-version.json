@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "QuebraMuro-v1.1.1-SemAuth.apk",
   "changelog": "Quebra-Muro v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1MVjeNVUPcsQsccP3TOX-67owyYJs3W7l&export=download&confirm=t",
   "apkSize": 2560607,
   "sha256": "b765a0c674ad45171bc630defbfd08e3e5655e1ea48fc751772233d31c3af04d"
 }

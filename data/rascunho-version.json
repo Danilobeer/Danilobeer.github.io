@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "DPStudioIA-v1.0.16-SemAuth.apk",
   "changelog": "Rascunho v1.0.16: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, dados e configurações preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1-vmYxEn2yA4kuSMr0G8XzUuHkoSAcMM-&export=download&confirm=t",
   "apkSize": 2536031,
   "sha256": "f8ca7478569d76f9ee4c6ff558dbcd481e588046aeec5e8b885c982de84acb94"
 }

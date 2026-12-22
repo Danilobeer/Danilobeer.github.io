@@ -6,7 +6,6 @@
   "versionCode": 14,
   "date": "2026-12-22",
   "apk": "DPMemoria-v1.1.1-SemAuth.apk",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=186lKQ3D0g3CQmlFT_4sDwQNWy-Qx2wxo&export=download&confirm=t",
   "changelog": "Lembra! v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
   "apkSize": 2585183,
   "sha256": "39fdf484c8dd20090615630b6497636bbac1b5a59528ae260e548c6b242e3ce7"

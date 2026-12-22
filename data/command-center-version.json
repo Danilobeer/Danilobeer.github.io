@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "DPCorpCommandCenter-v2.5.10-SemAuth.apk",
   "changelog": "DPCorp Command Center v2.5.10: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1W4F0OCR1lCYsmNbaSpIb902wKl_xmHks&export=download&confirm=t",
   "apkSize": 2470434,
   "sha256": "3cce9aa9e6010128e3287707309b5c719f47ea323f06e3fc0b5ee083b55a723d"
 }

@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "CestaCerta-v1.1.1-SemAuth.apk",
   "changelog": "Cesta Certa v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1D7X3t0b9hwhPVys3yUzbZHV4FILvYxcQ&export=download&confirm=t",
   "apkSize": 2548319,
   "sha256": "01e686359b1cd915f81eace4a21de88df9bc634a2704c12f8d425e6ba64031ae"
 }

@@ -8,6 +8,5 @@
   "apk": "MandaVerbo-v1.1.3-SemAuth.apk",
   "apkSize": 2577098,
   "changelog": "Manda Verbo! v1.1.3: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1vQLx6SlBWtJWQeTmkLapwbQx0_j8HQLa&export=download&confirm=t",
   "sha256": "d039bc5cd965cadaa9d66971f28487680a62b5f3c92c42dcbf0d1a7341072ed5"
 }

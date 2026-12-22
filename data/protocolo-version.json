@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "DPOmniDeskIA-v1.0.14-SemAuth.apk",
   "changelog": "Protocolo v1.0.14: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, dados e configurações preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1GexRzSTd63YDsG4TtqgO9PKGgeD0peWx&export=download&confirm=t",
   "apkSize": 2572895,
   "sha256": "891c944c4b993e1e57fb105322c92e9d89ceb2fb29cd1816bd91b63ce8bd9f0e"
 }

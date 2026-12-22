@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "LookBeer-v1.1.2-SemAuth.apk",
   "changelog": "Look Beer® v1.1.2: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1tf2zJlwe17uDzBEEN0oeExoP32IyrogG&export=download&confirm=t",
   "apkSize": 2691786,
   "sha256": "7c873d4a39ab7221f061672b709b7e5ca790ff50bc951fa764b35511e16a9a4a"
 }

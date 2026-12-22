@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "CampoLimpo-v1.1.1-SemAuth.apk",
   "changelog": "Campo Limpo v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=10KB5acUQVTFke4gm0g6zawWJrxH6N0a2&export=download&confirm=t",
   "apkSize": 2597471,
   "sha256": "bc728d5b54d2153bbb428a1b1cf303c71c399c4d70408ab72ed87d06fc9cad69"
 }

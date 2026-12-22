@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "DPShiftOps-v1.0.15-SemAuth.apk",
   "changelog": "TurnoCerto v1.0.15: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1Mz2x8utRYtJfhaKFhu8JVf5flcmmmMmv&export=download&confirm=t",
   "apkSize": 2548319,
   "sha256": "65600d6a02861d4f759e417a41a49f96433adf23667ea9b2b485ab9f27882873"
 }

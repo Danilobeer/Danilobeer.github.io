@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "PinguePongue-v1.1.1-SemAuth.apk",
   "changelog": "Pingue-Pongue v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1NbjQTE1euyqC50gk_9WizBP53wNaPZ_H&export=download&confirm=t",
   "apkSize": 2585183,
   "sha256": "9df69b6a98c382aa342014c9b8e8031411f4377ea44cad331ebe8b1e4e468712"
 }

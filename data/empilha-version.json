@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "Empilha-v1.1.1-SemAuth.apk",
   "changelog": "Empilha! v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1GJshnkVe72TwzZsTgtvtlJGFKwQITYij&export=download&confirm=t",
   "apkSize": 2560607,
   "sha256": "060b3f117eac372a6410604e6d32c0a1cd678e805bc16267336e87227ccb7ef8"
 }

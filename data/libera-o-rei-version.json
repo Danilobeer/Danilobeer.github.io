@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "LiberaORei-v1.1.1-SemAuth.apk",
   "changelog": "Libera o Rei v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=14LOFtymO3C8RDqpPpNeYox_I_exBIjk-&export=download&confirm=t",
   "apkSize": 2564703,
   "sha256": "92d61ebb6b66fa27623fdc80af6d053d71cee0a094c28bf2f47cf9b22dabbb91"
 }

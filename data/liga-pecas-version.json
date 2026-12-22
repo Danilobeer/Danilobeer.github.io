@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "LigaPecas-v1.1.1-SemAuth.apk",
   "changelog": "Liga Peças v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1YNnreGhMxds2lF82f4gAtjh8bkIM8QbD&export=download&confirm=t",
   "apkSize": 2638431,
   "sha256": "24554fb19e9f627c976618339e3b8789de142489f870c5c3606763e6d8b81d7f"
 }

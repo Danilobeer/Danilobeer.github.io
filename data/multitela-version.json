@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "TelaEmCena-v2.4.4-SemAuth.apk",
   "changelog": "Tela em Cena v2.4.4: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=13ie_Mk9P_fAFQM_2EVHlB-YSTNK5MWka&export=download&confirm=t",
   "apkSize": 2573002,
   "sha256": "953520dadcde631328e68a30e657c9ac6df0a131d06dc8b35600a0e93462c9cb"
 }

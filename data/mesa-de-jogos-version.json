@@ -6,7 +6,6 @@
   "versionCode": 11,
   "date": "2026-12-22",
   "apk": "DPJogos-v1.1.1-SemAuth.apk",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1sOpNr_EsJpAI0HK2W2rvizo6RuAxUvHA&export=download&confirm=t",
   "changelog": "Mesa de Jogos v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
   "apkSize": 2626143,
   "sha256": "909c8a1964bf2c7c4fa6447f788ed2f181b2d2ffd9af1a0cab13fb80db9d76af"

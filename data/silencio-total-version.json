@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "AdSilence-v1.0.19-SemAuth.apk",
   "changelog": "Silêncio Total v1.0.19: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1DWT0zRzVVmFfEjcjcpt3y-EhFD27pVKa&export=download&confirm=t",
   "apkSize": 2585183,
   "sha256": "693e261e9454a9c9e0a750c36e43751ae51158f0c697710906dceaf7414811ba"
 }

@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "RafaNoAparelho-v1.0.1-auto-teste.apk",
   "changelog": "Rafa no Aparelho v1.0.1-auto-teste: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, dados e configurações preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1NpUOe-eW6aECJryCqFnuTpLq_znNOAla&export=download&confirm=t",
   "sha256": "0553658a75137bf351cb39d57e039112b01ec839df65f894d31ed949fde8f214",
   "apkSize": 3244594
 }

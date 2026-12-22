@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "DPSmartHome-v1.7.2-SemAuth.apk",
   "changelog": "Aconchego v1.7.2: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1GzFPtk6fqUwBuZSAvKch7zP0VlgxsMUN&export=download&confirm=t",
   "fire_tv": true,
   "apkSize": 2634335,
   "sha256": "0cc5651316ad1cc78b99a6b085459317b177b2243f51ee9a6df146970bfccc0e"

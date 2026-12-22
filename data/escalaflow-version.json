@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "EscalaFlow5x2-v1.3.13-SemAuth.apk",
   "changelog": "EscalaFlow 5x2 v1.3.13: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1_myoEGZXQVKav__GYrfDOUEiIAJYSGZQ&export=download&confirm=t",
   "apkSize": 2740831,
   "sha256": "b74f516971123edc4ab02631d6d406806c3353566674efdca42773c723c6959c"
 }

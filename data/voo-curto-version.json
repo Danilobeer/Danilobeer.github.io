@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "VooCurto-v1.1.1-SemAuth.apk",
   "changelog": "Voo Curto v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1AHJBGdSClBxAa8Q19LQ1h0EB3E71V0rK&export=download&confirm=t",
   "apkSize": 2560607,
   "sha256": "cc7ecf271d3c90927c9e9443258ad207adb2a891ba2ebcf2886c9e22933c2e68"
 }

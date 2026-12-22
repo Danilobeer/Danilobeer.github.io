@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "DPCurta-v1.0.15-SemAuth.apk",
   "changelog": "CortaCena v1.0.15: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=11K2DIhd8L8xpO_j0eUMM0ZOZNtrVsBgg&export=download&confirm=t",
   "apkSize": 2552683,
   "sha256": "bff1e82c61b48cabfc23b731e051299cc408c53b8225ed81defe3d0ccdd34c84"
 }

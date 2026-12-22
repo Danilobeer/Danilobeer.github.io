@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "KineticPulse-v1.0.19-SemAuth.apk",
   "changelog": "KineticPulse v1.0.19: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=10NfCnmpVWNSc1q-1_87ZR7mei7EQ-s5a&export=download&confirm=t",
   "apkSize": 2683487,
   "sha256": "7955cd87b854512e1aac5bb7a19533110dd4d867d82deae7889eb9feabbda2b4"
 }

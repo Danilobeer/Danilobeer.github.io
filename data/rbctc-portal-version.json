@@ -7,7 +7,6 @@
   "versionCode": 18,
   "date": "2026-12-22",
   "changelog": "RBCTC Portal v1.1.7: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1Wwubeg5UtEj_9lybUGGsG6Jm-JRM5XgF&export=download&confirm=t",
   "apkSize": 2683594,
   "sha256": "303ec5fec238225f4a4ec0cca4476299d8fe4d8037a1f831d79649f2c09aa105"
 }

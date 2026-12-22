@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "DPVoIPCloudComm-v1.0.13-SemAuth.apk",
   "changelog": "FalaPro v1.0.13: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1IoJumIZVv2C7fog0M5Huv1wrJ7uIzL_q&export=download&confirm=t",
   "apkSize": 2609759,
   "sha256": "18f5688e67ae01e372d36eec9377d86f9069fafaa83061f1a5dd487699c077e5"
 }

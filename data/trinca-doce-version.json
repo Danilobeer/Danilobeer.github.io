@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "TrincaDoce-v1.1.1-SemAuth.apk",
   "changelog": "Trinca Doce v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=14SnjOYyzguhgzSha4KBykd1lo77w2VMZ&export=download&confirm=t",
   "apkSize": 2720351,
   "sha256": "ca44410a37078854e87b7c83913d47afc80335e10ec7298b9bff079dbdb42137"
 }

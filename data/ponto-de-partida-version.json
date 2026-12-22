@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "DPPontoDePartida-v1.0.11-SemAuth.apk",
   "changelog": "Ponto de Partida v1.0.11: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, dados e configurações preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=13sVCen2sI_fZS6D78IGMBhVIZvmNpE86&export=download&confirm=t",
   "apkSize": 2609759,
   "sha256": "2c0f443d6255494a6bd2881543b7fea58a0e8deb00ccac4cac56b4464c18801e"
 }

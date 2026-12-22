@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "GiroSyncGlobal-v2.0.14-SemAuth.apk",
   "changelog": "GiroSync Global v2.0.14: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1xX8aW9xJ8Z97IZce4CKRZcglarvXDy2L&export=download&confirm=t",
   "apkSize": 2654815,
   "sha256": "87e1fdd642eba0cd240d2ac7be665e285bff2b02c3bb5ef89f435a55de408156"
 }

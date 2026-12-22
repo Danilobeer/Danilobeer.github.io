@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "TrilhaVerde-v1.1.1-SemAuth.apk",
   "changelog": "Trilha Verde v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1PQPncQFOxHva7Ai7jCd_INnKYOYuXKI_&export=download&confirm=t",
   "apkSize": 2589279,
   "sha256": "8112e7f80da9457df0cd8d9aa63997847d5342409442ad4e4f35405a8d525551"
 }

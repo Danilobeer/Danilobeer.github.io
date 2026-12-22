@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "SaidaCerta-v1.1.1-SemAuth.apk",
   "changelog": "Saída Certa v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1ap8NIFPEYBsoCtrvxKbBCqKPi1-Mponm&export=download&confirm=t",
   "apkSize": 2552415,
   "sha256": "6133eb34b2a58942b2e3296e123f0291517ee316ab6944383d068ab72ab1af58"
 }

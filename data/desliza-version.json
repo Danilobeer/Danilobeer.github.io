@@ -6,7 +6,6 @@
   "versionCode": 13,
   "date": "2026-12-22",
   "apk": "DPDesliza-v1.1.1-SemAuth.apk",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1DsSkOHEzlQ0Jqqd7xRjjVA7QOdVd3YSi&export=download&confirm=t",
   "changelog": "Desliza v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
   "apkSize": 2581087,
   "sha256": "3becb13b9e8ad26f71dc37b5f8f0901e39fcbd5963c6b671a3066c3391b21e02"

@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "PintaGrade-v1.1.1-SemAuth.apk",
   "changelog": "Pinta Grade v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1lQOTso2sB1SugshkRAyJbe30L7lRT-in&export=download&confirm=t",
   "apkSize": 2601567,
   "sha256": "ff7a5b047b27535a829aebe831f84815918c3cdab2cf90beb96e639a747639c7"
 }

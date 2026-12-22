@@ -7,7 +7,6 @@
   "date": "2026-12-22",
   "apk": "BolhasDoCeu-v1.1.1-SemAuth.apk",
   "changelog": "Bolhas do Céu v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1u6EUr3J5TX2nrRVWa_x91vbf9Dzahnw-&export=download&confirm=t",
   "apkSize": 2654815,
   "sha256": "d48702347fc29f8c2a0f55b7eb09fff06ca92ed4315d3b78bfb601550d37647e"
 }

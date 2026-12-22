@@ -8,6 +8,5 @@
   "apk": "ProaLivre-v1.3.7-SemAuth.apk",
   "apkSize": 3220063,
   "changelog": "Proa Livre v1.3.7: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1XGzc-S57DvdHA97ZOyOgqHUsCEaACIkX&export=download&confirm=t",
   "sha256": "f90be25ed66153714d0601845bc188712034e2f6a479f7b8e20def47a62434b3"
 }
