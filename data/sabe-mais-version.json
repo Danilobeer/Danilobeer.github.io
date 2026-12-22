@@ -1,13 +1,14 @@
 {
   "app": "Sabe Mais",
   "package": "br.com.dpcorp.dpquiz",
-  "version": "1.1.0",
-  "versionName": "1.1.0",
-  "versionCode": 13,
-  "date": "2026-12-16",
-  "apk": "DPQuiz-v1.1.0-SemAuth.apk",
-  "apkSize": 2576991,
-  "changelog": "sabe-mais v1.1.0: Identidade visual nova e propria: logo desenhado (sem monograma), cores e tipografia proprias, inicio convidativo ilustrado, tema claro/escuro/automatico, pt/en/es, conta DPCorp/local/visitante, atualizacao automatica ao abrir, manual visual recapturado e Fire TV (D-pad). Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1MR5nrhi3uWIHg1mVCe_fJ_D0yeNMr0H3&export=download&confirm=t",
-  "fire_tv": true
+  "version": "1.1.1",
+  "versionName": "1.1.1",
+  "versionCode": 14,
+  "date": "2026-12-22",
+  "apk": "DPQuiz-v1.1.1-SemAuth.apk",
+  "apkSize": 2605663,
+  "changelog": "Sabe Mais v1.1.1: atualização automática pelo canal autenticado DPCorp (link temporário assinado para conta central, com transição segura). Instala por cima, recordes e dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1Z49VQs8C1btayklnGZ1K1WcrS-Fn2W8v&export=download&confirm=t",
+  "fire_tv": true,
+  "sha256": "ac82c7fb72c4cefcac883d7f955db51526c87f88ae119f15c2796821e5fca083"
 }

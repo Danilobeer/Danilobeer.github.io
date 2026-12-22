@@ -1,12 +1,13 @@
 {
   "app": "Rebate!",
   "package": "br.com.dpcorp.dpquebrablocos",
-  "version": "1.1.0",
-  "versionName": "1.1.0",
-  "versionCode": 13,
-  "date": "2026-12-16",
-  "apk": "DPQuebraBlocos-v1.1.0-SemAuth.apk",
-  "apkSize": 2552415,
-  "changelog": "rebate v1.1.0: Identidade visual nova e propria: logo desenhado (sem monograma), cores e tipografia proprias, inicio convidativo ilustrado, tema claro/escuro/automatico, pt/en/es, conta DPCorp/local/visitante, atualizacao automatica ao abrir, manual visual recapturado e Fire TV (D-pad). Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1vVlorxf--u6z40OjChBoubCFbCD7hcOE&export=download&confirm=t"
+  "version": "1.1.1",
+  "versionName": "1.1.1",
+  "versionCode": 14,
+  "date": "2026-12-22",
+  "apk": "DPQuebraBlocos-v1.1.1-SemAuth.apk",
+  "apkSize": 2576991,
+  "changelog": "Rebate! v1.1.1: atualização automática pelo canal autenticado DPCorp (link temporário assinado para conta central, com transição segura). Instala por cima, recordes e dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1yvPLqyAGUUNHj9WwELxbrbUvtSCqDXfY&export=download&confirm=t",
+  "sha256": "ad7c96ce88d788e7741f4c0fa4d8216966ae53a3f0e484cf123edcf9f351cd14"
 }
