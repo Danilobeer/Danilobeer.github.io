@@ -1026,11 +1026,11 @@
       "route": "/projetos/empilha",
       "slug": "empilha",
       "summary": "Empilha!: jogo novo do lote 1, identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.1.0",
+      "version": "v1.1.1",
       "visibility": "public",
-      "apk_file": "Empilha-v1.1.0-SemAuth.apk",
-      "apk_version": "v1.1.0",
-      "apk_size_mb": 2.41,
+      "apk_file": "Empilha-v1.1.1-SemAuth.apk",
+      "apk_version": "v1.1.1",
+      "apk_size_mb": 2.44,
       "fire_tv": true
     },
     {
@@ -1197,11 +1197,11 @@
       "route": "/projetos/damas-da-feira",
       "slug": "damas-da-feira",
       "summary": "Damas da Feira: Damas brasileiras contra a IA: captura obrigatória, lei da maioria e dama voadora. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.1.0",
+      "version": "v1.1.1",
       "visibility": "public",
-      "apk_file": "DamasDaFeira-v1.1.0-SemAuth.apk",
-      "apk_version": "v1.1.0",
-      "apk_size_mb": 2.51,
+      "apk_file": "DamasDaFeira-v1.1.1-SemAuth.apk",
+      "apk_version": "v1.1.1",
+      "apk_size_mb": 2.54,
       "fire_tv": true
     },
     {
@@ -1292,11 +1292,11 @@
       "route": "/projetos/empurra-caixa",
       "slug": "empurra-caixa",
       "summary": "Empurra Caixa: Empurre todas as caixas até os alvos em 10 fases com solução garantida. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.1.0",
+      "version": "v1.1.1",
       "visibility": "public",
-      "apk_file": "EmpurraCaixa-v1.1.0-SemAuth.apk",
-      "apk_version": "v1.1.0",
-      "apk_size_mb": 2.48,
+      "apk_file": "EmpurraCaixa-v1.1.1-SemAuth.apk",
+      "apk_version": "v1.1.1",
+      "apk_size_mb": 2.5,
       "fire_tv": true
     },
     {
@@ -1539,11 +1539,11 @@
       "route": "/projetos/defende-a-horta",
       "slug": "defende-a-horta",
       "summary": "Defende a Horta: Tower defense na horta: espantalho, regador e joaninha contra 12 ondas de pragas. Identidade própria, pt/en/es, offline e sem conta obrigatória.",
-      "version": "v1.1.0",
+      "version": "v1.1.1",
       "visibility": "public",
-      "apk_file": "DefendeAHorta-v1.1.0-SemAuth.apk",
-      "apk_version": "v1.1.0",
-      "apk_size_mb": 2.4,
+      "apk_file": "DefendeAHorta-v1.1.1-SemAuth.apk",
+      "apk_version": "v1.1.1",
+      "apk_size_mb": 2.42,
       "fire_tv": true
     },
     {

@@ -1,12 +1,13 @@
 {
   "app": "Empurra Caixa",
   "package": "br.com.dpcorp.empurracaixa",
-  "version": "1.1.0",
-  "versionName": "1.1.0",
-  "versionCode": 3,
-  "date": "2026-12-16",
-  "apk": "EmpurraCaixa-v1.1.0-SemAuth.apk",
-  "changelog": "Empurra Caixa v1.1.0: Identidade visual nova e propria: logo desenhado (sem monograma), cores e tipografia proprias, inicio convidativo ilustrado, tema claro/escuro/automatico, pt/en/es, conta DPCorp/local/visitante, atualizacao automatica ao abrir, manual visual recapturado e Fire TV (D-pad). Instala por cima, recordes e dados preservados.",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1N-Qdu8b669ctwJTGEfJTr83bK-yhfLte&export=download&confirm=t",
-  "apkSize": 2597471
+  "version": "1.1.1",
+  "versionName": "1.1.1",
+  "versionCode": 4,
+  "date": "2026-12-22",
+  "apk": "EmpurraCaixa-v1.1.1-SemAuth.apk",
+  "changelog": "Empurra Caixa v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1PYPWt6i8mXehvDr6C3bNPJQtbJHNhoUa&export=download&confirm=t",
+  "apkSize": 2622047,
+  "sha256": "572c707201ca48340b287feb52b2afb864d74804b0140e2bd8309e3047796ff0"
 }
