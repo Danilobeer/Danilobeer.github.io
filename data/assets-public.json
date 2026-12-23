@@ -683,11 +683,11 @@
       "fire_tv": true
     },
     {
-      "apk_file": "DPJogos-v1.1.1-SemAuth.apk",
+      "apk_file": "DPJogos-v1.1.2-SemAuth.apk",
       "apk_min_sdk": 24,
-      "apk_size_mb": 2.5,
+      "apk_size_mb": 2.54,
       "apk_target_sdk": 34,
-      "apk_version": "v1.1.1",
+      "apk_version": "v1.1.2",
       "brand": "DPCorp",
       "cat_key": "jogos",
       "category": "Android · Jogos & Entretenimento",
@@ -699,7 +699,7 @@
       "route": "/projetos/mesa-de-jogos",
       "slug": "mesa-de-jogos",
       "summary": "Hub com 7 jogos clássicos e identidade “Mesa de Feltro” (v1.1.0) — Empurra-Caixas, Reversi, Cinco em Linha, Nonograma, Combina 3, Pingue-Pongue e Sequência de Cores — recordes locais, sem conta e sem nuvem obrigatória. Solicite uma demonstração.",
-      "version": "v1.1.1",
+      "version": "v1.1.2",
       "visibility": "public",
       "fire_tv": true
     },
