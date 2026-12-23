@@ -5,6 +5,11 @@
  * Para anunciar algo novo, edite o JSON correspondente — a página se atualiza sozinha.
  * Capas: se o arquivo /assets/*.webp ainda não estiver no GitHub, o cartão mostra
  * o monograma em gradiente (sem imagem quebrada); quando o WebP subir, a capa aparece.
+ * Novidades (23/12/2026): o JSON mistura dois formatos — inglês (title/date/cover/
+ * route/summary/type) e português (titulo/data/texto/link/categoria, sem capa,
+ * ex.: notícias do PiraCidade). normalizeNovidade() unifica os dois e dá capa
+ * padrão por destino/assunto; sem isso os itens em português renderizavam
+ * cartões vazios, sem imagem, título nem data (imagens faltando no topo).
  * Atualizações (13/12/2026): linha do tempo agrupada por dia, cartões com logo do
  * projeto, busca, filtro por tipo e dias antigos recolhidos — ordem cronológica
  * preservada (mais antigo no topo, mais recente por último).
@@ -36,15 +41,50 @@
   function norm(s) {
     return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   }
+  var COVER_FALLBACK = "/assets/logo-dpcorp.webp";
   function coverHtml(item, name) {
     var label = esc(initials(name));
-    var img = item.cover
-      ? '<img src="' + esc(item.cover) + '" alt="Capa de ' + esc(name) + '" loading="lazy" decoding="async" onerror="this.remove()" />'
-      : "";
+    var src = item.cover || COVER_FALLBACK;
+    var img = '<img src="' + esc(src) + '" alt="Capa de ' + esc(name) + '" loading="lazy" decoding="async" ' +
+      'onerror="if(this.dataset.fb){this.remove()}else{this.dataset.fb=1;this.src=\'' + COVER_FALLBACK + '\'}" />';
     return '<div class="news-cover" aria-hidden="true"><span class="news-mono">' + label + "</span>" + img + "</div>";
   }
 
   var TYPE_LABEL = { app: "Aplicativo", jogo: "Jogo", projeto: "Projeto", portal: "Portal" };
+  var CATEGORIA_TYPE = {
+    "portal": "portal", "jogos": "jogo", "jogo": "jogo",
+    "aplicativos": "app", "aplicativo": "app", "comercial": "projeto",
+    "fire tv": "portal", "seguranca": "portal", "projeto": "projeto"
+  };
+  function defaultCover(title, route) {
+    var t = norm(title);
+    if (route === "/piracidade" || t.indexOf("piracidade") === 0) return "/assets/piracidade-capa.webp";
+    if (t.indexOf("proa livre") !== -1) return "/assets/proa-livre.webp";
+    if (t.indexOf("cinecasa") !== -1) return "/assets/logos/auracast-tv.webp";
+    if (t.indexOf("olhar atento") !== -1 || route === "/projetos/olhar-atento") return "/assets/girassol-calmo.webp";
+    if (t.indexOf("comeca certo") !== -1 || route === "/projetos/comeca-certo") return "/assets/comeca-certo.webp";
+    var m = /^\/projetos\/([a-z0-9-]+)/.exec(route || "");
+    if (m) return "/assets/logos/" + m[1] + ".webp";
+    return COVER_FALLBACK;
+  }
+  function normalizeNovidade(it) {
+    it = it || {};
+    var title = it.title || it.titulo || "";
+    var route = it.route || it.link || "";
+    if (!route && norm(title).indexOf("proa livre") !== -1) route = "/projetos/proa-livre";
+    var type = it.type || CATEGORIA_TYPE[norm(it.categoria || "")] || "portal";
+    if (type === "lancamento") type = "projeto";
+    return {
+      title: title,
+      summary: it.summary || it.texto || "",
+      date: it.date || it.data || "",
+      route: route,
+      type: type,
+      version: it.version || "",
+      badge: it.badge || "",
+      cover: it.cover || defaultCover(title, route)
+    };
+  }
 
   /* ---------- Novidades ---------- */
   function renderNovidades(items) {
@@ -196,7 +236,8 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     if (document.getElementById("newsGrid")) {
-      load("/data/novidades.json", function (items) {
+      load("/data/novidades.json", function (rawItems) {
+        var items = (rawItems || []).map(normalizeNovidade);
         window.__dpNovidades = items;
         renderNovidades(items);
         document.querySelectorAll("[data-news-filter]").forEach(function (btn) {
