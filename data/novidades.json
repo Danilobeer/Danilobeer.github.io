@@ -3,6 +3,13 @@
   "items": [
     {
       "data": "2026-12-24",
+      "titulo": "PiraCidade — 4 notícias do Pirapop no portal (24/12/2026)",
+      "texto": "Novas notícias no PiraCidade a partir do Pirapop, com crédito e link para a fonte original.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-24",
       "titulo": "PiraCidade — Leme: rapaz preso por suspeita de tráfico no Parque São Manoel (24/12/2026)",
       "texto": "Nova notícia no PiraCidade: rapaz preso por suspeita de tráfico no Parque São Manoel, em Leme, com crédito e link para a fonte.",
       "link": "/piracidade",
