@@ -3,6 +3,13 @@
   "items": [
     {
       "data": "2026-12-24",
+      "titulo": "PiraCidade — Piracicaba: laranjas distribuídas e Leme: prisão após fuga (24/12/2026)",
+      "texto": "Novas notícias no PiraCidade: caminhoneiro distribui laranjas em Piracicaba e PM detém homem após fuga em Leme, com crédito e link para as fontes.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-24",
       "titulo": "PiraCidade — Leme: invasão com facão e prisão no Jardim Vanessa (24/12/2026)",
       "texto": "Novas notícias no PiraCidade: em Leme, invasão de residência com facão após briga e prisão em flagrante no Jardim Vanessa, com crédito e link para as fontes.",
       "link": "/piracidade",
