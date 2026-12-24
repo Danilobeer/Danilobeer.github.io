@@ -3,6 +3,13 @@
   "items": [
     {
       "data": "2026-12-24",
+      "titulo": "PiraCidade — relação de falecimentos de Limeira (24/12/2026)",
+      "texto": "Nova notícia no PiraCidade: relação de falecimentos de Limeira de 24 de dezembro de 2026, com crédito e link para a fonte.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-24",
       "titulo": "PiraCidade — Cotil da Unicamp abre vaga em Limeira (24/12/2026)",
       "texto": "Nova notícia no PiraCidade: Cotil da Unicamp anuncia vaga para professor de biologia em Limeira, com crédito e link para a fonte.",
       "link": "/piracidade",
