@@ -1,0 +1,14 @@
+{
+  "app": "AoVivo Multi",
+  "package": "br.com.dpcorp.aovivomulti",
+  "version": "1.5.0",
+  "versionName": "1.5.0",
+  "versionCode": 7,
+  "date": "2026-12-24",
+  "apk": "AoVivoMulti-v1.5.0.apk",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1TlEgHLpgUHexo4W9lo0yS3OU856v5eQ6&export=download&confirm=t",
+  "changelog": "AoVivo Multi v1.5.0: visual novo, preparacao da live com alerta claro se faltar video/destino, testar destinos sem enviar chave, iniciar em 10s, cronometro e ultimo video lembrado. Instala por cima, dados e cofre preservados.",
+  "fire_tv": true,
+  "apkSize": 194110,
+  "sha256": "2a256652e710389d22bd7de4bc1fccf408493398a43cfb6ff58aa69f86b51a15"
+}
