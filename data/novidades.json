@@ -3,6 +3,13 @@
   "items": [
     {
       "data": "2026-12-24",
+      "titulo": "PiraCidade — Leme: Operação Impacto e Limeira: Pet Park (24/12/2026)",
+      "texto": "Novas notícias no PiraCidade: homem detido por tráfico em Leme na Operação Impacto e início do Pet Park no Parque Cidade, em Limeira, com crédito e link para a fonte.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-24",
       "titulo": "PiraCidade — Araras: Covid-19, cadela Moana e ROMU (24/12/2026)",
       "texto": "Nova notícia no PiraCidade: Covid-19 em Araras, drogas localizadas pela cadela Moana e automóvel recolhido pela ROMU, com crédito e link para a fonte.",
       "link": "/piracidade",
