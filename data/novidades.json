@@ -3,6 +3,13 @@
   "items": [
     {
       "data": "2026-12-24",
+      "titulo": "PiraCidade — Limeira: onda de calor com alerta de grande perigo do Inmet (24/12/2026)",
+      "texto": "Nova notícia no PiraCidade: onda de calor coloca Limeira sob alerta de grande perigo do Inmet, com crédito e link para a fonte.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-24",
       "titulo": "PiraCidade — Piracicaba: alerta amarelo de tempestade do Inmet (24/12/2026)",
       "texto": "Nova notícia no PiraCidade: alerta amarelo do Inmet para tempestade com granizo e vento de até 60 km/h em Piracicaba e mais duas cidades, com crédito e link para a fonte.",
       "link": "/piracidade",
