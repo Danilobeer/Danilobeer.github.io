@@ -2,6 +2,13 @@
   "_comment": "Fonte de dados da aba Novidades (/novidades). Ordem: do lançamento MAIS RECENTE para o mais antigo. Para anunciar um lançamento novo, adicione um objeto no TOPO desta lista (e, se quiser, um <item> no feed.xml). Campos: title, type (app|jogo|projeto|portal), version, date (AAAA-MM-DD), cover (capa em /assets — exibida quando o arquivo já estiver no GitHub; sem o arquivo, o cartão mostra o monograma), route, summary, badge.",
   "items": [
     {
+      "data": "2026-12-24",
+      "titulo": "PiraCidade — Cotil da Unicamp abre vaga em Limeira (24/12/2026)",
+      "texto": "Nova notícia no PiraCidade: Cotil da Unicamp anuncia vaga para professor de biologia em Limeira, com crédito e link para a fonte.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
       "data": "2026-12-23",
       "titulo": "PiraCidade — 8 notícias novas da região (23/12/2026)",
       "texto": "Novas notícias no PiraCidade: funcionamento nas festas em Rio Claro, CASM de Limeira, ponte da Estrada Luiz Marchini, Rua Presidente Prudente, tapa-buraco, Cordeirópolis, Águas de São Pedro e vacinação contra brucelose, com crédito e link para as fontes.",
