@@ -3,6 +3,13 @@
   "items": [
     {
       "data": "2026-12-23",
+      "titulo": "PiraCidade — 8 notícias novas da região (23/12/2026)",
+      "texto": "Novas notícias no PiraCidade: funcionamento nas festas em Rio Claro, CASM de Limeira, ponte da Estrada Luiz Marchini, Rua Presidente Prudente, tapa-buraco, Cordeirópolis, Águas de São Pedro e vacinação contra brucelose, com crédito e link para as fontes.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-23",
       "titulo": "PiraCidade — 4 notícias novas da região (23/12/2026)",
       "texto": "Novas notícias no PiraCidade: comerciante e casal detido em Piracicaba, alerta vermelho de calor no Natal, Conselho da Juventude e bicentenário de Limeira, com crédito e link para as fontes.",
       "link": "/piracidade",
