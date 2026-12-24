@@ -114,6 +114,20 @@
       return e.status === 404 || e.code === 'PGRST202' ||
         /could not find the function|function .* does not exist/i.test(String(e.message || ''));
     },
+    /* Admin (SQL 08): app_downloads + demonstrações, só dono via RPC.
+       Listagem de downloads nunca traz download_url. */
+    adminListarAppDownloads: function () { return request('/rest/v1/rpc/admin_listar_app_downloads', { method: 'POST', auth: true, body: {} }); },
+    adminSalvarAppDownload: function (d) {
+      return request('/rest/v1/rpc/admin_salvar_app_download', { method: 'POST', auth: true, body: {
+        p_slug: String(d.slug || ''), p_apk: String(d.apk || ''), p_version: String(d.version || ''),
+        p_download_url: d.download_url ? String(d.download_url) : null, p_ativo: d.ativo !== false } });
+    },
+    adminListarDemonstracoes: function () { return request('/rest/v1/rpc/admin_listar_demonstracoes', { method: 'POST', auth: true, body: {} }); },
+    adminSalvarDemonstracao: function (d) {
+      return request('/rest/v1/rpc/admin_salvar_demonstracao', { method: 'POST', auth: true, body: {
+        p_id: d.id || null, p_nome: String(d.nome || ''), p_email: String(d.email || ''),
+        p_app_slug: String(d.app_slug || ''), p_mensagem: String(d.mensagem || ''), p_status: String(d.status || 'novo') } });
+    },
     temSessao: function () { var s = session(); return !!(s && s.access_token); },
     listarAtivos: function () { return request('/rest/v1/ativos?select=*&order=id.asc', { auth: true }); },
     atualizarAtivo: function (id, campos) {

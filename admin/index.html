@@ -204,6 +204,51 @@
             </table>
           </div>
         </div>
+
+        <div id="downloadsBloco" style="margin-top:22px;border-top:1px solid rgba(255,255,255,0.08);padding-top:18px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+            <div>
+              <h4 style="font-size:0.98rem;">⬇️ Downloads dos apps (app_downloads)</h4>
+              <p class="mono" style="font-size:0.76rem;color:#8A99AD;margin-top:3px;">Canal autenticado de atualização. A URL real nunca aparece aqui — só “tem URL”. Para trocar, cole a nova no campo (vazio = mantém a atual).</p>
+            </div>
+            <button id="btnDownloadsRecarregar" type="button" class="btn-outline">↻ Recarregar</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <input id="inpDlSlug" class="input mono" style="width:180px;" placeholder="slug (ex.: mesa-de-jogos)" aria-label="Slug do app" />
+            <input id="inpDlApk" class="input mono" style="width:240px;" placeholder="APK (ex.: DPJogos-v1.1.2-SemAuth.apk)" aria-label="Nome do APK" />
+            <input id="inpDlVersion" class="input mono" style="width:110px;" placeholder="versão" aria-label="Versão" />
+            <input id="inpDlUrl" type="password" class="input mono" style="width:260px;" placeholder="nova URL do Drive (opcional)" aria-label="Nova URL de download" autocomplete="off" />
+            <label class="mono" style="font-size:0.8rem;display:flex;align-items:center;gap:6px;"><input id="inpDlAtivo" type="checkbox" checked /> ativo</label>
+            <button id="btnDlSalvar" type="button" class="btn-cyan">Salvar download</button>
+          </div>
+          <p id="downloadsAviso" class="mono" style="font-size:0.8rem;color:#8A99AD;margin-bottom:8px;" role="status" aria-live="polite">Carregando…</p>
+          <div style="overflow-x:auto;"><table>
+            <thead><tr><th>Slug</th><th>APK</th><th>Versão</th><th>Ativo</th><th>URL</th><th>Atualizado</th><th></th></tr></thead>
+            <tbody id="downloadsTable"></tbody>
+          </table></div>
+        </div>
+
+        <div id="demosBloco" style="margin-top:22px;border-top:1px solid rgba(255,255,255,0.08);padding-top:18px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+            <div>
+              <h4 style="font-size:0.98rem;">🧪 Demonstrações</h4>
+              <p class="mono" style="font-size:0.76rem;color:#8A99AD;margin-top:3px;">Pedidos de demonstração e status da liberação manual. Só o dono vê.</p>
+            </div>
+            <button id="btnDemosRecarregar" type="button" class="btn-outline">↻ Recarregar</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <input id="inpDemoNome" class="input mono" style="width:180px;" placeholder="nome" aria-label="Nome" />
+            <input id="inpDemoEmail" type="email" class="input mono" style="width:220px;" placeholder="e-mail" aria-label="E-mail" />
+            <input id="inpDemoApp" class="input mono" style="width:170px;" placeholder="app (slug)" aria-label="App" />
+            <input id="inpDemoMsg" class="input mono" style="width:260px;" placeholder="mensagem / observação" aria-label="Mensagem" />
+            <button id="btnDemoSalvar" type="button" class="btn-cyan">Adicionar pedido</button>
+          </div>
+          <p id="demosAviso" class="mono" style="font-size:0.8rem;color:#8A99AD;margin-bottom:8px;" role="status" aria-live="polite">Carregando…</p>
+          <div style="overflow-x:auto;"><table>
+            <thead><tr><th>Quando</th><th>Nome</th><th>E-mail</th><th>App</th><th>Mensagem</th><th>Status</th></tr></thead>
+            <tbody id="demosTable"></tbody>
+          </table></div>
+        </div>
       </div>
     </section>
   </main>
@@ -407,7 +452,7 @@
   </script>
   
   <script src="/js/dpcorp-supabase-config.js?v=4"></script>
-  <script src="/js/dpcorp-supabase.js?v=4"></script>
+  <script src="/js/dpcorp-supabase.js?v=5"></script>
   <script>
     /* ---------- Supabase (dados só após login do dono + RLS) ---------- */
     (function () {
@@ -437,7 +482,95 @@
           document.getElementById('supabaseResumo').style.color = '#F59E0B';
         });
         carregarCadastros();
+        carregarDownloads();
+        carregarDemos();
       }
+      /* ---------- app_downloads + demonstrações (SQL 08, só dono) ---------- */
+      function avisoRpc(elId, e, oQue) {
+        var el = document.getElementById(elId);
+        if (sb.rpcAusente && sb.rpcAusente(e)) {
+          el.textContent = '⏳ Passo pendente: falta rodar o SQL 08 (admin app_downloads/demonstrações) no Supabase uma vez. Depois toque em Recarregar.';
+          el.style.color = '#F59E0B';
+        } else { el.textContent = 'Não foi possível carregar ' + oQue + ': ' + e.message; el.style.color = '#FF2A5F'; }
+      }
+      function carregarDownloads() {
+        var av = document.getElementById('downloadsAviso');
+        if (!sb.adminListarAppDownloads) { av.textContent = 'Cliente antigo em cache — recarregue (Ctrl+F5).'; return; }
+        av.textContent = 'Carregando…'; av.style.color = '#8A99AD';
+        sb.adminListarAppDownloads().then(function (r) {
+          var lista = Array.isArray(r) ? r : [];
+          av.textContent = lista.length + ' app(s) no canal autenticado.';
+          document.getElementById('downloadsTable').innerHTML = lista.length ? lista.map(function (d) {
+            return '<tr><td class="mono">' + escHtml(d.slug) + '</td><td class="mono">' + escHtml(d.apk) + '</td>' +
+              '<td class="mono" style="color:#00F2FE;">' + escHtml(d.version) + '</td>' +
+              '<td class="mono" style="color:' + (d.ativo ? '#00E676' : '#FF2A5F') + ';">' + (d.ativo ? 'ativo' : 'inativo') + '</td>' +
+              '<td class="mono">' + (d.tem_url ? 'tem URL ✓' : 'sem URL') + '</td>' +
+              '<td class="mono">' + escHtml(cadData(d.updated_at)) + '</td>' +
+              '<td><button type="button" class="btn-outline" data-dl-editar="' + escHtml(d.slug) + '" data-dl-apk="' + escHtml(d.apk) + '" data-dl-version="' + escHtml(d.version) + '" data-dl-ativo="' + (d.ativo ? '1' : '0') + '">Editar</button></td></tr>';
+          }).join('') : '<tr><td colspan="7" class="mono" style="color:#8A99AD;">Nenhum app cadastrado.</td></tr>';
+          document.querySelectorAll('[data-dl-editar]').forEach(function (b) {
+            b.addEventListener('click', function () {
+              document.getElementById('inpDlSlug').value = b.getAttribute('data-dl-editar');
+              document.getElementById('inpDlApk').value = b.getAttribute('data-dl-apk');
+              document.getElementById('inpDlVersion').value = b.getAttribute('data-dl-version');
+              document.getElementById('inpDlAtivo').checked = b.getAttribute('data-dl-ativo') === '1';
+              document.getElementById('inpDlUrl').value = '';
+              document.getElementById('inpDlVersion').focus();
+            });
+          });
+        }).catch(function (e) { avisoRpc('downloadsAviso', e, 'os downloads'); });
+      }
+      function carregarDemos() {
+        var av = document.getElementById('demosAviso');
+        if (!sb.adminListarDemonstracoes) { av.textContent = 'Cliente antigo em cache — recarregue (Ctrl+F5).'; return; }
+        av.textContent = 'Carregando…'; av.style.color = '#8A99AD';
+        sb.adminListarDemonstracoes().then(function (r) {
+          var lista = Array.isArray(r) ? r : [];
+          var novos = lista.filter(function (d) { return d.status === 'novo'; }).length;
+          av.textContent = lista.length + ' pedido(s), ' + novos + ' novo(s).';
+          var statusOpts = ['novo','em_contato','liberado','recusado','concluido'];
+          document.getElementById('demosTable').innerHTML = lista.length ? lista.map(function (d) {
+            var opts = statusOpts.map(function (s) { return '<option value="' + s + '"' + (s === d.status ? ' selected' : '') + '>' + s + '</option>'; }).join('');
+            return '<tr><td class="mono">' + escHtml(cadData(d.criado_em)) + '</td><td>' + escHtml(d.nome || '—') + '</td>' +
+              '<td class="mono">' + escHtml(d.email || '—') + '</td><td class="mono">' + escHtml(d.app_slug || '—') + '</td>' +
+              '<td>' + escHtml(d.mensagem || '') + '</td>' +
+              '<td><select class="input mono" style="width:130px;padding:7px 8px;" data-demo-status="' + escHtml(d.id) + '" aria-label="Status do pedido ' + escHtml(d.id) + '">' + opts + '</select></td></tr>';
+          }).join('') : '<tr><td colspan="6" class="mono" style="color:#8A99AD;">Nenhum pedido ainda.</td></tr>';
+          document.querySelectorAll('[data-demo-status]').forEach(function (sel) {
+            sel.addEventListener('change', function () {
+              var item = lista.filter(function (d) { return String(d.id) === sel.getAttribute('data-demo-status'); })[0] || {};
+              sel.disabled = true;
+              sb.adminSalvarDemonstracao({ id: Number(sel.getAttribute('data-demo-status')), nome: item.nome, email: item.email, app_slug: item.app_slug, mensagem: item.mensagem, status: sel.value })
+                .then(function () { carregarDemos(); })
+                .catch(function (e) { sel.disabled = false; avisoRpc('demosAviso', e, 'a atualização'); });
+            });
+          });
+        }).catch(function (e) { avisoRpc('demosAviso', e, 'as demonstrações'); });
+      }
+      document.getElementById('btnDownloadsRecarregar').addEventListener('click', carregarDownloads);
+      document.getElementById('btnDemosRecarregar').addEventListener('click', carregarDemos);
+      document.getElementById('btnDlSalvar').addEventListener('click', function () {
+        var d = { slug: document.getElementById('inpDlSlug').value.trim(), apk: document.getElementById('inpDlApk').value.trim(),
+          version: document.getElementById('inpDlVersion').value.trim(), download_url: document.getElementById('inpDlUrl').value.trim(),
+          ativo: document.getElementById('inpDlAtivo').checked };
+        if (!d.slug || !d.apk || !d.version) { alert('Preencha slug, APK e versão.'); return; }
+        if (!confirm('Salvar ' + d.slug + ' v' + d.version + ' no canal autenticado?' + (d.download_url ? ' A URL será trocada.' : ' A URL atual será mantida.'))) return;
+        sb.adminSalvarAppDownload(d).then(function () {
+          document.getElementById('inpDlUrl').value = '';
+          document.getElementById('downloadsAviso').textContent = d.slug + ' v' + d.version + ' salvo ✓';
+          document.getElementById('downloadsAviso').style.color = '#00E676';
+          carregarDownloads();
+        }).catch(function (e) { avisoRpc('downloadsAviso', e, 'o salvamento'); });
+      });
+      document.getElementById('btnDemoSalvar').addEventListener('click', function () {
+        var d = { nome: document.getElementById('inpDemoNome').value.trim(), email: document.getElementById('inpDemoEmail').value.trim(),
+          app_slug: document.getElementById('inpDemoApp').value.trim(), mensagem: document.getElementById('inpDemoMsg').value.trim(), status: 'novo' };
+        if (!d.email && !d.nome) { alert('Preencha ao menos nome ou e-mail.'); return; }
+        sb.adminSalvarDemonstracao(d).then(function () {
+          ['inpDemoNome','inpDemoEmail','inpDemoApp','inpDemoMsg'].forEach(function (id) { document.getElementById(id).value = ''; });
+          carregarDemos();
+        }).catch(function (e) { avisoRpc('demosAviso', e, 'o salvamento'); });
+      });
       /* ---------- Cadastros da conta central (só dono; RPC listar_cadastros) ---------- */
       var cadastrosCache = [];
       function cadCampo(o, nomes) {
