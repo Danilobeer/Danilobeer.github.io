@@ -1,7 +1,7 @@
 {
   "schema": "dpcorp-grupo",
   "schema_version": 1,
-  "atualizado_em": "2026-12-16",
+  "atualizado_em": "2026-12-24",
   "grupo": {
     "nome": "DPCorp",
     "nome_completo": "DPCorp — Grupo DP",
@@ -108,6 +108,9 @@
         "youtube": "https://www.youtube.com/@rbctc.oficial",
         "youtube_handle": "@rbctc.oficial",
         "youtube_status": "ativo",
+        "threads": "https://www.threads.net/@rbctc.oficial",
+        "threads_handle": "@rbctc.oficial",
+        "threads_status": "ativo",
         "x": null,
         "x_handle": null,
         "x_status": "em_breve"
@@ -125,6 +128,9 @@
         "youtube": "https://www.youtube.com/@piracidadeoficial",
         "youtube_handle": "@piracidadeoficial",
         "youtube_status": "ativo",
+        "threads": "https://www.threads.net/@piracidadeoficial",
+        "threads_handle": "@piracidadeoficial",
+        "threads_status": "ativo",
         "x": null,
         "x_handle": null,
         "x_status": "em_breve"
@@ -179,6 +185,47 @@
         "frente": "PiraCidade",
         "handle": "@piracidadeoficial",
         "url": "https://www.youtube.com/@piracidadeoficial",
+        "status": "ativo"
+      }
+    ]
+  },
+  "canais_threads": {
+    "nota": "Contas Threads conferidas ao vivo em 24/12/2026; @grupodpcorp ainda não ativado.",
+    "pessoal": {
+      "nome": "Danilo",
+      "handle": "@danilo.beer",
+      "url": "https://www.threads.net/@danilo.beer",
+      "status": "ativo"
+    },
+    "frentes": [
+      {
+        "frente": "DPCorp",
+        "handle": null,
+        "url": null,
+        "status": "em_breve"
+      },
+      {
+        "frente": "Look Beer®",
+        "handle": "@lookbeeroficial",
+        "url": "https://www.threads.net/@lookbeeroficial",
+        "status": "ativo"
+      },
+      {
+        "frente": "RBCTC",
+        "handle": "@rbctc.oficial",
+        "url": "https://www.threads.net/@rbctc.oficial",
+        "status": "ativo"
+      },
+      {
+        "frente": "PiraCidade",
+        "handle": "@piracidadeoficial",
+        "url": "https://www.threads.net/@piracidadeoficial",
+        "status": "ativo"
+      },
+      {
+        "frente": "Novelinhas Verticais",
+        "handle": "@novelinhas.verticais",
+        "url": "https://www.threads.net/@novelinhas.verticais",
         "status": "ativo"
       }
     ]
