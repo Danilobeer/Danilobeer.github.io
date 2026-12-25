@@ -61,3 +61,34 @@ function init(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+/* Paginas de projeto responsivas 24/12/2026: sem coluna estreita, print contido, texto legivel */
+(function(){
+ if(location.pathname.indexOf('/projetos/')===-1)return;
+ if(!document.querySelector('meta[name="viewport"]')){
+  var m=document.createElement('meta');m.name='viewport';m.content='width=device-width, initial-scale=1.0';document.head.appendChild(m);}
+ var s=document.createElement('style');s.id='dp-projeto-responsivo';s.textContent=`
+ html{font-size:16px!important}
+ body{font-size:17px!important;line-height:1.65!important;width:100%!important;max-width:100%!important;margin:0!important;overflow-x:hidden!important}
+ main,.proj-wrap,.wrap,.contain{width:100%!important;max-width:1240px!important;margin-left:auto!important;margin-right:auto!important;padding:28px clamp(16px,4vw,40px) 72px!important;box-sizing:border-box!important}
+ .proj-hero,.hero{padding:clamp(22px,4vw,40px)!important;border-radius:24px!important}
+ h1{font-size:clamp(2rem,6vw,3.2rem)!important;line-height:1.12!important}
+ h2{font-size:clamp(1.35rem,3.5vw,1.8rem)!important;line-height:1.25!important}
+ p,li,td,th{font-size:1.02rem!important;line-height:1.7!important}
+ img,video,iframe,pre{max-width:100%!important}
+ .proj-cover-box,.proj-cover{text-align:center!important}
+ .proj-cover-box img,.proj-cover img{width:auto!important;max-width:min(400px,100%)!important;max-height:min(560px,72vh)!important;height:auto!important;object-fit:contain!important;margin:0 auto!important;display:block!important}
+ figure img,.galeria-grid img,.gallery-grid img,.manual-grid img{max-height:560px!important;object-fit:contain!important}
+ .galeria-grid,.gallery-grid,.manual-grid,.proj-grid,.feats-grid,.steps-grid,.spec-grid,.scope-grid{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))!important}
+ table{display:block!important;overflow-x:auto!important;max-width:100%!important}
+ @media(max-width:760px){
+  body{font-size:16.5px!important}
+  main,.proj-wrap,.wrap,.contain{padding:18px 14px 56px!important}
+  .proj-hero,.hero{padding:22px 18px!important;border-radius:20px!important}
+  .proj-cover-box img,.proj-cover img{max-width:100%!important;max-height:62vh!important}
+  .manual-grid,.proj-grid,.feats-grid,.steps-grid,.spec-grid,.scope-grid{grid-template-columns:minmax(0,1fr)!important}
+  .galeria-grid,.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ }
+ `;
+ document.head.appendChild(s);
+})();
+

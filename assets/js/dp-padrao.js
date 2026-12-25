@@ -149,4 +149,4 @@
 })();
 
 /* padrao moderno 24/12/2026 */
-(function(){if(window.__dpModerno)return;var sc=document.createElement('script');sc.src='/assets/js/dp-moderno.js?v=1';sc.defer=true;document.head.appendChild(sc);})();
+(function(){if(window.__dpModerno)return;var sc=document.createElement('script');sc.src='/assets/js/dp-moderno.js?v=2';sc.defer=true;document.head.appendChild(sc);})();

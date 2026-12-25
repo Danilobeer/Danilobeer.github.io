@@ -196,6 +196,21 @@
     "capa_url": "https://danilobeer.github.io/assets/novelinhas-capa.webp"
    },
    {
+    "nome": "DPCorp Livros — Editora",
+    "tipo": "editora",
+    "selo": "Marca do grupo",
+    "url": "https://danilobeer.github.io/editora",
+    "nota": "Editora do grupo: coleção Colorir e Aprender (15 livros PT/EN/ES) e Cerveja Artesanal sem Mistério. Vitrine de capas e resumos; livros ainda não disponíveis para venda ou download.",
+    "instagram": null,
+    "instagram_handle": null,
+    "instagram_status": "em_breve",
+    "x": null,
+    "x_handle": null,
+    "x_status": "em_breve",
+    "logo_url": "https://danilobeer.github.io/assets/editora/dpcorp-livros-logo.webp",
+    "capa_url": "https://danilobeer.github.io/assets/editora/dpcorp-livros-capa.webp"
+   },
+   {
     "nome": "Projeto Olhar Atento",
     "tipo": "causa social · deficiências ocultas",
     "selo": "Frente social do grupo",
