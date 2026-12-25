@@ -4,23 +4,27 @@
    (nao cobrem Configuracoes): 1280-1727px uma coluna com 2 empilhados por
    lado; >=1728px DUPLAS lado a lado (2 colunas x 2 empilhados por lado).
    Mobile: sem lateral. Sem popunder/push/Social Bar/Smartlink.
-   ZONA DISTINTA PENDENTE (Danilo 25/12): 2a coluna e bloco da home ainda
-   reusam a zona 160x600 — Adsterra so permitiu uma 160x600 distinta e nao
-   existe terceira zona; criar Banner 120x600 (2a coluna) e 300x250 (home)
-   na conta e trocar os codigos aqui. Pedidos Danilo 25/12/2026. */
+   Zonas distintas (Danilo 25/12): 1a coluna 160x600 (33086465); 2a coluna
+   160x300 empilhada 2x=600, link diferente; bloco da home 300x250, link
+   diferente. Adult ads OFF na conta; sem controle de aposta na Adsterra —
+   por isso Editora/Games/jogos ficam sem anuncio de baixo. */
 (function(){
  if(window.__dpAdsterra)return;window.__dpAdsterra=1;
- function unidade(){
+ function unidade(w,h,key){
+  w=w||160;h=h||600;key=key||'fe65c1fe04c47c64a04555a1a43cfe8f';
   var u=document.createElement('div');
   u.innerHTML='<small style="display:block;opacity:.6;font-size:10px;line-height:14px">Publicidade</small>';
-  var f=document.createElement('iframe');f.width=160;f.height=600;f.title='Publicidade';
-  f.style.cssText='border:0;width:160px;height:600px;overflow:hidden;display:block';f.setAttribute('scrolling','no');
-  f.srcdoc='<!doctype html><html><body style="margin:0"><script>atOptions={\'key\':\'fe65c1fe04c47c64a04555a1a43cfe8f\',\'format\':\'iframe\',\'height\':600,\'width\':160,\'params\':{}};<\/script><script data-cfasync="false" src="https://bauval.org/22/fe65c1fe04c47c64a04555a1a43cfe8f"><\/script></body></html>';
+  var f=document.createElement('iframe');f.width=w;f.height=h;f.title='Publicidade';
+  f.style.cssText='border:0;width:'+w+'px;height:'+h+'px;overflow:hidden;display:block;margin:0 auto';f.setAttribute('scrolling','no');
+  f.srcdoc='<!doctype html><html><body style="margin:0"><script>atOptions={\'key\':\''+key+'\',\'format\':\'iframe\',\'height\':'+h+',\'width\':'+w+',\'params\':{}};<\/script><script data-cfasync="false" src="https://bauval.org/22/'+key+'"><\/script></body></html>';
   u.appendChild(f);return u;
  }
  function coluna(extra){
   var c=document.createElement('div');if(extra)c.className='dp-ad-col2';
-  var a=unidade(),b=unidade();b.style.marginTop='18px';
+  /* 2a coluna: zona 160x300 diferente, 2 empilhadas = 600 de altura */
+  var a=extra?unidade(160,300,'a1b2c1c34b7e6d5b3a6b9e4b1ba8b1e3'):unidade();
+  var b=extra?unidade(160,300,'a1b2c1c34b7e6d5b3a6b9e4b1ba8b1e3'):unidade();
+  b.style.marginTop='18px';
   c.appendChild(a);c.appendChild(b);return c;
  }
  function lateral(side,top){
@@ -39,8 +43,7 @@
  }
  function anuncioHome(){
   /* Home: espaco vazio abaixo do card Demonstracao, ao lado das Ultimas.
-     Zona 160x600 (distinta do nativo de baixo); nao existe terceira zona —
-     criar 300x250 exige sessao Adsterra. So desktop (layout 2 colunas). */
+     Zona 300x250 propria (link diferente). So desktop (layout 2 colunas). */
   if(location.pathname!=='/'&&location.pathname!=='/index.html')return;
   var demo=document.querySelector('aside .demo-box');
   if(!demo||document.querySelector('.dp-ad-home'))return;
@@ -49,7 +52,7 @@
   w.style.cssText='padding:14px 12px;box-sizing:border-box;text-align:center;position:sticky;top:90px;align-self:start';
   var row=document.createElement('div');
   row.style.cssText='display:flex;gap:8px;justify-content:center;flex-wrap:wrap';
-  row.appendChild(unidade());row.appendChild(unidade());
+  row.appendChild(unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
   w.appendChild(row);
   demo.parentNode.insertBefore(w,demo.nextSibling);
   var st=document.createElement('style');
