@@ -88,7 +88,10 @@
     redes_sociais: [
       { rede: "Instagram", handle: "@grupodpcorp", url: "https://www.instagram.com/grupodpcorp/", status: "ativo" },
       { rede: "Facebook", handle: null, url: "https://www.facebook.com/profile.php?id=61597219213300", status: "ativo" },
-      { rede: "Threads", handle: null, url: null, status: "em_breve" } ] };
+      { rede: "Threads", handle: null, url: null, status: "em_breve" },
+      { rede: "YouTube", handle: "@grupodpcorp", url: "https://www.youtube.com/@grupodpcorp", status: "ativo" },
+      { rede: "X", handle: null, url: null, status: "em_breve" },
+      { rede: "LinkedIn", handle: null, url: null, status: "em_breve" } ] };
   var lastGrupo = FALLBACK;
   function https(u) { return (typeof u === "string" && u.indexOf("https://") === 0) ? u : null; }
   function valido(d) { return !!(d && d.grupo && d.grupo.nome && d.portal && https(d.portal.url) && Array.isArray(d.redes_sociais)); }

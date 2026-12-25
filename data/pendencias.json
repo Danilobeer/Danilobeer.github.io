@@ -1,34 +1,4 @@
 {
-  "atualizado_em": "2026-12-16",
-  "fonte": "Pendências de projeto registradas. Versão pública resumida, sem dados pessoais ou operacionais; a Central lê daqui.",
-  "itens": [
-    {
-      "id": "pendencia-01",
-      "tipo": "acao",
-      "titulo": "Jogos novos: teste no aparelho",
-      "detalhe": "Jogos novos no catálogo com download liberado; falta o teste no aparelho e a conferência dos nomes.",
-      "comando": "Rafa, testei os jogos novos. Problemas encontrados: (descreva ou mande print)."
-    },
-    {
-      "id": "pendencia-02",
-      "tipo": "pendencia",
-      "titulo": "Imagens do portal: levas restantes",
-      "detalhe": "Restam levas de imagens do portal para subir e conferir.",
-      "comando": "Rafa, pode continuar as levas de imagens do portal."
-    },
-    {
-      "id": "pendencia-03",
-      "tipo": "acao",
-      "titulo": "Redes sociais: ajustes de nome e categoria",
-      "detalhe": "Faltam ajustes de nome de exibição e categoria nos perfis oficiais, pelo aplicativo.",
-      "comando": "Rafa, fiz os ajustes nos perfis, confere se ficou certo."
-    },
-    {
-      "id": "pendencia-04",
-      "tipo": "acao",
-      "titulo": "Redes sociais: criar páginas oficiais",
-      "detalhe": "Kit pronto com nome, bio, capa e foto; depois de criar, registrar os links no portal.",
-      "comando": "Rafa, criei as páginas oficiais. Links: (cole os links)."
-    }
-  ]
+  "atualizado_em": "2026-12-24",
+  "nota": "Pendências internas não são publicadas neste arquivo."
 }

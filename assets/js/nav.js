@@ -291,6 +291,8 @@ window.DPCORP_TOTAL_ASSETS = 85;
       </div>
 
       <a href="/portfolio">Portfólio</a>
+      <a href="/editora">Editora</a>
+      <a href="/novelinhas">Novelinhas</a>
 
       <a href="/solucoes" data-i18n="nav.solutions">Soluções</a>
 
@@ -303,7 +305,7 @@ window.DPCORP_TOTAL_ASSETS = 85;
         </button>
         <div class="dp-dd-panel dp-dd-sm" role="menu">
           <a href="/engenharia">Padrão de Engenharia</a>
-          <a href="/status">Status &amp; Transparência (<span class="dp-asset-count">81</span>)</a>
+          <a href="/status">Status &amp; Transparência (<span class="dp-asset-count">85</span>)</a>
           <a href="/.well-known/security.txt">Security Policy (RFC 9116)</a>
         </div>
       </div>
@@ -317,6 +319,7 @@ window.DPCORP_TOTAL_ASSETS = 85;
           <a href="/novidades">Novidades</a>
           <a href="/atualizacoes">Atualizações</a>
           <a href="/contato">Contato Institucional</a>
+          <a href="/conta">Minha conta</a>
           <a href="/privacidade">Política de Privacidade</a>
           <a href="/termos">Termos de Uso</a>
         </div>
@@ -359,7 +362,7 @@ window.DPCORP_TOTAL_ASSETS = 85;
     drawer.className = "mobile-drawer";
     drawer.innerHTML = `
       <div class="mob-top-row">
-        <span class="mono" style="font-size:0.72rem;color:#76859b;text-transform:uppercase;letter-spacing:0.08em;">Navegação · <span class="dp-asset-count">81</span> Ativos</span>
+        <span class="mono" style="font-size:0.72rem;color:#76859b;text-transform:uppercase;letter-spacing:0.08em;">Navegação · <span class="dp-asset-count">85</span> Ativos</span>
         <a href="/#portal-restrito" class="btn btn-outline" style="padding:6px 12px;font-size:0.78rem;" data-i18n="nav.internal">Acesso Interno</a>
       </div>
       <a href="/" class="mob-link" data-i18n="nav.home">Início</a>
@@ -486,6 +489,9 @@ window.DPCORP_TOTAL_ASSETS = 85;
       </details>
 
       <a href="/portfolio" class="mob-link">Portfólio do grupo</a>
+      <a href="/editora" class="mob-link">DPCorp Livros — Editora</a>
+      <a href="/novelinhas" class="mob-link">Novelinhas Verticais</a>
+      <a href="/conta" class="mob-link">Minha conta</a>
       <a href="/solucoes" class="mob-link" data-i18n="nav.solutions">Soluções &amp; Simuladores</a>
       <a href="/sobre" class="mob-link" data-i18n="nav.about">Sobre</a>
       <a href="/novidades" class="mob-link">Novidades</a>
