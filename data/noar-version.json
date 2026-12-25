@@ -1,12 +1,12 @@
 {
   "app": "NoAr",
   "package": "br.com.dpcorp.toklive",
-  "version": "1.0.17",
-  "versionName": "1.0.17",
-  "versionCode": 18,
-  "date": "2026-12-22",
-  "apk": "TokLiveAssistantApp-v1.0.17-SemAuth.apk",
-  "changelog": "NoAr v1.0.17: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "apkSize": 2622154,
-  "sha256": "b55199fa953afaea61232c19c6a56b3aa7e3de015d16413859a252789cdcc768"
+  "version": "1.0.18",
+  "versionName": "1.0.18",
+  "versionCode": 19,
+  "date": "2026-12-25",
+  "apk": "TokLiveAssistantApp-v1.0.18-SemAuth.apk",
+  "changelog": "NoAr v1.0.18: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
+  "apkSize": 2806367,
+  "sha256": "a68d596730e997c371acfe44040f27a04e93e29c30a81948d6896c825d464bb0"
 }

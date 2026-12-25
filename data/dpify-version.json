@@ -1,12 +1,12 @@
 {
   "app": "Mochila Boa",
   "package": "br.com.dpcorp.dpify",
-  "version": "1.0.17",
-  "versionName": "1.0.17",
-  "versionCode": 18,
-  "date": "2026-12-22",
-  "apk": "Dpify-v1.0.17-SemAuth.apk",
-  "changelog": "Mochila Boa v1.0.17: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
+  "version": "1.0.18",
+  "versionName": "1.0.18",
+  "versionCode": 19,
+  "date": "2026-12-25",
+  "apk": "Dpify-v1.0.18-SemAuth.apk",
+  "changelog": "Mochila Boa v1.0.18: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
   "apkSize": 2462303,
-  "sha256": "0a7532317b756f4f8048ab2be3351e393fd81b316b08a0da2922ae54a650d3f0"
+  "sha256": "cf2e33e20cfe300d209608ac4a471866a8195963b182bc8f3549f8926118d5be"
 }

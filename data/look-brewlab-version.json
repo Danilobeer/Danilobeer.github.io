@@ -1,12 +1,12 @@
 {
   "app": "Look BrewLab 4.0",
   "package": "br.com.lookbeer.brewlab40",
-  "version": "1.1.15",
-  "versionName": "1.1.15",
-  "versionCode": 26,
-  "date": "2026-12-24",
-  "apk": "LookBrewLab40-v1.1.15-SemAuth.apk",
-  "changelog": "Look BrewLab 4.0 v1.1.15: planejador de receita, água e levedura, escala, strike, pitch, Brix, keg, sais, checklist do dia de brassagem, estoque/custo, gráfico de fermentação e duplicar lote — local e offline, pt/en/es. Instala por cima, dados preservados.",
-  "apkSize": 2642597,
-  "sha256": "286f05641a2f3e465b6fc132b663170194dd32215047e2e32a31fed63d7e138a"
+  "version": "1.1.16",
+  "versionName": "1.1.16",
+  "versionCode": 27,
+  "date": "2026-12-25",
+  "apk": "LookBrewLab40-v1.1.16-SemAuth.apk",
+  "changelog": "Look BrewLab 4.0 v1.1.16: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
+  "apkSize": 2646693,
+  "sha256": "70b560c129fb53f41f0a47e62a5474e02f15892731da2d422c67fe5180185cf2"
 }

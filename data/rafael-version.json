@@ -1,12 +1,12 @@
 {
   "app": "Rafael",
   "package": "br.com.dpcorp.jarvis",
-  "version": "1.0.15",
-  "versionName": "1.0.15",
-  "versionCode": 16,
-  "date": "2026-12-22",
-  "apk": "DPRafael-v1.0.15-SemAuth.apk",
-  "changelog": "Rafael v1.0.15: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, dados e configurações preservados.",
-  "apkSize": 3084895,
-  "sha256": "16eb3a6cc4f67c6680e9a63bc73e07d5445a9af57842db62c9df1a260f7d7f3a"
+  "version": "1.0.16",
+  "versionName": "1.0.16",
+  "versionCode": 17,
+  "date": "2026-12-25",
+  "apk": "DPRafael-v1.0.16-SemAuth.apk",
+  "changelog": "Rafael v1.0.16: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
+  "apkSize": 3088991,
+  "sha256": "603f8323a26716f1f8c08557e78727624b5ab06a0297cb22b1c57762e832c536"
 }

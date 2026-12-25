@@ -1,12 +1,12 @@
 {
   "app": "Toque Certo",
   "package": "br.com.dpcorp.pulsetap",
-  "version": "1.0.18",
-  "versionName": "1.0.18",
-  "versionCode": 19,
-  "date": "2026-12-22",
-  "apk": "ToqueCerto-v1.0.18-SemAuth.apk",
-  "changelog": "Toque Certo v1.0.18: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, dados e configurações preservados.",
+  "version": "1.0.19",
+  "versionName": "1.0.19",
+  "versionCode": 20,
+  "date": "2026-12-25",
+  "apk": "PulseTap_AOSP-v1.0.19-SemAuth.apk",
+  "changelog": "Toque Certo v1.0.19: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
   "apkSize": 2478687,
-  "sha256": "ced74b91e979012b2b0813391c284ad5665976eb32588e887eba11d172c7576f"
+  "sha256": "1fd564010b94dabedddf582503d5d4bfbc21762ee281504a4caa5e667c9007b1"
 }

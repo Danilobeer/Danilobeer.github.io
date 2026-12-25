@@ -1,12 +1,12 @@
 {
   "app": "Protocolo",
   "package": "br.com.dpcorp.omnidesk",
-  "version": "1.0.14",
-  "versionName": "1.0.14",
-  "versionCode": 24,
-  "date": "2026-12-22",
-  "apk": "DPOmniDeskIA-v1.0.14-SemAuth.apk",
-  "changelog": "Protocolo v1.0.14: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, dados e configurações preservados.",
-  "apkSize": 2572895,
-  "sha256": "891c944c4b993e1e57fb105322c92e9d89ceb2fb29cd1816bd91b63ce8bd9f0e"
+  "version": "1.0.15",
+  "versionName": "1.0.15",
+  "versionCode": 25,
+  "date": "2026-12-25",
+  "apk": "DPOmniDeskIA-v1.0.15-SemAuth.apk",
+  "changelog": "Protocolo v1.0.15: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
+  "apkSize": 2593643,
+  "sha256": "ac165e81dc17cdd5e5559c10c38b2b05c6ce6eb3e73e2daea8b716f503a2329d"
 }

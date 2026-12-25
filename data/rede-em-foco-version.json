@@ -1,12 +1,12 @@
 {
   "app": "Rede em Foco",
   "package": "br.com.dpcorp.netcontrol",
-  "version": "2.1.18",
-  "versionName": "2.1.18",
-  "versionCode": 39,
-  "date": "2026-12-22",
-  "apk": "DPNetControl-v2.1.18-SemAuth.apk",
-  "changelog": "Rede em Foco v2.1.18: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
+  "version": "2.1.19",
+  "versionName": "2.1.19",
+  "versionCode": 40,
+  "date": "2026-12-25",
+  "apk": "DPNetControl-v2.1.19-SemAuth.apk",
+  "changelog": "Rede em Foco v2.1.19: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
   "apkSize": 2544223,
-  "sha256": "bceaf87940c0a88a3bc0056f63073ade9a96eb531b882388ba9764055a6ea940"
+  "sha256": "ce33658a52cc704d7ac935818da02bfda4ad69b0b6c1b3ae7aff7c6ca00d6256"
 }

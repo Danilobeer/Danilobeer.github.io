@@ -1,12 +1,12 @@
 {
   "app": "Retoca",
   "package": "br.com.dpcorp.dpeditorfoto",
-  "version": "1.0.17",
-  "versionName": "1.0.17",
-  "versionCode": 18,
-  "date": "2026-12-22",
-  "apk": "DPEditorFoto-v1.0.17-SemAuth.apk",
-  "changelog": "Retoca v1.0.17: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, dados e configurações preservados.",
-  "apkSize": 7246699,
-  "sha256": "aca65bd2e027c9f37c4efe8b5612db7183c500265b49cb2bb3919d96eada44d0"
+  "version": "1.0.18",
+  "versionName": "1.0.18",
+  "versionCode": 19,
+  "date": "2026-12-25",
+  "apk": "DPEditorFoto-v1.0.18-SemAuth.apk",
+  "changelog": "Retoca v1.0.18: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
+  "apkSize": 7250795,
+  "sha256": "9830541b170a32ba1c22e9d23fe6c7652ab2a55750a820d88db6512e4abd6a3d"
 }

@@ -1,12 +1,12 @@
 {
   "app": "Decupagem",
   "package": "br.com.corestudios.flow",
-  "version": "1.0.18",
-  "versionName": "1.0.18",
-  "versionCode": 28,
-  "date": "2026-12-22",
-  "apk": "CoreStudioFlow-v1.0.18-SemAuth.apk",
-  "changelog": "Decupagem v1.0.18: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
+  "version": "1.0.19",
+  "versionName": "1.0.19",
+  "versionCode": 29,
+  "date": "2026-12-25",
+  "apk": "CoreStudioFlow-v1.0.19-SemAuth.apk",
+  "changelog": "Decupagem v1.0.19: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
   "apkSize": 2564971,
-  "sha256": "995288640f1492605d68963ceee9725c0a5b3ec06f5d8b67ec5ad1796072d3da"
+  "sha256": "6c58897f57fd872e3a540c5a89053ea0d5a7d2a47907c7fa26a50f422e6498c2"
 }

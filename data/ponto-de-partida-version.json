@@ -1,12 +1,12 @@
 {
   "app": "Ponto de Partida",
   "package": "br.com.dpcorp.pontodepartida",
-  "version": "1.0.11",
-  "versionName": "1.0.11",
-  "versionCode": 12,
-  "date": "2026-12-22",
-  "apk": "DPPontoDePartida-v1.0.11-SemAuth.apk",
-  "changelog": "Ponto de Partida v1.0.11: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, dados e configurações preservados.",
-  "apkSize": 2609759,
-  "sha256": "2c0f443d6255494a6bd2881543b7fea58a0e8deb00ccac4cac56b4464c18801e"
+  "version": "1.0.12",
+  "versionName": "1.0.12",
+  "versionCode": 13,
+  "date": "2026-12-25",
+  "apk": "DPPontoDePartida-v1.0.12-SemAuth.apk",
+  "changelog": "Ponto de Partida v1.0.12: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
+  "apkSize": 2613855,
+  "sha256": "212a22b24468b9b1c31b170c614f8fd08d8c48b925dd56eaeb8e0097d7388735"
 }

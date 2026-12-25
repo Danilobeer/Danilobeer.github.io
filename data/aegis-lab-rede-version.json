@@ -1,12 +1,12 @@
 {
   "app": "AEGIS Lab Rede",
   "package": "br.com.dpcorp.aegislabrede",
-  "version": "1.0.5",
-  "versionName": "1.0.5",
-  "versionCode": 6,
-  "date": "2026-12-22",
-  "apk": "AegisLabRede-v1.0.5-SemAuth.apk",
-  "apkSize": 2527778,
-  "changelog": "AEGIS Lab Rede v1.0.5: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "sha256": "9c3dc1741f1b54d6cb90b29a7578eeb725e73fe75852ae43b574b04924c52a80"
+  "version": "1.0.6",
+  "versionName": "1.0.6",
+  "versionCode": 7,
+  "date": "2026-12-25",
+  "apk": "AegisLabRede-v1.0.6-SemAuth.apk",
+  "apkSize": 2613855,
+  "changelog": "AEGIS Lab Rede v1.0.6: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
+  "sha256": "3d55240ced7453c1ce8cb4daa884fe69d1eed8eb5c4068a24954b45928b1a1b4"
 }

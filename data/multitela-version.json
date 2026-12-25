@@ -1,12 +1,12 @@
 {
   "app": "Tela em Cena",
   "package": "br.com.dpcorp.multitela",
-  "version": "2.4.4",
-  "versionName": "2.4.4",
-  "versionCode": 40,
-  "date": "2026-12-22",
-  "apk": "TelaEmCena-v2.4.4-SemAuth.apk",
-  "changelog": "Tela em Cena v2.4.4: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "apkSize": 2573002,
-  "sha256": "953520dadcde631328e68a30e657c9ac6df0a131d06dc8b35600a0e93462c9cb"
+  "version": "2.4.5",
+  "versionName": "2.4.5",
+  "versionCode": 41,
+  "date": "2026-12-25",
+  "apk": "TelaEmCena-v2.4.5-SemAuth.apk",
+  "changelog": "Tela em Cena v2.4.5: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
+  "apkSize": 2581255,
+  "sha256": "7fec26a8790a561e280b44d5a6aa07b18a90debb659af3c91b197cbc33c4ee1c"
 }

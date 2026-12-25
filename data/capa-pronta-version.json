@@ -1,12 +1,12 @@
 {
   "app": "CapaPronta",
   "package": "br.com.dpcorp.dpcapas",
-  "version": "1.0.13",
-  "versionName": "1.0.13",
-  "versionCode": 14,
-  "date": "2026-12-22",
-  "apk": "DPCapas-v1.0.13-SemAuth.apk",
-  "changelog": "CapaPronta v1.0.13: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
+  "version": "1.0.14",
+  "versionName": "1.0.14",
+  "versionCode": 15,
+  "date": "2026-12-25",
+  "apk": "DPCapas-v1.0.14-SemAuth.apk",
+  "changelog": "CapaPronta v1.0.14: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
   "apkSize": 2646891,
-  "sha256": "42d8cd769df44d81a31c6d7db201bf6b350c7685c3f402e61cb5e8ee789a4908"
+  "sha256": "a3b86361e0ec8b8fefb750617f09bea81287ec061f8bf435b528d6b738c1b1af"
 }

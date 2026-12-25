@@ -1,12 +1,12 @@
 {
   "app": "Look Beer®",
   "package": "br.com.dpcorp.lookbeer",
-  "version": "1.1.2",
-  "versionName": "1.1.2",
-  "versionCode": 16,
-  "date": "2026-12-22",
-  "apk": "LookBeer-v1.1.2-SemAuth.apk",
-  "changelog": "Look Beer® v1.1.2: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "apkSize": 2691786,
-  "sha256": "7c873d4a39ab7221f061672b709b7e5ca790ff50bc951fa764b35511e16a9a4a"
+  "version": "1.1.3",
+  "versionName": "1.1.3",
+  "versionCode": 17,
+  "date": "2026-12-25",
+  "apk": "LookBeer-v1.1.3-SemAuth.apk",
+  "changelog": "Look Beer® v1.1.3: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
+  "apkSize": 2699871,
+  "sha256": "c34811f8ff366db4f4d8ecf4f0983ddd174414ff32f2f4b84708996da7d7f22a"
 }

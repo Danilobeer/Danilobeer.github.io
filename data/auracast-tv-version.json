@@ -1,13 +1,13 @@
 {
   "app": "CineCasa",
   "package": "br.com.dpcorp.auracast",
-  "version": "1.4.9",
-  "versionName": "1.4.9",
-  "versionCode": 29,
-  "date": "2026-12-22",
-  "apk": "AuraCastTV-v1.4.9-SemAuth.apk",
-  "changelog": "CineCasa v1.4.9: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "fire_tv": true,
-  "apkSize": 2970207,
-  "sha256": "876af04766ce80b753d6c57f1c355e927e4aedb5978fd99b3fe196f72177dd2c"
+  "version": "1.4.10",
+  "versionName": "1.4.10",
+  "versionCode": 30,
+  "date": "2026-12-25",
+  "apk": "AuraCastTV-v1.4.10-SemAuth.apk",
+  "changelog": "CineCasa v1.4.10: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
+  "fire_tv": false,
+  "apkSize": 2974303,
+  "sha256": "d466e0c3f88482bd94ec767a0feb5d64fc75e8c3667e153629b34a654b42ccfd"
 }

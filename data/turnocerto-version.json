@@ -1,12 +1,12 @@
 {
   "app": "TurnoCerto",
   "package": "br.com.dpcorp.shiftops",
-  "version": "1.0.15",
-  "versionName": "1.0.15",
-  "versionCode": 25,
-  "date": "2026-12-22",
-  "apk": "DPShiftOps-v1.0.15-SemAuth.apk",
-  "changelog": "TurnoCerto v1.0.15: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "apkSize": 2548319,
-  "sha256": "65600d6a02861d4f759e417a41a49f96433adf23667ea9b2b485ab9f27882873"
+  "version": "1.0.16",
+  "versionName": "1.0.16",
+  "versionCode": 26,
+  "date": "2026-12-25",
+  "apk": "DPShiftOps-v1.0.16-SemAuth.apk",
+  "changelog": "TurnoCerto v1.0.16: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
+  "apkSize": 2552415,
+  "sha256": "93c977f0bd0e4f64605957bb9f495408ef5c46bcebdb3c39c34b7f68b5421ffd"
 }

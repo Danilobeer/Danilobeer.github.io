@@ -1,12 +1,12 @@
 {
   "app": "Rascunho",
   "package": "br.com.dpcorp.dpmedia",
-  "version": "1.0.16",
-  "versionName": "1.0.16",
-  "versionCode": 17,
-  "date": "2026-12-22",
-  "apk": "DPStudioIA-v1.0.16-SemAuth.apk",
-  "changelog": "Rascunho v1.0.16: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, dados e configurações preservados.",
-  "apkSize": 2536031,
-  "sha256": "f8ca7478569d76f9ee4c6ff558dbcd481e588046aeec5e8b885c982de84acb94"
+  "version": "1.0.17",
+  "versionName": "1.0.17",
+  "versionCode": 18,
+  "date": "2026-12-25",
+  "apk": "DPStudioIA-v1.0.17-SemAuth.apk",
+  "changelog": "Rascunho v1.0.17: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
+  "apkSize": 2548587,
+  "sha256": "fe19bf5ef6efbd5b668a0c0b491ac49f58fc5c73b5f0d249b2eb0ce5a6319305"
 }

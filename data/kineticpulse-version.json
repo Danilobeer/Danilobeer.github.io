@@ -1,12 +1,12 @@
 {
   "app": "KineticPulse",
   "package": "br.com.dpcorp.kineticpulse",
-  "version": "1.0.19",
-  "versionName": "1.0.19",
-  "versionCode": 20,
-  "date": "2026-12-22",
-  "apk": "KineticPulse-v1.0.19-SemAuth.apk",
-  "changelog": "KineticPulse v1.0.19: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
+  "version": "1.0.20",
+  "versionName": "1.0.20",
+  "versionCode": 21,
+  "date": "2026-12-25",
+  "apk": "KineticPulse-v1.0.20-SemAuth.apk",
+  "changelog": "KineticPulse v1.0.20: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
   "apkSize": 2683487,
-  "sha256": "7955cd87b854512e1aac5bb7a19533110dd4d867d82deae7889eb9feabbda2b4"
+  "sha256": "c92dca89e735bdac8c019a2da81248725b3f5d6e5eae898374e589383c1ce680"
 }

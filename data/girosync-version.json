@@ -1,12 +1,12 @@
 {
   "app": "GiroSync Global",
   "package": "br.com.dpcorp.girosync",
-  "version": "2.0.14",
-  "versionName": "2.0.14",
-  "versionCode": 34,
-  "date": "2026-12-22",
-  "apk": "GiroSyncGlobal-v2.0.14-SemAuth.apk",
-  "changelog": "GiroSync Global v2.0.14: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "apkSize": 2654815,
-  "sha256": "87e1fdd642eba0cd240d2ac7be665e285bff2b02c3bb5ef89f435a55de408156"
+  "version": "2.0.15",
+  "versionName": "2.0.15",
+  "versionCode": 35,
+  "date": "2026-12-25",
+  "apk": "GiroSyncGlobal-v2.0.15-SemAuth.apk",
+  "changelog": "GiroSync Global v2.0.15: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
+  "apkSize": 2675563,
+  "sha256": "5c75bfcd71c960469c214e51fa722644651b4c0ecad66dc18abe099957d19cc1"
 }

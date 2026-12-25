@@ -1,13 +1,13 @@
 {
   "app": "Arquivo Fácil",
   "package": "br.com.dpcorp.dpfiles",
-  "version": "2.5.4",
-  "versionName": "2.5.4",
-  "versionCode": 43,
-  "date": "2026-12-22",
-  "apk": "DPFiles-v2.5.4-SemAuth.apk",
-  "changelog": "Arquivo Fácil v2.5.4: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "fire_tv": true,
+  "version": "2.5.5",
+  "versionName": "2.5.5",
+  "versionCode": 44,
+  "date": "2026-12-25",
+  "apk": "DPFiles-v2.5.5-SemAuth.apk",
+  "changelog": "Arquivo Fácil v2.5.5: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
+  "fire_tv": false,
   "apkSize": 2839135,
-  "sha256": "b2883c715f1a0d38ff475488bdae223dc683c97896be263b0700484165d4fd4f"
+  "sha256": "22f755f048729c290b608b791a7cc157502aa8fbe967cbda3d749770668853f5"
 }

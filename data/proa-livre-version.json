@@ -1,12 +1,12 @@
 {
   "app": "Proa Livre",
   "package": "br.com.dpcorp.proalivre",
-  "version": "1.3.7",
-  "versionName": "1.3.7",
-  "versionCode": 20,
-  "date": "2026-12-22",
-  "apk": "ProaLivre-v1.3.7-SemAuth.apk",
+  "version": "1.3.8",
+  "versionName": "1.3.8",
+  "versionCode": 21,
+  "date": "2026-12-25",
+  "apk": "ProaLivre-v1.3.8-SemAuth.apk",
   "apkSize": 3220063,
-  "changelog": "Proa Livre v1.3.7: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "sha256": "f90be25ed66153714d0601845bc188712034e2f6a479f7b8e20def47a62434b3"
+  "changelog": "Proa Livre v1.3.8: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
+  "sha256": "2e9ba07dbb4f85dfbcb36b0e14081e1ebebcd960eccc22e5953e4a86208c83be"
 }

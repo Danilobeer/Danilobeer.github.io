@@ -1,12 +1,12 @@
 {
   "app": "CaixaPronta",
   "package": "br.com.dpcorp.dpcomercio",
-  "version": "1.0.12",
-  "versionName": "1.0.12",
-  "versionCode": 13,
-  "date": "2026-12-22",
-  "apk": "DPComercio-v1.0.12-SemAuth.apk",
-  "changelog": "CaixaPronta v1.0.12: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "apkSize": 2671467,
-  "sha256": "6c8ac022c28b4b50be92d41dfdd4b858aa37f32ecd27fd3d0278361975984fed"
+  "version": "1.0.13",
+  "versionName": "1.0.13",
+  "versionCode": 14,
+  "date": "2026-12-25",
+  "apk": "DPComercio-v1.0.13-SemAuth.apk",
+  "changelog": "CaixaPronta v1.0.13: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
+  "apkSize": 2675563,
+  "sha256": "ee815700acb775c5b92d10245161de2f33bb16dc18a5530624e7a307cf618ed8"
 }
