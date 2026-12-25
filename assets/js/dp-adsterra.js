@@ -177,6 +177,33 @@
   if(man&&man.parentNode)
    man.parentNode.insertBefore(faixaAd('dp-ad-lookbeer-manual'),man.nextSibling);
  }
+
+ function anuncioSobre(){
+  /* Sobre (Danilo 25/12): mais propaganda — faixa 2x 300x250 apos a
+     secao das frentes, sem cortar o layout (celular: so 1 unidade).
+     Zona 300x250 existente; nativo de baixo e laterais >=1700px
+     continuam como estao. */
+  if(!/^\/sobre(\.html)?$/.test(location.pathname))return;
+  if(document.querySelector('.dp-ad-sobre'))return;
+  var alvo=document.getElementById('frentes');
+  if(!alvo||!alvo.parentNode)return;
+  var w=document.createElement('div');w.className='dp-ad-sobre';
+  w.setAttribute('aria-label','Publicidade');
+  w.style.cssText='box-sizing:border-box;text-align:center;margin:26px auto 4px;'
+   +'padding:12px 10px;border:1px solid #12344a;border-radius:14px;background:#0a1622;max-width:760px';
+  var row=document.createElement('div');
+  row.style.cssText='display:flex;gap:16px;justify-content:center;flex-wrap:wrap';
+  row.appendChild(unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
+  var segunda=unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4');
+  segunda.className='dp-ad-sobre-2';
+  row.appendChild(segunda);
+  w.appendChild(row);
+  var st=document.createElement('style');
+  st.textContent='@media(max-width:700px){.dp-ad-sobre-2{display:none!important}}'
+   +'.dp-ad-sobre iframe{max-width:100%}';
+  document.head.appendChild(st);
+  alvo.parentNode.insertBefore(w,alvo.nextSibling);
+ }
  function run(){
   if(document.getElementById('container-d38d5f73082782936397215f11fc5f1c'))return;
   /* Restricao familiar (Danilo 25/12): Editora/livraria infantil e Games —
@@ -212,6 +239,7 @@
   function vis(){var on=window.innerWidth>=1700;L.style.display=R.style.display=on?'flex':'none';}
   vis();window.addEventListener('resize',vis);
   anuncioHome();
+  anuncioSobre();
   anuncioLookBeer();
   anuncioHomeMeio();
   anuncioPiraCidade();
