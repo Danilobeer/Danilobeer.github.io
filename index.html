@@ -268,6 +268,27 @@
     }
   </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9209781354318912" crossorigin="anonymous"></script>
+  <style id="home-logo-layout-2026-12-24">
+    /* Logo maior/animado + disposição enxuta + frentes em uma barra rolante */
+    .nav-container{height:86px}.brand{gap:14px}.brand-logo{width:60px;height:60px;border-radius:15px;animation:dpLogoGlow 4.5s ease-in-out infinite}
+    .brand-name{font-size:1.38rem}.brand-sub{font-size:.72rem}
+    .hero{grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);gap:34px;padding:62px 24px 52px;align-items:center}
+    .hero h1{font-size:clamp(2.35rem,4.6vw,3.8rem)}.hero-lead{font-size:1.08rem}
+    .hero-emblem-card{position:relative;padding:18px 10px 8px}
+    .hero-emblem-card::before{content:"";position:absolute;width:min(430px,92%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(0,242,254,.24),rgba(56,189,248,.08) 48%,transparent 70%);filter:blur(8px);animation:dpLogoHalo 4.5s ease-in-out infinite}
+    .hero-emblem-card img{position:relative;z-index:1;width:min(430px,100%);max-width:430px;animation:dpLogoFloat 4.5s ease-in-out infinite;will-change:transform,filter}
+    @keyframes dpLogoFloat{0%,100%{transform:translateY(0) scale(1);filter:drop-shadow(0 0 24px rgba(0,242,254,.28))}50%{transform:translateY(-12px) scale(1.025);filter:drop-shadow(0 18px 42px rgba(0,242,254,.48))}}
+    @keyframes dpLogoHalo{0%,100%{transform:scale(.96);opacity:.72}50%{transform:scale(1.05);opacity:1}}
+    @keyframes dpLogoGlow{0%,100%{box-shadow:0 0 14px rgba(0,242,254,.25)}50%{box-shadow:0 0 30px rgba(0,242,254,.55)}}
+    .kpi-strip{padding-bottom:34px}.section{padding:56px 0 20px}
+    #frentes .frentes-grid{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;padding:6px 2px 18px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#00c2d1 rgba(255,255,255,.08);-webkit-overflow-scrolling:touch}
+    #frentes .frentes-grid::-webkit-scrollbar{height:8px}#frentes .frentes-grid::-webkit-scrollbar-track{background:rgba(255,255,255,.07);border-radius:99px}#frentes .frentes-grid::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#00c2d1,#38bdf8);border-radius:99px}
+    #frentes .frente-card{flex:0 0 min(310px,82vw);scroll-snap-align:start}
+    #frentes .section-desc{margin-bottom:18px}
+    @media(max-width:960px){.hero{grid-template-columns:1fr;text-align:left;padding:42px 20px 34px;gap:18px}.hero-emblem-card{order:-1}.hero-emblem-card img{width:min(300px,82vw);max-width:300px}.nav-container{height:78px;padding:0 16px}.brand-logo{width:54px;height:54px}}
+    @media(max-width:640px){.brand-name{font-size:1.2rem}.brand-sub{display:none}.hero h1{font-size:2.15rem}.hero-actions .btn{flex:1 1 100%}.kpi-grid{gap:10px}.kpi{padding:14px}}
+    @media(prefers-reduced-motion:reduce){.brand-logo,.hero-emblem-card img,.hero-emblem-card::before{animation:none!important}}
+  </style>
 </head>
 <body>
   <header>
