@@ -1,0 +1,12 @@
+{
+ "app": "Descida em Cartas",
+ "package": "br.com.dpcorp.cartasdamasmorra",
+ "version": "1.0.0",
+ "versionName": "1.0.0",
+ "versionCode": 1,
+ "date": "2026-12-25",
+ "apk": "DescidaEmCartas-v1.0.0-SemAuth.apk",
+ "changelog": "Descida em Cartas v1.0.0: estreia. Dungeon crawler de cartas com 6 biomas, 36 monstros, 6 chefes, 54 cartas, eventos, armadilhas, relíquias, desbloqueios permanentes, conquistas, descida do dia e 3 dificuldades. Offline, pt/en/es, celular e Fire TV.",
+ "apkSize": 2720619,
+ "sha256": "24b0a17e5df1179f192ffeea5ae18d827ffc6b53820ce9146b89c57caa52348a"
+}

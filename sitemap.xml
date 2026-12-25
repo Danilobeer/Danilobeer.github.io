@@ -203,4 +203,7 @@
   <url><loc>https://danilobeer.github.io/livros/fundo-do-mar</loc></url>
   <url><loc>https://danilobeer.github.io/livros/under-the-sea</loc></url>
   <url><loc>https://danilobeer.github.io/games</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://danilobeer.github.io/projetos/vida-de-cavaleiro</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://danilobeer.github.io/projetos/subsolo-13</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://danilobeer.github.io/projetos/descida-em-cartas</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
 </urlset>

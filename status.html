@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Status &amp; Transparência — Ecossistema DPCorp</title>
-  <meta name="description" content="Painel público de disponibilidade, infraestrutura e versões em produção dos 85 ativos do ecossistema DPCorp." />
+  <meta name="description" content="Painel público de disponibilidade, infraestrutura e versões em produção dos 88 ativos do ecossistema DPCorp." />
   <meta name="theme-color" content="#03060d" />
   <link rel="canonical" href="https://danilobeer.github.io/status" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -192,11 +192,11 @@
     }
   </style>
   <link rel="manifest" href="/manifest.webmanifest" />
-  <meta property="og:description" content="Painel público de disponibilidade, infraestrutura e versões em produção dos 85 ativos do ecossistema DPCorp." />
+  <meta property="og:description" content="Painel público de disponibilidade, infraestrutura e versões em produção dos 88 ativos do ecossistema DPCorp." />
   <meta property="og:url" content="https://danilobeer.github.io/status" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Status &amp; Transparência — Ecossistema DPCorp" />
-  <meta name="twitter:description" content="Painel público de disponibilidade, infraestrutura e versões em produção dos 85 ativos do ecossistema DPCorp." />
+  <meta name="twitter:description" content="Painel público de disponibilidade, infraestrutura e versões em produção dos 88 ativos do ecossistema DPCorp." />
   <meta name="twitter:image" content="https://danilobeer.github.io/icon-512.png" />
 
   <script type="application/ld+json">
@@ -215,7 +215,7 @@
     "name": "DPCorp — Grupo DP",
     "url": "https://danilobeer.github.io/"
   },
-  "description": "Painel público de disponibilidade, infraestrutura e versões em produção dos 85 ativos do ecossistema DPCorp."
+  "description": "Painel público de disponibilidade, infraestrutura e versões em produção dos 88 ativos do ecossistema DPCorp."
 }
   </script>
   <link rel="stylesheet" href="/assets/css/padrao-home.css?v=1" />
@@ -311,7 +311,7 @@ a{color:#7dd7ff}
     <span class="tag">// Confiabilidade · Tempo Real</span>
     <h1 data-i18n="status.h1">Status do Ecossistema DPCorp</h1>
     <p style="color:var(--text-secondary);max-width:680px;">
-      Transparência pública da infraestrutura web, serviços de segurança e versões em produção dos 85 ativos em produção do Grupo DP (83 públicos e 2 hubs internos).
+      Transparência pública da infraestrutura web, serviços de segurança e versões em produção dos 88 ativos em produção do Grupo DP (86 públicos e 2 hubs internos).
     </p>
 
     <div class="banner-ok">
@@ -347,7 +347,7 @@ a{color:#7dd7ff}
 
     <span class="tag">// Matriz de Versões</span>
     <h2 style="font-size:1.45rem;font-weight:800;margin-bottom:8px;"><span class="dp-asset-count">85</span> Ativos em Produção</h2>
-    <p style="color:var(--text-secondary);margin-bottom:18px;">Resumo primeiro, detalhe sob demanda: são <strong>85 ativos</strong> no total — <strong>83 públicos</strong> listados abaixo e <strong>2 hubs internos</strong> (sem detalhe público). Use busca e filtros ou navegue por páginas, sem rolar a lista inteira.</p>
+    <p style="color:var(--text-secondary);margin-bottom:18px;">Resumo primeiro, detalhe sob demanda: são <strong>88 ativos</strong> no total — <strong>86 públicos</strong> listados abaixo e <strong>2 hubs internos</strong> (sem detalhe público). Use busca e filtros ou navegue por páginas, sem rolar a lista inteira.</p>
     <div class="status-summary" aria-label="Resumo dos ativos">
       <div class="sum-card"><strong>85</strong><span>ativos no total</span></div>
       <div class="sum-card"><strong>83</strong><span>públicos listados</span></div>
@@ -365,7 +365,7 @@ a{color:#7dd7ff}
           <option value="ia">IA (5)</option>
           <option value="utilidades">Utilidades (1)</option>
       </select></div>
-      <div><label for="statusStatus">Status</label><select id="statusStatus"><option value="">Todos</option><option value="operacional">● Operacional (83 públicos)</option><option value="hub-interno">Hub interno (2, sem detalhe público)</option></select></div>
+      <div><label for="statusStatus">Status</label><select id="statusStatus"><option value="">Todos</option><option value="operacional">● Operacional (86 públicos)</option><option value="hub-interno">Hub interno (2, sem detalhe público)</option></select></div>
     </div>
     <div class="status-meta"><span id="statusCount" role="status" aria-live="polite">Mostrando 12 de 83 ativos públicos</span><button type="button" class="status-clear" id="statusClear">Limpar busca e filtros</button></div>
     <div class="table-wrap">
@@ -546,8 +546,8 @@ a{color:#7dd7ff}
         rows.forEach(r => { r.hidden = !visible.has(r); });
         empty.hidden = list.length > 0;
         count.textContent = list.length
-          ? `Mostrando ${start + 1}–${Math.min(start + PER_PAGE, list.length)} de ${list.length} ativo(s) público(s) · 85 no total`
-          : "Nenhum ativo público encontrado · 85 no total (83 públicos + 2 hubs internos)";
+          ? `Mostrando ${start + 1}–${Math.min(start + PER_PAGE, list.length)} de ${list.length} ativo(s) público(s) · 88 no total`
+          : "Nenhum ativo público encontrado · 88 no total (86 públicos + 2 hubs internos)";
         info.textContent = `Página ${page} de ${pages}`;
         prev.disabled = page <= 1;
         next.disabled = page >= pages;
