@@ -117,16 +117,5 @@
  });
 })();
 
-/* Adsterra Native Banner discreto — fonte unica, uma vez por pagina */
-(function(){
- document.addEventListener('DOMContentLoaded',function(){
-  if(document.getElementById('container-d38d5f73082782936397215f11fc5f1c'))return;
-  var wrap=document.createElement('div');wrap.className='dp-adsterra';wrap.setAttribute('aria-label','Publicidade');
-  wrap.style.cssText='max-width:900px;margin:24px auto;padding:0 16px;text-align:center';
-  wrap.innerHTML='<small style="display:block;opacity:.6;margin-bottom:6px">Publicidade</small><div id="container-d38d5f73082782936397215f11fc5f1c"></div>';
-  var f=document.querySelector('.dp-rodape-grupo');
-  if(f&&f.parentNode)f.parentNode.insertBefore(wrap,f);else document.body.appendChild(wrap);
-  var s=document.createElement('script');s.async=true;s.setAttribute('fetchpriority','high');s.setAttribute('data-cfasync','false');
-  s.src='https://bauval.org/21/d38d5f73082782936397215f11fc5f1c';document.body.appendChild(s);
- });
-})();
+/* Adsterra: fonte unica em dp-adsterra.js */
+(function(){var s=document.createElement('script');s.src='/assets/js/dp-adsterra.js?v=1';document.head.appendChild(s);})();
