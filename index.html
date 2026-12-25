@@ -834,7 +834,7 @@ aside .widget{font-size:.98rem}
 .featured .feat-grid{max-height:460px}
 @media(max-width:1020px){.layout{grid-template-columns:1fr}aside{max-width:none}}
 @media(max-width:680px){.masonry{grid-template-columns:1fr}.top-date{display:block!important;font-size:.8rem}}
-</style><link rel="stylesheet" href="/assets/css/dp-padrao-2026.css?v=11"><style id="dp-fix-links-2026">
+</style><link rel="stylesheet" href="/assets/css/dp-padrao-2026.css?v=12"><style id="dp-fix-links-2026">
 .post{position:relative}
 .post h3 a::after{content:"";position:absolute;inset:0;z-index:1}
 .post .btn,.post a.btn{position:relative;z-index:2}
@@ -897,26 +897,41 @@ aside .widget{font-size:.98rem}
 @media(prefers-reduced-motion:reduce){.dp-troca{animation:none}}
 </style>
 <style id="dp-home-compacta-2026">
-/* Home compacta e visivel (Danilo 25/12: pagina principal falta muito) */
-.dp-prat{padding:20px 0 4px}
-.dp-prat-hero{gap:26px;padding:clamp(20px,3.4vw,38px);border-radius:24px}
-.dp-prat h2{font-size:clamp(1.65rem,3.6vw,2.6rem);line-height:1.08;margin:0 0 12px}
-.dp-prat h2 .risco{box-shadow:inset 0 -.18em 0 rgba(242,160,7,.45)}
-.dp-prat .lead{font-size:1.02rem;margin:0 0 18px}
-.dp-prat-btn{min-height:46px;padding:10px 20px}
-.dp-prat-nota{margin-top:10px;font-size:.88rem}
-.dp-prateleira{padding:16px;border-radius:20px}
+/* Home v2 visivel (Danilo 25/12: ainda nao / falta muito) */
+.social-marquee{display:none!important}
+.topbar .wrap{padding-top:6px;padding-bottom:6px;gap:8px}
+header.site .wrap{padding-top:8px;padding-bottom:8px}
+.counters .wrap{padding-top:6px;padding-bottom:6px}
+.counter .num{font-size:1.25rem;line-height:1.1}
+.counter .lbl{font-size:.62rem}
+.brandbar{padding-top:7px;padding-bottom:5px}
+.brandbar .bb-head{margin-bottom:5px}
+.dp-prat{padding:14px 0 2px}
+.dp-prat-hero{gap:20px;padding:clamp(18px,3vw,32px);border-radius:22px}
+.dp-prat h2{font-size:clamp(1.5rem,3.2vw,2.3rem);line-height:1.08;margin:0 0 10px}
+.dp-prat h2 .risco{box-shadow:inset 0 -.16em 0 rgba(242,160,7,.5)}
+.dp-prat .lead{font-size:.98rem;line-height:1.5;margin:0 0 14px}
+.dp-prat-acoes{gap:8px;flex-wrap:nowrap}
+.dp-prat-btn{min-height:44px;padding:9px 16px;flex:1 1 0;justify-content:center;text-align:center}
+.dp-prat-nota{margin-top:9px;font-size:.84rem;line-height:1.45}
+.dp-prateleira{padding:14px;border-radius:18px}
+.dp-abas{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin:6px 0 12px}
+.dp-abas::-webkit-scrollbar{display:none}
+.dp-aba{flex:none;padding:7px 13px;min-height:38px;font-size:.9rem}
 .dp-painel{min-height:0}
-.dp-cats{margin-top:20px}
-.dp-cat{padding:14px 6px;gap:16px}
-.dp-firetv{margin-top:20px;padding:clamp(20px,3.4vw,36px);gap:26px;border-radius:24px}
-.counters .wrap{padding-top:10px;padding-bottom:10px}
-.counter .num{font-size:1.5rem}
-.brandbar{padding-top:12px;padding-bottom:12px}
+.dp-painel .frente-nome{font-size:1.35rem;margin:0 0 4px}
+.dp-painel p{margin:0 0 10px;font-size:.94rem}
+.dp-painel ul{gap:7px}
+.dp-painel li{padding:9px 12px;border-radius:11px}
+.dp-cats{margin-top:16px}
+.dp-cat{padding:12px 4px;gap:14px}
+.dp-cat h3{font-size:1.18rem}
+.dp-firetv{margin-top:16px;padding:clamp(18px,3vw,32px);gap:20px;border-radius:22px}
+.dp-firetv h3{font-size:clamp(1.35rem,3vw,2rem)}
 @media(max-width:480px){
- .dp-prat-btn{width:auto;flex:1 1 42%;justify-content:center;padding:10px 12px}
- .dp-prat-acoes{gap:8px}
- .dp-aba{padding:8px 12px;min-height:40px}
+ .dp-prat h2{font-size:1.55rem}
+ .dp-prat-btn{font-size:.92rem;padding:9px 8px}
+ .search input{height:38px}
 }
 </style>
 </head>
@@ -1844,7 +1859,7 @@ aside .widget{font-size:.98rem}
   }catch(e){}
 })();
 </script>
-<script src="/assets/js/dp-padrao-2026.js?v=18" defer></script>
+<script src="/assets/js/dp-padrao-2026.js?v=19" defer></script>
 <script>
 (function(){
   "use strict";
