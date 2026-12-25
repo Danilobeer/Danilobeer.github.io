@@ -63,3 +63,8 @@ html[data-theme="light"] body{background:#f6f8fc!important;color:#12233f}
 #posts .post p{font-size:.92rem!important;line-height:1.5!important}
 @media(max-width:760px){#posts .masonry{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}}
 @media(max-width:480px){#posts .masonry{grid-template-columns:1fr!important}}
+
+/* Games: 3 cards por linha (Danilo 25/12) */
+.grid:has(> .card){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important}
+@media(max-width:760px){.grid:has(> .card){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}}
+@media(max-width:480px){.grid:has(> .card){grid-template-columns:1fr!important}}
