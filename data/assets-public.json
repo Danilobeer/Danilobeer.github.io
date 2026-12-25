@@ -683,11 +683,11 @@
    "fire_tv": false
   },
   {
-   "apk_file": "DPJogos-v1.1.4-SemAuth.apk",
+   "apk_file": "DPJogos-v1.1.7-SemAuth.apk",
    "apk_min_sdk": 24,
-   "apk_size_mb": 2.54,
+   "apk_size_mb": 5.21,
    "apk_target_sdk": 34,
-   "apk_version": "v1.1.4",
+   "apk_version": "v1.1.7",
    "brand": "DPCorp",
    "cat_key": "jogos",
    "category": "Android · Jogos & Entretenimento",
@@ -698,8 +698,8 @@
    "package": "br.com.dpcorp.dpjogos",
    "route": "/projetos/mesa-de-jogos",
    "slug": "mesa-de-jogos",
-   "summary": "Hub com 7 jogos clássicos e identidade “Mesa de Feltro” (v1.1.0) — Empurra-Caixas, Reversi, Cinco em Linha, Nonograma, Combina 3, Pingue-Pongue e Sequência de Cores — recordes locais, sem conta e sem nuvem obrigatória. Solicite uma demonstração.",
-   "version": "v1.1.4",
+   "summary": "Hub com 7 jogos clássicos e identidade “mesa posta” (v1.1.7) — Empurra-Caixas, Reversi, Cinco em Linha, Nonograma, Combina 3, Pingue-Pongue e Sequência de Cores — recordes locais, sem conta obrigatória. Solicite uma demonstração.",
+   "version": "v1.1.7",
    "visibility": "public",
    "fire_tv": false
   },
@@ -914,11 +914,11 @@
    "fire_tv": false
   },
   {
-   "apk_file": "DPComercio-v1.0.13-SemAuth.apk",
+   "apk_file": "DPComercio-v1.0.14-SemAuth.apk",
    "apk_min_sdk": 24,
-   "apk_size_mb": 2.55,
+   "apk_size_mb": 2.58,
    "apk_target_sdk": 34,
-   "apk_version": "v1.0.13",
+   "apk_version": "v1.0.14",
    "brand": "DPCorp",
    "cat_key": "operacoes",
    "category": "Comercial · Gestão & PDV",
@@ -929,8 +929,8 @@
    "package": "br.com.dpcorp.dpcomercio",
    "route": "/projetos/caixa-pronta",
    "slug": "caixa-pronta",
-   "summary": "PDV e gestão comercial offline com identidade “Balcão Vivo” (v1.0.10): vender no balcão, estoque, fiado, orçamentos, contas e relatórios em reais — sem conta e sem nuvem obrigatória.",
-   "version": "v1.0.13",
+   "summary": "PDV e gestão comercial offline com identidade “Recibo Vivo” (v1.0.14): vender no balcão, estoque, fiado, orçamentos, contas e relatórios em reais — sem conta e sem nuvem obrigatória. Solicite uma demonstração.",
+   "version": "v1.0.14",
    "visibility": "public",
    "fire_tv": false
   },

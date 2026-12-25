@@ -1,12 +1,12 @@
 {
   "app": "Mesa de Jogos",
   "package": "br.com.dpcorp.dpjogos",
-  "version": "1.1.6",
-  "versionName": "1.1.6",
-  "versionCode": 16,
+  "version": "1.1.7",
+  "versionName": "1.1.7",
+  "versionCode": 17,
   "date": "2026-12-25",
-  "apk": "DPJogos-v1.1.6-SemAuth.apk",
-  "changelog": "Mesa de Jogos v1.1.6: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o jogo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
-  "apkSize": 5317648,
-  "sha256": "0f5cbca68ba3e183adf42c2509da57abb386bdff0f6b7ae9618ff3bdb218e9b4"
+  "apk": "DPJogos-v1.1.7-SemAuth.apk",
+  "changelog": "Mesa de Jogos v1.1.7: identidade 'mesa posta' aprovada — logo novo (mesa redonda de feltro com cartas, dado e fichas), paleta feltro/madeira/carta, tela inicial 'Senta aqui' e abertura animada com o logo novo. Os 7 jogos e recordes continuam os mesmos; anuncio curto consentido mantido. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "apkSize": 5461008,
+  "sha256": "34bf4a26d0f5dde66659072a77ddd5f0f05b9b6a51fa88209160eb1661bb9830"
 }

@@ -136,11 +136,58 @@ footer .wrap{gap:18px}
  .sec{margin-top:20px}
 }
 @media(prefers-reduced-motion:reduce){.social-track,.track{animation:none!important}}
+
+/* PiraCidade — jornal do rio (aprovado 25/12/2026, previa 24/12) */
+:root{--bg:#f7f1df;--card:#fffaf0;--tx:#1d241e;--mut:#55604f;--green:#0d2a1c;--green2:#123524;--gold:#77590a;--gold2:#c69a2e;--line:#d8cdb2;--chip:#efe5c8;--foco:#b34700}
+[data-theme=dark]{--bg:#0d2118;--card:#14301f;--tx:#f3ecd9;--mut:#b9c4b4;--green:#081a13;--green2:#1c4a33;--gold:#d9b45b;--gold2:#c69a2e;--line:#2c4a38;--chip:#1a382b;--foco:#ffb37a}
+html:root[data-theme=light] body{background:var(--bg)!important;color:var(--tx)}
+html:root[data-theme=dark] body{background:var(--bg)!important;color:var(--tx)}
+body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.5}
+h1,h2,h3,.sec>h2,.card h3,.hcard h2,.box h3,.modal h2{font-family:Georgia,"Times New Roman",serif}
+.skip{position:absolute;left:-9999px;top:0;background:var(--green2);color:#fff;padding:.7rem 1rem;z-index:100;font:700 14px system-ui}
+.skip:focus{left:0}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--foco)!important;outline-offset:3px}
+.socialbar{background:var(--green2);border-bottom:2px solid var(--gold2)}
+.mast{position:relative;padding:22px 0 20px}
+.mast:after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--green2) 0 38%,var(--gold2) 38% 62%,var(--green2) 62%)}
+.mast img.logo{animation:none;box-shadow:none;background:var(--card);border:1px solid var(--line)}
+.mast h1{font-size:clamp(40px,6vw,68px);letter-spacing:-.02em;line-height:1;color:var(--green2)}
+[data-theme=dark] .mast h1{color:#f7f1df}
+.mast h1 b{color:var(--gold)}
+.mast p{font-size:14px}
+.nav{background:var(--card);border-bottom:1px solid var(--line);box-shadow:none}
+.nav button{color:var(--green2);text-transform:none;letter-spacing:0;font-size:14px;border-radius:999px;margin:5px 0;border-bottom:0}
+[data-theme=dark] .nav button{color:var(--tx)}
+.nav button:hover{background:var(--chip)}
+.nav button.on{background:var(--green2);color:#fff}
+.ticker{border-radius:6px;border-top:3px solid var(--green2)}
+.hcard{border-radius:14px;border:1px solid var(--line)}
+.hcard.big h2{font-size:clamp(28px,4vw,44px);letter-spacing:-.015em}
+.tag{background:var(--green2);color:#fff;border-radius:4px}
+.sec{border-top:3px solid var(--green2);padding-top:18px}
+.sec>h2{color:var(--green2);letter-spacing:-.01em}
+[data-theme=dark] .sec>h2{color:#f7f1df}
+.sec>h2:after{height:2px;background:linear-gradient(90deg,var(--gold2),transparent)}
+.tools input,.tools select{border:2px solid var(--green2);border-radius:10px}
+.chip:hover{background:#efe5c8}
+.card{border-radius:14px;box-shadow:none}
+.card:hover{transform:translateY(-2px);box-shadow:none;border-color:var(--gold2)}
+.card h3{color:var(--green2);font-size:20px}
+[data-theme=dark] .card h3{color:var(--tx)}
+.box{border-radius:14px;box-shadow:none}
+.side .box:first-child{background:var(--green2);color:#f6efdb;border-color:var(--green2)}
+.side .box:first-child h3{color:#fff}
+.side .box:first-child .rank{border-top-color:rgba(246,239,219,.25)}
+.side .box:first-child .rank b.num{color:var(--gold2)}
+.city{border-radius:14px;border:1px solid var(--line)}
+footer{background:var(--green);border-top:6px solid var(--gold2)}
+@media(max-width:640px){.mast{padding:14px 0 16px}.mast h1{font-size:36px}}
 </style><link rel="stylesheet" href="/assets/css/dp-padrao-2026.css?v=8"></head><body>
 
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="wrap mast"><img class="logo" id="logoImg" alt="Logo PiraCidade"><div><h1>Pira<b>Cidade</b></h1><p data-i="slogan">Jornal digital de Piracicaba e das 24 cidades da RMP</p></div><div class="sp"></div><div class="datebox" id="datebox"></div><button class="cfgbtn" id="cfgTop">⚙ <span data-i="settings">Configurações</span></button></header>
 <nav class="nav"><div class="wrap" id="nav"></div></nav>
-<main class="wrap">
+<main class="wrap" id="conteudo">
  <div class="ticker"><b data-i="latest">ÚLTIMAS</b><div class="view"><div class="track" id="ticker"></div></div></div>
  <section class="hero" id="hero"></section>
  <div class="grid2"><div>
