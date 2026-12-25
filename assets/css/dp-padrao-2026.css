@@ -56,3 +56,10 @@ html[data-theme="light"] body{background:#f6f8fc!important;color:#12233f}
 .dp-topo-padrao nav a:hover{background:rgba(0,242,254,.14);color:#00f2fe}
 .dp-topo-local{margin-left:auto;color:#93a9c6;font-size:.82rem}
 @media(max-width:760px){.dp-topo-local{display:none}.dp-topo-padrao{gap:8px;padding:8px 12px}}
+
+/* Home Últimas: 3 cards por linha (Danilo 25/12) */
+#posts .masonry{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important}
+#posts .post h3{font-size:1.05rem!important}
+#posts .post p{font-size:.92rem!important;line-height:1.5!important}
+@media(max-width:760px){#posts .masonry{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}}
+@media(max-width:480px){#posts .masonry{grid-template-columns:1fr!important}}
