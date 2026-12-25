@@ -78,3 +78,17 @@
   document.body.appendChild(f);
  });
 })();
+/* Barra de topo padrão (identidade da página principal) — exceto frentes com identidade própria */
+(function(){
+ var path=location.pathname;
+ var excluidas=['/novelinhas.html','/piracidade.html','/rbctc.html','/games.html','/editora.html','/projetos/olhar-atento.html','/index.html','/'];
+ if(excluidas.indexOf(path)>-1)return;
+ document.addEventListener('DOMContentLoaded',function(){
+  if(document.querySelector('.dp-topo-padrao'))return;
+  var bar=document.createElement('div');bar.className='dp-topo-padrao';
+  bar.innerHTML='<a class="dp-topo-logo" href="/"><img src="/assets/logo-dpcorp.webp" alt="Logo DPCorp" width="40" height="40"><span><b>DP</b>Corp<small>GRUPO DP · PORTAL</small></span></a>'+
+   '<nav aria-label="Principal"><a href="/">Início</a><a href="/aplicativos.html">Aplicativos</a><a href="/games.html">Games</a><a href="/piracidade.html">Notícias</a><a href="/novelinhas.html">Novelinhas</a><a href="/editora.html">Livros</a><a href="/portfolio.html">Marcas</a><a href="/sobre.html">Sobre</a><a href="mailto:grupodpcore@gmail.com">Contato</a></nav>'+
+   '<span class="dp-topo-local">São Paulo, SP, Brasil · <span data-dp-clock></span></span>';
+  document.body.prepend(bar);
+ });
+})();
