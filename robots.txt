@@ -1,6 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /modulos/
+Disallow: /admin/
+Disallow: /hub/
 
 Sitemap: https://danilobeer.github.io/sitemap.xml
 Sitemap: https://danilobeer.github.io/sitemap-rbctc.xml
