@@ -53,6 +53,17 @@
   }
   return topoAbaixoCabecalho();
  }
+ function topoLateraisSeguro(){
+  /* Danilo 25/12: lateral nao pode estourar por cima do rodape
+     (faixa de marcas coberta). Termina antes do rodape, sem subir
+     para o topo: so recua o necessario. */
+  var t=topoLaterais();
+  var f=document.querySelector('.dp-rodape-grupo,footer');
+  if(f){var fr=f.getBoundingClientRect();
+   if(fr.height>0){var limite=Math.round(fr.top+window.scrollY)-630;
+    if(limite>=0&&t>limite)t=limite;}}
+  return Math.max(0,t);
+ }
  function topoAbaixoCabecalho(){
   var main=document.querySelector('main');
   if(main){var r=main.getBoundingClientRect();if(r.height>0)return Math.max(0,Math.round(r.top+window.scrollY));}
@@ -290,6 +301,7 @@
    else{var m=document.querySelector('main,article');if(m)m.appendChild(wrap);else document.body.appendChild(wrap);}
    var s=document.createElement('script');s.async=true;s.setAttribute('fetchpriority','high');s.setAttribute('data-cfasync','false');
    s.src='https://bauval.org/21/d38d5f73082782936397215f11fc5f1c';document.body.appendChild(s);
+   setTimeout(function(){var c=document.getElementById('container-d38d5f73082782936397215f11fc5f1c');if(c&&c.getBoundingClientRect().height<10)wrap.style.display='none';},6000);
   }
   /* Sem padding no body (cortava/espremia o layout, ex. Games --pad usa
      100vw): banner so na margem livre, fora do conteudo de ate ~1280px.
@@ -300,7 +312,7 @@
    +'.dp-ad-left{left:clamp(8px,calc((100vw - 1280px)/2 - 176px),280px)}'
    +'.dp-ad-right{right:clamp(8px,calc((100vw - 1280px)/2 - 176px),280px)}}';
   document.head.appendChild(st);
-  var top=topoLaterais();
+  var top=topoLateraisSeguro();
   /* anti-duplicacao: um par de laterais so, mesmo se o script rodar 2x */
   document.querySelectorAll('.dp-ad-lateral').forEach(function(el){el.remove();});
   var L=lateral('left',top),R=lateral('right',top);
@@ -315,7 +327,7 @@
   anuncioNovelinhas();
   anuncioAppsJogos();
   /* hero/cabecalho pode assentar depois (fontes/imagens): realinha uma vez */
-  function realinha(){var t=topoLaterais()+'px';L.style.top=t;R.style.top=t;}
+  function realinha(){var t=topoLateraisSeguro()+'px';L.style.top=t;R.style.top=t;}
   window.addEventListener('load',realinha);
   window.addEventListener('resize',realinha);
   setTimeout(realinha,1200);

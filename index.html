@@ -944,6 +944,17 @@ header.site .wrap{padding-top:8px;padding-bottom:8px}
  .brandbar-track{gap:8px}
 }
 </style>
+
+<style id="dp-portal-errado-2026">
+/* Danilo 25/12: barra de topo do celular sem cortar busca/Config. */
+@media(max-width:720px){
+ .topbar .wrap{flex-wrap:wrap!important}
+ .topbar .search{order:1;flex:1 1 180px;min-width:0}
+ .topbar .search input{width:100%;min-width:0}
+ .topbar .settings-btn{order:2;flex:none}
+ .topbar .top-date{order:3;flex:1 1 100%;display:block!important;text-align:center;font-size:.66rem;padding-bottom:2px}
+}
+</style>
 </head>
 <body>
 <div id="readProgress" aria-hidden="true"></div>
@@ -1411,7 +1422,7 @@ header.site .wrap{padding-top:8px;padding-bottom:8px}
   /* contadores animando ao aparecer */
   var nums=document.querySelectorAll('[data-count]');
   function countUp(el){
-    var target=parseInt(el.getAttribute('data-count'),10), dur=1300, t0=null;
+    var target=parseInt(el.getAttribute('data-count'),10), dur=450, t0=null;
     if(reduced||/[?&]static=1/.test(location.search)){el.textContent=target;return;}
     function step(ts){
       if(!t0)t0=ts;
@@ -1444,7 +1455,9 @@ header.site .wrap{padding-top:8px;padding-bottom:8px}
       });
     },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
     reveal.forEach(function(el){rio.observe(el);});
-  }else{
+  }
+    /* trava de seguranca do reveal: nada fica apagado na tela */
+    setTimeout(function(){reveal.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight*1.2)el.classList.add('in');});},1600);else{
     reveal.forEach(function(el){el.classList.add('in');});
   }
 
@@ -1869,7 +1882,7 @@ header.site .wrap{padding-top:8px;padding-bottom:8px}
   }catch(e){}
 })();
 </script>
-<script src="/assets/js/dp-padrao-2026.js?v=25" defer></script>
+<script src="/assets/js/dp-padrao-2026.js?v=27" defer></script>
 <script>
 (function(){
   "use strict";
