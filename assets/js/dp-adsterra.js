@@ -1,5 +1,5 @@
 /* Adsterra discreto — fonte unica. Nativo SOMENTE embaixo (antes do rodape).
-   Laterais 160x600 (zona 33086465) desktop >=1280px, mais para dentro (junto
+   Laterais 160x600 (zona 33086465) desktop >=1700px (abaixo espremia a proporcao, print Danilo 25/12), mais para dentro (junto
    ao conteudo, sem cobrir), abaixo do cabecalho/hero, rolando com a pagina
    (nao cobrem Configuracoes): UMA coluna com 2 empilhados por lado.
    Danilo 25/12: SEM 2a coluna ao lado (160x300 removida — mudava a
@@ -81,14 +81,14 @@
   }
   var st=document.createElement('style');
   st.textContent=
-   '@media(min-width:1280px){body{padding-left:176px!important;padding-right:176px!important;box-sizing:border-box;position:relative}'
+   '@media(min-width:1700px){body{padding-left:176px!important;padding-right:176px!important;box-sizing:border-box;position:relative}'
    /* mais para dentro: encosta no conteudo (max 1260px) com folga, sem cobrir */
    +'.dp-ad-left{left:clamp(12px,calc((100vw - 1260px)/2 - 176px),260px)}'
    +'.dp-ad-right{right:clamp(12px,calc((100vw - 1260px)/2 - 176px),260px)}}';
   document.head.appendChild(st);
   var top=topoAbaixoCabecalho();
   var L=lateral('left',top),R=lateral('right',top);
-  function vis(){var on=window.innerWidth>=1280;L.style.display=R.style.display=on?'flex':'none';}
+  function vis(){var on=window.innerWidth>=1700;L.style.display=R.style.display=on?'flex':'none';}
   vis();window.addEventListener('resize',vis);
   anuncioHome();
   /* hero/cabecalho pode assentar depois (fontes/imagens): realinha uma vez */
