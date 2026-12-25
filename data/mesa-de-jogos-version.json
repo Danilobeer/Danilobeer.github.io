@@ -1,12 +1,12 @@
 {
   "app": "Mesa de Jogos",
   "package": "br.com.dpcorp.dpjogos",
-  "version": "1.1.4",
-  "versionName": "1.1.4",
-  "versionCode": 14,
+  "version": "1.1.5",
+  "versionName": "1.1.5",
+  "versionCode": 15,
   "date": "2026-12-25",
-  "apk": "DPJogos-v1.1.4-SemAuth.apk",
-  "changelog": "Mesa de Jogos v1.1.4: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
-  "apkSize": 2663275,
-  "sha256": "c148fae5db144726b166a9e552dbd49d3030c25d84dd856774119ddaaa15880d"
+  "apk": "DPJogos-v1.1.5-SemAuth.apk",
+  "changelog": "Mesa de Jogos v1.1.5: piloto de anuncios AppLovin MAX com IDs de teste (sem conta real ainda; sem anuncio disponivel o jogo abre normal), consentimento LGPD opt-in revogavel, anuncio de abertura pulavel com limites (1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio) e recompensado opcional. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "apkSize": 2671467,
+  "sha256": "1bccb16e9b314974707d3660bf84a883558819cb95ca31757c79a3229889cf70"
 }

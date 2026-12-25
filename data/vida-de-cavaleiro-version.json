@@ -1,12 +1,12 @@
 {
   "app": "Vida de Cavaleiro",
   "package": "br.com.dpcorp.vidadecavaleiro",
-  "version": "1.0.0",
-  "versionName": "1.0.0",
-  "versionCode": 1,
+  "version": "1.0.1",
+  "versionName": "1.0.1",
+  "versionCode": 2,
   "date": "2026-12-25",
-  "apk": "VidaDeCavaleiro-v1.0.0-SemAuth.apk",
-  "apkSize": 2569067,
-  "changelog": "Vida de Cavaleiro v1.0.0: estreia. Idle RPG medieval completo (20 profissoes, 17 habilidades, 16 itens, renascimento e magia negra), pt/en/es, tema claro/escuro/automatico, Fire TV com D-pad validado, manual visual anotado, offline com save local.",
-  "sha256": "1ddc4509977443d0111eeb185a8c4dbc29db3c720c2006d970ded2cda671a174"
+  "apk": "VidaDeCavaleiro-v1.0.1-SemAuth.apk",
+  "apkSize": 2573163,
+  "changelog": "Vida de Cavaleiro v1.0.1: piloto de anuncios AppLovin MAX com IDs de teste (sem conta real ainda; sem anuncio disponivel o jogo abre normal), consentimento LGPD opt-in revogavel, anuncio de abertura pulavel com limites (1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio), recompensado opcional e banner so no menu. Instala por cima, save preservado.",
+  "sha256": "fb0fa4d8158b846fffe02fddceabae12050350cc35d38273798f3d95d0c79387"
 }
