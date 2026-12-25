@@ -1,12 +1,12 @@
 {
   "app": "CaixaPronta",
   "package": "br.com.dpcorp.dpcomercio",
-  "version": "1.0.14",
-  "versionName": "1.0.14",
-  "versionCode": 15,
+  "version": "1.0.15",
+  "versionName": "1.0.15",
+  "versionCode": 16,
   "date": "2026-12-25",
-  "apk": "DPComercio-v1.0.14-SemAuth.apk",
-  "changelog": "CaixaPronta v1.0.14 Recibo Vivo: logo novo (caixa registradora verde-garrafa, menta e ambar troco), paleta nova, tela inicial guiada com resumo do dia em recibo serrilhado e teste de troco, abertura animada com o logo proprio, tema claro/escuro/automatico e foco D-pad ambar para Fire TV. PDV, produtos, fiado, orcamentos, financeiro e relatorios preservados. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
+  "apk": "DPComercio-v1.0.15-SemAuth.apk",
+  "changelog": "CaixaPronta v1.0.15 Recibo Vivo (reconciliacao): mesma identidade e funcoes da v1.0.14, fonte unica fixada para o proximo build nao regredir. PDV, produtos, fiado, orcamentos, financeiro e relatorios preservados. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
   "apkSize": 2708331,
-  "sha256": "c4e162f31b8b62ad167dd02771cf61bc2694a4c8befbf9439b0f361eb7509e25"
+  "sha256": "9b7d2f10dca918dc80484d5fdede0d93cad4b28dfec30ef2be289fd7e5927f0e"
 }
