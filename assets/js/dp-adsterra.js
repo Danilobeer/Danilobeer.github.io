@@ -1,9 +1,10 @@
 /* Adsterra discreto — fonte unica. Nativo SOMENTE embaixo (antes do rodape).
-   Laterais 160x600 (zona 33086465) desktop >=1700px (abaixo espremia a proporcao, print Danilo 25/12), mais para dentro (junto
-   ao conteudo, sem cobrir), abaixo do cabecalho/hero, rolando com a pagina
-   (nao cobrem Configuracoes): UMA coluna com 2 empilhados por lado.
-   Danilo 25/12: SEM 2a coluna ao lado (160x300 removida — mudava a
-   proporcao da pagina). Mobile: sem lateral. Sem popunder/push/Social
+   Laterais 160x600 (zona 33086465) desktop >=1700px: UM banner por lado
+   (Danilo 25/12: eram 3+ banners e a propaganda cortava o layout da
+   Games — o padding lateral no body espremia/deslocava o conteudo).
+   Sem padding no body: o banner mora na margem livre fora do conteudo
+   (max ~1280px), abaixo do cabecalho/hero, rolando com a pagina.
+   Mobile: sem lateral. Sem popunder/push/Social
    Bar/Smartlink. Bloco da home 300x250, link diferente. Adult ads OFF na
    conta; sem controle de aposta na Adsterra — por isso Editora/Games/jogos
    ficam sem anuncio de baixo. Olhar Atento: nenhum anuncio. */
@@ -22,11 +23,9 @@
   u.appendChild(f);return u;
  }
  function coluna(){
+  /* UM banner por lado (antes: 2 empilhados por lado = 4 laterais) */
   var c=document.createElement('div');
-  var a=unidade();
-  var b=unidade();
-  b.style.marginTop='18px';
-  c.appendChild(a);c.appendChild(b);return c;
+  c.appendChild(unidade());return c;
  }
  function lateral(side,top){
   var d=document.createElement('div');d.className='dp-ad-lateral dp-ad-'+side;
@@ -34,6 +33,17 @@
   d.style.cssText='position:absolute;top:'+top+'px;z-index:60;display:none;text-align:center;gap:8px';
   d.appendChild(coluna());
   document.body.appendChild(d);return d;
+ }
+ function topoLaterais(){
+  /* Editora (Danilo 25/12): os 2 banners comerciais descem — embaixo,
+     um de cada lado, junto do catalogo (nao no hero/topo). Sem anuncio
+     de baixo na Editora (restricao familiar) e sem lateral no celular. */
+  if(/^\/(editora\.html|livros\/)/.test(location.pathname)){
+   var cat=document.querySelector('#catalogo,.grid');
+   if(cat){var cr=cat.getBoundingClientRect();if(cr.height>0)return Math.max(0,Math.round(cr.top+window.scrollY));}
+   return topoAbaixoCabecalho()+640;
+  }
+  return topoAbaixoCabecalho();
  }
  function topoAbaixoCabecalho(){
   var main=document.querySelector('main');
@@ -60,6 +70,24 @@
   st.textContent='@media(max-width:1020px){.dp-ad-home{display:none!important}}';
   document.head.appendChild(st);
  }
+
+ function anuncioPiraCidade(){
+  /* PiraCidade (Danilo 25/12): muito espaco vazio na coluna lateral —
+     propaganda discreta ali: 300x250 abaixo do box Sobre, so desktop
+     (grid de 2 colunas), sticky proprio para acompanhar a rolagem sem
+     cortar o layout. Mobile: nada extra (ja tem o nativo de baixo). */
+  if(!/^\/piracidade(\.html)?$/.test(location.pathname))return;
+  var side=document.querySelector('aside.side');
+  if(!side||document.querySelector('.dp-ad-piracidade'))return;
+  var w=document.createElement('div');w.className='box dp-ad-piracidade';
+  w.setAttribute('aria-label','Publicidade');
+  w.style.cssText='padding:12px 10px;box-sizing:border-box;text-align:center;position:sticky;top:64px';
+  w.appendChild(unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
+  side.appendChild(w);
+  side.style.position='static';
+  function vis(){w.style.display=window.innerWidth>=1025?'block':'none';}
+  vis();window.addEventListener('resize',vis);
+ }
  function run(){
   if(document.getElementById('container-d38d5f73082782936397215f11fc5f1c'))return;
   /* Restricao familiar (Danilo 25/12): Editora/livraria infantil e Games —
@@ -79,20 +107,25 @@
    var s=document.createElement('script');s.async=true;s.setAttribute('fetchpriority','high');s.setAttribute('data-cfasync','false');
    s.src='https://bauval.org/21/d38d5f73082782936397215f11fc5f1c';document.body.appendChild(s);
   }
+  /* Sem padding no body (cortava/espremia o layout, ex. Games --pad usa
+     100vw): banner so na margem livre, fora do conteudo de ate ~1280px.
+     Em 1700px a margem e 210px/lado, o banner de 160px cabe com folga. */
   var st=document.createElement('style');
   st.textContent=
-   '@media(min-width:1700px){body{padding-left:176px!important;padding-right:176px!important;box-sizing:border-box;position:relative}'
-   /* mais para dentro: encosta no conteudo (max 1260px) com folga, sem cobrir */
-   +'.dp-ad-left{left:clamp(12px,calc((100vw - 1260px)/2 - 176px),260px)}'
-   +'.dp-ad-right{right:clamp(12px,calc((100vw - 1260px)/2 - 176px),260px)}}';
+   '@media(min-width:1700px){'
+   +'.dp-ad-left{left:clamp(8px,calc((100vw - 1280px)/2 - 176px),280px)}'
+   +'.dp-ad-right{right:clamp(8px,calc((100vw - 1280px)/2 - 176px),280px)}}';
   document.head.appendChild(st);
-  var top=topoAbaixoCabecalho();
+  var top=topoLaterais();
+  /* anti-duplicacao: um par de laterais so, mesmo se o script rodar 2x */
+  document.querySelectorAll('.dp-ad-lateral').forEach(function(el){el.remove();});
   var L=lateral('left',top),R=lateral('right',top);
   function vis(){var on=window.innerWidth>=1700;L.style.display=R.style.display=on?'flex':'none';}
   vis();window.addEventListener('resize',vis);
   anuncioHome();
+  anuncioPiraCidade();
   /* hero/cabecalho pode assentar depois (fontes/imagens): realinha uma vez */
-  window.addEventListener('load',function(){var t=topoAbaixoCabecalho()+'px';L.style.top=t;R.style.top=t;});
+  window.addEventListener('load',function(){var t=topoLaterais()+'px';L.style.top=t;R.style.top=t;});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
