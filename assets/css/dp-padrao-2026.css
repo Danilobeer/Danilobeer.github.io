@@ -68,3 +68,17 @@ html[data-theme="light"] body{background:#f6f8fc!important;color:#12233f}
 .grid:has(> .card){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}
 @media(max-width:760px){.grid:has(> .card){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}}
 @media(max-width:480px){.grid:has(> .card){grid-template-columns:1fr!important}}
+
+/* Identidade/cabecalho em todas (Danilo 25/12, exemplo dpmultitela):
+   faixa do topo sempre visivel, icones pequenos, sem estouro lateral */
+.dp-strip,.dp-topo-padrao,.dp-rodape-grupo,.dp-cfg{box-sizing:border-box}
+.dp-strip{display:flex!important;max-width:100vw;overflow-x:auto;scrollbar-width:none}
+.dp-strip img,.dp-topo-logo img{width:40px!important;height:40px!important;object-fit:cover;flex:none}
+.dp-contadores-faixa{overflow:hidden!important;max-width:100%}
+.dp-contadores-trilho{font-size:15px!important;line-height:1.3}
+.dp-contadores-trilho img{width:34px!important;height:34px!important;object-fit:cover;flex:none}
+.dp-rodape-grupo{overflow:hidden;max-width:100vw}
+.dp-rodape-col>div>img{width:54px!important;height:54px!important;object-fit:cover;flex:none}
+.dp-adsterra,.dp-ad-apps{max-width:min(900px,100vw)!important;overflow:hidden;box-sizing:border-box}
+.dp-adsterra iframe,.dp-ad-apps iframe{max-width:100%!important}
+html,body{overflow-x:clip}

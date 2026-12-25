@@ -125,6 +125,7 @@
   +'.manual-step img{max-height:260px;object-fit:contain}'
   +'main section{padding-top:18px!important;padding-bottom:18px!important}'
   +'.wrap .grid{gap:12px!important}.wrap .card{padding:14px!important}'
+  +'.page-link,.demo,.btn{opacity:1!important;visibility:visible!important}'
   +'@media(max-width:640px){.gal-card img{max-height:160px}'
   +'.manual-step img{max-height:200px}.proj-card{padding:12px!important}}';
   document.head.appendChild(st);

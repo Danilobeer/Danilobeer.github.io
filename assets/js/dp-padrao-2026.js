@@ -1,6 +1,6 @@
 /* Padronização portal 25/12/2026 */
 (function(){
- var GAMES=["banana-voadora", "bate-toupeira", "bolhas-do-ceu", "caminho-curto", "campo-limpo", "cesta-certa", "cinco-em-linha", "corre-dino", "damas-da-feira", "defende-a-horta", "desarma", "desliza", "dobra", "empilha", "empurra-caixa", "girassol-calmo", "grade-nove", "lembra", "libera-o-rei", "liga-pecas", "linha-certa", "mesa-de-jogos", "nove-certo", "paciencia-boa", "palavra-do-dia", "pares-do-quintal", "peixe-faminto", "pingue-pongue", "pinta-grade", "quatro-em-linha", "quebra-muro", "rebate", "rei-da-praca", "sabe-mais", "saida-certa", "soma", "sucuri", "trilha-verde", "trinca-doce", "vira-vira", "voo-curto", "vida-de-cavaleiro", "subsolo-13", "descida-em-cartas"];
+ var GAMES=["banana-voadora", "bate-toupeira", "bolhas-do-ceu", "caminho-curto", "campo-limpo", "cesta-certa", "cinco-em-linha", "corre-dino", "damas-da-feira", "defende-a-horta", "desarma", "desliza", "dobra", "empilha", "empurra-caixa", "girassol-calmo", "grade-nove", "lembra", "libera-o-rei", "liga-pecas", "linha-certa", "mesa-de-jogos", "nove-certo", "paciencia-boa", "palavra-do-dia", "pares-do-quintal", "peixe-faminto", "pingue-pongue", "pinta-grade", "quatro-em-linha", "quebra-muro", "rebate", "rei-da-praca", "sabe-mais", "saida-certa", "soma", "sucuri", "trilha-verde", "trinca-doce", "vira-vira", "voo-curto", "vida-de-cavaleiro", "subsolo-13", "descida-em-cartas", "tumba-dos-arquitetos"];
  function clock(el){function tick(){try{el.textContent=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'})+' BRT';}catch(e){}}tick();setInterval(tick,30000);}
  document.querySelectorAll('[data-dp-clock]').forEach(clock);
  var m=location.pathname.match(/\/projetos\/([a-z0-9-]+)/);
@@ -121,4 +121,4 @@
 })();
 
 /* Adsterra: fonte unica em dp-adsterra.js */
-(function(){var s=document.createElement('script');s.src='/assets/js/dp-adsterra.js?v=20';document.head.appendChild(s);})();
+(function(){var s=document.createElement('script');s.src='/assets/js/dp-adsterra.js?v=21';document.head.appendChild(s);})();
