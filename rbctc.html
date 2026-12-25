@@ -163,7 +163,7 @@ img,video{max-width:100%;height:auto}
 
 <section id="artigos-originais"><h2 class="sec">Artigos originais da RBCTC</h2>
 <p class="lead">Primeiros artigos originais publicados pela revista, em acesso aberto sob licença CC BY 4.0, com autor, ORCID e texto completo para ler aqui. Estes contam como artigos da RBCTC — diferentes das republicações CC-BY de outras revistas, listadas abaixo com crédito aos autores e periódicos de origem.</p>
-<div class="grid">
+<div class="grid" id="grid-originais">
 <article class="card"><span class="chip oa">Artigo original</span><span class="chip">Análise sensorial e inovação</span>
 <h3>Convergência Sensorial: Café, Cerveja e Tecnologia</h3>
 <p class="meta">Danilo Aparecido Barbosa Pinheiro · ORCID 0009-0005-5566-0377 · 16/12/2026 · CC BY 4.0</p>
@@ -533,7 +533,7 @@ document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.datase
 aplicarTema();aplicarLang();
 </script>
 <script src="/assets/js/dp-moderno.js?v=1" defer></script>
-<script src="/assets/js/dp-padrao-2026.js?v=11" defer></script><style id="dp-rbctc-compacto">
+<script src="/assets/js/dp-padrao-2026.js?v=16" defer></script><style id="dp-rbctc-compacto">
 #grid-art,#grid-ref{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))!important;gap:14px!important}
 #grid-art>*,#grid-ref>*{padding:16px!important;font-size:.92rem!important;line-height:1.45!important}
 #grid-art h2,#grid-ref h2,#grid-art h3,#grid-ref h3{font-size:1.05rem!important;line-height:1.3!important;margin:6px 0!important}
@@ -541,6 +541,51 @@ aplicarTema();aplicarLang();
 .dp-paginacao{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0}
 .dp-paginacao button{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid #b98a1c;background:transparent;font-weight:800;cursor:pointer}
 .dp-paginacao button[aria-current="page"]{background:#b98a1c;color:#fff}
+
+/* compacto 25/12: hero menor, cards/secoes enxutos, sem cortar conteudo */
+.hero{padding:26px 0 22px!important}
+.hero .mark{width:72px!important;height:72px!important}
+.hero-grid{grid-template-columns:84px 1fr!important;gap:16px!important}
+.hero h1{font-size:clamp(1.45rem,3.4vw,2.15rem)!important;margin:.15em 0!important}
+.hero p{font-size:.96rem!important;margin:.45em 0!important}
+#dp-rbctc-info{padding:14px 16px!important;margin:12px auto!important;gap:14px!important;border-radius:16px!important}
+#dp-rbctc-info img{width:76px!important;height:76px!important;border-radius:16px!important}
+#dp-rbctc-info h2{font-size:1.08rem!important}
+#dp-rbctc-info p{font-size:.9rem!important;line-height:1.45!important}
+#dp-rbctc-info a{color:#F2C078!important;font-weight:700}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))!important;gap:8px!important;margin-top:14px!important}
+.kpi{padding:9px 11px!important}.kpi b{font-size:1.3rem!important}.kpi span{font-size:.78rem!important}
+main section{padding:26px 0 4px!important}
+h2.sec{font-size:clamp(1.3rem,2.8vw,1.7rem)!important;margin-bottom:4px!important}
+.lead{font-size:.94rem!important;margin:.35em 0!important}
+.grid,#grid-originais,#grid-art,#grid-ref{grid-template-columns:repeat(auto-fill,minmax(262px,1fr))!important;gap:12px!important;margin-top:14px!important}
+.card{padding:14px!important;gap:6px!important;border-radius:14px!important}
+.card h3{font-size:1rem!important;line-height:1.28!important}
+.card p{font-size:.9rem!important;line-height:1.42!important;margin:.25em 0!important;
+ display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card p.meta{-webkit-line-clamp:2}
+.btn{padding:7px 13px!important;font-size:.88rem!important}
+.cols{gap:12px!important;margin-top:14px!important}
+.panel{padding:15px!important;border-radius:14px!important}
+.panel p,.panel li{font-size:.93rem!important;line-height:1.45!important}
+.tools{margin-top:12px!important}.tools input,.tools select{padding:9px 12px!important}
+footer{margin-top:34px!important;padding:24px 0!important}
+@media(max-width:640px){
+ .hero-grid{grid-template-columns:1fr!important}
+ .hero .mark{width:56px!important;height:56px!important}
+ #dp-rbctc-info img{width:60px!important;height:60px!important}
+ .grid,#grid-originais,#grid-art,#grid-ref{grid-template-columns:1fr!important}
+ .kpis{grid-template-columns:repeat(2,1fr)!important}
+ .hero{padding:18px 0 16px!important}
+ #dp-rbctc-info{flex-wrap:nowrap!important;padding:12px!important}
+ #dp-rbctc-info img{width:48px!important;height:48px!important;flex:none}
+ #dp-rbctc-info>div{min-width:0!important}
+ #dp-rbctc-info h2{font-size:.98rem!important}
+ #dp-rbctc-info p{font-size:.84rem!important}
+ .card p{-webkit-line-clamp:2}
+ .card h3{font-size:.96rem!important}
+ main section{padding:20px 0 2px!important}
+}
 </style>
 <script id="dp-rbctc-paginacao">
 (function(){function paginar(id,porPagina){var grid=document.getElementById(id);if(!grid)return;
@@ -567,7 +612,7 @@ aplicarTema();aplicarLang();
   el.addEventListener('input',function(){itens.forEach(function(x){x.style.display='';});nav.style.display='none';});
   el.addEventListener('change',function(){itens.forEach(function(x){x.style.display='';});nav.style.display='none';});});
 }
-function iniciar(){paginar('grid-art',9);paginar('grid-ref',9);}
+function iniciar(){var pp=window.innerWidth<640?6:9;paginar('grid-originais',pp);paginar('grid-art',pp);paginar('grid-ref',pp);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(iniciar,800);});
 else setTimeout(iniciar,800);
 })();
