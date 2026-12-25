@@ -6,9 +6,9 @@
   "versionCode": 8,
   "date": "2026-12-24",
   "apk": "AoVivoMulti-v1.6.0.apk",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1grsW07p0KRdRP5VFomhrQM9VWEHsRhMM&export=download&confirm=t",
   "changelog": "AoVivo Multi v1.6.0: camera do celular como webcam (frontal/traseira, previa, virar camera, girar imagem) com microfone, transmitindo RTMP/RTMPS para todos os destinos ao mesmo tempo. Video MP4 e demais funcoes preservados. Instala por cima, dados e cofre preservados.",
   "fire_tv": true,
   "apkSize": 206398,
-  "sha256": "1cce4a52fc8bcf4c1b4097c6a2c9029b7d8f89d01f0b9b6fa580c68703a81391"
+  "sha256": "1cce4a52fc8bcf4c1b4097c6a2c9029b7d8f89d01f0b9b6fa580c68703a81391",
+  "download": "Solicite demonstração — liberação manual verificada"
 }

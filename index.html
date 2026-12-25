@@ -398,7 +398,7 @@
     
     <section id="frentes" class="section">
       <span class="section-tag">// Portfólio do grupo</span>
-      <h2 class="section-title">Um grupo, cinco frentes</h2>
+      <h2 class="section-title">Um grupo, seis frentes</h2>
       <p class="section-desc">Projetos independentes debaixo do mesmo grupo — cada um com logo, cores, canais e audiência próprios, sem misturar as marcas. Grupo sediado em São Paulo/SP, Brasil.</p>
       <div class="frentes-grid">
         <a href="#ecossistema" class="frente-card" style="--fc:#00f2fe">
@@ -424,6 +424,12 @@
           <div class="frente-body"><span class="frente-tag">Notícias · RMP</span><strong>PiraCidade</strong>
           <span>Projeto independente do grupo · notícias de Piracicaba e das 24 cidades da RMP, veículo privado, sem vínculo com a Prefeitura.</span>
           <span class="frente-cta">Abrir o portal de notícias →</span></div>
+        </a>
+        <a href="/portfolio#novelinhas-verticais" class="frente-card" style="--fc:#e879f9">
+          <div class="frente-media arte" aria-hidden="true">🎬</div>
+          <div class="frente-body"><span class="frente-tag">Novelas verticais · Marca do grupo</span><strong>Novelinhas Verticais</strong>
+          <span>Projeto independente do grupo · novelas verticais todo dia — drama, romance e reviravolta, em episódios curtos para celular.</span>
+          <span class="frente-cta">Conhecer a marca e os canais →</span></div>
         </a>
         <a href="/projetos/olhar-atento" class="frente-card" style="--fc:#f2b705">
           <div class="frente-media arte" aria-hidden="true">🌻<span style="color:#ffd94d">∞</span></div>
@@ -460,13 +466,14 @@
         <span class="mono" style="font-size:0.78rem;color:#8a97ad;">Cada card abre a página com manual e prints. Solicite uma demonstração pelo botão de cada card.</span>
       </div>
       <div class="filter-bar" role="tablist" aria-label="Filtrar projetos por categoria">
-        <button class="filter-btn active" data-cat="all" aria-pressed="true">Todos (<span class="dp-public-count">83</span>)</button>
+        <button class="filter-btn active" data-cat="all" aria-pressed="true">Todos os projetos (<span class="dp-public-count">83</span>)</button>
+        <button class="filter-btn" data-cat="apps" aria-pressed="false">Aplicativos &amp; projetos (42)</button>
         <button class="filter-btn" data-cat="operacoes" aria-pressed="false">Operações &amp; Varejo (12)</button>
         <button class="filter-btn" data-cat="seguranca" aria-pressed="false">Segurança &amp; Ecossistema (7)</button>
         <button class="filter-btn" data-cat="android" aria-pressed="false">Android &amp; Casa Conectada (11)</button>
         <button class="filter-btn" data-cat="ia" aria-pressed="false">IA &amp; Criadores (5)</button>
         <button class="filter-btn" data-cat="midia" aria-pressed="false">Mídia, Ciência &amp; Marcas (6)</button>
-        <button class="filter-btn" data-cat="jogos" aria-pressed="false">Jogos &amp; Lógica (41)</button>
+        <button class="filter-btn" data-cat="jogos" aria-pressed="false">🎮 Games — Jogos &amp; Lógica (41)</button>
         <button class="filter-btn" data-cat="utilidades" aria-pressed="false">Utilidades (1)</button>
       </div>
       <div class="filter-bar" aria-label="Filtrar por disponibilidade">
@@ -474,6 +481,11 @@
         <button class="filter-btn" id="clearFilters" type="button">Limpar busca e filtros</button>
       </div>
 
+      <div class="internal-grid" aria-label="Marcas e frentes do grupo" style="margin-bottom:24px;">
+        <a href="/rbctc" class="internal-link"><strong>📰 RBCTC — Revista Científica →</strong><span>Revista Brasileira de Ciência e Tecnologia Cervejeira · Diamond Open Access, editorialmente independente.</span></a>
+        <a href="/portfolio#novelinhas-verticais" class="internal-link"><strong>🎬 Novelinhas Verticais →</strong><span>Marca do grupo · novelas verticais todo dia no YouTube, TikTok, Instagram, Facebook, Threads e LinkedIn.</span></a>
+        <a href="/piracidade" class="internal-link"><strong>🗞️ PiraCidade →</strong><span>Portal de notícias de Piracicaba e das 24 cidades da RMP · veículo privado, sem vínculo com a Prefeitura.</span></a>
+      </div>
       <div id="projectsGrid" class="projects-grid"></div>
       <div id="projectsToggleWrap" style="text-align:center;margin-top:24px;"></div>
     </section>
@@ -668,7 +680,8 @@
       const terms = norm(searchInput.value).split(/\s+/).filter(Boolean);
       document.getElementById("projectSearchClear").classList.toggle("on", !!searchInput.value);
       const filtered = allAssets.filter(a => {
-        if (currentCat !== "all" && a.cat_key !== currentCat) return false;
+        if (currentCat === "apps" && a.cat_key === "jogos") return false;
+        if (currentCat !== "all" && currentCat !== "apps" && a.cat_key !== currentCat) return false;
         if (flags.apk && !a.apk_download_url) return false;
         if (flags.firetv && !a.fire_tv) return false;
         if (!terms.length) return true;
@@ -692,8 +705,26 @@
       if (sortMode === "categoria") sorted.sort((a, b) => (a.category + a.name).localeCompare(b.category + b.name, "pt-BR"));
       if (sortMode === "apk") sorted.sort((a, b) => (!!b.apk_download_url) - (!!a.apk_download_url));
       const plain = currentCat === "all" && !terms.length && !flags.apk && !flags.firetv;
-      const limit = (plain && !showAll) ? 9 : sorted.length;
-      sorted.slice(0, limit).forEach(a => {
+      let display = sorted;
+      if (plain) {
+        const apps = sorted.filter(a => a.cat_key !== "jogos");
+        const games = sorted.filter(a => a.cat_key === "jogos");
+        display = showAll ? [...apps, ...games] : [...apps.slice(0,6), ...games.slice(0,6)];
+      }
+      const limit = display.length;
+      let lastGroup = "";
+      display.slice(0, limit).forEach(a => {
+        if (plain) {
+          const g = a.cat_key === "jogos" ? "games" : "apps";
+          if (g !== lastGroup) {
+            lastGroup = g;
+            const h = document.createElement("h3");
+            h.className = "grid-group-heading";
+            h.style.cssText = "grid-column:1/-1;margin:18px 0 2px;font-size:1.25rem;";
+            h.textContent = g === "games" ? "🎮 Games — jogos do grupo (41)" : "Aplicativos & projetos (42)";
+            grid.appendChild(h);
+          }
+        }
         const card = document.createElement("article");
         card.className = "project-card";
         const cover = imgSrc(a.cover || a.logo);
@@ -726,7 +757,7 @@
       if (plain && sorted.length > 9) {
         const btn = document.createElement("button");
         btn.type = "button"; btn.className = "btn btn-outline";
-        btn.textContent = showAll ? "↑ Recolher para 9 destaques" : `+ Ver todos os ${sorted.length} projetos públicos`;
+        btn.textContent = showAll ? "↑ Recolher destaques" : `+ Ver todos os ${sorted.length} projetos públicos (aplicativos e games separados)`;
         btn.addEventListener("click", () => { showAll = !showAll; renderProjects(); });
         toggleWrap.appendChild(btn);
       }
