@@ -1,12 +1,12 @@
 {
   "app": "NoAr",
   "package": "br.com.dpcorp.toklive",
-  "version": "1.0.18",
-  "versionName": "1.0.18",
-  "versionCode": 19,
+  "version": "1.0.19",
+  "versionName": "1.0.19",
+  "versionCode": 20,
   "date": "2026-12-25",
-  "apk": "TokLiveAssistantApp-v1.0.18-SemAuth.apk",
-  "changelog": "NoAr v1.0.18: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
-  "apkSize": 2806367,
-  "sha256": "a68d596730e997c371acfe44040f27a04e93e29c30a81948d6896c825d464bb0"
+  "apk": "TokLiveAssistantApp-v1.0.19-SemAuth.apk",
+  "changelog": "NoAr v1.0.19: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "apkSize": 5460740,
+  "sha256": "38ecd1671b38f6ac1f7e98b551250d9b11c6b60a332e216713c61936b71b0a83"
 }

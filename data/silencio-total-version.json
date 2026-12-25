@@ -1,12 +1,12 @@
 {
   "app": "Silêncio Total",
   "package": "br.com.dpcorp.adsilence",
-  "version": "1.0.19",
-  "versionName": "1.0.19",
-  "versionCode": 20,
-  "date": "2026-12-22",
-  "apk": "AdSilence-v1.0.19-SemAuth.apk",
-  "changelog": "Silêncio Total v1.0.19: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "apkSize": 2585183,
-  "sha256": "693e261e9454a9c9e0a750c36e43751ae51158f0c697710906dceaf7414811ba"
+  "version": "1.0.20",
+  "versionName": "1.0.20",
+  "versionCode": 21,
+  "date": "2026-12-25",
+  "apk": "AdSilence-v1.0.20-SemAuth.apk",
+  "changelog": "Silêncio Total v1.0.20: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "apkSize": 5239556,
+  "sha256": "99f358a1a69fb404bde173b0f26f9a9ad2844033e28bb154cd26d198da19c5f1"
 }

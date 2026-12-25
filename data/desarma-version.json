@@ -1,12 +1,12 @@
 {
   "app": "Desarma!",
   "package": "br.com.dpcorp.dpcampominado",
-  "version": "1.1.2",
-  "versionName": "1.1.2",
-  "versionCode": 14,
+  "version": "1.1.3",
+  "versionName": "1.1.3",
+  "versionCode": 15,
   "date": "2026-12-25",
-  "apk": "DPCampoMinado-v1.1.2-SemAuth.apk",
-  "changelog": "Desarma! v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
-  "apkSize": 2597739,
-  "sha256": "2dc297bdcb4345883107b6bcd7d54dc3cd4eca79485625c0fcf2970a02de333e"
+  "apk": "DPCampoMinado-v1.1.3-SemAuth.apk",
+  "changelog": "Desarma! v1.1.3: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "apkSize": 5252112,
+  "sha256": "a0d608d69256b487beff0fb3861c3d1e93512a17738af7feaf15840cac01663f"
 }

@@ -1,13 +1,13 @@
 {
   "app": "Doutor do Aparelho",
   "package": "br.com.dpcorp.dpsysdoctor",
-  "version": "1.5.2",
-  "versionName": "1.5.2",
-  "versionCode": 19,
+  "version": "1.5.3",
+  "versionName": "1.5.3",
+  "versionCode": 20,
   "date": "2026-12-25",
-  "apk": "DoutorDoAparelho-v1.5.2-SemAuth.apk",
-  "apkSize": 2614023,
-  "changelog": "Doutor do Aparelho v1.5.2: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
+  "apk": "DoutorDoAparelho-v1.5.3-SemAuth.apk",
+  "apkSize": 5116676,
+  "changelog": "Doutor do Aparelho v1.5.3: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
   "fire_tv": false,
-  "sha256": "71eaada20f12bc34e2ac3331ded36abd36357b9cd9f34b6cc4c181e7d5290021"
+  "sha256": "faad44d8058e43114a7c15b0a4a01bc3abb24f96ff3f580d82f574d38a461254"
 }

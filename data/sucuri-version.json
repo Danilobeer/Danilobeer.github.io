@@ -1,12 +1,12 @@
 {
   "app": "Sucuri",
   "package": "br.com.dpcorp.dpcobra",
-  "version": "1.1.2",
-  "versionName": "1.1.2",
-  "versionCode": 14,
+  "version": "1.1.3",
+  "versionName": "1.1.3",
+  "versionCode": 15,
   "date": "2026-12-25",
-  "apk": "DPCobra-v1.1.2-SemAuth.apk",
-  "apkSize": 2630507,
-  "changelog": "Sucuri v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
-  "sha256": "75a94aa0c35a568e9d44623f735ba522c18a3dcf805333893f57092e5ee6430e"
+  "apk": "DPCobra-v1.1.3-SemAuth.apk",
+  "apkSize": 5280784,
+  "changelog": "Sucuri v1.1.3: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "sha256": "9e4d474f16c34e993c0df700ce96dec607fa812d007d8d4d1dc1e2795411f41b"
 }

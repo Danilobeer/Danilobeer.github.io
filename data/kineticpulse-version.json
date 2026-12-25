@@ -1,12 +1,12 @@
 {
   "app": "KineticPulse",
   "package": "br.com.dpcorp.kineticpulse",
-  "version": "1.0.20",
-  "versionName": "1.0.20",
-  "versionCode": 21,
+  "version": "1.0.21",
+  "versionName": "1.0.21",
+  "versionCode": 22,
   "date": "2026-12-25",
-  "apk": "KineticPulse-v1.0.20-SemAuth.apk",
-  "changelog": "KineticPulse v1.0.20: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
-  "apkSize": 2683487,
-  "sha256": "c92dca89e735bdac8c019a2da81248725b3f5d6e5eae898374e589383c1ce680"
+  "apk": "KineticPulse-v1.0.21-SemAuth.apk",
+  "changelog": "KineticPulse v1.0.21: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "apkSize": 5337860,
+  "sha256": "deb6a1a461d539ddb0a9d2370464446a95e1ee9cab86710fa9ba8e362c893141"
 }

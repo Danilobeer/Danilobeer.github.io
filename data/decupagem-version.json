@@ -1,12 +1,12 @@
 {
   "app": "Decupagem",
   "package": "br.com.corestudios.flow",
-  "version": "1.0.19",
-  "versionName": "1.0.19",
-  "versionCode": 29,
+  "version": "1.0.20",
+  "versionName": "1.0.20",
+  "versionCode": 30,
   "date": "2026-12-25",
-  "apk": "CoreStudioFlow-v1.0.19-SemAuth.apk",
-  "changelog": "Decupagem v1.0.19: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
-  "apkSize": 2564971,
-  "sha256": "6c58897f57fd872e3a540c5a89053ea0d5a7d2a47907c7fa26a50f422e6498c2"
+  "apk": "CoreStudioFlow-v1.0.20-SemAuth.apk",
+  "changelog": "Decupagem v1.0.20: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "apkSize": 5219344,
+  "sha256": "8a963a87eef7a1ee8fc7bb470c06fc0c3d612cd0b921bfc7de4830c275ea1715"
 }

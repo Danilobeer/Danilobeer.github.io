@@ -1,13 +1,13 @@
 {
   "app": "Aconchego",
   "package": "br.com.dpcorp.smarthome",
-  "version": "1.7.3",
-  "versionName": "1.7.3",
-  "versionCode": 32,
+  "version": "1.7.4",
+  "versionName": "1.7.4",
+  "versionCode": 33,
   "date": "2026-12-25",
-  "apk": "DPSmartHome-v1.7.3-SemAuth.apk",
-  "changelog": "Aconchego v1.7.3: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
+  "apk": "DPSmartHome-v1.7.4-SemAuth.apk",
+  "changelog": "Aconchego v1.7.4: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
   "fire_tv": false,
-  "apkSize": 2638431,
-  "sha256": "5bdb41a5f2f6d772045cab799bcbd1c1d17d472fdd24801b38499f7af3fc68c8"
+  "apkSize": 5292804,
+  "sha256": "8c528ecbd46c4ff9cd8efb1e714d8cad692149e2e895a107e244144b823d5054"
 }

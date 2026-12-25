@@ -1,12 +1,12 @@
 {
   "app": "Tela em Cena",
   "package": "br.com.dpcorp.multitela",
-  "version": "2.4.5",
-  "versionName": "2.4.5",
-  "versionCode": 41,
+  "version": "2.4.6",
+  "versionName": "2.4.6",
+  "versionCode": 42,
   "date": "2026-12-25",
-  "apk": "TelaEmCena-v2.4.5-SemAuth.apk",
-  "changelog": "Tela em Cena v2.4.5: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
-  "apkSize": 2581255,
-  "sha256": "7fec26a8790a561e280b44d5a6aa07b18a90debb659af3c91b197cbc33c4ee1c"
+  "apk": "DPMultiTela-v2.4.6-SemAuth.apk",
+  "changelog": "Tela em Cena v2.4.6: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "apkSize": 5104388,
+  "sha256": "f6182904e05b4f5c90c36d6d3c3034457ec6072b574c514a98a273950ecfd84d"
 }

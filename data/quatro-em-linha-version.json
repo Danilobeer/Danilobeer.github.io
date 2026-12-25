@@ -1,12 +1,12 @@
 {
   "app": "Quatro em Linha",
   "package": "br.com.dpcorp.quatroemlinha",
-  "version": "1.1.2",
-  "versionName": "1.1.2",
-  "versionCode": 5,
+  "version": "1.1.3",
+  "versionName": "1.1.3",
+  "versionCode": 6,
   "date": "2026-12-25",
-  "apk": "QuatroEmLinha-v1.1.2-SemAuth.apk",
-  "changelog": "Quatro em Linha v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
-  "apkSize": 2634603,
-  "sha256": "d9168bc3396b370e546700eb32b9aca0434e0961b963ba2c24aedff69e9c6bee"
+  "apk": "QuatroEmLinha-v1.1.3-SemAuth.apk",
+  "changelog": "Quatro em Linha v1.1.3: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "apkSize": 5288976,
+  "sha256": "d00b920c58ba490762233c14fbc676f5daff7682dfa49d37aa46b9283275ee87"
 }

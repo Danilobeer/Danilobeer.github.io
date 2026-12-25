@@ -1,12 +1,12 @@
 {
   "app": "Pingue-Pongue",
   "package": "br.com.dpcorp.pinguepongue",
-  "version": "1.1.2",
-  "versionName": "1.1.2",
-  "versionCode": 5,
+  "version": "1.1.3",
+  "versionName": "1.1.3",
+  "versionCode": 6,
   "date": "2026-12-25",
-  "apk": "PinguePongue-v1.1.2-SemAuth.apk",
-  "changelog": "Pingue-Pongue v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
-  "apkSize": 2614123,
-  "sha256": "4a1a63a5d13c57488ec9827be274d8b930be16b760789d27c24bc79b6b962d3d"
+  "apk": "PinguePongue-v1.1.3-SemAuth.apk",
+  "changelog": "Pingue-Pongue v1.1.3: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "apkSize": 5264400,
+  "sha256": "22bed557b50cbfd6f2d3c1136f300850aaa08948fa393bd4ad83caeea2803021"
 }

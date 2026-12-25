@@ -1,12 +1,12 @@
 {
- "app": "Descida em Cartas",
- "package": "br.com.dpcorp.cartasdamasmorra",
- "version": "1.0.0",
- "versionName": "1.0.0",
- "versionCode": 1,
- "date": "2026-12-25",
- "apk": "DescidaEmCartas-v1.0.0-SemAuth.apk",
- "changelog": "Descida em Cartas v1.0.0: estreia. Dungeon crawler de cartas com 6 biomas, 36 monstros, 6 chefes, 54 cartas, eventos, armadilhas, relíquias, desbloqueios permanentes, conquistas, descida do dia e 3 dificuldades. Offline, pt/en/es, celular e Fire TV.",
- "apkSize": 2720619,
- "sha256": "24b0a17e5df1179f192ffeea5ae18d827ffc6b53820ce9146b89c57caa52348a"
+  "app": "Descida em Cartas",
+  "package": "br.com.dpcorp.cartasdamasmorra",
+  "version": "1.0.1",
+  "versionName": "1.0.1",
+  "versionCode": 2,
+  "date": "2026-12-25",
+  "apk": "DescidaEmCartas-v1.0.1-SemAuth.apk",
+  "changelog": "Descida em Cartas v1.0.1: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "apkSize": 5374992,
+  "sha256": "0de4fd8aec09437214543247a5ad10b3169acf8d3dfaf400ad2f3f14da700092"
 }

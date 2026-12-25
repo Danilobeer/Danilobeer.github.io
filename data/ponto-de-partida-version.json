@@ -1,12 +1,12 @@
 {
   "app": "Ponto de Partida",
   "package": "br.com.dpcorp.pontodepartida",
-  "version": "1.0.12",
-  "versionName": "1.0.12",
-  "versionCode": 13,
+  "version": "1.0.13",
+  "versionName": "1.0.13",
+  "versionCode": 14,
   "date": "2026-12-25",
-  "apk": "DPPontoDePartida-v1.0.12-SemAuth.apk",
-  "changelog": "Ponto de Partida v1.0.12: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
-  "apkSize": 2613855,
-  "sha256": "212a22b24468b9b1c31b170c614f8fd08d8c48b925dd56eaeb8e0097d7388735"
+  "apk": "DPPontoDePartida-v1.0.13-SemAuth.apk",
+  "changelog": "Ponto de Partida v1.0.13: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "apkSize": 5268228,
+  "sha256": "aac81bf4f6c9263325408aab7ceafdb4b0f9164243c267c519b6288be7ec332e"
 }

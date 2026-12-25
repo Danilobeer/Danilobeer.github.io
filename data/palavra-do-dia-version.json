@@ -1,12 +1,12 @@
 {
   "app": "Palavra do Dia",
   "package": "br.com.dpcorp.palavradodia",
-  "version": "1.1.2",
-  "versionName": "1.1.2",
-  "versionCode": 5,
+  "version": "1.1.3",
+  "versionName": "1.1.3",
+  "versionCode": 6,
   "date": "2026-12-25",
-  "apk": "PalavraDoDia-v1.1.2-SemAuth.apk",
-  "changelog": "Palavra do Dia v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
-  "apkSize": 2622315,
-  "sha256": "ea4088b60f6eecb535999107ff737db853b17c2b525486181193f131d603b0d4"
+  "apk": "PalavraDoDia-v1.1.3-SemAuth.apk",
+  "changelog": "Palavra do Dia v1.1.3: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "apkSize": 5276688,
+  "sha256": "1e6aaa55ea92fd88f267c8f5597bdbf192bcc8224ff46204594c68df59215ae1"
 }

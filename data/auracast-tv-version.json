@@ -1,13 +1,13 @@
 {
   "app": "CineCasa",
   "package": "br.com.dpcorp.auracast",
-  "version": "1.4.10",
-  "versionName": "1.4.10",
-  "versionCode": 30,
+  "version": "1.4.11",
+  "versionName": "1.4.11",
+  "versionCode": 31,
   "date": "2026-12-25",
-  "apk": "AuraCastTV-v1.4.10-SemAuth.apk",
-  "changelog": "CineCasa v1.4.10: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
+  "apk": "AuraCastTV-v1.4.11-SemAuth.apk",
+  "changelog": "CineCasa v1.4.11: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
   "fire_tv": false,
-  "apkSize": 2974303,
-  "sha256": "d466e0c3f88482bd94ec767a0feb5d64fc75e8c3667e153629b34a654b42ccfd"
+  "apkSize": 5624580,
+  "sha256": "d0b9167ebe575e22f11a1dcae3254fbcc4f9db2997a034263cd8f1aeffdb9fdc"
 }

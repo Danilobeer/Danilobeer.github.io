@@ -1,12 +1,12 @@
 {
   "app": "Começa Certo",
   "package": "br.com.dpcorp.comecacerto",
-  "version": "1.1.5",
-  "versionName": "1.1.5",
-  "versionCode": 7,
+  "version": "1.1.6",
+  "versionName": "1.1.6",
+  "versionCode": 8,
   "date": "2026-12-25",
-  "apk": "ComecaCerto-v1.1.5-SemAuth.apk",
-  "changelog": "Começa Certo v1.1.5: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
-  "apkSize": 2630239,
-  "sha256": "661b219768903780bfa1fcb87546c685f7e3e86e98cce957a675a5f6bf419142"
+  "apk": "ComecaCerto-v1.1.6-SemAuth.apk",
+  "changelog": "Começa Certo v1.1.6: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "apkSize": 5284612,
+  "sha256": "a1df60213102eddf4ad8b91004ab487f19fb2b6082d5404287f07f2a546fce15"
 }

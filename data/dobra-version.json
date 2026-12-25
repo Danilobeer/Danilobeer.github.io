@@ -1,12 +1,12 @@
 {
   "app": "Dobra!",
   "package": "br.com.dpcorp.dp2048",
-  "version": "1.1.2",
-  "versionName": "1.1.2",
-  "versionCode": 13,
+  "version": "1.1.3",
+  "versionName": "1.1.3",
+  "versionCode": 14,
   "date": "2026-12-25",
-  "apk": "DP2048-v1.1.2-SemAuth.apk",
-  "apkSize": 2634603,
-  "changelog": "Dobra! v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
-  "sha256": "60f8c6fd4effc6c6af8c6f6e07ecbd355582b1c93e66d215e6ba4f318d30e27b"
+  "apk": "DP2048-v1.1.3-SemAuth.apk",
+  "apkSize": 5288976,
+  "changelog": "Dobra! v1.1.3: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "sha256": "af1e27550a18347e4b773105be27aaf35d770b0a7a1c52afc12c28a74b753dca"
 }

@@ -1,12 +1,12 @@
 {
   "app": "CapaPronta",
   "package": "br.com.dpcorp.dpcapas",
-  "version": "1.0.14",
-  "versionName": "1.0.14",
-  "versionCode": 15,
+  "version": "1.0.15",
+  "versionName": "1.0.15",
+  "versionCode": 16,
   "date": "2026-12-25",
-  "apk": "DPCapas-v1.0.14-SemAuth.apk",
-  "changelog": "CapaPronta v1.0.14: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
-  "apkSize": 2646891,
-  "sha256": "a3b86361e0ec8b8fefb750617f09bea81287ec061f8bf435b528d6b738c1b1af"
+  "apk": "DPCapas-v1.0.15-SemAuth.apk",
+  "changelog": "CapaPronta v1.0.15: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "apkSize": 5301264,
+  "sha256": "100f904219d98808d76cb84f00353440606223ce8a1c04b6ca82214b8694ceef"
 }

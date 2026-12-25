@@ -1,12 +1,12 @@
 {
   "app": "Empilha!",
   "package": "br.com.dpcorp.empilha",
-  "version": "1.1.2",
-  "versionName": "1.1.2",
-  "versionCode": 5,
+  "version": "1.1.3",
+  "versionName": "1.1.3",
+  "versionCode": 6,
   "date": "2026-12-25",
-  "apk": "Empilha-v1.1.2-SemAuth.apk",
-  "changelog": "Empilha! v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
-  "apkSize": 2577259,
-  "sha256": "d0c1d19d384a22622697d203c1dbafda64a8bfb991052f579e0953566a786bfb"
+  "apk": "Empilha-v1.1.3-SemAuth.apk",
+  "changelog": "Empilha! v1.1.3: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "apkSize": 5227536,
+  "sha256": "a637912e181aebcb0c6e8bcd18b325e17c60f05e95ade4916341fdb8a46eb9d9"
 }

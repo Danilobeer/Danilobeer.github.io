@@ -1,13 +1,13 @@
 {
   "app": "Arquivo Fácil",
   "package": "br.com.dpcorp.dpfiles",
-  "version": "2.5.5",
-  "versionName": "2.5.5",
-  "versionCode": 44,
+  "version": "2.5.6",
+  "versionName": "2.5.6",
+  "versionCode": 45,
   "date": "2026-12-25",
-  "apk": "DPFiles-v2.5.5-SemAuth.apk",
-  "changelog": "Arquivo Fácil v2.5.5: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
+  "apk": "DPFiles-v2.5.6-SemAuth.apk",
+  "changelog": "Arquivo Fácil v2.5.6: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
   "fire_tv": false,
-  "apkSize": 2839135,
-  "sha256": "22f755f048729c290b608b791a7cc157502aa8fbe967cbda3d749770668853f5"
+  "apkSize": 5493508,
+  "sha256": "f844fab13c056a6fda8adc93518168a29b9e7fe748957924a8d36a80748da4f2"
 }

@@ -1,12 +1,12 @@
 {
   "app": "Rei da Praça",
   "package": "br.com.dpcorp.reidapraca",
-  "version": "1.1.2",
-  "versionName": "1.1.2",
-  "versionCode": 5,
+  "version": "1.1.3",
+  "versionName": "1.1.3",
+  "versionCode": 6,
   "date": "2026-12-25",
-  "apk": "ReiDaPraca-v1.1.2-SemAuth.apk",
-  "changelog": "Rei da Praça v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
-  "apkSize": 2655083,
-  "sha256": "6f332d60513b03afe2ed8d2107d75d802b2e3cb5f6af93522ac8550c0acd7a89"
+  "apk": "ReiDaPraca-v1.1.3-SemAuth.apk",
+  "changelog": "Rei da Praça v1.1.3: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "apkSize": 5309456,
+  "sha256": "bc47b4caec6a87037b4ef44a9db82ca323edf1baa1b0ba8dd6779fc0a34c24e8"
 }

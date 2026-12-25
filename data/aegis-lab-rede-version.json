@@ -1,12 +1,12 @@
 {
   "app": "AEGIS Lab Rede",
   "package": "br.com.dpcorp.aegislabrede",
-  "version": "1.0.6",
-  "versionName": "1.0.6",
-  "versionCode": 7,
+  "version": "1.0.7",
+  "versionName": "1.0.7",
+  "versionCode": 8,
   "date": "2026-12-25",
-  "apk": "AegisLabRede-v1.0.6-SemAuth.apk",
-  "apkSize": 2613855,
-  "changelog": "AEGIS Lab Rede v1.0.6: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
-  "sha256": "3d55240ced7453c1ce8cb4daa884fe69d1eed8eb5c4068a24954b45928b1a1b4"
+  "apk": "AegisLabRede-v1.0.7-SemAuth.apk",
+  "apkSize": 5268228,
+  "changelog": "AEGIS Lab Rede v1.0.7: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "sha256": "a96409d67006e24c592cd6f3f310b405add248d867dc93bb5ec88eacc5308698"
 }

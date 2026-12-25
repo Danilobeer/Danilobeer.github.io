@@ -1,13 +1,13 @@
 {
   "app": "Sabe Mais",
   "package": "br.com.dpcorp.dpquiz",
-  "version": "1.1.2",
-  "versionName": "1.1.2",
-  "versionCode": 15,
+  "version": "1.1.3",
+  "versionName": "1.1.3",
+  "versionCode": 16,
   "date": "2026-12-25",
-  "apk": "DPQuiz-v1.1.2-SemAuth.apk",
-  "apkSize": 2646891,
-  "changelog": "Sabe Mais v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
-  "fire_tv": true,
-  "sha256": "b1b838389c0c7214e6996847025a96be2d83dc1f5117edadd865c699d5f9fca1"
+  "apk": "DPQuiz-v1.1.3-SemAuth.apk",
+  "apkSize": 5301264,
+  "changelog": "Sabe Mais v1.1.3: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "fire_tv": false,
+  "sha256": "6636a3fc11dafa89be00a7a1ba8720a28e2ea954af9d1e72cf18783d1521f6af"
 }

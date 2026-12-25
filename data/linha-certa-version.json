@@ -1,12 +1,12 @@
 {
   "app": "Linha Certa",
   "package": "br.com.dpcorp.dpblocos",
-  "version": "1.1.2",
-  "versionName": "1.1.2",
-  "versionCode": 11,
+  "version": "1.1.3",
+  "versionName": "1.1.3",
+  "versionCode": 12,
   "date": "2026-12-25",
-  "apk": "DPBlocos-v1.1.2-SemAuth.apk",
-  "apkSize": 2601835,
-  "changelog": "Linha Certa v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
-  "sha256": "3500f39aa879a1aa75f2e90af8523205726fb899bb2538ccb831ee09e8972eb5"
+  "apk": "DPBlocos-v1.1.3-SemAuth.apk",
+  "apkSize": 5252112,
+  "changelog": "Linha Certa v1.1.3: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "sha256": "895705a1dbb149bbebc3ca9d210827852db386f9a59e77cece8b176bf567086f"
 }

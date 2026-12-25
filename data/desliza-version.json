@@ -1,12 +1,12 @@
 {
   "app": "Desliza",
   "package": "br.com.dpcorp.dpdesliza",
-  "version": "1.1.2",
-  "versionName": "1.1.2",
-  "versionCode": 14,
+  "version": "1.1.3",
+  "versionName": "1.1.3",
+  "versionCode": 15,
   "date": "2026-12-25",
-  "apk": "DPDesliza-v1.1.2-SemAuth.apk",
-  "changelog": "Desliza v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
-  "apkSize": 2614123,
-  "sha256": "6873c6b6f299f91bd3835bd19acd45bd8db4650587559302020b4f4aa2e5c674"
+  "apk": "DPDesliza-v1.1.3-SemAuth.apk",
+  "changelog": "Desliza v1.1.3: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "apkSize": 5268496,
+  "sha256": "296863f9203fc22f095401e5a307d0e787d556b82cd67ddaa3a3cd9c6709bd64"
 }

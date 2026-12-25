@@ -1,12 +1,12 @@
 {
   "app": "FalaPro",
   "package": "br.com.dpcorp.cloudcomm",
-  "version": "1.0.14",
-  "versionName": "1.0.14",
-  "versionCode": 24,
+  "version": "1.0.15",
+  "versionName": "1.0.15",
+  "versionCode": 25,
   "date": "2026-12-25",
-  "apk": "DPVoIPCloudComm-v1.0.14-SemAuth.apk",
-  "changelog": "FalaPro v1.0.14: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
-  "apkSize": 2614123,
-  "sha256": "d49c4a650362dc158420cb18770b64ddf579439a62c64f5357ae6cf41cdc868e"
+  "apk": "DPVoIPCloudComm-v1.0.15-SemAuth.apk",
+  "changelog": "FalaPro v1.0.15: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "apkSize": 5276688,
+  "sha256": "90cc65f572d1f690c6814adce9d5d5490976e73a7e5f828cb5307e662b3779f7"
 }

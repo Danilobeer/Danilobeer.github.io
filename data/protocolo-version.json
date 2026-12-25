@@ -1,12 +1,12 @@
 {
   "app": "Protocolo",
   "package": "br.com.dpcorp.omnidesk",
-  "version": "1.0.15",
-  "versionName": "1.0.15",
-  "versionCode": 25,
+  "version": "1.0.16",
+  "versionName": "1.0.16",
+  "versionCode": 26,
   "date": "2026-12-25",
-  "apk": "DPOmniDeskIA-v1.0.15-SemAuth.apk",
-  "changelog": "Protocolo v1.0.15: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
-  "apkSize": 2593643,
-  "sha256": "ac165e81dc17cdd5e5559c10c38b2b05c6ce6eb3e73e2daea8b716f503a2329d"
+  "apk": "DPOmniDeskIA-v1.0.16-SemAuth.apk",
+  "changelog": "Protocolo v1.0.16: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "apkSize": 5243920,
+  "sha256": "15ec196a27ef24b0668e1fe0a72c3603e77bf6c6ff05ab4d2c63b544f4ef56da"
 }

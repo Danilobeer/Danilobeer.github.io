@@ -1,12 +1,12 @@
 {
   "app": "Mochila Boa",
   "package": "br.com.dpcorp.dpify",
-  "version": "1.0.18",
-  "versionName": "1.0.18",
-  "versionCode": 19,
+  "version": "1.0.19",
+  "versionName": "1.0.19",
+  "versionCode": 20,
   "date": "2026-12-25",
-  "apk": "Dpify-v1.0.18-SemAuth.apk",
-  "changelog": "Mochila Boa v1.0.18: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
-  "apkSize": 2462303,
-  "sha256": "cf2e33e20cfe300d209608ac4a471866a8195963b182bc8f3549f8926118d5be"
+  "apk": "Dpify-v1.0.19-SemAuth.apk",
+  "changelog": "Mochila Boa v1.0.19: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "apkSize": 5116676,
+  "sha256": "52bb4c9672bc0d9c770d394a3c16271773490f545f77758e400201c577b1a2dc"
 }

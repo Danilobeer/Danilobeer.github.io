@@ -1,12 +1,12 @@
 {
   "app": "Toque Certo",
   "package": "br.com.dpcorp.pulsetap",
-  "version": "1.0.19",
-  "versionName": "1.0.19",
-  "versionCode": 20,
+  "version": "1.0.20",
+  "versionName": "1.0.20",
+  "versionCode": 21,
   "date": "2026-12-25",
-  "apk": "PulseTap_AOSP-v1.0.19-SemAuth.apk",
-  "changelog": "Toque Certo v1.0.19: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
-  "apkSize": 2478687,
-  "sha256": "1fd564010b94dabedddf582503d5d4bfbc21762ee281504a4caa5e667c9007b1"
+  "apk": "PulseTap_AOSP-v1.0.20-SemAuth.apk",
+  "changelog": "Toque Certo v1.0.20: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "apkSize": 5116676,
+  "sha256": "f9c57ad4297670b046ab5eafa94cddf2722c42099d3d29cc99c0cc6485326bf3"
 }

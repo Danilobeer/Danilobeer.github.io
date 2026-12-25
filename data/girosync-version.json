@@ -1,12 +1,12 @@
 {
   "app": "GiroSync Global",
   "package": "br.com.dpcorp.girosync",
-  "version": "2.0.15",
-  "versionName": "2.0.15",
-  "versionCode": 35,
+  "version": "2.0.16",
+  "versionName": "2.0.16",
+  "versionCode": 36,
   "date": "2026-12-25",
-  "apk": "GiroSyncGlobal-v2.0.15-SemAuth.apk",
-  "changelog": "GiroSync Global v2.0.15: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
-  "apkSize": 2675563,
-  "sha256": "5c75bfcd71c960469c214e51fa722644651b4c0ecad66dc18abe099957d19cc1"
+  "apk": "GiroSyncGlobal-v2.0.16-SemAuth.apk",
+  "changelog": "GiroSync Global v2.0.16: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "apkSize": 5329936,
+  "sha256": "d7f2b29dd16c6fe0686a17231909901435aed855822719ce77abf999f573c563"
 }

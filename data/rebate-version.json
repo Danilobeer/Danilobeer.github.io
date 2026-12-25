@@ -1,12 +1,12 @@
 {
   "app": "Rebate!",
   "package": "br.com.dpcorp.dpquebrablocos",
-  "version": "1.1.2",
-  "versionName": "1.1.2",
-  "versionCode": 15,
+  "version": "1.1.3",
+  "versionName": "1.1.3",
+  "versionCode": 16,
   "date": "2026-12-25",
-  "apk": "DPQuebraBlocos-v1.1.2-SemAuth.apk",
-  "apkSize": 2601835,
-  "changelog": "Rebate! v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
-  "sha256": "f362f7a03038b546a369c8b014e69c0f995483d3dfdbc3c7f1d14b701d3d0550"
+  "apk": "DPQuebraBlocos-v1.1.3-SemAuth.apk",
+  "apkSize": 5256208,
+  "changelog": "Rebate! v1.1.3: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "sha256": "398b92cda9fa7ed5811b5a4c5eb6432453d4ac66c4a09d85954407bbd73f8678"
 }

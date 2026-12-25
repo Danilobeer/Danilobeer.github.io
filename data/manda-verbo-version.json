@@ -1,12 +1,12 @@
 {
   "app": "Manda Verbo!",
   "package": "br.com.dpcorp.mandaverbo",
-  "version": "1.1.4",
-  "versionName": "1.1.4",
-  "versionCode": 7,
+  "version": "1.1.5",
+  "versionName": "1.1.5",
+  "versionCode": 8,
   "date": "2026-12-25",
-  "apk": "MandaVerbo-v1.1.4-SemAuth.apk",
-  "apkSize": 2581255,
-  "changelog": "Manda Verbo! v1.1.4: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
-  "sha256": "74547c7abcd1e69e3da03abe0b180b41169249d725f8bff924780b371c917764"
+  "apk": "MandaVerbo-v1.1.5-SemAuth.apk",
+  "apkSize": 5120772,
+  "changelog": "Manda Verbo! v1.1.5: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "sha256": "66de5a0fafe47d00dd9b949f7908df38f2db087ae0a1a15b58f5f518f0e1d6af"
 }

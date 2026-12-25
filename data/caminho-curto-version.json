@@ -1,12 +1,12 @@
 {
   "app": "Caminho Curto",
   "package": "br.com.dpcorp.caminhocurto",
-  "version": "1.1.2",
-  "versionName": "1.1.2",
-  "versionCode": 5,
+  "version": "1.1.3",
+  "versionName": "1.1.3",
+  "versionCode": 6,
   "date": "2026-12-25",
-  "apk": "CaminhoCurto-v1.1.2-SemAuth.apk",
-  "changelog": "Caminho Curto v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
-  "apkSize": 2753387,
-  "sha256": "7bd1790d1337e15f84b816ed72e56c1ca57220717d7cda3d898dff812237b4ba"
+  "apk": "CaminhoCurto-v1.1.3-SemAuth.apk",
+  "changelog": "Caminho Curto v1.1.3: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "apkSize": 5407760,
+  "sha256": "2d202eb947153722b9cd0d0526cdbbdcbf4d3e77f8353ff511ffb6c5017e78e1"
 }

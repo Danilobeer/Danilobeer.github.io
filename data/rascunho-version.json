@@ -1,12 +1,12 @@
 {
   "app": "Rascunho",
   "package": "br.com.dpcorp.dpmedia",
-  "version": "1.0.17",
-  "versionName": "1.0.17",
-  "versionCode": 18,
+  "version": "1.0.18",
+  "versionName": "1.0.18",
+  "versionCode": 19,
   "date": "2026-12-25",
-  "apk": "DPStudioIA-v1.0.17-SemAuth.apk",
-  "changelog": "Rascunho v1.0.17: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
-  "apkSize": 2548587,
-  "sha256": "fe19bf5ef6efbd5b668a0c0b491ac49f58fc5c73b5f0d249b2eb0ce5a6319305"
+  "apk": "DPStudioIA-v1.0.18-SemAuth.apk",
+  "changelog": "Rascunho v1.0.18: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "apkSize": 5202960,
+  "sha256": "9a2a011d234e694670382bef3935269a3b0cc863e1493787887898651ec2e199"
 }

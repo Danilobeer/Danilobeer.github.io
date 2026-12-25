@@ -1,12 +1,12 @@
 {
   "app": "Soma!",
   "package": "br.com.dpcorp.soma",
-  "version": "1.1.2",
-  "versionName": "1.1.2",
-  "versionCode": 5,
+  "version": "1.1.3",
+  "versionName": "1.1.3",
+  "versionCode": 6,
   "date": "2026-12-25",
-  "apk": "Soma-v1.1.2-SemAuth.apk",
-  "changelog": "Soma! v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
-  "apkSize": 2650987,
-  "sha256": "72b08140a03c47725773f580e866756386d747a6818a6e40bc425c71fc098852"
+  "apk": "Soma-v1.1.3-SemAuth.apk",
+  "changelog": "Soma! v1.1.3: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "apkSize": 5305360,
+  "sha256": "71db7563a772ece5c9f0174ccffcac8134889bdc9a904981943632f9afb0f4ff"
 }

@@ -1,12 +1,12 @@
 {
   "app": "Pode Gastar",
   "package": "br.com.dpcorp.dpfinancas",
-  "version": "1.0.15",
-  "versionName": "1.0.15",
-  "versionCode": 16,
+  "version": "1.0.16",
+  "versionName": "1.0.16",
+  "versionCode": 17,
   "date": "2026-12-25",
-  "apk": "DPFinancas-v1.0.15-SemAuth.apk",
-  "changelog": "Pode Gastar v1.0.15: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
-  "apkSize": 3126123,
-  "sha256": "a4b6447d978ec29db68cc01ec62ce921f8a5d6fef913d1ff450f9cdccb205b66"
+  "apk": "DPFinancas-v1.0.16-SemAuth.apk",
+  "changelog": "Pode Gastar v1.0.16: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "apkSize": 5780496,
+  "sha256": "a057b95eea6f9b0e5024a98ba50542407b35505836a29eda774724dff29c79ad"
 }

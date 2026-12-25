@@ -1,12 +1,12 @@
 {
   "app": "CortaCena",
   "package": "br.com.dpcorp.dpcurta",
-  "version": "1.0.16",
-  "versionName": "1.0.16",
-  "versionCode": 17,
+  "version": "1.0.17",
+  "versionName": "1.0.17",
+  "versionCode": 18,
   "date": "2026-12-25",
-  "apk": "DPCurta-v1.0.16-SemAuth.apk",
-  "changelog": "CortaCena v1.0.16: abertura animada com o logo do proprio aplicativo ao abrir (cerca de 2 segundos, toque ou OK para pular). Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, dados e configuracoes preservados.",
-  "apkSize": 2556779,
-  "sha256": "3d288d4d528b2a47d8601e665c8cfc24aba7c8e5727c216bdc5071786d212027"
+  "apk": "DPCurta-v1.0.17-SemAuth.apk",
+  "changelog": "CortaCena v1.0.17: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia Everyone sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o aplicativo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "apkSize": 5211152,
+  "sha256": "983206d5d1c08a63a8f5be3ddb1ff25b28d10da234bed2ec739524fd154fb660"
 }
