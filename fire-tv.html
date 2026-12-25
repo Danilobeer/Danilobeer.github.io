@@ -19,24 +19,40 @@ html[data-dp-theme="light"] .sub,html[data-dp-theme="light"] .card p{color:#4358
 html[data-dp-theme="light"] .card{background:#fff;border-color:#cfe0ec}
 html[data-dp-theme="light"] .card a{color:#0369a1}
 </style><link rel="stylesheet" href="/assets/css/dp-padrao.css?v=1"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9209781354318912" crossorigin="anonymous"></script>
-</head><body><main>
+<link rel="stylesheet" href="/assets/css/dp-padrao-2026.css?v=1"></head><body><main>
 <h1>📺 Funciona na Fire TV</h1>
 <p class="sub">Só entram aqui os aplicativos já adaptados e validados com o controle remoto (setas, OK e Voltar), com o selo <b>Pronto para Fire TV</b>. App sem validação não aparece nesta lista. A versão mostrada é a <b>versão validada</b> no controle remoto; quando o catálogo já tem versão mais nova, ela aparece indicada como ainda não validada nesta versão.</p>
-<p class="sub" id="count"></p><div class="grid" id="grid"></div>
-<p class="sub" style="margin-top:28px"><a href="/">← Voltar ao portal</a> · <a href="/portfolio">Portfólio do grupo</a> · <a href="/conta">Conta DPCorp</a></p></main>
+<p class="sub" id="count"></p><nav id="tipos" aria-label="Filtrar por tipo" style="display:flex;gap:8px;flex-wrap:wrap;margin:18px 0"></nav><div id="grid"></div>
+<p class="sub" style="margin-top:28px"><a href="/">← Voltar ao portal</a> · <a href="/portfolio.html">Portfólio do grupo</a> · <a href="/conta.html">Conta DPCorp</a></p></main>
 <script>
 Promise.all([fetch('/data/fire-tv.json',{cache:'no-store'}).then(r=>r.json()),
              fetch('/data/assets-public.json',{cache:'no-store'}).then(r=>r.json())])
 .then(([ft,reg])=>{const by={};(reg.assets||[]).forEach(a=>by[a.slug]=a);
  const fallbackRoute={'rbctc-journal':'/rbctc','rbctc-portal':'/rbctc'};const regAlias={'pingradar':'dpradar','rede-em-foco':'dpnetcontrol','higiene-digital':'aegis-core','silencio-total':'aegis-core','turnocerto':'dp-shift-ops','margem-livre':'fiscal-margem','kineticpulse':'kinetic-pulse','arquivo-facil':'dp-files'};
- document.getElementById('count').textContent=ft.apps.length+' aplicativo(s) pronto(s) para Fire TV.';
- document.getElementById('grid').innerHTML=ft.apps.map(a=>{const r=by[a.slug]||by[regAlias[a.slug]]||{};
-  const route=r.route||fallbackRoute[a.slug]||'/';
-  const ver=a.validated_version||a.version||'';const cat=(r.apk_version||'').replace(/^v/,'');const catNote=(cat&&ver&&cat!==ver)?` · catálogo v${cat} (ainda não validada nesta versão)`:'';
-  const dl=`<a href="/solicitar-demonstracao?app=${a.slug}">Solicite demonstração</a>`;
-  return `<article class="card"><span class="badge">📺 Pronto para Fire TV</span><h2>${a.name}</h2>
-  <p>${r.summary||''}</p><p>Versão validada v${ver} · validado em ${a.validated}${catNote}</p>
-  <a href="${route}">Ver o aplicativo →</a>${dl}</article>`;}).join('');})
+ document.getElementById('count').textContent=ft.apps.length+' aplicativo(s) pronto(s) para Fire TV, separados por tipo e com o logo de cada um.';
+ const tipo=r=>{const c=(r.category||'')+' '+(r.cat_key||'');
+  if(/jogo|game/i.test(c))return '🎮 Jogos';
+  if(/stream|v[ií]deo|m[ií]dia|live|tv|foto|design|capa/i.test(c))return '🎬 Vídeo e mídia';
+  if(/seguran|rede|privacidade|diagn/i.test(c))return '🛡️ Segurança e rede';
+  if(/ci[eê]ncia|educa|idioma/i.test(c))return '🔬 Ciência e educação';
+  if(/comercial|varejo|opera|fiscal|finan|gest/i.test(c))return '🏪 Comercial e operações';
+  if(/casa|iot|cervej/i.test(c))return '🏠 Casa e cervejaria';
+  return '🧰 Produção e utilidades';};
+ const grupos={};
+ ft.apps.forEach(a=>{const r=by[a.slug]||by[regAlias[a.slug]]||{};const t=tipo(r);(grupos[t]=grupos[t]||[]).push([a,r]);});
+ const ordem=['🎮 Jogos','🎬 Vídeo e mídia','🧰 Produção e utilidades','🛡️ Segurança e rede','🏪 Comercial e operações','🔬 Ciência e educação','🏠 Casa e cervejaria'];
+ const card=([a,r])=>{const route=(r.route||fallbackRoute[a.slug]||'/').replace(/^(\/projetos\/[a-z0-9-]+)$/,'$1.html');
+  const ver=a.validated_version||a.version||'';const cat=(r.apk_version||'').replace(/^v/,'');
+  const catNote=(cat&&ver&&cat!==ver)?` · catálogo v${cat} (ainda não validada nesta versão)`:'';
+  const logo=r.logo||r.cover||'/assets/dp-jogos.webp';
+  return `<article class="card"><img src="${logo}" alt="Logo ${a.name}" width="72" height="72" loading="lazy" style="border-radius:18px;object-fit:cover;background:#fff">
+  <h2>${a.name}</h2><span class="badge">📺 Pronto para Fire TV</span>
+  <p>${r.category||''}</p><p>${r.summary||''}</p><p>Versão validada v${ver} · validado em ${a.validated}${catNote}</p>
+  <a href="${route}">Ver o aplicativo →</a><a href="/solicitar-demonstracao.html?app=${a.slug}">Solicite demonstração</a></article>`;};
+ document.getElementById('tipos').innerHTML=ordem.filter(t=>grupos[t]).map(t=>`<a href="#tipo-${t.replace(/[^a-z]/gi,'')}" style="color:#00F2FE;font-weight:800;border:1px solid #12344A;border-radius:999px;padding:10px 16px;text-decoration:none">${t} (${grupos[t].length})</a>`).join('');
+ document.getElementById('grid').innerHTML=ordem.filter(t=>grupos[t]).map(t=>
+  `<section id="tipo-${t.replace(/[^a-z]/gi,'')}"><h2 style="margin:34px 0 4px">${t} <small style="color:#9FB8C8">(${grupos[t].length})</small></h2><div class="grid">${grupos[t].map(card).join('')}</div></section>`).join('');
+})
 .catch(()=>{document.getElementById('count').textContent='Não foi possível carregar a lista agora.';});
 </script><script src="/assets/js/dp-padrao.js?v=1"></script><script src="/assets/js/dp-moderno.js?v=1" defer></script>
-</body></html>
+<script src="/assets/js/dp-padrao-2026.js?v=1" defer></script></body></html>

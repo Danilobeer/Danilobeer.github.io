@@ -1,0 +1,28 @@
+/* Padronização portal 25/12/2026 — camada compartilhada */
+:root{--dp-navy:#091a32;--dp-cyan:#00f2fe;--dp-gold:#f2b705}
+html{-webkit-text-size-adjust:100%}
+img{max-width:100%}
+a{cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--dp-gold);outline-offset:2px}
+.dp-strip{position:sticky;top:0;z-index:999;display:flex;gap:14px;align-items:center;flex-wrap:wrap;
+ background:linear-gradient(90deg,#071426,#0b2142);color:#eaf4ff;padding:9px 16px;
+ font:600 14px/1.35 system-ui,-apple-system,'Segoe UI',sans-serif;border-bottom:2px solid var(--dp-cyan)}
+.dp-strip a{color:#eaf4ff;text-decoration:none;padding:6px 8px;border-radius:8px}
+.dp-strip a:hover{background:rgba(0,242,254,.16);color:#fff}
+.dp-strip .dp-brand{font-weight:900;letter-spacing:.02em}
+.dp-strip .dp-brand b{color:var(--dp-cyan)}
+.dp-strip .dp-sp{margin-left:auto;font-weight:500;opacity:.85;font-size:13px}
+.dp-strip.games{background:linear-gradient(90deg,#12082e,#1d0b4a);border-bottom-color:var(--dp-gold)}
+.dp-strip.games .dp-brand b{color:var(--dp-gold)}
+@media(max-width:640px){.dp-strip{gap:6px;padding:8px 10px;font-size:13px}.dp-strip .dp-sp{display:none}}
+.dp-cfg{position:fixed;right:14px;bottom:76px;z-index:300;font-family:system-ui,sans-serif}
+.dp-cfg-btn{min-height:46px;padding:10px 16px;border-radius:999px;border:2px solid #f2b705;background:#091a32;color:#fff;font-weight:800;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.dp-cfg-panel{position:absolute;right:0;bottom:56px;width:280px;background:#0b2142;color:#eaf4ff;border:1px solid rgba(0,242,254,.5);border-radius:16px;padding:16px;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.dp-cfg-panel[hidden]{display:none!important}
+.dp-cfg-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.dp-cfg-row button{min-height:44px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-weight:700;cursor:pointer}
+.dp-cfg-row button[aria-pressed="true"]{background:#f2b705;color:#091a32;border-color:#f2b705}
+html[data-theme="dark"] body{background:#071426!important;color:#eaf4ff}
+html[data-theme="light"] body{background:#f6f8fc!important;color:#12233f}
+#intro,.intro-overlay,.splash{pointer-events:none!important}
+#intro button,#intro a{pointer-events:auto!important}
