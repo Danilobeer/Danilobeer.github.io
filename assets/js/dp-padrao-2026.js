@@ -10,7 +10,7 @@
    d.setAttribute('aria-label',isGame?'DP Games — marca do Grupo DP':'Portal DPCorp');
    d.innerHTML='<a class="dp-brand" href="'+(isGame?'/games':'/')+'">'+(isGame?'🎮 DP <b>Games</b> · marca do Grupo DP':'<b>DPCorp</b> · Grupo DP')+'</a>'
      +'<a href="/">Início</a><a href="/aplicativos">Aplicativos</a><a href="/games">Games</a>'
-     +'<a href="/piracidade">Notícias</a><a href="/portfolio">Marcas</a>'
+     +'<a href="/piracidade">Notícias</a><a href="/portfolio.html">Marcas</a><a href="/sobre.html">Sobre</a>'
      +'<span class="dp-sp">São Paulo, SP, Brasil · <span data-dp-clock></span></span>';
    document.body.insertBefore(d,document.body.firstChild);
    clock(d.querySelector('[data-dp-clock]'));
@@ -74,7 +74,7 @@
    '<a href="https://www.youtube.com/@grupodpcorp" target="_blank" rel="noopener">YouTube @grupodpcorp</a>'+
    '<p>São Paulo, SP, Brasil · <span data-dp-clock></span></p></div>'+
    '</div><div class="dp-rodape-base">© DPCorp · Grupo DP — marcas independentes, sem misturar identidades. '+
-   '<a href="/">Início</a> · <a href="/portfolio.html">Sobre o grupo</a></div>';
+   '<a href="/">Início</a> · <a href="/sobre.html">Sobre</a> · <a href="/portfolio.html">Sobre o grupo</a></div>';
   document.body.appendChild(f);
  });
 })();
