@@ -285,9 +285,13 @@
     #frentes .frentes-grid::-webkit-scrollbar{height:8px}#frentes .frentes-grid::-webkit-scrollbar-track{background:rgba(255,255,255,.07);border-radius:99px}#frentes .frentes-grid::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#00c2d1,#38bdf8);border-radius:99px}
     #frentes .frente-card{flex:0 0 min(310px,82vw);scroll-snap-align:start}
     #frentes .section-desc{margin-bottom:18px}
+    #frentes .frente-logo{animation:dpLogoFloat 4.5s ease-in-out infinite;will-change:transform,filter}
+    #frentes .frente-card:nth-child(2n) .frente-logo{animation-delay:-1.1s}
+    #frentes .frente-card:nth-child(3n) .frente-logo{animation-delay:-2.2s}
+    #frentes .frente-card:hover .frente-logo{animation-duration:1.6s}
     @media(max-width:960px){.hero{grid-template-columns:1fr;text-align:left;padding:42px 20px 34px;gap:18px}.hero-emblem-card{order:-1}.hero-emblem-card img{width:min(300px,82vw);max-width:300px}.nav-container{height:78px;padding:0 16px}.brand-logo{width:54px;height:54px}}
     @media(max-width:640px){.brand-name{font-size:1.2rem}.brand-sub{display:none}.hero h1{font-size:2.15rem}.hero-actions .btn{flex:1 1 100%}.kpi-grid{gap:10px}.kpi{padding:14px}}
-    @media(prefers-reduced-motion:reduce){.brand-logo,.hero-emblem-card img,.hero-emblem-card::before{animation:none!important}}
+    @media(prefers-reduced-motion:reduce){.brand-logo,.hero-emblem-card img,.hero-emblem-card::before,#frentes .frente-logo{animation:none!important}}
   </style>
 </head>
 <body>
