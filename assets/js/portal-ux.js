@@ -236,32 +236,13 @@ window.DPCORP_TOTAL_ASSETS = 85;
     });
   }
 
-  /* 7. PWA Offline-First (Service Worker + Botão Instalar) */
+  /* 7. PWA Offline-First (Service Worker; sem botão de instalar — ordem do Danilo 25/12/2026) */
   function initPWA() {
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
       });
     }
-    let deferredPrompt = null;
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      if (document.getElementById('dpPwaInstallBtn')) return;
-      const btn = document.createElement('button');
-      btn.id = 'dpPwaInstallBtn';
-      btn.type = 'button';
-      btn.textContent = '📲 Instalar App DPCorp';
-      btn.style.cssText = 'position:fixed;bottom:18px;left:18px;z-index:80;padding:10px 16px;border-radius:999px;border:1px solid rgba(0,242,254,0.55);background:rgba(10,17,31,0.92);color:#00F2FE;font-family:Inter,sans-serif;font-size:0.8rem;font-weight:700;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,0.45);backdrop-filter:blur(8px);';
-      btn.addEventListener('click', async () => {
-        if (!deferredPrompt) return;
-        deferredPrompt.prompt();
-        try { await deferredPrompt.userChoice; } catch (_) {}
-        deferredPrompt = null;
-        btn.remove();
-      });
-      document.body.appendChild(btn);
-    });
   }
 
   /* 8. Barra de Progresso Neon no Topo */
