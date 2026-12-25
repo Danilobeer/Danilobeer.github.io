@@ -57,6 +57,14 @@
       "status": "em_breve",
       "requisito_cadastro": false,
       "nota": "Conta em criação pelo Danilo; preencher handle e url aqui quando existir — não inventar arroba."
+    },
+    {
+      "rede": "LinkedIn",
+      "handle": null,
+      "url": null,
+      "status": "em_breve",
+      "requisito_cadastro": false,
+      "nota": "Página DPCorp ainda não criada: limite de criação de páginas do LinkedIn em 24/12/2026, aguardar 7 dias. Não inventar URL."
     }
   ],
   "portfolio": {
@@ -76,7 +84,12 @@
         "youtube_status": "ativo",
         "x": null,
         "x_handle": null,
-        "x_status": "em_breve"
+        "x_status": "em_breve",
+        "linkedin": null,
+        "linkedin_status": "em_breve",
+        "linkedin_nota": "Limite de criação de páginas do LinkedIn em 24/12/2026; aguardar 7 dias.",
+        "threads": null,
+        "threads_status": "em_breve"
       },
       {
         "nome": "Look Beer® / Look BrewLab 4.0",
@@ -92,19 +105,29 @@
         "youtube_status": "em_breve",
         "x": null,
         "x_handle": null,
-        "x_status": "em_breve"
+        "x_status": "em_breve",
+        "threads": "https://www.threads.net/@lookbeeroficial",
+        "threads_handle": "@lookbeeroficial",
+        "threads_status": "ativo",
+        "linkedin": null,
+        "linkedin_status": "em_breve"
       },
       {
         "nome": "RBCTC — Revista Brasileira de Ciência e Tecnologia Cervejeira",
         "tipo": "revista científica Diamond Open Access",
         "selo": "Projeto independente do grupo",
+        "logo_url": "https://danilobeer.github.io/assets/logos/rbctc.webp",
+        "logo_alt": "Logotipo RBCTC — hexágono molecular branco com nós laranja e centro verde sobre azul-marinho",
+        "capa_url": "https://danilobeer.github.io/assets/rbctc-capa.webp",
+        "capa_alt": "Capa RBCTC — Revista Brasileira de Ciência e Tecnologia Cervejeira, Diamond Open Access",
+        "identidade_nota": "Logo e capa próprios da RBCTC (kit social), separados de Look Beer® e das demais frentes; mesma arte no portal, no portfólio e no Facebook.",
         "url": "https://danilobeer.github.io/rbctc",
         "endereco_temporario": true,
         "nota": "Portal próprio da revista em endereço temporário dentro do portal do grupo; domínio definitivo e ISSN em preparação. Independência editorial mantida.",
         "email": "revistarbctc@gmail.com",
         "instagram": "https://www.instagram.com/rbctc.oficial/",
         "instagram_handle": "@rbctc.oficial",
-        "facebook": null,
+        "facebook": "https://www.facebook.com/profile.php?id=61597684514816",
         "youtube": "https://www.youtube.com/@rbctc.oficial",
         "youtube_handle": "@rbctc.oficial",
         "youtube_status": "ativo",
@@ -113,7 +136,11 @@
         "threads_status": "ativo",
         "x": null,
         "x_handle": null,
-        "x_status": "em_breve"
+        "x_status": "em_breve",
+        "facebook_nome_pagina": "RBCTC Revista",
+        "facebook_status": "ativo",
+        "linkedin": null,
+        "linkedin_status": "em_breve"
       },
       {
         "nome": "PiraCidade",
@@ -124,7 +151,7 @@
         "nota": "Veículo privado, sem vínculo com a Prefeitura; endereço temporário dentro do portal do grupo, domínio definitivo em breve.",
         "endereco_temporario": true,
         "instagram_handle": "@piracidadeoficial",
-        "facebook": null,
+        "facebook": "https://www.facebook.com/piracidadeoficial",
         "youtube": "https://www.youtube.com/@piracidadeoficial",
         "youtube_handle": "@piracidadeoficial",
         "youtube_status": "ativo",
@@ -133,7 +160,38 @@
         "threads_status": "ativo",
         "x": null,
         "x_handle": null,
-        "x_status": "em_breve"
+        "x_status": "em_breve",
+        "facebook_handle": "@piracidadeoficial",
+        "facebook_status": "ativo",
+        "linkedin": "https://www.linkedin.com/company/piracidade/",
+        "linkedin_status": "ativo",
+        "linkedin_id": "145662947"
+      },
+      {
+        "nome": "Novelinhas Verticais",
+        "tipo": "novelas verticais",
+        "selo": "Projeto independente do grupo",
+        "url": "https://www.youtube.com/@novelinhas.verticais",
+        "instagram": "https://www.instagram.com/novelinhas.verticais/",
+        "instagram_handle": "@novelinhas.verticais",
+        "facebook": "https://www.facebook.com/profile.php?id=61597718112958",
+        "facebook_status": "ativo",
+        "youtube": "https://www.youtube.com/@novelinhas.verticais",
+        "youtube_handle": "@novelinhas.verticais",
+        "youtube_status": "ativo",
+        "tiktok": "https://www.tiktok.com/@novelas.dp",
+        "tiktok_handle": "@novelas.dp",
+        "tiktok_status": "ativo",
+        "threads": "https://www.threads.net/@novelinhas.verticais",
+        "threads_handle": "@novelinhas.verticais",
+        "threads_status": "ativo",
+        "linkedin": "https://www.linkedin.com/company/novelinhas-verticais/",
+        "linkedin_status": "ativo",
+        "linkedin_id": "145655334",
+        "x": null,
+        "x_handle": null,
+        "x_status": "em_breve",
+        "nota": "Novelas verticais todo dia — Drama, Romance, Reviravolta. São Paulo/SP no LinkedIn."
       },
       {
         "nome": "Projeto Olhar Atento",
@@ -185,6 +243,12 @@
         "frente": "PiraCidade",
         "handle": "@piracidadeoficial",
         "url": "https://www.youtube.com/@piracidadeoficial",
+        "status": "ativo"
+      },
+      {
+        "frente": "Novelinhas Verticais",
+        "handle": "@novelinhas.verticais",
+        "url": "https://www.youtube.com/@novelinhas.verticais",
         "status": "ativo"
       }
     ]
@@ -256,6 +320,60 @@
         "handle": null,
         "url": null,
         "status": "em_breve"
+      }
+    ]
+  },
+  "canais_linkedin": {
+    "nota": "Páginas criadas e verificadas em 24/12/2026; DPCorp bloqueada por limite de criação, aguardar 7 dias.",
+    "frentes": [
+      {
+        "frente": "PiraCidade",
+        "url": "https://www.linkedin.com/company/piracidade/",
+        "id": "145662947",
+        "status": "ativo"
+      },
+      {
+        "frente": "Novelinhas Verticais",
+        "url": "https://www.linkedin.com/company/novelinhas-verticais/",
+        "id": "145655334",
+        "status": "ativo"
+      },
+      {
+        "frente": "DPCorp",
+        "url": null,
+        "status": "em_breve",
+        "nota": "Limite de criação de páginas; aguardar 7 dias a partir de 24/12/2026."
+      }
+    ]
+  },
+  "canais_facebook": {
+    "nota": "Páginas conferidas 24/12/2026.",
+    "frentes": [
+      {
+        "frente": "DPCorp",
+        "url": "https://www.facebook.com/profile.php?id=61597219213300",
+        "status": "ativo"
+      },
+      {
+        "frente": "Look Beer®",
+        "url": "https://www.facebook.com/profile.php?id=61581573397743",
+        "status": "ativo"
+      },
+      {
+        "frente": "RBCTC Revista",
+        "url": "https://www.facebook.com/profile.php?id=61597684514816",
+        "status": "ativo"
+      },
+      {
+        "frente": "PiraCidade",
+        "url": "https://www.facebook.com/piracidadeoficial",
+        "handle": "@piracidadeoficial",
+        "status": "ativo"
+      },
+      {
+        "frente": "Novelinhas Verticais",
+        "url": "https://www.facebook.com/profile.php?id=61597718112958",
+        "status": "ativo"
       }
     ]
   }
