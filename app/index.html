@@ -6,11 +6,9 @@
   <title>Super App DPCorp v2.0 — Ecossistema Unificado (Mobile &amp; Desktop)</title>
   <meta name="description" content="Aplicativo unificado DPCorp v2.0: 86 ativos públicos, consoles operacionais offline-first com tela dividida, gráficos interativos, backup geral e configurações adaptativas." />
   <meta name="theme-color" content="#03060D" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="icon" type="image/webp" href="https://danilobeer.github.io/assets/logo-mark.webp" />
   <link rel="apple-touch-icon" href="https://danilobeer.github.io/icon-192.png" />
-  <link rel="manifest" href="https://danilobeer.github.io/manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -668,7 +666,6 @@
         </div>
         <div class="topbar-right">
           <span id="orientBadge" class="pill-badge">DESKTOP</span>
-          <button id="btnInstallApp" type="button" class="icon-btn hidden">📲 Instalar</button>
           <button id="btnFullscreen" type="button" class="icon-btn" title="Tela Cheia">⛶</button>
           <button id="btnQuickLock" type="button" class="icon-btn hidden" title="Bloquear com PIN">🔒</button>
         </div>
@@ -1560,20 +1557,6 @@
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {}));
     }
-    let deferredPrompt = null;
-    window.addEventListener('beforeinstallprompt', e => {
-      e.preventDefault();
-      deferredPrompt = e;
-      document.getElementById('btnInstallApp').classList.remove('hidden');
-    });
-    document.getElementById('btnInstallApp').addEventListener('click', async () => {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      try { await deferredPrompt.userChoice; } catch (_) {}
-      deferredPrompt = null;
-      document.getElementById('btnInstallApp').classList.add('hidden');
-    });
-
     window.addEventListener('resize', updateOrientBadge);
     window.addEventListener('orientationchange', updateOrientBadge);
 
