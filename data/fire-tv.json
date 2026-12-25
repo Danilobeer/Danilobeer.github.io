@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "badge": "Pronto para Fire TV",
   "criterio": "Validacao D-pad real (setas/OK/Voltar) em 1920x1080 + celular 412px, sem erros JS.",
   "apps": [
@@ -398,14 +398,6 @@
     {
       "slug": "linha-certa",
       "name": "Linha Certa",
-      "version": "1.1.0",
-      "validated": "2026-12-16",
-      "method": "D-pad 1920x1080 + celular 412px, zero erro JS",
-      "validated_version": "1.1.0"
-    },
-    {
-      "slug": "mesa-de-jogos",
-      "name": "Mesa de Jogos",
       "version": "1.1.0",
       "validated": "2026-12-16",
       "method": "D-pad 1920x1080 + celular 412px, zero erro JS",

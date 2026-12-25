@@ -1,12 +1,12 @@
 {
   "app": "Mesa de Jogos",
   "package": "br.com.dpcorp.dpjogos",
-  "version": "1.1.2",
-  "versionName": "1.1.2",
-  "versionCode": 12,
-  "date": "2026-12-23",
-  "apk": "DPJogos-v1.1.2-SemAuth.apk",
-  "changelog": "Mesa de Jogos v1.1.2: ícone adaptativo (adaptive icon) no padrão Android, mesma identidade Mesa de Feltro. Atualização pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
+  "version": "1.1.3",
+  "versionName": "1.1.3",
+  "versionCode": 13,
+  "date": "2026-12-25",
+  "apk": "DPJogos-v1.1.3-SemAuth.apk",
+  "changelog": "Mesa de Jogos v1.1.3: abertura animada com o logo da Mesa de Jogos ao abrir o app (cerca de 2 segundos, toque ou OK para pular). Atualização pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
   "apkSize": 2663275,
-  "sha256": "bd4146d81439a5191521708838b9eff34f05ba7fcfcbbdeb2fcaff2a77dd8b2e"
+  "sha256": "28b4539d3ddd282550725d95b488a6f992c71bea8a806ac21d17496c0dad3867"
 }
