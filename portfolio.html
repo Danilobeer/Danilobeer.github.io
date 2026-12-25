@@ -64,7 +64,7 @@
     h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; margin-bottom: 14px; }
     h1 .grad { background: linear-gradient(90deg, #00f2fe 0%, #60a5fa 55%, #818cf8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .lead { color: #9aa7bd; font-size: 1.02rem; max-width: 760px; }
-    .frentes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; padding: 40px 0 8px; }
+    .frentes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; padding: 40px 0 8px; }
     .frente { border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.09); background: #0b1221; display: flex; flex-direction: column; }
     .frente-top { padding: 26px 26px 20px; display: flex; align-items: center; gap: 18px; min-height: 132px; }
     .frente-top img.logo { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; flex-shrink: 0; }
@@ -99,7 +99,9 @@
     .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
     .footer-links a { text-decoration: none; color: #9aa7bd; }
     .footer-links a:hover { color: #00f2fe; }
-    @media (max-width: 900px) { .frentes { grid-template-columns: 1fr; } .nav-links { display: none; } }
+    @media (max-width: 1100px) { .frentes { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 900px) { .nav-links { display: none; } }
+    @media (max-width: 640px) { .frentes { grid-template-columns: 1fr; } }
   </style>
   <link rel="stylesheet" href="/assets/css/padrao-home.css?v=1" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9209781354318912" crossorigin="anonymous"></script>
