@@ -52,7 +52,7 @@
  document.addEventListener('DOMContentLoaded',function(){
   if(document.querySelector('.dp-rodape-grupo'))return;
   var f=document.createElement('footer');f.className='dp-rodape-grupo';
-  f.innerHTML='<div class="dp-rodape-in">'+
+  var faixa='<span>85 ativos</span><span>83 públicos</span><span>41 games</span><span>42 aplicativos</span><span>9 marcas</span><span>16 livros</span><span>226 notícias PiraCidade</span><span>40 artigos RBCTC</span><span>80 prontos para Fire TV</span>';f.innerHTML='<div class="dp-contadores-faixa" aria-label="Contadores do grupo"><div class="dp-contadores-trilho">'+faixa+faixa+'</div></div><div class="dp-rodape-in">'+
    '<div class="dp-rodape-col"><strong>DPCorp · Grupo DP</strong>'+
    '<p>Um grupo, nove marcas com identidade própria: tecnologia, cerveja artesanal, ciência aberta, jornalismo regional, novelas verticais, livros, games e causa social. Grupo sediado em São Paulo, SP, Brasil.</p>'+
    '<p><b>85</b> ativos · <b>83</b> públicos · <b>41</b> games · <b>9</b> marcas</p></div>'+

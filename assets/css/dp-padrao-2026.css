@@ -35,3 +35,14 @@ html[data-theme="light"] body{background:#f6f8fc!important;color:#12233f}
 .dp-rodape-col a:hover{text-decoration:underline;color:#00f2fe}
 .dp-rodape-base{max-width:1200px;margin:28px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#93a9c6}
 .dp-rodape-base a{color:#00f2fe;font-weight:800}
+
+.dp-rodape-grupo{padding:22px 18px 76px;margin-top:34px}
+.dp-rodape-in{gap:18px}
+.dp-rodape-col{gap:6px}
+.dp-contadores-faixa{overflow:hidden;border-top:1px solid rgba(242,183,5,.5);border-bottom:1px solid rgba(242,183,5,.5);margin:0 0 18px;padding:8px 0}
+.dp-contadores-trilho{display:flex;gap:44px;width:max-content;animation:dpContadores 26s linear infinite;font-weight:900;color:#f2b705;white-space:nowrap}
+.dp-contadores-faixa:hover .dp-contadores-trilho{animation-play-state:paused}
+@keyframes dpContadores{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.dp-contadores-trilho{animation:none}}
+
+.dp-strip{padding:6px 14px!important;font-size:.85rem!important}
