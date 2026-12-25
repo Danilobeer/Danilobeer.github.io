@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Atualizações — Histórico do Ecossistema DPCorp</title>
-  <meta name="description" content="Histórico cronológico das atualizações dos projetos e APKs do Grupo DP, do mais antigo ao mais recente." />
+  <meta name="description" content="Histórico cronológico das atualizações dos projetos e APKs do Grupo DP, das mais recentes às mais antigas." />
   <meta name="theme-color" content="#03060d" />
   <link rel="canonical" href="https://danilobeer.github.io/atualizacoes" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -171,13 +171,26 @@
       }
       main, .wrap { padding-left: 16px !important; padding-right: 16px !important; }
     }
+    .upd-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 4px}
+    .upd-sum{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:16px;padding:16px 18px}
+    .upd-sum strong{display:block;font-size:1.55rem;line-height:1.1;color:var(--text-primary)}
+    .upd-sum span{font-size:.82rem;color:var(--text-secondary)}
+    .upd-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+    .upd-controls select{padding:10px 14px;border-radius:999px;border:1px solid var(--border-subtle);background:var(--bg-card);color:var(--text-primary);font:inherit;font-size:.9rem;max-width:100%}
+    .upd-clear{padding:10px 16px;border-radius:999px;border:1px solid var(--border-subtle);background:transparent;color:var(--text-primary);cursor:pointer;font:inherit;font-size:.9rem}
+    .upd-pager{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:22px 0 4px}
+    .upd-pager button{padding:11px 20px;border-radius:999px;border:1px solid var(--border-subtle);background:var(--bg-card);color:var(--text-primary);cursor:pointer;font:inherit;font-weight:700}
+    .upd-pager button:disabled{opacity:.4;cursor:default}
+    .upd-date{font-size:.78rem;color:var(--text-muted)}
+    @media(max-width:700px){.upd-summary{grid-template-columns:repeat(2,1fr)}.upd-controls select,.upd-clear{flex:1 1 150px}}
+
   </style>
   <link rel="manifest" href="/manifest.webmanifest" />
-  <meta property="og:description" content="Histórico cronológico das atualizações dos projetos e APKs do Grupo DP, do mais antigo ao mais recente." />
+  <meta property="og:description" content="Histórico cronológico das atualizações dos projetos e APKs do Grupo DP, das mais recentes às mais antigas." />
   <meta property="og:url" content="https://danilobeer.github.io/atualizacoes" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Atualizações — DPCorp" />
-  <meta name="twitter:description" content="Histórico cronológico das atualizações dos projetos e APKs do Grupo DP, do mais antigo ao mais recente." />
+  <meta name="twitter:description" content="Histórico cronológico das atualizações dos projetos e APKs do Grupo DP, das mais recentes às mais antigas." />
   <meta name="twitter:image" content="https://danilobeer.github.io/icon-512.png" />
 <style>
 /* Abas Novidades / Atualizações */
@@ -286,7 +299,7 @@
     "name": "DPCorp — Grupo DP",
     "url": "https://danilobeer.github.io/"
   },
-  "description": "Histórico cronológico das atualizações dos projetos e APKs do Grupo DP, do mais antigo ao mais recente."
+  "description": "Histórico cronológico das atualizações dos projetos e APKs do Grupo DP, das mais recentes às mais antigas."
 }
   </script>
   <link rel="stylesheet" href="/assets/css/padrao-home.css?v=1" />
@@ -373,20 +386,21 @@
 
     <nav class="breadcrumb"><a href="/">Início</a> <span>›</span> <span style="color:var(--text-primary);">Atualizações</span></nav>
 
-    <span class="tag">// Changelog · Do mais antigo ao mais recente</span>
+    <span class="tag">// Changelog · Mais recentes primeiro</span>
     <h1>Atualizações do ecossistema</h1>
     <p style="color:var(--text-secondary);max-width:680px;">
       O histórico de atualizações dos projetos e APKs do Grupo DP, em ordem cronológica —
-      do mais antigo ao mais recente. <strong style="color:var(--text-primary);">O último item da lista é sempre a atualização mais recente.</strong>
+      das mais recentes às mais antigas. <strong style="color:var(--text-primary);">O último item da lista é sempre a atualização mais recente.</strong>
       Conforme novos lançamentos e atualizações forem acontecendo, a lista cresce no fim. Use a busca e os filtros para achar um projeto, e toque num dia para recolher ou expandir os registros dele.
     </p>
 
 
+    <div class="upd-summary" id="updSummary" aria-label="Resumo do histórico"></div>
     <div class="upd-toolbar">
       <label class="upd-search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
         <input id="updSearch" type="search" placeholder="Buscar por projeto, versão ou palavra…" aria-label="Buscar nas atualizações" />
       </label>
-      <button type="button" class="upd-jump" id="updJumpLatest">★ Ir para a mais recente ↓</button>
+      <button type="button" class="upd-jump" id="updJumpLatest">★ Mais recentes</button>
     </div>
     <div class="news-filters" role="group" aria-label="Filtrar atualizações por tipo" style="margin-top:14px;">
       <button class="filter-btn active" data-upd-filter="todos" type="button">Todos</button>
@@ -395,13 +409,22 @@
       <button class="filter-btn" data-upd-filter="portal" type="button">Portal</button>
     </div>
 
+    <div class="upd-controls">
+      <select id="updDate" aria-label="Filtrar por dia"><option value="">Todos os dias</option></select>
+      <select id="updOrder" aria-label="Ordem do histórico">
+        <option value="desc">Mais recentes primeiro</option>
+        <option value="asc">Mais antigas primeiro</option>
+      </select>
+      <button type="button" class="upd-clear" id="updClear">Limpar busca e filtros</button>
+    </div>
+    <div id="updatesCount" class="news-count" role="status" aria-live="polite">Carregando histórico…</div>
     <div id="updatesList" class="upd-list"></div>
-    <div id="updatesCount" class="news-count">Carregando histórico…</div>
+    <nav class="upd-pager" id="updPager" aria-label="Paginação das atualizações"></nav>
     <noscript><div class="card"><p>Ative o JavaScript para ver o histórico de atualizações, ou consulte o <a href="/feed.xml" style="color:#00f2fe;">feed RSS</a>.</p></div></noscript>
 
     <div class="note-card">
       <h2>📋 Como esta aba é mantida</h2>
-      <p>Cada atualização nova entra no fim da lista, no arquivo <code>data/atualizacoes.json</code> — a página se atualiza sozinha, sem precisar reescrever o HTML. Lançamentos de apps e jogos novos aparecem primeiro na aba <a href="/novidades" style="color:#00f2fe;">Novidades</a>.</p>
+      <p>Cada atualização nova entra no arquivo <code>data/atualizacoes.json</code> — a página se atualiza sozinha, sem precisar reescrever o HTML. Lançamentos de apps e jogos novos aparecem primeiro na aba <a href="/novidades" style="color:#00f2fe;">Novidades</a>.</p>
       <p>As atualizações também são publicadas no <a href="/feed.xml" style="color:#00f2fe;">feed RSS</a> do portal.</p>
     </div>
 
@@ -425,7 +448,7 @@
       </div>
     </div>
   </footer>
-  <script src="/assets/js/novidades.js?v=9" defer></script>
+  <script src="/assets/js/novidades.js?v=10" defer></script>
   <script src="/assets/js/nav.js?v=11" defer></script>
   <script src="/assets/js/i18n.js?v=11" defer></script>
   <script src="/assets/js/portal-ux.js?v=2" defer></script>

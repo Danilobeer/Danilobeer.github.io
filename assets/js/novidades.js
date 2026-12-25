@@ -150,54 +150,79 @@
       esc(initials(it.title)) + "</span>" + img + "</span>";
   }
 
-  var updState = { items: [], kind: "todos", q: "", expanded: {} };
-
+  var updState = { items: [], kind: "todos", q: "", date: "", order: "desc", page: 1, perPage: 10 };
+  function updKind(it) {
+    var k = it.kind || "";
+    if (k === "lancamento") return "novo";
+    if (k === "atualizado") return "atualizacao";
+    if (KIND[k]) return k;
+    return /portal/i.test(it.categoria || "") ? "portal" : "atualizacao";
+  }
+  function normalizeUpd(it) {
+    return { title: it.title || it.titulo || "Atualização", version: it.version || "",
+      date: it.date || it.data || "", route: it.route || it.link || "",
+      changes: it.changes || it.texto || "", kind: updKind(it) };
+  }
   function renderAtualizacoes() {
     var list = document.getElementById("updatesList");
     var count = document.getElementById("updatesCount");
+    var pager = document.getElementById("updPager");
+    var summary = document.getElementById("updSummary");
     if (!list) return;
-    var items = updState.items;
-    var lastIdx = items.length - 1;
-    var filtering = updState.kind !== "todos" || !!updState.q;
-    var visible = items.map(function (it, i) {
-      var ok = (updState.kind === "todos" || it.kind === updState.kind) &&
-        (!updState.q || norm(it.title + " " + (it.version || "") + " " + (it.changes || "")).indexOf(updState.q) !== -1);
-      return ok ? i : -1;
-    }).filter(function (i) { return i >= 0; });
-
-    if (count) count.textContent = filtering
-      ? visible.length + " de " + items.length + " registros (filtro ativo)"
-      : items.length + " registros · do mais antigo ao mais recente";
-
+    var items = updState.items, lastIdx = items.length - 1;
+    if (summary && !summary.dataset.done) {
+      var byKind = { atualizacao: 0, novo: 0, portal: 0 }, days = {};
+      items.forEach(function (it) { byKind[it.kind]++; if (it.date) days[it.date] = 1; });
+      summary.innerHTML =
+        '<div class="upd-sum"><strong>' + items.length + '</strong><span>registros no histórico</span></div>' +
+        '<div class="upd-sum"><strong>' + byKind.atualizacao + '</strong><span>atualizações</span></div>' +
+        '<div class="upd-sum"><strong>' + byKind.novo + '</strong><span>lançamentos/novos</span></div>' +
+        '<div class="upd-sum"><strong>' + Object.keys(days).length + '</strong><span>dias registrados</span></div>';
+      summary.dataset.done = "1";
+      var sel = document.getElementById("updDate");
+      if (sel) Object.keys(days).sort().reverse().forEach(function (d) {
+        var n = items.filter(function (it) { return it.date === d; }).length;
+        var o = document.createElement("option"); o.value = d;
+        o.textContent = fmtDayLong(d) + " (" + n + ")"; sel.appendChild(o);
+      });
+    }
+    var visible = items.map(function (it, i) { return i; }).filter(function (i) {
+      var it = items[i];
+      return (updState.kind === "todos" || it.kind === updState.kind) &&
+        (!updState.date || it.date === updState.date) &&
+        (!updState.q || norm(it.title + " " + it.version + " " + it.changes + " " + it.date).indexOf(updState.q) !== -1);
+    });
+    if (updState.order === "desc") visible.reverse();
+    var pages = Math.max(1, Math.ceil(visible.length / updState.perPage));
+    if (updState.page > pages) updState.page = pages;
+    var from = (updState.page - 1) * updState.perPage;
+    var pageIdx = visible.slice(from, from + updState.perPage);
+    if (count) count.textContent = visible.length
+      ? "Mostrando " + (from + 1) + "–" + (from + pageIdx.length) + " de " + visible.length +
+        " registros · página " + updState.page + " de " + pages + " · " + items.length + " no histórico"
+      : "Nenhum registro encontrado";
     if (!visible.length) {
       list.innerHTML = '<div class="card"><p>Nenhum registro encontrado. Limpe a busca ou troque o filtro para ver o histórico completo.</p></div>';
+      if (pager) pager.innerHTML = "";
       return;
     }
-
-    // Agrupa por dia preservando a ordem cronológica do arquivo.
     var groups = [], byDate = {};
-    visible.forEach(function (i) {
+    pageIdx.forEach(function (i) {
       var d = items[i].date || "";
       if (!byDate[d]) { byDate[d] = { date: d, idx: [] }; groups.push(byDate[d]); }
       byDate[d].idx.push(i);
     });
-    var openFrom = Math.max(0, groups.length - 2); // 2 dias mais recentes abertos
-
-    list.innerHTML = groups.map(function (g, gi) {
-      var open = filtering || gi >= openFrom || updState.expanded[g.date];
+    list.innerHTML = groups.map(function (g) {
       var cards = g.idx.map(function (i) {
-        var it = items[i];
-        var k = KIND[it.kind] || KIND.atualizacao;
+        var it = items[i], k = KIND[it.kind] || KIND.atualizacao;
         var long = (it.changes || "").length > 260;
         return '<article class="upd-card' + (i === lastIdx ? " upd-latest" : "") + '"' +
-          (i === lastIdx ? ' id="updLatest"' : "") + ">" +
-          logoHtml(it) +
-          '<div class="upd-main">' +
-          '<div class="upd-head"><h3>' + esc(it.title) + "</h3>" +
+          (i === lastIdx ? ' id="updLatest"' : "") + ">" + logoHtml(it) +
+          '<div class="upd-main"><div class="upd-head"><h3>' + esc(it.title) + "</h3>" +
           (it.version ? '<span class="upd-ver mono">' + esc(it.version) + "</span>" : "") +
           '<span class="upd-kind ' + k.cls + '">' + k.label + "</span>" +
           (i === lastIdx ? '<span class="upd-newest">★ MAIS RECENTE</span>' : "") +
-          "</div>" +
+          '<span class="upd-date">' + esc(fmtDayLong(it.date)) + "</span></div>" +
           '<p class="upd-changes' + (long ? " clamp" : "") + '">' + esc(it.changes || "") + "</p>" +
           '<div class="upd-foot">' +
           (long ? '<button type="button" class="upd-more" aria-expanded="false">Ver mais</button>' : "") +
@@ -205,24 +230,11 @@
           "</div></div></article>";
       }).join("");
       return '<section class="upd-day" aria-label="' + esc(fmtDayLong(g.date)) + '">' +
-        '<button type="button" class="upd-day-head" data-day="' + esc(g.date) + '" aria-expanded="' + open + '">' +
-        '<span class="upd-day-dot" aria-hidden="true"></span>' +
+        '<div class="upd-day-head" style="cursor:default"><span class="upd-day-dot" aria-hidden="true"></span>' +
         '<span class="upd-day-title">' + esc(fmtDayLong(g.date)) + "</span>" +
-        '<span class="upd-day-count mono">' + g.idx.length + (g.idx.length === 1 ? " registro" : " registros") + "</span>" +
-        '<span class="upd-day-chev" aria-hidden="true">' + (open ? "▾" : "▸") + "</span></button>" +
-        '<div class="upd-day-body"' + (open ? "" : " hidden") + ">" + cards + "</div></section>";
+        '<span class="upd-day-count mono">' + g.idx.length + (g.idx.length === 1 ? " registro nesta página" : " registros nesta página") +
+        "</span></div><div class=\"upd-day-body\">" + cards + "</div></section>";
     }).join("");
-
-    list.querySelectorAll(".upd-day-head").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var body = btn.nextElementSibling;
-        var nowOpen = body.hidden;
-        body.hidden = !nowOpen;
-        btn.setAttribute("aria-expanded", nowOpen);
-        btn.querySelector(".upd-day-chev").textContent = nowOpen ? "▾" : "▸";
-        updState.expanded[btn.dataset.day] = nowOpen;
-      });
-    });
     list.querySelectorAll(".upd-more").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var p = btn.closest(".upd-main").querySelector(".upd-changes");
@@ -231,6 +243,16 @@
         btn.setAttribute("aria-expanded", expanded);
       });
     });
+    if (pager) {
+      pager.innerHTML = '<button type="button" id="updPrev"' + (updState.page <= 1 ? " disabled" : "") + '>← Anterior</button>' +
+        '<span class="mono" style="color:var(--text-secondary);font-size:.9rem">Página ' + updState.page + " de " + pages + "</span>" +
+        '<button type="button" id="updNext"' + (updState.page >= pages ? " disabled" : "") + '>Próxima →</button>';
+      var go = function (p) { updState.page = p; renderAtualizacoes();
+        var el = document.getElementById("updatesCount"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); };
+      var prev = document.getElementById("updPrev"), next = document.getElementById("updNext");
+      if (prev) prev.addEventListener("click", function () { go(updState.page - 1); });
+      if (next) next.addEventListener("click", function () { go(updState.page + 1); });
+    }
   }
 
   function load(jsonUrl, render) {
@@ -263,29 +285,43 @@
     }
     if (document.getElementById("updatesList")) {
       load("/data/atualizacoes.json", function (items) {
-        updState.items = items;
+        updState.items = items.map(normalizeUpd);
         renderAtualizacoes();
         document.querySelectorAll("[data-upd-filter]").forEach(function (btn) {
           btn.addEventListener("click", function () {
             document.querySelectorAll("[data-upd-filter]").forEach(function (b) { b.classList.remove("active"); });
             btn.classList.add("active");
-            updState.kind = btn.dataset.updFilter;
+            updState.kind = btn.dataset.updFilter; updState.page = 1;
             renderAtualizacoes();
           });
         });
         var search = document.getElementById("updSearch");
         if (search) search.addEventListener("input", function () {
-          updState.q = norm(search.value.trim());
+          updState.q = norm(search.value.trim()); updState.page = 1;
           renderAtualizacoes();
         });
-        var jump = document.getElementById("updJumpLatest");
-        if (jump) jump.addEventListener("click", function () {
-          updState.kind = "todos"; updState.q = "";
+        var dateSel = document.getElementById("updDate");
+        if (dateSel) dateSel.addEventListener("change", function () {
+          updState.date = dateSel.value; updState.page = 1; renderAtualizacoes();
+        });
+        var orderSel = document.getElementById("updOrder");
+        if (orderSel) orderSel.addEventListener("change", function () {
+          updState.order = orderSel.value; updState.page = 1; renderAtualizacoes();
+        });
+        var clear = document.getElementById("updClear");
+        if (clear) clear.addEventListener("click", function () {
+          updState.kind = "todos"; updState.q = ""; updState.date = ""; updState.order = "desc"; updState.page = 1;
           if (search) search.value = "";
+          if (dateSel) dateSel.value = "";
+          if (orderSel) orderSel.value = "desc";
           document.querySelectorAll("[data-upd-filter]").forEach(function (b) {
             b.classList.toggle("active", b.dataset.updFilter === "todos");
           });
           renderAtualizacoes();
+        });
+        var jump = document.getElementById("updJumpLatest");
+        if (jump) jump.addEventListener("click", function () {
+          if (clear) clear.click();
           var el = document.getElementById("updLatest");
           if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
         });
