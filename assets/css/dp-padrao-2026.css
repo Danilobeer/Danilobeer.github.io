@@ -26,3 +26,12 @@ html[data-theme="dark"] body{background:#071426!important;color:#eaf4ff}
 html[data-theme="light"] body{background:#f6f8fc!important;color:#12233f}
 #intro,.intro-overlay,.splash{pointer-events:none!important}
 #intro button,#intro a{pointer-events:auto!important}
+.dp-rodape-grupo{background:#050f22;color:#dbeafe;border-top:3px solid #f2b705;margin-top:48px;padding:36px 20px 90px;font-family:system-ui,sans-serif}
+.dp-rodape-in{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px}
+.dp-rodape-col{display:flex;flex-direction:column;gap:9px}
+.dp-rodape-col strong{color:#f2b705;font-size:1.05rem}
+.dp-rodape-col p{margin:0;line-height:1.6;color:#b9cbe4}
+.dp-rodape-col a{color:#eaf4ff;text-decoration:none;font-weight:650;min-height:28px}
+.dp-rodape-col a:hover{text-decoration:underline;color:#00f2fe}
+.dp-rodape-base{max-width:1200px;margin:28px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#93a9c6}
+.dp-rodape-base a{color:#00f2fe;font-weight:800}

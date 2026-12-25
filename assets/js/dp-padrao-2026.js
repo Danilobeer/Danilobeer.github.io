@@ -47,3 +47,30 @@
   applyTheme(savedT);applyLang(savedL);
  });
 })();
+/* Rodapé padrão "Sobre o grupo" em todas as páginas */
+(function(){
+ document.addEventListener('DOMContentLoaded',function(){
+  if(document.querySelector('.dp-rodape-grupo'))return;
+  var f=document.createElement('footer');f.className='dp-rodape-grupo';
+  f.innerHTML='<div class="dp-rodape-in">'+
+   '<div class="dp-rodape-col"><strong>DPCorp · Grupo DP</strong>'+
+   '<p>Um grupo, nove marcas com identidade própria: tecnologia, cerveja artesanal, ciência aberta, jornalismo regional, novelas verticais, livros, games e causa social. Grupo sediado em São Paulo, SP, Brasil.</p>'+
+   '<p><b>85</b> ativos · <b>83</b> públicos · <b>41</b> games · <b>9</b> marcas</p></div>'+
+   '<nav class="dp-rodape-col" aria-label="Sobre o grupo"><strong>Sobre o grupo</strong>'+
+   '<a href="/portfolio.html">Marcas do grupo</a><a href="/aplicativos.html">Aplicativos</a>'+
+   '<a href="/games.html">DP Games</a><a href="/editora.html">DPCorp Livros</a>'+
+   '<a href="/projetos/olhar-atento.html">Olhar Atento</a><a href="/fire-tv.html">Funciona na Fire TV</a></nav>'+
+   '<nav class="dp-rodape-col" aria-label="Frentes"><strong>Frentes</strong>'+
+   '<a href="/piracidade.html">PiraCidade</a><a href="/rbctc.html">RBCTC</a>'+
+   '<a href="/novelinhas.html">Novelinhas Verticais</a><a href="/status.html">Status</a>'+
+   '<a href="/engenharia.html">Engenharia</a><a href="/privacidade.html">Segurança e privacidade</a></nav>'+
+   '<div class="dp-rodape-col"><strong>Contato e redes</strong>'+
+   '<a href="mailto:grupodpcore@gmail.com">grupodpcore@gmail.com</a>'+
+   '<a href="https://www.instagram.com/grupodpcorp" target="_blank" rel="noopener">Instagram @grupodpcorp</a>'+
+   '<a href="https://www.youtube.com/@grupodpcorp" target="_blank" rel="noopener">YouTube @grupodpcorp</a>'+
+   '<p>São Paulo, SP, Brasil · <span data-dp-clock></span></p></div>'+
+   '</div><div class="dp-rodape-base">© DPCorp · Grupo DP — marcas independentes, sem misturar identidades. '+
+   '<a href="/">Início</a> · <a href="/portfolio.html">Sobre o grupo</a></div>';
+  document.body.appendChild(f);
+ });
+})();
