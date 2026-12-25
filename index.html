@@ -834,7 +834,7 @@ aside .widget{font-size:.98rem}
 .featured .feat-grid{max-height:460px}
 @media(max-width:1020px){.layout{grid-template-columns:1fr}aside{max-width:none}}
 @media(max-width:680px){.masonry{grid-template-columns:1fr}.top-date{display:block!important;font-size:.8rem}}
-</style><link rel="stylesheet" href="/assets/css/dp-padrao-2026.css?v=12"><style id="dp-fix-links-2026">
+</style><link rel="stylesheet" href="/assets/css/dp-padrao-2026.css?v=14"><style id="dp-fix-links-2026">
 .post{position:relative}
 .post h3 a::after{content:"";position:absolute;inset:0;z-index:1}
 .post .btn,.post a.btn{position:relative;z-index:2}
@@ -897,41 +897,51 @@ aside .widget{font-size:.98rem}
 @media(prefers-reduced-motion:reduce){.dp-troca{animation:none}}
 </style>
 <style id="dp-home-compacta-2026">
-/* Home v2 visivel (Danilo 25/12: ainda nao / falta muito) */
+/* Home layout novo v3 (Danilo 25/12: feia / muda layout / propaganda) */
 .social-marquee{display:none!important}
 .topbar .wrap{padding-top:6px;padding-bottom:6px;gap:8px}
+.top-date{white-space:nowrap;font-size:.72rem;letter-spacing:.08em}
 header.site .wrap{padding-top:8px;padding-bottom:8px}
-.counters .wrap{padding-top:6px;padding-bottom:6px}
-.counter .num{font-size:1.25rem;line-height:1.1}
-.counter .lbl{font-size:.62rem}
-.brandbar{padding-top:7px;padding-bottom:5px}
+.counters{padding-top:8px}
+.counters .wrap{padding-top:8px;padding-bottom:8px;border-radius:16px}
+.counter .num{font-size:1.3rem;line-height:1.05}
+.counter .lbl{font-size:.6rem;letter-spacing:.06em}
+.brandbar{padding-top:8px;padding-bottom:4px}
 .brandbar .bb-head{margin-bottom:5px}
-.dp-prat{padding:14px 0 2px}
-.dp-prat-hero{gap:20px;padding:clamp(18px,3vw,32px);border-radius:22px}
-.dp-prat h2{font-size:clamp(1.5rem,3.2vw,2.3rem);line-height:1.08;margin:0 0 10px}
-.dp-prat h2 .risco{box-shadow:inset 0 -.16em 0 rgba(242,160,7,.5)}
-.dp-prat .lead{font-size:.98rem;line-height:1.5;margin:0 0 14px}
-.dp-prat-acoes{gap:8px;flex-wrap:nowrap}
-.dp-prat-btn{min-height:44px;padding:9px 16px;flex:1 1 0;justify-content:center;text-align:center}
-.dp-prat-nota{margin-top:9px;font-size:.84rem;line-height:1.45}
-.dp-prateleira{padding:14px;border-radius:18px}
-.dp-abas{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin:6px 0 12px}
+.dp-prat{padding:12px 0 2px}
+.dp-prat-hero{box-sizing:border-box;max-width:100%;gap:18px;padding:clamp(20px,3.5vw,38px);border-radius:26px;border:1px solid rgba(94,200,230,.35);background:radial-gradient(120% 160% at 0% 0%,#1d3a8a 0%,#10215c 48%,#0a1230 100%);box-shadow:0 22px 50px rgba(0,0,0,.35)}
+.dp-prat-hero::before{display:none}
+.dp-prat h2{font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.08;margin:0 0 12px;letter-spacing:-.02em}
+.dp-prat h2 .risco{box-shadow:none;color:#f5b301}
+.dp-prat .lead{font-size:1rem;line-height:1.55;margin:0 0 16px;color:#d7e2f7}
+.dp-prat-acoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dp-prat-btn{min-height:48px;padding:10px 12px;min-width:0;width:auto;justify-content:center;text-align:center;white-space:normal;line-height:1.2}
+.dp-prat-nota{margin-top:11px;font-size:.85rem;line-height:1.45;color:#aebfe2}
+.dp-prateleira{padding:16px;border-radius:20px;background:rgba(244,246,251,.97)}
+.dp-prateleira::before{display:none}
+.dp-abas{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin:2px 0 12px}
 .dp-abas::-webkit-scrollbar{display:none}
-.dp-aba{flex:none;padding:7px 13px;min-height:38px;font-size:.9rem}
+.dp-aba{flex:none;padding:8px 14px;min-height:40px;font-size:.9rem}
 .dp-painel{min-height:0}
-.dp-painel .frente-nome{font-size:1.35rem;margin:0 0 4px}
+.dp-painel .frente-nome{font-size:1.4rem;margin:0 0 4px}
 .dp-painel p{margin:0 0 10px;font-size:.94rem}
 .dp-painel ul{gap:7px}
-.dp-painel li{padding:9px 12px;border-radius:11px}
-.dp-cats{margin-top:16px}
-.dp-cat{padding:12px 4px;gap:14px}
-.dp-cat h3{font-size:1.18rem}
-.dp-firetv{margin-top:16px;padding:clamp(18px,3vw,32px);gap:20px;border-radius:22px}
-.dp-firetv h3{font-size:clamp(1.35rem,3vw,2rem)}
-@media(max-width:480px){
- .dp-prat h2{font-size:1.55rem}
- .dp-prat-btn{font-size:.92rem;padding:9px 8px}
- .search input{height:38px}
+.dp-painel li{padding:10px 12px;border-radius:12px}
+.dp-cats{margin-top:18px}
+.dp-cat{padding:14px 4px;gap:14px}
+.dp-cat h3{font-size:1.2rem}
+.dp-firetv{margin-top:18px;padding:clamp(20px,3.5vw,38px);gap:20px;border-radius:26px;border:1px solid rgba(94,200,230,.3)}
+.dp-firetv h3{font-size:clamp(1.4rem,3vw,2.1rem)}
+/* propaganda: caixa contida, sem estourar a largura */
+.dp-ad-home,.dp-ad-meio,[class*="dp-ad-"]{max-width:100%;overflow:hidden;margin-left:auto;margin-right:auto;text-align:center}
+@media(max-width:900px){.dp-prat-hero{grid-template-columns:minmax(0,1fr);margin:0 12px}.dp-prat-hero>*{min-width:0;max-width:100%}}
+@media(max-width:640px){
+ .topbar .socials{display:none}
+ .top-date{font-size:.66rem}
+ .dp-prat h2{font-size:1.72rem}
+ .dp-prat-btn{font-size:.92rem;padding:10px 8px}
+ .search input{height:40px}
+ .brandbar-track{gap:8px}
 }
 </style>
 </head>
@@ -1859,7 +1869,7 @@ header.site .wrap{padding-top:8px;padding-bottom:8px}
   }catch(e){}
 })();
 </script>
-<script src="/assets/js/dp-padrao-2026.js?v=19" defer></script>
+<script src="/assets/js/dp-padrao-2026.js?v=21" defer></script>
 <script>
 (function(){
   "use strict";
