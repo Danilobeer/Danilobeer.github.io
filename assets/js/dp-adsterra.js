@@ -204,6 +204,44 @@
   document.head.appendChild(st);
   alvo.parentNode.insertBefore(w,alvo.nextSibling);
  }
+
+ function anuncioNovelinhas(){
+  /* Novelinhas (Danilo 25/12): muito espaco vazio -> mais propaganda.
+     1) Coluna lateral do catalogo: o painel de ranking e curto e a lista
+        de novelas e longa; o anuncio mora abaixo do painel, sticky
+        proprio, preenchendo o vazio sem cortar o layout.
+     2) Entre as novelas (apos a 4a): 300x250 centrado no fluxo.
+     Zona 300x250 existente; mobile cabe (300px) e nao corta. */
+  if(!/^\/novelinhas(\.html)?$/.test(location.pathname))return;
+  if(document.querySelector('.dp-ad-novelinhas'))return;
+  function caixa(extra){
+   var w=document.createElement('div');w.className='dp-ad-novelinhas';
+   w.setAttribute('aria-label','Publicidade');
+   w.style.cssText='box-sizing:border-box;text-align:center;padding:12px 10px;'
+    +'border:1px solid #4b256e;border-radius:20px;background:#211036;'+extra;
+   w.appendChild(unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
+   return w;
+  }
+  var aside=document.querySelector('.layout > aside.panel');
+  if(aside&&aside.parentNode){
+   var col=document.createElement('div');col.className='dp-ad-novelinhas-col';
+   col.style.cssText='min-width:0';
+   aside.parentNode.insertBefore(col,aside);col.appendChild(aside);
+   aside.style.position='static';
+   var w=caixa('margin-top:18px;position:sticky;top:150px');
+   col.appendChild(w);
+   function vis(){var desk=window.innerWidth>900;
+    w.style.position=desk?'sticky':'static';
+    w.style.maxWidth=desk?'none':'340px';
+    w.style.marginLeft=desk?'0':'auto';w.style.marginRight=desk?'0':'auto';}
+   vis();window.addEventListener('resize',vis);
+  }
+  var novelas=document.querySelectorAll('.layout .novela');
+  if(novelas.length>=5){
+   var meio=caixa('margin:4px auto 20px;max-width:340px');
+   novelas[3].parentNode.insertBefore(meio,novelas[4]);
+  }
+ }
  function run(){
   if(document.getElementById('container-d38d5f73082782936397215f11fc5f1c'))return;
   /* Restricao familiar (Danilo 25/12): Editora/livraria infantil e Games —
@@ -243,6 +281,7 @@
   anuncioLookBeer();
   anuncioHomeMeio();
   anuncioPiraCidade();
+  anuncioNovelinhas();
   anuncioAppsJogos();
   /* hero/cabecalho pode assentar depois (fontes/imagens): realinha uma vez */
   window.addEventListener('load',function(){var t=topoLaterais()+'px';L.style.top=t;R.style.top=t;});
