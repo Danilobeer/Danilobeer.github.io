@@ -92,3 +92,27 @@
   document.body.prepend(bar);
  });
 })();
+/* Anti-duplicação (fonte única, idempotente): uma barra de topo, um rodapé, um Solicite demonstração por destino */
+(function(){
+ document.addEventListener('DOMContentLoaded',function(){
+  var isProjeto=location.pathname.indexOf('/projetos/')===0;
+  /* projetos: fica só a faixa padrão (DP Games/DPCorp); remove barra de topo duplicada */
+  if(isProjeto){document.querySelectorAll('.dp-topo-padrao').forEach(function(el){el.remove();});}
+  /* uma barra só: se há barra padrão/faixa, esconde cabeçalhos antigos */
+  if(document.querySelector('.dp-topo-padrao,.dp-strip')){
+   document.querySelectorAll('body > header, body > nav, .site-header, .main-header, .topbar').forEach(function(el){
+    if(!el.classList.contains('dp-topo-padrao'))el.style.display='none';});
+  }
+  /* rodapé único */
+  var rodapes=document.querySelectorAll('.dp-rodape-grupo');
+  rodapes.forEach(function(el,i){if(i>0)el.remove();});
+  /* Solicite demonstração: um por destino */
+  var vistos={};
+  document.querySelectorAll('a').forEach(function(a){
+   if(/solicite demonstra/i.test(a.textContent||'')){
+    var chave=a.getAttribute('href')||'';
+    if(vistos[chave]){var pai=a.closest('p,div,li');(pai&&pai.children.length<=2?pai:a).remove();}
+    else vistos[chave]=1;
+   }});
+ });
+})();
