@@ -10,6 +10,9 @@
    por isso Editora/Games/jogos ficam sem anuncio de baixo. */
 (function(){
  if(window.__dpAdsterra)return;window.__dpAdsterra=1;
+ /* Olhar Atento (Danilo 25/12): NENHUM anuncio nesta pagina — nem lateral,
+    nem de baixo, nem home. Sai antes de criar qualquer unidade. */
+ if(/^\/projetos\/olhar-atento(\.html)?$/.test(location.pathname)||location.pathname==='/olhar-atento.html')return;
  function unidade(w,h,key){
   w=w||160;h=h||600;key=key||'fe65c1fe04c47c64a04555a1a43cfe8f';
   var u=document.createElement('div');
