@@ -68,12 +68,14 @@
   if(!demo||document.querySelector('.dp-ad-home'))return;
   var w=document.createElement('div');w.className='widget in dp-ad-home';
   w.setAttribute('aria-label','Publicidade');
-  w.style.cssText='padding:14px 12px;box-sizing:border-box;text-align:center;position:sticky;top:90px;align-self:start';
+  /* Danilo 25/12: sem sticky — o banner fica embaixo, no fim da
+     coluna; sticky grudava no topo ao rolar ('nao desceu'). */
+  w.style.cssText='padding:14px 12px;box-sizing:border-box;text-align:center;position:static';
   var row=document.createElement('div');
   row.style.cssText='display:flex;gap:8px;justify-content:center;flex-wrap:wrap';
   row.appendChild(unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
   w.appendChild(row);
-  demo.parentNode.insertBefore(w,demo.nextSibling);
+  demo.parentNode.appendChild(w); /* fim da coluna: embaixo */
   var st=document.createElement('style');
   st.textContent='@media(max-width:1020px){.dp-ad-home{position:static!important}}';
   document.head.appendChild(st);
@@ -313,7 +315,10 @@
   anuncioNovelinhas();
   anuncioAppsJogos();
   /* hero/cabecalho pode assentar depois (fontes/imagens): realinha uma vez */
-  window.addEventListener('load',function(){var t=topoLaterais()+'px';L.style.top=t;R.style.top=t;});
+  function realinha(){var t=topoLaterais()+'px';L.style.top=t;R.style.top=t;}
+  window.addEventListener('load',realinha);
+  window.addEventListener('resize',realinha);
+  setTimeout(realinha,1200);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
