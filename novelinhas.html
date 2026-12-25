@@ -550,4 +550,33 @@ topBtn.onclick=()=>scrollTo({top:0,behavior:reduced?'auto':'smooth'});
  try{if(new URLSearchParams(location.search).get('config')==='1')setOpen(true);}catch(e){}
 })();
 </script>
-</body></html>
+<style id="dp-player-novelinha-css">
+.dp-player{position:fixed;inset:0;z-index:400;background:rgba(5,8,18,.94);display:none;align-items:center;justify-content:center;padding:16px}
+.dp-player.aberto{display:flex}
+.dp-player-caixa{width:min(430px,96vw);text-align:center}
+.dp-player iframe{width:100%;aspect-ratio:9/16;max-height:78vh;border:0;border-radius:20px;background:#000}
+.dp-player button,.dp-player a.btn{margin:10px 4px 0;min-height:46px;padding:10px 18px;border-radius:999px;border:0;font-weight:850;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.dp-player .fechar{background:#f2b705;color:#1a1000}
+.dp-player .canal{background:#ff0033;color:#fff}
+</style>
+<div class="dp-player" id="dp-player-novelinha" role="dialog" aria-modal="true" aria-label="Player da novelinha">
+ <div class="dp-player-caixa"><div id="dp-player-frame"></div>
+ <button type="button" class="fechar" id="dp-player-fechar">✕ Fechar</button>
+ <a class="btn canal" href="https://www.youtube.com/@novelinhas.verticais" target="_blank" rel="noopener">▶ Canal no YouTube</a>
+ </div></div>
+<script>
+(function(){var modal=document.getElementById('dp-player-novelinha'),frame=document.getElementById('dp-player-frame');
+function fechar(){modal.classList.remove('aberto');frame.innerHTML='';}
+document.getElementById('dp-player-fechar').addEventListener('click',fechar);
+modal.addEventListener('click',function(e){if(e.target===modal)fechar();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')fechar();});
+document.addEventListener('click',function(e){
+ var a=e.target.closest('a[href*="youtube.com/shorts/"],a[href*="youtube.com/watch?v="],a[href*="youtu.be/"]');
+ if(!a)return;
+ var m=a.href.match(/(?:shorts\/|watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+ if(!m)return; /* sem ID real: fallback abre o canal/link original */
+ e.preventDefault();
+ frame.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+m[1]+'?rel=0&autoplay=1" title="Novelinha — player" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+ modal.classList.add('aberto');
+});})();
+</script></body></html>
