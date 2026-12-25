@@ -136,8 +136,8 @@ footer .wrap{gap:18px}
  .sec{margin-top:20px}
 }
 @media(prefers-reduced-motion:reduce){.social-track,.track{animation:none!important}}
-</style></head><body>
-<div class="socialbar" aria-label="Redes sociais"><div class="social-track" id="socialTrack"></div></div>
+</style><link rel="stylesheet" href="/assets/css/dp-padrao-2026.css?v=1"></head><body>
+
 <header class="wrap mast"><img class="logo" id="logoImg" alt="Logo PiraCidade"><div><h1>Pira<b>Cidade</b></h1><p data-i="slogan">Jornal digital de Piracicaba e das 24 cidades da RMP</p></div><div class="sp"></div><div class="datebox" id="datebox"></div><button class="cfgbtn" id="cfgTop">⚙ <span data-i="settings">Configurações</span></button></header>
 <nav class="nav"><div class="wrap" id="nav"></div></nav>
 <main class="wrap">
@@ -2431,7 +2431,7 @@ const NOTICIAS=[...document.querySelectorAll('#noticias .card, #noticias-cidades
   city:partes[0]||'',ed:ed};});
 D.news=NOTICIAS;
 const $=s=>document.querySelector(s);
-const I={pt:{slogan:'Jornal digital de Piracicaba e das 24 cidades da RMP',slogan2:'Jornal digital de Piracicaba e das 24 cidades da RMP.',settings:'Configurações',latest:'ÚLTIMAS',news:'Últimas notícias',cities:'Cidades da RMP',sections:'Editorias',mostread:'Mais lidas',about:'Sobre o PiraCidade',aboutTx:'Veículo privado e independente, sem vínculo com a Prefeitura. Jornalismo regional de Piracicaba e das 24 cidades da Região Metropolitana.',follow:'Siga o PiraCidade',group:'Um grupo, oito marcas',private:'Veículo privado, sem vínculo com a Prefeitura.',theme:'Tema',light:'Claro',dark:'Escuro',lang:'Idioma',close:'Fechar',home:'Início',search:'Buscar',read:'Ler na fonte original →',illus:'Imagem: ilustração PiraCidade',all:'Todas',prev:'← Anterior',next:'Próxima →',page:'Página',of:'de',none:'Nenhuma notícia encontrada.'},
+const I={pt:{slogan:'Jornal digital de Piracicaba e das 24 cidades da RMP',slogan2:'Jornal digital de Piracicaba e das 24 cidades da RMP.',settings:'Configurações',latest:'ÚLTIMAS',news:'Últimas notícias',cities:'Cidades da RMP',sections:'Editorias',mostread:'Mais lidas',about:'Sobre o PiraCidade',aboutTx:'Veículo privado e independente, sem vínculo com a Prefeitura. Jornalismo regional de Piracicaba e das 24 cidades da Região Metropolitana.',follow:'Siga o PiraCidade',group:'Um grupo, nove marcas',private:'Veículo privado, sem vínculo com a Prefeitura.',theme:'Tema',light:'Claro',dark:'Escuro',lang:'Idioma',close:'Fechar',home:'Início',search:'Buscar',read:'Ler na fonte original →',illus:'Imagem: ilustração PiraCidade',all:'Todas',prev:'← Anterior',next:'Próxima →',page:'Página',of:'de',none:'Nenhuma notícia encontrada.'},
 en:{slogan:'Digital newspaper of Piracicaba and the 24 RMP cities',slogan2:'Digital newspaper of Piracicaba and the 24 RMP cities.',settings:'Settings',latest:'LATEST',news:'Latest news',cities:'RMP cities',sections:'Sections',mostread:'Most read',about:'About PiraCidade',aboutTx:'Private, independent outlet with no ties to City Hall. Regional journalism from Piracicaba and the 24 metropolitan cities.',follow:'Follow PiraCidade',group:'One group, eight brands',private:'Private outlet, no ties to City Hall.',theme:'Theme',light:'Light',dark:'Dark',lang:'Language',close:'Close',home:'Home',search:'Search',read:'Read at the original source →',illus:'Image: PiraCidade illustration',all:'All',prev:'← Previous',next:'Next →',page:'Page',of:'of',none:'No news found.'},
 es:{slogan:'Diario digital de Piracicaba y las 24 ciudades de la RMP',slogan2:'Diario digital de Piracicaba y las 24 ciudades de la RMP.',settings:'Configuración',latest:'ÚLTIMAS',news:'Últimas noticias',cities:'Ciudades de la RMP',sections:'Secciones',mostread:'Más leídas',about:'Sobre PiraCidade',aboutTx:'Medio privado e independiente, sin vínculo con la Municipalidad. Periodismo regional de Piracicaba y las 24 ciudades metropolitanas.',follow:'Sigue a PiraCidade',group:'Un grupo, ocho marcas',private:'Medio privado, sin vínculo con la Municipalidad.',theme:'Tema',light:'Claro',dark:'Oscuro',lang:'Idioma',close:'Cerrar',home:'Inicio',search:'Buscar',read:'Leer en la fuente original →',illus:'Imagen: ilustración PiraCidade',all:'Todas',prev:'← Anterior',next:'Siguiente →',page:'Página',of:'de',none:'No se encontraron noticias.'}};
 let lang=localStorage.getItem('piracidade-idioma')||'pt'; if(!I[lang])lang='pt';
@@ -2443,7 +2443,7 @@ const SOC=[
 ['Threads','https://www.threads.net/@piracidadeoficial','<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#000"/><text x="12" y="17" font-size="14" font-weight="900" fill="#fff" text-anchor="middle" font-family="Arial">@</text></svg>'],
 ['LinkedIn','https://www.linkedin.com/company/piracidade/','<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#0a66c2"/><text x="12" y="17" font-size="11" font-weight="900" fill="#fff" text-anchor="middle" font-family="Arial">in</text></svg>']];
 function socHTML(){return SOC.map(s=>s[1]?`<a class="soc" href="${s[1]}" target="_blank" rel="noopener">${s[2]}${s[0]}</a>`:`<span class="soc soon">${s[2]}${s[0]} · em breve</span>`).join('')}
-$('#socialTrack').innerHTML=socHTML();
+if($('#socialTrack'))$('#socialTrack').innerHTML=socHTML();
 $('#logoImg').src=D.logo;$('#logoFoot').src=D.logo;
 $('#datebox').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 const eds=[...new Set(D.news.map(n=>n.ed))].slice(0,7);
@@ -2477,7 +2477,7 @@ function side(){$('#rank').innerHTML=D.news.slice(5,10).map((n,i)=>`<div class="
  if($('#edCards'))$('#edCards').innerHTML=byEd.map(n=>{const i=D.news.indexOf(n);return `<article class="card reveal" data-i="${i}"><div class="img" style="background-image:url(${D.temas[n.img]})"><span>${tr('illus')}</span></div><div class="bd"><span class="tag">${esc(n.ed)}</span><h3>${esc(n.title)}</h3><p>${esc(n.summary)}</p></div></article>`}).join('');
  document.querySelectorAll('#edCards .card').forEach(c=>c.onclick=()=>openNews(D.news[+c.dataset.i]));
  if($('#footEd'))$('#footEd').innerHTML=eds.map(e=>`<li>${e}</li>`).join('');}
-function brands(){const html=D.brands.map(b=>`<span class="brand">${b[1]?`<img src="${b[1]}" alt="Logo ${b[0]}">`:`<span class="ini">${b[0][0]}</span>`}${b[0]}</span>`).join('');if($('#brandTrack'))$('#brandTrack').innerHTML=html;}
+function brands(){if(!D.brands||!$('#brandTrack'))return;const html=D.brands.map(b=>`<span class="brand">${b[1]?`<img src="${b[1]}" alt="Logo ${b[0]}">`:`<span class="ini">${b[0][0]}</span>`}${b[0]}</span>`).join('');if($('#brandTrack'))$('#brandTrack').innerHTML=html;}
 function bottom(){const ic={home:'M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z',news:'M4 5h16v14H4zM7 9h10M7 13h10M7 17h6',city:'M4 21V8l6-4v17M10 21V12h6v9M16 21V6l4 3v12',cfg:'M12 8a4 4 0 100 8 4 4 0 000-8zm9 4l-2.5.6-1 2.4 1.8 1.8-2.1 2.1L15.4 17l-2.4 1L12.4 20.5h-3L8.8 18l-2.4-1-1.8 1.8-2.1-2.1L4.3 15 3.3 12.6.8 12V9l2.5-.6 1-2.4L2.5 4.2 4.6 2.1 6.4 3.9l2.4-1L9.4.4h3l.6 2.5 2.4 1 1.8-1.8 2.1 2.1L17.5 6l1 2.4L21 9z'};
  const items=[['home',tr('home'),ic.home],['news',tr('news'),ic.news],['cities',tr('cities'),ic.city],['cfg',tr('settings'),ic.cfg]];
  $('#bottombar').innerHTML=items.map(x=>`<button data-bb="${x[0]}"><svg viewBox="0 0 24 24"><path d="${x[2]}"/></svg>${x[1]}</button>`).join('');
@@ -2505,4 +2505,4 @@ const qs=new URLSearchParams(location.search);
 if(qs.get('theme'))applyTheme(qs.get('theme'));
 if(qs.get('lang')&&I[qs.get('lang')]){lang=qs.get('lang');applyLang()}
 if(qs.get('config')==='1')$('#cfg').hidden=false;
-</script></body></html>
+</script><script src="/assets/js/dp-padrao-2026.js?v=1" defer></script></body></html>
