@@ -108,6 +108,33 @@
   /* Danilo 25/12: meio de baixo — depois das Ultimas, nao antes. */
   main.parentNode.insertBefore(w,main.nextSibling);
  }
+
+ function anuncioHomeVazio(){
+  /* Home (Danilo 25/12): propaganda no espaco vazio de baixo, entre
+     o bloco do grupo e a prateleira descida (antes do rodape).
+     Faixa discreta rotulada 2x300x250; celular: so 1 unidade, sem
+     cortar nem encolher o layout. Anti-duplicacao pela classe. */
+  if(location.pathname!=='/'&&location.pathname!=='/index.html')return;
+  if(document.querySelector('.dp-ad-home-vazio'))return;
+  var alvo=document.querySelector('.brandbar')||document.getElementById('prateleira');
+  if(!alvo||!alvo.parentNode)return;
+  var st=document.createElement('style');
+  st.textContent='@media(max-width:700px){.dp-ad-home-vazio .dp-ad-2{display:none!important}}'
+   +'.dp-ad-home-vazio iframe{max-width:100%}';
+  document.head.appendChild(st);
+  var w=document.createElement('div');w.className='dp-ad-home-vazio';
+  w.setAttribute('aria-label','Publicidade');
+  w.style.cssText='box-sizing:border-box;text-align:center;margin:22px auto 2px;'
+   +'padding:12px 10px;border:1px solid rgba(127,160,255,.20);border-radius:14px;'
+   +'background:rgba(10,22,48,.35);max-width:760px;width:calc(100% - 28px)';
+  var row=document.createElement('div');
+  row.style.cssText='display:flex;gap:16px;justify-content:center;flex-wrap:wrap';
+  row.appendChild(unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
+  var segunda=unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4');
+  segunda.className='dp-ad-2';
+  row.appendChild(segunda);w.appendChild(row);
+  alvo.parentNode.insertBefore(w,alvo);
+ }
  function anuncioPiraCidade(){
   /* PiraCidade (Danilo 25/12): muito espaco vazio na coluna lateral —
      propaganda discreta ali: 300x250 abaixo do box Sobre, so desktop
@@ -308,7 +335,7 @@
      Em 1700px a margem e 210px/lado, o banner de 160px cabe com folga. */
   var st=document.createElement('style');
   st.textContent=
-   '@media(min-width:1700px){'
+   '@media(min-width:1650px){'
    +'.dp-ad-left{left:clamp(8px,calc((100vw - 1280px)/2 - 176px),280px)}'
    +'.dp-ad-right{right:clamp(8px,calc((100vw - 1280px)/2 - 176px),280px)}}';
   document.head.appendChild(st);
@@ -316,13 +343,14 @@
   /* anti-duplicacao: um par de laterais so, mesmo se o script rodar 2x */
   document.querySelectorAll('.dp-ad-lateral').forEach(function(el){el.remove();});
   var L=lateral('left',top),R=lateral('right',top);
-  function vis(){var on=window.innerWidth>=1700;L.style.display=R.style.display=on?'flex':'none';}
+  function vis(){var on=window.innerWidth>=1650;L.style.display=R.style.display=on?'flex':'none';}
   vis();window.addEventListener('resize',vis);
   anuncioHome();
   anuncioPrivacidade();
   anuncioSobre();
   anuncioLookBeer();
   anuncioHomeMeio();
+  anuncioHomeVazio();
   anuncioPiraCidade();
   anuncioNovelinhas();
   anuncioAppsJogos();
