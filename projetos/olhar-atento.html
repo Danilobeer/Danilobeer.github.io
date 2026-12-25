@@ -151,7 +151,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:750;
   #intro{display:none}
 }
 </style>
-<link rel="stylesheet" href="/assets/css/dp-padrao-2026.css?v=8"><style id="dp-olhar-compacto">
+<link rel="stylesheet" href="/assets/css/dp-padrao-2026.css?v=9"><style id="dp-olhar-compacto">
 /* Compactacao 25/12/2026: pagina menos extensa, sem propaganda, sem perder conteudo */
 header{padding:10px 0 12px}
 .hero{gap:clamp(18px,3vw,30px);padding:clamp(20px,3vw,32px);border-radius:22px}
@@ -177,6 +177,33 @@ footer{margin:34px 0 30px;padding-top:16px}
  section.block{margin-top:28px}
  .quote{margin-top:28px}
  footer{margin-bottom:92px}
+}
+</style>
+<style id="dp-olhar-estouro">
+/* Estouro 25/12/2026: grade nao pode passar da tela (celular 412px) */
+html,body{overflow-x:clip}
+img{max-width:100%}
+.hero>*,.stat,.card,.brand{min-width:0}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat b{flex-wrap:wrap;overflow-wrap:anywhere}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* rodape padrao e <footer>: o footer{display:flex} da pagina espremia/estourava ele */
+footer.dp-rodape-grupo{display:block;margin:34px 0 0}
+.dp-rodape-in{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.dp-rodape-col{min-width:0}
+.dp-rodape-col a{overflow-wrap:anywhere}
+@media(max-width:760px){
+ .dp-rodape-in{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stat{padding:14px 12px}
+ .stat b{font-size:17px;gap:6px}
+ .stat b .ic{width:34px;height:34px;font-size:17px}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .brands{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:380px){
+ .stat b{font-size:15.5px}
+ .stat{padding:12px 10px}
 }
 </style>
 </head>
@@ -362,5 +389,5 @@ if(q.get("panel"))togglePanel(true);
 if(q.get("nointro")||matchMedia("(prefers-reduced-motion: reduce)").matches){intro.remove();}
 else if(!q.get("intro")){introTimer=setTimeout(skipIntro,2150);}
 </script>
-<script src="/assets/js/dp-padrao-2026.js?v=13" defer></script></body>
+<script src="/assets/js/dp-padrao-2026.js?v=14" defer></script></body>
 </html>
