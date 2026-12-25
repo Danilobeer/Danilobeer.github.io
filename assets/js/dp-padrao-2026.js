@@ -9,7 +9,7 @@
    var d=document.createElement('nav');d.className='dp-strip'+(isGame?' games':'');
    d.setAttribute('aria-label',isGame?'DP Games — marca do Grupo DP':'Portal DPCorp');
    d.innerHTML='<a class="dp-brand" href="'+(isGame?'/games':'/')+'">'+(isGame?'🎮 DP <b>Games</b> · marca do Grupo DP':'<b>DPCorp</b> · Grupo DP')+'</a>'
-     +'<a href="/">Início</a><a href="/aplicativos">Aplicativos</a><a href="/games">Games</a>'
+     +'<a href="/">Início</a><a href="/aplicativos">Aplicativos</a><a href="/games">Games</a><a href="/iphone/">📱 iPhone</a>'
      +'<a href="/piracidade">Notícias</a><a href="/portfolio.html">Marcas</a><a href="/sobre.html">Sobre</a>'
      +'<span class="dp-sp">São Paulo, SP, Brasil · <span data-dp-clock></span></span>';
    document.body.insertBefore(d,document.body.firstChild);
@@ -63,7 +63,7 @@
    '<nav class="dp-rodape-col" aria-label="Sobre o grupo"><strong>Sobre o grupo</strong>'+
    '<a href="/portfolio.html">Marcas do grupo</a><a href="/aplicativos.html">Aplicativos</a>'+
    '<a href="/games.html">DP Games</a><a href="/editora.html">DPCorp Livros</a>'+
-   '<a href="/projetos/olhar-atento.html">Olhar Atento</a><a href="/fire-tv.html">Funciona na Fire TV</a></nav>'+
+   '<a href="/projetos/olhar-atento.html">Olhar Atento</a><a href="/fire-tv.html">Funciona na Fire TV</a><a href="/iphone/">📱 Jogos no iPhone</a></nav>'+
    '<nav class="dp-rodape-col" aria-label="Frentes"><strong>Frentes</strong>'+
    '<a href="/piracidade.html">PiraCidade</a><a href="/rbctc.html">RBCTC</a>'+
    '<a href="/novelinhas.html">Novelinhas Verticais</a><a href="/status.html">Status</a>'+
@@ -87,7 +87,7 @@
   if(document.querySelector('.dp-topo-padrao'))return;
   var bar=document.createElement('div');bar.className='dp-topo-padrao';
   bar.innerHTML='<a class="dp-topo-logo" href="/"><img src="/assets/logo-dpcorp.webp" alt="Logo DPCorp" width="40" height="40"><span><b>DP</b>Corp<small>GRUPO DP · PORTAL</small></span></a>'+
-   '<nav aria-label="Principal"><a href="/">Início</a><a href="/aplicativos.html">Aplicativos</a><a href="/games.html">Games</a><a href="/piracidade.html">Notícias</a><a href="/novelinhas.html">Novelinhas</a><a href="/editora.html">Livros</a><a href="/portfolio.html">Marcas</a><a href="/sobre.html">Sobre</a><a href="mailto:grupodpcore@gmail.com">Contato</a></nav>'+
+   '<nav aria-label="Principal"><a href="/">Início</a><a href="/aplicativos.html">Aplicativos</a><a href="/games.html">Games</a><a href="/iphone/">📱 iPhone</a><a href="/piracidade.html">Notícias</a><a href="/novelinhas.html">Novelinhas</a><a href="/editora.html">Livros</a><a href="/portfolio.html">Marcas</a><a href="/sobre.html">Sobre</a><a href="mailto:grupodpcore@gmail.com">Contato</a></nav>'+
    '<span class="dp-topo-local">São Paulo, SP, Brasil · <span data-dp-clock></span></span>';
   document.body.prepend(bar);
  });
