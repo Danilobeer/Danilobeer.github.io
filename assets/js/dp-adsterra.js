@@ -58,14 +58,23 @@
  }
  function run(){
   if(document.getElementById('container-d38d5f73082782936397215f11fc5f1c'))return;
-  var wrap=document.createElement('div');wrap.className='dp-adsterra';wrap.setAttribute('aria-label','Publicidade');
-  wrap.style.cssText='max-width:900px;min-height:130px;margin:20px auto;padding:10px 16px;text-align:center;box-sizing:border-box';
-  wrap.innerHTML='<small style="display:block;opacity:.6;margin-bottom:6px">Publicidade</small><div id="container-d38d5f73082782936397215f11fc5f1c"></div>';
-  var f=document.querySelector('.dp-rodape-grupo,footer');
-  if(f&&f.parentNode)f.parentNode.insertBefore(wrap,f);
-  else{var m=document.querySelector('main,article');if(m)m.appendChild(wrap);else document.body.appendChild(wrap);}
-  var s=document.createElement('script');s.async=true;s.setAttribute('fetchpriority','high');s.setAttribute('data-cfasync','false');
-  s.src='https://bauval.org/21/d38d5f73082782936397215f11fc5f1c';document.body.appendChild(s);
+  /* Restricao familiar (Danilo 25/12): Editora/livraria infantil e Games —
+     sem anuncio de baixo, pois a zona nao restringe criativo por pagina (so
+     adult ads off na conta); ficam so as laterais. Zona familiar de verdade
+     exige criar/restringir categorias na conta Adsterra. */
+  var JOGOS=['banana-voadora','bate-toupeira','bolhas-do-ceu','caminho-curto','campo-limpo','cesta-certa','cinco-em-linha','corre-dino','damas-da-feira','defende-a-horta','desarma','desliza','dobra','empilha','empurra-caixa','girassol-calmo','grade-nove','lembra','libera-o-rei','liga-pecas','linha-certa','mesa-de-jogos','nove-certo','paciencia-boa','palavra-do-dia','pares-do-quintal','peixe-faminto','pingue-pongue','pinta-grade','quatro-em-linha','quebra-muro','rebate','rei-da-praca','sabe-mais','saida-certa','soma','sucuri','trilha-verde','trinca-doce','vira-vira','voo-curto','vida-de-cavaleiro','subsolo-13','descida-em-cartas','tumba-dos-arquitetos','antimateria-viva','imperio-do-tubarao'];
+  var mp=location.pathname.match(/^\/projetos\/([a-z0-9-]+)\.html$/);
+  var infantil=/^\/(editora\.html|livros\/|games\.html$)/.test(location.pathname)||(mp&&JOGOS.indexOf(mp[1])>=0);
+  if(!infantil){
+   var wrap=document.createElement('div');wrap.className='dp-adsterra';wrap.setAttribute('aria-label','Publicidade');
+   wrap.style.cssText='max-width:900px;min-height:130px;margin:20px auto;padding:10px 16px;text-align:center;box-sizing:border-box';
+   wrap.innerHTML='<small style="display:block;opacity:.6;margin-bottom:6px">Publicidade</small><div id="container-d38d5f73082782936397215f11fc5f1c"></div>';
+   var f=document.querySelector('.dp-rodape-grupo,footer');
+   if(f&&f.parentNode)f.parentNode.insertBefore(wrap,f);
+   else{var m=document.querySelector('main,article');if(m)m.appendChild(wrap);else document.body.appendChild(wrap);}
+   var s=document.createElement('script');s.async=true;s.setAttribute('fetchpriority','high');s.setAttribute('data-cfasync','false');
+   s.src='https://bauval.org/21/d38d5f73082782936397215f11fc5f1c';document.body.appendChild(s);
+  }
   var st=document.createElement('style');
   st.textContent=
    '@media(min-width:1280px){body{padding-left:176px!important;padding-right:176px!important;box-sizing:border-box;position:relative}'
