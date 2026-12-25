@@ -242,6 +242,24 @@
    novelas[3].parentNode.insertBefore(meio,novelas[4]);
   }
  }
+
+ function anuncioPrivacidade(){
+  /* Privacidade (Danilo 25/12): mais propaganda — 300x250 como celula
+     da grade de secoes, apos a 5a secao, sem cortar o layout (cabe no
+     celular: 300px). Zona 300x250 existente; nativo de baixo e
+     laterais >=1700px continuam como estao. */
+  if(!/^\/privacidade(\.html)?$/.test(location.pathname))return;
+  if(document.querySelector('.dp-ad-privacidade'))return;
+  var secs=document.querySelectorAll('main.wrap > section');
+  if(secs.length<6)return;
+  var w=document.createElement('div');w.className='dp-ad-privacidade';
+  w.setAttribute('aria-label','Publicidade');
+  w.style.cssText='box-sizing:border-box;text-align:center;padding:12px 10px;'
+   +'border:1px solid #12344a;border-radius:14px;background:#0a1622;'
+   +'align-self:center;justify-self:center;width:100%;max-width:340px';
+  w.appendChild(unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
+  secs[4].parentNode.insertBefore(w,secs[5]);
+ }
  function run(){
   if(document.getElementById('container-d38d5f73082782936397215f11fc5f1c'))return;
   /* Restricao familiar (Danilo 25/12): Editora/livraria infantil e Games —
@@ -277,6 +295,7 @@
   function vis(){var on=window.innerWidth>=1700;L.style.display=R.style.display=on?'flex':'none';}
   vis();window.addEventListener('resize',vis);
   anuncioHome();
+  anuncioPrivacidade();
   anuncioSobre();
   anuncioLookBeer();
   anuncioHomeMeio();
