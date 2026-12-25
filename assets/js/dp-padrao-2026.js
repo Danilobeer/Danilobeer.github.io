@@ -121,4 +121,4 @@
 })();
 
 /* Adsterra: fonte unica em dp-adsterra.js */
-(function(){var s=document.createElement('script');s.src='/assets/js/dp-adsterra.js?v=29';document.head.appendChild(s);})();
+(function(){var s=document.createElement('script');s.src='/assets/js/dp-adsterra.js?v=30';document.head.appendChild(s);})();
