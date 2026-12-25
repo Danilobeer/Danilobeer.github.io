@@ -318,10 +318,29 @@ table{max-width:100%!important} pre,code{overflow-x:auto!important;max-width:100
 .card>figure,.proj-card>figure{width:calc(50% - 10px)!important;margin:4px!important}
 figcaption,.legenda{font-size:.86rem!important;line-height:1.5!important}}
 @media(max-width:640px){.proj-hero,.hero{padding:24px 18px!important;border-radius:20px!important}.proj-head img{width:68px!important;height:68px!important}}
+
+/* Core Studios no padrao (Danilo 25/12): topo/rodape com icone pequeno,
+   capa sem caixa preta, manual compacto dentro da pagina */
+.dp-strip{display:flex!important}
+.dp-strip img,.dp-topo-logo img{width:40px!important;height:40px!important;object-fit:cover}
+.dp-contadores-trilho img{width:34px!important;height:34px!important;object-fit:cover}
+.dp-rodape-col>div>img{width:54px!important;height:54px!important;object-fit:cover}
+.brand-logo{width:42px!important;height:42px!important}
+.footer-brand img{width:32px!important;height:32px!important}
+.proj-hero{grid-template-columns:1.15fr .85fr!important;gap:28px!important;padding-bottom:28px!important}
+.proj-emblem-img{width:56px!important;height:56px!important}
+.proj-cover{aspect-ratio:auto!important;max-width:520px;margin-left:auto;background:transparent!important;border:none!important;box-shadow:none!important;overflow:visible!important}
+.proj-cover img{width:100%!important;height:auto!important;display:block;border-radius:18px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.core-manual-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.core-manual-grid figure{margin:0}
+.core-manual-grid figure img{width:100%!important;height:auto!important;max-height:240px;object-fit:cover;border-radius:12px;display:block}
+.core-manual-grid figcaption{font-size:.88rem;color:var(--text-secondary,#94a3b8);margin-top:8px;line-height:1.5}
+@media(max-width:900px){.proj-hero{grid-template-columns:1fr!important}.proj-cover{margin:0 auto}}
+@media(max-width:640px){.core-manual-grid{grid-template-columns:1fr}.core-manual-grid figure img{max-height:200px}}
 </style>
 <link rel="stylesheet" href="/assets/css/dp-padrao.css?v=1" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9209781354318912" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="/assets/css/dp-padrao-2026.css?v=8"></head>
+<link rel="stylesheet" href="/assets/css/dp-padrao-2026.css?v=11"></head>
 <body>
     <header>
     <div class="nav-container">
@@ -666,7 +685,8 @@ figcaption,.legenda{font-size:.86rem!important;line-height:1.5!important}}
         </a>
       </div>
     </section>
-  <section style="max-width:1120px;margin:28px auto;padding:0 20px"><p><a class="btn btn-cyan" href="/solicitar-demonstracao.html?app=core-studios">Solicite demonstração</a></p></section></main>
+  <section class="sec" id="manual-visual"><span class="tag">// Documentação</span><h2>Manual visual anotado</h2><div class="core-manual-grid"><figure><img src="/assets/galeria/core-studios/01.webp" alt="Print real Core Studios 1" loading="lazy" style="max-width:100%;border-radius:12px"><figcaption>1. Tela real do aplicativo — use os botões visíveis nesta tela na ordem do manual rápido acima.</figcaption></figure><figure><img src="/assets/galeria/core-studios/02.webp" alt="Print real Core Studios 2" loading="lazy" style="max-width:100%;border-radius:12px"><figcaption>2. Tela real do aplicativo — use os botões visíveis nesta tela na ordem do manual rápido acima.</figcaption></figure><figure><img src="/assets/galeria/core-studios/03.webp" alt="Print real Core Studios 3" loading="lazy" style="max-width:100%;border-radius:12px"><figcaption>3. Tela real do aplicativo — use os botões visíveis nesta tela na ordem do manual rápido acima.</figcaption></figure><figure><img src="/assets/galeria/core-studios/04.webp" alt="Print real Core Studios 4" loading="lazy" style="max-width:100%;border-radius:12px"><figcaption>4. Tela real do aplicativo — use os botões visíveis nesta tela na ordem do manual rápido acima.</figcaption></figure></div></section>
+    <section style="max-width:1120px;margin:28px auto;padding:0 20px"><p><a class="btn btn-cyan" href="/solicitar-demonstracao.html?app=core-studios">Solicite demonstração</a></p></section></main>
   <footer>
     <div class="footer-inner">
       <div class="footer-brand">
@@ -691,6 +711,6 @@ figcaption,.legenda{font-size:.86rem!important;line-height:1.5!important}}
   <script src="/js/dpcorp-local-auth.js"></script>
   <script src="/data/card-art.js?v=6"></script>
 <script src="/assets/js/dp-padrao.js?v=1" defer></script>
-<section><h2>Manual visual anotado</h2><figure><img src="/assets/galeria/core-studios/01.webp" alt="Print real Core Studios 1" loading="lazy" style="max-width:100%;border-radius:12px"><figcaption>1. Tela real do aplicativo — use os botões visíveis nesta tela na ordem do manual rápido acima.</figcaption></figure><figure><img src="/assets/galeria/core-studios/02.webp" alt="Print real Core Studios 2" loading="lazy" style="max-width:100%;border-radius:12px"><figcaption>2. Tela real do aplicativo — use os botões visíveis nesta tela na ordem do manual rápido acima.</figcaption></figure><figure><img src="/assets/galeria/core-studios/03.webp" alt="Print real Core Studios 3" loading="lazy" style="max-width:100%;border-radius:12px"><figcaption>3. Tela real do aplicativo — use os botões visíveis nesta tela na ordem do manual rápido acima.</figcaption></figure><figure><img src="/assets/galeria/core-studios/04.webp" alt="Print real Core Studios 4" loading="lazy" style="max-width:100%;border-radius:12px"><figcaption>4. Tela real do aplicativo — use os botões visíveis nesta tela na ordem do manual rápido acima.</figcaption></figure></section><script src="/assets/js/dp-moderno.js?v=1" defer></script>
-<script src="/assets/js/dp-padrao-2026.js?v=11" defer></script></body>
+<script src="/assets/js/dp-moderno.js?v=1" defer></script>
+<script src="/assets/js/dp-padrao-2026.js?v=14" defer></script></body>
 </html>
