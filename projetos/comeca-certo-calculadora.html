@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Começa Certo — Calculadora de preço justo | DPCorp</title><meta name="description" content="Calculadora gratuita de preço justo do Começa Certo: sem comissão, sem cadastro, nada é enviado. Custos, seu tempo, taxas e lucro no preço final.">
+<style>
+:root{--bg:#fff8ec;--card:#fff;--ink:#243024;--mut:#687468;--acc:#177245;--acc2:#f2b705;--line:#e5dcc8}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:980px;margin:auto;padding:20px}h1{margin:.2em 0}.sub{color:var(--mut)}
+.badge{display:inline-block;background:var(--acc);color:#fff;padding:6px 12px;border-radius:999px;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 18px #0001}
+label{display:block;font-weight:650;margin:12px 0 4px}input{width:100%;padding:11px;border:1px solid #bbb;border-radius:10px;font-size:16px}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 14px;font-weight:700;background:var(--acc);color:#fff}
+button.sec{background:#eef3ee;color:var(--ink);border:1px solid var(--line)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.price{font-size:42px;font-weight:850;color:var(--acc)}
+table{width:100%;border-collapse:collapse}td{padding:8px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.warn{background:#fff3cd;border:1px solid #e6c65c;padding:12px;border-radius:12px}.err{color:#b00020;font-weight:700}
+small{color:var(--mut)}@media print{.presets,button{display:none}}
+</style></head><body><main>
+<p><a href="comeca-certo.html">← Começa Certo</a> · <a href="../">Portal DPCorp</a></p>
+<span class="badge">Começa Certo · sem comissão · sem cadastro</span>
+<h1>Calculadora de preço justo</h1>
+<p class="sub">Descubra um preço que paga seus custos, seu tempo e ainda deixa lucro. Funciona offline, neste aparelho — nada é enviado e nenhuma conta é pedida. A comissão do Começa Certo aqui é <strong>R$ 0</strong>.</p>
+<div class="presets" id="presets" aria-label="Exemplos"></div>
+<div class="grid">
+<section class="card"><h2>Seus números</h2>
+<label>Produto ou serviço <input id="nome" value="Bolo no pote"></label>
+<label>Insumos / material (R$) <input id="insumos" type="number" min="0" step="0.01" value="6.50"></label>
+<label>Embalagem (R$) <input id="embalagem" type="number" min="0" step="0.01" value="1.20"></label>
+<label>Outros custos por unidade (R$) <input id="outros" type="number" min="0" step="0.01" value="0.30"></label>
+<label>Seu tempo por unidade (minutos) <input id="minutos" type="number" min="0" step="1" value="30"></label>
+<label>Quanto vale sua hora (R$) <input id="hora" type="number" min="0" step="0.01" value="20"></label>
+<label>Lucro que você quer (% do preço final) <input id="margem" type="number" min="0" max="95" step="1" value="30"></label>
+<label>Taxas de cartão/entrega que você paga (% do preço) <input id="taxas" type="number" min="0" max="95" step="0.1" value="5"></label>
+<p><small>Taxa de cartão é opcional e é do meio de pagamento, não do Começa Certo. Se vende no Pix/dinheiro sem taxa, deixe 0.</small></p>
+<button id="calc">Calcular</button> <button class="sec" id="limpar">Limpar</button>
+<p class="err" id="erro" role="alert"></p></section>
+<section class="card" aria-live="polite"><h2>Preço sugerido</h2>
+<div class="price" id="preco">—</div><p id="resumo" class="sub"></p>
+<table><tbody id="detalhe"></tbody></table>
+<div class="warn"><strong>Como a conta é feita:</strong><br>
+Custo total = insumos + embalagem + outros + (minutos ÷ 60 × valor da sua hora).<br>
+Preço = custo total ÷ (1 − lucro% − taxas%). Assim o lucro é uma parte do preço final — não um acréscimo sobre o custo.</div>
+<p><button class="sec" id="copiar">Copiar resumo</button> <button class="sec" onclick="print()">Imprimir</button></p>
+<p><small>Ferramenta gratuita do Começa Certo. Não substitui conferir impostos do seu regime (ex.: MEI) e custos fixos mensais (aluguel, energia), que podem entrar em “outros custos” rateados por unidade.</small></p>
+</section></div></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const BRL=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const EXEMPLOS=[
+ {nome:"Bolo no pote",insumos:6.50,embalagem:1.20,outros:0.30,minutos:30,hora:20,margem:30,taxas:5},
+ {nome:"Marmita caseira",insumos:9,embalagem:1.50,outros:0.50,minutos:20,hora:18,margem:25,taxas:3},
+ {nome:"Vela artesanal",insumos:12,embalagem:2,outros:1,minutos:45,hora:24,margem:40,taxas:0},
+ {nome:"Corte de cabelo",insumos:2,embalagem:0,outros:1,minutos:30,hora:30,margem:35,taxas:5},
+ {nome:"Camiseta estampada",insumos:22,embalagem:3,outros:2,minutos:15,hora:20,margem:30,taxas:10}
+];
+function calcular(d){
+  const maoObra=d.minutos/60*d.hora;
+  const custo=d.insumos+d.embalagem+d.outros+maoObra;
+  const divisor=1-d.margem/100-d.taxas/100;
+  if(!(divisor>0)) throw new Error("Lucro + taxas precisam somar menos de 100%.");
+  if([d.insumos,d.embalagem,d.outros,d.minutos,d.hora,d.margem,d.taxas].some(v=>!isFinite(v)||v<0))
+    throw new Error("Preencha valores válidos, sem números negativos.");
+  const preco=custo/divisor, lucro=preco*d.margem/100, taxasRS=preco*d.taxas/100;
+  return {maoObra,custo,divisor,preco,lucro,taxasRS,conferencia:custo+lucro+taxasRS};
+}
+function ler(){const n=id=>parseFloat($(id).value.replace(",","."));
+  return {nome:$("nome").value.trim()||"Produto",insumos:n("insumos"),embalagem:n("embalagem"),
+  outros:n("outros"),minutos:n("minutos"),hora:n("hora"),margem:n("margem"),taxas:n("taxas")};}
+let ultimo="";
+function mostrar(){
+  try{const d=ler(),r=calcular(d);$("erro").textContent="";
+    $("preco").textContent=BRL(r.preco);
+    $("resumo").textContent=`${d.nome}: vendendo a ${BRL(r.preco)}, sobram ${BRL(r.lucro)} de lucro (${d.margem}% do preço).`;
+    $("detalhe").innerHTML=[
+      ["Insumos",d.insumos],["Embalagem",d.embalagem],["Outros custos",d.outros],
+      [`Seu tempo (${d.minutos} min × ${BRL(d.hora)}/h)`,r.maoObra],["Custo total",r.custo],
+      [`Taxas (${d.taxas}%)`,r.taxasRS],[`Lucro (${d.margem}%)`,r.lucro],
+      ["Comissão Começa Certo",0],["Conferência (custo+taxas+lucro)",r.conferencia]
+    ].map(([k,v])=>`<tr><td>${k}</td><td>${BRL(v)}</td></tr>`).join("");
+    ultimo=`${d.nome} — preço justo: ${BRL(r.preco)} (custo ${BRL(r.custo)}, lucro ${BRL(r.lucro)}, taxas ${BRL(r.taxasRS)}, comissão Começa Certo R$ 0,00).`;
+  }catch(e){$("erro").textContent=e.message;$("preco").textContent="—";}
+}
+EXEMPLOS.forEach(ex=>{const b=document.createElement("button");b.className="sec";b.textContent=ex.nome;
+  b.onclick=()=>{Object.entries(ex).forEach(([k,v])=>$(k).value=v);mostrar();};$("presets").appendChild(b);});
+document.querySelectorAll("input").forEach(i=>i.addEventListener("input",mostrar));
+$("calc").onclick=mostrar;
+$("limpar").onclick=()=>{document.querySelectorAll("input[type=number]").forEach(i=>i.value=0);$("nome").value="";mostrar();};
+$("copiar").onclick=async()=>{try{await navigator.clipboard.writeText(ultimo);$("copiar").textContent="Copiado ✓";}
+  catch{prompt("Copie o resumo:",ultimo);}};
+mostrar();
+if(typeof module!=="undefined") module.exports={calcular,EXEMPLOS};
+</script></body></html>
