@@ -1,13 +1,12 @@
 /* Adsterra discreto — fonte unica. Nativo SOMENTE embaixo (antes do rodape).
    Laterais 160x600 (zona 33086465) desktop >=1280px, mais para dentro (junto
    ao conteudo, sem cobrir), abaixo do cabecalho/hero, rolando com a pagina
-   (nao cobrem Configuracoes): 1280-1727px uma coluna com 2 empilhados por
-   lado; >=1728px DUPLAS lado a lado (2 colunas x 2 empilhados por lado).
-   Mobile: sem lateral. Sem popunder/push/Social Bar/Smartlink.
-   Zonas distintas (Danilo 25/12): 1a coluna 160x600 (33086465); 2a coluna
-   160x300 empilhada 2x=600, link diferente; bloco da home 300x250, link
-   diferente. Adult ads OFF na conta; sem controle de aposta na Adsterra —
-   por isso Editora/Games/jogos ficam sem anuncio de baixo. */
+   (nao cobrem Configuracoes): UMA coluna com 2 empilhados por lado.
+   Danilo 25/12: SEM 2a coluna ao lado (160x300 removida — mudava a
+   proporcao da pagina). Mobile: sem lateral. Sem popunder/push/Social
+   Bar/Smartlink. Bloco da home 300x250, link diferente. Adult ads OFF na
+   conta; sem controle de aposta na Adsterra — por isso Editora/Games/jogos
+   ficam sem anuncio de baixo. Olhar Atento: nenhum anuncio. */
 (function(){
  if(window.__dpAdsterra)return;window.__dpAdsterra=1;
  /* Olhar Atento (Danilo 25/12): NENHUM anuncio nesta pagina — nem lateral,
@@ -22,11 +21,10 @@
   f.srcdoc='<!doctype html><html><body style="margin:0"><script>atOptions={\'key\':\''+key+'\',\'format\':\'iframe\',\'height\':'+h+',\'width\':'+w+',\'params\':{}};<\/script><script data-cfasync="false" src="https://bauval.org/22/'+key+'"><\/script></body></html>';
   u.appendChild(f);return u;
  }
- function coluna(extra){
-  var c=document.createElement('div');if(extra)c.className='dp-ad-col2';
-  /* 2a coluna: zona 160x300 diferente, 2 empilhadas = 600 de altura */
-  var a=extra?unidade(160,300,'a1b2c1c34b7e6d5b3a6b9e4b1ba8b1e3'):unidade();
-  var b=extra?unidade(160,300,'a1b2c1c34b7e6d5b3a6b9e4b1ba8b1e3'):unidade();
+ function coluna(){
+  var c=document.createElement('div');
+  var a=unidade();
+  var b=unidade();
   b.style.marginTop='18px';
   c.appendChild(a);c.appendChild(b);return c;
  }
@@ -34,7 +32,7 @@
   var d=document.createElement('div');d.className='dp-ad-lateral dp-ad-'+side;
   d.setAttribute('aria-label','Publicidade');
   d.style.cssText='position:absolute;top:'+top+'px;z-index:60;display:none;text-align:center;gap:8px';
-  d.appendChild(coluna(false));d.appendChild(coluna(true));
+  d.appendChild(coluna());
   document.body.appendChild(d);return d;
  }
  function topoAbaixoCabecalho(){
@@ -84,14 +82,9 @@
   var st=document.createElement('style');
   st.textContent=
    '@media(min-width:1280px){body{padding-left:176px!important;padding-right:176px!important;box-sizing:border-box;position:relative}'
-   +'.dp-ad-col2{display:none}'
    /* mais para dentro: encosta no conteudo (max 1260px) com folga, sem cobrir */
    +'.dp-ad-left{left:clamp(12px,calc((100vw - 1260px)/2 - 176px),260px)}'
-   +'.dp-ad-right{right:clamp(12px,calc((100vw - 1260px)/2 - 176px),260px)}}'
-   +'@media(min-width:1728px){body{padding-left:344px!important;padding-right:344px!important}'
-   +'.dp-ad-col2{display:block}'
-   +'.dp-ad-left{left:clamp(12px,calc((100vw - 1260px)/2 - 344px),320px)}'
-   +'.dp-ad-right{right:clamp(12px,calc((100vw - 1260px)/2 - 344px),320px)}}';
+   +'.dp-ad-right{right:clamp(12px,calc((100vw - 1260px)/2 - 176px),260px)}}';
   document.head.appendChild(st);
   var top=topoAbaixoCabecalho();
   var L=lateral('left',top),R=lateral('right',top);
