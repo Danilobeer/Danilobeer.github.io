@@ -67,10 +67,25 @@
   w.appendChild(row);
   demo.parentNode.insertBefore(w,demo.nextSibling);
   var st=document.createElement('style');
-  st.textContent='@media(max-width:1020px){.dp-ad-home{display:none!important}}';
+  st.textContent='@media(max-width:1020px){.dp-ad-home{position:static!important}}';
   document.head.appendChild(st);
  }
 
+
+ function anuncioHomeMeio(){
+  /* Home (Danilo 25/12): mais propaganda discreta no meio da pagina —
+     300x250 rotulado entre o carrossel PiraCidade e as Ultimas do
+     portal (nao e topo nem primeira secao). Celular: 300px cabe em
+     412px sem cortar o layout. Anti-duplicacao pela classe. */
+  if(location.pathname!=='/'&&location.pathname!=='/index.html')return;
+  var main=document.querySelector('main.layout');
+  if(!main||document.querySelector('.dp-ad-home-meio'))return;
+  var w=document.createElement('div');w.className='dp-ad-home-meio';
+  w.setAttribute('aria-label','Publicidade');
+  w.style.cssText='width:fit-content;max-width:calc(100vw - 28px);margin:30px auto 6px;padding:14px 16px 10px;box-sizing:border-box;text-align:center;border:1px solid rgba(127,160,255,.20);border-radius:16px;background:rgba(10,22,48,.35)';
+  w.appendChild(unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
+  main.parentNode.insertBefore(w,main);
+ }
  function anuncioPiraCidade(){
   /* PiraCidade (Danilo 25/12): muito espaco vazio na coluna lateral —
      propaganda discreta ali: 300x250 abaixo do box Sobre, so desktop
@@ -87,6 +102,80 @@
   side.style.position='static';
   function vis(){w.style.display=window.innerWidth>=1025?'block':'none';}
   vis();window.addEventListener('resize',vis);
+ }
+
+ function anuncioAppsJogos(){
+  /* Apps/jogos/projetos (Danilo 25/12): paginas extensas e fora do
+     padrao — encurtar (CSS compacto, mesmo conteudo/identidade) e
+     mais propaganda discreta: +1 banner 300x250 no fluxo (celular
+     incluido). Jogos/Games seguem SEM nativo de baixo (restricao
+     familiar); Olhar Atento nem chega aqui. Anti-duplicacao. */
+  var path=location.pathname;
+  var isLista=/^\/(aplicativos|games)(\.html)?$/.test(path);
+  var isProj=/^\/projetos\/[a-z0-9-]+\.html$/.test(path);
+  if(!isLista&&!isProj)return;
+  if(document.querySelector('.dp-ad-apps'))return;
+  var st=document.createElement('style');st.id='dp-apps-compacto';
+  st.textContent=
+   '.proj-hero{padding-top:18px!important;padding-bottom:14px!important}'
+  +'.proj-card{padding:16px!important;margin-bottom:14px!important}'
+  +'.proj-grid{gap:14px!important}'
+  +'.galeria-grid,.manual-grid{gap:10px!important}'
+  +'.gal-card img{max-height:220px;object-fit:cover;width:100%}'
+  +'.manual-step img{max-height:260px;object-fit:contain}'
+  +'main section{padding-top:18px!important;padding-bottom:18px!important}'
+  +'.wrap .grid{gap:12px!important}.wrap .card{padding:14px!important}'
+  +'@media(max-width:640px){.gal-card img{max-height:160px}'
+  +'.manual-step img{max-height:200px}.proj-card{padding:12px!important}}';
+  document.head.appendChild(st);
+  var w=document.createElement('div');w.className='dp-ad-apps';
+  w.setAttribute('aria-label','Publicidade');
+  w.style.cssText='max-width:min(340px,100vw);margin:18px auto;padding:10px;'
+   +'box-sizing:border-box;text-align:center;overflow:hidden';
+  w.appendChild(unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
+  var cards=document.querySelectorAll('.proj-card');
+  if(isProj&&cards.length>2&&cards[1].parentNode){
+   cards[1].parentNode.insertBefore(w,cards[2]);return;
+  }
+  var grade=document.querySelector('#grid,.wrap .grid,.grid');
+  if(isLista&&grade&&grade.parentNode){
+   grade.parentNode.insertBefore(w,grade.nextSibling);return;
+  }
+  var f=document.querySelector('.dp-adsterra,.dp-rodape-grupo,footer');
+  if(f&&f.parentNode)f.parentNode.insertBefore(w,f);
+  else document.body.appendChild(w);
+ }
+
+ function faixaAd(classe){
+  var w=document.createElement('div');w.className=classe;
+  w.setAttribute('aria-label','Publicidade');
+  w.style.cssText='box-sizing:border-box;text-align:center;margin:22px auto 2px;'
+   +'padding:12px 10px;border:1px solid #f0e5c3;border-radius:14px;background:#faf6e9;max-width:760px';
+  var row=document.createElement('div');
+  row.style.cssText='display:flex;gap:16px;justify-content:center;flex-wrap:wrap';
+  row.appendChild(unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
+  var segunda=unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4');
+  segunda.className='dp-ad-2';
+  row.appendChild(segunda);w.appendChild(row);return w;
+ }
+ function anuncioLookBeer(){
+  /* Look Beer (Danilo 25/12): pagina extensa — mais propaganda discreta:
+     faixa 2x300x250 apos o catalogo e 1 apos o manual (celular: 1 por
+     faixa, segunda unidade some). Nativo de baixo e laterais >=1700px
+     continuam. Sem pop-up/push. */
+  if(!/^\/projetos\/look-beer(\.html)?$/.test(location.pathname))return;
+  if(document.querySelector('.dp-ad-lookbeer'))return;
+  var cat=document.getElementById('catalogo-look-beer');
+  if(!cat||!cat.parentNode)return;
+  var st=document.createElement('style');
+  st.textContent='@media(max-width:700px){.dp-ad-lookbeer .dp-ad-2,'
+   +'.dp-ad-lookbeer-manual .dp-ad-2{display:none!important}}'
+   +'.dp-ad-lookbeer iframe,.dp-ad-lookbeer-manual iframe{max-width:100%}';
+  document.head.appendChild(st);
+  cat.parentNode.insertBefore(faixaAd('dp-ad-lookbeer'),cat.nextSibling);
+  var man=document.getElementById('manual');
+  if(man&&man.parentNode)
+   man.parentNode.insertBefore(faixaAd('dp-ad-lookbeer-manual'),man.nextSibling);
  }
  function run(){
   if(document.getElementById('container-d38d5f73082782936397215f11fc5f1c'))return;
@@ -123,7 +212,10 @@
   function vis(){var on=window.innerWidth>=1700;L.style.display=R.style.display=on?'flex':'none';}
   vis();window.addEventListener('resize',vis);
   anuncioHome();
+  anuncioLookBeer();
+  anuncioHomeMeio();
   anuncioPiraCidade();
+  anuncioAppsJogos();
   /* hero/cabecalho pode assentar depois (fontes/imagens): realinha uma vez */
   window.addEventListener('load',function(){var t=topoLaterais()+'px';L.style.top=t;R.style.top=t;});
  }

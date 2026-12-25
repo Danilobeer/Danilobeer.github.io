@@ -330,7 +330,45 @@ figcaption,.legenda{font-size:.86rem!important;line-height:1.5!important}}
 @media(max-width:640px){.proj-hero,.hero{padding:24px 18px!important;border-radius:20px!important}.proj-head img{width:68px!important;height:68px!important}}
 </style>
 <link rel="stylesheet" href="/assets/css/dp-padrao.css?v=1" />
-<link rel="stylesheet" href="/assets/css/dp-padrao-2026.css?v=8"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9209781354318912" crossorigin="anonymous"></script></head>
+<link rel="stylesheet" href="/assets/css/dp-padrao-2026.css?v=8"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9209781354318912" crossorigin="anonymous"></script><style id="lookbeer-layout-2026-12-25">
+/* Danilo 25/12: pagina extensa -> layout compacto, conteudo intacto */
+body{font-size:16px!important;line-height:1.55!important}
+p,li,td{font-size:.96rem!important;line-height:1.58!important}
+.breadcrumb{padding:14px 0 8px}
+.lb-nav{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+.lb-nav a{text-decoration:none;font-size:.84rem;font-weight:700;color:#7d6418;
+ border:1px solid #e3d29a;border-radius:999px;padding:6px 13px;background:#fff}
+.lb-nav a:hover{background:#faf6e9;border-color:#c9a227}
+.proj-hero{gap:24px!important;padding:26px!important}
+.proj-hero h1{font-size:clamp(1.7rem,3.2vw,2.3rem)!important}
+.proj-lead{font-size:.97rem;margin:10px 0 16px}
+.proj-cover{aspect-ratio:auto;max-height:300px}
+.sec{padding:30px 0 0;scroll-margin-top:96px}
+.sec h2{margin-bottom:12px}
+.card,.feat-card,.step-card,.scope-box{padding:16px 18px!important}
+.two-col,.steps-grid,.feats-grid,.scope-grid,.spec-grid{gap:12px!important}
+.label-showcase{grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 18px}
+.label-card-body{padding:12px 14px}
+.label-card-body p{font-size:.84rem}
+.seal-card{grid-template-columns:150px 1fr;gap:16px;padding:16px 18px}
+.seal-card img{max-height:170px;width:100%;object-fit:contain}
+.gallery-grid{grid-template-columns:repeat(4,1fr)!important;gap:10px!important}
+.gal-cap{padding:7px 9px!important;font-size:.72rem!important;line-height:1.35!important}
+.manual-steps{grid-template-columns:repeat(3,1fr);gap:12px}
+.manual-step{padding:15px 16px}
+.manual-step p,.manual-step li{font-size:.86rem!important}
+.rel-grid{gap:12px}
+@media(max-width:1000px){.label-showcase{grid-template-columns:repeat(2,1fr)}
+ .gallery-grid{grid-template-columns:repeat(3,1fr)!important}
+ .manual-steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.proj-hero{padding:20px 16px!important}
+ .label-showcase{grid-template-columns:1fr 1fr}
+ .gallery-grid{grid-template-columns:repeat(2,1fr)!important}
+ .manual-steps{grid-template-columns:1fr}
+ .seal-card{grid-template-columns:1fr}.seal-card img{max-height:150px}
+ .sec{padding-top:24px}}
+</style>
+</head>
 <body>
     <header>
     <div class="nav-container">
@@ -414,6 +452,7 @@ figcaption,.legenda{font-size:.86rem!important;line-height:1.5!important}}
       <a href="/aplicativos.html">Projetos</a> <span>›</span>
       <span style="color:var(--text-primary);">Look Beer®</span>
     </nav>
+    <nav class="lb-nav" aria-label="Nesta página"><a href="#contexto">O que é</a><a href="#catalogo-look-beer">Cervejas</a><a href="#galeria">Galeria</a><a href="#manual">Manual</a><a href="#modulos">Diferenciais</a><a href="#ficha">Ficha técnica</a></nav>
 
     <!-- Bloco 1: Hero do Projeto -->
     <section class="proj-hero">
@@ -444,7 +483,7 @@ figcaption,.legenda{font-size:.86rem!important;line-height:1.5!important}}
     </section>
 
     <!-- Bloco 2: Contexto & Problema Resolvido -->
-    <section class="sec">
+    <section class="sec" id="contexto">
       <span class="tag" data-i18n="proj.sec.ctx.tag">// Contexto &amp; Propósito</span>
       <h2 data-i18n="proj.sec.ctx.h2">O que é &amp; por que foi criado</h2>
       <div class="two-col">
@@ -730,7 +769,7 @@ figcaption,.legenda{font-size:.86rem!important;line-height:1.5!important}}
     </section>
 
     <!-- Bloco 4: Módulos, Diferenciais & Escopo Ético -->
-    <section class="sec">
+    <section class="sec" id="modulos">
       <span class="tag" data-i18n="proj.sec.mod.tag">// Funcionalidades &amp; Escopo</span>
       <h2 data-i18n="proj.sec.mod.h2">Módulos, diferenciais e limites éticos</h2>
       <div class="feats-grid">
@@ -752,7 +791,7 @@ figcaption,.legenda{font-size:.86rem!important;line-height:1.5!important}}
     </section>
 
     <!-- Bloco 5: Identidade Visual & Ficha Técnica -->
-    <section class="sec">
+    <section class="sec" id="ficha">
       <span class="tag" data-i18n="proj.sec.spec.tag">// Marca &amp; Especificações</span>
       <h2 data-i18n="proj.sec.spec.h2">Identidade visual, ficha técnica &amp; privacidade</h2>
       <div class="card">
@@ -832,5 +871,5 @@ figcaption,.legenda{font-size:.86rem!important;line-height:1.5!important}}
   <script src="/data/card-art.js?v=6"></script>
 <script src="/assets/js/dp-padrao.js?v=1" defer></script>
 <script src="/assets/js/dp-moderno.js?v=1" defer></script>
-<script src="/assets/js/dp-padrao-2026.js?v=11" defer></script></body>
+<script src="/assets/js/dp-padrao-2026.js?v=12" defer></script></body>
 </html>
