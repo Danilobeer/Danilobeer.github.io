@@ -202,4 +202,5 @@
   <url><loc>https://danilobeer.github.io/livros/farm-animals</loc></url>
   <url><loc>https://danilobeer.github.io/livros/fundo-do-mar</loc></url>
   <url><loc>https://danilobeer.github.io/livros/under-the-sea</loc></url>
+  <url><loc>https://danilobeer.github.io/games</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>
