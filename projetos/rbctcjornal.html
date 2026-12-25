@@ -10,10 +10,10 @@
   <script>window.location.replace("/projetos/rbctc");</script>
   <style>body{background:#03060d;color:#f3f5f8;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center;}a{color:#00f2fe;}</style>
 <meta property="og:image" content="https://danilobeer.github.io/assets/logos/rbctc.webp" />
-</head>
+<link rel="stylesheet" href="/assets/css/dp-padrao-2026.css?v=1"></head>
 <body>
   <main>
-    <p>O RBCTC Journal vive agora em <a href="/projetos/rbctc">/projetos/rbctc</a> (página combinada RBCTC Journal &amp; Portal).</p>
+    <p>O RBCTC Journal vive agora em <a href="/projetos/rbctc.html">/projetos/rbctc</a> (página combinada RBCTC Journal &amp; Portal).</p>
     <p style="color:#8a97ad;font-size:0.9rem;">Você será redirecionado automaticamente.</p>
   
 <!-- dp-manual-visual-v1 -->
@@ -22,5 +22,43 @@
   <script src="/js/dpcorp-local-auth.js"></script>
   <script src="/data/card-art.js?v=6"></script>
 <script src="/assets/js/dp-moderno.js?v=1" defer></script>
-</body>
+<script src="/assets/js/dp-padrao-2026.js?v=1" defer></script><style id="dp-rbctc-projeto-compacto">
+#galeria img,#manual-visual img{max-height:240px!important;width:100%!important;object-fit:cover!important;border-radius:14px}
+#referencias-internacionais,#artigos-republicados{font-size:.93rem;line-height:1.5}
+.dp-ref-busca{width:100%;max-width:520px;min-height:48px;padding:10px 16px;border-radius:999px;border:2px solid #b98a1c;font-size:1rem;margin:12px 0}
+.dp-paginacao{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.dp-paginacao button{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid #b98a1c;background:transparent;font-weight:800;cursor:pointer;color:inherit}
+.dp-paginacao button[aria-current="page"]{background:#b98a1c;color:#fff}
+</style>
+<script>
+(function(){function compactar(id,porPagina,rotulo){var sec=document.getElementById(id);if(!sec)return;
+ var itens=[].slice.call(sec.querySelectorAll(':scope > article,:scope > div > article,:scope li'));
+ if(itens.length<porPagina+1){itens=[].slice.call(sec.querySelectorAll('article,li'));}
+ if(itens.length<=porPagina)return;
+ var busca=document.createElement('input');busca.className='dp-ref-busca';busca.type='search';
+ busca.placeholder='🔎 Buscar em '+rotulo+' ('+itens.length+' itens)…';busca.setAttribute('aria-label','Buscar em '+rotulo);
+ var h=sec.querySelector('h2');if(h&&h.nextSibling)sec.insertBefore(busca,h.nextSibling);else sec.prepend(busca);
+ var nav=document.createElement('nav');nav.className='dp-paginacao';sec.appendChild(nav);
+ var atual=1,filtrados=itens;
+ function mostrar(pg){var total=Math.max(1,Math.ceil(filtrados.length/porPagina));
+  atual=Math.min(Math.max(1,pg),total);
+  itens.forEach(function(el){el.style.display='none';});
+  filtrados.slice((atual-1)*porPagina,atual*porPagina).forEach(function(el){el.style.display='';});
+  nav.innerHTML='';
+  var ant=document.createElement('button');ant.textContent='← Anterior';ant.disabled=atual===1;
+  ant.onclick=function(){mostrar(atual-1);};nav.appendChild(ant);
+  for(var i=1;i<=total;i++){(function(n){var b=document.createElement('button');b.textContent=n;
+   if(n===atual)b.setAttribute('aria-current','page');b.onclick=function(){mostrar(n);};nav.appendChild(b);})(i);}
+  var prox=document.createElement('button');prox.textContent='Próxima →';prox.disabled=atual===total;
+  prox.onclick=function(){mostrar(atual+1);};nav.appendChild(prox);
+  var info=document.createElement('span');info.style.alignSelf='center';
+  info.textContent='Página '+atual+' de '+total+' · '+filtrados.length+' itens';nav.appendChild(info);}
+ busca.addEventListener('input',function(){var q=busca.value.toLowerCase().trim();
+  filtrados=q?itens.filter(function(el){return el.textContent.toLowerCase().indexOf(q)>-1;}):itens;mostrar(1);});
+ mostrar(1);}
+function iniciar(){compactar('referencias-internacionais',9,'referências internacionais');
+ compactar('artigos-republicados',9,'artigos republicados');}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(iniciar,600);});
+else setTimeout(iniciar,600);})();
+</script></body>
 </html>
