@@ -1,48 +1,72 @@
 {
-  "schema": 1,
-  "updated": "2026-12-25",
-  "badge": "Pronto para Fire TV",
-  "criterio": "Validacao D-pad real (setas/OK/Voltar) em 1920x1080 + celular 412px, sem erros JS.",
-  "apps": [
-    {
-      "slug": "rbctc-journal",
-      "name": "RBCTC Journal",
-      "version": "1.0.14",
-      "validated": "2026-12-16",
-      "validated_version": "1.0.14"
-    },
-    {
-      "slug": "silencio-total",
-      "name": "Silêncio Total",
-      "version": "1.0.18",
-      "validated": "2026-12-19",
-      "method": "D-pad 1920x1080 + celular 412px, zero erro JS (correcoes QA 19/12)",
-      "validated_version": "1.0.18"
-    },
-    {
-      "slug": "vida-de-cavaleiro",
-      "name": "Vida de Cavaleiro",
-      "version": "1.0.0",
-      "validated": "2026-12-25",
-      "method": "D-pad 1920x1080 + celular 412px, zero erro JS",
-      "validated_version": "1.0.0"
-    },
-    {
-      "slug": "subsolo-13",
-      "name": "Subsolo 13",
-      "version": "1.0.0",
-      "validated": "2026-12-25",
-      "method": "D-pad 1920x1080 + celular 412px, zero pageerror",
-      "validated_version": "1.0.0"
-    },
-    {
-      "slug": "descida-em-cartas",
-      "name": "Descida em Cartas",
-      "version": "1.0.0",
-      "validated": "2026-12-25",
-      "method": "D-pad 1920x1080 (foco carta a carta) + celular 412px, zero erro JS",
-      "validated_version": "1.0.0"
-    }
-  ],
-  "version_semantics": "version/validated_version = versao validada no D-pad real; a versao atual do catalogo pode ser posterior e ainda nao validada nesta versao."
+ "schema": 1,
+ "updated": "2026-12-25",
+ "badge": "Pronto para Fire TV",
+ "criterio": "Validacao D-pad real (setas/OK/Voltar) em 1920x1080 + celular 412px, sem erros JS.",
+ "apps": [
+  {
+   "slug": "rbctc-journal",
+   "name": "RBCTC Journal",
+   "version": "1.0.14",
+   "validated": "2026-12-16",
+   "validated_version": "1.0.14"
+  },
+  {
+   "slug": "silencio-total",
+   "name": "Silêncio Total",
+   "version": "1.0.18",
+   "validated": "2026-12-19",
+   "method": "D-pad 1920x1080 + celular 412px, zero erro JS (correcoes QA 19/12)",
+   "validated_version": "1.0.18"
+  },
+  {
+   "slug": "vida-de-cavaleiro",
+   "name": "Vida de Cavaleiro",
+   "version": "1.0.0",
+   "validated": "2026-12-25",
+   "method": "D-pad 1920x1080 + celular 412px, zero erro JS",
+   "validated_version": "1.0.0"
+  },
+  {
+   "slug": "subsolo-13",
+   "name": "Subsolo 13",
+   "version": "1.1.0",
+   "validated": "2026-12-25",
+   "method": "D-pad 1920x1080 + celular 412px, zero pageerror",
+   "validated_version": "1.1.0"
+  },
+  {
+   "slug": "descida-em-cartas",
+   "name": "Descida em Cartas",
+   "version": "1.0.0",
+   "validated": "2026-12-25",
+   "method": "D-pad 1920x1080 (foco carta a carta) + celular 412px, zero erro JS",
+   "validated_version": "1.0.0"
+  },
+  {
+   "slug": "tumba-dos-arquitetos",
+   "name": "Tumba dos Arquitetos",
+   "version": "1.0.0",
+   "validated": "2026-12-25",
+   "method": "D-pad 1920x1080 + celular 412px, zero erro JS",
+   "validated_version": "1.0.0"
+  },
+  {
+   "slug": "antimateria-viva",
+   "name": "Antimatéria Viva",
+   "version": "1.0.0",
+   "validated": "2026-12-25",
+   "method": "D-pad 1920x1080 + celular 412px, zero erro JS",
+   "validated_version": "1.0.0"
+  },
+  {
+   "slug": "imperio-do-tubarao",
+   "name": "Império do Tubarão",
+   "version": "1.0.0",
+   "validated": "2026-12-25",
+   "method": "D-pad 1920x1080 + celular 412px, zero erro JS",
+   "validated_version": "1.0.0"
+  }
+ ],
+ "version_semantics": "version/validated_version = versao validada no D-pad real; a versao atual do catalogo pode ser posterior e ainda nao validada nesta versao."
 }
