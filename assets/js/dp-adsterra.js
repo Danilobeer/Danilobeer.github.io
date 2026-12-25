@@ -43,6 +43,14 @@
    if(cat){var cr=cat.getBoundingClientRect();if(cr.height>0)return Math.max(0,Math.round(cr.top+window.scrollY));}
    return topoAbaixoCabecalho()+640;
   }
+  /* Home (Danilo 25/12): os 3 primeiros banners descem — as laterais
+     (lado) comecam na parte baixa da pagina, nao no topo. */
+  if(location.pathname==='/'||location.pathname==='/index.html'){
+   var info=document.getElementById('dp-info-grupo');
+   if(info){var ir=info.getBoundingClientRect();if(ir.height>0)return Math.max(0,Math.round(ir.top+window.scrollY));}
+   var ml=document.querySelector('main.layout');
+   if(ml){var mr=ml.getBoundingClientRect();if(mr.height>0)return Math.max(0,Math.round(mr.bottom+window.scrollY));}
+  }
   return topoAbaixoCabecalho();
  }
  function topoAbaixoCabecalho(){
@@ -74,8 +82,8 @@
 
  function anuncioHomeMeio(){
   /* Home (Danilo 25/12): mais propaganda discreta no meio da pagina —
-     300x250 rotulado entre o carrossel PiraCidade e as Ultimas do
-     portal (nao e topo nem primeira secao). Celular: 300px cabe em
+     300x250 rotulado no meio de baixo, apos as Ultimas do
+     portal (Danilo 25/12: os 3 primeiros banners descem). Celular: 300px cabe em
      412px sem cortar o layout. Anti-duplicacao pela classe. */
   if(location.pathname!=='/'&&location.pathname!=='/index.html')return;
   var main=document.querySelector('main.layout');
@@ -84,7 +92,8 @@
   w.setAttribute('aria-label','Publicidade');
   w.style.cssText='width:fit-content;max-width:calc(100vw - 28px);margin:30px auto 6px;padding:14px 16px 10px;box-sizing:border-box;text-align:center;border:1px solid rgba(127,160,255,.20);border-radius:16px;background:rgba(10,22,48,.35)';
   w.appendChild(unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
-  main.parentNode.insertBefore(w,main);
+  /* Danilo 25/12: meio de baixo — depois das Ultimas, nao antes. */
+  main.parentNode.insertBefore(w,main.nextSibling);
  }
  function anuncioPiraCidade(){
   /* PiraCidade (Danilo 25/12): muito espaco vazio na coluna lateral —
