@@ -391,7 +391,7 @@
     <p style="color:var(--text-secondary);max-width:680px;">
       O histórico de atualizações dos projetos e APKs do Grupo DP, em ordem cronológica —
       das mais recentes às mais antigas. <strong style="color:var(--text-primary);">O último item da lista é sempre a atualização mais recente.</strong>
-      Conforme novos lançamentos e atualizações forem acontecendo, a lista cresce no fim. Use a busca e os filtros para achar um projeto, e toque num dia para recolher ou expandir os registros dele.
+      Conforme novos lançamentos e atualizações forem acontecendo, a lista cresce no fim. Por padrão esta lista mostra só o changelog de projetos; as notícias do PiraCidade ficam na aba própria acima. Use a busca e os filtros para achar um projeto, e toque num dia para recolher ou expandir os registros dele.
     </p>
 
 
@@ -402,7 +402,12 @@
       </label>
       <button type="button" class="upd-jump" id="updJumpLatest">★ Mais recentes</button>
     </div>
-    <div class="news-filters" role="group" aria-label="Filtrar atualizações por tipo" style="margin-top:14px;">
+    <div class="news-filters" role="group" aria-label="Separar changelog de projetos das notícias do PiraCidade" style="margin-top:14px;">
+      <button class="filter-btn active" data-upd-scope="projetos" type="button">Projetos</button>
+      <button class="filter-btn" data-upd-scope="noticias" type="button">Notícias PiraCidade</button>
+      <button class="filter-btn" data-upd-scope="todos" type="button">Tudo junto</button>
+    </div>
+    <div class="news-filters" role="group" aria-label="Filtrar atualizações por tipo" style="margin-top:6px;">
       <button class="filter-btn active" data-upd-filter="todos" type="button">Todos</button>
       <button class="filter-btn" data-upd-filter="atualizacao" type="button">Atualizações</button>
       <button class="filter-btn" data-upd-filter="novo" type="button">Novos</button>
@@ -448,7 +453,7 @@
       </div>
     </div>
   </footer>
-  <script src="/assets/js/novidades.js?v=10" defer></script>
+  <script src="/assets/js/novidades.js?v=11" defer></script>
   <script src="/assets/js/nav.js?v=11" defer></script>
   <script src="/assets/js/i18n.js?v=11" defer></script>
   <script src="/assets/js/portal-ux.js?v=2" defer></script>

@@ -21,7 +21,7 @@ html[data-dp-theme="light"] .card a{color:#0369a1}
 </style><link rel="stylesheet" href="/assets/css/dp-padrao.css?v=1"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9209781354318912" crossorigin="anonymous"></script>
 </head><body><main>
 <h1>📺 Funciona na Fire TV</h1>
-<p class="sub">Só entram aqui os aplicativos já adaptados e validados com o controle remoto (setas, OK e Voltar), com o selo <b>Pronto para Fire TV</b>. App sem validação não aparece nesta lista.</p>
+<p class="sub">Só entram aqui os aplicativos já adaptados e validados com o controle remoto (setas, OK e Voltar), com o selo <b>Pronto para Fire TV</b>. App sem validação não aparece nesta lista. A versão mostrada é a <b>versão validada</b> no controle remoto; quando o catálogo já tem versão mais nova, ela aparece indicada como ainda não validada nesta versão.</p>
 <p class="sub" id="count"></p><div class="grid" id="grid"></div>
 <p class="sub" style="margin-top:28px"><a href="/">← Voltar ao portal</a> · <a href="/portfolio">Portfólio do grupo</a> · <a href="/conta">Conta DPCorp</a></p></main>
 <script>
@@ -32,10 +32,10 @@ Promise.all([fetch('/data/fire-tv.json',{cache:'no-store'}).then(r=>r.json()),
  document.getElementById('count').textContent=ft.apps.length+' aplicativo(s) pronto(s) para Fire TV.';
  document.getElementById('grid').innerHTML=ft.apps.map(a=>{const r=by[a.slug]||by[regAlias[a.slug]]||{};
   const route=r.route||fallbackRoute[a.slug]||'/';
-  const ver=a.version||(r.apk_version||'').replace(/^v/,'');
+  const ver=a.validated_version||a.version||'';const cat=(r.apk_version||'').replace(/^v/,'');const catNote=(cat&&ver&&cat!==ver)?` · catálogo v${cat} (ainda não validada nesta versão)`:'';
   const dl=`<a href="/solicitar-demonstracao?app=${a.slug}">Solicite demonstração</a>`;
   return `<article class="card"><span class="badge">📺 Pronto para Fire TV</span><h2>${a.name}</h2>
-  <p>${r.summary||''}</p><p>Versão v${ver} · validado em ${a.validated}</p>
+  <p>${r.summary||''}</p><p>Versão validada v${ver} · validado em ${a.validated}${catNote}</p>
   <a href="${route}">Ver o aplicativo →</a>${dl}</article>`;}).join('');})
 .catch(()=>{document.getElementById('count').textContent='Não foi possível carregar a lista agora.';});
 </script><script src="/assets/js/dp-padrao.js?v=1"></script><script src="/assets/js/dp-moderno.js?v=1" defer></script>

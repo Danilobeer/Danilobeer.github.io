@@ -150,7 +150,8 @@
       esc(initials(it.title)) + "</span>" + img + "</span>";
   }
 
-  var updState = { items: [], kind: "todos", q: "", date: "", order: "desc", page: 1, perPage: 10 };
+  var updState = { items: [], kind: "todos", scope: "projetos", q: "", date: "", order: "desc", page: 1, perPage: 10 };
+  function isNews(it) { return (it.route || "").indexOf("/piracidade") === 0; }
   function updKind(it) {
     var k = it.kind || "";
     if (k === "lancamento") return "novo";
@@ -171,12 +172,13 @@
     if (!list) return;
     var items = updState.items, lastIdx = items.length - 1;
     if (summary && !summary.dataset.done) {
-      var byKind = { atualizacao: 0, novo: 0, portal: 0 }, days = {};
-      items.forEach(function (it) { byKind[it.kind]++; if (it.date) days[it.date] = 1; });
+      var byKind = { atualizacao: 0, novo: 0, portal: 0 }, days = {}, news = 0;
+      items.forEach(function (it) { byKind[it.kind]++; if (it.date) days[it.date] = 1; if (isNews(it)) news++; });
       summary.innerHTML =
         '<div class="upd-sum"><strong>' + items.length + '</strong><span>registros no histórico</span></div>' +
         '<div class="upd-sum"><strong>' + byKind.atualizacao + '</strong><span>atualizações</span></div>' +
-        '<div class="upd-sum"><strong>' + byKind.novo + '</strong><span>lançamentos/novos</span></div>' +
+        '<div class="upd-sum"><strong>' + (items.length - news) + '</strong><span>de projetos</span></div>' +
+        '<div class="upd-sum"><strong>' + news + '</strong><span>notícias PiraCidade</span></div>' +
         '<div class="upd-sum"><strong>' + Object.keys(days).length + '</strong><span>dias registrados</span></div>';
       summary.dataset.done = "1";
       var sel = document.getElementById("updDate");
@@ -188,7 +190,8 @@
     }
     var visible = items.map(function (it, i) { return i; }).filter(function (i) {
       var it = items[i];
-      return (updState.kind === "todos" || it.kind === updState.kind) &&
+      return (updState.scope === "todos" || (updState.scope === "noticias") === isNews(it)) &&
+        (updState.kind === "todos" || it.kind === updState.kind) &&
         (!updState.date || it.date === updState.date) &&
         (!updState.q || norm(it.title + " " + it.version + " " + it.changes + " " + it.date).indexOf(updState.q) !== -1);
     });
@@ -287,6 +290,14 @@
       load("/data/atualizacoes.json", function (items) {
         updState.items = items.map(normalizeUpd);
         renderAtualizacoes();
+        document.querySelectorAll("[data-upd-scope]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            document.querySelectorAll("[data-upd-scope]").forEach(function (b) { b.classList.remove("active"); });
+            btn.classList.add("active");
+            updState.scope = btn.dataset.updScope; updState.page = 1;
+            renderAtualizacoes();
+          });
+        });
         document.querySelectorAll("[data-upd-filter]").forEach(function (btn) {
           btn.addEventListener("click", function () {
             document.querySelectorAll("[data-upd-filter]").forEach(function (b) { b.classList.remove("active"); });
@@ -310,10 +321,13 @@
         });
         var clear = document.getElementById("updClear");
         if (clear) clear.addEventListener("click", function () {
-          updState.kind = "todos"; updState.q = ""; updState.date = ""; updState.order = "desc"; updState.page = 1;
+          updState.kind = "todos"; updState.scope = "projetos"; updState.q = ""; updState.date = ""; updState.order = "desc"; updState.page = 1;
           if (search) search.value = "";
           if (dateSel) dateSel.value = "";
           if (orderSel) orderSel.value = "desc";
+          document.querySelectorAll("[data-upd-scope]").forEach(function (b) {
+            b.classList.toggle("active", b.dataset.updScope === "projetos");
+          });
           document.querySelectorAll("[data-upd-filter]").forEach(function (b) {
             b.classList.toggle("active", b.dataset.updFilter === "todos");
           });
