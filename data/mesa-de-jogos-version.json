@@ -1,12 +1,12 @@
 {
   "app": "Mesa de Jogos",
   "package": "br.com.dpcorp.dpjogos",
-  "version": "1.1.5",
-  "versionName": "1.1.5",
-  "versionCode": 15,
+  "version": "1.1.6",
+  "versionName": "1.1.6",
+  "versionCode": 16,
   "date": "2026-12-25",
-  "apk": "DPJogos-v1.1.5-SemAuth.apk",
-  "changelog": "Mesa de Jogos v1.1.5: piloto de anuncios AppLovin MAX com IDs de teste (sem conta real ainda; sem anuncio disponivel o jogo abre normal), consentimento LGPD opt-in revogavel, anuncio de abertura pulavel com limites (1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio) e recompensado opcional. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
-  "apkSize": 2671467,
-  "sha256": "1bccb16e9b314974707d3660bf84a883558819cb95ca31757c79a3229889cf70"
+  "apk": "DPJogos-v1.1.6-SemAuth.apk",
+  "changelog": "Mesa de Jogos v1.1.6: anuncios Start.io reais (SDK embutido), consentimento LGPD opt-in revogavel antes de inicializar, anuncio curto apos abertura com limites 1 a cada 6h, max 2/dia, nenhum nas 3 primeiras aberturas, Fire TV sem anuncio, familia sem 18+/sexual/dating/apostas, recompensado opcional. Sem consentimento/offline/sem fill o jogo abre normal. Atualizacao pelo canal autenticado; instala por cima, dados preservados.",
+  "apkSize": 5317648,
+  "sha256": "0f5cbca68ba3e183adf42c2509da57abb386bdff0f6b7ae9618ff3bdb218e9b4"
 }
