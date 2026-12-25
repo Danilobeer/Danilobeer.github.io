@@ -59,7 +59,7 @@
   f.innerHTML='<div class="dp-contadores-faixa" aria-label="Contadores do grupo"><div class="dp-contadores-trilho">'+faixa+faixa+'</div></div><div class="dp-rodape-in">'+
    '<div class="dp-rodape-col"><div style="display:flex;align-items:center;gap:12px"><img src="/assets/logo-dpcorp.webp" alt="Logo DPCorp" width="54" height="54" style="width:54px;height:54px;border-radius:14px;object-fit:cover;background:#fff;flex:none" onerror="this.src=\'/favicon-32.png\'"><strong>DPCorp · Grupo DP</strong></div>'+
    '<p>Um grupo, nove marcas com identidade própria: tecnologia, cerveja artesanal, ciência aberta, jornalismo regional, novelas verticais, livros, games e causa social. Grupo sediado em São Paulo, SP, Brasil.</p>'+
-   '<p><b>88</b> ativos · <b>86</b> públicos · <b>44</b> games · <b>9</b> marcas</p></div>'+
+   '<p><b>91</b> ativos · <b>89</b> públicos · <b>47</b> games · <b>9</b> marcas</p></div>'+
    '<nav class="dp-rodape-col" aria-label="Sobre o grupo"><strong>Sobre o grupo</strong>'+
    '<a href="/portfolio.html">Marcas do grupo</a><a href="/aplicativos.html">Aplicativos</a>'+
    '<a href="/games.html">DP Games</a><a href="/editora.html">DPCorp Livros</a>'+
