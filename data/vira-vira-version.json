@@ -1,12 +1,12 @@
 {
   "app": "Vira-Vira",
   "package": "br.com.dpcorp.viravira",
-  "version": "1.1.1",
-  "versionName": "1.1.1",
-  "versionCode": 4,
-  "date": "2026-12-22",
-  "apk": "ViraVira-v1.1.1-SemAuth.apk",
-  "changelog": "Vira-Vira v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "apkSize": 2630239,
-  "sha256": "55a5af9cbb10133a9b0cfe5bd64ac0ce5e108d1f8ccb5e9e97b0f6552e043788"
+  "version": "1.1.2",
+  "versionName": "1.1.2",
+  "versionCode": 5,
+  "date": "2026-12-25",
+  "apk": "ViraVira-v1.1.2-SemAuth.apk",
+  "changelog": "Vira-Vira v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
+  "apkSize": 2663275,
+  "sha256": "c88076060959f60ad5593b041629b27eedbc188342d2ffb9c8db8d5b87abb7c4"
 }

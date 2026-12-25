@@ -1,12 +1,12 @@
 {
   "app": "Bolhas do Céu",
   "package": "br.com.dpcorp.bolhasdoceu",
-  "version": "1.1.1",
-  "versionName": "1.1.1",
-  "versionCode": 4,
-  "date": "2026-12-22",
-  "apk": "BolhasDoCeu-v1.1.1-SemAuth.apk",
-  "changelog": "Bolhas do Céu v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "apkSize": 2654815,
-  "sha256": "d48702347fc29f8c2a0f55b7eb09fff06ca92ed4315d3b78bfb601550d37647e"
+  "version": "1.1.2",
+  "versionName": "1.1.2",
+  "versionCode": 5,
+  "date": "2026-12-25",
+  "apk": "BolhasDoCeu-v1.1.2-SemAuth.apk",
+  "changelog": "Bolhas do Céu v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
+  "apkSize": 2691947,
+  "sha256": "a08bdbfa84decf14f07fb267539f9bfe86799978bea7d0b2fff76919b89ab9b8"
 }

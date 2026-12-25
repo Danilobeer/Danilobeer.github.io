@@ -1,12 +1,12 @@
 {
   "app": "Girassol Calmo",
   "package": "br.com.dpcorp.girassolcalmo",
-  "version": "1.1.1",
-  "versionCode": 4,
-  "date": "2026-12-22",
-  "apk": "GirassolCalmo-v1.1.1-SemAuth.apk",
-  "changelog": "Girassol Calmo v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, dados e configurações preservados.",
-  "versionName": "1.1.1",
-  "apkSize": 2721416,
-  "sha256": "7aa26167a6e5093c16dde7d2efbfc338b9b229bd23e921922ac2b08e0f30d2a0"
+  "version": "1.1.2",
+  "versionCode": 5,
+  "date": "2026-12-25",
+  "apk": "GirassolCalmo-v1.1.2-SemAuth.apk",
+  "changelog": "Girassol Calmo v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
+  "versionName": "1.1.2",
+  "apkSize": 2750149,
+  "sha256": "2037b14ef240d6f2e90b1a7451bd0f7494c76d96bb55c47658feb40ef5f0d073"
 }

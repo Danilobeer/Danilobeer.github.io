@@ -1,12 +1,12 @@
 {
   "app": "Dobra!",
   "package": "br.com.dpcorp.dp2048",
-  "version": "1.1.1",
-  "versionName": "1.1.1",
-  "versionCode": 12,
-  "date": "2026-12-22",
-  "apk": "DP2048-v1.1.1-SemAuth.apk",
-  "apkSize": 2597471,
-  "changelog": "Dobra! v1.1.1: atualização automática pelo canal autenticado DPCorp (link temporário assinado para conta central, com transição segura). Instala por cima, recordes e dados preservados.",
-  "sha256": "9c8e26d9a769093a41ff4735a9236f8ab8a9d32d950874ca63d84c6df27d0ad7"
+  "version": "1.1.2",
+  "versionName": "1.1.2",
+  "versionCode": 13,
+  "date": "2026-12-25",
+  "apk": "DP2048-v1.1.2-SemAuth.apk",
+  "apkSize": 2634603,
+  "changelog": "Dobra! v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
+  "sha256": "60f8c6fd4effc6c6af8c6f6e07ecbd355582b1c93e66d215e6ba4f318d30e27b"
 }

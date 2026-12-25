@@ -1,12 +1,12 @@
 {
   "app": "Damas da Feira",
   "package": "br.com.dpcorp.damasdafeira",
-  "version": "1.1.1",
-  "versionName": "1.1.1",
-  "versionCode": 4,
-  "date": "2026-12-22",
-  "apk": "DamasDaFeira-v1.1.1-SemAuth.apk",
-  "changelog": "Damas da Feira v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "apkSize": 2658911,
-  "sha256": "77cd49181b88baf832b4766c4b394b7fa201467065da6ca6f0018b1cb5be814b"
+  "version": "1.1.2",
+  "versionName": "1.1.2",
+  "versionCode": 5,
+  "date": "2026-12-25",
+  "apk": "DamasDaFeira-v1.1.2-SemAuth.apk",
+  "changelog": "Damas da Feira v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
+  "apkSize": 2696043,
+  "sha256": "bf1946496b474f5e1e255e03447bb0f6f322ca5971a5ae87b0a5331dc359b1a0"
 }

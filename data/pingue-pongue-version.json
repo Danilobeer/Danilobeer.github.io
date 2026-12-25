@@ -1,12 +1,12 @@
 {
   "app": "Pingue-Pongue",
   "package": "br.com.dpcorp.pinguepongue",
-  "version": "1.1.1",
-  "versionName": "1.1.1",
-  "versionCode": 4,
-  "date": "2026-12-22",
-  "apk": "PinguePongue-v1.1.1-SemAuth.apk",
-  "changelog": "Pingue-Pongue v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "apkSize": 2585183,
-  "sha256": "9df69b6a98c382aa342014c9b8e8031411f4377ea44cad331ebe8b1e4e468712"
+  "version": "1.1.2",
+  "versionName": "1.1.2",
+  "versionCode": 5,
+  "date": "2026-12-25",
+  "apk": "PinguePongue-v1.1.2-SemAuth.apk",
+  "changelog": "Pingue-Pongue v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
+  "apkSize": 2614123,
+  "sha256": "4a1a63a5d13c57488ec9827be274d8b930be16b760789d27c24bc79b6b962d3d"
 }

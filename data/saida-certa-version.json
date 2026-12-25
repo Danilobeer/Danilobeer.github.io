@@ -1,12 +1,12 @@
 {
   "app": "Saída Certa",
   "package": "br.com.dpcorp.saidacerta",
-  "version": "1.1.1",
-  "versionName": "1.1.1",
-  "versionCode": 4,
-  "date": "2026-12-22",
-  "apk": "SaidaCerta-v1.1.1-SemAuth.apk",
-  "changelog": "Saída Certa v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "apkSize": 2552415,
-  "sha256": "6133eb34b2a58942b2e3296e123f0291517ee316ab6944383d068ab72ab1af58"
+  "version": "1.1.2",
+  "versionName": "1.1.2",
+  "versionCode": 5,
+  "date": "2026-12-25",
+  "apk": "SaidaCerta-v1.1.2-SemAuth.apk",
+  "changelog": "Saída Certa v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
+  "apkSize": 2589547,
+  "sha256": "40b594085ba6cf1ab6666cc78e0a05e7b4f06ddca3d1fcdbef3c595544aae0c9"
 }

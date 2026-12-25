@@ -1,12 +1,12 @@
 {
   "app": "Cesta Certa",
   "package": "br.com.dpcorp.cestacerta",
-  "version": "1.1.1",
-  "versionName": "1.1.1",
-  "versionCode": 4,
-  "date": "2026-12-22",
-  "apk": "CestaCerta-v1.1.1-SemAuth.apk",
-  "changelog": "Cesta Certa v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "apkSize": 2548319,
-  "sha256": "01e686359b1cd915f81eace4a21de88df9bc634a2704c12f8d425e6ba64031ae"
+  "version": "1.1.2",
+  "versionName": "1.1.2",
+  "versionCode": 5,
+  "date": "2026-12-25",
+  "apk": "CestaCerta-v1.1.2-SemAuth.apk",
+  "changelog": "Cesta Certa v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
+  "apkSize": 2581355,
+  "sha256": "029643fe197f1b8dd4296e70d539a3acfa0dda8f08e70a21d3674689c1ca6f66"
 }

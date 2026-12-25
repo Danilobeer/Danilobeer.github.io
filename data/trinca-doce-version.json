@@ -1,12 +1,12 @@
 {
   "app": "Trinca Doce",
   "package": "br.com.dpcorp.trincadoce",
-  "version": "1.1.1",
-  "versionName": "1.1.1",
-  "versionCode": 4,
-  "date": "2026-12-22",
-  "apk": "TrincaDoce-v1.1.1-SemAuth.apk",
-  "changelog": "Trinca Doce v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "apkSize": 2720351,
-  "sha256": "ca44410a37078854e87b7c83913d47afc80335e10ec7298b9bff079dbdb42137"
+  "version": "1.1.2",
+  "versionName": "1.1.2",
+  "versionCode": 5,
+  "date": "2026-12-25",
+  "apk": "TrincaDoce-v1.1.2-SemAuth.apk",
+  "changelog": "Trinca Doce v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
+  "apkSize": 2757483,
+  "sha256": "506112a698a5f0cd71acbfdfafa3628372800a9a6b16d9f01b5dbc0af7721922"
 }

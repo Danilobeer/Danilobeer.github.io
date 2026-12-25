@@ -1,12 +1,12 @@
 {
   "app": "Rei da Praça",
   "package": "br.com.dpcorp.reidapraca",
-  "version": "1.1.1",
-  "versionName": "1.1.1",
-  "versionCode": 4,
-  "date": "2026-12-22",
-  "apk": "ReiDaPraca-v1.1.1-SemAuth.apk",
-  "changelog": "Rei da Praça v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "apkSize": 2626143,
-  "sha256": "dd3af3fd9f176359526831f73a692ade64aeaa4b8b02d77c8e5e037247368fbe"
+  "version": "1.1.2",
+  "versionName": "1.1.2",
+  "versionCode": 5,
+  "date": "2026-12-25",
+  "apk": "ReiDaPraca-v1.1.2-SemAuth.apk",
+  "changelog": "Rei da Praça v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
+  "apkSize": 2655083,
+  "sha256": "6f332d60513b03afe2ed8d2107d75d802b2e3cb5f6af93522ac8550c0acd7a89"
 }

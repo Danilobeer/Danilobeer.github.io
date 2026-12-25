@@ -1,12 +1,12 @@
 {
   "app": "Sucuri",
   "package": "br.com.dpcorp.dpcobra",
-  "version": "1.1.1",
-  "versionName": "1.1.1",
-  "versionCode": 13,
-  "date": "2026-12-22",
-  "apk": "DPCobra-v1.1.1-SemAuth.apk",
-  "apkSize": 2585183,
-  "changelog": "Sucuri v1.1.1: atualização automática pelo canal autenticado DPCorp (link temporário assinado para conta central, com transição segura). Instala por cima, recordes e dados preservados.",
-  "sha256": "f1b9d6bdb12c16b2ff72c67645161fa3ce9ecad0cc5474e0c6e19b4163dd80e9"
+  "version": "1.1.2",
+  "versionName": "1.1.2",
+  "versionCode": 14,
+  "date": "2026-12-25",
+  "apk": "DPCobra-v1.1.2-SemAuth.apk",
+  "apkSize": 2630507,
+  "changelog": "Sucuri v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
+  "sha256": "75a94aa0c35a568e9d44623f735ba522c18a3dcf805333893f57092e5ee6430e"
 }

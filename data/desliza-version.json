@@ -1,12 +1,12 @@
 {
   "app": "Desliza",
   "package": "br.com.dpcorp.dpdesliza",
-  "version": "1.1.1",
-  "versionName": "1.1.1",
-  "versionCode": 13,
-  "date": "2026-12-22",
-  "apk": "DPDesliza-v1.1.1-SemAuth.apk",
-  "changelog": "Desliza v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "apkSize": 2581087,
-  "sha256": "3becb13b9e8ad26f71dc37b5f8f0901e39fcbd5963c6b671a3066c3391b21e02"
+  "version": "1.1.2",
+  "versionName": "1.1.2",
+  "versionCode": 14,
+  "date": "2026-12-25",
+  "apk": "DPDesliza-v1.1.2-SemAuth.apk",
+  "changelog": "Desliza v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
+  "apkSize": 2614123,
+  "sha256": "6873c6b6f299f91bd3835bd19acd45bd8db4650587559302020b4f4aa2e5c674"
 }

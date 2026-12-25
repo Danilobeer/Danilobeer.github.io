@@ -1,12 +1,12 @@
 {
   "app": "Quebra-Muro",
   "package": "br.com.dpcorp.quebramuro",
-  "version": "1.1.1",
-  "versionName": "1.1.1",
-  "versionCode": 4,
-  "date": "2026-12-22",
-  "apk": "QuebraMuro-v1.1.1-SemAuth.apk",
-  "changelog": "Quebra-Muro v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "apkSize": 2560607,
-  "sha256": "b765a0c674ad45171bc630defbfd08e3e5655e1ea48fc751772233d31c3af04d"
+  "version": "1.1.2",
+  "versionName": "1.1.2",
+  "versionCode": 5,
+  "date": "2026-12-25",
+  "apk": "QuebraMuro-v1.1.2-SemAuth.apk",
+  "changelog": "Quebra-Muro v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
+  "apkSize": 2585451,
+  "sha256": "b2f826010e00a67250372f0307bcf88002c4c4b25764a8df3c4df707a6a5a843"
 }

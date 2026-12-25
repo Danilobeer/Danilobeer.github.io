@@ -1,12 +1,12 @@
 {
   "app": "Corre, Dino!",
   "package": "br.com.dpcorp.corredino",
-  "version": "1.1.1",
-  "versionName": "1.1.1",
-  "versionCode": 4,
-  "date": "2026-12-22",
-  "apk": "CorreDino-v1.1.1-SemAuth.apk",
-  "changelog": "Corre Dino v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "apkSize": 2548319,
-  "sha256": "9d5272b9988bee9ff35541a120f8a1afd3e37ed8f966f159e45caf99ab10c5d9"
+  "version": "1.1.2",
+  "versionName": "1.1.2",
+  "versionCode": 5,
+  "date": "2026-12-25",
+  "apk": "CorreDino-v1.1.2-SemAuth.apk",
+  "changelog": "Corre, Dino! v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
+  "apkSize": 2581355,
+  "sha256": "9215f5c156804d3819467ea72c0e68f4b4930d49cfe991daa64012fdea7e57f6"
 }

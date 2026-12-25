@@ -1,13 +1,13 @@
 {
   "app": "Sabe Mais",
   "package": "br.com.dpcorp.dpquiz",
-  "version": "1.1.1",
-  "versionName": "1.1.1",
-  "versionCode": 14,
-  "date": "2026-12-22",
-  "apk": "DPQuiz-v1.1.1-SemAuth.apk",
-  "apkSize": 2605663,
-  "changelog": "Sabe Mais v1.1.1: atualização automática pelo canal autenticado DPCorp (link temporário assinado para conta central, com transição segura). Instala por cima, recordes e dados preservados.",
+  "version": "1.1.2",
+  "versionName": "1.1.2",
+  "versionCode": 15,
+  "date": "2026-12-25",
+  "apk": "DPQuiz-v1.1.2-SemAuth.apk",
+  "apkSize": 2646891,
+  "changelog": "Sabe Mais v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
   "fire_tv": true,
-  "sha256": "ac82c7fb72c4cefcac883d7f955db51526c87f88ae119f15c2796821e5fca083"
+  "sha256": "b1b838389c0c7214e6996847025a96be2d83dc1f5117edadd865c699d5f9fca1"
 }

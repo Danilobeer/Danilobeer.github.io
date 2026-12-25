@@ -1,12 +1,12 @@
 {
   "app": "Banana Voadora",
   "package": "br.com.dpcorp.bananavoadora",
-  "version": "1.1.1",
-  "versionName": "1.1.1",
-  "versionCode": 4,
-  "date": "2026-12-22",
-  "apk": "BananaVoadora-v1.1.1-SemAuth.apk",
-  "changelog": "Banana Voadora v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "apkSize": 2572895,
-  "sha256": "f185e92a9441a6553b4b89d8af3f452cb1f14de5d40235a443f153d1005fbde5"
+  "version": "1.1.2",
+  "versionName": "1.1.2",
+  "versionCode": 5,
+  "date": "2026-12-25",
+  "apk": "BananaVoadora-v1.1.2-SemAuth.apk",
+  "changelog": "Banana Voadora v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
+  "apkSize": 2618219,
+  "sha256": "60f3e9120a458563deed088303c4b2af1b4fe1084bb71125f772f3e6eb6cc223"
 }

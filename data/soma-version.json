@@ -1,12 +1,12 @@
 {
   "app": "Soma!",
   "package": "br.com.dpcorp.soma",
-  "version": "1.1.1",
-  "versionName": "1.1.1",
-  "versionCode": 4,
-  "date": "2026-12-22",
-  "apk": "Soma-v1.1.1-SemAuth.apk",
-  "changelog": "Soma! v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "apkSize": 2613855,
-  "sha256": "c5b6faa2c54e4e1880770f4849847111041700be21a200f53804fbf7035d791c"
+  "version": "1.1.2",
+  "versionName": "1.1.2",
+  "versionCode": 5,
+  "date": "2026-12-25",
+  "apk": "Soma-v1.1.2-SemAuth.apk",
+  "changelog": "Soma! v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
+  "apkSize": 2650987,
+  "sha256": "72b08140a03c47725773f580e866756386d747a6818a6e40bc425c71fc098852"
 }

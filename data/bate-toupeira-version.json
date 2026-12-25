@@ -1,12 +1,12 @@
 {
   "app": "Bate Toupeira",
   "package": "br.com.dpcorp.batetoupeira",
-  "version": "1.1.1",
-  "versionName": "1.1.1",
-  "versionCode": 4,
-  "date": "2026-12-22",
-  "apk": "BateToupeira-v1.1.1-SemAuth.apk",
-  "changelog": "Bate Toupeira v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "apkSize": 2576991,
-  "sha256": "e9860fb39f6d8121902d3ebd4e3fbfe0da2c84d140a02b3486993b3ce126d872"
+  "version": "1.1.2",
+  "versionName": "1.1.2",
+  "versionCode": 5,
+  "date": "2026-12-25",
+  "apk": "BateToupeira-v1.1.2-SemAuth.apk",
+  "changelog": "Bate Toupeira v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
+  "apkSize": 2622315,
+  "sha256": "12a5beb887888ae612d728b5172654d89cb05664f5a457913e352b2bf1446174"
 }

@@ -1,12 +1,12 @@
 {
   "app": "Grade Nove",
   "package": "br.com.dpcorp.dpsudoku",
-  "version": "1.1.1",
-  "versionName": "1.1.1",
-  "versionCode": 14,
-  "date": "2026-12-22",
-  "apk": "DPSudoku-v1.1.1-SemAuth.apk",
-  "changelog": "Grade Nove v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "apkSize": 2589279,
-  "sha256": "f6ed687f1bfd98d5804c7fb1084c5f0bceaf7ce33655f84898a7e683fc2b3c19"
+  "version": "1.1.2",
+  "versionName": "1.1.2",
+  "versionCode": 15,
+  "date": "2026-12-25",
+  "apk": "DPSudoku-v1.1.2-SemAuth.apk",
+  "changelog": "Grade Nove v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
+  "apkSize": 2626411,
+  "sha256": "a69df42740924d8a119457948667f5d024b01f805ff905d5e37601ef0d02861e"
 }

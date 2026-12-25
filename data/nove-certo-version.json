@@ -1,12 +1,12 @@
 {
   "app": "Nove Certo",
   "package": "br.com.dpcorp.novecerto",
-  "version": "1.1.1",
-  "versionName": "1.1.1",
-  "versionCode": 4,
-  "date": "2026-12-22",
-  "apk": "NoveCerto-v1.1.1-SemAuth.apk",
-  "changelog": "Nove Certo v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "apkSize": 2638431,
-  "sha256": "d3540c5a52fff0abfd62e992ad956ffed69f16224e9916ce2b2e4e51c3e74bb3"
+  "version": "1.1.2",
+  "versionName": "1.1.2",
+  "versionCode": 5,
+  "date": "2026-12-25",
+  "apk": "NoveCerto-v1.1.2-SemAuth.apk",
+  "changelog": "Nove Certo v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
+  "apkSize": 2683755,
+  "sha256": "06ea359a5a330d8b53cbbc31a27bcdfbd4ad3200dfbf2708c9ab1c0a65923ded"
 }

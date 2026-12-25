@@ -1,12 +1,12 @@
 {
   "app": "Palavra do Dia",
   "package": "br.com.dpcorp.palavradodia",
-  "version": "1.1.1",
-  "versionName": "1.1.1",
-  "versionCode": 4,
-  "date": "2026-12-22",
-  "apk": "PalavraDoDia-v1.1.1-SemAuth.apk",
-  "changelog": "Palavra do Dia v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "apkSize": 2589279,
-  "sha256": "8353b971aef5ebcd7bc85f28124fb34768854527d558d35665a667a4cae6967e"
+  "version": "1.1.2",
+  "versionName": "1.1.2",
+  "versionCode": 5,
+  "date": "2026-12-25",
+  "apk": "PalavraDoDia-v1.1.2-SemAuth.apk",
+  "changelog": "Palavra do Dia v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
+  "apkSize": 2622315,
+  "sha256": "ea4088b60f6eecb535999107ff737db853b17c2b525486181193f131d603b0d4"
 }

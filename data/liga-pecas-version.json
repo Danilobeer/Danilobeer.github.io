@@ -1,12 +1,12 @@
 {
   "app": "Liga Peças",
   "package": "br.com.dpcorp.ligapecas",
-  "version": "1.1.1",
-  "versionName": "1.1.1",
-  "versionCode": 4,
-  "date": "2026-12-22",
-  "apk": "LigaPecas-v1.1.1-SemAuth.apk",
-  "changelog": "Liga Peças v1.1.1: atualização pelo canal autenticado da conta DPCorp (link temporário assinado), com fallback durante a transição. Instala por cima, recordes e dados preservados.",
-  "apkSize": 2638431,
-  "sha256": "24554fb19e9f627c976618339e3b8789de142489f870c5c3606763e6d8b81d7f"
+  "version": "1.1.2",
+  "versionName": "1.1.2",
+  "versionCode": 5,
+  "date": "2026-12-25",
+  "apk": "LigaPecas-v1.1.2-SemAuth.apk",
+  "changelog": "Liga Peças v1.1.2: abertura animada com o logo do proprio jogo ao abrir (cerca de 2 segundos, toque ou OK para pular), informacoes completas em Configuracoes/Manual/Sobre (pt/en/es, tema claro/escuro/automatico) e redes do grupo clicaveis. Atualizacao pelo canal autenticado da conta DPCorp; instala por cima, recordes e dados preservados.",
+  "apkSize": 2663275,
+  "sha256": "52846d9a14e20f6d08f2f04629b33862a693b49d5c32b6b787d60075834bd859"
 }
