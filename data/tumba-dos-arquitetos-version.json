@@ -1,0 +1,12 @@
+{
+  "app": "Tumba dos Arquitetos",
+  "package": "br.com.dpcorp.tumbadosarquitetos",
+  "version": "1.0.0",
+  "versionName": "1.0.0",
+  "versionCode": 1,
+  "date": "2026-12-25",
+  "apk": "TumbaDosArquitetos-v1.0.0-SemAuth.apk",
+  "apkSize": 2573163,
+  "changelog": "Tumba dos Arquitetos v1.0.0: estreia. Roguelike diario de 5 andares com semente pela data, 3 exploradores, reliquias, notas, pt/en/es, tema claro/escuro/automatico, Fire TV com D-pad validado, manual visual anotado, offline com save local.",
+  "sha256": "de15d60c9ad137cfff49bdedf8f0f6691b0187167fa79dd9c39c50bda90a1d64"
+}
