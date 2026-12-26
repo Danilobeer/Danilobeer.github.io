@@ -2556,6 +2556,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas notícias sincronizada em 26/12/2026 com airbag/pulseira na Pompeia e Instituto Restauro/Usina Santa Bárbara (R$ 1.057.243,53, captação até 31/12), resumos reescritos, títulos próprios, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — Estagflação em 2027 verificada (26/12/2026)",
+      "version": "portal",
+      "date": "2026-12-26",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Matéria de verificação sobre estagflação em 2027 com números corrigidos do BC/Focus/ANP."
     }
   ]
 }
