@@ -3,6 +3,20 @@
   "items": [
     {
       "data": "2026-12-26",
+      "titulo": "PiraCidade — Piracicaba e Araras: últimas notícias (26/12/2026)",
+      "texto": "Últimas notícias no PiraCidade: novo Código de Posturas em Piracicaba, sepultamentos deste sábado e prisão após anúncio de assalto em sorveteria em Araras, com crédito e link para as fontes.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-26",
+      "titulo": "PiraCidade — Araras: últimas notícias (26/12/2026)",
+      "texto": "Últimas notícias no PiraCidade: apreensão de 38 pinos de cocaína e captura de procurado pela Justiça em Araras, com crédito e link para as fontes.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-26",
       "titulo": "PiraCidade — Araras, Piracicaba e Rio Claro: últimas notícias (26/12/2026)",
       "texto": "Últimas notícias no PiraCidade: quatro feridos em batida entre motocicletas em Araras, reforma da Praça José Bonifácio autorizada em Piracicaba e morte de mulher em Rio Claro, com crédito e link para as fontes.",
       "link": "/piracidade",
