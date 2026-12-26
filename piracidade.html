@@ -220,6 +220,15 @@ footer{background:var(--green);border-top:6px solid var(--gold2)}
   ao carregar, o JS monta const NOTICIAS a partir desses cards e renderiza a
   interface. Nao congelar noticia em array JS. -->
 <section class="grade" id="noticias" hidden aria-hidden="true">
+      <article class="card" id="calor-dicas-2026-12-26" data-cat="clima" data-cidades="piracicaba" data-img-cidade="piracicaba">
+        <figure class="card-img" role="img" aria-label="Imagem ilustrativa de Piracicaba"><figcaption>Imagem ilustrativa</figcaption></figure>
+        <div class="card-top"><span class="tag">Piracicaba · Serviço</span><time>26/12/2026</time></div>
+        <h3>Calor infernal em Piracicaba e região: dicas para se proteger hoje</h3>
+        <p>O calor forte aperta em Piracicaba e nas cidades da região, e o cuidado precisa ser redobrado ao longo do dia. Hidratação constante, sombra, pausas nos horários mais quentes e atenção especial a idosos, crianças e pets ajudam a atravessar o dia com segurança. Veja as dicas práticas do PiraCidade e saiba reconhecer os sinais de alerta para buscar atendimento.</p>
+        <ul class="pontos"><li>Beba água ao longo de todo o dia, mesmo sem sentir sede; carregue uma garrafa e ofereça água com frequência a idosos e crianças.</li><li>Evite exposição direta ao sol e esforço físico nos horários mais quentes do dia; prefira o começo da manhã e o fim da tarde para atividades ao ar livre.</li><li>Procure sombra e ambientes ventilados, use roupas leves e claras, chapéu ou boné e protetor solar ao sair.</li><li>Idosos e crianças desidratam mais rápido: observe se estão bebendo água, ofereça líquidos e frutas e não os deixe em locais abafados.</li><li>Pets também sofrem com o calor: deixe água fresca sempre disponível, sombra garantida e nunca os deixe dentro de carro fechado; evite passeios no asfalto quente.</li><li>Nunca deixe criança, idoso ou animal sozinho dentro de veículo, mesmo por poucos minutos.</li><li>Sinais de alerta: tontura, dor de cabeça forte, náusea, fraqueza, pele muito quente e seca, confusão mental ou desmaio podem indicar mal-estar pelo calor.</li><li>Ao notar sinais de alerta, leve a pessoa para um local fresco e ventilado, afrouxe as roupas, ofereça água em pequenos goles se ela estiver consciente e procure atendimento de saúde.</li><li>Em emergência, ligue 192 (SAMU) ou procure a unidade de pronto atendimento mais próxima; não espere os sintomas piorarem.</li></ul>
+        <p class="credito">Matéria de serviço do PiraCidade.</p>
+      </article>
+
       <article class="card" data-cat="policia" data-cidades="rio-claro" data-img-cidade="rio-claro">
         <figure class="card-img" role="img" aria-label="Imagem ilustrativa de Rio Claro"><figcaption>Imagem ilustrativa</figcaption></figure>
         <div class="card-top"><span class="tag">Rio Claro · Polícia</span><time>26/12/2026</time></div>
@@ -2578,7 +2587,7 @@ const NOTICIAS=[...document.querySelectorAll('#noticias .card, #noticias-cidades
  const titulo=(el.querySelector('h3')||{}).textContent?.trim()||'';
  const ed=partes.length>1?partes.slice(1).join(' · '):'Cidade';
  let img=(TEMAS_IMG.find(([re])=>re.test(ed+' '+titulo))||[])[1]||TEMAS_ROT[idx%TEMAS_ROT.length];
- return {cat:el.dataset.cat||'',cidades:el.dataset.cidades||'',
+ return {id:el.id||'',cat:el.dataset.cat||'',cidades:el.dataset.cidades||'',
   tag:tag,time:(el.querySelector('time')||{}).textContent?.trim()||'',title:titulo,
   summary:pontos.length?resumo+' '+pontos.join(' • '):resumo,
   cred:(el.querySelector('.credito')||{}).textContent?.trim()||'',
@@ -2660,4 +2669,6 @@ const qs=new URLSearchParams(location.search);
 if(qs.get('theme'))applyTheme(qs.get('theme'));
 if(qs.get('lang')&&I[qs.get('lang')]){lang=qs.get('lang');applyLang()}
 if(qs.get('config')==='1')$('#cfg').hidden=false;
+function abrirAncora(){const id=decodeURIComponent((location.hash||'').slice(1));if(!id)return;const n=D.news.find(x=>x.id===id);if(n)openNews(n);}
+addEventListener('hashchange',abrirAncora);abrirAncora();
 </script><script src="/assets/js/dp-padrao-2026.js?v=16" defer></script></body></html>
