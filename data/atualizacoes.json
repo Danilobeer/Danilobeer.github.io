@@ -2524,6 +2524,14 @@
       "route": "/piracidade#alerta-defesa-civil-calor-2026-12-26",
       "kind": "atualizacao",
       "changes": "Alerta da Defesa Civil de SP publicado no PiraCidade em 26/12/2026 com âncora estável alerta-defesa-civil-calor-2026-12-26 e crédito/link da Agência SP no portal: onda de calor de 27 a 31/12, temporais em 27 e 28/12, alerta vermelho na região de Piracicaba até 28/12 às 18h, orientações, SMS 40199 e telefones 199/193."
+    },
+    {
+      "title": "PiraCidade — Piracicaba: Inmet emite alerta amarelo de tempestade com granizo (26/12/2026)",
+      "version": "portal",
+      "date": "2026-12-26",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas notícias sincronizada em 26/12/2026 com alerta amarelo do Inmet para Piracicaba e mais duas cidades da região (tempestade com granizo e ventos de até 60 km/h), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }
