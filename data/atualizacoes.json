@@ -2532,6 +2532,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas notícias sincronizada em 26/12/2026 com alerta amarelo do Inmet para Piracicaba e mais duas cidades da região (tempestade com granizo e ventos de até 60 km/h), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "Enchentes em MS: Brasil ajuda o Paraguai e libera R$ 5 milhões para o sul do estado",
+      "version": "portal",
+      "date": "2026-12-26",
+      "route": "/piracidade#enchentes-ms-paraguai-2026-12-26",
+      "kind": "atualizacao",
+      "changes": "Matéria confirmada e neutra publicada no PiraCidade em 26/12/2026 com âncora enchentes-ms-paraguai-2026-12-26 e crédito/link do Planalto e da Gazeta de Dourados no portal: ajuda ao Paraguai após pedido formal (38 bombeiros), R$ 5 milhões para o sul de MS, emergências reconhecidas, 42/79 municípios em emergência e situação de Fátima do Sul/BR-376."
     }
   ]
 }
