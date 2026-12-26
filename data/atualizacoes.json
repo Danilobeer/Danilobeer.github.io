@@ -2500,6 +2500,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas notícias sincronizada em 26/12/2026 com notícia regional de Piracicaba (fila em pedágio para São Pedro), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — Rio Claro: testemunhas relatam ciúme excessivo de suspeito (26/12/2026)",
+      "version": "portal",
+      "date": "2026-12-26",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas notícias sincronizada em 26/12/2026 com notícia regional de Rio Claro (testemunhas relatam ciúme excessivo de suspeito), com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }
