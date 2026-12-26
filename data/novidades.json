@@ -3,6 +3,13 @@
   "items": [
     {
       "data": "2026-12-26",
+      "titulo": "PiraCidade — Águas de São Pedro: temporal derruba árvores (26/12/2026)",
+      "texto": "Últimas notícias no PiraCidade: temporal derruba árvores e galhos e causa danos em Águas de São Pedro, com crédito e link para a fonte.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-26",
       "titulo": "PiraCidade — Piracicaba e Araras: últimas notícias (26/12/2026)",
       "texto": "Últimas notícias no PiraCidade: novo Código de Posturas em Piracicaba, sepultamentos deste sábado e prisão após anúncio de assalto em sorveteria em Araras, com crédito e link para as fontes.",
       "link": "/piracidade",

@@ -2484,6 +2484,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas notícias sincronizada em 26/12/2026 com 3 notícias regionais de Piracicaba e Araras, com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — Águas de São Pedro: temporal derruba árvores (26/12/2026)",
+      "version": "portal",
+      "date": "2026-12-26",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas notícias sincronizada em 26/12/2026 com notícia regional de Águas de São Pedro, com resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }
