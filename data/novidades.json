@@ -3,6 +3,13 @@
   "items": [
     {
       "data": "2026-12-26",
+      "titulo": "PiraCidade — Piracicaba: fila de 1 km em pedágio para São Pedro (26/12/2026)",
+      "texto": "Últimas notícias no PiraCidade: fila de um quilômetro em pedágio no trajeto entre Piracicaba e São Pedro, com crédito e link para a fonte.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-26",
       "titulo": "PiraCidade — Águas de São Pedro: temporal derruba árvores (26/12/2026)",
       "texto": "Últimas notícias no PiraCidade: temporal derruba árvores e galhos e causa danos em Águas de São Pedro, com crédito e link para a fonte.",
       "link": "/piracidade",
