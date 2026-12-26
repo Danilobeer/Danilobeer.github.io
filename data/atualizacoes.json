@@ -2516,6 +2516,14 @@
       "route": "/piracidade#calor-dicas-2026-12-26",
       "kind": "atualizacao",
       "changes": "Matéria de serviço publicada no PiraCidade em 26/12/2026 com âncora estável calor-dicas-2026-12-26 (link direto abre a matéria): dicas de hidratação, sombra, horários mais quentes, cuidados com idosos, crianças e pets, sinais de alerta e orientação para buscar atendimento. Sem temperatura inventada; identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "Defesa Civil alerta: onda de calor segue até 31/12, com temporais previstos para 27 e 28",
+      "version": "portal",
+      "date": "2026-12-26",
+      "route": "/piracidade#alerta-defesa-civil-calor-2026-12-26",
+      "kind": "atualizacao",
+      "changes": "Alerta da Defesa Civil de SP publicado no PiraCidade em 26/12/2026 com âncora estável alerta-defesa-civil-calor-2026-12-26 e crédito/link da Agência SP no portal: onda de calor de 27 a 31/12, temporais em 27 e 28/12, alerta vermelho na região de Piracicaba até 28/12 às 18h, orientações, SMS 40199 e telefones 199/193."
     }
   ]
 }
