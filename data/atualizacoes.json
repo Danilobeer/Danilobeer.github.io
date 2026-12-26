@@ -2564,6 +2564,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Matéria de verificação sobre estagflação em 2027 com números corrigidos do BC/Focus/ANP."
+    },
+    {
+      "title": "PiraCidade — Leme e Limeira: prisão por tráfico e motocicleta furtada localizada (26/12/2026)",
+      "version": "portal",
+      "date": "2026-12-26",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas notícias sincronizada em 26/12/2026 com prisão por tráfico em Leme e motocicleta furtada localizada em Limeira, resumos reescritos, títulos próprios, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }

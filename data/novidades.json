@@ -3,6 +3,13 @@
   "items": [
     {
       "data": "2026-12-26",
+      "titulo": "PiraCidade — Leme e Limeira: prisão por tráfico e motocicleta furtada localizada (26/12/2026)",
+      "texto": "Últimas notícias no PiraCidade: mulher presa por tráfico em Leme e motocicleta furtada localizada em Limeira, com crédito e link para a fonte.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-26",
       "titulo": "PiraCidade — Estagflação em 2027 verificada (26/12/2026)",
       "texto": "Verificação número a número do risco de estagflação em 2027, com crédito e links das fontes.",
       "link": "/piracidade",
