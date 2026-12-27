@@ -315,12 +315,14 @@
      empilha unidade extra onde sobra vazio lateral (Look Beer e
      Novelinhas, pedido Danilo 27/12). Games: restricao familiar
      mantida — laterais sim, 970/nativo de baixo nao. */
-  var lat=document.querySelectorAll('.lateral .ad,.rail .ad,.side');
-  var b970=document.querySelector('.ad.ad-970');
-  var nat=document.querySelector('.ad.ad-nativo,.native[data-dp-ad-slot],main .ad:not(.ad-970):not(.ad-nativo)');
+  var lat=document.querySelectorAll('.lateral .ad,.rail .ad,.side,.lat .adbox');
+  var b970=document.querySelector('.ad.ad-970,.adbar');
+  var nat=document.querySelector('.ad.ad-nativo,.adnat,.native[data-dp-ad-slot],main .ad:not(.ad-970):not(.ad-nativo)');
   if(!lat.length&&!b970&&!nat)return false;
   var path=location.pathname;
-  var familiar=/^\/games(\.html)?$/.test(path);
+  var JOGOS_FAM=['banana-voadora','bate-toupeira','bolhas-do-ceu','caminho-curto','campo-limpo','cesta-certa','cinco-em-linha','corre-dino','damas-da-feira','defende-a-horta','desarma','desliza','dobra','empilha','empurra-caixa','girassol-calmo','grade-nove','lembra','libera-o-rei','liga-pecas','linha-certa','mesa-de-jogos','nove-certo','paciencia-boa','palavra-do-dia','pares-do-quintal','peixe-faminto','pingue-pongue','pinta-grade','quatro-em-linha','quebra-muro','rebate','rei-da-praca','sabe-mais','saida-certa','soma','sucuri','trilha-verde','trinca-doce','vira-vira','voo-curto','vida-de-cavaleiro','subsolo-13','descida-em-cartas','tumba-dos-arquitetos','antimateria-viva','imperio-do-tubarao'];
+  var mpF=path.match(/^\/projetos\/([a-z0-9-]+)\.html$/);
+  var familiar=/^\/games(\.html)?$/.test(path)||(mpF&&JOGOS_FAM.indexOf(mpF[1])>=0);
   function encher(el,w,h,key){
    if(!el||el.querySelector('iframe'))return;
    el.innerHTML='';el.style.padding='0';el.style.overflow='hidden';
@@ -363,16 +365,18 @@
     }
    });
   }
-  var lateraisFeitas=false;
+  function visivel(el){
+   var r=el.getBoundingClientRect();
+   return r.width>0&&r.height>0&&getComputedStyle(el).display!=='none'&&getComputedStyle(el).visibility!=='hidden';
+  }
   function encherLaterais(){
-   if(lateraisFeitas||window.innerWidth<1420)return;
-   lateraisFeitas=true;
-   document.querySelectorAll('.lateral .ad,.rail .ad').forEach(function(el){
-    var h=el.classList.contains('dp-ad-extra')?parseInt(el.style.height,10)||300:600;
+   document.querySelectorAll('.lateral .ad,.rail .ad,.lat .adbox').forEach(function(el){
+    if(!visivel(el))return;
+    var h=parseInt(el.style.height,10)||(el.classList.contains('adbox')?200:600);
     encher(el,160,h);
    });
-   document.querySelectorAll('.side').forEach(function(el){encher(el,160,600);});
-   document.querySelectorAll('.dp-side-extra').forEach(function(el){encher(el,160,200);});
+   document.querySelectorAll('.side').forEach(function(el){if(visivel(el))encher(el,160,600);});
+   document.querySelectorAll('.dp-side-extra').forEach(function(el){if(visivel(el))encher(el,160,200);});
   }
   encherLaterais();window.addEventListener('resize',encherLaterais);
   if(!familiar){
