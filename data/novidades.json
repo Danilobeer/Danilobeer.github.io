@@ -3,6 +3,13 @@
   "items": [
     {
       "data": "2026-12-27",
+      "titulo": "PiraCidade — Piracicaba temporal chuva forte vento raios (27/12/2026)",
+      "texto": "Última notícia no PiraCidade: temporal com chuva forte, vento e raios atinge Piracicaba neste domingo; alerta severo até 19h40, com crédito e link para a fonte.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-27",
       "titulo": "PiraCidade — Saltinho tapa-buracos Rua Joaquim Mendes Pereira (27/12/2026)",
       "texto": "Última notícia no PiraCidade: Operação Tapa-Buracos recupera trecho da Rua Joaquim Mendes Pereira, em Saltinho, e segue em outras ruas; com crédito e link para a fonte.",
       "link": "/piracidade",

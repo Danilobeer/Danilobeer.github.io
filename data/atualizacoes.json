@@ -2804,6 +2804,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Matéria de Saltinho sobre Operação Tapa-Buracos na Rua Joaquim Mendes Pereira publicada em 27/12/2026, com resumo reescrito, pontos, crédito e link para a fonte."
+    },
+    {
+      "title": "PiraCidade — Piracicaba temporal chuva forte vento raios (27/12/2026)",
+      "version": "portal",
+      "date": "2026-12-27",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Matéria de Piracicaba sobre temporal com chuva forte publicada em 27/12/2026, com vídeo de registro próprio, pontos, crédito e link para a fonte."
     }
   ]
 }
