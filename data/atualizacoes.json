@@ -2772,6 +2772,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Matéria de Pirassununga sobre vetos da Câmara publicada em 27/12/2026, com resumo reescrito, pontos, crédito e link para a fonte."
+    },
+    {
+      "title": "PiraCidade — Limeira vacinação suspensa UBS Dores II (27/12/2026)",
+      "version": "portal",
+      "date": "2026-12-27",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Matéria de Limeira sobre suspensão da vacinação na UBS Dores II publicada em 27/12/2026, com resumo reescrito, pontos, crédito e link para a fonte."
     }
   ]
 }
