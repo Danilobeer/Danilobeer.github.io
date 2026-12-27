@@ -2620,6 +2620,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Matéria de Leme sobre segunda coleta do Arquivo Municipal, 4,7 toneladas de papel para reciclagem, publicada em 27/12/2026, com resumo reescrito, pontos, crédito e link para a fonte."
+    },
+    {
+      "title": "PiraCidade — Rio Claro show de samba grátis no Ginástico quarta 30/12 (27/12/2026)",
+      "version": "portal",
+      "date": "2026-12-27",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Matéria de Rio Claro sobre show de samba gratuito no Ginástico em 30/12/2026 publicada em 27/12/2026, com resumo reescrito, pontos, crédito e link para a fonte."
     }
   ]
 }
