@@ -437,10 +437,14 @@
      if(alvoF&&alvoF.parentNode&&b970.nextSibling!==alvoF)alvoF.parentNode.insertBefore(b970,alvoF);
      b970.style.width='728px';b970.style.maxWidth='calc(100vw - 28px)';
      b970.style.height=KEY728?'90px':'250px';b970.style.margin='22px auto';
-     b970.style.display='flex';b970.style.alignItems='center';b970.style.justifyContent='center';b970.style.overflow='hidden';
+     /* 27/12/2026: flex center + scale cortava o banner no celular
+        (iframe 728 centrado num slot de 384 vazava p/ esquerda,
+        x=-154 em Aplicativos/Novelinhas). Alinhar a esquerda antes
+        de escalar: no desktop o slot tem 728 exatos, nada muda. */
+     b970.style.display='flex';b970.style.alignItems='flex-start';b970.style.justifyContent='flex-start';b970.style.overflow='hidden';
      if(KEY728)encher(b970,728,90,KEY728);else encher(b970,300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4');
      var f728=b970.querySelector('iframe');
-     function esc728(){if(!f728)return;var esc=Math.min(1,(window.innerWidth-28)/728);f728.style.transform='scale('+esc+')';f728.style.transformOrigin='left center';b970.style.height=Math.round(90*esc)+'px';}
+     function esc728(){if(!f728)return;var esc=Math.min(1,(window.innerWidth-28)/728);f728.style.transform='scale('+esc+')';f728.style.transformOrigin='left top';b970.style.height=Math.round(90*esc)+'px';}
      esc728();window.addEventListener('resize',esc728);
     }
    }
