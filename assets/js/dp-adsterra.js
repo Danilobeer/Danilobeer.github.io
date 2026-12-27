@@ -10,7 +10,7 @@
    ficam sem anuncio de baixo. Olhar Atento: nenhum anuncio. */
 (function(){
  if(window.__dpAdsterra)return;window.__dpAdsterra=1;
- var KEY728=''; /* zona 728x90_1 ID 33129482: preencher com a key do codigo da zona na conta Adsterra */
+ var KEY728='9cb8da2d0a07de980a0ee2e1e31d2e7e'; /* zona 728x90_1 ID 33129482: preencher com a key do codigo da zona na conta Adsterra */
  var semBannerFinal=/^(\/|\/index\.html|\/look-beer(\.html)?|\/projetos\/look-beer(\.html)?|\/editora(\.html)?|\/livros\/)/.test(location.pathname);
  /* Olhar Atento (Danilo 25/12): NENHUM anuncio nesta pagina — nem lateral,
     nem de baixo, nem home. Sai antes de criar qualquer unidade. */
