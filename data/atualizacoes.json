@@ -2724,6 +2724,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Matéria de Leme sobre autorização de crédito de até R$ 30 milhões publicada em 27/12/2026, com resumo reescrito, pontos, crédito e link para a fonte."
+    },
+    {
+      "title": "PiraCidade — Pirassununga política diagnóstico tardio autismo (27/12/2026)",
+      "version": "portal",
+      "date": "2026-12-27",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Matéria de Pirassununga sobre política de diagnóstico tardio do autismo publicada em 27/12/2026, com resumo reescrito, pontos, crédito e link para a fonte."
     }
   ]
 }
