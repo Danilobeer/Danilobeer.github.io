@@ -2708,6 +2708,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas notícias atualizada em 27/12/2026 com o alerta de baixa umidade para oito cidades da região, válido até terça-feira (29/12), às 18h, resumo reescrito, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — Limeira: motociclista morre em troca de tiros com a PM (27/12/2026)",
+      "version": "portal",
+      "date": "2026-12-27",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas notícias sincronizada em 27/12/2026 com matéria regional de Limeira (motociclista morre após troca de tiros com a PM durante abordagem), resumo reescrito, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }
