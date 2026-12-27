@@ -137,6 +137,7 @@
      (grid de 2 colunas), sticky proprio para acompanhar a rolagem sem
      cortar o layout. Mobile: nada extra (ja tem o nativo de baixo). */
   if(!/^\/piracidade(\.html)?$/.test(location.pathname))return;
+  if(document.getElementById('pira-exato'))return; /* design exato: slots proprios, sem anuncio na pagina antiga oculta */
   var side=document.querySelector('aside.side');
   if(!side||document.querySelector('.dp-ad-piracidade'))return;
   var w=document.createElement('div');w.className='box dp-ad-piracidade';
@@ -315,7 +316,7 @@
      empilha unidade extra onde sobra vazio lateral (Look Beer e
      Novelinhas, pedido Danilo 27/12). Games: restricao familiar
      mantida — laterais sim, 970/nativo de baixo nao. */
-  var lat=document.querySelectorAll('.lateral .ad,.rail .ad,.side,.lat .adbox');
+  var lat=document.querySelectorAll('.lateral .ad,.rail .ad,.side.l,.side.r,.lat .adbox');
   var b970=document.querySelector('.ad.ad-970,.adbar,.dp-ad-970');
   var nat=document.querySelector('.ad.ad-nativo,.adnat,.dp-ad-native,.native[data-dp-ad-slot],main .ad:not(.ad-970):not(.ad-nativo):not(.dp-ad-extra)');
   if(!lat.length&&!b970&&!nat)return false;
@@ -375,7 +376,7 @@
     var h=parseInt(el.style.height,10)||(el.classList.contains('adbox')?200:600);
     encher(el,160,h);
    });
-   document.querySelectorAll('.side').forEach(function(el){if(visivel(el))encher(el,160,600);});
+   document.querySelectorAll('.side.l,.side.r').forEach(function(el){if(visivel(el))encher(el,160,600);});
    document.querySelectorAll('.dp-side-extra').forEach(function(el){if(visivel(el))encher(el,160,200);});
   }
   encherLaterais();window.addEventListener('resize',encherLaterais);
