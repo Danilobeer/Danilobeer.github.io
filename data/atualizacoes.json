@@ -2596,6 +2596,22 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas notícias sincronizada em 27/12/2026 com o orçamento de Piracicaba de 2027 (+14%), resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — Limeira saúde e educação, confronto e Rio Claro Vida Longa (27/12/2026)",
+      "version": "portal",
+      "date": "2026-12-27",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas notícias sincronizada em 27/12/2026 com quatro matérias regionais (Limeira saúde/educação/polícia e Rio Claro Vida Longa), resumos reescritos, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — Leme férias seguras para as crianças (27/12/2026)",
+      "version": "portal",
+      "date": "2026-12-27",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Matéria de serviço de Leme sobre férias seguras para as crianças publicada em 27/12/2026, com resumo reescrito, pontos principais, crédito e link para a fonte original."
     }
   ]
 }
