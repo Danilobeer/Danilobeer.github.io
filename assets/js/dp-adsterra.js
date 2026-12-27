@@ -13,10 +13,10 @@
  /* Olhar Atento (Danilo 25/12): NENHUM anuncio nesta pagina — nem lateral,
     nem de baixo, nem home. Sai antes de criar qualquer unidade. */
  if(/olhar-atento/.test(location.pathname))return; /* Olhar Atento: nenhum anuncio, incl. -cartoes (26/12) */
- function unidade(w,h,key){
+ function unidade(w,h,key,semRotulo){
   w=w||160;h=h||600;key=key||'fe65c1fe04c47c64a04555a1a43cfe8f';
   var u=document.createElement('div');
-  u.innerHTML='<small style="display:block;opacity:.75;font-size:10px;line-height:14px;color:#93a7c9">Espaço reservado para anúncio · Publicidade '+w+' × '+h+'</small>';
+  if(!semRotulo)u.innerHTML='<small style="display:block;opacity:.75;font-size:10px;line-height:14px;color:#93a7c9">Espaço reservado para anúncio · Publicidade '+w+' × '+h+'</small>';
   var f=document.createElement('iframe');f.width=w;f.height=h;f.title='Publicidade';
   f.style.cssText='border:0;background:#050B18;width:'+w+'px;height:'+h+'px;overflow:hidden;display:block;margin:0 auto';f.setAttribute('scrolling','no');
   f.srcdoc='<!doctype html><html><head><style>html,body{background:#050B18;margin:0}</style></head><body style="margin:0;background:#050B18"><script>atOptions={\'key\':\''+key+'\',\'format\':\'iframe\',\'height\':'+h+',\'width\':'+w+',\'params\':{}};<\/script><script data-cfasync="false" src="https://bauval.org/22/'+key+'"><\/script></body></html>';
@@ -306,8 +306,92 @@
   w.appendChild(unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
   secs[4].parentNode.insertBefore(w,secs[5]);
  }
+ function preencherNovos(){
+  /* Paginas novas aprovadas 27/12/2026 (home/Games/Apps/Novelinhas/
+     Look Beer): os espacos reservados ja existem no HTML com tamanho
+     fixo, mas as paginas perderam o include do dp-padrao/dp-adsterra
+     e os anuncios nao abriam (so placeholder). Aqui preenche os
+     espacos existentes sem criar caixa nova nem alterar proporcao;
+     empilha unidade extra onde sobra vazio lateral (Look Beer e
+     Novelinhas, pedido Danilo 27/12). Games: restricao familiar
+     mantida — laterais sim, 970/nativo de baixo nao. */
+  var lat=document.querySelectorAll('.lateral .ad,.rail .ad,.side');
+  var b970=document.querySelector('.ad.ad-970');
+  var nat=document.querySelector('.ad.ad-nativo,.native[data-dp-ad-slot],main .ad:not(.ad-970):not(.ad-nativo)');
+  if(!lat.length&&!b970&&!nat)return false;
+  var path=location.pathname;
+  var familiar=/^\/games(\.html)?$/.test(path);
+  function encher(el,w,h,key){
+   if(!el||el.querySelector('iframe'))return;
+   el.innerHTML='';el.style.padding='0';el.style.overflow='hidden';
+   var u=unidade(w,h,key,true);
+   var f=u.querySelector('iframe');f.style.maxWidth='100%';
+   el.appendChild(u);
+  }
+  function extra(mae,h,classe){
+   var d=document.createElement('div');d.className=classe||'ad dp-ad-extra';
+   d.setAttribute('aria-label','Publicidade');
+   d.style.cssText='width:160px;height:'+h+'px;flex:none;box-sizing:border-box';
+   mae.appendChild(d);return d;
+  }
+  /* Empilhados nos vazios laterais (fora do conteudo) */
+  if(/look-beer/.test(path)){
+   document.querySelectorAll('.rail').forEach(function(r){
+    r.style.maxHeight='calc(100vh - 104px)';r.style.overflow='hidden';
+    if(!r.querySelector('.dp-ad-extra'))extra(r,200);
+   });
+  }
+  if(/^\/novelinhas(\.html)?$/.test(path)){
+   document.querySelectorAll('.lateral').forEach(function(l){
+    if(!l.querySelector('.dp-ad-extra')){extra(l,300);extra(l,300);}
+   });
+  }
+  if(path==='/'||path==='/index.html'){
+   var st=document.createElement('style');
+   st.textContent='.dp-side-extra{position:fixed;top:734px;width:160px;height:200px;'
+    +'display:none;z-index:5;border:1px dashed #2a3a66;border-radius:10px;'
+    +'background:#060d22;overflow:hidden}'
+    +'.dp-side-extra.l{left:calc(50% - 790px)}.dp-side-extra.r{right:calc(50% - 790px)}'
+    +'@media(min-width:1540px){.dp-side-extra{display:block}}';
+   document.head.appendChild(st);
+   document.querySelectorAll('.side').forEach(function(s){
+    var lado=s.classList.contains('l')?'l':'r';
+    if(!document.querySelector('.dp-side-extra.'+lado)){
+     var d=document.createElement('div');
+     d.className='dp-side-extra '+lado;d.setAttribute('aria-label','Publicidade');
+     document.body.appendChild(d);
+    }
+   });
+  }
+  var lateraisFeitas=false;
+  function encherLaterais(){
+   if(lateraisFeitas||window.innerWidth<1420)return;
+   lateraisFeitas=true;
+   document.querySelectorAll('.lateral .ad,.rail .ad').forEach(function(el){
+    var h=el.classList.contains('dp-ad-extra')?parseInt(el.style.height,10)||300:600;
+    encher(el,160,h);
+   });
+   document.querySelectorAll('.side').forEach(function(el){encher(el,160,600);});
+   document.querySelectorAll('.dp-side-extra').forEach(function(el){encher(el,160,200);});
+  }
+  encherLaterais();window.addEventListener('resize',encherLaterais);
+  if(!familiar){
+   if(b970)encher(b970,970,90,'dc0b37fe7f040ba669e2f2da75ac5fb4');
+   if(nat&&!document.getElementById('container-d38d5f73082782936397215f11fc5f1c')){
+    nat.innerHTML='<small style="display:block;opacity:.6;font-size:10px;line-height:14px">Publicidade</small>'
+     +'<div id="container-d38d5f73082782936397215f11fc5f1c"></div>';
+    nat.style.padding='0';nat.style.overflow='hidden';nat.style.justifyContent='flex-start';
+    var s=document.createElement('script');s.async=true;
+    s.setAttribute('fetchpriority','high');s.setAttribute('data-cfasync','false');
+    s.src='https://bauval.org/21/d38d5f73082782936397215f11fc5f1c';
+    document.body.appendChild(s);
+   }
+  }
+  return true;
+ }
  function run(){
   if(document.getElementById('container-d38d5f73082782936397215f11fc5f1c'))return;
+  if(preencherNovos())return;
   /* Restricao familiar (Danilo 25/12): Editora/livraria infantil e Games —
      sem anuncio de baixo, pois a zona nao restringe criativo por pagina (so
      adult ads off na conta); ficam so as laterais. Zona familiar de verdade
