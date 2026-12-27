@@ -2588,6 +2588,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Matéria de Araras publicada com âncora estável, crédito e link da fonte no portal."
+    },
+    {
+      "title": "PiraCidade — Piracicaba: orçamento de 2027 cresce 14% (27/12/2026)",
+      "version": "portal",
+      "date": "2026-12-27",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas notícias sincronizada em 27/12/2026 com o orçamento de Piracicaba de 2027 (+14%), resumo reescrito, título próprio, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }

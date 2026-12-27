@@ -2,6 +2,13 @@
   "_comment": "Novidades do portal e dos aplicativos. Noticias do PiraCidade NAO entram aqui (ficam no PiraCidade e na aba propria de Atualizacoes).",
   "items": [
     {
+      "data": "2026-12-27",
+      "titulo": "PiraCidade — Piracicaba: orçamento de 2027 cresce 14% (27/12/2026)",
+      "texto": "Últimas notícias no PiraCidade: orçamento de Piracicaba de 2027 cresce 14%, com áreas ganhando e perdendo recursos, crédito e link para a fonte.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
       "data": "2026-12-26",
       "titulo": "PiraCidade — Araras: ônibus de graça todo domingo a partir de 27/12",
       "texto": "Transporte coletivo de Araras terá tarifa zero aos domingos, com horários especiais de fim de ano.",
