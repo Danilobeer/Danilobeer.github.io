@@ -2652,6 +2652,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas notícias sincronizada em 27/12/2026 com matéria regional de Limeira (óbitos de 27 de dezembro de 2026), resumo reescrito, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — Rio Claro comissão prepara bicentenário 2027 (27/12/2026)",
+      "version": "portal",
+      "date": "2026-12-27",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Matéria de Rio Claro sobre comissão do bicentenário 2027 publicada em 27/12/2026, resumo reescrito, pontos, crédito e link para a fonte."
     }
   ]
 }
