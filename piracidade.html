@@ -340,6 +340,22 @@ body>main#conteudo .seu-pira-capa,body>main#conteudo .ticker,body>main#conteudo 
   ao carregar, o JS monta const NOTICIAS a partir desses cards e renderiza a
   interface. Nao congelar noticia em array JS. -->
 <section class="grade" id="noticias" hidden aria-hidden="true">
+            <article class="card" id="araras-creches-fila-zerada" data-cat="regiao" data-cidades="araras" data-img-cidade="araras">
+        <figure class="card-img" role="img" aria-label="Imagem ilustrativa de Araras"><figcaption>Imagem ilustrativa</figcaption></figure>
+        <div class="card-top"><span class="tag">Araras · Educação</span><time>27/12/2026</time></div>
+        <h3>Araras — Lista de espera por vagas em creches é zerada e ainda há 390 lugares para 2027</h3>
+        <p>Todas as famílias de Araras que inscreveram crianças de zero a 3 anos na Central de Vagas já receberam oferta de vaga para o ano letivo de 2027. O balanço da Secretaria Municipal de Educação aponta 431 vagas concedidas para o próximo ano: 373 novas matrículas e 58 transferências de crianças do Pró-Creche — programa em que escolas particulares conveniadas atendem alunos pela Prefeitura — para a rede municipal. Mesmo com a lista zerada, a rede ainda pode receber mais 390 crianças de zero a 3 anos: são 179 vagas nas escolas municipais e 211 nas unidades do Pró-Creche. Atualmente, 42 inscrições seguem no cadastro por escolha das próprias famílias, que receberam oferta, mas preferiram aguardar vaga em outra unidade. A oferta deve crescer com a nova creche do Jardim Esmeralda, na região Norte, com capacidade para 188 crianças de zero a 5 anos e 11 meses em período integral. A ordem de serviço foi assinada em 3 de dezembro, com investimento de R$ 7,18 milhões, com recursos do Governo Federal e do Município. Famílias com crianças de zero a 3 anos que ainda precisam de vaga devem procurar a Central de Vagas, na Secretaria Municipal de Educação, na Avenida Senador Cesar Lacerda de Vergueiro, nº 44, Centro. Telefones: (19) 3543-8200 e (19) 3543-8201.</p>
+        <ul class="pontos"><li>431 vagas concedidas para 2027: 373 novas matrículas e 58 transferências do Pró-Creche.</li><li>Ainda há 390 vagas para crianças de zero a 3 anos: 179 municipais e 211 do Pró-Creche.</li><li>Central de Vagas: Av. Senador Cesar Lacerda de Vergueiro, 44, Centro — (19) 3543-8200.</li></ul>
+        <p class="credito">Arte própria PiraCidade, criada com IA. Fonte: Prefeitura de Araras.</p>
+      </article>
+            <article class="card" id="araras-creches-lista-espera-zerada" data-cat="regiao" data-cidades="araras" data-img-cidade="araras">
+        <figure class="card-img" role="img" aria-label="Imagem ilustrativa de Araras"><figcaption>Imagem ilustrativa</figcaption></figure>
+        <div class="card-top"><span class="tag">Araras · Educação</span><time>27/12/2026</time></div>
+        <h3>Araras zera lista de espera por vagas em creches e ainda tem 390 lugares para 2027</h3>
+        <p>Todas as famílias de Araras que inscreveram crianças de zero a 3 anos na Central de Vagas já receberam oferta de vaga para o ano letivo de 2027. O balanço da Secretaria Municipal de Educação aponta 431 vagas concedidas para o próximo ano: 373 novas matrículas e 58 transferências de crianças do Pró-Creche para a rede municipal. Mesmo com a lista zerada, a rede ainda pode receber mais 390 crianças de zero a 3 anos: são 179 vagas nas escolas municipais e 211 nas unidades do Pró-Creche. Atualmente, 42 inscrições seguem no cadastro por escolha das próprias famílias, que receberam oferta, mas preferiram aguardar vaga em outra unidade. A oferta deve crescer com a nova creche do Jardim Esmeralda, na região Norte, com capacidade para 188 crianças em período integral. A ordem de serviço foi assinada em 3 de dezembro, com investimento de R$ 7,18 milhões. Famílias que ainda precisam de vaga devem procurar a Central de Vagas, na Avenida Senador Cesar Lacerda de Vergueiro, nº 44, Centro, telefones (19) 3543-8200 e (19) 3543-8201.</p>
+        <ul class="pontos"><li>431 vagas concedidas para 2027.</li><li>Ainda restam 390 lugares para crianças de 0 a 3 anos.</li><li>Central de Vagas: Av. Senador Cesar Lacerda de Vergueiro, 44.</li></ul>
+        <p class="credito">Arte própria PiraCidade, criada com IA. Fonte: Prefeitura de Araras.</p>
+      </article>
             <article class="card" id="leme-odontologia-centro-autismo" data-cat="regiao" data-cidades="leme" data-img-cidade="leme">
         <figure class="card-img" role="img" aria-label="Imagem ilustrativa de Leme"><figcaption>Imagem ilustrativa</figcaption></figure>
         <div class="card-top"><span class="tag">Leme · Saúde</span><time>27/12/2026</time></div>
@@ -3237,7 +3253,7 @@ function abrirAncora(){const id=decodeURIComponent((location.hash||'').slice(1))
  if(id==='cidades'||id==='ultimas'||id==='conteudo'){fecharCidade();filterCity='todas';const sel=$('#citySel');if(sel)sel.value='todas';page=1;render();const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});return}
  const n=D.news.find(x=>x.id===id);if(n)openNews(n);}
 addEventListener('hashchange',abrirAncora);abrirAncora();
-</script><script src="/assets/js/dp-padrao-2026.js?v=16" defer></script><script src="/assets/js/dp-adsterra.js?v=40" defer></script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{})</script><style id="faixa-cidades-movimento-2026-12-27">
+</script><script src="/assets/js/dp-padrao-2026.js?v=16" defer></script><script src="/assets/js/dp-adsterra.js?v=41" defer></script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{})</script><style id="faixa-cidades-movimento-2026-12-27">
 /* Danilo 27/12: faixa das cidades em movimento continuo, pausa no hover/toque */
 #pira-exato .chips{overflow:hidden}
 #pira-exato .chips-view{overflow:hidden;flex:1;min-width:0;mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
