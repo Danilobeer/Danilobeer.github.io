@@ -19,7 +19,22 @@ html[data-dp-theme="light"] .sub,html[data-dp-theme="light"] .card p{color:#4358
 html[data-dp-theme="light"] .card{background:#fff;border-color:#cfe0ec}
 html[data-dp-theme="light"] .card a{color:#0369a1}
 </style><link rel="stylesheet" href="/assets/css/dp-padrao.css?v=1"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9209781354318912" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="/assets/css/dp-padrao-2026.css?v=8"></head><body><nav data-dp-legal='cabecalho' aria-label='Segurança, termos e contato' style='display:flex;gap:8px 22px;flex-wrap:wrap;justify-content:center;align-items:center;background:#050722;color:#cbd5e1;font:600 12.5px Arial,Helvetica,sans-serif;padding:7px 14px;border-bottom:1px solid #a855f755;position:relative;z-index:30'><a href='https://danilobeer.github.io/privacidade.html' style='color:#e9d5ff'>🛡 Segurança e Privacidade</a><a href='https://danilobeer.github.io/termos.html' style='color:#e9d5ff'>Termos de Uso</a><a href='https://danilobeer.github.io/contato.html' style='color:#e9d5ff;font-weight:700'>✉ Contato — Enviar mensagem</a></nav><main>
+<link rel="stylesheet" href="/assets/css/dp-padrao-2026.css?v=8"><style id="cards-todos-2026-12-27">
+/* cards-todos-2026-12-27 v2 sem borda */
+.grid{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.card{position:relative;overflow:hidden;border-radius:18px;min-height:196px;
+ background:radial-gradient(circle at 82% 44%,#0e7490,#083344 58%,#050816 115%)}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(90deg,rgba(5,8,22,.88),rgba(5,8,22,.5) 46%,transparent 72%)}
+.card>*{position:relative;z-index:2;max-width:60%}
+.card img.logo{position:absolute;right:4px;top:0;width:46%;height:100%;max-width:none;z-index:0;
+ object-fit:contain;border-radius:26px;filter:drop-shadow(0 16px 20px #000a);
+ -webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 52%,transparent 77%);
+ mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 52%,transparent 77%)}
+html[data-dp-theme="light"] .card{background:radial-gradient(circle at 82% 44%,#0e7490,#083344 58%,#050816 115%);color:#E8F6FF}
+html[data-dp-theme="light"] .card p{color:#c7d3f5}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.card>*{max-width:62%}}
+</style></head><body><nav data-dp-legal='cabecalho' aria-label='Segurança, termos e contato' style='display:flex;gap:8px 22px;flex-wrap:wrap;justify-content:center;align-items:center;background:#050722;color:#cbd5e1;font:600 12.5px Arial,Helvetica,sans-serif;padding:7px 14px;border-bottom:1px solid #a855f755;position:relative;z-index:30'><a href='https://danilobeer.github.io/privacidade.html' style='color:#e9d5ff'>🛡 Segurança e Privacidade</a><a href='https://danilobeer.github.io/termos.html' style='color:#e9d5ff'>Termos de Uso</a><a href='https://danilobeer.github.io/contato.html' style='color:#e9d5ff;font-weight:700'>✉ Contato — Enviar mensagem</a></nav><main>
 <h1>📺 Funciona na Fire TV</h1>
 <p class="sub">Só entram aqui os aplicativos já adaptados e validados com o controle remoto (setas, OK e Voltar), com o selo <b>Pronto para Fire TV</b>. App sem validação não aparece nesta lista. A versão mostrada é a <b>versão validada</b> no controle remoto; quando o catálogo já tem versão mais nova, ela aparece indicada como ainda não validada nesta versão.</p>
 <p class="sub" id="count"></p><nav id="tipos" aria-label="Filtrar por tipo" style="display:flex;gap:8px;flex-wrap:wrap;margin:18px 0"></nav><div id="grid"></div>
@@ -45,7 +60,7 @@ Promise.all([fetch('/data/fire-tv.json',{cache:'no-store'}).then(r=>r.json()),
   const ver=a.validated_version||a.version||'';const cat=(r.apk_version||'').replace(/^v/,'');
   const catNote=(cat&&ver&&cat!==ver)?` · catálogo v${cat} (ainda não validada nesta versão)`:'';
   const logo=r.logo||r.cover||'/assets/dp-jogos.webp';
-  return `<article class="card"><img src="${logo}" alt="Logo ${a.name}" width="72" height="72" loading="lazy" style="border-radius:18px;object-fit:cover;background:#fff">
+  return `<article class="card"><img src="${logo}" alt="Logo ${a.name}" width="72" height="72" loading="lazy" class="logo">
   <h2>${a.name}</h2><span class="badge">📺 Pronto para Fire TV</span>
   <p>${r.category||''}</p><p>${r.summary||''}</p><p>Versão validada v${ver} · validado em ${a.validated}${catNote}</p>
   <a href="${route}">Ver o aplicativo →</a><a href="/solicitar-demonstracao.html?app=${a.slug}">Solicite demonstração</a></article>`;};
