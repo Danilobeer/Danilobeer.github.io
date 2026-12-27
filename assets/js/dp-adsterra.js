@@ -198,7 +198,7 @@
   if(isProj&&cards.length>2&&cards[1].parentNode){
    cards[1].parentNode.insertBefore(w,cards[2]);return;
   }
-  var grade=document.querySelector('#grid,.wrap .grid,.grid');
+  var grade=document.querySelector('#grade,.grade,#grid,.wrap .grid,.grid');
   if(isLista&&grade&&grade.parentNode){
    /* antes da grade: depois de 47 jogos ninguem via o anuncio */
    grade.parentNode.insertBefore(w,grade);return;
