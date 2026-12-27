@@ -10,6 +10,8 @@
    ficam sem anuncio de baixo. Olhar Atento: nenhum anuncio. */
 (function(){
  if(window.__dpAdsterra)return;window.__dpAdsterra=1;
+ var KEY728=''; /* zona 728x90_1 ID 33129482: preencher com a key do codigo da zona na conta Adsterra */
+ var semBannerFinal=/^(\/|\/index\.html|\/look-beer(\.html)?|\/projetos\/look-beer(\.html)?|\/editora(\.html)?|\/livros\/)/.test(location.pathname);
  /* Olhar Atento (Danilo 25/12): NENHUM anuncio nesta pagina — nem lateral,
     nem de baixo, nem home. Sai antes de criar qualquer unidade. */
  if(/olhar-atento/.test(location.pathname))return; /* Olhar Atento: nenhum anuncio, incl. -cartoes (26/12) */
@@ -397,10 +399,18 @@
        verdade exige criar a zona na conta Adsterra (decisao Danilo). */
     /* 27/12/2026: vale p/ todas as paginas (antes so PiraCidade):
        pedir 970x90 p/ zona 300x250 deixava caixa vazia/cortada. */
-    var br=b970.getBoundingClientRect();
-    if(br.height<250)b970.style.height='250px';
-    b970.style.display='flex';b970.style.alignItems='center';b970.style.justifyContent='center';
-    encher(b970,300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4');
+    if(semBannerFinal){b970.style.display='none';}
+    else{
+     /* Danilo 27/12: banner largo 728x90 no FINAL da pagina, antes do
+        nativo (ultimo) e do rodape, um so, sem duplicar. */
+     var alvoF=nat||document.querySelector('.dp-rodape-grupo,footer');
+     if(alvoF&&alvoF.parentNode&&b970.nextSibling!==alvoF)alvoF.parentNode.insertBefore(b970,alvoF);
+     b970.style.width='728px';b970.style.maxWidth='calc(100vw - 28px)';
+     b970.style.height=KEY728?'90px':'250px';b970.style.margin='22px auto';
+     b970.style.display='flex';b970.style.alignItems='center';b970.style.justifyContent='center';b970.style.overflow='hidden';
+     if(KEY728)encher(b970,728,90,KEY728);else encher(b970,300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4');
+     var f728=b970.querySelector('iframe');if(f728){f728.style.maxWidth='100%';}
+    }
    }
    if(nat&&!document.getElementById('container-d38d5f73082782936397215f11fc5f1c')){
     nat.innerHTML='<small style="display:block;opacity:.6;font-size:10px;line-height:14px">Publicidade</small>'
@@ -467,14 +477,14 @@
      paginas. Slot reservado 970x90 (sem zona 970x90 na conta: o
      criativo 300x250 existente fica centrado, sem CLS). Home reusa
      o slot do HTML via anuncioHomeMeio; aqui so cria se nao houver. */
-  if(!infantil&&!document.querySelector('[data-dp-ad-slot="banner"],.dp-ad-banner-970')){
+  if(!infantil&&!semBannerFinal&&!document.querySelector('[data-dp-ad-slot="banner"],.dp-ad-banner-970')){
    var bw=document.createElement('div');bw.className='dp-ad-banner-970';
    bw.setAttribute('data-dp-ad-slot','banner');bw.setAttribute('aria-label','Publicidade');
-   bw.style.cssText='width:970px;max-width:calc(100vw - 28px);height:278px;box-sizing:border-box;overflow:hidden;margin:22px auto;text-align:center;background:#050B18;border:1.5px dashed rgba(127,160,255,.38);border-radius:14px;color:#93a7c9';
-   bw.innerHTML='<small style="display:block;opacity:.75;font-size:10px;line-height:16px;color:#93a7c9">Espaço reservado para anúncio · Publicidade 970 × 90</small>';
+   bw.style.cssText='width:728px;max-width:calc(100vw - 28px);height:'+(KEY728?'118px':'278px')+';box-sizing:border-box;overflow:hidden;margin:22px auto;text-align:center;background:#050B18;border:1.5px dashed rgba(127,160,255,.38);border-radius:14px;color:#93a7c9';
+   bw.innerHTML='<small style="display:block;opacity:.75;font-size:10px;line-height:16px;color:#93a7c9">Espaço reservado para anúncio · Publicidade 728 × 90</small>';
    var bf=document.querySelector('.dp-adsterra,.dp-rodape-grupo,footer');
    if(bf&&bf.parentNode)bf.parentNode.insertBefore(bw,bf);else document.body.appendChild(bw);
-   bw.appendChild(unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
+   bw.appendChild(KEY728?unidade(728,90,KEY728):unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));var bf728=bw.querySelector('iframe');if(bf728)bf728.style.maxWidth='100%';
   }
   anuncioPrivacidade();
   anuncioSobre();
