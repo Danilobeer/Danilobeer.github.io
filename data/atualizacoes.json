@@ -2612,6 +2612,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Matéria de serviço de Leme sobre férias seguras para as crianças publicada em 27/12/2026, com resumo reescrito, pontos principais, crédito e link para a fonte original."
+    },
+    {
+      "title": "PiraCidade — Leme Arquivo Municipal recolhe 4,7 toneladas de papel (27/12/2026)",
+      "version": "portal",
+      "date": "2026-12-27",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Matéria de Leme sobre segunda coleta do Arquivo Municipal, 4,7 toneladas de papel para reciclagem, publicada em 27/12/2026, com resumo reescrito, pontos, crédito e link para a fonte."
     }
   ]
 }
