@@ -2660,6 +2660,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Matéria de Rio Claro sobre comissão do bicentenário 2027 publicada em 27/12/2026, resumo reescrito, pontos, crédito e link para a fonte."
+    },
+    {
+      "title": "PiraCidade — Leme sobe 121 posições no IPS Brasil (27/12/2026)",
+      "version": "portal",
+      "date": "2026-12-27",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Matéria de Leme sobre o IPS Brasil 2026 publicada em 27/12/2026, com resumo reescrito, pontos principais, crédito e link para a fonte original."
     }
   ]
 }
