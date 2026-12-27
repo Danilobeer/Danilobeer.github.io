@@ -104,7 +104,7 @@
       grid.innerHTML = '<div class="card"><p>Nenhum lançamento encontrado com esse filtro. Limpe a busca para ver todos.</p></div>';
       return;
     }
-    grid.innerHTML = shown.map(function (it, i) {
+    grid.innerHTML = shown.slice(0,24).map(function (it, i) {
       var badge = it.badge ? '<span class="news-badge">' + esc(it.badge) + "</span>" : "";
       var tag = (TYPE_LABEL[it.type] || "Projeto") + (it.version ? " · " + esc(it.version) : "");
       return '<a class="news-card" href="' + esc(it.route || "#") + '">' +
@@ -116,7 +116,8 @@
         "<p>" + esc(it.summary || "") + "</p>" +
         '<span class="news-link">Ver o projeto →</span>' +
         "</div></a>";
-    }).join("");
+    }).join("")+(shown.length>24?'<button type="button" id="newsMore" style="grid-column:1/-1;padding:14px;border-radius:12px;cursor:pointer">Mostrar mais lançamentos ('+(shown.length-24)+')</button>':"");
+    var mb=document.getElementById("newsMore");if(mb)mb.onclick=function(){grid.dataset.all="1";shown=shown;grid.innerHTML=shown.map(function(it){return '<a class="news-card" href="'+esc(it.route||"#")+'">'+coverHtml(it,it.title)+'<div class="news-body"><h3>'+esc(it.title)+"</h3><p>"+esc(it.summary||"")+"</p></div></a>"}).join("")};
   }
 
   /* ---------- Atualizações ---------- */

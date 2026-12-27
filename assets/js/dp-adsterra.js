@@ -15,7 +15,8 @@
  var semBannerFinal=(location.pathname==='/'||location.pathname==='/index.html'||/^\/(projetos\/)?look-beer(\.html)?$/.test(location.pathname)||/^\/editora(\.html)?$/.test(location.pathname)||/^\/livros\//.test(location.pathname));
  /* Olhar Atento (Danilo 25/12): NENHUM anuncio nesta pagina — nem lateral,
     nem de baixo, nem home. Sai antes de criar qualquer unidade. */
- if(/olhar-atento/.test(location.pathname))return; /* Olhar Atento: nenhum anuncio, incl. -cartoes (26/12) */
+ if(/olhar-atento/.test(location.pathname))return;
+ if(/^\/livros\//.test(location.pathname)&&!/cerveja-artesanal/.test(location.pathname)){document.querySelectorAll('.ad,.adbar,.adnat,.rail,.lateral').forEach(function(e){e.style.display='none'});return;} /* Olhar Atento: nenhum anuncio, incl. -cartoes (26/12) */
  function unidade(w,h,key,semRotulo){
   w=w||160;h=h||600;key=key||'fe65c1fe04c47c64a04555a1a43cfe8f';
   var u=document.createElement('div');
@@ -381,6 +382,8 @@
    return r.width>0&&r.height>0&&getComputedStyle(el).display!=='none'&&getComputedStyle(el).visibility!=='hidden';
   }
   function encherLaterais(){
+   var stR=document.getElementById('dp-rail-fix');if(!stR){stR=document.createElement('style');stR.id='dp-rail-fix';stR.textContent='@media(min-width:1401px){.rail{display:flex!important;flex-direction:column}}@media(max-width:1400px){.rail{display:none!important}}html,body{overflow-x:clip!important}';document.head.appendChild(stR);}
+   document.querySelectorAll('.rail,.lateral').forEach(function(r){var ads=r.querySelectorAll(':scope > .ad, :scope > .adbox');ads.forEach(function(a,i){if(i>=3)a.style.display='none';});});
    document.querySelectorAll('.lateral .ad,.rail .ad,.lat .adbox').forEach(function(el){
     if(!visivel(el))return;
     var h=parseInt(el.style.height,10)||(el.classList.contains('adbox')?200:600);
@@ -410,7 +413,7 @@
      b970.style.height=KEY728?'90px':'250px';b970.style.margin='22px auto';
      b970.style.display='flex';b970.style.alignItems='center';b970.style.justifyContent='center';b970.style.overflow='hidden';
      if(KEY728)encher(b970,728,90,KEY728);else encher(b970,300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4');
-     var f728=b970.querySelector('iframe');if(f728){f728.style.maxWidth='100%';}
+     var f728=b970.querySelector('iframe');if(f728){var esc=Math.min(1,(window.innerWidth-28)/728);f728.style.transform='scale('+esc+')';f728.style.transformOrigin='center center';b970.style.height=Math.round(90*esc)+'px';}
     }
    }
    if(nat&&!document.getElementById('container-d38d5f73082782936397215f11fc5f1c')){
@@ -428,6 +431,13 @@
       parecer anuncio nao configurado. Conteudo/proporcao intactos. */
    if(b970)b970.style.display='none';
    if(nat)nat.style.display='none';
+  }
+  if(!familiar&&!nat&&!document.getElementById('container-d38d5f73082782936397215f11fc5f1c')){
+   var nw=document.createElement('div');nw.className='dp-adsterra';nw.setAttribute('aria-label','Publicidade');
+   nw.style.cssText='max-width:900px;margin:20px auto;padding:10px 16px;text-align:center;box-sizing:border-box';
+   nw.innerHTML='<small style="display:block;opacity:.6">Publicidade</small><div id="container-d38d5f73082782936397215f11fc5f1c"></div>';
+   var ft=document.querySelector('.dp-rodape-grupo,footer');if(ft&&ft.parentNode)ft.parentNode.insertBefore(nw,ft);else document.body.appendChild(nw);
+   var sn=document.createElement('script');sn.async=true;sn.setAttribute('data-cfasync','false');sn.src='https://bauval.org/21/d38d5f73082782936397215f11fc5f1c';document.body.appendChild(sn);
   }
   return true;
  }
@@ -485,7 +495,7 @@
    bw.innerHTML='<small style="display:block;opacity:.75;font-size:10px;line-height:16px;color:#93a7c9">Espaço reservado para anúncio · Publicidade 728 × 90</small>';
    var bf=document.querySelector('.dp-adsterra,.dp-rodape-grupo,footer');
    if(bf&&bf.parentNode)bf.parentNode.insertBefore(bw,bf);else document.body.appendChild(bw);
-   bw.appendChild(KEY728?unidade(728,90,KEY728):unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));var bf728=bw.querySelector('iframe');if(bf728)bf728.style.maxWidth='100%';
+   bw.appendChild(KEY728?unidade(728,90,KEY728):unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));var bf728=bw.querySelector('iframe');if(bf728&&KEY728){var esc2=Math.min(1,(window.innerWidth-28)/728);bf728.style.transform='scale('+esc2+')';bf728.style.transformOrigin='center top';bw.style.height=Math.round(118*esc2)+'px';}
   }
   anuncioPrivacidade();
   anuncioSobre();
