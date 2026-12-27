@@ -12,7 +12,7 @@
  if(window.__dpAdsterra)return;window.__dpAdsterra=1;
  document.documentElement.style.overflowX='clip';if(document.body)document.body.style.overflowX='clip';
  var KEY728='9cb8da2d0a07de980a0ee2e1e31d2e7e'; /* zona 728x90_1 ID 33129482: preencher com a key do codigo da zona na conta Adsterra */
- var semBannerFinal=(location.pathname==='/'||location.pathname==='/index.html'||/^\/(projetos\/)?look-beer(\.html)?$/.test(location.pathname)||/^\/editora(\.html)?$/.test(location.pathname)||/^\/livros\//.test(location.pathname));
+ var semBannerFinal=(location.pathname==='/'||location.pathname==='/index.html'||/^\/(projetos\/)?look-beer(\.html)?$/.test(location.pathname)||(/^\/livros\//.test(location.pathname)&&!/cerveja-artesanal/.test(location.pathname)));
  /* Olhar Atento (Danilo 25/12): NENHUM anuncio nesta pagina — nem lateral,
     nem de baixo, nem home. Sai antes de criar qualquer unidade. */
  if(/olhar-atento/.test(location.pathname))return;
@@ -20,10 +20,16 @@
  function unidade(w,h,key,semRotulo){
   w=w||160;h=h||600;key=key||'fe65c1fe04c47c64a04555a1a43cfe8f';
   var u=document.createElement('div');
-  if(!semRotulo)u.innerHTML='<small style="display:block;opacity:.75;font-size:10px;line-height:14px;color:#93a7c9">Espaço reservado para anúncio · Publicidade '+w+' × '+h+'</small>';
+  u.style.cssText='position:relative;margin:0 auto;width:'+w+'px;flex:none;background:linear-gradient(160deg,#0A2A6B,#050B18 70%);border-radius:8px;overflow:hidden';
+  var house=document.createElement('div');
+  house.setAttribute('aria-hidden','true');
+  house.style.cssText='position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;color:#cfe0ff;text-align:center;padding:10px;box-sizing:border-box;font:700 15px system-ui,sans-serif';
+  house.innerHTML='<span style="font-size:22px">DPCorp</span><span style="font-weight:400;font-size:12px;opacity:.85">Publicidade · Grupo DP</span>';
+  u.appendChild(house);
+  if(!semRotulo){var rot=document.createElement('small');rot.style.cssText='display:block;opacity:.75;font-size:10px;line-height:14px;color:#93a7c9;position:relative';rot.textContent='Espaço reservado para anúncio · Publicidade '+w+' × '+h;u.appendChild(rot);}
   var f=document.createElement('iframe');f.width=w;f.height=h;f.title='Publicidade';
-  f.style.cssText='border:0;background:#050B18;width:'+w+'px;height:'+h+'px;overflow:hidden;display:block;margin:0 auto';f.setAttribute('scrolling','no');
-  f.srcdoc='<!doctype html><html><head><style>html,body{background:#050B18;margin:0}</style></head><body style="margin:0;background:#050B18"><script>atOptions={\'key\':\''+key+'\',\'format\':\'iframe\',\'height\':'+h+',\'width\':'+w+',\'params\':{}};<\/script><script data-cfasync="false" src="https://bauval.org/22/'+key+'"><\/script></body></html>';
+  f.style.cssText='border:0;background:transparent;width:'+w+'px;height:'+h+'px;overflow:hidden;display:block;margin:0 auto;position:relative';f.setAttribute('scrolling','no');
+  f.srcdoc='<!doctype html><html><head><style>html,body{background:transparent;margin:0}</style></head><body style="margin:0;background:transparent"><script>atOptions={\'key\':\''+key+'\',\'format\':\'iframe\',\'height\':'+h+',\'width\':'+w+',\'params\':{}};<\/script><script data-cfasync="false" src="https://bauval.org/22/'+key+'"><\/script></body></html>';
   u.appendChild(f);return u;
  }
  function coluna(){
@@ -99,14 +105,18 @@
      (nada de caixa nova deslocando o layout). */
   var slot=document.querySelector('[data-dp-ad-slot="banner"]');
   if(slot){if(!slot.querySelector('iframe'))slot.appendChild(unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));return;} /* 970x90 unico */
-  var main=document.querySelector('main.layout');
+  var main=document.querySelector('main.layout,main.wrap,main');
   if(!main||document.querySelector('.dp-ad-home-meio'))return;
   var w=document.createElement('div');w.className='dp-ad-home-meio';
   w.setAttribute('aria-label','Publicidade');
   w.style.cssText='width:fit-content;max-width:calc(100vw - 28px);margin:30px auto 6px;padding:14px 16px 10px;box-sizing:border-box;text-align:center;border:1px solid rgba(127,160,255,.20);border-radius:16px;background:rgba(10,22,48,.35)';
   w.appendChild(unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
-  /* Danilo 25/12: meio de baixo — depois das Ultimas, nao antes. */
-  main.parentNode.insertBefore(w,main.nextSibling);
+  /* Danilo 25/12: meio de baixo — depois das Ultimas, nao antes.
+     Antes do nativo (ultimo) quando o slot do nativo mora no main. */
+  var natHome=document.querySelector('[id^="container-"]');
+  var natWrapHome=natHome?natHome.closest('.ad,.dp-adsterra'):null;
+  if(natWrapHome&&main.contains(natWrapHome))natWrapHome.parentNode.insertBefore(w,natWrapHome);
+  else main.parentNode.insertBefore(w,main.nextSibling);
  }
 
  function anuncioHomeVazio(){
@@ -214,10 +224,14 @@
      faixa 2x300x250 apos o catalogo e 1 apos o manual (celular: 1 por
      faixa, segunda unidade some). Nativo de baixo e laterais >=1700px
      continuam. Sem pop-up/push. */
-  if(!/^\/projetos\/look-beer(\.html)?$/.test(location.pathname))return;
+  if(!/^\/(projetos\/)?look-beer(\.html)?$/.test(location.pathname))return;
   if(document.querySelector('.dp-ad-lookbeer'))return;
   var cat=document.getElementById('catalogo-look-beer');
-  if(!cat||!cat.parentNode)return;
+  if(!cat||!cat.parentNode){
+   var alvoL=document.querySelector('.dp-adsterra,.dp-rodape-grupo,footer');
+   if(alvoL&&alvoL.parentNode)alvoL.parentNode.insertBefore(faixaAd('dp-ad-lookbeer'),alvoL);
+   return;
+  }
   var st=document.createElement('style');
   st.textContent='@media(max-width:700px){.dp-ad-lookbeer .dp-ad-2,'
    +'.dp-ad-lookbeer-manual .dp-ad-2{display:none!important}}'
@@ -311,6 +325,18 @@
   w.appendChild(unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
   secs[4].parentNode.insertBefore(w,secs[5]);
  }
+ function criarBannerFinal(){
+  if(semBannerFinal||document.querySelector('.dp-ad-banner-970'))return;
+  var bw2=document.createElement('div');bw2.className='dp-ad-banner-970';bw2.setAttribute('aria-label','Publicidade');
+  bw2.style.cssText='width:728px;max-width:calc(100vw - 28px);height:118px;box-sizing:border-box;overflow:hidden;margin:22px auto;text-align:center;display:flex;flex-direction:column;align-items:flex-start;background:#050B18;border:1.5px dashed rgba(127,160,255,.38);border-radius:14px;color:#93a7c9';
+  bw2.innerHTML='<small style="display:block;opacity:.75;font-size:10px;line-height:16px;color:#93a7c9;align-self:center">Espaço reservado para anúncio · Publicidade 728 × 90</small>';
+  var alvoB=document.querySelector('.dp-adsterra,.ad.native,.ad.ad-nativo,.adnat,.dp-rodape-grupo,footer');
+  if(alvoB&&alvoB.parentNode)alvoB.parentNode.insertBefore(bw2,alvoB);else document.body.appendChild(bw2);
+  bw2.appendChild(unidade(728,90,KEY728));
+  var fb=bw2.querySelector('iframe');
+  function escB(){if(!fb)return;var e2=Math.min(1,(window.innerWidth-28)/728);fb.style.transform='scale('+e2+')';fb.style.transformOrigin='left top';bw2.style.height=Math.round(118*e2)+'px';}
+  escB();window.addEventListener('resize',escB);
+ }
  function preencherNovos(){
   /* Paginas novas aprovadas 27/12/2026 (home/Games/Apps/Novelinhas/
      Look Beer): os espacos reservados ja existem no HTML com tamanho
@@ -320,7 +346,7 @@
      empilha unidade extra onde sobra vazio lateral (Look Beer e
      Novelinhas, pedido Danilo 27/12). Games: restricao familiar
      mantida — laterais sim, 970/nativo de baixo nao. */
-  var lat=document.querySelectorAll('.lateral .ad,.rail .ad,.side.l,.side.r,.lat .adbox');
+  var lat=document.querySelectorAll('.lateral .ad,.rail .ad,.side.l,.side.r,.lat .adbox,.ad-rail .ad-slot');
   /* Cidades PiraCidade: banner e' class="ad banner" (sem .ad-970) e
      nunca era preenchido; data-dp-ad e' a marca confiavel do slot. */
   /* 27/12/2026: apresentacoes/conta/portfolio usam .ad.banner/.ad.native
@@ -334,12 +360,11 @@
   var path=location.pathname;
   var JOGOS_FAM=['banana-voadora','bate-toupeira','bolhas-do-ceu','caminho-curto','campo-limpo','cesta-certa','cinco-em-linha','corre-dino','damas-da-feira','defende-a-horta','desarma','desliza','dobra','empilha','empurra-caixa','girassol-calmo','grade-nove','lembra','libera-o-rei','liga-pecas','linha-certa','mesa-de-jogos','nove-certo','paciencia-boa','palavra-do-dia','pares-do-quintal','peixe-faminto','pingue-pongue','pinta-grade','quatro-em-linha','quebra-muro','rebate','rei-da-praca','sabe-mais','saida-certa','soma','sucuri','trilha-verde','trinca-doce','vira-vira','voo-curto','vida-de-cavaleiro','subsolo-13','descida-em-cartas','tumba-dos-arquitetos','antimateria-viva','imperio-do-tubarao'];
   var mpF=path.match(/^\/projetos\/([a-z0-9-]+)\.html$/);
-  var familiar=/^\/games(\.html)?$/.test(path)||/^\/livros\//.test(path)||(mpF&&JOGOS_FAM.indexOf(mpF[1])>=0); /* livros/Editora infantil: 970/nativo reservados */
+  var familiar=/^\/games(\.html)?$/.test(path)||(/^\/livros\//.test(path)&&!/cerveja-artesanal/.test(path))||(mpF&&JOGOS_FAM.indexOf(mpF[1])>=0); /* livros/Editora infantil: 970/nativo reservados */
   function encher(el,w,h,key){
    if(!el||el.querySelector('iframe'))return;
    el.innerHTML='';el.style.padding='0';el.style.overflow='hidden';
    var u=unidade(w,h,key,true);
-   var f=u.querySelector('iframe');f.style.maxWidth='100%';
    el.appendChild(u);
   }
   function extra(mae,h,classe){
@@ -382,9 +407,9 @@
    return r.width>0&&r.height>0&&getComputedStyle(el).display!=='none'&&getComputedStyle(el).visibility!=='hidden';
   }
   function encherLaterais(){
-   var stR=document.getElementById('dp-rail-fix');if(!stR){stR=document.createElement('style');stR.id='dp-rail-fix';stR.textContent='@media(min-width:1401px){.rail{display:flex!important;flex-direction:column}}@media(max-width:1400px){.rail{display:none!important}}html,body{overflow-x:clip!important}';document.head.appendChild(stR);}
-   document.querySelectorAll('.rail,.lateral').forEach(function(r){var ads=r.querySelectorAll(':scope > .ad, :scope > .adbox');ads.forEach(function(a,i){if(i>=3)a.style.display='none';});});
-   document.querySelectorAll('.lateral .ad,.rail .ad,.lat .adbox').forEach(function(el){
+   var stR=document.getElementById('dp-rail-fix');if(!stR){stR=document.createElement('style');stR.id='dp-rail-fix';stR.textContent='.rail{flex-direction:column}html,body{overflow-x:clip!important}';document.head.appendChild(stR);}
+   document.querySelectorAll('.rail,.lateral').forEach(function(r){var ads=r.querySelectorAll(':scope > .ad, :scope > .adbox');ads.forEach(function(a,i){if(i>=6)a.style.display='none';});});
+   document.querySelectorAll('.lateral .ad,.rail .ad,.lat .adbox,.ad-rail .ad-slot').forEach(function(el){
     if(!visivel(el))return;
     var h=parseInt(el.style.height,10)||(el.classList.contains('adbox')?200:600);
     encher(el,160,h);
@@ -413,7 +438,9 @@
      b970.style.height=KEY728?'90px':'250px';b970.style.margin='22px auto';
      b970.style.display='flex';b970.style.alignItems='center';b970.style.justifyContent='center';b970.style.overflow='hidden';
      if(KEY728)encher(b970,728,90,KEY728);else encher(b970,300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4');
-     var f728=b970.querySelector('iframe');if(f728){var esc=Math.min(1,(window.innerWidth-28)/728);f728.style.transform='scale('+esc+')';f728.style.transformOrigin='center center';b970.style.height=Math.round(90*esc)+'px';}
+     var f728=b970.querySelector('iframe');
+     function esc728(){if(!f728)return;var esc=Math.min(1,(window.innerWidth-28)/728);f728.style.transform='scale('+esc+')';f728.style.transformOrigin='left center';b970.style.height=Math.round(90*esc)+'px';}
+     esc728();window.addEventListener('resize',esc728);
     }
    }
    if(nat&&!document.getElementById('container-d38d5f73082782936397215f11fc5f1c')){
@@ -432,6 +459,9 @@
    if(b970)b970.style.display='none';
    if(nat)nat.style.display='none';
   }
+  if(!familiar&&!b970)criarBannerFinal();
+  if(!lat.length)lateraisGenericas();
+  anuncioPrivacidade();anuncioSobre();anuncioLookBeer();anuncioHomeMeio();anuncioPiraCidade();anuncioNovelinhas();anuncioAppsJogos();
   if(!familiar&&!nat&&!document.getElementById('container-d38d5f73082782936397215f11fc5f1c')){
    var nw=document.createElement('div');nw.className='dp-adsterra';nw.setAttribute('aria-label','Publicidade');
    nw.style.cssText='max-width:900px;margin:20px auto;padding:10px 16px;text-align:center;box-sizing:border-box';
@@ -440,6 +470,29 @@
    var sn=document.createElement('script');sn.async=true;sn.setAttribute('data-cfasync','false');sn.src='https://bauval.org/21/d38d5f73082782936397215f11fc5f1c';document.body.appendChild(sn);
   }
   return true;
+ }
+ function lateraisGenericas(){
+  if(document.querySelector('.dp-ad-lateral'))return;
+  var st=document.createElement('style');
+  st.textContent='@media(min-width:1650px){.dp-ad-left{left:clamp(8px,calc((100vw - 1280px)/2 - 176px),280px)}.dp-ad-right{right:clamp(8px,calc((100vw - 1280px)/2 - 176px),280px)}}';
+  document.head.appendChild(st);
+  var top=topoLateraisSeguro();
+  var L=lateral('left',top),R=lateral('right',top);
+  function vis(){var on=window.innerWidth>=1650;L.style.display=R.style.display=on?'flex':'none';}
+  vis();window.addEventListener('resize',vis);
+  function realinha(){var t=topoLateraisSeguro()+'px';L.style.top=t;R.style.top=t;}
+  window.addEventListener('load',realinha);window.addEventListener('resize',realinha);setTimeout(realinha,1200);
+ }
+ function fallbackNativo(){
+  setTimeout(function(){
+   var c=document.getElementById('container-d38d5f73082782936397215f11fc5f1c');
+   if(!c||c.innerHTML.replace(/\s/g,'').length>80)return;
+   c.innerHTML='<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding:14px">'
+    +'<a href="/editora.html" style="color:#cfe0ff;font:700 15px system-ui">📚 Editora DPCorp</a>'
+    +'<a href="/games.html" style="color:#cfe0ff;font:700 15px system-ui">🎮 Games</a>'
+    +'<a href="/piracidade.html" style="color:#cfe0ff;font:700 15px system-ui">🗞️ PiraCidade</a>'
+    +'<a href="/novelinhas.html" style="color:#cfe0ff;font:700 15px system-ui">📺 Novelinhas</a></div>';
+  },8000);
  }
  function run(){
   if(document.getElementById('container-d38d5f73082782936397215f11fc5f1c'))return;
@@ -450,7 +503,7 @@
      exige criar/restringir categorias na conta Adsterra. */
   var JOGOS=['banana-voadora','bate-toupeira','bolhas-do-ceu','caminho-curto','campo-limpo','cesta-certa','cinco-em-linha','corre-dino','damas-da-feira','defende-a-horta','desarma','desliza','dobra','empilha','empurra-caixa','girassol-calmo','grade-nove','lembra','libera-o-rei','liga-pecas','linha-certa','mesa-de-jogos','nove-certo','paciencia-boa','palavra-do-dia','pares-do-quintal','peixe-faminto','pingue-pongue','pinta-grade','quatro-em-linha','quebra-muro','rebate','rei-da-praca','sabe-mais','saida-certa','soma','sucuri','trilha-verde','trinca-doce','vira-vira','voo-curto','vida-de-cavaleiro','subsolo-13','descida-em-cartas','tumba-dos-arquitetos','antimateria-viva','imperio-do-tubarao'];
   var mp=location.pathname.match(/^\/projetos\/([a-z0-9-]+)\.html$/);
-  var infantil=/^\/(editora\.html|livros\/|games\.html$)/.test(location.pathname)||(mp&&JOGOS.indexOf(mp[1])>=0);
+  var infantil=/^\/(livros\/(?!cerveja-artesanal)|games\.html$)/.test(location.pathname)||(mp&&JOGOS.indexOf(mp[1])>=0);
   if(!infantil){
    var wrap=document.createElement('div');wrap.className='dp-adsterra';wrap.setAttribute('aria-label','Publicidade');
    wrap.style.cssText='max-width:900px;min-height:130px;margin:20px auto;padding:10px 16px;text-align:center;box-sizing:border-box';
@@ -468,35 +521,8 @@
   /* Sem padding no body (cortava/espremia o layout, ex. Games --pad usa
      100vw): banner so na margem livre, fora do conteudo de ate ~1280px.
      Em 1700px a margem e 210px/lado, o banner de 160px cabe com folga. */
-  var st=document.createElement('style');
-  st.textContent=
-   '@media(min-width:1650px){'
-   +'.dp-ad-left{left:clamp(8px,calc((100vw - 1280px)/2 - 176px),280px)}'
-   +'.dp-ad-right{right:clamp(8px,calc((100vw - 1280px)/2 - 176px),280px)}}';
-  document.head.appendChild(st);
-  var top=topoLateraisSeguro();
-  /* anti-duplicacao: um par de laterais so, mesmo se o script rodar 2x */
-  document.querySelectorAll('.dp-ad-lateral').forEach(function(el){el.remove();});
-  var L=lateral('left',top),R=lateral('right',top);
-  function vis(){var on=window.innerWidth>=1650;L.style.display=R.style.display=on?'flex':'none';}
-  vis();window.addEventListener('resize',vis);
-  /* Home layout aprovado 26/12/2026: sem anuncio extra de sidebar nem
-     faixa 2x300x250 — so laterais >=1650px, banner entre secoes no slot
-     reservado e nativo embaixo 1x. anuncioHome/anuncioHomeVazio ficam
-     sem chamada. */
-  /* Danilo 26/12/2026: banner 970x90 SO UM por pagina, todas as
-     paginas. Slot reservado 970x90 (sem zona 970x90 na conta: o
-     criativo 300x250 existente fica centrado, sem CLS). Home reusa
-     o slot do HTML via anuncioHomeMeio; aqui so cria se nao houver. */
-  if(!infantil&&!semBannerFinal&&!document.querySelector('[data-dp-ad-slot="banner"],.dp-ad-banner-970')){
-   var bw=document.createElement('div');bw.className='dp-ad-banner-970';
-   bw.setAttribute('data-dp-ad-slot','banner');bw.setAttribute('aria-label','Publicidade');
-   bw.style.cssText='width:728px;max-width:calc(100vw - 28px);height:'+(KEY728?'118px':'278px')+';box-sizing:border-box;overflow:hidden;margin:22px auto;text-align:center;background:#050B18;border:1.5px dashed rgba(127,160,255,.38);border-radius:14px;color:#93a7c9';
-   bw.innerHTML='<small style="display:block;opacity:.75;font-size:10px;line-height:16px;color:#93a7c9">Espaço reservado para anúncio · Publicidade 728 × 90</small>';
-   var bf=document.querySelector('.dp-adsterra,.dp-rodape-grupo,footer');
-   if(bf&&bf.parentNode)bf.parentNode.insertBefore(bw,bf);else document.body.appendChild(bw);
-   bw.appendChild(KEY728?unidade(728,90,KEY728):unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));var bf728=bw.querySelector('iframe');if(bf728&&KEY728){var esc2=Math.min(1,(window.innerWidth-28)/728);bf728.style.transform='scale('+esc2+')';bf728.style.transformOrigin='center top';bw.style.height=Math.round(118*esc2)+'px';}
-  }
+  lateraisGenericas();
+  if(!infantil)criarBannerFinal();
   anuncioPrivacidade();
   anuncioSobre();
   anuncioLookBeer();
@@ -504,11 +530,6 @@
   anuncioPiraCidade();
   anuncioNovelinhas();
   anuncioAppsJogos();
-  /* hero/cabecalho pode assentar depois (fontes/imagens): realinha uma vez */
-  function realinha(){var t=topoLateraisSeguro()+'px';L.style.top=t;R.style.top=t;}
-  window.addEventListener('load',realinha);
-  window.addEventListener('resize',realinha);
-  setTimeout(realinha,1200);
  }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){run();fallbackNativo();});else{run();fallbackNativo();}
 })();
