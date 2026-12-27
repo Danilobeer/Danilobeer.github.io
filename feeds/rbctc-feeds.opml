@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head>
+    <title>RBCTC — RSS feeds by research area</title>
+  </head>
+  <body>
+    <outline text="RBCTC — Microbiology" title="RBCTC — Microbiology" type="rss" xmlUrl="https://danilobeer.github.io/feeds/rbctc-microbiology.xml" htmlUrl="https://danilobeer.github.io/rbctc.html" />
+    <outline text="RBCTC — Fermentation" title="RBCTC — Fermentation" type="rss" xmlUrl="https://danilobeer.github.io/feeds/rbctc-fermentation.xml" htmlUrl="https://danilobeer.github.io/rbctc.html" />
+    <outline text="RBCTC — Sensory Analysis" title="RBCTC — Sensory Analysis" type="rss" xmlUrl="https://danilobeer.github.io/feeds/rbctc-sensory-analysis.xml" htmlUrl="https://danilobeer.github.io/rbctc.html" />
+  </body>
+</opml>

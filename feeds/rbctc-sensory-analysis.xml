@@ -1,0 +1,134 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>RBCTC — Sensory Analysis</title>
+    <link>https://danilobeer.github.io/rbctc.html</link>
+    <description>RBCTC (Brazilian Journal of Brewing Science and Technology) — new articles on sensory methods, flavour, aroma and perception. Academic English, open access, no registration required.</description>
+    <language>en</language>
+    <lastBuildDate>Sun, 27 Dec 2026 07:17:29 +0000</lastBuildDate>
+    <generator>rbctc-rss generator (metadata from published article HTML)</generator>
+    <atom:link href="https://danilobeer.github.io/feeds/rbctc-sensory-analysis.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Beer and Food Pairing: Sensory Principles, Measurable Beer Parameters, and the Limits of Pairing Rules</title>
+      <link>https://danilobeer.github.io/artigos-rbctc/beer-food-pairing-sensory-principles-en.html</link>
+      <guid isPermaLink="true">https://danilobeer.github.io/artigos-rbctc/beer-food-pairing-sensory-principles-en.html</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Danilo Aparecido Barbosa Pinheiro</dc:creator>
+      <category>Sensory Analysis</category>
+      <category>beer pairing</category>
+      <category>sensory science</category>
+      <category>bitterness</category>
+      <category>carbonation</category>
+      <category>capsaicin</category>
+      <category>umami</category>
+      <category>flavour network</category>
+      <category>BJCP</category>
+      <category>gastronomy</category>
+      <description>Beer and food pairing is often presented as a list of authoritative combinations, yet its useful core is a set of testable sensory interactions. This article develops a principles-based framework using measurable beer parameters and established taste and chemesthetic mechanisms. Style ranges from the Beer Judge Certification Program (BJCP, 2021) illustrate the scale of variation available to the pairing decision: American lager is listed at 4.2–5.3% alcohol by volume (ABV) and 8–18 International Bitterness Units (IBU), German pils at 4.4–5.2% ABV and 22–40 IBU, American IPA at 5.5–7.5% ABV and 40–70 IBU, and imperial stout at 8–12% ABV and 50–90 IBU. Carbonation adds a further structural variable; a University of Florida guide reports that most craft and lager-style beers are carbonated to 2.4–2.6 volumes of carbon dioxide (CO₂), British ales to 1.5–2.2 volumes, and German wheat beer at approximately 5 volumes in its table of standard levels (University of Florida IFAS, revised 2024). The article explains complementarity, contrast, and palate cleansing; the interactions of bitterness, acidity, sweetness, salt, umami, fat, roast, and capsaicin heat; and why shared flavour compounds alone do not guarantee a successful pairing. Ahn et al. (2011) analysed 381 ingredients and 1,021 flavour compounds and found that Western cuisines tended to combine ingredients sharing many flavour compounds, whereas East Asian cuisines tended to avoid compound-sharing ingredients. That result supports cultural and chemical patterning, not a universal law of deliciousness. Pairing recommendations should therefore be treated as hypotheses to be tested with the actual beer, dish, temperature, sequence, and taster.</description>
+      <enclosure url="https://danilobeer.github.io/artigos-rbctc/pdf/beer-food-pairing-sensory-principles-en.pdf" type="application/pdf" length="154721" />
+    </item>
+    <item>
+      <title>Beer Off-Flavours as Chemistry in the Glass: Formation Pathways, Sensory Thresholds and Practical Control</title>
+      <link>https://danilobeer.github.io/artigos-rbctc/beer-off-flavors-chemistry-control-en.html</link>
+      <guid isPermaLink="true">https://danilobeer.github.io/artigos-rbctc/beer-off-flavors-chemistry-control-en.html</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Danilo Aparecido Barbosa Pinheiro</dc:creator>
+      <category>Sensory Analysis</category>
+      <category>beer</category>
+      <category>off-flavour</category>
+      <category>diacetyl</category>
+      <category>dimethyl sulfide</category>
+      <category>trans-2-nonenal</category>
+      <category>sensory threshold</category>
+      <category>oxidation</category>
+      <category>quality control</category>
+      <description>Off-flavours are often taught as a list of faults to memorise: butter, green apple, cooked corn, wet cardboard, skunk. This article treats them instead as measurable chemistry whose sensory impact depends on concentration relative to threshold, beer matrix, temperature, carbonation and taster sensitivity. It reviews the formation and control of diacetyl, acetaldehyde, dimethyl sulfide (DMS), hydrogen sulfide, trans-2-nonenal and related staling carbonyls, lightstruck 3-methyl-2-butene-1-thiol (3-MBT), chlorophenols and acetic character. Classic reference thresholds from Meilgaard, Reid and Wyborski (1982) are compared with later training and review values, showing why a single threshold number should never be used without method and matrix. Diacetyl thresholds of 0.07–0.15 mg/L, acetaldehyde at 10–20 mg/L, DMS at 25–50 µg/L and hydrogen sulfide at about 4 µg/L (Meilgaard et al., 1982) span more than three orders of magnitude; trans-2-nonenal and 3-MBT are active at nanogram-per-litre levels. Control therefore begins before the fault is tasted: yeast health and maturation, wort boiling and cooling, oxygen management, sanitation, water treatment, packaging barrier and cold storage. The article concludes that sensory panels and analytical chemistry are complements, not substitutes, and that the most useful brewery specification is a linked system of process limits, forced-ageing or precursor tests where appropriate, and trained tasting against reference standards.</description>
+      <enclosure url="https://danilobeer.github.io/artigos-rbctc/pdf/beer-off-flavors-chemistry-control-en.pdf" type="application/pdf" length="162577" />
+    </item>
+    <item>
+      <title>Yeast Strain, Fermentation Temperature and Sensory Profile in Beer: What Controlled Studies Actually Show</title>
+      <link>https://danilobeer.github.io/artigos-rbctc/fermentation-yeast-strains-temperature-sensory-en.html</link>
+      <guid isPermaLink="true">https://danilobeer.github.io/artigos-rbctc/fermentation-yeast-strains-temperature-sensory-en.html</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Danilo Aparecido Barbosa Pinheiro</dc:creator>
+      <category>Sensory Analysis</category>
+      <category>brewing yeast</category>
+      <category>Saccharomyces cerevisiae</category>
+      <category>Saccharomyces pastorianus</category>
+      <category>kveik</category>
+      <category>fermentation temperature</category>
+      <category>esters</category>
+      <category>higher alcohols</category>
+      <category>sensory analysis</category>
+      <description>Yeast is often described as the ingredient that gives beer its character, yet that statement is useful only when strain, temperature and wort composition are separated experimentally. This article reviews controlled evidence on how brewing yeast strains and fermentation temperature shape ethanol formation, higher alcohols, esters, vicinal diketones, glycerol and perceived sensory profile. Genomic work on industrial *Saccharomyces cerevisiae* shows that beer yeasts are domesticated populations selected for sugar use, stress tolerance and flavour production (Gallone et al., 2016). Comparative fermentation trials show that temperature effects are real but strain-dependent: a vineyard isolate of *S. cerevisiae* fermented at ale and lager temperatures produced different relative proportions of alcohols and esters, while commercial reference strains did not respond identically (Testa et al., 2022). Norwegian kveik yeasts further demonstrate that high-temperature fermentation does not inevitably produce excessive off-flavours when the population has been selected under warm farmhouse conditions (Preiss et al., 2018; Kits and Garshol, 2021). The central conclusion is practical and critical: temperature is a powerful lever, but it is not a universal dial. Its sensory consequence depends on genotype, pitching and oxygen management, amino-acid supply, wort gravity and maturation. Brewers who report only a set-point temperature, without strain identity and fermentation conditions, are not reporting enough information to reproduce flavour.</description>
+      <enclosure url="https://danilobeer.github.io/artigos-rbctc/pdf/fermentation-yeast-strains-temperature-sensory-en.pdf" type="application/pdf" length="150702" />
+    </item>
+    <item>
+      <title>Non-Alcoholic Beer: Production Technology, Sensory Limits, and Market Evidence from Brazil and the World</title>
+      <link>https://danilobeer.github.io/artigos-rbctc/non-alcoholic-beer-technology-market-en.html</link>
+      <guid isPermaLink="true">https://danilobeer.github.io/artigos-rbctc/non-alcoholic-beer-technology-market-en.html</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Danilo Aparecido Barbosa Pinheiro</dc:creator>
+      <category>Sensory Analysis</category>
+      <category>non-alcoholic beer</category>
+      <category>dealcoholisation</category>
+      <category>reverse osmosis</category>
+      <category>nanofiltration</category>
+      <category>vacuum distillation</category>
+      <category>Saccharomycodes ludwigii</category>
+      <category>Brazil</category>
+      <category>MAPA</category>
+      <category>beer market</category>
+      <description>Non-alcoholic and low-alcohol beer has moved from a niche substitute to a measurable growth segment within a largely mature beer market. This article reviews the principal production routes — restricted fermentation, special yeast strains, thermal dealcoholisation, and membrane separation — and examines their sensory, microbiological, energetic, and economic trade-offs. It then places the technology in market context using verifiable official and industry data. In Brazil, the Ministry of Agriculture and Livestock (MAPA) reported that production of alcohol-free or dealcoholised beer, defined as containing no more than 0.5% alcohol by volume (ABV), grew by 536.9% in 2024 and reached 4.9% of national beer production, while total declared production was 15.34 billion litres (MAPA, 2025). Globally, IWSR reported 9% volume growth for alcohol-free beer in 2024, against a market still dominated by lager, which accounted for 92% of global beer volume in that year (IWSR, reported by Beverage Daily, 2025). The article argues that the central challenge is no longer merely removing ethanol, but preserving aroma, body, foam, and microbial stability without creating a sweet, worty, or thin product. Membrane and vacuum processes can protect flavour better than some alternatives, yet they introduce capital cost, fouling, aroma losses, and operational complexity. Biological routes avoid a separate dealcoholisation plant but may leave residual sugars and atypical metabolites. Market growth therefore does not, by itself, prove sensory equivalence or public-health benefit; both claims require product-specific evidence.</description>
+      <enclosure url="https://danilobeer.github.io/artigos-rbctc/pdf/non-alcoholic-beer-technology-market-en.pdf" type="application/pdf" length="162794" />
+    </item>
+    <item>
+      <title>Sensory Analysis of Beer: Discrimination, Description, Thresholds and the Limits of the Human Instrument</title>
+      <link>https://danilobeer.github.io/artigos-rbctc/sensory-analysis-methods-beer-en.html</link>
+      <guid isPermaLink="true">https://danilobeer.github.io/artigos-rbctc/sensory-analysis-methods-beer-en.html</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Danilo Aparecido Barbosa Pinheiro</dc:creator>
+      <category>Sensory Analysis</category>
+      <category>sensory analysis</category>
+      <category>beer quality</category>
+      <category>triangle test</category>
+      <category>descriptive analysis</category>
+      <category>flavour threshold</category>
+      <category>ASBC</category>
+      <category>EBC</category>
+      <category>trained panel</category>
+      <description>Sensory analysis is the measurement system that connects brewery process decisions to what a drinker actually perceives. This article reviews the principal methods used for beer — discrimination tests such as the triangle, duo-trio, paired comparison and tetrad tests; descriptive analysis by trained panels; threshold determination; and consumer or affective testing — as codified in the international methods of the American Society of Brewing Chemists (ASBC) and the European Brewery Convention (EBC), and in ISO standards. It explains the statistical logic of forced-choice tests, in which a guessing assessor is correct with probability one in three in a triangle test and one in two in a duo-trio or paired comparison, and why testing for similarity requires more assessors than testing for difference. Published flavour thresholds illustrate the sensitivity involved: reference values compiled by Meilgaard, Reid and Wyborski (1982) place the threshold of diacetyl in beer at 0.07–0.15 mg/L and of dimethyl sulfide at 25–50 µg/L, while more recent reviews report somewhat different ranges, showing that thresholds depend on beer matrix, method and panel. The article critically discusses panel training, carry-over and adaptation, the difference between analytical and affective questions, and the promises and limits of instrumental and "intelligent" sensory technologies reviewed in the recent literature. It concludes that no single test answers every brewery question, and that method choice, panel discipline and honest reporting of statistical power matter more than any individual result.</description>
+      <enclosure url="https://danilobeer.github.io/artigos-rbctc/pdf/sensory-analysis-methods-beer-en.pdf" type="application/pdf" length="156514" />
+    </item>
+    <item>
+      <title>Artificial intelligence in the brewery: data, sensory prediction, and model limits</title>
+      <link>https://danilobeer.github.io/artigos-rbctc/inteligencia-artificial-na-cervejaria-en.html</link>
+      <guid isPermaLink="true">https://danilobeer.github.io/artigos-rbctc/inteligencia-artificial-na-cervejaria-en.html</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Danilo Aparecido Barbosa Pinheiro</dc:creator>
+      <category>Sensory Analysis</category>
+      <description>Artificial intelligence (AI) has entered the brewery through two doors: the silent one, consisting of sensors, chemometrics, and predictive models for processes and quality; and the noisy one, consisting of recipes generated by language models. This review and analysis article distinguishes between these fronts and assesses where AI truly creates value: fermentation monitoring and prediction, quality control and defect detection, sensory prediction from chemical composition, recipe optimization, and predictive maintenance. We discuss the benchmark study in which machine learning models, trained on the chemical composition of hundreds of beers, trained panel evaluations, and large-scale public ratings, predicted sensory appreciation and guided validated improvements in blind tastings. It is argued that the bottleneck of brewing AI is not the algorithm, but the data: consistent process records, reliable analyses, and structured sensory evaluation. We conclude with a proportional roadmap for small and medium-sized breweries — start with instrumentation and data quality, validate models out-of-sample, and keep the brewer as the final sensory authority.</description>
+      <enclosure url="https://danilobeer.github.io/artigos-rbctc/pdf/inteligencia-artificial-na-cervejaria-en.pdf" type="application/pdf" length="90178" />
+    </item>
+    <item>
+      <title>Hops beyond bitterness: chemistry, aroma, stability, and usage decisions in contemporary brewing</title>
+      <link>https://danilobeer.github.io/artigos-rbctc/lupulo-alem-do-amargor-en.html</link>
+      <guid isPermaLink="true">https://danilobeer.github.io/artigos-rbctc/lupulo-alem-do-amargor-en.html</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Danilo Aparecido Barbosa Pinheiro</dc:creator>
+      <category>Sensory Analysis</category>
+      <description>Hops (*Humulus lupulus* L.) are often reduced to the function of bitterness, yet their contribution to beer is multidimensional: bitter compounds, aromatic essential oils, polyphenols, antimicrobial effects, foam stabilization, and participation in flavor and light stability. This review article organizes knowledge on hop chemistry and technology with a focus on practical decisions in the contemporary brewery: choice of variety and format, storage, timing, and technique of addition — boiling, whirlpool, dry hopping, and biotransformation —, management of perceived bitterness beyond IBU, and risks such as oxidation, hop creep, and crop variation. It is argued that using hops well means managing a dynamic chemical system, rather than simply dosing grams per liter. It concludes with recommendations for specification, record-keeping, and sensory evaluation to transform hops from an ingredient into a signature.</description>
+      <enclosure url="https://danilobeer.github.io/artigos-rbctc/pdf/lupulo-alem-do-amargor-en.pdf" type="application/pdf" length="88395" />
+    </item>
+    <item>
+      <title>Quality and identity in Brazilian craft beer: process, control, and sensory experience</title>
+      <link>https://danilobeer.github.io/artigos-rbctc/qualidade-identidade-cerveja-artesanal-brasileira-en.html</link>
+      <guid isPermaLink="true">https://danilobeer.github.io/artigos-rbctc/qualidade-identidade-cerveja-artesanal-brasileira-en.html</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Danilo Aparecido Barbosa Pinheiro</dc:creator>
+      <category>Sensory Analysis</category>
+      <description>Brazilian craft beer has established itself as a field of sensory innovation, regional identity, and entrepreneurship, but its sustainability depends on a frequently underestimated balance: creativity without process control produces variation, and control without identity produces anonymity. This review and analysis article discusses how quality and identity are constructed together throughout the brewing chain — raw materials, water, mashing, boiling, fermentation, maturation, packaging, and service — and proposes a practical quality management model proportional to the scale of small breweries. It is argued that the identity of a craft beer does not reside solely in the recipe, but in the repeatability of the decisions that sustain it: input specification, hygiene and sanitization, yeast management, oxygen control, microbiological, colloidal, and flavor stability, and trained sensory evaluation. It is concluded that the lasting competitive advantage of the craft brewery is a recognizable sensory signature batch after batch, sustained by records, simple indicators, and a quality culture.</description>
+      <enclosure url="https://danilobeer.github.io/artigos-rbctc/pdf/qualidade-identidade-cerveja-artesanal-brasileira-en.pdf" type="application/pdf" length="88253" />
+    </item>
+  </channel>
+</rss>

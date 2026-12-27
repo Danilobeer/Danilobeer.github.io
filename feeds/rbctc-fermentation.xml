@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>RBCTC — Fermentation</title>
+    <link>https://danilobeer.github.io/rbctc.html</link>
+    <description>RBCTC (Brazilian Journal of Brewing Science and Technology) — new articles on fermentation process, control and yeast performance. Academic English, open access, no registration required.</description>
+    <language>en</language>
+    <lastBuildDate>Sun, 27 Dec 2026 07:17:29 +0000</lastBuildDate>
+    <generator>rbctc-rss generator (metadata from published article HTML)</generator>
+    <atom:link href="https://danilobeer.github.io/feeds/rbctc-fermentation.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Automation and the Internet of Things in the Microbrewery: Process Control, Resource Efficiency, and the Limits of the Smart Brewery</title>
+      <link>https://danilobeer.github.io/artigos-rbctc/automation-iot-microbrewery-en.html</link>
+      <guid isPermaLink="true">https://danilobeer.github.io/artigos-rbctc/automation-iot-microbrewery-en.html</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Danilo Aparecido Barbosa Pinheiro</dc:creator>
+      <category>Fermentation</category>
+      <category>microbrewery</category>
+      <category>automation</category>
+      <category>Internet of Things</category>
+      <category>fermentation control</category>
+      <category>process control</category>
+      <category>water efficiency</category>
+      <category>energy efficiency</category>
+      <category>craft beer</category>
+      <description>Automation and Internet of Things (IoT) technologies are frequently presented as a route to consistency, lower resource use, and safer operation in small breweries. This article critically examines what such systems can and cannot deliver at microbrewery scale. Drawing on official Brazilian and United States sector data, fermentation research, and brewery resource-flow studies, it argues that the strongest case for automation is not the replacement of brewing judgement but the disciplined measurement of variables that brewers already know to matter: temperature, density or extract, pH, dissolved gases, pressure, flow, water, and energy. The evidence reviewed shows why small temperature deviations can have disproportionate sensory consequences, why small plants tend to carry higher specific water and energy burdens than large plants, and why dashboards alone do not create efficiency. A staged architecture is proposed, moving from calibrated sensing and alarms to closed-loop control of well-understood processes, and only then to predictive models. The article concludes that IoT creates value in a microbrewery when it is treated as metrology, maintenance, and process governance—not as a decorative layer of connectivity—and when every claimed benefit is tested against a baseline expressed per hectolitre of saleable beer.</description>
+      <enclosure url="https://danilobeer.github.io/artigos-rbctc/pdf/automation-iot-microbrewery-en.pdf" type="application/pdf" length="160611" />
+    </item>
+    <item>
+      <title>Yeast Strain, Fermentation Temperature and Sensory Profile in Beer: What Controlled Studies Actually Show</title>
+      <link>https://danilobeer.github.io/artigos-rbctc/fermentation-yeast-strains-temperature-sensory-en.html</link>
+      <guid isPermaLink="true">https://danilobeer.github.io/artigos-rbctc/fermentation-yeast-strains-temperature-sensory-en.html</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Danilo Aparecido Barbosa Pinheiro</dc:creator>
+      <category>Fermentation</category>
+      <category>brewing yeast</category>
+      <category>Saccharomyces cerevisiae</category>
+      <category>Saccharomyces pastorianus</category>
+      <category>kveik</category>
+      <category>fermentation temperature</category>
+      <category>esters</category>
+      <category>higher alcohols</category>
+      <category>sensory analysis</category>
+      <description>Yeast is often described as the ingredient that gives beer its character, yet that statement is useful only when strain, temperature and wort composition are separated experimentally. This article reviews controlled evidence on how brewing yeast strains and fermentation temperature shape ethanol formation, higher alcohols, esters, vicinal diketones, glycerol and perceived sensory profile. Genomic work on industrial *Saccharomyces cerevisiae* shows that beer yeasts are domesticated populations selected for sugar use, stress tolerance and flavour production (Gallone et al., 2016). Comparative fermentation trials show that temperature effects are real but strain-dependent: a vineyard isolate of *S. cerevisiae* fermented at ale and lager temperatures produced different relative proportions of alcohols and esters, while commercial reference strains did not respond identically (Testa et al., 2022). Norwegian kveik yeasts further demonstrate that high-temperature fermentation does not inevitably produce excessive off-flavours when the population has been selected under warm farmhouse conditions (Preiss et al., 2018; Kits and Garshol, 2021). The central conclusion is practical and critical: temperature is a powerful lever, but it is not a universal dial. Its sensory consequence depends on genotype, pitching and oxygen management, amino-acid supply, wort gravity and maturation. Brewers who report only a set-point temperature, without strain identity and fermentation conditions, are not reporting enough information to reproduce flavour.</description>
+      <enclosure url="https://danilobeer.github.io/artigos-rbctc/pdf/fermentation-yeast-strains-temperature-sensory-en.pdf" type="application/pdf" length="150702" />
+    </item>
+  </channel>
+</rss>
