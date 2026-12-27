@@ -2940,6 +2940,14 @@
       "route": "/piracidade",
       "changes": "Nova matéria: São Pedro Câmara aprova pacote de projetos e define nova Mesa para 2027.",
       "kind": "portal"
+    },
+    {
+      "title": "PiraCidade — Rafard Saúde ganha investimento de cerca de R$ 500 mil (27/12/2026)",
+      "version": "portal",
+      "date": "2026-12-27",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Matéria de Rafard sobre investimento de aproximadamente R$ 500 mil para ampliação da fisioterapia e cobertura das ambulâncias publicada em 27/12/2026, com resumo reescrito, pontos, crédito e link para a fonte."
     }
   ]
 }
