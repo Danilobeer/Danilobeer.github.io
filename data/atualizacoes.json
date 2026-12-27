@@ -2668,6 +2668,22 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Matéria de Leme sobre o IPS Brasil 2026 publicada em 27/12/2026, com resumo reescrito, pontos principais, crédito e link para a fonte original."
+    },
+    {
+      "title": "PiraCidade — Piracicaba, Rio Claro e São Pedro: alerta de chuva com raios, vento e granizo até 19h30 (27/12/2026)",
+      "version": "portal",
+      "date": "2026-12-27",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas notícias atualizada em 27/12/2026 com o alerta de chuvas intensas das 12h18 para Piracicaba, Rio Claro e São Pedro, válido até as 19h30, resumo reescrito, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — Piracicaba: guarda civil preso após reféns (27/12/2026)",
+      "version": "portal",
+      "date": "2026-12-27",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas notícias sincronizada em 27/12/2026 com matéria regional de Piracicaba (guarda civil preso após manter mulher e criança como reféns), resumo reescrito, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }
