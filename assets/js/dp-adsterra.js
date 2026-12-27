@@ -200,7 +200,8 @@
   }
   var grade=document.querySelector('#grid,.wrap .grid,.grid');
   if(isLista&&grade&&grade.parentNode){
-   grade.parentNode.insertBefore(w,grade.nextSibling);return;
+   /* antes da grade: depois de 47 jogos ninguem via o anuncio */
+   grade.parentNode.insertBefore(w,grade);return;
   }
   var f=document.querySelector('.dp-adsterra,.dp-rodape-grupo,footer');
   if(f&&f.parentNode)f.parentNode.insertBefore(w,f);
