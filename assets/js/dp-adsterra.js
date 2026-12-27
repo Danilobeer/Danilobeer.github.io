@@ -12,7 +12,7 @@
  if(window.__dpAdsterra)return;window.__dpAdsterra=1;
  /* Olhar Atento (Danilo 25/12): NENHUM anuncio nesta pagina — nem lateral,
     nem de baixo, nem home. Sai antes de criar qualquer unidade. */
- if(/^\/projetos\/olhar-atento(\.html)?$/.test(location.pathname)||location.pathname==='/olhar-atento.html')return;
+ if(/olhar-atento/.test(location.pathname))return; /* Olhar Atento: nenhum anuncio, incl. -cartoes (26/12) */
  function unidade(w,h,key){
   w=w||160;h=h||600;key=key||'fe65c1fe04c47c64a04555a1a43cfe8f';
   var u=document.createElement('div');
@@ -23,9 +23,19 @@
   u.appendChild(f);return u;
  }
  function coluna(){
-  /* UM banner por lado (antes: 2 empilhados por lado = 4 laterais) */
+  /* Danilo 26/12/2026: propaganda vertical, TRES anuncios empilhados
+     de cada lado no desktop, tamanho fixo reservado 160x300 cada,
+     fora do conteudo, sem reduzir a pagina nem alterar proporcao. */
   var c=document.createElement('div');
-  c.appendChild(unidade());return c;
+  c.style.cssText='display:flex;flex-direction:column;gap:12px';
+  for(var i=0;i<3;i++){
+   var slot=document.createElement('div');
+   slot.className='dp-ad-slot-vertical';
+   slot.style.cssText='width:176px;height:326px;box-sizing:border-box;overflow:hidden';
+   slot.appendChild(unidade(160,300));
+   c.appendChild(slot);
+  }
+  return c;
  }
  function lateral(side,top){
   var d=document.createElement('div');d.className='dp-ad-lateral dp-ad-'+side;
@@ -34,25 +44,7 @@
   d.appendChild(coluna());
   document.body.appendChild(d);return d;
  }
- function topoLaterais(){
-  /* Editora (Danilo 25/12): os 2 banners comerciais descem — embaixo,
-     um de cada lado, junto do catalogo (nao no hero/topo). Sem anuncio
-     de baixo na Editora (restricao familiar) e sem lateral no celular. */
-  if(/^\/(editora\.html|livros\/)/.test(location.pathname)){
-   var cat=document.querySelector('#catalogo,.grid');
-   if(cat){var cr=cat.getBoundingClientRect();if(cr.height>0)return Math.max(0,Math.round(cr.top+window.scrollY));}
-   return topoAbaixoCabecalho()+640;
-  }
-  /* Home (Danilo 25/12): os 3 primeiros banners descem — as laterais
-     (lado) comecam na parte baixa da pagina, nao no topo. */
-  if(location.pathname==='/'||location.pathname==='/index.html'){
-   var info=document.getElementById('dp-info-grupo');
-   if(info){var ir=info.getBoundingClientRect();if(ir.height>0)return Math.max(0,Math.round(ir.top+window.scrollY));}
-   var ml=document.querySelector('main.layout');
-   if(ml){var mr=ml.getBoundingClientRect();if(mr.height>0)return Math.max(0,Math.round(mr.bottom+window.scrollY));}
-  }
-  return topoAbaixoCabecalho();
- }
+ function topoLaterais(){return topoAbaixoCabecalho()+24;}
  function topoLateraisSeguro(){
   /* Danilo 25/12: lateral nao pode estourar por cima do rodape
      (faixa de marcas coberta). Termina antes do rodape, sem subir
@@ -60,7 +52,7 @@
   var t=topoLaterais();
   var f=document.querySelector('.dp-rodape-grupo,footer');
   if(f){var fr=f.getBoundingClientRect();
-   if(fr.height>0){var limite=Math.round(fr.top+window.scrollY)-630;
+   if(fr.height>0){var limite=Math.round(fr.top+window.scrollY)-1010;
     if(limite>=0&&t>limite)t=limite;}}
   return Math.max(0,t);
  }
@@ -99,6 +91,11 @@
      portal (Danilo 25/12: os 3 primeiros banners descem). Celular: 300px cabe em
      412px sem cortar o layout. Anti-duplicacao pela classe. */
   if(location.pathname!=='/'&&location.pathname!=='/index.html')return;
+  /* Layout aprovado 26/12/2026: banner entre secoes mora no slot
+     reservado da home (tamanho fixo no HTML); sem slot, nao insere
+     (nada de caixa nova deslocando o layout). */
+  var slot=document.querySelector('[data-dp-ad-slot="banner"]');
+  if(slot){if(!slot.querySelector('iframe'))slot.appendChild(unidade(970,90,'dc0b37fe7f040ba669e2f2da75ac5fb4'));return;} /* 970x90 unico */
   var main=document.querySelector('main.layout');
   if(!main||document.querySelector('.dp-ad-home-meio'))return;
   var w=document.createElement('div');w.className='dp-ad-home-meio';
@@ -323,12 +320,15 @@
    var wrap=document.createElement('div');wrap.className='dp-adsterra';wrap.setAttribute('aria-label','Publicidade');
    wrap.style.cssText='max-width:900px;min-height:130px;margin:20px auto;padding:10px 16px;text-align:center;box-sizing:border-box';
    wrap.innerHTML='<small style="display:block;opacity:.6;margin-bottom:6px">Publicidade</small><div id="container-d38d5f73082782936397215f11fc5f1c"></div>';
-   var f=document.querySelector('.dp-rodape-grupo,footer');
+   var slotN=document.querySelector('[data-dp-ad-slot="nativo"]');
+   if(slotN){wrap.style.margin='0 auto';wrap.style.minHeight='0';slotN.appendChild(wrap);}
+   else{var f=document.querySelector('.dp-rodape-grupo,footer');
    if(f&&f.parentNode)f.parentNode.insertBefore(wrap,f);
-   else{var m=document.querySelector('main,article');if(m)m.appendChild(wrap);else document.body.appendChild(wrap);}
+   else{var m=document.querySelector('main,article');if(m)m.appendChild(wrap);else document.body.appendChild(wrap);}}
    var s=document.createElement('script');s.async=true;s.setAttribute('fetchpriority','high');s.setAttribute('data-cfasync','false');
    s.src='https://bauval.org/21/d38d5f73082782936397215f11fc5f1c';document.body.appendChild(s);
-   setTimeout(function(){var c=document.getElementById('container-d38d5f73082782936397215f11fc5f1c');if(c&&c.getBoundingClientRect().height<10)wrap.style.display='none';},6000);
+   /* Layout aprovado 26/12/2026: espaco reservado nao some se nao
+      preencher — sumir deslocava o layout (CLS). */
   }
   /* Sem padding no body (cortava/espremia o layout, ex. Games --pad usa
      100vw): banner so na margem livre, fora do conteudo de ate ~1280px.
@@ -345,12 +345,27 @@
   var L=lateral('left',top),R=lateral('right',top);
   function vis(){var on=window.innerWidth>=1650;L.style.display=R.style.display=on?'flex':'none';}
   vis();window.addEventListener('resize',vis);
-  anuncioHome();
+  /* Home layout aprovado 26/12/2026: sem anuncio extra de sidebar nem
+     faixa 2x300x250 — so laterais >=1650px, banner entre secoes no slot
+     reservado e nativo embaixo 1x. anuncioHome/anuncioHomeVazio ficam
+     sem chamada. */
+  /* Danilo 26/12/2026: banner 970x90 SO UM por pagina, todas as
+     paginas. Slot reservado 970x90 (sem zona 970x90 na conta: o
+     criativo 300x250 existente fica centrado, sem CLS). Home reusa
+     o slot do HTML via anuncioHomeMeio; aqui so cria se nao houver. */
+  if(!infantil&&!document.querySelector('[data-dp-ad-slot="banner"],.dp-ad-banner-970')){
+   var bw=document.createElement('div');bw.className='dp-ad-banner-970';
+   bw.setAttribute('data-dp-ad-slot','banner');bw.setAttribute('aria-label','Publicidade');
+   bw.style.cssText='width:970px;max-width:calc(100vw - 28px);height:118px;box-sizing:border-box;overflow:hidden;margin:22px auto;text-align:center';
+   bw.innerHTML='<small style="display:block;opacity:.6;font-size:10px;line-height:16px">Publicidade</small>';
+   var bf=document.querySelector('.dp-adsterra,.dp-rodape-grupo,footer');
+   if(bf&&bf.parentNode)bf.parentNode.insertBefore(bw,bf);else document.body.appendChild(bw);
+   bw.appendChild(unidade(970,90,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
+  }
   anuncioPrivacidade();
   anuncioSobre();
   anuncioLookBeer();
   anuncioHomeMeio();
-  anuncioHomeVazio();
   anuncioPiraCidade();
   anuncioNovelinhas();
   anuncioAppsJogos();
