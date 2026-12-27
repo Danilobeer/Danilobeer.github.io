@@ -2780,6 +2780,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Matéria de Limeira sobre suspensão da vacinação na UBS Dores II publicada em 27/12/2026, com resumo reescrito, pontos, crédito e link para a fonte."
+    },
+    {
+      "title": "PiraCidade — Leme CRAS Nova Leme em novo endereço (27/12/2026)",
+      "version": "portal",
+      "date": "2026-12-27",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Matéria de Leme sobre novo endereço do CRAS Nova Leme publicada em 27/12/2026, com resumo reescrito, pontos, crédito e link para a fonte."
     }
   ]
 }

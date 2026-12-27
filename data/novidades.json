@@ -3,6 +3,13 @@
   "items": [
     {
       "data": "2026-12-27",
+      "titulo": "PiraCidade — Leme CRAS Nova Leme em novo endereço (27/12/2026)",
+      "texto": "Última notícia no PiraCidade: CRAS Nova Leme passa a atender na Rua dos Girassóis, nº 120, Jardim Nova Leme, com serviços normais; com crédito e link para a fonte.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-27",
       "titulo": "PiraCidade — Limeira vacinação suspensa UBS Dores II (27/12/2026)",
       "texto": "Última notícia no PiraCidade: furto de ar-condicionado suspende a vacinação na UBS Dores II, em Limeira; consultas normais e três unidades alternativas, com crédito e link para a fonte.",
       "link": "/piracidade",
