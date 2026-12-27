@@ -2628,6 +2628,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Matéria de Rio Claro sobre show de samba gratuito no Ginástico em 30/12/2026 publicada em 27/12/2026, com resumo reescrito, pontos, crédito e link para a fonte."
+    },
+    {
+      "title": "PiraCidade — Limeira: acidente em rodovia com quatro feridos (27/12/2026)",
+      "version": "portal",
+      "date": "2026-12-27",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas notícias sincronizada em 27/12/2026 com matéria regional de Limeira (acidente em rodovia, quatro feridos), resumo reescrito, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }
