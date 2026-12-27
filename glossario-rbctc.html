@@ -50,4 +50,4 @@ const input=document.getElementById('busca'),terms=[...document.querySelectorAll
 function filtrar(){const q=input.value.trim().toLowerCase();let n=0;terms.forEach(t=>{const ok=!q||t.dataset.search.includes(q)||t.textContent.toLowerCase().includes(q);t.style.display=ok?'':'none';if(ok)n++});cont.textContent=n+' de '+terms.length+' termos';}
 input.addEventListener('input',filtrar);filtrar();
 </script><script src="/assets/js/dp-padrao-2026.js?v=19" defer></script>
-</body></html>
+<script src="/assets/js/dp-adsterra.js?v=41" defer></script></body></html>

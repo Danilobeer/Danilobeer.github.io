@@ -52,4 +52,4 @@ footer{padding:28px;text-align:center;color:#94a3b8;border-top:1px solid #ffffff
 const alturas=[600,300,200,300,200],cores=['#312e81','#164e63','#4a044e','#14532d','#7c2d12'];
 for(const lado of ['L','R']){const rail=document.getElementById('rail'+lado);
 alturas.forEach((h,i)=>{const d=document.createElement('div');d.className='ad dp-ad-extra';d.style.height=h+'px';d.style.background=cores[(i+(lado==='R'?2:0))%5];d.dataset.slot='livro-lateral-'+lado.toLowerCase()+'-'+(i+1);d.textContent='Publicidade 160×'+h;rail.appendChild(d);});}
-if(location.search.includes('semabertura'))document.getElementById('abertura').style.display='none';</script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{})</script><script src="/assets/js/dp-adsterra.js?v=37" defer></script></body></html>
+if(location.search.includes('semabertura'))document.getElementById('abertura').style.display='none';</script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{})</script><script src="/assets/js/dp-adsterra.js?v=41" defer></script></body></html>
