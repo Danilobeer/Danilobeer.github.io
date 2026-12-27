@@ -317,8 +317,10 @@
      Novelinhas, pedido Danilo 27/12). Games: restricao familiar
      mantida — laterais sim, 970/nativo de baixo nao. */
   var lat=document.querySelectorAll('.lateral .ad,.rail .ad,.side.l,.side.r,.lat .adbox');
-  var b970=document.querySelector('.ad.ad-970,.adbar,.dp-ad-970');
-  var nat=document.querySelector('.ad.ad-nativo,.adnat,.dp-ad-native,.native[data-dp-ad-slot],main .ad:not(.ad-970):not(.ad-nativo):not(.dp-ad-extra)');
+  /* Cidades PiraCidade: banner e' class="ad banner" (sem .ad-970) e
+     nunca era preenchido; data-dp-ad e' a marca confiavel do slot. */
+  var b970=document.querySelector('.ad.ad-970,.adbar,.dp-ad-970,[data-dp-ad="970x90"]');
+  var nat=document.querySelector('.ad.ad-nativo,.adnat,.dp-ad-native,.native[data-dp-ad-slot],[data-dp-ad="nativo"],main .ad:not(.ad-970):not(.ad-nativo):not(.dp-ad-extra)');
   if(!lat.length&&!b970&&!nat)return false;
   var path=location.pathname;
   var JOGOS_FAM=['banana-voadora','bate-toupeira','bolhas-do-ceu','caminho-curto','campo-limpo','cesta-certa','cinco-em-linha','corre-dino','damas-da-feira','defende-a-horta','desarma','desliza','dobra','empilha','empurra-caixa','girassol-calmo','grade-nove','lembra','libera-o-rei','liga-pecas','linha-certa','mesa-de-jogos','nove-certo','paciencia-boa','palavra-do-dia','pares-do-quintal','peixe-faminto','pingue-pongue','pinta-grade','quatro-em-linha','quebra-muro','rebate','rei-da-praca','sabe-mais','saida-certa','soma','sucuri','trilha-verde','trinca-doce','vira-vira','voo-curto','vida-de-cavaleiro','subsolo-13','descida-em-cartas','tumba-dos-arquitetos','antimateria-viva','imperio-do-tubarao'];
@@ -381,7 +383,19 @@
   }
   encherLaterais();window.addEventListener('resize',encherLaterais);
   if(!familiar){
-   if(b970)encher(b970,970,90,'dc0b37fe7f040ba669e2f2da75ac5fb4');
+   if(b970){
+    /* Sem zona 970x90 na conta: a zona dc0b serve criativo 300x250
+       fixo. Pedir 970x90 cortava o anuncio numa faixa de 90px (celular:
+       caixa preta vazia). Preenche no tamanho real da zona: no celular
+       o slot ja e' 300x250; no desktop o slot 970x90 cresce p/ 250 de
+       altura e o criativo entra inteiro, centrado. Zona 970x90 de
+       verdade exige criar a zona na conta Adsterra (decisao Danilo). */
+    if(/^\/piracidade(\.html|\/)/.test(path)){
+     var br=b970.getBoundingClientRect();
+     if(br.height<200)b970.style.height='250px';
+     encher(b970,300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4');
+    }else encher(b970,970,90,'dc0b37fe7f040ba669e2f2da75ac5fb4');
+   }
    if(nat&&!document.getElementById('container-d38d5f73082782936397215f11fc5f1c')){
     nat.innerHTML='<small style="display:block;opacity:.6;font-size:10px;line-height:14px">Publicidade</small>'
      +'<div id="container-d38d5f73082782936397215f11fc5f1c"></div>';
