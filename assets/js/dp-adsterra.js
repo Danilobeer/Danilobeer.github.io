@@ -316,13 +316,13 @@
      Novelinhas, pedido Danilo 27/12). Games: restricao familiar
      mantida — laterais sim, 970/nativo de baixo nao. */
   var lat=document.querySelectorAll('.lateral .ad,.rail .ad,.side,.lat .adbox');
-  var b970=document.querySelector('.ad.ad-970,.adbar');
-  var nat=document.querySelector('.ad.ad-nativo,.adnat,.native[data-dp-ad-slot],main .ad:not(.ad-970):not(.ad-nativo)');
+  var b970=document.querySelector('.ad.ad-970,.adbar,.dp-ad-970');
+  var nat=document.querySelector('.ad.ad-nativo,.adnat,.dp-ad-native,.native[data-dp-ad-slot],main .ad:not(.ad-970):not(.ad-nativo):not(.dp-ad-extra)');
   if(!lat.length&&!b970&&!nat)return false;
   var path=location.pathname;
   var JOGOS_FAM=['banana-voadora','bate-toupeira','bolhas-do-ceu','caminho-curto','campo-limpo','cesta-certa','cinco-em-linha','corre-dino','damas-da-feira','defende-a-horta','desarma','desliza','dobra','empilha','empurra-caixa','girassol-calmo','grade-nove','lembra','libera-o-rei','liga-pecas','linha-certa','mesa-de-jogos','nove-certo','paciencia-boa','palavra-do-dia','pares-do-quintal','peixe-faminto','pingue-pongue','pinta-grade','quatro-em-linha','quebra-muro','rebate','rei-da-praca','sabe-mais','saida-certa','soma','sucuri','trilha-verde','trinca-doce','vira-vira','voo-curto','vida-de-cavaleiro','subsolo-13','descida-em-cartas','tumba-dos-arquitetos','antimateria-viva','imperio-do-tubarao'];
   var mpF=path.match(/^\/projetos\/([a-z0-9-]+)\.html$/);
-  var familiar=/^\/games(\.html)?$/.test(path)||(mpF&&JOGOS_FAM.indexOf(mpF[1])>=0);
+  var familiar=/^\/games(\.html)?$/.test(path)||/^\/livros\//.test(path)||(mpF&&JOGOS_FAM.indexOf(mpF[1])>=0); /* livros/Editora infantil: 970/nativo reservados */
   function encher(el,w,h,key){
    if(!el||el.querySelector('iframe'))return;
    el.innerHTML='';el.style.padding='0';el.style.overflow='hidden';
@@ -348,7 +348,7 @@
     if(!l.querySelector('.dp-ad-extra')){extra(l,300);extra(l,300);}
    });
   }
-  if(path==='/'||path==='/index.html'){
+  if((path==='/'||path==='/index.html')&&!document.querySelector('[data-slot^="home-lateral"]')){
    var st=document.createElement('style');
    st.textContent='.dp-side-extra{position:fixed;top:734px;width:160px;height:200px;'
     +'display:none;z-index:5;border:1px dashed #2a3a66;border-radius:10px;'
