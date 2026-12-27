@@ -115,7 +115,7 @@
 nav a.on{color:#fff;font-weight:800;border-bottom:2px solid #38bdf8;padding-bottom:2px}
 </style></head><body>
 <header><a href="../piracidade.html"><img class="logo" src="../assets/piracidade-logo-transparente.webp" alt="PiraCidade — A cidade em destaque"></a>
-<nav><a class="" href="../piracidade.html">Início</a><a class="on" href="noticias.html">Notícias</a><a class="" href="cidades.html">Cidades</a><a class="" href="../piracidade.html#ex-ultimas">Cultura</a><a class="" href="../piracidade.html#ex-mais-lidas">Economia</a><a class="" href="cidades.html">Eventos</a><a class="" href="videos.html">Vídeos</a><a class="" href="../piracidade.html#ex-sobre">Sobre</a></nav></header>
+<nav><a class="" href="../piracidade.html">Início</a><a class="on" href="noticias.html">Notícias</a><a class="" href="cidades.html">Cidades</a><a class="" href="cultura.html">Cultura</a><a class="" href="economia.html">Economia</a><a class="" href="cidades.html">Eventos</a><a class="" href="videos.html">Vídeos</a><a class="" href="sobre.html">Sobre</a></nav></header>
 <div class="rails"><aside class="rail l"><div class="ad" data-dp-ad="160x600" data-slot="piracidade-noticias-lateral-l-1">📣<br>Espaço reservado<br>para anúncio<br><b>160 × 600</b></div><div class="ad" data-dp-ad="160x600" data-slot="piracidade-noticias-lateral-l-2">📣<br>Espaço reservado<br>para anúncio<br><b>160 × 600</b></div><div class="ad" data-dp-ad="160x600" data-slot="piracidade-noticias-lateral-l-3">📣<br>Espaço reservado<br>para anúncio<br><b>160 × 600</b></div></aside><aside class="rail r"><div class="ad" data-dp-ad="160x600" data-slot="piracidade-noticias-lateral-r-1">📣<br>Espaço reservado<br>para anúncio<br><b>160 × 600</b></div><div class="ad" data-dp-ad="160x600" data-slot="piracidade-noticias-lateral-r-2">📣<br>Espaço reservado<br>para anúncio<br><b>160 × 600</b></div><div class="ad" data-dp-ad="160x600" data-slot="piracidade-noticias-lateral-r-3">📣<br>Espaço reservado<br>para anúncio<br><b>160 × 600</b></div></aside></div>
 <main class="wrap">
 <section class="hero" style="background-image:url('../assets/cidades-3d/piracicaba.webp')" role="img" aria-label="Imagem ilustrativa da região de Piracicaba">
@@ -135,4 +135,28 @@ if(q)q.addEventListener('input',()=>{const t=q.value.toLowerCase().normalize('NF
 document.querySelectorAll('#grid .card,#grid .citycard').forEach(c=>{const s=c.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 c.style.display=s.includes(t)?'':'none'})});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
-</script><script src="/assets/js/dp-adsterra.js?v=39" defer></script></body></html>
+</script><script src="/assets/js/dp-adsterra.js?v=39" defer></script><style id="faixa-cidades-movimento-2026-12-27">
+/* Danilo 27/12: faixa das cidades em movimento continuo, pausa no hover/toque */
+#pira-exato .chips{overflow:hidden}
+#pira-exato .chips-view{overflow:hidden;flex:1;min-width:0;mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+#pira-exato .chips-track{display:flex;gap:8px;width:max-content;animation:piraFaixa 45s linear infinite;will-change:transform}
+#pira-exato .chips:hover .chips-track,#pira-exato .chips:focus-within .chips-track,#pira-exato .chips:active .chips-track{animation-play-state:paused}
+@keyframes piraFaixa{to{transform:translateX(calc(-50% - 4px))}}
+@media(prefers-reduced-motion:reduce){#pira-exato .chips-track{animation:none}#pira-exato .chips-view{overflow-x:auto;scrollbar-width:none}}
+</style>
+<script id="faixa-cidades-movimento-js-2026-12-27">
+(function(){document.querySelectorAll('#pira-exato .chips').forEach(function(c){
+ if(c.querySelector('.chips-track'))return;
+ var links=[].slice.call(c.querySelectorAll('a.chip')); if(links.length<3)return;
+ var view=document.createElement('div');view.className='chips-view';
+ var track=document.createElement('div');track.className='chips-track';
+ var reps=links.length>=15?1:3, g, r, i;
+ for(g=0;g<2;g++)for(r=0;r<reps;r++)for(i=0;i<links.length;i++){
+   var a=links[i].cloneNode(true);
+   if(g===1||r>0){a.setAttribute('tabindex','-1');a.setAttribute('aria-hidden','true');}
+   track.appendChild(a);}
+ links.forEach(function(a){a.remove();});
+ view.appendChild(track);c.appendChild(view);
+});})();
+</script>
+</body></html>
