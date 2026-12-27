@@ -1,293 +1,150 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<script>try{var p=localStorage.getItem("dpcorp_theme")||"auto";var d=p==="dark"||(p==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-dp-theme",d?"dark":"light")}catch(e){}</script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Desarma! (v1.1.3) — DPCorp</title>
-  <meta name="description" content="O clássico campo minado do ecossistema DPCorp: 3 níveis, primeiro toque sempre seguro, bandeiras e melhores tempos por nível — 100% offline, sem conta e sem nuvem obrigatória." />
-  <meta name="theme-color" content="#161c03" />
-  <link rel="canonical" href="https://danilobeer.github.io/projetos/desarma" />
-  <link rel="icon" type="image/webp" href="/assets/logos/desarma.webp" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/main.css?v=2" />
-  <style>
-    .proj-wrap { max-width: 1040px; margin: 0 auto; padding: 112px 20px 80px; }
-    .proj-hero { background: #0a111f; border: 1px solid rgba(0,242,254,0.2); border-radius: 20px; padding: 32px; margin-bottom: 28px; }
-    .proj-head { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 18px; }
-    .proj-head img { width: 64px; height: 64px; border-radius: 16px; border: 1px solid rgba(0,242,254,0.35); object-fit: cover; }
-    .proj-badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.74rem; font-family: 'JetBrains Mono', monospace; color: #00f2fe; background: rgba(0,242,254,0.1); border: 1px solid rgba(0,242,254,0.3); margin-bottom: 8px; }
-    .proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 28px; }
-    .proj-card { background: #0a111f; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; }
-    .proj-card h2 { font-size: 1.08rem; color: #00f2fe; margin-bottom: 12px; }
-    .proj-list { list-style: none; display: grid; gap: 10px; color: #cbd5e1; font-size: 0.92rem; }
-    .proj-list li::before { content: "▹ "; color: #00f2fe; font-weight: 700; }
-    .stack-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .stack-pill { padding: 5px 11px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #e2e8f0; }
-    .proj-cover-box { margin-top: 22px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(0,242,254,0.25); box-shadow: 0 20px 50px rgba(0,0,0,0.45); background: #050a14; }
-    .proj-cover-box img { width: 100%; height: auto; display: block; object-fit: cover; }
-    .manual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 16px; }
-    .manual-step { background: #050a14; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 16px; }
-    .manual-step strong { display: block; color: #00f2fe; font-size: 0.78rem; margin-bottom: 6px; font-family: 'JetBrains Mono', monospace; }
-    .manual-step p { font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; margin: 0; }
-  </style>
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Desarma! (v1.1.3) — DPCorp" />
-  <meta property="og:description" content="O clássico campo minado do ecossistema DPCorp: 3 níveis, primeiro toque sempre seguro, bandeiras e melhores tempos por nível — 100% offline, sem conta e sem nuvem obrigatória." />
-  <meta property="og:url" content="https://danilobeer.github.io/projetos/desarma" />
-  <meta property="og:image" content="https://danilobeer.github.io/assets/logos/desarma.webp" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Desarma! (v1.1.3) — DPCorp" />
-  <meta name="twitter:description" content="O clássico campo minado do ecossistema DPCorp: 3 níveis, primeiro toque sempre seguro, bandeiras e melhores tempos por nível — 100% offline, sem conta e sem nuvem obrigatória." />
-  <meta name="twitter:image" content="data:image/webp;base64,UklGRsYoAABXRUJQVlA4ILooAADw+wCdASrQApUBPqFQokymJKOiIxOqUMAUCWVu4XISf+yaUW5N/J51cy/ovOT6oM3/o7/rnqEfq10z/7r6Cv27/ZD3Y/+p+2HvV/vXqDfzf/d9ah6Bn7Venb+7Hw7f2L/p/txmNnlf/PeqD4x+2f6j+49UH7E9zOUL6h4M/yT8gfxvNr/Z/br6U/Kz/J9Qj8j/pv+73rMAX51/Zf2R9Wb5jzL8QTgoKA389/2fq3/63lX/Rv+J7DA6YCgxbq5PDGv+s/AkWuVnA3xs5VWGjf5tKVPHW1xv4BlOjXHQEOlj40tjfwDKdGuOgIdLHxpbG3Twu4twLLZBi3AstkGLcCy2QYtwLLZBi3AstkGLcCy1ePjS2N/AMp0a46Ah0sfGlsb+AZTo1x0BDpY+NCMfvJYeOTExMTExMTExEAUQ9ueGu4TVKO6Vlv158RulJerToTVKO6Vlvvw24z+6VVB+es5SfY9Y9DQ0NDQ0NDQyYsdB+inm3Gu//J7wqrWvACQx87a+Ah0sfGlbXEgNhz2onPiAijK1rocLOiOs4w+aEUfhsiwI6LYu2u300WosKR/2AQ6WPjS2N/AMpaMDil+v0jUfyqKm4um3+/kpRSHuxnoNNVXOUW2cv2U8Y4EoMBpb+wLj9fzejkMuuUH73ZuUk1KioWMCrG1KO6Vlv1zlQBM0oMLcxnN6qkB2b7BmCzdPwQM1PRQLNq73mDj2JNKy7Q5LMJhWzOLeyCOs1jhz+wiDO467yZItHP82kr4Yc0cizUtWAPMPt/JJ7a+8pCYGFkH55jPAuyqYkw3aEM3MPJdw3oFGJyvcBdIJpsYWqiHMq4E6rbeVwagk3iBWuC1qEQswOQ+6FKsL/0CeNeZvyzJokddK469dow4ysyofs+h8QI+mJcSCl2HFAyXeKjyM+gn4sUKPs+QaxsOJSelAiOLIjOccRYvc/8vQObA/Ct+AczzVx77RwLWpaU0lGd6+VNu5iUB5sfIiyuTzI1lIUvHjbcT/Lv7aF9x0i6n7rtMWoJ2IB6MuoH/TPWt1Uao2TaEpcIC7RDnzpl3kESjA50GsTAcxw8a9Tygh4BH4zO5RCMxl+BQCaeJuEN5VX9c0Ku2iUS/h6iD+6D4+JeXo5uWJQMxYDBePJQ5pR9/BrBIwBdhztx6ejwS+/BFLR06CQ8JpsZoIuYJ6An5S5/JVSfiHnUBWNO1+E2RT3+iaa0UlGwJcWDM6Exw8TfI/R526YHDvGy4fq9D3NZPlRITXG1xaI8mvzuTJnQLKx5msFYX2gL7Fdm2NWfq3fzW9bY0ytRlElwUIUhrEdT3/3VbrySmvOQujXiqEWpGvPaLnhpbvpoHiJhpwTU44s8PX+VwjXgk8fNF7qhr6jjDve/hrn6BS7zlrdkW1h6qTIaqRAsf365pPkvA0HDYP46hYDmHonI2ljXC/c+YGfY9Rl0X9xsePiPwxfnXYfT3XbsyWEVpKwW6KPFXCWzMg2Cpo8Pjxo6YZWB9WzqB6FVPORTrbgyEMt2eDZNY6yo+NQBsRv2CiqdaRTpUDpYUE3keYrgGS2qmyAbAe6QhW+VYs/tNcDSxdskXY0LI+po5cAe4DWaSAZMOb2rWjRXvb9w5KLkEl2Vu8rWRLB7SZ4FDJEIyZRR0/S/7G86ISXn50hlTtTSbi3HuT7WS5CwshtgtNQIDkAF+vM4e1Ky3v8ixaMpylLXAYOJHqCwpUGYo31lyuN02Thy+PhtRxWIv89135bJZ9zuPd9W86XqXmiUHwJzElviJIbfrz4jdKS9Wmxxrt5rCnCi+oZttofVUuGuza+Sl4CAwxXKVE8JvvGp58T6vljWYHNgKPIafSWwqffKSzjPmid8CHXLfrz4aRA8BXEtwtPuGveFrkR6jEnITRn/Xn+C8qJ1wkt8AGl/bfMAe5WPr3brS6S8PCnFneFO0Rx6KHIOlj40pWbhboAuQVRrjLd2SD538LWhrBgTNWD1icbRZfLfnZBmE7IR5rG4v2oC2aVXFmQQuVox87a+AhLrN41uzq55Dq6t+DrPj5VJ+t0AQNmsg3KiNlJA/Y59ozyXw5isJnvA8sCE/afXmzaUofedsWtN9aQ9s8qGytcIrumyRLB2SHUD3Xmr983klxch/xCaGvdx5X50HVcCunRF9zc3Nzc3Nzc2FmojThkLoX7EM0CQyTngCHrdXGs6988ypbajWkDxPQf3W0WsvPiCcabBYjQNGnl8Jaqk15fRRnSst+vOwEwdEgCHW8QQbpj7KgBfuYGrhNbXYbdKS9WnQmqUd0rLfrz4YWFkZv5tYADjn6c+6Cf1PiqGy3F28wFmxhQdi33A620wD6dTC9a54dB3cAtoAr/0TUbHX8w9d3Vf5kPJyqufPBrSngaZnunoXqoLT1H4qbND2htS7GThVbauYjQbnhiOGdX7JhlXZxrkDEVrFw6Cj0dHGMvjCgrTO2lQ2Vo/FQ2bBYnxG6Ul6tOhNUo7kOUJRfucASh6CWtHSjO2YIP2cJv+VnbmezLY14Ht/hB3mYENxT74sy+kt/cewio3uxwPzBTfl5UMhRF+67dCN05+pheGgzRt7e3t7e3t7e3t7e3t7e3t7e3t7erV7e3t6tXTY2IPfhovK8g1lZfHrIs/s4NqLCIYsqqZERvHn+UFBQUFBR4NJ+Gytxt5XFuBZbIMW4FlsgxbgWWyDVRnx1IFtPl58MIAD+/pZPqDQjcMnW7Gvnyy9WD6gnW7Gvnyy9WD6gnW7Gvnyy9WD6gnW7Gvnyy9WD6gnXDnSAAAAAAAAAAGNUQAAAAAAABbbBCZD0xvd6Vbp/GTG93pVun8ZMb3elW6fxkxvd6Vbp/GTG93pV0mJgjl5vjrZWfKkDe2yjjG4rxZbzD/mJJHmgRhELzHCTGPfAQtmuAeVckVkXeDrV139QzZkAAAAAANEtsaCn49IEfXUlCPO+DbRpmvtRdjdR9UTS5dqo0vd6r9kC249u05k3Sk+aixtW+wfP87mWgm2RVXbTFYxIsiomWnqG39Za/zPLCOOSHQcX4xFvVDxIDUezErVz8J4vjMgddrx7BocN1zxy8+5mSh22uaDJc6h+UKe4AqduArLttxv49YJjezzQLRccXRyRddJP0hG3xDiOLqi/byqgqreRirZglHuGJRck2CeFbqYVT0E9ad5AqZx61XR3HPU/JW8ys7cfH4PGy69xFA48/CPQu1xIQqa8iDQW3ma46WfxyuKich4EhI4T03v6UPdSsBqStsbkfNEGZsBkUQ7VMHM2AyKIdqmDmbAZFEOVASCz/cjPNFVypKeo8Q7exPYMy3ibo7Vw4N3KscjapgArShMH3xtS6lhDK7BORFkCnue+vrUP2sKl8Dyy/axLmVDUPgvkW3HP24XWTxnl1g0C04jYbyvaLjU96hzLClPZvkHJXGo0T9lS1jgKrQJAAHVEjbjOlnW41LjeeZQGqI9qu4M0VKhL2iSzYyENggmNW+1/mThxSzhN9ooLJ6dNQRVn7VCcCgm5d7pru2OI3ohpGVzdnkPBrh4mK1ppv8UdtrBblclclclMuli0le3bxZn/AJw2owoFVq9PGvI5s61kZDX5aT9YCwECIQtAN9e0Q0En5gRCkcYxrGRzbVQtGA3Mdbx3J6LiAGEitt4EXrOITIhPKUgUCjdXwcr3NL0s8fEeDFRv44ysZsyQqWlJrtmmdiHIGO2Csznc/AGUnjusn95Wmxhvc9NmG9/JawAe4jR9QIPe3171++RMypPq0A+coUSvv1HckJukCH85A0NCX40bnZzrKRdH0bRKxixgms1ifsIYdWqUPr1i3XniBrnpDxi3g/MM27LyKisH29VRkOvTICDOSNPgV9FlON/PZPoieLJ6fSiSsf1jqf9VBW00ZUCZ2Mm/rEyzo+bRYhgT1ZL7G6un4sp/vHVw2FXfNu83u+eqy7mT8el0eeryRh/fuzeAdRHbvFWgmamglFi6sInAR+0XQJGFKj3k5rnz6vVx+MYaoVHkXRqUA6lgJmFpBXTHOhYJhHku1LdfeYLdj5LBOg95qVu9AmOzNsRoYtWHhqfSMbzjb/oRkllPAugqkeC/eRmuEmJ2S97xN34emb0w+7xx6ztilvukAEJdmEO6tEfOiT5b/Hj2YWxKJ24QBlOmbskEsZryrVRKuGgmmSkQoIi3p/8EJIgG69YlN/4xY/fGT1XKbeBzzuOZBnYxThFnnIdGgGYGxQyY7eXWQWCLusGYs+sGkoK6XVsb78A7gwKWNU5vIglq11Kt2px1ieJfNvSPo+4drV/g4DNwGCgQ6yXBjd6wypd/GFwp46DLwg7tFFQO4AQPY5jgFK2cyxyiXt+EuYgzHQFj8iGEASyeSdt2GtcA/gqDrG+oJ0GFnfIWCjyEe+HbZkHuexLPMNmmgjS+z+4us7cMq8gcgcdGhaDzN7JT6nFVLwcDGaCp2k0YUZiunifctIIsAM+CjkgoPg9og5l4szzFxGHT8InbpV2gq2vzaEz8ipY5AXGioMp6mV858v+UX8RkA/p8Lw4r02ubsoMFBAMii22oB4zLHJelcx3Sy+pifnDR73AQEd0PtfqWMlGXbILVtkVS7la4ROao9QOZpZB5Q8pBmwAVYBQDe8lSqFoevFbQpv7JVp7H06fTaGjWYCSL79Jg2KcqnnFWdmZG+vvmZLqXHRZHN48jn8UNjNFL7wYKsbHsxb62HR5Mu5m35WuGYCxEPf7vQ2TNrlin2Cy6N7HVwiuoS8d6a8uKlMFYnmjdjlVhC9iYCpyhQ1jVaKRnCqKz7kPpOlTFXsB7Gmzsafdj43muy1eP829/Uxg9x1Tge8fvbzlNQeBz1fp91OsimebhDOsLOnZGCMcJsbzskDuSV+e+xKTKwCNPKtrSM19p54BTzqsGOmKWnBZ8T3zvK2eqPybrPokm5SmMKwe3zeqq8vlpwVvhTnidIUULvJ1V5yTFAVxSFOvkvx6s3qZzRRAugLkc4Z+a0kwY0/pVPaEg8sQzojtEjnE7GgEmsgLb08uI6bQX27aIGtDu7dWfZ0IYiW/pc9ZL/0mv2zS2WNgc9hDrNBiv4VaOT40Pyp60rsa9oJTeL4r52CdPaSuQ8qHX8ZlYOI4MjUlKi1krA8brJxFykqcPTDDsUOFMo5JbHr04Z8BGY/YTYC0opkS2HYBId7oe+OfLXbMVwfmlwiwochB6FHyJ8F6jIdbr6CNsfkLCE+AoPR04+pF3c/asCcRlrMPlQwSCJ+qFEcUUo2FCm3gtkZlZOfI7FjXcn4jR/mgYTRtyjRvMi+mHD/XGqgOiUg3Y3DwLGij698FElPqn/+Jp7a3TTcpxqLpkGzW5//DzMGlfsme6+DAwl+tZauxa5UiQo2447jx4S64Q0wAM151JQyYcMpsJq0NnpoJb2oUkHlFIoF0s75xT0/Fau+DbjfMRpqHEJopFSSgiGYRGZdPl+qsdOT+PSrzCm/2wDDyZ5zP4RHQRlLSpeA8s3fWG1LwkPJ8ylW7z+TrPAOtbmiAXB3z9PKku9TjhcEvXfRbJ79c7TRH43qHeFxr9e0ezUu1nneeviiP3RrSPgHcjmD1fKucWJMrO8Hez85nuqS3Otu2wjg8WCiW3segi/nqA6iy3gfzC+wItgcDe+lu/5AoC5WmWdvecawpXmID8gmGtKPAmNqY+nfxvhmVdnc3YKmZA0XzfVie9CsTpfoFgjSmxVa9NWkM614PvNf9av2Q4drW0dnL1ZB/XQYuC1aczzHHJIuw0+q0sFyPvpWT3OlQiG1wpV89nyTM4890ForPEC5vQoddXZduvmwAHc3ipU183+0zns0JT1rC4Xzfo1OBgZkWoLdfZ29AhZD8TIuhD+8Prn1E1a7DTGcLXvaHXG7O+IjJLTH1af23pmBhnWhZGnhVsLfGWV+LqK7h5/zCF9Ca953v5/fgn377zGvi5tCfohXGtT9qq0vmhGhnzPHgjzEUUoqPYO219CaqGAPqGLz1xFhfDPnu/yJg/WBqv2418sVZs2Krn7sf2TKfIWmJyGoD8XvJg1lDoNSbDRP9TwPtuWvXVKbT2VDySiv/da774CTTyIIxlkF6rqusPWCUOJAkle7mkkAVlUAwa5Sf7ETtihFlpDKWJaWzTypsLUK1+7/Qvz1kW+eydPEcM83YKsOMTfuOCRvicffbMbrODFE6oxIvDTSLJl4jUh42rJL8KhiQTBPurABuQeEoaqnSN6CfN1lBYD3xfGkMv0FKJg1M5fVw8gbes/IlNikHRjcI6464qu0YEGpakh91tLyFYBchNjXePx6xizi6IpUB39doxe8XWZnHXAnJeeIBDYpf/T1vC/I5WrsoK9ysfYHeWrKU8s6bjd4MaZw/Z4FjtrKDuagPYzLbQlOze1MAafOtw1zprcfxcz5ll0uP5ktOQSLQjniL8QnTYT9SKD9m+keJ+pccG5EgVPuzyJcc0SeU9eec8Z7bXFofzDhs63gmKk2k3Wg2kFO0qgcWaqsFrfK8b1cwu9I200v2oaR/Dr3Rk8YFH5kigVo39/+8p45gnSxW9xuQ/wHcy0J9vIF8GrE9blroX8zv+f8QXtgtsMQUCB/MfkYeNvUxb9cufVjbFe2P9PeyY8spsq5/iCgq8gA+6UHoLRSZw5TsJ/7XdApC3K0b0XrgtVJxnMPoqQsemq9ufkHsKLxPCHKiC3501ma6jHtYlYSud1yPgNXm3uLITN/L2vCKJJ/DDDO33KkjKr7pCrB16dHKplpbnRSmSZCFbvSNdfWd4v0UG/0wsmOzJU1iZ93oKmTCIk50svHtpkXE0PubJswwdKGn7oh4vF9CfGatETj7f71h22pm+1WMzgi22pFrAFAzMpnFjgxOWAgZMyLaD7e/FV0tAXASD66V0oieMfUrmUfxQaozP5yHmOYNEI8kfrsNhBejKYYxReeDjITN4kkXDSP856KHP0BtaMksOKFAmacjvDavoQlWHMVFBZ5vZqBq8oEBKjd2JTLT+OWWnsyb7iKZBGls4NcWgi4JCyI7ub7BzpQN50ht5MCwBco/+8csZK1TFptTGG3VEUC8Oifb7Bc7Po4GDOyGNI8x0wvKLsp5xLvJqGlW6g6sfCHP8zeEK/4eknWYTaSbq4HKfiW1NADBuCWCxYTv/xTW2aRs2ThsOjqvISVZKYiayFDAL8Wn5OgjyDU62QTSNnu28fepI3Bu+Y/sEWg9/1/aUL78HffXpWZBNqxuQJeKyrqi87zPaPV02yFqPk4/Em/j358MNPzgomnapnr85o7pWvIBc/JesilGMjYKE9q9oB4WBUiKCZKTNun7FCjHh3Fmj/J8LTPrten3Z7tKFfJ4tob9CVUDxxFFeD1YHEnV0VKeNRXN9A2pPfWP1o5gjHy437xwdog7Vdtf4K8Clbqwk1qWswE5jeLgtBvvv+c5ursAWZ4O+vHILidRk+r+QSa+PKTvETVo9Yi3b291B31b/qNFK2D1bZ5KBvv9zqiZo1eY0cV3Bw0SoIfCgABOprBp3CV9VtcRRVMyvxRFu28kvnPntlbZwNf6jzRbBulVQQkd82TPbxYHVa3oTRljpOeyiOVg0EPIuc0ooq8qw0jZDtO7dTI2TP3nKg1huxIVXyBV+dHSBOTfveIGp8ccavvvKOHWMTErfl+iTg/Xhl/z9+zmfrUqNyVzTjNVW3Zups0jq3RGBE5jmxo5P4PmQFtMejpU/hGiAyovjYChp3kU5EBc9hPCBWe7Ew5HiCqyVsBgCPKV1dCLtsgGPQmlT5d1OMrfwjGzCKhosRiQK3KQFS/TLkELCMc1+aH8gmnbP7rVY+BW+2sbTl2pJHKY+1F1D9LpXpC9r58Ua72GI1N8zbjPmSXMrpl3dYJBq6R9b82hTZd2dIHudTkMfDkDHDe+Zh0jPjUIbLOZxbKpGuZajBebSaeMtNYbn6bRI68BY996qduEDz2yexCS/nNbnm79sph2vI2N0e1ESsqcLKZJ6+1ibJH3Q0Yes3Xy1/RGCKZBeSfhTMsamedh5j9iaKo11aJsSGt4XPY+KkUbeF7e/fUJJOBEzUG0WS8jC3DmBGYcyVPK0dZcdsdUe6wbSltm3OA8rYfu++H7l+6I+Cgg+uW89gsYfgW1Zi0muqXNv/ueCNUsL0NKpGkxzAIOBU3VVqbNcPQBfSGJHxb4eBEaQC+E5JywUlHt7BhuB1BJKbsv+TB8vZQ72559fLRc5zrVF4YdB2PMaTyp1lidVGPUsbE5cHwJMLaY8P3DycIB5INLXNrE25PJD4xJKAyFLjPwxCksG43tjMVGMe5/ekFqq9WfS1M+TeTnN+z9X+EuyUp58jxiXZco56YsSAB+T7jQvz1uKoKcVlHC59ph3MJcZojCMpjiBluDWfi8q1/PWEapRuO2KntKu6Zp8a2fHbG2fcwDG1yctJap8MKl2inETrR4Is7JS4ULPP96iigl5H6q937w26f3B2+Mx2cEA9TTi0No+3SnjpsYMIS/YANzQUCjyCewYNgUu4iX0GpsjfoW83D97CXbNHFpjsdUJ39XkjevbBzISF+idsRLTTzco+t4XMePzwP1eM8bhqDrynIc/f8MJj15Ln5cKMOnymsQHN2oAotR71t7aMscbZphgL3XdCG4/pOeRsd7fX3BCMVdV5ua4cIHAuzkPK+MozmY/kTuk/shIEu2y8RgoRevrOwUXMN4GKesFzvbuz0RsMBmA/jjZ50eH+dK4wzuzs0NRnAwLbIi8HviGId+1tRgtqYYwziSp8yn0aSt68FYzFAX5s+/unRFZlLgf7ncD76hy96cuiizQwr2gGE6q5g73A8PQoWANLQbVNEY2kI2fdUSH8kYBbfHWFS1O0Xwh2oLgdFtlt70XBXjGMngX3/ibTc1K0XGZX5P94PwdONfAZ4careiSIzy4Q+NqBjwXYmwa/WCNucINyOdk/VvZ/mDPpdBMG96/Pgh6/1cVTneiXEXupIdej6+s9uXYnIAmnIm5FyPbHGeNifYj8y+Cz3TSBdlALibWFXdBvFLN75iVImsUShF6AMA4JWf7JwC4IbC+e5Q0WmCPVuIBd0LOJPaaciY4TCKisVTBXWZZJyHVM+GRQNcYxV8AtYNuB9vhclAVezmGz8wQd1VJTOO1fIB4JBZFg1YfiQs2prlLMIvk7WYRVygsn6/sXUKhurB8HnG0/7qg8GHkYCTvWymv6luTma3C5WGgaT3bSC4KmE0c5HVAlq+olbohpWV5VNKlLDrUqHmEcngmBc6uMV9S0TnVUjC4CFWol5rQ1Kf1sgyUrPd4y/7s1kszsTRSLXjt/oknEj5cQzZ0G5QdQpqr5S+4MYMqlnw1tTtgkMtyOrFj7/Z1obA1s6/iO5vR/oF4PxYBycAh6SgGGOlFwLK5fgp/QseVEHwv8M235w/PyoLhYlO0ej8wBF1WDVCCw2Jn3tcgRipN3l7a9Sg/ohrsuDL6I1E9rehBSTCTLcISdfgnpExapqg2O4KJa+Wl6uUomCC3Ig8mLrRUMqte0nt2uII6nmcvcz/Qa596m8Li6GX051aU/cd5sZsJD//HNG+zRO+lvfz9DXN5577Y9T6i6qGKfmdV4krD+iDgxrQk5uRfdVHW6bihNa25zlHqoAQPRRt80x+3cK6Hrbm1uz4g1qx/14jWwF8FKnI3iRcHQqyI8GWblQZlabBLXgyZawr0awWDtqxstBKU2cbTptuXz08cOoI+Sk8PvqX6O74a4T1MSfsDStmNqrInMr++tfjSvtUEDPwj2txxFbJP8NoaB36wQDCfEQBtYMfDPNz4C6FpsDffScZg9RlA6cn2hHAWaZlYS2t1q0nNpSnt2cV7YkpKWOYB9R8Es9x9lD9vAXVHUb30bwHkDeiAmDA3UVdvUmQTdFUSniobF6X35su6KggpkjK10Fqvxb4YEnpIiZZmvXPF8GVV0+reIxet1TFLkFFioYwJLNA58HG3WmXjx7xxkVNEQjy1bVolRfmW4f/+0tpPPVkfW+jnPMVkborCaDl++rzI7A4ozhNs0ek1lBXFzlPwEV3eAbByvOfRlbhG+vYwiyTW4NXNHqrXAbbvbraHHH6pjhunsDm/Ac1bft8AN8uJYYEX6uHlpUAtDfKK6gT75PHpNJI9WizBkyotXFA5UN6EfHguM/v181387K8BCK6xANVHS10Y8VSvn966lcPhyNc6kiFp7LZ1wxajA6Ls2KiOQrl+VD9T0SWzOwQ+G5ygzpkVUv4uY1LAy9yaQjzkThDzzzA3keED2RpAg+rjhY7f69a0ODbihJ/+9vCG+vWbFCYngAVoHApRKeHHqQsSgWlvxT0ibk9C/B4DyUkMfcAZ0Cbk0W43CH2wx50TELteIxNLqaNjJByRARZryu+ipR+sRLTCpLpv76pjC04XkVKrzCc852QVlOFTT2yP2nkevs8G1588hI9VDizynlhDjs1LJR6eO3tlYRQ1u/AldlbYJPLfcBEej/knK4iN+V/TaO75ysrMkO/+GLdZuo7bdfyC9bp0qQQAiRV8x1f4VAtKtaF8qkP0TIJE62130JHYO4cAAAxvOMkDrzYa6JRpMFwMjh/0znKbS5CDEwAqI4r1RPDQTVF6RjIx12nNw+pGjVcEchb61hEUcTJiTljea7dIClVSitlleyNf6edcOFT0k06o5MhnfuRVl1p4eEId9YkWNMeoHO/AbIFf7ICgmnI6qrEnsMWL0aJhMdeR31XL0wlwNOCoskTH7yhxg0Nu/tT8ydyXITGmm7m/E2g6Vij5mAahMBPyyq/9r2UPV5nrX1YQ7NR1AKxKZZpmU2i4Duces/O/5zsLIFBpY0j9lZ39I0NCB/AyWhbpepwWq34APPiZPhX8HyGto8pJCWZxcR9AqcDVBtalOss0LZ85abTns+ky5MMhjvznYPXrsLcQ8ck/NbDdQQ65oDQfor45Vc9xM3h48FzBIddHpbvZ4DMnRQQGypyMmGqGDS2Zcr8cC2O7TA0jj2uhhsV6QtuYr7JyMuehtaQq1P53+S47Ft7i90OwE4+fv8l5IgrgZX/hPBpfDg1yEosI6AxXLLZbV1brDDiznB8rRCXa6icehQuLq49kHBYRLGuPaRdQcMZdc8W2zcK+WvDrPzx4seKqAzDNeronz4pb1iy3xSSWshGif0Q7it6Vbp+6mhiVEsi0c/sfj/s/3xSdrJ5d+btyl7MYNgM8CjQXujQ9iJW6tqc+S+0IZZTTIQw9XL/yGryTllGEWwP/RisdXJ2wjOizPEDb5m6pNWmM6xlKIG835Ml7yhlxNm3nq3cq+S5/AolUHEzEMNLM/n8LnPPiz4Lc4fsm0A+Zhh9AWZKFN6a7HI4GspOjzWoJ488zPHc7sGtfyZmLbesn+yGMvcHCDMP6x4r9m/ZsyOgGvC1dTSQKSxSHot3jIA/C1oOTYAAHAuwCHpLZ0GnQ6UBOgSePf2DdlnlH/gea6eKcbRraf7KSDUe7Z/Z3uq9iju94rdnQEK8junnGAV4xssws/4JRGc2AcU+nG/WoHb/RJuQKaSwXi3kfdWWgFqgWmbbrG2DAtZ5KAkkRAaFXIFFQQEXwagLb+DoXyFxbckS3AorNbbCUHw4+wByc8+TpR4wAA5e0RuMJn2JIERxcq5CMfveIWA2fmVk44aUYiRP/xyhw1B1kVN/qsymFXAGiae3rjgGLqNUppxsefQdfDQXTPAOEeT7z+8tlpNBTr2Vj7lajGv7oG8cmQ3p8KxYkBjnraPcO9RCwSrCDM7JNIJSAHoPy+IfsvIc8aAbMC59s8TOQmC5HauH7wVfpzy6foXtTC34bG6MkPpgalQtuma4su67k2SRjADtX16j+UBvvCPQCXWP142w3O/x88JpiM6T86+m3a4C2Ty0463T3AAFGGGFxt7C5aNeY2fioGMCWfvWf7cxvcR/iE1DWGkDWxmYqmB0JmmhYvK/bxeJql2WxvxBeRJI64vZTY2PsV35mbywiJYuMYK+oFCZeA8ILJyPfs40DOwSCH2HfSeCb8syY5NIJ3XJGQppGTpyc1P7h6GCQWee9PWwyN2ysf6r8FqSgKC1BYEnroAdc3f1JhdjrDDuNQJRcyBxmebRLPQny9TNcUnKKYsKHANuD55+EBjk8JoAmxUSqZm7NXC48OZHySjAUVYhW5AGIcJCJVbSgWiTGdu9tAvBB0Z6KpJBoHxLl3xa4Vy0YjeFJ0GscNU6sujauqgfsm3+5mYwiqV2YKluokLNlN1bzdFzK1ez5Gd41qGd4p5c/w1thbbUYJ4p75I4/sWQVnwXc06FfaWVSvIAkw7O45O64yG6oTQNJNE1ONxfKOZbnmwGXIfSJQ2Bb1GwAAAAAAIFy2IvCotNrOLnpe1uzBx8nYUiIkrAvgqZyYhdbMKqQAAArbxS6IIV2p7x2dbgfrPH9SkvQ9fleGVAk3MN7Civi17IaaFUBVwlFn7ct/fdfHb+h9WIbepYT+AEXK3OXlH0P1P/tQp8GzURr4xGvVNrWcyXy5JXX3WpOVz43AlBR90MGCo0GkEONQMNfWcqtkmvwbiijG2KBBo4kdZI5Il7w9aofY2C8JFZN2lXd/8iefBOAjUp/7dazTWLXtrcE9VS2EE8KxxPlREcvETrrd+SVZjJ/vo8/u8y70gGogpIxJwigSicOq0bso793NPdFZouxJ1m56wtgFBjN2EVuDzW00ABZPm74rYT2fDmrIpdIVDoHNBkkFIc8IuAQZ14+P9a2oi+G8gphI/pZ83HIJr26QzF4S1aKsoH1RmLM+Nb1F6Fr5EzVUuQpJ4rClQjATNqwNrTqY0I1RBX046xIbnNPQyx9sGOXOaInKh+9RmWuXQv9Y6DSQ5/thJIiYgQ4EBI2UI1s1kdMavV+q3SkgKjPERCCHrNMDsJ9P7A26EbPq++IWnpfr6MV1gFy+xLiXHR7O+mZl5vrPrc+kNxPODm1ShDBkoKIVG5ibS6im0t2auDzKb4oWsQWsjS2AyA9oRWWnN514Zw3tKZojP8XuAHzzz4zh5XD2j7tb5wdFDfhMr6PipLeN/n+Wo3xkWmPsOD8KYtvKM40I4eQ/1BCqrRfXS4OTfesYQZ/qx/niM5cd0expCx1lknKqYbmFSybeh775lidZ4UoJBeeTM0HGCHfI8VKNwukv8zEZaHtaUpT5OK40AJu2f+9sVWIFaDyTdqluYKG7bFudQuftG/yW0dqdak78zNiIzhQ8YqLPEDR4gqU2gCok23R1AG9V/K7aObNFkZ1SN2d8yoQyGuROx7jVoC2SkLZ3Rv6Qz+wK1Bzxb5vm8t+RtzwddX7uadHY4iTutaSxYRpQJdLl6vnSJsp3U1g5uxUIyf5Yd8zjcchJTr+AavjhC2UUpZPNkOAayREGEKIjuJVkT3SkDGNEVwPzlmXIfpf6uP9HFin5M0Witi/KpPo2pm/uOgWH9gobOaE1wMessI34YOY1r6e9GabfJkqPE7eFxaolPNLngPhozlZrS6BWanXGZcFP8UgxX33DgyNTK/x71yPvCewN/Ht6rmEBmk16fR6wJOg4IQ9cXNkTgru47vWNYB7praMWYwB7L6JGp9pLWFTL6koxIIR9TS/yiS0ks4bdR5zxUPHOx6swno9E1o9mOvE/Pyv+q6c29XQWpbRRh0em5vgG8J/z0rMwz0RP3oHAAAO34kfhfn3zs8viNsMAAm6VhXQr+ApzPCZ1DBiAb412d5PJ2eRHIe96MLgRUPwqjB2EtZHRsjfttCJZJh1HcgtTXMD5YureH4Y3c2qJnd2pA6OlnMn+JbspPpSQSAT1ljy3/uhM0XENFZpb3CLteIY9if3s0/CTwu/ltQaQgAAAAayIbogheC6lrZRyncL5h1wzVj6j7wqrC6NVHykfHSWPRlmsfIC7xcDyJAlfuUBiNvFyy0F+e1LcnTq3UAAAAAAAAAAAAAA" />
-
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Desarma!",
-  "description": "O clássico campo minado do ecossistema DPCorp: 3 níveis, primeiro toque sempre seguro, bandeiras e melhores tempos por nível — 100% offline, sem conta e sem nuvem obrigatória.",
-  "url": "https://danilobeer.github.io/projetos/desarma",
-  "applicationCategory": "Jogos Arcade",
-  "operatingSystem": "Android",
-  "isAccessibleForFree": true,
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "BRL"
-  },
-  "author": {
-    "@type": "Person",
-    "name": "Danilo"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "DPCorp — Grupo DP",
-    "url": "https://danilobeer.github.io/"
-  },
-  "softwareVersion": "1.1.0"
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Desarma! (v1.1.3) — DPCorp</title><meta name="description" content="O clássico campo minado do ecossistema DPCorp: 3 níveis, primeiro toque sempre seguro, bandeiras e melhores tempos por nível — 100% offline, sem conta e sem nuvem obrigatória." /><link rel="canonical" href="https://danilobeer.github.io/projetos/desarma" /><link rel="icon" type="image/webp" href="/assets/logos/desarma.webp" /><meta property="og:type" content="website" /><meta property="og:title" content="Desarma! (v1.1.3) — DPCorp" /><meta property="og:description" content="O clássico campo minado do ecossistema DPCorp: 3 níveis, primeiro toque sempre seguro, bandeiras e melhores tempos por nível — 100% offline, sem conta e sem nuvem obrigatória." /><meta property="og:url" content="https://danilobeer.github.io/projetos/desarma" /><meta property="og:image" content="https://danilobeer.github.io/assets/logos/desarma.webp" /><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9209781354318912" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box;margin:0;font-family:Inter,system-ui,Arial,sans-serif}
+body{background:#030a18;color:#fff;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+#abertura{position:fixed;inset:0;background:#030a18;z-index:99;display:grid;place-items:center;animation:sai .5s ease .85s forwards}
+#abertura img{width:120px;height:120px;border-radius:28px;animation:zoom .85s ease both;box-shadow:0 0 60px #38bdf855}
+@keyframes zoom{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes sai{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#abertura{display:none}}
+header{height:54px;display:flex;align-items:center;gap:30px;padding:0 34px;background:#050d20;border-bottom:1px solid #ffffff1f;position:sticky;top:0;z-index:20}
+.hlogo{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:900;white-space:nowrap}
+.hlogo img{width:34px;height:34px;border-radius:9px}
+.hlogo span{color:#38bdf8}.hlogo small{display:block;font-size:7.5px;letter-spacing:2.4px;color:#cbd5e1;font-weight:700}
+nav{display:flex;gap:24px;font-size:13px;color:#e2e8f0;margin-left:auto;white-space:nowrap}
+nav b{color:#fff;border-bottom:2px solid #38bdf8;padding-bottom:4px}
+.busca{border:1px solid #ffffff33;border-radius:7px;padding:6px 12px;font-size:11.5px;color:#94a3b8;width:170px}
+.social{font-size:13px;letter-spacing:7px;color:#e2e8f0;white-space:nowrap}
+.wrap{position:relative;max-width:1600px;margin:0 auto}
+main{width:min(1160px,calc(100% - 400px));margin:0 auto;padding:16px 0 6px}
+.lat{position:absolute;top:16px;width:160px;display:flex;flex-direction:column;gap:14px;z-index:2}
+.lat.esquerda{left:26px}.lat.direita{right:26px}
+.adbox{width:160px;height:200px;border:1.5px dashed #ffffff3d;border-radius:12px;background:#071228cc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#cbd5e1;font-size:13px;text-align:center;line-height:1.35}
+.adbox .mega{font-size:26px}.adbox small{color:#94a3b8;font-size:11.5px}
+.hero{position:relative;display:grid;grid-template-columns:438px 1fr 244px;gap:8px;align-items:center;
+ background:radial-gradient(560px 300px at 62% 38%,#38bdf838,transparent 70%),radial-gradient(420px 260px at 88% 20%,#2563eb30,transparent 70%),linear-gradient(120deg,#060f26,#030a18 75%);
+ border:1px solid #ffffff1c;border-radius:16px;padding:26px 34px;min-height:356px;overflow:visible}
+.tag{display:inline-block;border:1px solid #38bdf888;color:#e7f6ee;border-radius:6px;padding:4px 10px;font-size:10.5px;font-weight:800;letter-spacing:1.2px;background:#00000055}
+h1{font-size:47px;line-height:1.04;margin:14px 0 12px;font-weight:900;letter-spacing:-.5px}
+h1 em{font-style:normal;color:#38bdf8}
+.sub{color:#dbe4f0;font-size:15px;line-height:1.5;max-width:360px}
+.btns{display:flex;gap:12px;margin:20px 0 12px;position:relative}
+.btn{background:linear-gradient(90deg,#38bdf8,#818cf8);padding:13px 22px;border-radius:9px;font-weight:800;font-size:14.5px;position:relative;box-shadow:0 8px 24px #38bdf844}
+.btn2{border:1px solid #ffffff44;padding:12px 20px;border-radius:9px;font-weight:700;font-size:14px;background:#00000044}
+.nota{font-size:12px;color:#cbd5e1;position:relative;display:inline-block}
+.icone{text-align:center;position:relative;justify-self:center}
+.icone .quadro{position:relative;width:196px;height:196px;margin:0 auto;border-radius:44px;padding:14px;background:linear-gradient(160deg,#38bdf833,#00000066);border:2px solid #38bdf8;box-shadow:0 0 54px #38bdf866,inset 0 0 34px #38bdf833}
+.icone .quadro img{width:100%;height:100%;object-fit:contain;border-radius:32px}
+.icone h3{margin-top:12px;font-size:19px}.icone h3 small{display:block;font-size:11px;color:#cbd5e1;font-weight:600;margin-top:2px}
+.icone p{color:#fbbf24;font-size:12.5px;margin-top:5px}
+.phone{justify-self:center;width:206px;height:412px;border:8px solid #141c30;border-radius:36px;overflow:hidden;transform:rotate(4deg);box-shadow:0 26px 54px #000c;background:#0a1128;position:relative;z-index:3}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.iface{position:absolute;right:266px;bottom:14px;z-index:4;font-size:11.5px;color:#dbe4f0;line-height:1.45}
+.ficha{margin-top:14px;background:#060f24;border:1px solid #ffffff1c;border-radius:14px;padding:16px 22px 18px}
+.ficha h2,.galeria h2,.manual h2{font-size:19px}
+.fgrid{display:grid;grid-template-columns:repeat(8,1fr);margin-top:14px}
+.fgrid div{border-right:1px solid #ffffff1a;padding:2px 12px;text-align:center}
+.fgrid div:last-child{border-right:0}
+.fgrid .ic{font-size:21px;display:block;margin-bottom:6px;color:#e2e8f0}
+.fgrid small{color:#cbd5e1;display:block;font-size:11px;line-height:1.4}
+.fgrid b{font-size:12.5px;display:block;margin-top:2px;line-height:1.35}
+.galeria{margin-top:20px}
+.ghead{display:flex;justify-content:space-between;align-items:flex-end}
+.galeria .gsub{color:#94a3b8;font-size:12px;margin-top:3px}
+.vertodas{color:#38bdf8;font-size:13px;font-weight:700}
+.ggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:14px}
+.ggrid figure{position:relative}
+.ggrid img{width:100%;height:122px;object-fit:cover;object-position:top;border-radius:10px;border:1px solid #ffffff2a;display:block}
+.ggrid figcaption{font-size:12px;color:#dbe4f0;margin-top:7px}
+.ggrid figcaption small{display:block;color:#94a3b8;font-size:11px}
+.manual{margin-top:22px;display:grid;grid-template-columns:1fr 330px;gap:30px;align-items:start}
+.manual .msub{color:#94a3b8;font-size:12.5px;margin:4px 0 14px}
+.manual ol{list-style:none;padding:0}
+.manual li{margin:9px 0;color:#e2e8f0;font-size:13.5px;line-height:1.45}
+.manual li .mk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#2563eb);margin-right:10px;font-size:11.5px;vertical-align:-5px}
+.mphone{position:relative;justify-self:center;width:190px;height:296px;border:7px solid #141c30;border-radius:30px;overflow:hidden;box-shadow:0 20px 44px #000b;background:#0a1128}
+.mphone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.mwrap{position:relative}
+.mlabel{position:absolute;right:-6px;top:44px;font-size:11.5px;color:#dbe4f0;white-space:nowrap}
+.cta{margin-top:20px;border-radius:14px;padding:22px 30px;background:radial-gradient(480px 200px at 78% 50%,#38bdf840,transparent 70%),linear-gradient(90deg,#071a33,#04101f);border:1px solid #38bdf855;display:flex;justify-content:space-between;align-items:center;gap:24px;position:relative}
+.cta h2{font-size:25px}.cta p{color:#dbe4f0;font-size:13.5px;margin:7px 0 14px;line-height:1.5;max-width:520px}
+.cta .mini{font-size:11.5px;color:#a7f3c9;margin-top:9px}
+.cta .logos{display:flex;align-items:center;gap:26px}
+.cta .logos img{width:74px;height:74px;border-radius:18px;border:2px solid #38bdf8;box-shadow:0 0 30px #38bdf855}
+.cta .logos .nome{font-size:26px;font-weight:900}.cta .logos .nome span{color:#38bdf8}
+.cta .logos .nome small{display:block;font-size:10px;color:#cbd5e1;font-weight:600;letter-spacing:1px}
+.adbar{margin:14px auto 0;width:min(970px,100%);height:64px;border:1.5px dashed #ffffff38;border-radius:10px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;color:#cbd5e1;font-size:13px;background:#060f24}
+.adnat{margin:14px auto 0;width:min(970px,100%);height:104px;border:1.5px dashed #ffffff38;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#cbd5e1;font-size:13px;background:#060f24}
+.adnat small{color:#94a3b8;font-size:11.5px}
+footer{display:flex;gap:26px;align-items:center;padding:16px 34px;color:#94a3b8;font-size:12px;border-top:1px solid #ffffff1c;margin-top:18px}
+footer .flogo{font-size:17px;font-weight:900;color:#fff}footer .flogo span{color:#38bdf8}
+footer nav{margin-left:auto;gap:18px;font-size:12px}
+.chips{display:none}
+@media(max-width:760px){
+ header{padding:0 16px;gap:14px}nav,.busca,.social{display:none}
+ .lat{display:none}main{width:100%;padding:12px 14px 4px}
+ .hero{grid-template-columns:1fr 118px;padding:20px 18px;min-height:0;gap:10px}
+ h1{font-size:31px}.sub{font-size:13px}
+ .icone .quadro{width:112px;height:112px;border-radius:28px;padding:9px}
+ .icone h3{font-size:14px}.icone p{font-size:10.5px}
+ .phone,.iface{display:none}
+ .btns{grid-column:1/-1;margin:6px 0 8px}.btn{flex:1;text-align:center}.btn2{display:none}
+ .nota{grid-column:1/-1}
+ .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
+ .chips div{border:1px solid #ffffff22;border-radius:11px;padding:11px 6px;text-align:center;font-size:11px;color:#dbe4f0;line-height:1.35;background:#060f24}
+ .chips .ic{font-size:19px;display:block;margin-bottom:5px}
+ .chips b{color:#38bdf8;font-size:15px;display:block}
+ .fgrid{grid-template-columns:repeat(2,1fr);gap:14px 0}
+ .fgrid div{text-align:left;border-right:0;padding:0 8px}
+ .ggrid{grid-template-columns:repeat(3,1fr);gap:10px}
+ .ggrid figure:nth-child(4){display:none}
+ .ggrid img{height:86px}.ggrid figcaption{font-size:10.5px}
+ .manual{grid-template-columns:1fr;gap:6px}
+ .mwrap{display:none}
+ .cta{flex-direction:column;align-items:stretch;padding:20px}
+ .cta .logos{display:none}.cta .btn{text-align:center}
+ .adnat{height:150px}
+ footer{padding:14px 16px;flex-wrap:wrap}
 }
-  </script>
-  <link rel="stylesheet" href="/assets/css/padrao-home.css?v=1" />
-
-
-<style id="identidade-app">
-/* identidade-app 16/12/2026 — paleta do logo oficial de desarma */
-:root{--app-ink:#161c03;--app-accent:#a6d91d;--app-accent2:#ffb601;--app-paper:#f8fced;--app-soft:#f6fbe8;--app-line:#e6f4c0}
-html{scroll-behavior:smooth}
-body{background:linear-gradient(180deg,#f8fced 0%,#ffffff 520px)!important;color:#161c03!important}
-.proj-wrap,.wrap,main.contain{color:#161c03}
-.proj-hero,.hero{background:linear-gradient(135deg,#161c03 0%,#3e510a 58%,#678712 130%)!important;border:1px solid #e6f4c0!important;border-radius:26px!important;box-shadow:0 24px 60px -24px #14190355!important;color:#fff!important;padding:36px!important}
-.proj-hero h1,.hero h1{color:#fff!important;letter-spacing:-.02em}
-.proj-hero p,.hero p{color:rgba(255,255,255,.88)!important}
-.proj-hero a:not(.btn){color:#ffd773!important}
-.proj-head img,.hero>img,.hero img:first-of-type{width:88px!important;height:88px!important;border-radius:22px!important;border:2px solid rgba(255,255,255,.35)!important;box-shadow:0 12px 30px -10px rgba(0,0,0,.55)}
-.proj-badge,.badge,.pill,.tag{background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.35)!important}
-.proj-card,.card,.feat-card,.step-card,.mod-card,.rel-card,.scope-box,.ficha{background:#fff!important;border:1px solid #e6f4c0!important;border-radius:20px!important;box-shadow:0 10px 34px -18px #14190355!important;color:#161c03!important}
-.proj-card h2,.card h2,.feat-card h3,.step-card h3,section>h2{color:#161c03!important}
-.proj-card p,.card p,.proj-list li,.feat-card p,td,figcaption,.legenda{color:#575c4a!important}
-.proj-card .mono,.mono,.proj-kicker,.kicker,.eyebrow{color:#678712!important}
-.proj-card span[style],.proj-card a[style],.card span[style]{color:#678712!important}
-.proj-card p[style],.proj-card li[style]{color:#575c4a!important}
-.proj-hero .mono{color:#ffd773!important}
-a{color:#678712}
-.hero a,.proj-hero a{color:#ffffff!important} .hero a.btn,.proj-hero a.btn{color:#161c03!important}
-.btn-cyan,.btn-primary,a.btn{background:linear-gradient(135deg,#a6d91d,#ffb601)!important;color:#161c03!important;border:none!important;border-radius:999px!important;font-weight:800!important;box-shadow:0 10px 24px -10px #14190355!important}
-.btn-outline{background:transparent!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.55)!important;border-radius:999px!important}
-.proj-card .btn-outline,.card .btn-outline{color:#678712!important;border-color:#a6d91d!important}
-.stack-pill,.swatch{background:#f6fbe8!important;color:#678712!important;border:1px solid #e6f4c0!important}
-.gal-card,.manual-fig{background:#f6fbe8!important;border:1px solid #e6f4c0!important;border-radius:16px!important;overflow:hidden}
-.manual-badge,.pin-badge,.manual-step-head .manual-badge{background:#a6d91d!important;color:#161c03!important}
-.manual-step{border-left:3px solid #a6d91d!important}
-.spec-row{border-bottom:1px solid #e6f4c0!important}
-table td{border-bottom:1px solid #e6f4c0!important}
-.proj-cover img,.proj-cover-box img{border-radius:18px!important;border:1px solid rgba(255,255,255,.25)!important}
-::selection{background:#a6d91d;color:#161c03}
-
-/* largura, leitura e galeria (exemplo Proa Livre 16/12) */
-html,body{overflow-x:hidden!important}
-body{font-size:17px!important;line-height:1.65!important}
-main,.proj-wrap,.wrap,.contain{max-width:1120px!important;margin-left:auto!important;margin-right:auto!important;width:100%!important;box-sizing:border-box}
-p,li,td{font-size:1.02rem!important;line-height:1.7!important}
-h1{font-size:clamp(2rem,5vw,3rem)!important} h2{font-size:clamp(1.35rem,3vw,1.7rem)!important}
-img{max-width:100%!important;height:auto}
-figure img{width:100%!important}
-.galeria-grid,.gallery-grid,.manual-grid,.proj-grid,.feats-grid,.steps-grid,.spec-grid,.scope-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))!important;gap:16px!important}
-.card>figure,.proj-card>figure{display:inline-block!important;width:calc(50% - 14px)!important;vertical-align:top!important;margin:6px!important;box-sizing:border-box}
-table{max-width:100%!important} pre,code{overflow-x:auto!important;max-width:100%}
-@media(max-width:700px){body{font-size:16.5px!important}main,.proj-wrap{padding:18px 14px 56px!important}
-.galeria-grid,.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
-.manual-grid,.proj-grid,.feats-grid,.steps-grid{grid-template-columns:minmax(0,1fr)!important}
-.card>figure,.proj-card>figure{width:calc(50% - 10px)!important;margin:4px!important}
-figcaption,.legenda{font-size:.86rem!important;line-height:1.5!important}}
-@media(max-width:640px){.proj-hero,.hero{padding:24px 18px!important;border-radius:20px!important}.proj-head img{width:68px!important;height:68px!important}}
-</style>
-<link rel="stylesheet" href="/assets/css/dp-padrao.css?v=1" />
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9209781354318912" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="/assets/css/dp-padrao-2026.css?v=8"></head>
-<body>
-  <main class="proj-wrap">
-    <div style="margin-bottom: 18px;">
-      <a href="/aplicativos.html" class="mono" style="color:#00f2fe;text-decoration:none;font-size:0.84rem;">← Voltar ao Ecossistema (<span class="dp-public-count">83</span> projetos)</a>
-    </div>
-
-    <section class="proj-hero">
-      <div class="proj-head">
-        <img src="data:image/webp;base64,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" alt="Logo Desarma!" decoding="async" />
-        <div>
-          <span class="proj-badge">ATIVO #41 · DPCorp · v1.1.3</span>
-          <h1 style="font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;line-height:1.15;">Desarma!</h1>
-          <div class="mono" style="font-size:0.82rem;color:#94a3b8;margin-top:4px;">Android · Jogos Arcade</div>
-        </div>
-      </div>
-      <p style="font-size:1rem;color:#cbd5e1;line-height:1.7;margin-bottom:20px;">O clássico campo minado do ecossistema DPCorp: revele as casas, marque as minas com bandeiras e limpe o campo sem explodir — 100% offline, sem conta e sem envio de dados.</p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;">
-        <a href="#manual" class="btn btn-cyan">📘 Manual de Uso Operacional</a>
-        <a class="btn btn-cyan" href="/solicitar-demonstracao.html?app=desarma">Solicite demonstração</a>
-        <a href="/status.html" class="btn btn-outline">Matriz de Status</a>
-        <a href="/contato.html" class="btn btn-outline">Falar com a DPCorp</a>
-      </div>
-
-      <div class="proj-cover-box proj-cover">
-        <img src="data:image/webp;base64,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" alt="Interface oficial Desarma!" decoding="async" />
-      </div>
-    </section>
-
-    <section class="proj-card" style="margin-bottom:28px;">
-      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// O QUE É &amp; POR QUE FOI CRIADO</span>
-      <h2 style="margin-top:6px;">O que é o Desarma!</h2>
-      <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;">O clássico campo minado do ecossistema DPCorp: revele as casas, marque as minas com bandeiras e limpe o campo sem explodir — 100% offline, sem conta e sem envio de dados.</p>
-      <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;margin-top:12px;">O Desarma! é o jogo de lógica da frente arcade: treina dedução, memória e paciência em 3 níveis — Fácil (9×9, 10 minas), Médio (16×16, 40 minas) e Difícil (30×16, 99 minas). O primeiro toque é sempre seguro e o cronômetro registra o melhor tempo de cada nível, só no aparelho.</p>
-      <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:12px;">Ativo #41 de 84 do ecossistema DPCorp · Android · Jogos Arcade · <a href="/status.html" style="color:#00f2fe;">ver na matriz de status</a>.</p>
-    </section>
-
-    <div class="proj-grid">
-      <section class="proj-card">
-        <h2 data-i18n="proj.sec.mod.h2">Principais Recursos &amp; Diferenciais</h2>
-        <ul class="proj-list">
-          <li>Nova identidade visual própria na v1.0.1: mapa de desminagem em papel cáqui e laranja de alerta, tema claro e monograma D.</li>
-          <li>3 níveis: Fácil 9×9/10 minas, Médio 16×16/40, Difícil 30×16/99</li>
-          <li>Primeiro toque sempre seguro — as minas são plantadas depois dele</li>
-          <li>Revelação em cascata nas áreas vazias, com números de 1 a 8</li>
-          <li>Bandeiras por toque longo, clique direito ou modo bandeira</li>
-          <li>Melhor tempo por nível, cronômetro e estatísticas de vitórias e derrotas</li>
-        </ul>
-      </section>
-
-      <section class="proj-card">
-        <h2 data-i18n="proj.sec.spec.h2">Especificações Técnicas</h2>
-        <p style="font-size:0.88rem;color:#94a3b8;margin-bottom:10px;">Artefato oficial registrado no Google Drive do Grupo DP:</p>
-        <div class="mono" style="padding:10px 12px;border-radius:10px;background:#050a14;border:1px solid rgba(0,242,254,0.2);color:#00f2fe;font-size:0.8rem;word-break:break-all;margin-bottom:16px;">DPCorp_Desarma!_v1.0.1.apk</div>
-        <div class="mono" style="font-size:0.74rem;color:#94a3b8;text-transform:uppercase;">Stack &amp; Arquitetura</div>
-        <div class="stack-row">
-          <span class="stack-pill">HTML5</span>
-          <span class="stack-pill">JavaScript</span>
-          <span class="stack-pill">Offline-First</span>
-          <span class="stack-pill">APK Assinado</span>
-        </div>
-      </section>
-    </div>
-
-    <section id="galeria" class="proj-card" style="margin-top:20px;">
-      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// GALERIA &amp; TELAS EM FUNCIONAMENTO (CLIQUE PARA AMPLIAR)</span>
-      <h2 style="margin-top:6px;" data-i18n="proj.sec.gal.h2">Telas &amp; Vitrine Visual</h2>
-      <div class="galeria-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px;">
-        <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/desarma/01.webp" alt="Desarma! — tela inicial — placar, nível e tabuleiro" loading="lazy" decoding="async" style="width:100%;display:block;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">① Tela inicial — placar, nível e tabuleiro</figcaption></figure>
-        <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/desarma/02.webp" alt="Desarma! — Manual — prints anotados botão a botão" loading="lazy" decoding="async" style="width:100%;display:block;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">② Manual — prints anotados botão a botão</figcaption></figure>
-        <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/desarma/03.webp" alt="Desarma! — tabuleiro revelado — números contam as minas vizinhas" loading="lazy" decoding="async" style="width:100%;display:block;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">③ Tabuleiro revelado — números contam as minas vizinhas</figcaption></figure>
-        <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/desarma/04.webp" alt="Desarma! — Configurações — tema, idioma, som, nível padrão e atualizações" loading="lazy" decoding="async" style="width:100%;display:block;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">④ Configurações — tema, idioma, som, nível padrão e atualizações</figcaption></figure>
-      </div>
-    </section>
-    
-    <section id="manual-visual" class="proj-card" style="margin-top:20px;">
-      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// MANUAL VISUAL ANOTADO</span>
-      <h2 style="margin-top:6px;">Manual visual anotado — botão a botão</h2>
-      <p style="color:#94a3b8;line-height:1.6;">Prints reais do aplicativo: os números sobre cada tela indicam o que cada botão faz. O mesmo manual, em português, inglês e espanhol, está dentro do app, na aba Manual.</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px;">
-        <figure style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/desarma/manual-01.webp" alt="Desarma! — Manual visual anotado — Tela inicial — o campo" loading="lazy" decoding="async" style="width:100%;display:block;" /><figcaption style="padding:12px 14px;font-size:0.85rem;color:#cbd5e1;line-height:1.6;"><strong style="color:#f2b705;">Tela inicial — o campo</strong><ol style="margin:8px 0 0 18px;padding:0;"><li><b>Abas</b> — Jogar/Jogo, Recordes, Sobre e Manual, sempre no topo.</li><li><b>⚙ Configurações</b> — tema, idioma, opções do jogo e atualizações.</li><li><b>Manual</b> — este manual, com prints anotados e as regras do jogo.</li><li><b>Placar</b> — minas restantes, tempo, nível e vitórias.</li><li><b>Nível</b> — tamanho do campo e número de minas (o primeiro toque nunca é uma mina).</li><li><b>Modo bandeira</b> — ligado, cada toque marca 🚩 em vez de revelar (toque longo/botão direito também marca). Ao lado, <b>Novo jogo</b>.</li></ol></figcaption></figure>
-        <figure style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/desarma/manual-02.webp" alt="Desarma! — Manual visual anotado — Tabuleiro revelado" loading="lazy" decoding="async" style="width:100%;display:block;" /><figcaption style="padding:12px 14px;font-size:0.85rem;color:#cbd5e1;line-height:1.6;"><strong style="color:#f2b705;">Tabuleiro revelado</strong><ol style="margin:8px 0 0 18px;padding:0;"><li><b>Casas reveladas</b> — toque para revelar; os números contam quantas minas há nas casas vizinhas. Revele tudo sem tocar numa mina para vencer.</li><li><b>Novo jogo</b> — embaralha um campo novo no nível escolhido.</li><li><b>Modo bandeira</b> — alterne para marcar onde você acha que há mina, sem revelar.</li></ol></figcaption></figure>
-        <figure style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/desarma/manual-03.webp" alt="Desarma! — Manual visual anotado — Configurações" loading="lazy" decoding="async" style="width:100%;display:block;" /><figcaption style="padding:12px 14px;font-size:0.85rem;color:#cbd5e1;line-height:1.6;"><strong style="color:#f2b705;">Configurações</strong><ol style="margin:8px 0 0 18px;padding:0;"><li><b>Aparência (tema)</b> — Escuro ou Claro, salvo neste aparelho.</li><li><b>Idioma</b> — Português, English ou Español: menus, jogo e este manual mudam na hora.</li><li><b>Som e nível padrão</b> — efeitos sintetizados e o nível (fácil, médio, difícil) das próximas partidas.</li><li><b>Verificar atualizações</b> — consulta o arquivo de versão próprio do app; ao abrir, ele também avisa sozinho se houver versão nova. Baixa da fonte autorizada e abre o instalador do Android (a confirmação final é do Android; seus dados ficam).</li><li><b>Fechar</b> — volta ao jogo (ao lado, <b>Redefinir preferências</b>; acima, <b>Limpar dados locais</b> e a versão instalada).</li></ol></figcaption></figure>
-      </div>
-    </section>
-    <section id="manual" class="proj-card" style="margin-top:20px;">
-      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// MANUAL DE USO OPERACIONAL</span>
-      <h2 style="margin-top:6px;" data-i18n="proj.sec.how.h2">Como Utilizar na Prática</h2>
-      <div class="manual-grid">
-        <div class="manual-step" data-i18n-html="proj.man.desarma.01"><strong>01 · Escolher o nível</strong><p>Fácil 9×9 com 10 minas, Médio 16×16 com 40 minas, Difícil 30×16 com 99 minas. Toque em Novo jogo. O nível preferido fica salvo.</p></div>
-        <div class="manual-step" data-i18n-html="proj.man.desarma.02"><strong>02 · Revelar</strong><p>Toque numa casa para revelá-la. O primeiro toque nunca é uma mina. Casa vazia abre as vizinhas vazias junto, em cascata.</p></div>
-        <div class="manual-step" data-i18n-html="proj.man.desarma.03"><strong>03 · Ler os números</strong><p>O número numa casa revelada diz quantas minas há nas 8 casas ao redor. Use isso para deduzir onde estão as minas.</p></div>
-        <div class="manual-step" data-i18n-html="proj.man.desarma.04"><strong>04 · Marcar bandeiras</strong><p>Toque longo numa casa (ou botão direito no computador) marca onde você acha que há uma mina. Toque longo de novo para remover. No celular, ligue o Modo bandeira e toque normalmente para marcar.</p></div>
-        <div class="manual-step" data-i18n-html="proj.man.desarma.05"><strong>05 · Contador de minas</strong><p>Mostra quantas minas faltam marcar: total de minas menos bandeiras colocadas.</p></div>
-        <div class="manual-step" data-i18n-html="proj.man.desarma.06"><strong>06 · Vitória</strong><p>Revele todas as casas sem mina. O tempo para e o melhor tempo do nível é salvo no aparelho.</p></div>
-        <div class="manual-step" data-i18n-html="proj.man.desarma.07"><strong>07 · Derrota</strong><p>Tocar numa mina encerra a partida e revela onde estavam as minas. Toque em Novo jogo para tentar de novo.</p></div>
-        <div class="manual-step" data-i18n-html="proj.man.desarma.08"><strong>08 · Recordes</strong><p>Melhores tempos por nível, vitórias e derrotas ficam salvos no aparelho, na aba Recordes. Exporte em JSON quando quiser guardar.</p></div>
-        <div class="manual-step" data-i18n-html="proj.man.desarma.09"><strong>09 · Perfil local e Configurações</strong><p>Perfil opcional só no aparelho (sem conta, sem nuvem). Tema claro/escuro, idioma pt/en/es, som sintetizado e verificação de atualização.</p></div>
-        <div class="manual-step" data-i18n-html="proj.man.desarma.10"><strong>10 · Limites honestos</strong><p>Jogo local de uma só pessoa, sem multijogador nem placar online. Não há tabuleiro personalizado nem zoom por pinça: no nível Difícil, role o tabuleiro para os lados em telas pequenas.</p></div>
-      </div>
-    </section>
-    <section class="proj-card" style="margin-top:20px;">
-      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// MÓDULOS, DIFERENCIAIS E LIMITES</span>
-      <h2 style="margin-top:6px;" data-i18n="proj.sec.mod.h2">Módulos, diferenciais e limites</h2>
-      <div class="manual-grid">
-        <div class="manual-step"><strong>DIFERENCIAL 01</strong><p>Identidade visual própria de mapa de desminagem (papel cáqui com laranja de alerta), com crédito discreto por DPCorp</p></div>
-        <div class="manual-step"><strong>DIFERENCIAL 02</strong><p>Primeiro toque sempre seguro — nenhuma partida termina por azar no primeiro toque</p></div>
-        <div class="manual-step"><strong>DIFERENCIAL 03</strong><p>Melhores tempos por nível e estatísticas de vitórias e derrotas, 100% locais</p></div>
-        <div class="manual-step"><strong>DIFERENCIAL 04</strong><p>Configurações com tema claro/escuro, idioma (pt/en/es) e verificação honesta de atualização</p></div>
-      </div>
-      <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:16px;">Limites honestos: é um jogo local de uma só pessoa — não há multijogador nem placar online. Os sons são sintetizados no aparelho (Web Audio), sem música de fundo. O download público está temporariamente indisponível: solicite uma demonstração para jogar offline, sem conta. Na primeira instalação, o Android pode pedir para permitir instalar apps desta fonte.</p>
-    </section>
-    <section class="proj-card" style="margin-top:20px;">
-      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// FICHA TÉCNICA</span>
-      <h2 style="margin-top:6px;" data-i18n="proj.sec.spec.h2">Ficha técnica</h2>
-      <table style="width:100%;border-collapse:collapse;font-size:0.9rem;color:#cbd5e1;">
-        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Versão</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">v1.1.3</span></td></tr>
-        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Pacote</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">br.com.dpcorp.dpcampominado</span></td></tr>
-        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Categoria</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);">Android · Jogos Arcade</td></tr>
-        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Status</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);">Em produção · <a href="/status.html" style="color:#00f2fe;">matriz de status</a></td></tr>
-<tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">APK oficial</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">DPCampoMinado-v1.1.3-SemAuth.apk</span> · 2,28 MB · Android 24+ (alvo 34)</td></tr>
-        <tr><td style="padding:10px 14px;color:#94a3b8;">Download</td><td style="padding:10px 14px;"><a class="btn btn-cyan" href="/solicitar-demonstracao.html?app=desarma">Solicite demonstração</a> · v1.1.3 · 2,28 MB · grátis, sem conta. O manual de uso está nesta página.</td></tr>
-      </table>
-    </section>
-    <section class="proj-card" style="margin-top:20px;">
-      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// OUTROS PROJETOS DESTA FRENTE</span>
-      <h2 style="margin-top:6px;" data-i18n="proj.sec.rel.h2">Outros projetos desta frente</h2>
-      <div class="manual-grid">
-        <div class="manual-step"><strong><a href="/projetos/sucuri.html" style="color:#00f2fe;text-decoration:none;">Sucuri →</a></strong><p>O clássico jogo da cobrinha: coma, cresça e desvie, com 3 velocidades.</p></div>
-        <div class="manual-step"><strong><a href="/projetos/rebate.html" style="color:#00f2fe;text-decoration:none;">Rebate! →</a></strong><p>Quebra-blocos neon com 5 fases, 8 poderes e 3 raquetes com habilidades próprias.</p></div>
-        <div class="manual-step"><strong><a href="/projetos/linha-certa.html" style="color:#00f2fe;text-decoration:none;">Linha Certa →</a></strong><p>Peças que caem: rotações com impulsos de parede, peça fantasma, guardar peça e 4 velocidades.</p></div>
-        <div class="manual-step"><strong><a href="/projetos/levante-se.html" style="color:#00f2fe;text-decoration:none;">LEVANTE-SE →</a></strong><p>Jogo 3D Android da frente DPGames: levante-se, mova-se e vença o sedentarismo.</p></div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <img src="/assets/logo-mark.webp" alt="Emblema DPCorp" decoding="async" />
-        <div><strong style="color:var(--text-primary);">DPCorp</strong> · Grupo DP. Todos os direitos reservados.</div>
-      </div>
-      <div class="footer-links">
-        <a href="/">Início</a>
-        <a href="/sobre.html">Sobre</a>
-        <a href="/aplicativos.html">Projetos</a>
-        <a href="/engenharia.html">Engenharia</a>
-        <a href="/status.html">Status</a>
-        <a href="/contato.html">Contato</a>
-        <a href="/privacidade.html">Privacidade</a>
-        <a href="/termos.html">Termos</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="/assets/js/nav.js?v=10" defer></script>
-  <script src="/assets/js/i18n.js?v=11" defer></script>
-  <script src="/assets/js/portal-ux.js?v=3" defer></script>
-  <script src="/assets/js/portal-dynamic-loader.js?v=2" defer></script>
-  <script src="/js/dpcorp-local-auth.js"></script>
-  <script src="/data/card-art.js?v=6"></script>
-<script src="/assets/js/dp-padrao.js?v=1" defer></script>
-<script src="/assets/js/dp-moderno.js?v=1" defer></script>
-<script src="/assets/js/dp-padrao-2026.js?v=11" defer></script><section id="dp-lojas-jogo" style="max-width:900px;margin:28px auto;padding:22px;border:2px solid #f2b705;border-radius:20px;text-align:center"><h2>🎮 Baixe nas lojas</h2><p>Este jogo da marca <b>DP Games</b> está publicado e pode ser baixado nas lojas abaixo. O portal não hospeda APK direto.</p><a href="https://danilobeer.itch.io/desarma" target="_blank" rel="noopener" style="display:inline-block;background:#fa5c5c;color:#fff;font-weight:800;border-radius:999px;padding:12px 20px;text-decoration:none;margin:4px">▶ Baixar no itch.io</a></section></body>
-</html>
+</style></head><body>
+<div id="abertura"><img src="/assets/logos/desarma.webp" alt=""></div>
+<script>if(new URLSearchParams(location.search).has('print'))document.getElementById('abertura').style.display='none'</script>
+<header><div class="hlogo"><img src="/assets/logos/desarma.webp" alt=""><div>Desarma!</div></div><nav><a href="/">Início</a><a href="/games.html">Games</a><a href="/aplicativos.html">Aplicativos</a><a href="/novelinhas.html">Novelinhas</a><a href="/editora.html">Editora</a><a href="/portfolio.html">Marcas</a><a href="/sobre.html">Sobre</a></nav>
+<div class="busca">⌕ Buscar no portal…</div></header>
+<div class="wrap"><div class="lat esquerda"><div class="adbox" data-slot="desarma-lateral-esquerda-1" style="height:600px;background:#0b2a5bcc"><span class="mega">📣</span>Publicidade<small>160 × 600</small><span>▭</span></div><div class="adbox" data-slot="desarma-lateral-esquerda-2" style="height:300px;background:#3b0764cc"><span class="mega">📣</span>Publicidade<small>160 × 300</small><span>▭</span></div><div class="adbox" data-slot="desarma-lateral-esquerda-3" style="height:200px;background:#052e2bcc"><span class="mega">📣</span>Publicidade<small>160 × 200</small><span>▭</span></div><div class="adbox" data-slot="desarma-lateral-esquerda-4" style="height:300px;background:#431407cc"><span class="mega">📣</span>Publicidade<small>160 × 300</small><span>▭</span></div><div class="adbox" data-slot="desarma-lateral-esquerda-5" style="height:200px;background:#172554cc"><span class="mega">📣</span>Publicidade<small>160 × 200</small><span>▭</span></div></div><div class="lat direita"><div class="adbox" data-slot="desarma-lateral-direita-1" style="height:600px;background:#0b2a5bcc"><span class="mega">📣</span>Publicidade<small>160 × 600</small><span>▭</span></div><div class="adbox" data-slot="desarma-lateral-direita-2" style="height:300px;background:#3b0764cc"><span class="mega">📣</span>Publicidade<small>160 × 300</small><span>▭</span></div><div class="adbox" data-slot="desarma-lateral-direita-3" style="height:200px;background:#052e2bcc"><span class="mega">📣</span>Publicidade<small>160 × 200</small><span>▭</span></div><div class="adbox" data-slot="desarma-lateral-direita-4" style="height:300px;background:#431407cc"><span class="mega">📣</span>Publicidade<small>160 × 300</small><span>▭</span></div><div class="adbox" data-slot="desarma-lateral-direita-5" style="height:200px;background:#172554cc"><span class="mega">📣</span>Publicidade<small>160 × 200</small><span>▭</span></div></div><main>
+<section class="hero"><div>
+<span class="tag">✦ JOGO OFICIAL DPCORP</span>
+<h1>Desarma!<br><em>em um só lugar</em></h1><p class="sub">O clássico campo minado: 3 níveis, primeiro toque sempre seguro, modo bandeira e melhores tempos por nível, sem conta e sem nuvem obrigatória.</p>
+<div class="btns"><a class="btn" href="mailto:grupodpcore@gmail.com?subject=Demonstra%C3%A7%C3%A3o%20Desarma!">Solicitar demonstração</a>
+<a class="btn2" href="#galeria">👁 Ver galeria</a></div>
+<span class="nota">🛡 Sem baixar APK • Acesso por convite • Web + Android</span>
+</div>
+<div class="icone"><div class="quadro"><img src="/assets/logos/desarma.webp" alt="Logo Desarma!"></div>
+<h3>Desarma!<small>DPCorp • Android · Jogos Arcade</small></h3><p>★★★★★ avalie no portal</p></div>
+<div class="phone"><img src="/assets/galeria/desarma/01.webp" alt="Interface real de Desarma!"></div>
+<div class="iface">Interface do jogo<br>• Android e Web</div>
+</section>
+<section class="ficha"><h2>Ficha técnica</h2><div class="fgrid"><div><span class="ic">▤</span><small>Versão</small><b>v1.1.3</b></div><div><span class="ic">⤓</span><small>Tamanho</small><b>5.01 MB</b></div><div><span class="ic">▦</span><small>Categoria</small><b>Android · Jogos Arcade</b></div><div><span class="ic">▭</span><small>Compatibilidade</small><b>Android • Web</b></div><div><span class="ic">↻</span><small>Atualizações</small><b>ao abrir o app</b></div><div><span class="ic">👤</span><small>Acesso</small><b>por convite</b></div><div><span class="ic">🛡</span><small>Sem APK</small><b>demonstração</b></div><div><span class="ic">⚡</span><small>Leve e rápido</small><b>offline</b></div></div></section>
+<section class="galeria" id="galeria"><div class="ghead"><div><h2>Galeria de prints</h2>
+<div class="gsub">Telas reais do jogo Desarma!</div></div><a class="vertodas" href="#galeria">Ver todas as telas →</a></div>
+<div class="ggrid"><figure><img loading="lazy" style="object-position:0 0%" src="/assets/galeria/desarma/01.webp" alt="Tela real de Desarma!"><figcaption>Tela real</figcaption></figure><figure><img loading="lazy" style="object-position:0 38%" src="/assets/galeria/desarma/02.webp" alt="Tela real de Desarma!"><figcaption>Tela real</figcaption></figure><figure><img loading="lazy" style="object-position:0 62%" src="/assets/galeria/desarma/03.webp" alt="Tela real de Desarma!"><figcaption>Tela real</figcaption></figure><figure><img loading="lazy" style="object-position:0 85%" src="/assets/galeria/desarma/04.webp" alt="Tela real de Desarma!"><figcaption>Tela real</figcaption></figure></div></section>
+<section class="manual"><div><h2>Manual do jogo Desarma! — botão a botão</h2>
+<div class="msub">O que cada botão e recurso faz dentro do jogo</div><ol><li><span class="mk">✓</span>3 níveis: Fácil 9×9/10 minas, Médio 16×16/40, Difícil 30×16/99</li><li><span class="mk">✓</span>Primeiro toque sempre seguro — as minas são plantadas depois dele</li><li><span class="mk">✓</span>Revelação em cascata nas áreas vazias, com números de 1 a 8</li><li><span class="mk">✓</span>Bandeiras por toque longo, clique direito ou modo bandeira</li><li><span class="mk">✓</span>Melhor tempo por nível, cronômetro e estatísticas de vitórias e derrotas</li><li><span class="mk">✓</span>Abas — Jogar/Jogo, Recordes, Sobre e Manual, sempre no topo.</li></ol></div>
+<div class="mwrap"><div class="mphone"><img src="/assets/galeria/desarma/02.webp" alt="Tela real de Desarma!"></div>
+<div class="mlabel">— Tela real, sem anotação</div></div></section>
+<section class="cta"><div><h2>Quer testar antes de todo mundo?</h2>
+<p>Solicite seu acesso e receba o convite para conhecer Desarma! na web ou no Android. Sem baixar APK.</p>
+<a class="btn" href="mailto:grupodpcore@gmail.com?subject=Demonstra%C3%A7%C3%A3o%20Desarma!">Solicitar demonstração →</a>
+<div class="mini">✓ Resposta em até 1 dia útil • Vagas limitadas</div></div>
+<div class="logos"><img src="/assets/logos/desarma.webp" alt=""><div class="nome">Desarma!<small>DPCorp • Android · Jogos Arcade</small></div></div>
+</section>
+<div class="adbar" data-slot="desarma-970"><span>📣&nbsp; Espaço reservado para anúncio</span><span>Publicidade • 970 × 90&nbsp; ⛶</span></div>
+<div class="adnat" data-slot="desarma-nativo"><span>📣 Espaço reservado para anúncio</span><small>Nativo • 970 × 250&nbsp; ⛶</small></div>
+</main></div>
+<footer><span class="flogo">DP<span>Corp</span></span><span>© 2026 DPCorp • Todos os direitos reservados.</span>
+<nav><a href="/">Início</a><a href="/games.html">Games</a><a href="/aplicativos.html">Aplicativos</a><a href="/novelinhas.html">Novelinhas</a><a href="/editora.html">Editora</a><a href="/portfolio.html">Marcas</a><a href="/sobre.html">Sobre</a></nav></footer>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{})</script>
+<script src="/assets/js/dp-adsterra.js?v=37" defer></script>
+</body></html>

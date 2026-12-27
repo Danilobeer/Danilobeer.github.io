@@ -1,93 +1,150 @@
-<!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Começa Certo — Calculadora de preço justo | DPCorp</title><meta name="description" content="Calculadora gratuita de preço justo do Começa Certo: sem comissão, sem cadastro, nada é enviado. Custos, seu tempo, taxas e lucro no preço final.">
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Começa Certo — Calculadora de preço justo | DPCorp</title><meta name="description" content="Calculadora gratuita de preço justo do Começa Certo: sem comissão, sem cadastro, nada é enviado. Custos, seu tempo, taxas e lucro no preço final.">
 <style>
-:root{--bg:#fff8ec;--card:#fff;--ink:#243024;--mut:#687468;--acc:#177245;--acc2:#f2b705;--line:#e5dcc8}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-main{max-width:980px;margin:auto;padding:20px}h1{margin:.2em 0}.sub{color:var(--mut)}
-.badge{display:inline-block;background:var(--acc);color:#fff;padding:6px 12px;border-radius:999px;font-weight:700}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 18px #0001}
-label{display:block;font-weight:650;margin:12px 0 4px}input{width:100%;padding:11px;border:1px solid #bbb;border-radius:10px;font-size:16px}
-button{cursor:pointer;border:0;border-radius:10px;padding:11px 14px;font-weight:700;background:var(--acc);color:#fff}
-button.sec{background:#eef3ee;color:var(--ink);border:1px solid var(--line)}
-.presets{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.price{font-size:42px;font-weight:850;color:var(--acc)}
-table{width:100%;border-collapse:collapse}td{padding:8px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
-.warn{background:#fff3cd;border:1px solid #e6c65c;padding:12px;border-radius:12px}.err{color:#b00020;font-weight:700}
-small{color:var(--mut)}@media print{.presets,button{display:none}}
-</style></head><body><main>
-<p><a href="comeca-certo.html">← Começa Certo</a> · <a href="../">Portal DPCorp</a></p>
-<span class="badge">Começa Certo · sem comissão · sem cadastro</span>
-<h1>Calculadora de preço justo</h1>
-<p class="sub">Descubra um preço que paga seus custos, seu tempo e ainda deixa lucro. Funciona offline, neste aparelho — nada é enviado e nenhuma conta é pedida. A comissão do Começa Certo aqui é <strong>R$ 0</strong>.</p>
-<div class="presets" id="presets" aria-label="Exemplos"></div>
-<div class="grid">
-<section class="card"><h2>Seus números</h2>
-<label>Produto ou serviço <input id="nome" value="Bolo no pote"></label>
-<label>Insumos / material (R$) <input id="insumos" type="number" min="0" step="0.01" value="6.50"></label>
-<label>Embalagem (R$) <input id="embalagem" type="number" min="0" step="0.01" value="1.20"></label>
-<label>Outros custos por unidade (R$) <input id="outros" type="number" min="0" step="0.01" value="0.30"></label>
-<label>Seu tempo por unidade (minutos) <input id="minutos" type="number" min="0" step="1" value="30"></label>
-<label>Quanto vale sua hora (R$) <input id="hora" type="number" min="0" step="0.01" value="20"></label>
-<label>Lucro que você quer (% do preço final) <input id="margem" type="number" min="0" max="95" step="1" value="30"></label>
-<label>Taxas de cartão/entrega que você paga (% do preço) <input id="taxas" type="number" min="0" max="95" step="0.1" value="5"></label>
-<p><small>Taxa de cartão é opcional e é do meio de pagamento, não do Começa Certo. Se vende no Pix/dinheiro sem taxa, deixe 0.</small></p>
-<button id="calc">Calcular</button> <button class="sec" id="limpar">Limpar</button>
-<p class="err" id="erro" role="alert"></p></section>
-<section class="card" aria-live="polite"><h2>Preço sugerido</h2>
-<div class="price" id="preco">—</div><p id="resumo" class="sub"></p>
-<table><tbody id="detalhe"></tbody></table>
-<div class="warn"><strong>Como a conta é feita:</strong><br>
-Custo total = insumos + embalagem + outros + (minutos ÷ 60 × valor da sua hora).<br>
-Preço = custo total ÷ (1 − lucro% − taxas%). Assim o lucro é uma parte do preço final — não um acréscimo sobre o custo.</div>
-<p><button class="sec" id="copiar">Copiar resumo</button> <button class="sec" onclick="print()">Imprimir</button></p>
-<p><small>Ferramenta gratuita do Começa Certo. Não substitui conferir impostos do seu regime (ex.: MEI) e custos fixos mensais (aluguel, energia), que podem entrar em “outros custos” rateados por unidade.</small></p>
-</section></div></main>
-<script>
-"use strict";
-const $=id=>document.getElementById(id);
-const BRL=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-const EXEMPLOS=[
- {nome:"Bolo no pote",insumos:6.50,embalagem:1.20,outros:0.30,minutos:30,hora:20,margem:30,taxas:5},
- {nome:"Marmita caseira",insumos:9,embalagem:1.50,outros:0.50,minutos:20,hora:18,margem:25,taxas:3},
- {nome:"Vela artesanal",insumos:12,embalagem:2,outros:1,minutos:45,hora:24,margem:40,taxas:0},
- {nome:"Corte de cabelo",insumos:2,embalagem:0,outros:1,minutos:30,hora:30,margem:35,taxas:5},
- {nome:"Camiseta estampada",insumos:22,embalagem:3,outros:2,minutos:15,hora:20,margem:30,taxas:10}
-];
-function calcular(d){
-  const maoObra=d.minutos/60*d.hora;
-  const custo=d.insumos+d.embalagem+d.outros+maoObra;
-  const divisor=1-d.margem/100-d.taxas/100;
-  if(!(divisor>0)) throw new Error("Lucro + taxas precisam somar menos de 100%.");
-  if([d.insumos,d.embalagem,d.outros,d.minutos,d.hora,d.margem,d.taxas].some(v=>!isFinite(v)||v<0))
-    throw new Error("Preencha valores válidos, sem números negativos.");
-  const preco=custo/divisor, lucro=preco*d.margem/100, taxasRS=preco*d.taxas/100;
-  return {maoObra,custo,divisor,preco,lucro,taxasRS,conferencia:custo+lucro+taxasRS};
+*{box-sizing:border-box;margin:0;font-family:Inter,system-ui,Arial,sans-serif}
+body{background:#030a18;color:#fff;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+#abertura{position:fixed;inset:0;background:#030a18;z-index:99;display:grid;place-items:center;animation:sai .5s ease .85s forwards}
+#abertura img{width:120px;height:120px;border-radius:28px;animation:zoom .85s ease both;box-shadow:0 0 60px #00c85355}
+@keyframes zoom{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes sai{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#abertura{display:none}}
+header{height:54px;display:flex;align-items:center;gap:30px;padding:0 34px;background:#050d20;border-bottom:1px solid #ffffff1f;position:sticky;top:0;z-index:20}
+.hlogo{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:900;white-space:nowrap}
+.hlogo img{width:34px;height:34px;border-radius:9px}
+.hlogo span{color:#00c853}.hlogo small{display:block;font-size:7.5px;letter-spacing:2.4px;color:#cbd5e1;font-weight:700}
+nav{display:flex;gap:24px;font-size:13px;color:#e2e8f0;margin-left:auto;white-space:nowrap}
+nav b{color:#fff;border-bottom:2px solid #00c853;padding-bottom:4px}
+.busca{border:1px solid #ffffff33;border-radius:7px;padding:6px 12px;font-size:11.5px;color:#94a3b8;width:170px}
+.social{font-size:13px;letter-spacing:7px;color:#e2e8f0;white-space:nowrap}
+.wrap{position:relative;max-width:1600px;margin:0 auto}
+main{width:min(1160px,calc(100% - 400px));margin:0 auto;padding:16px 0 6px}
+.lat{position:absolute;top:16px;width:160px;display:flex;flex-direction:column;gap:14px;z-index:2}
+.lat.esquerda{left:26px}.lat.direita{right:26px}
+.adbox{width:160px;height:200px;border:1.5px dashed #ffffff3d;border-radius:12px;background:#071228cc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#cbd5e1;font-size:13px;text-align:center;line-height:1.35}
+.adbox .mega{font-size:26px}.adbox small{color:#94a3b8;font-size:11.5px}
+.hero{position:relative;display:grid;grid-template-columns:438px 1fr 244px;gap:8px;align-items:center;
+ background:radial-gradient(560px 300px at 62% 38%,#00c85338,transparent 70%),radial-gradient(420px 260px at 88% 20%,#2563eb30,transparent 70%),linear-gradient(120deg,#060f26,#030a18 75%);
+ border:1px solid #ffffff1c;border-radius:16px;padding:26px 34px;min-height:356px;overflow:visible}
+.tag{display:inline-block;border:1px solid #00c85388;color:#e7f6ee;border-radius:6px;padding:4px 10px;font-size:10.5px;font-weight:800;letter-spacing:1.2px;background:#00000055}
+h1{font-size:47px;line-height:1.04;margin:14px 0 12px;font-weight:900;letter-spacing:-.5px}
+h1 em{font-style:normal;color:#00c853}
+.sub{color:#dbe4f0;font-size:15px;line-height:1.5;max-width:360px}
+.btns{display:flex;gap:12px;margin:20px 0 12px;position:relative}
+.btn{background:linear-gradient(90deg,#00c853,#00a344);padding:13px 22px;border-radius:9px;font-weight:800;font-size:14.5px;position:relative;box-shadow:0 8px 24px #00c85344}
+.btn2{border:1px solid #ffffff44;padding:12px 20px;border-radius:9px;font-weight:700;font-size:14px;background:#00000044}
+.nota{font-size:12px;color:#cbd5e1;position:relative;display:inline-block}
+.icone{text-align:center;position:relative;justify-self:center}
+.icone .quadro{position:relative;width:196px;height:196px;margin:0 auto;border-radius:44px;padding:14px;background:linear-gradient(160deg,#00c85333,#00000066);border:2px solid #00c853;box-shadow:0 0 54px #00c85366,inset 0 0 34px #00c85333}
+.icone .quadro img{width:100%;height:100%;object-fit:contain;border-radius:32px}
+.icone h3{margin-top:12px;font-size:19px}.icone h3 small{display:block;font-size:11px;color:#cbd5e1;font-weight:600;margin-top:2px}
+.icone p{color:#fbbf24;font-size:12.5px;margin-top:5px}
+.phone{justify-self:center;width:206px;height:412px;border:8px solid #141c30;border-radius:36px;overflow:hidden;transform:rotate(4deg);box-shadow:0 26px 54px #000c;background:#0a1128;position:relative;z-index:3}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.iface{position:absolute;right:266px;bottom:14px;z-index:4;font-size:11.5px;color:#dbe4f0;line-height:1.45}
+.ficha{margin-top:14px;background:#060f24;border:1px solid #ffffff1c;border-radius:14px;padding:16px 22px 18px}
+.ficha h2,.galeria h2,.manual h2{font-size:19px}
+.fgrid{display:grid;grid-template-columns:repeat(8,1fr);margin-top:14px}
+.fgrid div{border-right:1px solid #ffffff1a;padding:2px 12px;text-align:center}
+.fgrid div:last-child{border-right:0}
+.fgrid .ic{font-size:21px;display:block;margin-bottom:6px;color:#e2e8f0}
+.fgrid small{color:#cbd5e1;display:block;font-size:11px;line-height:1.4}
+.fgrid b{font-size:12.5px;display:block;margin-top:2px;line-height:1.35}
+.galeria{margin-top:20px}
+.ghead{display:flex;justify-content:space-between;align-items:flex-end}
+.galeria .gsub{color:#94a3b8;font-size:12px;margin-top:3px}
+.vertodas{color:#00c853;font-size:13px;font-weight:700}
+.ggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:14px}
+.ggrid figure{position:relative}
+.ggrid img{width:100%;height:122px;object-fit:cover;object-position:top;border-radius:10px;border:1px solid #ffffff2a;display:block}
+.ggrid figcaption{font-size:12px;color:#dbe4f0;margin-top:7px}
+.ggrid figcaption small{display:block;color:#94a3b8;font-size:11px}
+.manual{margin-top:22px;display:grid;grid-template-columns:1fr 330px;gap:30px;align-items:start}
+.manual .msub{color:#94a3b8;font-size:12.5px;margin:4px 0 14px}
+.manual ol{list-style:none;padding:0}
+.manual li{margin:9px 0;color:#e2e8f0;font-size:13.5px;line-height:1.45}
+.manual li .mk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#2563eb);margin-right:10px;font-size:11.5px;vertical-align:-5px}
+.mphone{position:relative;justify-self:center;width:190px;height:296px;border:7px solid #141c30;border-radius:30px;overflow:hidden;box-shadow:0 20px 44px #000b;background:#0a1128}
+.mphone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.mwrap{position:relative}
+.mlabel{position:absolute;right:-6px;top:44px;font-size:11.5px;color:#dbe4f0;white-space:nowrap}
+.cta{margin-top:20px;border-radius:14px;padding:22px 30px;background:radial-gradient(480px 200px at 78% 50%,#00c85340,transparent 70%),linear-gradient(90deg,#071a33,#04101f);border:1px solid #00c85355;display:flex;justify-content:space-between;align-items:center;gap:24px;position:relative}
+.cta h2{font-size:25px}.cta p{color:#dbe4f0;font-size:13.5px;margin:7px 0 14px;line-height:1.5;max-width:520px}
+.cta .mini{font-size:11.5px;color:#a7f3c9;margin-top:9px}
+.cta .logos{display:flex;align-items:center;gap:26px}
+.cta .logos img{width:74px;height:74px;border-radius:18px;border:2px solid #00c853;box-shadow:0 0 30px #00c85355}
+.cta .logos .nome{font-size:26px;font-weight:900}.cta .logos .nome span{color:#00c853}
+.cta .logos .nome small{display:block;font-size:10px;color:#cbd5e1;font-weight:600;letter-spacing:1px}
+.adbar{margin:14px auto 0;width:min(970px,100%);height:64px;border:1.5px dashed #ffffff38;border-radius:10px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;color:#cbd5e1;font-size:13px;background:#060f24}
+.adnat{margin:14px auto 0;width:min(970px,100%);height:104px;border:1.5px dashed #ffffff38;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#cbd5e1;font-size:13px;background:#060f24}
+.adnat small{color:#94a3b8;font-size:11.5px}
+footer{display:flex;gap:26px;align-items:center;padding:16px 34px;color:#94a3b8;font-size:12px;border-top:1px solid #ffffff1c;margin-top:18px}
+footer .flogo{font-size:17px;font-weight:900;color:#fff}footer .flogo span{color:#00c853}
+footer nav{margin-left:auto;gap:18px;font-size:12px}
+.chips{display:none}
+@media(max-width:760px){
+ header{padding:0 16px;gap:14px}nav,.busca,.social{display:none}
+ .lat{display:none}main{width:100%;padding:12px 14px 4px}
+ .hero{grid-template-columns:1fr 118px;padding:20px 18px;min-height:0;gap:10px}
+ h1{font-size:31px}.sub{font-size:13px}
+ .icone .quadro{width:112px;height:112px;border-radius:28px;padding:9px}
+ .icone h3{font-size:14px}.icone p{font-size:10.5px}
+ .phone,.iface{display:none}
+ .btns{grid-column:1/-1;margin:6px 0 8px}.btn{flex:1;text-align:center}.btn2{display:none}
+ .nota{grid-column:1/-1}
+ .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
+ .chips div{border:1px solid #ffffff22;border-radius:11px;padding:11px 6px;text-align:center;font-size:11px;color:#dbe4f0;line-height:1.35;background:#060f24}
+ .chips .ic{font-size:19px;display:block;margin-bottom:5px}
+ .chips b{color:#00c853;font-size:15px;display:block}
+ .fgrid{grid-template-columns:repeat(2,1fr);gap:14px 0}
+ .fgrid div{text-align:left;border-right:0;padding:0 8px}
+ .ggrid{grid-template-columns:repeat(3,1fr);gap:10px}
+ .ggrid figure:nth-child(4){display:none}
+ .ggrid img{height:86px}.ggrid figcaption{font-size:10.5px}
+ .manual{grid-template-columns:1fr;gap:6px}
+ .mwrap{display:none}
+ .cta{flex-direction:column;align-items:stretch;padding:20px}
+ .cta .logos{display:none}.cta .btn{text-align:center}
+ .adnat{height:150px}
+ footer{padding:14px 16px;flex-wrap:wrap}
 }
-function ler(){const n=id=>parseFloat($(id).value.replace(",","."));
-  return {nome:$("nome").value.trim()||"Produto",insumos:n("insumos"),embalagem:n("embalagem"),
-  outros:n("outros"),minutos:n("minutos"),hora:n("hora"),margem:n("margem"),taxas:n("taxas")};}
-let ultimo="";
-function mostrar(){
-  try{const d=ler(),r=calcular(d);$("erro").textContent="";
-    $("preco").textContent=BRL(r.preco);
-    $("resumo").textContent=`${d.nome}: vendendo a ${BRL(r.preco)}, sobram ${BRL(r.lucro)} de lucro (${d.margem}% do preço).`;
-    $("detalhe").innerHTML=[
-      ["Insumos",d.insumos],["Embalagem",d.embalagem],["Outros custos",d.outros],
-      [`Seu tempo (${d.minutos} min × ${BRL(d.hora)}/h)`,r.maoObra],["Custo total",r.custo],
-      [`Taxas (${d.taxas}%)`,r.taxasRS],[`Lucro (${d.margem}%)`,r.lucro],
-      ["Comissão Começa Certo",0],["Conferência (custo+taxas+lucro)",r.conferencia]
-    ].map(([k,v])=>`<tr><td>${k}</td><td>${BRL(v)}</td></tr>`).join("");
-    ultimo=`${d.nome} — preço justo: ${BRL(r.preco)} (custo ${BRL(r.custo)}, lucro ${BRL(r.lucro)}, taxas ${BRL(r.taxasRS)}, comissão Começa Certo R$ 0,00).`;
-  }catch(e){$("erro").textContent=e.message;$("preco").textContent="—";}
-}
-EXEMPLOS.forEach(ex=>{const b=document.createElement("button");b.className="sec";b.textContent=ex.nome;
-  b.onclick=()=>{Object.entries(ex).forEach(([k,v])=>$(k).value=v);mostrar();};$("presets").appendChild(b);});
-document.querySelectorAll("input").forEach(i=>i.addEventListener("input",mostrar));
-$("calc").onclick=mostrar;
-$("limpar").onclick=()=>{document.querySelectorAll("input[type=number]").forEach(i=>i.value=0);$("nome").value="";mostrar();};
-$("copiar").onclick=async()=>{try{await navigator.clipboard.writeText(ultimo);$("copiar").textContent="Copiado ✓";}
-  catch{prompt("Copie o resumo:",ultimo);}};
-mostrar();
-if(typeof module!=="undefined") module.exports={calcular,EXEMPLOS};
-</script></body></html>
+</style></head><body>
+<div id="abertura"><img src="/assets/logo-mark.webp" alt=""></div>
+<script>if(new URLSearchParams(location.search).has('print'))document.getElementById('abertura').style.display='none'</script>
+<header><div class="hlogo"><img src="/assets/logo-mark.webp" alt=""><div>Calculadora de preço justo</div></div><nav><a href="/">Início</a><a href="/games.html">Games</a><a href="/aplicativos.html">Aplicativos</a><a href="/novelinhas.html">Novelinhas</a><a href="/editora.html">Editora</a><a href="/portfolio.html">Marcas</a><a href="/sobre.html">Sobre</a></nav>
+<div class="busca">⌕ Buscar no portal…</div></header>
+<div class="wrap"><div class="lat esquerda"><div class="adbox" data-slot="comeca-certo-calculadora-lateral-esquerda-1" style="height:600px;background:#0b2a5bcc"><span class="mega">📣</span>Publicidade<small>160 × 600</small><span>▭</span></div><div class="adbox" data-slot="comeca-certo-calculadora-lateral-esquerda-2" style="height:300px;background:#3b0764cc"><span class="mega">📣</span>Publicidade<small>160 × 300</small><span>▭</span></div><div class="adbox" data-slot="comeca-certo-calculadora-lateral-esquerda-3" style="height:200px;background:#052e2bcc"><span class="mega">📣</span>Publicidade<small>160 × 200</small><span>▭</span></div><div class="adbox" data-slot="comeca-certo-calculadora-lateral-esquerda-4" style="height:300px;background:#431407cc"><span class="mega">📣</span>Publicidade<small>160 × 300</small><span>▭</span></div><div class="adbox" data-slot="comeca-certo-calculadora-lateral-esquerda-5" style="height:200px;background:#172554cc"><span class="mega">📣</span>Publicidade<small>160 × 200</small><span>▭</span></div></div><div class="lat direita"><div class="adbox" data-slot="comeca-certo-calculadora-lateral-direita-1" style="height:600px;background:#0b2a5bcc"><span class="mega">📣</span>Publicidade<small>160 × 600</small><span>▭</span></div><div class="adbox" data-slot="comeca-certo-calculadora-lateral-direita-2" style="height:300px;background:#3b0764cc"><span class="mega">📣</span>Publicidade<small>160 × 300</small><span>▭</span></div><div class="adbox" data-slot="comeca-certo-calculadora-lateral-direita-3" style="height:200px;background:#052e2bcc"><span class="mega">📣</span>Publicidade<small>160 × 200</small><span>▭</span></div><div class="adbox" data-slot="comeca-certo-calculadora-lateral-direita-4" style="height:300px;background:#431407cc"><span class="mega">📣</span>Publicidade<small>160 × 300</small><span>▭</span></div><div class="adbox" data-slot="comeca-certo-calculadora-lateral-direita-5" style="height:200px;background:#172554cc"><span class="mega">📣</span>Publicidade<small>160 × 200</small><span>▭</span></div></div><main>
+<section class="hero"><div>
+<span class="tag">✦ APLICATIVO OFICIAL DPCORP</span>
+<h1>Calculadora de preço justo<br><em>em um só lugar</em></h1><p class="sub">Calculadora gratuita de preço justo do Começa Certo: sem comissão, sem cadastro, nada é enviado. Custos, seu tempo, taxas e lucro no preço final.</p>
+<div class="btns"><a class="btn" href="mailto:grupodpcore@gmail.com?subject=Demonstra%C3%A7%C3%A3o%20Calculadora de preço justo">Solicitar demonstração</a>
+<a class="btn2" href="#galeria">👁 Ver galeria</a></div>
+<span class="nota">🛡 Sem baixar APK • Acesso por convite • Web + Android</span>
+</div>
+<div class="icone"><div class="quadro"><img src="/assets/logo-mark.webp" alt="Logo Calculadora de preço justo"></div>
+<h3>Calculadora de preço justo<small>DPCorp • Aplicativo DPCorp</small></h3><p>★★★★★ avalie no portal</p></div>
+<div class="phone"><img src="/assets/logo-mark.webp" alt="Interface real de Calculadora de preço justo"></div>
+<div class="iface">Interface do aplicativo<br>• Android e Web</div>
+</section>
+<section class="ficha"><h2>Ficha técnica</h2><div class="fgrid"><div><span class="ic">▤</span><small>Versão</small><b>atual</b></div><div><span class="ic">⤓</span><small>Tamanho</small><b>leve</b></div><div><span class="ic">▦</span><small>Categoria</small><b>Aplicativo DPCorp</b></div><div><span class="ic">▭</span><small>Compatibilidade</small><b>Android • Web</b></div><div><span class="ic">↻</span><small>Atualizações</small><b>ao abrir o app</b></div><div><span class="ic">👤</span><small>Acesso</small><b>por convite</b></div><div><span class="ic">🛡</span><small>Sem APK</small><b>demonstração</b></div><div><span class="ic">⚡</span><small>Leve e rápido</small><b>offline</b></div></div></section>
+<section class="galeria" id="galeria"><div class="ghead"><div><h2>Galeria de prints</h2>
+<div class="gsub">Telas reais do aplicativo Calculadora de preço justo</div></div><a class="vertodas" href="#galeria">Ver todas as telas →</a></div>
+<div class="ggrid"><figure><img loading="lazy" style="object-position:0 0%" src="/assets/logo-mark.webp" alt="Tela real de Calculadora de preço justo"><figcaption>Tela real</figcaption></figure><figure><img loading="lazy" style="object-position:0 38%" src="/assets/logo-mark.webp" alt="Tela real de Calculadora de preço justo"><figcaption>Tela real</figcaption></figure><figure><img loading="lazy" style="object-position:0 62%" src="/assets/logo-mark.webp" alt="Tela real de Calculadora de preço justo"><figcaption>Tela real</figcaption></figure><figure><img loading="lazy" style="object-position:0 85%" src="/assets/logo-mark.webp" alt="Tela real de Calculadora de preço justo"><figcaption>Tela real</figcaption></figure></div></section>
+<section class="manual"><div><h2>Manual do aplicativo Calculadora de preço justo — botão a botão</h2>
+<div class="msub">O que cada botão e recurso faz dentro do aplicativo</div><ol><li><span class="mk">✓</span>Calculadora gratuita de preço justo do Começa Certo: sem comissão, sem cadastro, nada é enviado. Custos, seu tempo, taxas e lucro no preço final.</li><li><span class="mk">✓</span>Configurações — ajustes do aplicativo neste aparelho, incluindo tema e idioma quando disponíveis.</li><li><span class="mk">✓</span>Manual — ajuda dentro do próprio aplicativo, offline e sem conta.</li><li><span class="mk">✓</span>Perfil local — quem está usando neste aparelho; os dados ficam só nele.</li></ol></div>
+<div class="mwrap"><div class="mphone"><img src="/assets/logo-mark.webp" alt="Tela real de Calculadora de preço justo"></div>
+<div class="mlabel">— Tela real, sem anotação</div></div></section>
+<section class="cta"><div><h2>Quer testar antes de todo mundo?</h2>
+<p>Solicite seu acesso e receba o convite para conhecer Calculadora de preço justo na web ou no Android. Sem baixar APK.</p>
+<a class="btn" href="mailto:grupodpcore@gmail.com?subject=Demonstra%C3%A7%C3%A3o%20Calculadora de preço justo">Solicitar demonstração →</a>
+<div class="mini">✓ Resposta em até 1 dia útil • Vagas limitadas</div></div>
+<div class="logos"><img src="/assets/logo-mark.webp" alt=""><div class="nome">Calculadora de preço justo<small>DPCorp • Aplicativo DPCorp</small></div></div>
+</section>
+<div class="adbar" data-slot="comeca-certo-calculadora-970"><span>📣&nbsp; Espaço reservado para anúncio</span><span>Publicidade • 970 × 90&nbsp; ⛶</span></div>
+<div class="adnat" data-slot="comeca-certo-calculadora-nativo"><span>📣 Espaço reservado para anúncio</span><small>Nativo • 970 × 250&nbsp; ⛶</small></div>
+</main></div>
+<footer><span class="flogo">DP<span>Corp</span></span><span>© 2026 DPCorp • Todos os direitos reservados.</span>
+<nav><a href="/">Início</a><a href="/games.html">Games</a><a href="/aplicativos.html">Aplicativos</a><a href="/novelinhas.html">Novelinhas</a><a href="/editora.html">Editora</a><a href="/portfolio.html">Marcas</a><a href="/sobre.html">Sobre</a></nav></footer>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{})</script>
+<script src="/assets/js/dp-adsterra.js?v=37" defer></script>
+</body></html>

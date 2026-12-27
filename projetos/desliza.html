@@ -1,293 +1,150 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<script>try{var p=localStorage.getItem("dpcorp_theme")||"auto";var d=p==="dark"||(p==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-dp-theme",d?"dark":"light")}catch(e){}</script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Desliza (v1.1.3) — DPCorp</title>
-  <meta name="description" content="Quebra-cabeça deslizante do DPCorp para Android: o clássico jogo do 15 em 3×3, 4×4 e 5×5, sempre solucionável — com desfazer, timer e recordes por tamanho, 100% offline, sem conta." />
-  <meta name="theme-color" content="#0a1d29" />
-  <link rel="canonical" href="https://danilobeer.github.io/projetos/desliza" />
-  <link rel="icon" type="image/webp" href="/assets/logos/desliza.webp" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/main.css?v=2" />
-  <style>
-    .proj-wrap { max-width: 1040px; margin: 0 auto; padding: 112px 20px 80px; }
-    .proj-hero { background: #0a111f; border: 1px solid rgba(0,242,254,0.2); border-radius: 20px; padding: 32px; margin-bottom: 28px; }
-    .proj-head { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 18px; }
-    .proj-head img { width: 64px; height: 64px; border-radius: 16px; border: 1px solid rgba(0,242,254,0.35); object-fit: cover; }
-    .proj-badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.74rem; font-family: 'JetBrains Mono', monospace; color: #00f2fe; background: rgba(0,242,254,0.1); border: 1px solid rgba(0,242,254,0.3); margin-bottom: 8px; }
-    .proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 28px; }
-    .proj-card { background: #0a111f; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; }
-    .proj-card h2 { font-size: 1.08rem; color: #00f2fe; margin-bottom: 12px; }
-    .proj-list { list-style: none; display: grid; gap: 10px; color: #cbd5e1; font-size: 0.92rem; }
-    .proj-list li::before { content: "▹ "; color: #00f2fe; font-weight: 700; }
-    .stack-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .stack-pill { padding: 5px 11px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #e2e8f0; }
-    .proj-cover-box { margin-top: 22px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(0,242,254,0.25); box-shadow: 0 20px 50px rgba(0,0,0,0.45); background: #050a14; }
-    .proj-cover-box img { width: 100%; height: auto; display: block; object-fit: cover; }
-    .manual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 16px; }
-    .manual-step { background: #050a14; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 16px; }
-    .manual-step strong { display: block; color: #00f2fe; font-size: 0.78rem; margin-bottom: 6px; font-family: 'JetBrains Mono', monospace; }
-    .manual-step p { font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; margin: 0; }
-  </style>
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Desliza (v1.1.3) — DPCorp" />
-  <meta property="og:description" content="Quebra-cabeça deslizante do DPCorp para Android: o clássico jogo do 15 em 3×3, 4×4 e 5×5, sempre solucionável — com desfazer, timer e recordes por tamanho, 100% offline, sem conta." />
-  <meta property="og:url" content="https://danilobeer.github.io/projetos/desliza" />
-  <meta property="og:image" content="https://danilobeer.github.io/assets/logos/desliza.webp" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Desliza (v1.1.3) — DPCorp" />
-  <meta name="twitter:description" content="Quebra-cabeça deslizante do DPCorp para Android: o clássico jogo do 15 em 3×3, 4×4 e 5×5, sempre solucionável — com desfazer, timer e recordes por tamanho, 100% offline, sem conta." />
-  <meta name="twitter:image" content="https://danilobeer.github.io/assets/galeria/desliza/01.webp" />
-
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Desliza",
-  "description": "Quebra-cabeça deslizante do DPCorp para Android: o clássico jogo do 15 em 3×3, 4×4 e 5×5, sempre solucionável — com desfazer, timer e recordes por tamanho, 100% offline, sem conta.",
-  "url": "https://danilobeer.github.io/projetos/desliza",
-  "applicationCategory": "Jogos &amp; Lógica",
-  "operatingSystem": "Android",
-  "isAccessibleForFree": true,
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "BRL"
-  },
-  "author": {
-    "@type": "Person",
-    "name": "Danilo"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "DPCorp — Grupo DP",
-    "url": "https://danilobeer.github.io/"
-  },
-  "softwareVersion": "1.1.0"
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Desliza (v1.1.3) — DPCorp</title><meta name="description" content="Quebra-cabeça deslizante do DPCorp para Android: o clássico jogo do 15 em 3×3, 4×4 e 5×5, sempre solucionável — com desfazer, timer e recordes por tamanho, 100% offline, sem conta." /><link rel="canonical" href="https://danilobeer.github.io/projetos/desliza" /><link rel="icon" type="image/webp" href="/assets/logos/desliza.webp" /><meta property="og:type" content="website" /><meta property="og:title" content="Desliza (v1.1.3) — DPCorp" /><meta property="og:description" content="Quebra-cabeça deslizante do DPCorp para Android: o clássico jogo do 15 em 3×3, 4×4 e 5×5, sempre solucionável — com desfazer, timer e recordes por tamanho, 100% offline, sem conta." /><meta property="og:url" content="https://danilobeer.github.io/projetos/desliza" /><meta property="og:image" content="https://danilobeer.github.io/assets/logos/desliza.webp" /><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9209781354318912" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box;margin:0;font-family:Inter,system-ui,Arial,sans-serif}
+body{background:#030a18;color:#fff;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+#abertura{position:fixed;inset:0;background:#030a18;z-index:99;display:grid;place-items:center;animation:sai .5s ease .85s forwards}
+#abertura img{width:120px;height:120px;border-radius:28px;animation:zoom .85s ease both;box-shadow:0 0 60px #f9731655}
+@keyframes zoom{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes sai{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#abertura{display:none}}
+header{height:54px;display:flex;align-items:center;gap:30px;padding:0 34px;background:#050d20;border-bottom:1px solid #ffffff1f;position:sticky;top:0;z-index:20}
+.hlogo{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:900;white-space:nowrap}
+.hlogo img{width:34px;height:34px;border-radius:9px}
+.hlogo span{color:#f97316}.hlogo small{display:block;font-size:7.5px;letter-spacing:2.4px;color:#cbd5e1;font-weight:700}
+nav{display:flex;gap:24px;font-size:13px;color:#e2e8f0;margin-left:auto;white-space:nowrap}
+nav b{color:#fff;border-bottom:2px solid #f97316;padding-bottom:4px}
+.busca{border:1px solid #ffffff33;border-radius:7px;padding:6px 12px;font-size:11.5px;color:#94a3b8;width:170px}
+.social{font-size:13px;letter-spacing:7px;color:#e2e8f0;white-space:nowrap}
+.wrap{position:relative;max-width:1600px;margin:0 auto}
+main{width:min(1160px,calc(100% - 400px));margin:0 auto;padding:16px 0 6px}
+.lat{position:absolute;top:16px;width:160px;display:flex;flex-direction:column;gap:14px;z-index:2}
+.lat.esquerda{left:26px}.lat.direita{right:26px}
+.adbox{width:160px;height:200px;border:1.5px dashed #ffffff3d;border-radius:12px;background:#071228cc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#cbd5e1;font-size:13px;text-align:center;line-height:1.35}
+.adbox .mega{font-size:26px}.adbox small{color:#94a3b8;font-size:11.5px}
+.hero{position:relative;display:grid;grid-template-columns:438px 1fr 244px;gap:8px;align-items:center;
+ background:radial-gradient(560px 300px at 62% 38%,#f9731638,transparent 70%),radial-gradient(420px 260px at 88% 20%,#2563eb30,transparent 70%),linear-gradient(120deg,#060f26,#030a18 75%);
+ border:1px solid #ffffff1c;border-radius:16px;padding:26px 34px;min-height:356px;overflow:visible}
+.tag{display:inline-block;border:1px solid #f9731688;color:#e7f6ee;border-radius:6px;padding:4px 10px;font-size:10.5px;font-weight:800;letter-spacing:1.2px;background:#00000055}
+h1{font-size:47px;line-height:1.04;margin:14px 0 12px;font-weight:900;letter-spacing:-.5px}
+h1 em{font-style:normal;color:#f97316}
+.sub{color:#dbe4f0;font-size:15px;line-height:1.5;max-width:360px}
+.btns{display:flex;gap:12px;margin:20px 0 12px;position:relative}
+.btn{background:linear-gradient(90deg,#f97316,#eab308);padding:13px 22px;border-radius:9px;font-weight:800;font-size:14.5px;position:relative;box-shadow:0 8px 24px #f9731644}
+.btn2{border:1px solid #ffffff44;padding:12px 20px;border-radius:9px;font-weight:700;font-size:14px;background:#00000044}
+.nota{font-size:12px;color:#cbd5e1;position:relative;display:inline-block}
+.icone{text-align:center;position:relative;justify-self:center}
+.icone .quadro{position:relative;width:196px;height:196px;margin:0 auto;border-radius:44px;padding:14px;background:linear-gradient(160deg,#f9731633,#00000066);border:2px solid #f97316;box-shadow:0 0 54px #f9731666,inset 0 0 34px #f9731633}
+.icone .quadro img{width:100%;height:100%;object-fit:contain;border-radius:32px}
+.icone h3{margin-top:12px;font-size:19px}.icone h3 small{display:block;font-size:11px;color:#cbd5e1;font-weight:600;margin-top:2px}
+.icone p{color:#fbbf24;font-size:12.5px;margin-top:5px}
+.phone{justify-self:center;width:206px;height:412px;border:8px solid #141c30;border-radius:36px;overflow:hidden;transform:rotate(4deg);box-shadow:0 26px 54px #000c;background:#0a1128;position:relative;z-index:3}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.iface{position:absolute;right:266px;bottom:14px;z-index:4;font-size:11.5px;color:#dbe4f0;line-height:1.45}
+.ficha{margin-top:14px;background:#060f24;border:1px solid #ffffff1c;border-radius:14px;padding:16px 22px 18px}
+.ficha h2,.galeria h2,.manual h2{font-size:19px}
+.fgrid{display:grid;grid-template-columns:repeat(8,1fr);margin-top:14px}
+.fgrid div{border-right:1px solid #ffffff1a;padding:2px 12px;text-align:center}
+.fgrid div:last-child{border-right:0}
+.fgrid .ic{font-size:21px;display:block;margin-bottom:6px;color:#e2e8f0}
+.fgrid small{color:#cbd5e1;display:block;font-size:11px;line-height:1.4}
+.fgrid b{font-size:12.5px;display:block;margin-top:2px;line-height:1.35}
+.galeria{margin-top:20px}
+.ghead{display:flex;justify-content:space-between;align-items:flex-end}
+.galeria .gsub{color:#94a3b8;font-size:12px;margin-top:3px}
+.vertodas{color:#f97316;font-size:13px;font-weight:700}
+.ggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:14px}
+.ggrid figure{position:relative}
+.ggrid img{width:100%;height:122px;object-fit:cover;object-position:top;border-radius:10px;border:1px solid #ffffff2a;display:block}
+.ggrid figcaption{font-size:12px;color:#dbe4f0;margin-top:7px}
+.ggrid figcaption small{display:block;color:#94a3b8;font-size:11px}
+.manual{margin-top:22px;display:grid;grid-template-columns:1fr 330px;gap:30px;align-items:start}
+.manual .msub{color:#94a3b8;font-size:12.5px;margin:4px 0 14px}
+.manual ol{list-style:none;padding:0}
+.manual li{margin:9px 0;color:#e2e8f0;font-size:13.5px;line-height:1.45}
+.manual li .mk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#2563eb);margin-right:10px;font-size:11.5px;vertical-align:-5px}
+.mphone{position:relative;justify-self:center;width:190px;height:296px;border:7px solid #141c30;border-radius:30px;overflow:hidden;box-shadow:0 20px 44px #000b;background:#0a1128}
+.mphone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.mwrap{position:relative}
+.mlabel{position:absolute;right:-6px;top:44px;font-size:11.5px;color:#dbe4f0;white-space:nowrap}
+.cta{margin-top:20px;border-radius:14px;padding:22px 30px;background:radial-gradient(480px 200px at 78% 50%,#f9731640,transparent 70%),linear-gradient(90deg,#071a33,#04101f);border:1px solid #f9731655;display:flex;justify-content:space-between;align-items:center;gap:24px;position:relative}
+.cta h2{font-size:25px}.cta p{color:#dbe4f0;font-size:13.5px;margin:7px 0 14px;line-height:1.5;max-width:520px}
+.cta .mini{font-size:11.5px;color:#a7f3c9;margin-top:9px}
+.cta .logos{display:flex;align-items:center;gap:26px}
+.cta .logos img{width:74px;height:74px;border-radius:18px;border:2px solid #f97316;box-shadow:0 0 30px #f9731655}
+.cta .logos .nome{font-size:26px;font-weight:900}.cta .logos .nome span{color:#f97316}
+.cta .logos .nome small{display:block;font-size:10px;color:#cbd5e1;font-weight:600;letter-spacing:1px}
+.adbar{margin:14px auto 0;width:min(970px,100%);height:64px;border:1.5px dashed #ffffff38;border-radius:10px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;color:#cbd5e1;font-size:13px;background:#060f24}
+.adnat{margin:14px auto 0;width:min(970px,100%);height:104px;border:1.5px dashed #ffffff38;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#cbd5e1;font-size:13px;background:#060f24}
+.adnat small{color:#94a3b8;font-size:11.5px}
+footer{display:flex;gap:26px;align-items:center;padding:16px 34px;color:#94a3b8;font-size:12px;border-top:1px solid #ffffff1c;margin-top:18px}
+footer .flogo{font-size:17px;font-weight:900;color:#fff}footer .flogo span{color:#f97316}
+footer nav{margin-left:auto;gap:18px;font-size:12px}
+.chips{display:none}
+@media(max-width:760px){
+ header{padding:0 16px;gap:14px}nav,.busca,.social{display:none}
+ .lat{display:none}main{width:100%;padding:12px 14px 4px}
+ .hero{grid-template-columns:1fr 118px;padding:20px 18px;min-height:0;gap:10px}
+ h1{font-size:31px}.sub{font-size:13px}
+ .icone .quadro{width:112px;height:112px;border-radius:28px;padding:9px}
+ .icone h3{font-size:14px}.icone p{font-size:10.5px}
+ .phone,.iface{display:none}
+ .btns{grid-column:1/-1;margin:6px 0 8px}.btn{flex:1;text-align:center}.btn2{display:none}
+ .nota{grid-column:1/-1}
+ .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
+ .chips div{border:1px solid #ffffff22;border-radius:11px;padding:11px 6px;text-align:center;font-size:11px;color:#dbe4f0;line-height:1.35;background:#060f24}
+ .chips .ic{font-size:19px;display:block;margin-bottom:5px}
+ .chips b{color:#f97316;font-size:15px;display:block}
+ .fgrid{grid-template-columns:repeat(2,1fr);gap:14px 0}
+ .fgrid div{text-align:left;border-right:0;padding:0 8px}
+ .ggrid{grid-template-columns:repeat(3,1fr);gap:10px}
+ .ggrid figure:nth-child(4){display:none}
+ .ggrid img{height:86px}.ggrid figcaption{font-size:10.5px}
+ .manual{grid-template-columns:1fr;gap:6px}
+ .mwrap{display:none}
+ .cta{flex-direction:column;align-items:stretch;padding:20px}
+ .cta .logos{display:none}.cta .btn{text-align:center}
+ .adnat{height:150px}
+ footer{padding:14px 16px;flex-wrap:wrap}
 }
-  </script>
-  <link rel="stylesheet" href="/assets/css/padrao-home.css?v=1" />
-
-
-<style id="identidade-app">
-/* identidade-app 16/12/2026 — paleta do logo oficial de desliza */
-:root{--app-ink:#0a1d29;--app-accent:#39bcf9;--app-accent2:#7ed3fb;--app-paper:#effaff;--app-soft:#ebf8fe;--app-line:#c8ecfd}
-html{scroll-behavior:smooth}
-body{background:linear-gradient(180deg,#effaff 0%,#ffffff 520px)!important;color:#0a1d29!important}
-.proj-wrap,.wrap,main.contain{color:#0a1d29}
-.proj-hero,.hero{background:linear-gradient(135deg,#0a1d29 0%,#174a63 58%,#23759a 130%)!important;border:1px solid #c8ecfd!important;border-radius:26px!important;box-shadow:0 24px 60px -24px #091a2555!important;color:#fff!important;padding:36px!important}
-.proj-hero h1,.hero h1{color:#fff!important;letter-spacing:-.02em}
-.proj-hero p,.hero p{color:rgba(255,255,255,.88)!important}
-.proj-hero a:not(.btn){color:#b8e7fd!important}
-.proj-head img,.hero>img,.hero img:first-of-type{width:88px!important;height:88px!important;border-radius:22px!important;border:2px solid rgba(255,255,255,.35)!important;box-shadow:0 12px 30px -10px rgba(0,0,0,.55)}
-.proj-badge,.badge,.pill,.tag{background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.35)!important}
-.proj-card,.card,.feat-card,.step-card,.mod-card,.rel-card,.scope-box,.ficha{background:#fff!important;border:1px solid #c8ecfd!important;border-radius:20px!important;box-shadow:0 10px 34px -18px #091a2555!important;color:#0a1d29!important}
-.proj-card h2,.card h2,.feat-card h3,.step-card h3,section>h2{color:#0a1d29!important}
-.proj-card p,.card p,.proj-list li,.feat-card p,td,figcaption,.legenda{color:#4f5c65!important}
-.proj-card .mono,.mono,.proj-kicker,.kicker,.eyebrow{color:#23759a!important}
-.proj-card span[style],.proj-card a[style],.card span[style]{color:#23759a!important}
-.proj-card p[style],.proj-card li[style]{color:#4f5c65!important}
-.proj-hero .mono{color:#b8e7fd!important}
-a{color:#23759a}
-.hero a,.proj-hero a{color:#ffffff!important} .hero a.btn,.proj-hero a.btn{color:#0a1d29!important}
-.btn-cyan,.btn-primary,a.btn{background:linear-gradient(135deg,#39bcf9,#7ed3fb)!important;color:#0a1d29!important;border:none!important;border-radius:999px!important;font-weight:800!important;box-shadow:0 10px 24px -10px #091a2555!important}
-.btn-outline{background:transparent!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.55)!important;border-radius:999px!important}
-.proj-card .btn-outline,.card .btn-outline{color:#23759a!important;border-color:#39bcf9!important}
-.stack-pill,.swatch{background:#ebf8fe!important;color:#23759a!important;border:1px solid #c8ecfd!important}
-.gal-card,.manual-fig{background:#ebf8fe!important;border:1px solid #c8ecfd!important;border-radius:16px!important;overflow:hidden}
-.manual-badge,.pin-badge,.manual-step-head .manual-badge{background:#39bcf9!important;color:#0a1d29!important}
-.manual-step{border-left:3px solid #39bcf9!important}
-.spec-row{border-bottom:1px solid #c8ecfd!important}
-table td{border-bottom:1px solid #c8ecfd!important}
-.proj-cover img,.proj-cover-box img{border-radius:18px!important;border:1px solid rgba(255,255,255,.25)!important}
-::selection{background:#39bcf9;color:#0a1d29}
-
-/* largura, leitura e galeria (exemplo Proa Livre 16/12) */
-html,body{overflow-x:hidden!important}
-body{font-size:17px!important;line-height:1.65!important}
-main,.proj-wrap,.wrap,.contain{max-width:1120px!important;margin-left:auto!important;margin-right:auto!important;width:100%!important;box-sizing:border-box}
-p,li,td{font-size:1.02rem!important;line-height:1.7!important}
-h1{font-size:clamp(2rem,5vw,3rem)!important} h2{font-size:clamp(1.35rem,3vw,1.7rem)!important}
-img{max-width:100%!important;height:auto}
-figure img{width:100%!important}
-.galeria-grid,.gallery-grid,.manual-grid,.proj-grid,.feats-grid,.steps-grid,.spec-grid,.scope-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))!important;gap:16px!important}
-.card>figure,.proj-card>figure{display:inline-block!important;width:calc(50% - 14px)!important;vertical-align:top!important;margin:6px!important;box-sizing:border-box}
-table{max-width:100%!important} pre,code{overflow-x:auto!important;max-width:100%}
-@media(max-width:700px){body{font-size:16.5px!important}main,.proj-wrap{padding:18px 14px 56px!important}
-.galeria-grid,.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
-.manual-grid,.proj-grid,.feats-grid,.steps-grid{grid-template-columns:minmax(0,1fr)!important}
-.card>figure,.proj-card>figure{width:calc(50% - 10px)!important;margin:4px!important}
-figcaption,.legenda{font-size:.86rem!important;line-height:1.5!important}}
-@media(max-width:640px){.proj-hero,.hero{padding:24px 18px!important;border-radius:20px!important}.proj-head img{width:68px!important;height:68px!important}}
-</style>
-<link rel="stylesheet" href="/assets/css/dp-padrao.css?v=1" />
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9209781354318912" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="/assets/css/dp-padrao-2026.css?v=8"></head>
-<body>
-  <main class="proj-wrap">
-    <div style="margin-bottom: 18px;">
-      <a href="/aplicativos.html" class="mono" style="color:#00f2fe;text-decoration:none;font-size:0.84rem;">← Voltar ao Ecossistema (<span class="dp-public-count">83</span> projetos)</a>
-    </div>
-
-    <section class="proj-hero">
-      <div class="proj-head">
-        <img src="data:image/webp;base64,UklGRiYFAABXRUJQVlA4IBoFAABQKQCdASoAAQABPpFIo0ulpKOhovIZCLASCWVu4XExCB6dm1nrtPFp8IGlHYtn6/t/q78wD9Lek55gP209Xf/S+sL/Fekz1JfoUdM1gKHYTPl2WU6Yc7q8BovleLuzAHc6pMkFRbMAdzqkyQVFswB3OqTJBUWzAHc6pMkE15XkonbFIhyfVjKioVVoYsUiOXWn5xEP2HzGNt0w1aTE6HsYV0uaZGoV6LoeRHkw+gqLVHF5ElLeo7LeEW8icA48ktDrGaI7Ns6obegotNWxTcqaoQAr0dOSINiUbaq7u+j7MAYZdpyd517nM8qHSP51Oek1TCdENt3EfEqqO+r6Pa2X/I3TfYL90G4dbL/kbpvkDMfKYtscFVLjNJkgmxOdm9dqSSAk3cCEzH3BcQQFfI7dipo3Nsz1DR6qNmzqkyQVFswB3OqTJBUWzAHc6pMkFRbL/QAA/v452fkLqFzTOKIAAAAACG03eNyM5hqdEMQOIzDbze5SgELScEG2SXZdfIc+PPcJfLjH5dqmSe0sAQq2ktY4GQ+IntrGuUzvJWFD5+OXK1PuuhAmGIMHDXqhgIdloV9vU+CcDBNvl7nhrkyiBeIGEe5Nr1S7OyUk75vvQlIiZePoLa5IfBuoD9jyHpo9zOwVQFkfdCW+rrQAXXYZmyGStW/ArQrp67/L/ZjOuV8mh/8IodCIle/iqRdBZG6zHE0+O2/CUt8OCRUwLN3ByFM+WX3cxS9LaOVuD63ZLkQsOurdSeoO1BwmWCT/4xqfIcPgpqvzRC25CNF/+9KhKEXwjElz9o0tdCPXJHdapoAQQ/9Ogq3ezKRbUsgmatdWvPUjt2K7RIXC0AO+d/NIDs4z1bfpXJDmIlFMUvSgWRz23BI2vpM+MZqZonPHmmpdr2IKqs+/1iLz+e3+85g6wSRJWXXuIIbmkXAQ/Q6WHNniz7NxTb/n3N65+MuJCVH6DgaN7T/koYnkyJyUNTubrvEvW5sITgewp/2y7RWXDAxJtPdWXMIGqu0gPFQd9ky7zVNYSDe3m0X2SZxB45LEXsIfNzQgGLQYckWK1mePbUaVLipG3++SuGeEWqTme8xTFHaDNI8cgMfDsrfv7pix8J98v36a3PkZ4Hht+00q4skFzNk6qC4mg82wLzlQPu0KglCmZ2qfaRc55WdnNkRWJP+eMk4cFj/D/9xMmj0aggAFA5d/1VDVlSKPQYvYrcO9ofoCfWbuIgn9FQ8yW+SVC3H05cBsivqAHD8U/ERXeAFg0qcc5IYmAgfRoFT2vP4BSYEjoTfJBudyg2fKf04ZquHwEjLfg5PotsOuz+u0nd8Ge4ZJKccQr4rsPGxu3bA7TaY9Mv41Be8YEzjslnYCyQcpYw3EpFVPl6ES+9Qk3yE2ykOEAResLSGojNrPUFcf3IHez50vnzWvgMGi2F6FoYDkOxRgonkgtT5DdVho+rYS1ha3oBsjW+ldzUfk3IafeCgSGvAxaPUmSNkgtMFuENhINqBC4vdO4XwcAuRs8ARdghED4lKK1CiIyfTcH+lLzzWwwO1QAaV8h5+QT8W53rHbr+EVhQGqhsmTGMcBuMfp8/JpRk9D+l0SJ50Aj2EEe+8ssCtGgoqPq48PjGlfxCqt+r3iuRb3cwZyHyfmuCPpIsnb37V10QNUzeggBy8aSkZb8k1xRci/6r+CAjjty/TQ/7gTMjD6VnQZfQ8k5N8ymT4dq//6Kpt1n8lfKKppAAAAAAAAAAAA" alt="Logo Desliza" decoding="async" />
-        <div>
-          <span class="proj-badge">ATIVO #46 · DPCorp · v1.1.3</span>
-          <h1 style="font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;line-height:1.15;">Desliza</h1>
-          <div class="mono" style="font-size:0.82rem;color:#94a3b8;margin-top:4px;">Android · Jogos &amp; Lógica</div>
-        </div>
-      </div>
-      <p style="font-size:1rem;color:#cbd5e1;line-height:1.7;margin-bottom:20px;">O clássico jogo do 15, sempre solucionável. Quebra-cabeça deslizante em 3×3, 4×4 e 5×5, com embaralhamento por movimentos válidos, desfazer de até 100 movimentos, temporizador e recordes por tamanho — 100% offline, sem conta e sem nuvem obrigatória.</p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;">
-        <a href="#manual" class="btn btn-cyan">📘 Manual de Uso Operacional</a>
-        <a class="btn btn-cyan" href="/solicitar-demonstracao.html?app=desliza">Solicite demonstração</a>
-        <a href="/status.html" class="btn btn-outline">Matriz de Status</a>
-        <a href="/contato.html" class="btn btn-outline">Falar com a DPCorp</a>
-      </div>
-
-      <div class="proj-cover-box proj-cover">
-        <img src="/assets/galeria/desliza/01.webp" alt="Desliza — tabuleiro 4×4 embaralhado" decoding="async" />
-      </div>
-    </section>
-
-    <section class="proj-card" style="margin-bottom:28px;">
-      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// O QUE É &amp; POR QUE FOI CRIADO</span>
-      <h2 style="margin-top:6px;">O que é o Desliza</h2>
-      <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;">O Desliza é o quebra-cabeça deslizante clássico com identidade própria de azulejos de água (azul-oceano): as peças numeradas começam embaralhadas e você desliza uma peça por vez para o espaço vazio, até deixá-las em ordem crescente, com o vazio na última casa.</p>
-      <p style="font-size:0.96rem;color:#cbd5e1;line-height:1.7;margin-top:12px;">O embaralhamento é feito por movimentos válidos a partir do tabuleiro resolvido — por isso todo puzzle tem solução garantida, sem armadilha. O jogo treina raciocínio espacial e planejamento: no 3×3 é um aquecimento, no 5×5 (24 peças) é um desafio de verdade. A referência “Como fica pronto” mostra o objetivo na tela.</p>
-      <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:12px;">Ativo #46 de 84 do ecossistema DPCorp · Android · Jogos &amp; Lógica · <a href="/status.html" style="color:#00f2fe;">ver na matriz de status</a>.</p>
-    </section>
-
-    <div class="proj-grid">
-      <section class="proj-card">
-        <h2 data-i18n="proj.sec.mod.h2">Principais Recursos &amp; Diferenciais</h2>
-        <ul class="proj-list">
-          <li>Nova identidade visual própria na v1.0.1: azulejos de água em azul-oceano, tema claro e monograma 15.</li>
-          <li>3 tamanhos: 3×3 (8 peças), 4×4 (15 peças) e 5×5 (24 peças)</li>
-          <li>Embaralhamento por movimentos válidos — todo puzzle é garantidamente solucionável</li>
-          <li>Toque na peça ao lado do vazio ou deslize o dedo na direção do movimento</li>
-          <li>Desfazer volta até 100 movimentos; temporizador e recordes por tamanho</li>
-          <li>Referência visual “Como fica pronto” com o tabuleiro resolvido</li>
-          <li>Configurações: tema claro/escuro, idioma (pt-BR/en/es) e verificação honesta de atualização</li>
-          <li>Perfil local opcional (SHA-256 com salt, só no aparelho) — nenhuma função exige conta</li>
-        </ul>
-      </section>
-
-      <section class="proj-card">
-        <h2 data-i18n="proj.sec.spec.h2">Especificações Técnicas</h2>
-        <p style="font-size:0.88rem;color:#94a3b8;margin-bottom:10px;">Artefato oficial registrado no Google Drive do Grupo DP:</p>
-        <div class="mono" style="padding:10px 12px;border-radius:10px;background:#050a14;border:1px solid rgba(0,242,254,0.2);color:#00f2fe;font-size:0.8rem;word-break:break-all;margin-bottom:16px;">DPDesliza-v1.0.4-SemAuth.apk</div>
-        <div class="mono" style="font-size:0.74rem;color:#94a3b8;text-transform:uppercase;">Stack &amp; Arquitetura</div>
-        <div class="stack-row">
-          <span class="stack-pill">JavaScript puro</span>
-          <span class="stack-pill">WebView + AndroidBridge</span>
-          <span class="stack-pill">Offline-First</span>
-          <span class="stack-pill">localStorage</span>
-          <span class="stack-pill">APK Assinado</span>
-        </div>
-      </section>
-    </div>
-
-    <section id="galeria" class="proj-card" style="margin-top:20px;">
-      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// GALERIA &amp; TELAS EM FUNCIONAMENTO (CLIQUE PARA AMPLIAR)</span>
-      <h2 style="margin-top:6px;" data-i18n="proj.sec.gal.h2">Telas &amp; Vitrine Visual</h2>
-      <div class="galeria-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px;">
-        <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/desliza/01.webp" alt="Desliza — jogo — tamanho, movimentos, tempo e peças numeradas" loading="lazy" decoding="async" style="width:100%;display:block;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">① Jogo — tamanho, movimentos, tempo e peças numeradas</figcaption></figure>
-        <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/desliza/02.webp" alt="Desliza — Manual — prints anotados botão a botão" loading="lazy" decoding="async" style="width:100%;display:block;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">② Manual — prints anotados botão a botão</figcaption></figure>
-        <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/desliza/03.webp" alt="Desliza — após deslizar — Desfazer, Embaralhar e como fica pronto" loading="lazy" decoding="async" style="width:100%;display:block;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">③ Após deslizar — Desfazer, Embaralhar e como fica pronto</figcaption></figure>
-        <figure class="gal-card" style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/desliza/04.webp" alt="Desliza — Configurações — tema, idioma, opções do jogo e atualizações" loading="lazy" decoding="async" style="width:100%;display:block;" /><figcaption class="mono" style="padding:10px 12px;font-size:0.74rem;color:#94a3b8;">④ Configurações — tema, idioma, opções do jogo e atualizações</figcaption></figure>
-      </div>
-    </section>
-    
-    
-    <section id="manual-visual" class="proj-card" style="margin-top:20px;">
-      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// MANUAL VISUAL ANOTADO</span>
-      <h2 style="margin-top:6px;">Manual visual anotado — botão a botão</h2>
-      <p style="color:#94a3b8;line-height:1.6;">Prints reais do aplicativo: os números sobre cada tela indicam o que cada botão faz. O mesmo manual, em português, inglês e espanhol, está dentro do app, na aba Manual.</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px;">
-        <figure style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/desliza/manual-01.webp" alt="Desliza — Manual visual anotado — O jogo — deslize e ordene" loading="lazy" decoding="async" style="width:100%;display:block;" /><figcaption style="padding:12px 14px;font-size:0.85rem;color:#cbd5e1;line-height:1.6;"><strong style="color:#f2b705;">O jogo — deslize e ordene</strong><ol style="margin:8px 0 0 18px;padding:0;"><li><b>Abas</b> — Jogar/Jogo, Recordes, Sobre e Manual, sempre no topo.</li><li><b>⚙ Configurações</b> — tema, idioma, opções do jogo e atualizações.</li><li><b>Manual</b> — este manual, com prints anotados e as regras do jogo.</li><li><b>Tamanho</b> — 3×3, 4×4 (o clássico jogo do 15) ou 5×5; sempre solucionável.</li><li><b>Movimentos e tempo</b> — ordene com o menor número de deslizes que conseguir.</li><li><b>Peças numeradas</b> — toque numa peça ao lado do espaço vazio para deslizá-la; ordene de 1 em diante, com o vazio no final.</li></ol></figcaption></figure>
-        <figure style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/desliza/manual-02.webp" alt="Desliza — Manual visual anotado — Após deslizar — controles e meta" loading="lazy" decoding="async" style="width:100%;display:block;" /><figcaption style="padding:12px 14px;font-size:0.85rem;color:#cbd5e1;line-height:1.6;"><strong style="color:#f2b705;">Após deslizar — controles e meta</strong><ol style="margin:8px 0 0 18px;padding:0;"><li><b>Desfazer</b> — volta o último deslize.</li><li><b>Embaralhar</b> — mistura as peças de novo, sempre com solução.</li><li><b>Como fica pronto</b> — o desenho final: números em ordem, linha a linha, vazio no canto.</li></ol></figcaption></figure>
-        <figure style="margin:0;background:#050a14;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;"><img src="/assets/galeria/desliza/manual-03.webp" alt="Desliza — Manual visual anotado — Configurações" loading="lazy" decoding="async" style="width:100%;display:block;" /><figcaption style="padding:12px 14px;font-size:0.85rem;color:#cbd5e1;line-height:1.6;"><strong style="color:#f2b705;">Configurações</strong><ol style="margin:8px 0 0 18px;padding:0;"><li><b>Aparência (tema)</b> — Escuro ou Claro, salvo neste aparelho.</li><li><b>Idioma</b> — Português, English ou Español: menus, jogo e este manual mudam na hora.</li><li><b>Opções do jogo</b> — vibrar a cada movimento das peças, se você quiser.</li><li><b>Verificar atualizações</b> — consulta o arquivo de versão próprio do app; ao abrir, ele também avisa sozinho se houver versão nova. Baixa da fonte autorizada e abre o instalador do Android (a confirmação final é do Android; seus dados ficam).</li><li><b>Fechar</b> — volta ao jogo (ao lado, <b>Redefinir preferências</b>; acima, <b>Limpar dados locais</b> e a versão instalada).</li></ol></figcaption></figure>
-      </div>
-    </section>
-    <section id="manual" class="proj-card" style="margin-top:20px;">
-      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// MANUAL DE USO OPERACIONAL</span>
-      <h2 style="margin-top:6px;" data-i18n="proj.sec.how.h2">Como Utilizar na Prática</h2>
-      <div class="manual-grid">
-        <div class="manual-step" data-i18n-html="proj.man.desliza.01"><strong>01 · Escolher o tamanho</strong><p>Toque em 3×3, 4×4 ou 5×5 no topo. Tabuleiros maiores são mais difíceis. O quebra-cabeça 4×4 já está embaralhado na tela ao abrir o app, sem conta e sem internet.</p></div>
-        <div class="manual-step" data-i18n-html="proj.man.desliza.02"><strong>02 · Mover uma peça</strong><p>Toque numa peça ao lado do espaço vazio — ela desliza para o vazio. Também dá para deslizar o dedo sobre o tabuleiro na direção do movimento. Só peças ao lado do vazio podem se mover.</p></div>
-        <div class="manual-step" data-i18n-html="proj.man.desliza.03"><strong>03 · O objetivo</strong><p>Deixe os números em ordem crescente, da esquerda para a direita e de cima para baixo, com o vazio na última casa. Veja “Como fica pronto” para conferir o tabuleiro resolvido.</p></div>
-        <div class="manual-step" data-i18n-html="proj.man.desliza.04"><strong>04 · Desfazer e embaralhar</strong><p>“Desfazer” volta o último movimento (até 100 movimentos). “Embaralhar” começa um puzzle novo no mesmo tamanho — sempre com solução garantida.</p></div>
-        <div class="manual-step" data-i18n-html="proj.man.desliza.05"><strong>05 · Vencer</strong><p>Ao completar, o jogo mostra movimentos e tempo — e guarda o recorde do tamanho. Tente bater seu recorde com menos movimentos.</p></div>
-        <div class="manual-step" data-i18n-html="proj.man.desliza.06"><strong>06 · Configurações</strong><p>Em Configurações (⚙), ajuste tema claro/escuro, idioma e verifique atualizações — o app nunca baixa nem instala nada sozinho.</p></div>
-      </div>
-    </section>
-    <section class="proj-card" style="margin-top:20px;">
-      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// MÓDULOS, DIFERENCIAIS E LIMITES</span>
-      <h2 style="margin-top:6px;" data-i18n="proj.sec.mod.h2">Módulos, diferenciais e limites</h2>
-      <div class="manual-grid">
-        <div class="manual-step"><strong>DIFERENCIAL 01</strong><p>Escrito do zero no padrão DPCorp: embaralhamento por movimentos válidos, que garante puzzle solucionável</p></div>
-        <div class="manual-step"><strong>DIFERENCIAL 02</strong><p>Sem base externa — nenhuma licença de terceiros se aplica ao código do jogo</p></div>
-        <div class="manual-step"><strong>DIFERENCIAL 03</strong><p>Três tamanhos com recordes separados e referência visual do objetivo</p></div>
-        <div class="manual-step"><strong>DIFERENCIAL 04</strong><p>Desfazer de até 100 movimentos para experimentar sem medo</p></div>
-      </div>
-      <p style="font-size:0.9rem;color:#94a3b8;line-height:1.6;margin-top:16px;">Limites honestos: as peças são números, sem imagens nem temas visuais. Não há dicas de solução — só o desfazer para voltar atrás. Não há multijogador: os recordes são só seus, neste aparelho. O download público está temporariamente indisponível: solicite uma demonstração para jogar offline, sem conta. Na primeira instalação, o Android pode pedir para permitir instalar apps desta fonte.</p>
-    </section>
-    <section class="proj-card" style="margin-top:20px;">
-      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// FICHA TÉCNICA</span>
-      <h2 style="margin-top:6px;" data-i18n="proj.sec.spec.h2">Ficha técnica</h2>
-      <table style="width:100%;border-collapse:collapse;font-size:0.9rem;color:#cbd5e1;">
-        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Versão</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">v1.1.3</span></td></tr>
-        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Pacote</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">br.com.dpcorp.dpdesliza</span></td></tr>
-        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Categoria</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);">Android · Jogos &amp; Lógica</td></tr>
-        <tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">Status</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);">Em produção · <a href="/status.html" style="color:#00f2fe;">matriz de status</a></td></tr>
-<tr><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);color:#94a3b8;">APK oficial</td><td style="padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.07);"><span class="mono">DPDesliza-v1.1.3-SemAuth.apk</span> · 2,26 MB · Android 24+ (alvo 34)</td></tr>
-        <tr><td style="padding:10px 14px;color:#94a3b8;">Download</td><td style="padding:10px 14px;"><a class="btn btn-cyan" href="/solicitar-demonstracao.html?app=desliza">Solicite demonstração</a> · v1.1.3 · 2,26 MB · grátis, sem conta. O manual de uso está nesta página.</td></tr>
-      </table>
-    </section>
-    <section class="proj-card" style="margin-top:20px;">
-      <span class="mono" style="font-size:0.74rem;color:#00f2fe;letter-spacing:0.08em;">// OUTROS PROJETOS DESTA FRENTE</span>
-      <h2 style="margin-top:6px;" data-i18n="proj.sec.rel.h2">Outros projetos desta frente</h2>
-      <div class="manual-grid">
-        <div class="manual-step"><strong><a href="/projetos/dobra.html" style="color:#00f2fe;text-decoration:none;">Dobra! →</a></strong><p>O clássico 2048: some as peças no tabuleiro 4×4, chegue ao 2048 e continue além.</p></div>
-        <div class="manual-step"><strong><a href="/projetos/grade-nove.html" style="color:#00f2fe;text-decoration:none;">Grade Nove →</a></strong><p>Sudoku 9×9 com gerador próprio e solução única — 3 dificuldades, modo notas e recordes por dificuldade.</p></div>
-        <div class="manual-step"><strong><a href="/projetos/lembra.html" style="color:#00f2fe;text-decoration:none;">Lembra! →</a></strong><p>Jogo da memória com 3 tamanhos de tabuleiro, timer e recordes por nível — 100% offline.</p></div>
-        <div class="manual-step"><strong><a href="/projetos/sabe-mais.html" style="color:#00f2fe;text-decoration:none;">Sabe Mais →</a></strong><p>Quiz de conhecimentos gerais em português: 8 categorias, 3 dificuldades, timer e recordes.</p></div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <img src="/assets/logo-mark.webp" alt="Emblema DPCorp" decoding="async" />
-        <div><strong style="color:var(--text-primary);">DPCorp</strong> · Grupo DP. Todos os direitos reservados.</div>
-      </div>
-      <div class="footer-links">
-        <a href="/">Início</a>
-        <a href="/sobre.html">Sobre</a>
-        <a href="/aplicativos.html">Projetos</a>
-        <a href="/engenharia.html">Engenharia</a>
-        <a href="/status.html">Status</a>
-        <a href="/contato.html">Contato</a>
-        <a href="/privacidade.html">Privacidade</a>
-        <a href="/termos.html">Termos</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="/assets/js/nav.js?v=10" defer></script>
-  <script src="/assets/js/i18n.js?v=11" defer></script>
-  <script src="/assets/js/portal-ux.js?v=3" defer></script>
-  <script src="/assets/js/portal-dynamic-loader.js?v=2" defer></script>
-  <script src="/js/dpcorp-local-auth.js"></script>
-  <script src="/data/card-art.js?v=6"></script>
-<script src="/assets/js/dp-padrao.js?v=1" defer></script>
-<script src="/assets/js/dp-moderno.js?v=1" defer></script>
-<script src="/assets/js/dp-padrao-2026.js?v=11" defer></script><section id="dp-lojas-jogo" style="max-width:900px;margin:28px auto;padding:22px;border:2px solid #f2b705;border-radius:20px;text-align:center"><h2>🎮 Baixe nas lojas</h2><p>Este jogo da marca <b>DP Games</b> está publicado e pode ser baixado nas lojas abaixo. O portal não hospeda APK direto.</p><a href="https://danilobeer.itch.io/desliza" target="_blank" rel="noopener" style="display:inline-block;background:#fa5c5c;color:#fff;font-weight:800;border-radius:999px;padding:12px 20px;text-decoration:none;margin:4px">▶ Baixar no itch.io</a></section></body>
-</html>
+</style></head><body>
+<div id="abertura"><img src="/assets/logos/desliza.webp" alt=""></div>
+<script>if(new URLSearchParams(location.search).has('print'))document.getElementById('abertura').style.display='none'</script>
+<header><div class="hlogo"><img src="/assets/logos/desliza.webp" alt=""><div>Desliza</div></div><nav><a href="/">Início</a><a href="/games.html">Games</a><a href="/aplicativos.html">Aplicativos</a><a href="/novelinhas.html">Novelinhas</a><a href="/editora.html">Editora</a><a href="/portfolio.html">Marcas</a><a href="/sobre.html">Sobre</a></nav>
+<div class="busca">⌕ Buscar no portal…</div></header>
+<div class="wrap"><div class="lat esquerda"><div class="adbox" data-slot="desliza-lateral-esquerda-1" style="height:600px;background:#0b2a5bcc"><span class="mega">📣</span>Publicidade<small>160 × 600</small><span>▭</span></div><div class="adbox" data-slot="desliza-lateral-esquerda-2" style="height:300px;background:#3b0764cc"><span class="mega">📣</span>Publicidade<small>160 × 300</small><span>▭</span></div><div class="adbox" data-slot="desliza-lateral-esquerda-3" style="height:200px;background:#052e2bcc"><span class="mega">📣</span>Publicidade<small>160 × 200</small><span>▭</span></div><div class="adbox" data-slot="desliza-lateral-esquerda-4" style="height:300px;background:#431407cc"><span class="mega">📣</span>Publicidade<small>160 × 300</small><span>▭</span></div><div class="adbox" data-slot="desliza-lateral-esquerda-5" style="height:200px;background:#172554cc"><span class="mega">📣</span>Publicidade<small>160 × 200</small><span>▭</span></div></div><div class="lat direita"><div class="adbox" data-slot="desliza-lateral-direita-1" style="height:600px;background:#0b2a5bcc"><span class="mega">📣</span>Publicidade<small>160 × 600</small><span>▭</span></div><div class="adbox" data-slot="desliza-lateral-direita-2" style="height:300px;background:#3b0764cc"><span class="mega">📣</span>Publicidade<small>160 × 300</small><span>▭</span></div><div class="adbox" data-slot="desliza-lateral-direita-3" style="height:200px;background:#052e2bcc"><span class="mega">📣</span>Publicidade<small>160 × 200</small><span>▭</span></div><div class="adbox" data-slot="desliza-lateral-direita-4" style="height:300px;background:#431407cc"><span class="mega">📣</span>Publicidade<small>160 × 300</small><span>▭</span></div><div class="adbox" data-slot="desliza-lateral-direita-5" style="height:200px;background:#172554cc"><span class="mega">📣</span>Publicidade<small>160 × 200</small><span>▭</span></div></div><main>
+<section class="hero"><div>
+<span class="tag">✦ JOGO OFICIAL DPCORP</span>
+<h1>Desliza<br><em>em um só lugar</em></h1><p class="sub">Quebra-cabeça deslizante offline: o clássico jogo do 15 em 3×3, 4×4 e 5×5, sempre solucionável — desfazer, timer e recordes por tamanho, sem conta e sem nuvem obrigatória.</p>
+<div class="btns"><a class="btn" href="mailto:grupodpcore@gmail.com?subject=Demonstra%C3%A7%C3%A3o%20Desliza">Solicitar demonstração</a>
+<a class="btn2" href="#galeria">👁 Ver galeria</a></div>
+<span class="nota">🛡 Sem baixar APK • Acesso por convite • Web + Android</span>
+</div>
+<div class="icone"><div class="quadro"><img src="/assets/logos/desliza.webp" alt="Logo Desliza"></div>
+<h3>Desliza<small>DPCorp • Android · Jogos &amp; Lógica</small></h3><p>★★★★★ avalie no portal</p></div>
+<div class="phone"><img src="/assets/galeria/desliza/01.webp" alt="Interface real de Desliza"></div>
+<div class="iface">Interface do jogo<br>• Android e Web</div>
+</section>
+<section class="ficha"><h2>Ficha técnica</h2><div class="fgrid"><div><span class="ic">▤</span><small>Versão</small><b>v1.1.3</b></div><div><span class="ic">⤓</span><small>Tamanho</small><b>5.02 MB</b></div><div><span class="ic">▦</span><small>Categoria</small><b>Android · Jogos &amp; Lógica</b></div><div><span class="ic">▭</span><small>Compatibilidade</small><b>Android • Web</b></div><div><span class="ic">↻</span><small>Atualizações</small><b>ao abrir o app</b></div><div><span class="ic">👤</span><small>Acesso</small><b>por convite</b></div><div><span class="ic">🛡</span><small>Sem APK</small><b>demonstração</b></div><div><span class="ic">⚡</span><small>Leve e rápido</small><b>offline</b></div></div></section>
+<section class="galeria" id="galeria"><div class="ghead"><div><h2>Galeria de prints</h2>
+<div class="gsub">Telas reais do jogo Desliza</div></div><a class="vertodas" href="#galeria">Ver todas as telas →</a></div>
+<div class="ggrid"><figure><img loading="lazy" style="object-position:0 0%" src="/assets/galeria/desliza/01.webp" alt="Tela real de Desliza"><figcaption>Tela real</figcaption></figure><figure><img loading="lazy" style="object-position:0 38%" src="/assets/galeria/desliza/02.webp" alt="Tela real de Desliza"><figcaption>Tela real</figcaption></figure><figure><img loading="lazy" style="object-position:0 62%" src="/assets/galeria/desliza/03.webp" alt="Tela real de Desliza"><figcaption>Tela real</figcaption></figure><figure><img loading="lazy" style="object-position:0 85%" src="/assets/galeria/desliza/04.webp" alt="Tela real de Desliza"><figcaption>Tela real</figcaption></figure></div></section>
+<section class="manual"><div><h2>Manual do jogo Desliza — botão a botão</h2>
+<div class="msub">O que cada botão e recurso faz dentro do jogo</div><ol><li><span class="mk">✓</span>3 tamanhos: 3×3 (8 peças), 4×4 (15 peças) e 5×5 (24 peças)</li><li><span class="mk">✓</span>Embaralhamento por movimentos válidos — todo puzzle é garantidamente solucionável</li><li><span class="mk">✓</span>Toque na peça ao lado do vazio ou deslize o dedo na direção do movimento</li><li><span class="mk">✓</span>Desfazer volta até 100 movimentos; temporizador e recordes por tamanho</li><li><span class="mk">✓</span>Referência visual “Como fica pronto” com o tabuleiro resolvido</li><li><span class="mk">✓</span>Configurações: tema claro/escuro, idioma (pt-BR/en/es) e verificação honesta de atualização</li></ol></div>
+<div class="mwrap"><div class="mphone"><img src="/assets/galeria/desliza/02.webp" alt="Tela real de Desliza"></div>
+<div class="mlabel">— Tela real, sem anotação</div></div></section>
+<section class="cta"><div><h2>Quer testar antes de todo mundo?</h2>
+<p>Solicite seu acesso e receba o convite para conhecer Desliza na web ou no Android. Sem baixar APK.</p>
+<a class="btn" href="mailto:grupodpcore@gmail.com?subject=Demonstra%C3%A7%C3%A3o%20Desliza">Solicitar demonstração →</a>
+<div class="mini">✓ Resposta em até 1 dia útil • Vagas limitadas</div></div>
+<div class="logos"><img src="/assets/logos/desliza.webp" alt=""><div class="nome">Desliza<small>DPCorp • Android · Jogos &amp; Lógica</small></div></div>
+</section>
+<div class="adbar" data-slot="desliza-970"><span>📣&nbsp; Espaço reservado para anúncio</span><span>Publicidade • 970 × 90&nbsp; ⛶</span></div>
+<div class="adnat" data-slot="desliza-nativo"><span>📣 Espaço reservado para anúncio</span><small>Nativo • 970 × 250&nbsp; ⛶</small></div>
+</main></div>
+<footer><span class="flogo">DP<span>Corp</span></span><span>© 2026 DPCorp • Todos os direitos reservados.</span>
+<nav><a href="/">Início</a><a href="/games.html">Games</a><a href="/aplicativos.html">Aplicativos</a><a href="/novelinhas.html">Novelinhas</a><a href="/editora.html">Editora</a><a href="/portfolio.html">Marcas</a><a href="/sobre.html">Sobre</a></nav></footer>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{})</script>
+<script src="/assets/js/dp-adsterra.js?v=37" defer></script>
+</body></html>

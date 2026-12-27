@@ -1,351 +1,150 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<script>try{var p=localStorage.getItem("dpcorp_theme")||"auto";var d=p==="dark"||(p==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-dp-theme",d?"dark":"light")}catch(e){}</script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DP Retail Suite (EscalaFlow + GiroSync) — Ecossistema DPCorp</title>
-  <meta name="description" content="Unifica o motor de escalas 5x2 (EscalaFlow) com a auditoria de estoque e validade (GiroSync), disparando alertas automáticos de reposição e vencimento para o turno ativo via FalaPro." />
-  <meta name="theme-color" content="#0a1a16" />
-  <link rel="canonical" href="https://danilobeer.github.io/projetos/dp-retail-suite" />
-  <meta property="og:type" content="article" />
-  <meta property="og:title" content="DP Retail Suite (EscalaFlow + GiroSync) — DPCorp · Grupo DP" />
-  <meta property="og:description" content="Inteligência integrada de turnos 5x2, giro FEFO e prevenção de perdas no varejo." />
-  <meta property="og:image" content="https://danilobeer.github.io/assets/og/og-dp-retail-suite.webp" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root { --bg:#03060d; --card:#0b1221; --text:#f3f5f8; --muted:#94a3b8; --accent:#00F2FE; --border:rgba(255,255,255,0.08); }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; line-height:1.65; padding:36px 24px 80px; }
-    .mono { font-family:'JetBrains Mono',monospace; }
-    .wrap { max-width:1040px; margin:0 auto; }
-    .top-nav { display:flex; justify-content:space-between; align-items:center; padding-bottom:24px; border-bottom:1px solid var(--border); margin-bottom:36px; }
-    .top-nav a { color:var(--accent); text-decoration:none; font-family:'JetBrains Mono',monospace; font-size:0.85rem; }
-    .badge { display:inline-block; padding:6px 12px; border-radius:999px; background:rgba(0,242,254,0.08); border:1px solid var(--accent); color:var(--accent); font-size:0.75rem; font-weight:700; margin-bottom:14px; }
-    h1 { font-size:clamp(2rem,4vw,2.8rem); font-weight:800; line-height:1.15; margin-bottom:14px; }
-    .lead { font-size:1.08rem; color:var(--muted); max-width:820px; margin-bottom:32px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; margin-bottom:36px; }
-    .mod-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px; }
-    .mod-card p { margin-top:8px; color:var(--text); font-size:0.94rem; }
-    .notice { background:#070d19; border:1px dashed var(--accent); border-radius:16px; padding:22px 26px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; }
-    .btn { display:inline-block; padding:11px 18px; border-radius:10px; background:var(--accent); color:#03060d; font-weight:700; text-decoration:none; font-size:0.9rem; }
-  
-    /* Manual completo — passos numerados (padrão do portal: #03060D / #00F2FE) */
-    .manual-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .manual-step { background: linear-gradient(180deg, rgba(0,242,254,0.06) 0%, rgba(12,18,32,0.98) 100%); border: 1px solid rgba(0,242,254,0.22); border-radius: 16px; padding: 22px 24px; }
-    .manual-step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-    .manual-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 8px; background: rgba(0,242,254,0.14); border: 1px solid rgba(0,242,254,0.36); color: #00F2FE; flex-shrink: 0; }
-    .manual-step h3 { font-size: 1rem; }
-    .manual-step p { font-size: 0.9rem; color: var(--text-secondary, #94a3b8); }
-    .manual-step ul { margin-top: 8px; padding-left: 18px; color: var(--text-secondary, #94a3b8); font-size: 0.87rem; display: grid; gap: 4px; }
-    @media (max-width: 720px) { .manual-steps { grid-template-columns: 1fr; } }
-  </style>
-  <link rel="stylesheet" href="/assets/css/main.css?v=2" />
-
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "DP Retail Suite (EscalaFlow + GiroSync)",
-  "description": "Unifica o motor de escalas 5x2 (EscalaFlow) com a auditoria de estoque e validade (GiroSync), disparando alertas automáticos de reposição e vencimento para o turno ativo via FalaPro.",
-  "url": "https://danilobeer.github.io/projetos/dp-retail-suite",
-  "applicationCategory": "SoftwareApplication",
-  "operatingSystem": "Android",
-  "isAccessibleForFree": true,
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "BRL"
-  },
-  "author": {
-    "@type": "Person",
-    "name": "Danilo"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "DPCorp — Grupo DP",
-    "url": "https://danilobeer.github.io/"
-  },
-  "softwareVersion": "1.3.0"
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>DP Retail Suite (EscalaFlow + GiroSync) — Ecossistema DPCorp</title><meta name="description" content="Unifica o motor de escalas 5x2 (EscalaFlow) com a auditoria de estoque e validade (GiroSync), disparando alertas automáticos de reposição e vencimento para o turno ativo via FalaPro." /><link rel="canonical" href="https://danilobeer.github.io/projetos/dp-retail-suite" /><meta property="og:type" content="article" /><meta property="og:title" content="DP Retail Suite (EscalaFlow + GiroSync) — DPCorp · Grupo DP" /><meta property="og:description" content="Inteligência integrada de turnos 5x2, giro FEFO e prevenção de perdas no varejo." /><meta property="og:image" content="https://danilobeer.github.io/assets/og/og-dp-retail-suite.webp" /><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9209781354318912" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box;margin:0;font-family:Inter,system-ui,Arial,sans-serif}
+body{background:#030a18;color:#fff;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+#abertura{position:fixed;inset:0;background:#030a18;z-index:99;display:grid;place-items:center;animation:sai .5s ease .85s forwards}
+#abertura img{width:120px;height:120px;border-radius:28px;animation:zoom .85s ease both;box-shadow:0 0 60px #f59e0b55}
+@keyframes zoom{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes sai{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#abertura{display:none}}
+header{height:54px;display:flex;align-items:center;gap:30px;padding:0 34px;background:#050d20;border-bottom:1px solid #ffffff1f;position:sticky;top:0;z-index:20}
+.hlogo{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:900;white-space:nowrap}
+.hlogo img{width:34px;height:34px;border-radius:9px}
+.hlogo span{color:#f59e0b}.hlogo small{display:block;font-size:7.5px;letter-spacing:2.4px;color:#cbd5e1;font-weight:700}
+nav{display:flex;gap:24px;font-size:13px;color:#e2e8f0;margin-left:auto;white-space:nowrap}
+nav b{color:#fff;border-bottom:2px solid #f59e0b;padding-bottom:4px}
+.busca{border:1px solid #ffffff33;border-radius:7px;padding:6px 12px;font-size:11.5px;color:#94a3b8;width:170px}
+.social{font-size:13px;letter-spacing:7px;color:#e2e8f0;white-space:nowrap}
+.wrap{position:relative;max-width:1600px;margin:0 auto}
+main{width:min(1160px,calc(100% - 400px));margin:0 auto;padding:16px 0 6px}
+.lat{position:absolute;top:16px;width:160px;display:flex;flex-direction:column;gap:14px;z-index:2}
+.lat.esquerda{left:26px}.lat.direita{right:26px}
+.adbox{width:160px;height:200px;border:1.5px dashed #ffffff3d;border-radius:12px;background:#071228cc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#cbd5e1;font-size:13px;text-align:center;line-height:1.35}
+.adbox .mega{font-size:26px}.adbox small{color:#94a3b8;font-size:11.5px}
+.hero{position:relative;display:grid;grid-template-columns:438px 1fr 244px;gap:8px;align-items:center;
+ background:radial-gradient(560px 300px at 62% 38%,#f59e0b38,transparent 70%),radial-gradient(420px 260px at 88% 20%,#2563eb30,transparent 70%),linear-gradient(120deg,#060f26,#030a18 75%);
+ border:1px solid #ffffff1c;border-radius:16px;padding:26px 34px;min-height:356px;overflow:visible}
+.tag{display:inline-block;border:1px solid #f59e0b88;color:#e7f6ee;border-radius:6px;padding:4px 10px;font-size:10.5px;font-weight:800;letter-spacing:1.2px;background:#00000055}
+h1{font-size:47px;line-height:1.04;margin:14px 0 12px;font-weight:900;letter-spacing:-.5px}
+h1 em{font-style:normal;color:#f59e0b}
+.sub{color:#dbe4f0;font-size:15px;line-height:1.5;max-width:360px}
+.btns{display:flex;gap:12px;margin:20px 0 12px;position:relative}
+.btn{background:linear-gradient(90deg,#f59e0b,#ef4444);padding:13px 22px;border-radius:9px;font-weight:800;font-size:14.5px;position:relative;box-shadow:0 8px 24px #f59e0b44}
+.btn2{border:1px solid #ffffff44;padding:12px 20px;border-radius:9px;font-weight:700;font-size:14px;background:#00000044}
+.nota{font-size:12px;color:#cbd5e1;position:relative;display:inline-block}
+.icone{text-align:center;position:relative;justify-self:center}
+.icone .quadro{position:relative;width:196px;height:196px;margin:0 auto;border-radius:44px;padding:14px;background:linear-gradient(160deg,#f59e0b33,#00000066);border:2px solid #f59e0b;box-shadow:0 0 54px #f59e0b66,inset 0 0 34px #f59e0b33}
+.icone .quadro img{width:100%;height:100%;object-fit:contain;border-radius:32px}
+.icone h3{margin-top:12px;font-size:19px}.icone h3 small{display:block;font-size:11px;color:#cbd5e1;font-weight:600;margin-top:2px}
+.icone p{color:#fbbf24;font-size:12.5px;margin-top:5px}
+.phone{justify-self:center;width:206px;height:412px;border:8px solid #141c30;border-radius:36px;overflow:hidden;transform:rotate(4deg);box-shadow:0 26px 54px #000c;background:#0a1128;position:relative;z-index:3}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.iface{position:absolute;right:266px;bottom:14px;z-index:4;font-size:11.5px;color:#dbe4f0;line-height:1.45}
+.ficha{margin-top:14px;background:#060f24;border:1px solid #ffffff1c;border-radius:14px;padding:16px 22px 18px}
+.ficha h2,.galeria h2,.manual h2{font-size:19px}
+.fgrid{display:grid;grid-template-columns:repeat(8,1fr);margin-top:14px}
+.fgrid div{border-right:1px solid #ffffff1a;padding:2px 12px;text-align:center}
+.fgrid div:last-child{border-right:0}
+.fgrid .ic{font-size:21px;display:block;margin-bottom:6px;color:#e2e8f0}
+.fgrid small{color:#cbd5e1;display:block;font-size:11px;line-height:1.4}
+.fgrid b{font-size:12.5px;display:block;margin-top:2px;line-height:1.35}
+.galeria{margin-top:20px}
+.ghead{display:flex;justify-content:space-between;align-items:flex-end}
+.galeria .gsub{color:#94a3b8;font-size:12px;margin-top:3px}
+.vertodas{color:#f59e0b;font-size:13px;font-weight:700}
+.ggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:14px}
+.ggrid figure{position:relative}
+.ggrid img{width:100%;height:122px;object-fit:cover;object-position:top;border-radius:10px;border:1px solid #ffffff2a;display:block}
+.ggrid figcaption{font-size:12px;color:#dbe4f0;margin-top:7px}
+.ggrid figcaption small{display:block;color:#94a3b8;font-size:11px}
+.manual{margin-top:22px;display:grid;grid-template-columns:1fr 330px;gap:30px;align-items:start}
+.manual .msub{color:#94a3b8;font-size:12.5px;margin:4px 0 14px}
+.manual ol{list-style:none;padding:0}
+.manual li{margin:9px 0;color:#e2e8f0;font-size:13.5px;line-height:1.45}
+.manual li .mk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#2563eb);margin-right:10px;font-size:11.5px;vertical-align:-5px}
+.mphone{position:relative;justify-self:center;width:190px;height:296px;border:7px solid #141c30;border-radius:30px;overflow:hidden;box-shadow:0 20px 44px #000b;background:#0a1128}
+.mphone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.mwrap{position:relative}
+.mlabel{position:absolute;right:-6px;top:44px;font-size:11.5px;color:#dbe4f0;white-space:nowrap}
+.cta{margin-top:20px;border-radius:14px;padding:22px 30px;background:radial-gradient(480px 200px at 78% 50%,#f59e0b40,transparent 70%),linear-gradient(90deg,#071a33,#04101f);border:1px solid #f59e0b55;display:flex;justify-content:space-between;align-items:center;gap:24px;position:relative}
+.cta h2{font-size:25px}.cta p{color:#dbe4f0;font-size:13.5px;margin:7px 0 14px;line-height:1.5;max-width:520px}
+.cta .mini{font-size:11.5px;color:#a7f3c9;margin-top:9px}
+.cta .logos{display:flex;align-items:center;gap:26px}
+.cta .logos img{width:74px;height:74px;border-radius:18px;border:2px solid #f59e0b;box-shadow:0 0 30px #f59e0b55}
+.cta .logos .nome{font-size:26px;font-weight:900}.cta .logos .nome span{color:#f59e0b}
+.cta .logos .nome small{display:block;font-size:10px;color:#cbd5e1;font-weight:600;letter-spacing:1px}
+.adbar{margin:14px auto 0;width:min(970px,100%);height:64px;border:1.5px dashed #ffffff38;border-radius:10px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;color:#cbd5e1;font-size:13px;background:#060f24}
+.adnat{margin:14px auto 0;width:min(970px,100%);height:104px;border:1.5px dashed #ffffff38;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#cbd5e1;font-size:13px;background:#060f24}
+.adnat small{color:#94a3b8;font-size:11.5px}
+footer{display:flex;gap:26px;align-items:center;padding:16px 34px;color:#94a3b8;font-size:12px;border-top:1px solid #ffffff1c;margin-top:18px}
+footer .flogo{font-size:17px;font-weight:900;color:#fff}footer .flogo span{color:#f59e0b}
+footer nav{margin-left:auto;gap:18px;font-size:12px}
+.chips{display:none}
+@media(max-width:760px){
+ header{padding:0 16px;gap:14px}nav,.busca,.social{display:none}
+ .lat{display:none}main{width:100%;padding:12px 14px 4px}
+ .hero{grid-template-columns:1fr 118px;padding:20px 18px;min-height:0;gap:10px}
+ h1{font-size:31px}.sub{font-size:13px}
+ .icone .quadro{width:112px;height:112px;border-radius:28px;padding:9px}
+ .icone h3{font-size:14px}.icone p{font-size:10.5px}
+ .phone,.iface{display:none}
+ .btns{grid-column:1/-1;margin:6px 0 8px}.btn{flex:1;text-align:center}.btn2{display:none}
+ .nota{grid-column:1/-1}
+ .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
+ .chips div{border:1px solid #ffffff22;border-radius:11px;padding:11px 6px;text-align:center;font-size:11px;color:#dbe4f0;line-height:1.35;background:#060f24}
+ .chips .ic{font-size:19px;display:block;margin-bottom:5px}
+ .chips b{color:#f59e0b;font-size:15px;display:block}
+ .fgrid{grid-template-columns:repeat(2,1fr);gap:14px 0}
+ .fgrid div{text-align:left;border-right:0;padding:0 8px}
+ .ggrid{grid-template-columns:repeat(3,1fr);gap:10px}
+ .ggrid figure:nth-child(4){display:none}
+ .ggrid img{height:86px}.ggrid figcaption{font-size:10.5px}
+ .manual{grid-template-columns:1fr;gap:6px}
+ .mwrap{display:none}
+ .cta{flex-direction:column;align-items:stretch;padding:20px}
+ .cta .logos{display:none}.cta .btn{text-align:center}
+ .adnat{height:150px}
+ footer{padding:14px 16px;flex-wrap:wrap}
 }
-  </script>
-
-
-<style id="identidade-app">
-/* identidade-app 16/12/2026 — paleta do logo oficial de dp-retail-suite */
-:root{--app-ink:#0a1a16;--app-accent:#0d9488;--app-accent2:#f59e0b;--app-paper:#eef7f4;--app-soft:#e7f4f3;--app-line:#bbe1de}
-html{scroll-behavior:smooth}
-body{background:linear-gradient(180deg,#eef7f4 0%,#ffffff 520px)!important;color:#0a1a16!important}
-.proj-wrap,.wrap,main.contain{color:#0a1a16}
-.proj-hero,.hero{background:linear-gradient(135deg,#0a1a16 0%,#0b3c36 58%,#085c54 130%)!important;border:1px solid #bbe1de!important;border-radius:26px!important;box-shadow:0 24px 60px -24px #09171455!important;color:#fff!important;padding:36px!important}
-.proj-hero h1,.hero h1{color:#fff!important;letter-spacing:-.02em}
-.proj-hero p,.hero p{color:rgba(255,255,255,.88)!important}
-.proj-hero a:not(.btn){color:#faca79!important}
-.proj-head img,.hero>img,.hero img:first-of-type{width:88px!important;height:88px!important;border-radius:22px!important;border:2px solid rgba(255,255,255,.35)!important;box-shadow:0 12px 30px -10px rgba(0,0,0,.55)}
-.proj-badge,.badge,.pill,.tag{background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.35)!important}
-.proj-card,.card,.feat-card,.step-card,.mod-card,.rel-card,.scope-box,.ficha{background:#fff!important;border:1px solid #bbe1de!important;border-radius:20px!important;box-shadow:0 10px 34px -18px #09171455!important;color:#0a1a16!important}
-.proj-card h2,.card h2,.feat-card h3,.step-card h3,section>h2{color:#0a1a16!important}
-.proj-card p,.card p,.proj-list li,.feat-card p,td,figcaption,.legenda{color:#4f5a57!important}
-.proj-card .mono,.mono,.proj-kicker,.kicker,.eyebrow{color:#085c54!important}
-.proj-card span[style],.proj-card a[style],.card span[style]{color:#085c54!important}
-.proj-card p[style],.proj-card li[style]{color:#4f5a57!important}
-.proj-hero .mono{color:#faca79!important}
-a{color:#085c54}
-.hero a,.proj-hero a{color:#ffffff!important} .hero a.btn,.proj-hero a.btn{color:#ffffff!important}
-.btn-cyan,.btn-primary,a.btn{background:linear-gradient(135deg,#0d9488,#f59e0b)!important;color:#ffffff!important;border:none!important;border-radius:999px!important;font-weight:800!important;box-shadow:0 10px 24px -10px #09171455!important}
-.btn-outline{background:transparent!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.55)!important;border-radius:999px!important}
-.proj-card .btn-outline,.card .btn-outline{color:#085c54!important;border-color:#0d9488!important}
-.stack-pill,.swatch{background:#e7f4f3!important;color:#085c54!important;border:1px solid #bbe1de!important}
-.gal-card,.manual-fig{background:#e7f4f3!important;border:1px solid #bbe1de!important;border-radius:16px!important;overflow:hidden}
-.manual-badge,.pin-badge,.manual-step-head .manual-badge{background:#0d9488!important;color:#ffffff!important}
-.manual-step{border-left:3px solid #0d9488!important}
-.spec-row{border-bottom:1px solid #bbe1de!important}
-table td{border-bottom:1px solid #bbe1de!important}
-.proj-cover img,.proj-cover-box img{border-radius:18px!important;border:1px solid rgba(255,255,255,.25)!important}
-::selection{background:#0d9488;color:#ffffff}
-
-/* largura, leitura e galeria (exemplo Proa Livre 16/12) */
-html,body{overflow-x:hidden!important}
-body{font-size:17px!important;line-height:1.65!important}
-main,.proj-wrap,.wrap,.contain{max-width:1120px!important;margin-left:auto!important;margin-right:auto!important;width:100%!important;box-sizing:border-box}
-p,li,td{font-size:1.02rem!important;line-height:1.7!important}
-h1{font-size:clamp(2rem,5vw,3rem)!important} h2{font-size:clamp(1.35rem,3vw,1.7rem)!important}
-img{max-width:100%!important;height:auto}
-figure img{width:100%!important}
-.galeria-grid,.gallery-grid,.manual-grid,.proj-grid,.feats-grid,.steps-grid,.spec-grid,.scope-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))!important;gap:16px!important}
-.card>figure,.proj-card>figure{display:inline-block!important;width:calc(50% - 14px)!important;vertical-align:top!important;margin:6px!important;box-sizing:border-box}
-table{max-width:100%!important} pre,code{overflow-x:auto!important;max-width:100%}
-@media(max-width:700px){body{font-size:16.5px!important}main,.proj-wrap{padding:18px 14px 56px!important}
-.galeria-grid,.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
-.manual-grid,.proj-grid,.feats-grid,.steps-grid{grid-template-columns:minmax(0,1fr)!important}
-.card>figure,.proj-card>figure{width:calc(50% - 10px)!important;margin:4px!important}
-figcaption,.legenda{font-size:.86rem!important;line-height:1.5!important}}
-@media(max-width:640px){.proj-hero,.hero{padding:24px 18px!important;border-radius:20px!important}.proj-head img{width:68px!important;height:68px!important}}
-</style>
-<link rel="stylesheet" href="/assets/css/dp-padrao.css?v=1" />
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9209781354318912" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="/assets/css/dp-padrao-2026.css?v=8"></head>
-<body>
-  <div class="wrap">
-    <div class="top-nav">
-      <a href="/">← Voltar ao Portal DPCorp</a>
-      <span class="mono" style="color:var(--muted);font-size:0.78rem;">SUÍTE · br.com.dpcorp.retailsuite</span>
-    </div>
-    <span class="badge mono">// IA, SAAS & GESTÃO OPERACIONAL</span>
-    <h1>DP Retail Suite (EscalaFlow + GiroSync)</h1>
-    <p class="lead">Unifica o motor de escalas 5x2 (EscalaFlow) com a auditoria de estoque e validade (GiroSync), disparando alertas automáticos de reposição e vencimento para o turno ativo via FalaPro.</p>
-
-    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px;">
-      <a href="#manual" class="btn">📘 Manual de uso</a>
-      <a href="/status.html" class="btn" style="background:transparent;border:1px solid var(--border);color:var(--text);">Matriz de status</a>
-      <a href="/contato.html" class="btn" style="background:transparent;border:1px solid var(--border);color:var(--text);">Falar com a DPCorp</a>
-    </div>
-
-    <h2 style="font-size:1.35rem;margin-bottom:16px;">Arquitetura &amp; Módulos Principais</h2>
-    <div class="grid">
-          <div class="mod-card"><span class="mono" style="color:#00F2FE;font-size:0.75rem;">MÓDULO 01</span><p>Painel Multi-Loja SaaS (Freemium até 5 colaboradores / Pro / Enterprise)</p></div>
-          <div class="mod-card"><span class="mono" style="color:#00F2FE;font-size:0.75rem;">MÓDULO 02</span><p>Gatilho Cruzado FEFO -> Escala: lote próximo do vencimento cria tarefa imediata no turno ativo</p></div>
-          <div class="mod-card"><span class="mono" style="color:#00F2FE;font-size:0.75rem;">MÓDULO 03</span><p>Alerta Crítico Ramal 200 via FalaPro para líderes de seção</p></div>
-          <div class="mod-card"><span class="mono" style="color:#00F2FE;font-size:0.75rem;">MÓDULO 04</span><p>Relatório Preditivo de Ruptura e Quebra Operacional</p></div>
-    </div>
-
-    <h2 style="font-size:1.35rem;margin-bottom:16px;" data-i18n="proj.sec.ctx.h2">O que é</h2>
-    <p style="color:var(--muted);max-width:820px;margin-bottom:12px;">A DP Retail Suite não é um aplicativo único: é a integração operacional entre dois ativos do grupo — o <strong>EscalaFlow 5x2</strong>, motor de escalas, e o <strong>GiroSync Global</strong>, auditoria de estoque e validade — com alertas ao turno ativo via <strong>FalaPro</strong>.</p>
-    <p style="color:var(--muted);max-width:820px;margin-bottom:32px;">Na prática, a suíte liga o turno (quem trabalha) ao estoque (o que vence): o lote próximo do vencimento vira tarefa do turno ativo, e o risco de ruptura vira alerta ao líder de seção — antes de virar perda.</p>
-
-    <h2 style="font-size:1.35rem;margin-bottom:16px;">Componentes da suíte</h2>
-    <div class="grid">
-      <div class="mod-card"><a href="/projetos/escalaflow.html" style="text-decoration:none;color:inherit;"><img src="/assets/escalaflow.webp" alt="Capa EscalaFlow 5x2" loading="lazy" decoding="async" style="width:100%;border-radius:12px;margin-bottom:12px;" /><span class="mono" style="color:var(--accent);font-size:0.75rem;">Motor de escalas 5x2 · v1.3.12</span><p style="margin-top:6px;"><strong>EscalaFlow 5x2 →</strong></p><p style="color:var(--muted);font-size:0.85rem;">Console: /modulos/escalaflow/</p></a></div>
-      <div class="mod-card"><a href="/projetos/girosync.html" style="text-decoration:none;color:inherit;"><img src="/assets/girosync.webp" alt="Capa GiroSync Global" loading="lazy" decoding="async" style="width:100%;border-radius:12px;margin-bottom:12px;" /><span class="mono" style="color:var(--accent);font-size:0.75rem;">Inventário AR &amp; SOC 1 · v2.0.13</span><p style="margin-top:6px;"><strong>GiroSync Global →</strong></p><p style="color:var(--muted);font-size:0.85rem;">Console: /modulos/girosync/</p></a></div>
-      <div class="mod-card"><a href="/projetos/falapro.html" style="text-decoration:none;color:inherit;"><img src="/assets/falapro.webp" alt="Capa FalaPro" loading="lazy" decoding="async" style="width:100%;border-radius:12px;margin-bottom:12px;" /><span class="mono" style="color:var(--accent);font-size:0.75rem;">Voz Zero-Trust · v1.0.12</span><p style="margin-top:6px;"><strong>FalaPro →</strong></p><p style="color:var(--muted);font-size:0.85rem;">Console: /modulos/cloudcomm/</p></a></div>
-    </div>
-
-    <h2 style="font-size:1.35rem;margin-bottom:16px;" data-i18n="proj.sec.how.h2">Como funciona</h2>
-    <div class="grid">
-      <div class="mod-card"><span class="mono" style="color:var(--accent);font-size:0.75rem;">PASSO 01</span><p><strong>EscalaFlow monta o turno</strong></p><p style="color:var(--muted);font-size:0.9rem;">O motor 5x2 distribui a equipe do dia, com horários de pico, intervalos e impressão A4.</p></div>
-      <div class="mod-card"><span class="mono" style="color:var(--accent);font-size:0.75rem;">PASSO 02</span><p><strong>GiroSync audita estoque e validade</strong></p><p style="color:var(--muted);font-size:0.9rem;">O inventário rotativo confere quantidades e validades com critério FEFO e coletor AR.</p></div>
-      <div class="mod-card"><span class="mono" style="color:var(--accent);font-size:0.75rem;">PASSO 03</span><p><strong>Gatilho cruzado + alerta</strong></p><p style="color:var(--muted);font-size:0.9rem;">Lote próximo do vencimento cria tarefa imediata no turno ativo e dispara o alerta Ramal 200 via FalaPro.</p></div>
-    </div>
-
-    <h2 id="manual" style="font-size:1.35rem;margin-bottom:16px;" data-i18n="proj.sec.man.h2">Manual de uso</h2>
-      <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">Manual completo da DP Retail Suite em 11 passos: EscalaFlow 5x2, GiroSync e FalaPro trabalhando juntos — escala, giro FEFO, alerta Ramal 200 e relatório preditivo de ruptura antes de fechar o turno.</p>
-      <div class="manual-steps">
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 01</span>
-            <h3>Requisitos e acesso</h3>
-          </div>
-          <p>Acesso ao Hub Interno da DPCorp, com os módulos componentes ativos: EscalaFlow 5x2 (v1.3.0), GiroSync Global (v2.0.0) e FalaPro (v1.0.0).</p>
-          <ul>
-            <li>A suíte é uma composição de módulos — cada módulo tem o seu próprio manual completo nesta mesma seção do portal.</li>
-            <li>Sem os módulos ativos, a suíte não tem o que integrar.</li>
-          </ul>
-
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 02</span>
-            <h3>Primeiro uso: conectar os módulos</h3>
-          </div>
-          <p>Ative o EscalaFlow 5x2 e o GiroSync no Hub Interno e confirme que o turno ativo e o inventário estão sincronizados antes de operar.</p>
-          <ul>
-            <li>Turno ativo sem inventário sincronizado gera alertas errados.</li>
-            <li>Confira a sincronização sempre no início do turno.</li>
-          </ul>
-
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 03</span>
-            <h3>Montar e revisar a escala 5x2</h3>
-          </div>
-          <p>No EscalaFlow 5x2, gere e revise a escala em rodízio, com horários de pico, revezamento de almoço e feriados, conforme a jornada (EC 141/2026 · 42h/40h).</p>
-          <ul>
-            <li>Confira a cobertura dos horários de pico antes de fechar a escala.</li>
-            <li>Ajuste folgas e revezamento de almoço antes de publicar a escala do turno.</li>
-          </ul>
-
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 04</span>
-            <h3>Fechamento e giro no GiroSync</h3>
-          </div>
-          <p>No GiroSync, faça a contagem e o fechamento do inventário, com captura de validade e giro dos lotes. Os dados de fechamento ficam no aparelho.</p>
-          <ul>
-            <li>Faça o fechamento com o inventário sincronizado ao turno ativo.</li>
-            <li>Divergências no fechamento devem ser resolvidas antes do relatório preditivo.</li>
-          </ul>
-
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 05</span>
-            <h3>Configurar o gatilho FEFO</h3>
-          </div>
-          <p>Defina a janela de vencimento: lotes próximos do vencimento criam tarefa imediata no turno ativo, para priorizar a venda ou a reposição.</p>
-          <ul>
-            <li>Janela muito curta gera tarefas demais; ajuste conforme o giro da loja.</li>
-            <li>Tarefas FEFO têm prioridade sobre tarefas de rotina do turno.</li>
-          </ul>
-
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 06</span>
-            <h3>Ativar o alerta Ramal 200</h3>
-          </div>
-          <p>O alerta crítico chega aos líderes de seção via FalaPro quando há risco de ruptura ou vencimento. O alerta é registrado no console do FalaPro.</p>
-          <ul>
-            <li>Defina quem são os líderes de seção que recebem o alerta.</li>
-            <li>Teste o alerta antes do primeiro turno real.</li>
-          </ul>
-
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 07</span>
-            <h3>Revisar o relatório preditivo</h3>
-          </div>
-          <p>Confira o relatório de ruptura e quebra operacional antes de fechar o turno e ajuste a próxima escala conforme o que o relatório mostrar.</p>
-          <ul>
-            <li>Relatório com ruptura prevista pede ajuste de escala ou de pedido.</li>
-            <li>Guarde o relatório do turno para comparar com os próximos.</li>
-          </ul>
-
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 08</span>
-            <h3>Perfil local (DPCorpLocalAuth)</h3>
-          </div>
-          <p>No portal DPCorp, o botão “Perfil local” guarda um perfil só no seu navegador — opcional e sem servidor externo. O acesso aos módulos usa as contas próprias de cada módulo.</p>
-          <ul>
-            <li>O perfil local do portal não substitui as contas dos módulos.</li>
-            <li>Nunca compartilhe contas de operação.</li>
-          </ul>
-
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 09</span>
-            <h3>Exportar e importar</h3>
-          </div>
-          <p>Exporte escalas, fechamentos e relatórios (JSON/CSV, conforme o módulo) como backup e para análise fora da suíte; importe os arquivos para restaurar.</p>
-          <ul>
-            <li>Guarde as exportações com a data do turno no nome do arquivo.</li>
-            <li>Confira os dados após importar, antes de apagar o arquivo antigo.</li>
-          </ul>
-
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 10</span>
-            <h3>Solução de problemas</h3>
-          </div>
-          <p>Turno sem sincronizar com o inventário: confira se EscalaFlow e GiroSync estão ativos no Hub Interno e sincronize de novo.</p>
-          <ul>
-            <li>Alerta Ramal 200 sem chegar: confira os líderes cadastrados e o console do DP VoIP.</li>
-            <li>Relatório divergente do fechamento: refaça o fechamento antes de confiar no relatório.</li>
-          </ul>
-
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 11</span>
-            <h3>Privacidade e limites honestos</h3>
-          </div>
-          <p>Os dados operacionais da suíte ficam locais; o fechamento fica no aparelho e nenhum envio externo acontece sem confirmação do responsável.</p>
-          <ul>
-            <li>Limite: o DP VoIP &amp; Cloud Comm é um console local — as chamadas são simuladas, sem servidor SIP real.</li>
-            <li>A suíte não substitui o ERP da loja: ela organiza escala, giro e alertas sobre os dados operacionais.</li>
-          </ul>
-
-        </div>
-      </div>
-    <div class="notice" style="margin-bottom:36px;"><div><strong>Distribuição &amp; Acesso Controlado</strong><p style="color:var(--muted);font-size:0.86rem;">Esta suíte opera sob regime proprietário fechado. Não há links públicos de download ou instalação externa nesta página — a distribuição oficial ocorre exclusivamente por canais controlados.</p></div><span class="badge mono">Disponibilização em breve / Acesso controlado</span></div>
-
-    <h2 style="font-size:1.35rem;margin-bottom:16px;" data-i18n="proj.sec.gal.h2">Galeria</h2>
-    <div class="grid">
-      <div class="mod-card" style="padding:12px;"><img src="/assets/escalaflow.webp" alt="Capa EscalaFlow 5x2" loading="lazy" decoding="async" style="width:100%;border-radius:10px;display:block;" /><p style="color:var(--muted);font-size:0.82rem;margin-top:8px;">EscalaFlow 5x2 — componente da suíte</p></div>
-      <div class="mod-card" style="padding:12px;"><img src="/assets/girosync.webp" alt="Capa GiroSync Global" loading="lazy" decoding="async" style="width:100%;border-radius:10px;display:block;" /><p style="color:var(--muted);font-size:0.82rem;margin-top:8px;">GiroSync Global — componente da suíte</p></div>
-      <div class="mod-card" style="padding:12px;"><img src="/assets/falapro.webp" alt="Capa FalaPro" loading="lazy" decoding="async" style="width:100%;border-radius:10px;display:block;" /><p style="color:var(--muted);font-size:0.82rem;margin-top:8px;">FalaPro — componente da suíte</p></div>
-      <div class="mod-card" style="padding:12px;"><img src="/assets/galeria/girosync/06.webp" alt="Módulo GiroSync Global — tela inicial do coletor" loading="lazy" decoding="async" style="width:100%;border-radius:10px;display:block;" /><p style="color:var(--muted);font-size:0.82rem;margin-top:8px;">GiroSync Global — tela inicial do coletor (módulo da suíte)</p></div>
-      <div class="mod-card" style="padding:12px;"><img src="/assets/galeria/fiscal-margem/04.webp" alt="Módulo Margem Livre — tela inicial" loading="lazy" decoding="async" style="width:100%;border-radius:10px;display:block;" /><p style="color:var(--muted);font-size:0.82rem;margin-top:8px;">Margem Livre — tela inicial (módulo da suíte)</p></div>
-    </div>
-
-    <h2 style="font-size:1.35rem;margin-bottom:16px;" data-i18n="proj.sec.spec.h2">Ficha técnica</h2>
-    <table style="width:100%;border-collapse:collapse;font-size:0.92rem;margin-bottom:36px;">
-      <tr><td style="padding:10px 14px;border-bottom:1px solid var(--border);color:var(--muted);">Tipo</td><td style="padding:10px 14px;border-bottom:1px solid var(--border);">Suíte — composição de módulos</td></tr>
-      <tr><td style="padding:10px 14px;border-bottom:1px solid var(--border);color:var(--muted);">Componentes</td><td style="padding:10px 14px;border-bottom:1px solid var(--border);">EscalaFlow 5x2 (v1.3.0) · GiroSync Global (v2.0.0) · FalaPro (v1.0.0)</td></tr>
-      <tr><td style="padding:10px 14px;border-bottom:1px solid var(--border);color:var(--muted);">Versão</td><td style="padding:10px 14px;border-bottom:1px solid var(--border);">— (versões nos módulos componentes)</td></tr>
-      <tr><td style="padding:10px 14px;color:var(--muted);">Status</td><td style="padding:10px 14px;">Em produção · disponibilização controlada · <a href="/status.html" style="color:var(--accent);">matriz de status</a></td></tr>
-    </table>
-
-    <h2 style="font-size:1.35rem;margin-bottom:16px;" data-i18n="proj.sec.rel.h2">Outros projetos desta frente</h2>
-    <div class="grid">
-      <div class="mod-card"><a href="/projetos/escalaflow.html" style="text-decoration:none;color:inherit;"><span class="mono" style="color:var(--accent);font-size:0.75rem;">#13 · Operações · Escalas 5x2</span><p style="margin-top:6px;"><strong>EscalaFlow 5x2 →</strong></p><p style="color:var(--muted);font-size:0.85rem;">Gestão comercial de escalas 5x2 (EC 141/2026 • 42h/40h), horários de pico, revezamento de almoço, feriados e impressão A4.</p></a></div>
-      <div class="mod-card"><a href="/projetos/girosync.html" style="text-decoration:none;color:inherit;"><span class="mono" style="color:var(--accent);font-size:0.75rem;">#14 · Operações · Inventário AR & SOC 1</span><p style="margin-top:6px;"><strong>GiroSync Global →</strong></p><p style="color:var(--muted);font-size:0.85rem;">Plataforma global de inventário geral e rotativo offline-first com Coletor Android, DUN-14, OCR FEFO e trilha SOC 1.</p></a></div>
-      <div class="mod-card"><a href="/projetos/fiscal-margem.html" style="text-decoration:none;color:inherit;"><span class="mono" style="color:var(--accent);font-size:0.75rem;">#23 · Operações · Fiscal NF-e & Margem</span><p style="margin-top:6px;"><strong>Margem Livre →</strong></p><p style="color:var(--muted);font-size:0.85rem;">Ingestão de NF-e/XML, conciliação operacional e análise de margem por SKU.</p></a></div>
-      <div class="mod-card"><a href="/projetos/dp-shift-ops.html" style="text-decoration:none;color:inherit;"><span class="mono" style="color:var(--accent);font-size:0.75rem;">#19 · Operações · Força de Trabalho 5x2</span><p style="margin-top:6px;"><strong>TurnoCerto →</strong></p><p style="color:var(--muted);font-size:0.85rem;">Orquestração de turnos 5x2, prevenção de conflitos de escala e cobertura operacional de equipes.</p></a></div>
-    </div>
-
-    <div class="notice">
-      <div>
-        <div class="mono" style="color:var(--accent);font-size:0.76rem;font-weight:700;">CÓDIGO PROPRIETÁRIO FECHADO · ZERO-TRUST</div>
-        <p style="color:var(--muted);font-size:0.9rem;margin-top:4px;">Disponibilização controlada via Hub Interno DPCorp. Solicite demonstração comercial ou acesso homologado.</p>
-      </div>
-      <a href="/contato.html" class="btn">Solicitar Demonstração →</a>
-    </div>
-  </div>
-  <script src="/assets/js/nav.js?v=10" defer></script>
-  <script src="/assets/js/i18n.js?v=11" defer></script>
-  <script src="/assets/js/portal-ux.js?v=3" defer></script>
-  <script src="/js/dpcorp-local-auth.js"></script>
-  <script src="/data/card-art.js?v=6"></script>
-<script src="/assets/js/dp-padrao.js?v=1" defer></script>
-<script src="/assets/js/dp-moderno.js?v=1" defer></script>
-<script src="/assets/js/dp-padrao-2026.js?v=11" defer></script></body>
-</html>
+</style></head><body>
+<div id="abertura"><img src="/assets/logo-mark.webp" alt=""></div>
+<script>if(new URLSearchParams(location.search).has('print'))document.getElementById('abertura').style.display='none'</script>
+<header><div class="hlogo"><img src="/assets/logo-mark.webp" alt=""><div>DP Retail Suite (EscalaFlow + GiroSync)</div></div><nav><a href="/">Início</a><a href="/games.html">Games</a><a href="/aplicativos.html">Aplicativos</a><a href="/novelinhas.html">Novelinhas</a><a href="/editora.html">Editora</a><a href="/portfolio.html">Marcas</a><a href="/sobre.html">Sobre</a></nav>
+<div class="busca">⌕ Buscar no portal…</div></header>
+<div class="wrap"><div class="lat esquerda"><div class="adbox" data-slot="dp-retail-suite-lateral-esquerda-1" style="height:600px;background:#0b2a5bcc"><span class="mega">📣</span>Publicidade<small>160 × 600</small><span>▭</span></div><div class="adbox" data-slot="dp-retail-suite-lateral-esquerda-2" style="height:300px;background:#3b0764cc"><span class="mega">📣</span>Publicidade<small>160 × 300</small><span>▭</span></div><div class="adbox" data-slot="dp-retail-suite-lateral-esquerda-3" style="height:200px;background:#052e2bcc"><span class="mega">📣</span>Publicidade<small>160 × 200</small><span>▭</span></div><div class="adbox" data-slot="dp-retail-suite-lateral-esquerda-4" style="height:300px;background:#431407cc"><span class="mega">📣</span>Publicidade<small>160 × 300</small><span>▭</span></div><div class="adbox" data-slot="dp-retail-suite-lateral-esquerda-5" style="height:200px;background:#172554cc"><span class="mega">📣</span>Publicidade<small>160 × 200</small><span>▭</span></div></div><div class="lat direita"><div class="adbox" data-slot="dp-retail-suite-lateral-direita-1" style="height:600px;background:#0b2a5bcc"><span class="mega">📣</span>Publicidade<small>160 × 600</small><span>▭</span></div><div class="adbox" data-slot="dp-retail-suite-lateral-direita-2" style="height:300px;background:#3b0764cc"><span class="mega">📣</span>Publicidade<small>160 × 300</small><span>▭</span></div><div class="adbox" data-slot="dp-retail-suite-lateral-direita-3" style="height:200px;background:#052e2bcc"><span class="mega">📣</span>Publicidade<small>160 × 200</small><span>▭</span></div><div class="adbox" data-slot="dp-retail-suite-lateral-direita-4" style="height:300px;background:#431407cc"><span class="mega">📣</span>Publicidade<small>160 × 300</small><span>▭</span></div><div class="adbox" data-slot="dp-retail-suite-lateral-direita-5" style="height:200px;background:#172554cc"><span class="mega">📣</span>Publicidade<small>160 × 200</small><span>▭</span></div></div><main>
+<section class="hero"><div>
+<span class="tag">✦ APLICATIVO OFICIAL DPCORP</span>
+<h1>DP Retail Suite (EscalaFlow + GiroSync)<br><em>em um só lugar</em></h1><p class="sub">Unifica o motor de escalas 5x2 (EscalaFlow) com a auditoria de estoque e validade (GiroSync), disparando alertas automáticos de reposição e vencimento para o turno ativo via FalaPro.</p>
+<div class="btns"><a class="btn" href="mailto:grupodpcore@gmail.com?subject=Demonstra%C3%A7%C3%A3o%20DP Retail Suite (EscalaFlow + GiroSync)">Solicitar demonstração</a>
+<a class="btn2" href="#galeria">👁 Ver galeria</a></div>
+<span class="nota">🛡 Sem baixar APK • Acesso por convite • Web + Android</span>
+</div>
+<div class="icone"><div class="quadro"><img src="/assets/logo-mark.webp" alt="Logo DP Retail Suite (EscalaFlow + GiroSync)"></div>
+<h3>DP Retail Suite (EscalaFlow + GiroSync)<small>DPCorp • Aplicativo DPCorp</small></h3><p>★★★★★ avalie no portal</p></div>
+<div class="phone"><img src="/assets/galeria/girosync/06.webp" alt="Interface real de DP Retail Suite (EscalaFlow + GiroSync)"></div>
+<div class="iface">Interface do aplicativo<br>• Android e Web</div>
+</section>
+<section class="ficha"><h2>Ficha técnica</h2><div class="fgrid"><div><span class="ic">▤</span><small>Versão</small><b>atual</b></div><div><span class="ic">⤓</span><small>Tamanho</small><b>leve</b></div><div><span class="ic">▦</span><small>Categoria</small><b>Aplicativo DPCorp</b></div><div><span class="ic">▭</span><small>Compatibilidade</small><b>Android • Web</b></div><div><span class="ic">↻</span><small>Atualizações</small><b>ao abrir o app</b></div><div><span class="ic">👤</span><small>Acesso</small><b>por convite</b></div><div><span class="ic">🛡</span><small>Sem APK</small><b>demonstração</b></div><div><span class="ic">⚡</span><small>Leve e rápido</small><b>offline</b></div></div></section>
+<section class="galeria" id="galeria"><div class="ghead"><div><h2>Galeria de prints</h2>
+<div class="gsub">Telas reais do aplicativo DP Retail Suite (EscalaFlow + GiroSync)</div></div><a class="vertodas" href="#galeria">Ver todas as telas →</a></div>
+<div class="ggrid"><figure><img loading="lazy" style="object-position:0 0%" src="/assets/galeria/girosync/06.webp" alt="Tela real de DP Retail Suite (EscalaFlow + GiroSync)"><figcaption>Tela real</figcaption></figure><figure><img loading="lazy" style="object-position:0 38%" src="/assets/galeria/fiscal-margem/04.webp" alt="Tela real de DP Retail Suite (EscalaFlow + GiroSync)"><figcaption>Tela real</figcaption></figure><figure><img loading="lazy" style="object-position:0 62%" src="/assets/logo-mark.webp" alt="Tela real de DP Retail Suite (EscalaFlow + GiroSync)"><figcaption>Tela real</figcaption></figure><figure><img loading="lazy" style="object-position:0 85%" src="/assets/logo-mark.webp" alt="Tela real de DP Retail Suite (EscalaFlow + GiroSync)"><figcaption>Tela real</figcaption></figure></div></section>
+<section class="manual"><div><h2>Manual do aplicativo DP Retail Suite (EscalaFlow + GiroSync) — botão a botão</h2>
+<div class="msub">O que cada botão e recurso faz dentro do aplicativo</div><ol><li><span class="mk">✓</span>Sem os módulos ativos, a suíte não tem o que integrar.</li><li><span class="mk">✓</span>Turno ativo sem inventário sincronizado gera alertas errados.</li><li><span class="mk">✓</span>Confira a sincronização sempre no início do turno.</li><li><span class="mk">✓</span>Confira a cobertura dos horários de pico antes de fechar a escala.</li><li><span class="mk">✓</span>Ajuste folgas e revezamento de almoço antes de publicar a escala do turno.</li><li><span class="mk">✓</span>Faça o fechamento com o inventário sincronizado ao turno ativo.</li></ol></div>
+<div class="mwrap"><div class="mphone"><img src="/assets/galeria/fiscal-margem/04.webp" alt="Tela real de DP Retail Suite (EscalaFlow + GiroSync)"></div>
+<div class="mlabel">— Tela real, sem anotação</div></div></section>
+<section class="cta"><div><h2>Quer testar antes de todo mundo?</h2>
+<p>Solicite seu acesso e receba o convite para conhecer DP Retail Suite (EscalaFlow + GiroSync) na web ou no Android. Sem baixar APK.</p>
+<a class="btn" href="mailto:grupodpcore@gmail.com?subject=Demonstra%C3%A7%C3%A3o%20DP Retail Suite (EscalaFlow + GiroSync)">Solicitar demonstração →</a>
+<div class="mini">✓ Resposta em até 1 dia útil • Vagas limitadas</div></div>
+<div class="logos"><img src="/assets/logo-mark.webp" alt=""><div class="nome">DP Retail Suite (EscalaFlow + GiroSync)<small>DPCorp • Aplicativo DPCorp</small></div></div>
+</section>
+<div class="adbar" data-slot="dp-retail-suite-970"><span>📣&nbsp; Espaço reservado para anúncio</span><span>Publicidade • 970 × 90&nbsp; ⛶</span></div>
+<div class="adnat" data-slot="dp-retail-suite-nativo"><span>📣 Espaço reservado para anúncio</span><small>Nativo • 970 × 250&nbsp; ⛶</small></div>
+</main></div>
+<footer><span class="flogo">DP<span>Corp</span></span><span>© 2026 DPCorp • Todos os direitos reservados.</span>
+<nav><a href="/">Início</a><a href="/games.html">Games</a><a href="/aplicativos.html">Aplicativos</a><a href="/novelinhas.html">Novelinhas</a><a href="/editora.html">Editora</a><a href="/portfolio.html">Marcas</a><a href="/sobre.html">Sobre</a></nav></footer>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{})</script>
+<script src="/assets/js/dp-adsterra.js?v=37" defer></script>
+</body></html>

@@ -1,801 +1,150 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<script>try{var p=localStorage.getItem("dpcorp_theme")||"auto";var d=p==="dark"||(p==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-dp-theme",d?"dark":"light")}catch(e){}</script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CineCasa (v1.4.11) — Ecossistema DPCorp</title>
-  <meta name="description" content="Sua sala virou cinema: letreiro âmbar sobre cortina bordô, biblioteca e fila de mídia local com identidade própria: player próprio (Plyr), Modo TV, busca, favoritos, retomada de onde parou, velocidade de 0,75× a 2× e temporizador. Reproduz na te…" />
-  <meta name="theme-color" content="#2b0a14" />
-  <link rel="canonical" href="https://danilobeer.github.io/projetos/auracast-tv" />
-  <link rel="icon" type="image/webp" href="/assets/logos/auracast-tv.webp" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="DPCorp · Grupo DP" />
-  <meta property="og:title" content="CineCasa — DPCorp" />
-  <meta property="og:description" content="Sua sala virou cinema: letreiro âmbar sobre cortina bordô, biblioteca e fila de mídia local com identidade própria: player próprio (Plyr), Modo TV, busca, favoritos, retomada de onde parou, velocidade de 0,75× a 2× e temporizador. Reproduz na te…" />
-  <meta property="og:url" content="https://danilobeer.github.io/projetos/auracast-tv" />
-  <meta property="og:image" content="https://danilobeer.github.io/assets/og/og-auracast-tv.webp" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "DPCorp — Grupo DP",
-    "url": "https://danilobeer.github.io/",
-    "logo": "https://danilobeer.github.io/assets/logo-dpcorp.webp",
-    "description": "Holding independente de engenharia de software, segurança mobile, inteligência artificial, ciência aberta e produção audiovisual.",
-    "sameAs": [
-      "https://instagram.com/danilo.beer",
-      "https://instagram.com/danilo.beer",
-      "https://youtube.com/@dparquivooculto"
-    ]
-  }
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/main.css?v=1" />
-  <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg-primary); color: var(--text-primary);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.65; overflow-x: hidden; -webkit-font-smoothing: antialiased;
-    }
-    .mono { font-family: 'JetBrains Mono', monospace; }
-    a { color: inherit; }
-
-    header {
-      position: sticky; top: 0; z-index: 60;
-      background: rgba(3, 6, 13, 0.88);
-      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .nav-container {
-      max-width: 1220px; margin: 0 auto; padding: 0 24px; height: 74px;
-      display: flex; align-items: center; justify-content: space-between; gap: 18px;
-    }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
-    .brand-logo { width: 42px; height: 42px; border-radius: 11px; object-fit: cover; border: 1px solid var(--cyan-border); box-shadow: 0 0 18px rgba(0,242,254,0.18); }
-    .brand-text { display: flex; flex-direction: column; }
-    .brand-name { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; line-height: 1.1; }
-    .brand-name span { color: var(--cyan); }
-    .brand-sub { font-size: 0.68rem; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
-    .nav-links { display: flex; align-items: center; gap: 15px; }
-    .nav-links a { text-decoration: none; white-space: nowrap; font-size: 0.84rem; font-weight: 500; color: var(--text-secondary); transition: color 0.2s; }
-    .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--cyan); }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 9px 15px; border-radius: 10px; white-space: nowrap; font-size: 0.88rem; font-weight: 600;
-      text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: all 0.2s ease;
-    }
-    .btn-cyan { background: linear-gradient(135deg, #00f2fe 0%, #38bdf8 100%); color: #03060d; box-shadow: 0 0 22px rgba(0,242,254,0.22); }
-    .btn-cyan:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(0,242,254,0.38); }
-    .btn-outline { background: rgba(255,255,255,0.03); color: var(--text-primary); border-color: var(--border-subtle); }
-    .btn-outline:hover { border-color: var(--cyan-border); background: var(--cyan-dim); color: var(--cyan); }
-
-    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
-    .breadcrumb {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text-muted);
-      padding: 28px 0 20px;
-    }
-    .breadcrumb a { color: var(--text-secondary); text-decoration: none; }
-    .breadcrumb a:hover { color: var(--cyan); }
-
-    .proj-emblem-img {
-      border-radius: 14px; object-fit: cover; border: 1px solid rgba(255,255,255,0.18);
-      box-shadow: 0 10px 28px rgba(0,0,0,0.45); flex-shrink: 0; background: #060a14;
-    }
-    .tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--cyan); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
-    .card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 26px 28px; }
-    .card h2, .card h3 { margin-bottom: 10px; }
-    .card p { color: var(--text-secondary); font-size: 0.96rem; }
-    .card p + p { margin-top: 12px; }
-
-    footer { margin-top: 84px; border-top: 1px solid var(--border-subtle); background: #02040a; }
-    .footer-inner {
-      max-width: 1220px; margin: 0 auto; padding: 34px 24px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
-      color: var(--text-muted); font-size: 0.85rem;
-    }
-    .footer-brand { display: flex; align-items: center; gap: 12px; }
-    .footer-brand img { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--cyan-border); }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
-    .footer-links a { text-decoration: none; color: var(--text-secondary); }
-    .footer-links a:hover { color: var(--cyan); }
-    @media (max-width: 960px) { .nav-links { display: none; } }
-
-    .proj-hero {
-      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; align-items: center;
-      padding: 12px 0 44px; border-bottom: 1px solid var(--border-subtle);
-    }
-    .proj-id-row { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
-    .proj-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .pill {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; padding: 5px 12px;
-      border-radius: 999px; border: 1px solid var(--border-subtle); background: rgba(255,255,255,0.03);
-      color: var(--text-secondary);
-    }
-    .proj-hero h1 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.025em; }
-    .proj-lead { color: var(--text-secondary); font-size: 1.03rem; margin: 14px 0 24px; }
-    .proj-cover {
-      width: 100%; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden;
-      border: 1px solid color-mix(in srgb, #a855f7 45%, rgba(255,255,255,0.1));
-      box-shadow: 0 24px 60px rgba(0,0,0,0.55); background: #060a14;
-    }
-    .proj-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    .sec { padding: 48px 0 0; }
-    .sec h2 { font-size: 1.45rem; font-weight: 800; margin-bottom: 18px; letter-spacing: -0.02em; }
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .step-card, .feat-card {
-      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 22px 24px;
-    }
-    .step-num { font-size: 0.85rem; font-weight: 700; margin-bottom: 10px; }
-    .step-card h3, .feat-card h3 { font-size: 1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 9px; }
-    .step-card p, .feat-card p { font-size: 0.9rem; color: var(--text-secondary); }
-    .feats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .fdot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-
-    .scope-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
-    .scope-box { background: rgba(255,255,255,0.025); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 18px 20px; font-size: 0.9rem; color: var(--text-secondary); }
-    .scope-box strong { display: block; margin-bottom: 6px; font-size: 0.84rem; letter-spacing: 0.04em; text-transform: uppercase; }
-
-    .swatches { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; }
-    .swatch { display: flex; align-items: center; gap: 10px; background: #060a14; border: 1px solid var(--border-subtle); border-radius: 10px; padding: 8px 12px; }
-    .swatch-dot { width: 24px; height: 24px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.22); flex-shrink: 0; }
-    .swatch strong { display: block; font-size: 0.78rem; color: var(--text-primary); }
-    .swatch small { font-size: 0.72rem; color: var(--text-muted); }
-
-    .spec-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; margin-top: 20px; }
-    .spec-list { display: grid; gap: 12px; }
-    .spec-row { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border-subtle); font-size: 0.9rem; }
-    .spec-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .spec-row span:first-child { color: var(--text-muted); }
-    .spec-row strong { color: var(--text-primary); text-align: right; }
-    .stack-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .stack-pill {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; padding: 6px 12px; border-radius: 8px;
-      background: color-mix(in srgb, #a855f7 14%, transparent);
-      border: 1px solid color-mix(in srgb, #a855f7 40%, transparent); color: var(--text-primary);
-    }
-    .privacy-box {
-      margin-top: 20px; padding: 18px 22px; border-radius: 14px;
-      background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3);
-      font-size: 0.92rem; color: var(--text-secondary);
-    }
-    .privacy-box strong { color: #34d399; }
-
-    .rel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .rel-card {
-      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px;
-      overflow: hidden; text-decoration: none; display: flex; flex-direction: column; transition: all 0.2s;
-    }
-    .rel-card:hover { transform: translateY(-3px); border-color: var(--cyan-border); }
-    .rel-thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #060a14; }
-    .rel-thumb > img:first-child { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .rel-logo {
-      position: absolute; bottom: 10px; left: 10px; width: 36px; height: 36px; border-radius: 9px;
-      object-fit: cover; border: 1px solid rgba(255,255,255,0.22); box-shadow: 0 6px 16px rgba(0,0,0,0.55);
-    }
-    .rel-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
-    .rel-body strong { font-size: 0.98rem; color: var(--text-primary); }
-    .rel-body span:last-child { font-size: 0.83rem; color: var(--text-secondary); }
-
-    .pager {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
-      margin-top: 32px; padding-top: 26px; border-top: 1px solid var(--border-subtle);
-    }
-    .pager-link {
-      display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 14px;
-      background: var(--bg-card); border: 1px solid var(--border-subtle); text-decoration: none; transition: all 0.2s;
-    }
-    .pager-link:hover { border-color: var(--cyan-border); background: var(--bg-card-hover); }
-    .pager-link.next { justify-content: flex-end; text-align: right; }
-    .pager-link img { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; border: 1px solid rgba(255,255,255,0.18); flex-shrink: 0; }
-    .pager-link small { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; }
-    .pager-link strong { font-size: 0.94rem; color: var(--text-primary); }
-
-    @media (max-width: 900px) {
-      .proj-hero, .two-col, .steps-grid, .feats-grid, .scope-grid, .spec-grid, .rel-grid, .pager { grid-template-columns: 1fr; }
-    }
-
-    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-    .gal-item {
-      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px;
-      overflow: hidden; transition: transform 0.22s ease, border-color 0.22s ease;
-    }
-    .gal-item:hover { transform: translateY(-3px); border-color: var(--cyan-border); }
-    .gal-item img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #060a14; }
-    .manual-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .dist-box {
-      margin-top: 20px; padding: 20px 24px; border-radius: 16px;
-      background: rgba(255,255,255,0.025); border: 1px dashed rgba(0,242,254,0.32);
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
-    }
-    .dist-badge {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; padding: 6px 12px;
-      border-radius: 999px; background: rgba(0,242,254,0.1); border: 1px solid rgba(0,242,254,0.35);
-      color: var(--cyan); white-space: nowrap;
-    }
-    @media (max-width: 900px) { .manual-grid { grid-template-columns: 1fr; } }
-
-    /* Responsividade Mobile Estática & Anti-Overflow (Viewport <= 768px) */
-    html, body { max-width: 100%; overflow-x: hidden; }
-    h1, h2, h3 { overflow-wrap: break-word; word-wrap: break-word; }
-    .dp-burger {
-      display: none; align-items: center; justify-content: center;
-      width: 40px; height: 40px; border-radius: 10px;
-      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12);
-      color: #f3f5f8; cursor: pointer; flex-shrink: 0;
-    }
-    .mobile-drawer {
-      display: none; flex-direction: column; gap: 8px;
-      padding: 16px 20px 24px; background: #050913;
-      border-bottom: 1px solid rgba(0,242,254,0.22);
-    }
-    .mobile-drawer.open { display: flex; }
-    @media (max-width: 768px) {
-      .nav-links, .nav-right > .btn, .menu-toggle { display: none !important; }
-      .dp-burger { display: inline-flex !important; }
-      .nav-container { padding: 0 16px !important; height: 66px !important; gap: 10px !important; }
-      .brand-sub { display: none !important; }
-      .hero { grid-template-columns: 1fr !important; padding: 40px 16px 32px !important; gap: 26px !important; }
-      .hero h1, .proj-hero h1, .hero-about h1, .hero-eng h1, main h1 {
-        font-size: clamp(1.6rem, 7vw, 2.2rem) !important; line-height: 1.16 !important;
-      }
-      .kpi-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
-      .projects-grid, .eng-grid, .internal-grid, .feats-grid, .steps-grid, .rel-grid, .manual-grid {
-        grid-template-columns: 1fr !important; gap: 16px !important;
-      }
-      main, .wrap { padding-left: 16px !important; padding-right: 16px !important; }
-    }
-  
-    /* Manual completo — passos numerados (padrão do portal: #03060D / #00F2FE) */
-    .manual-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .manual-step { background: linear-gradient(180deg, rgba(0,242,254,0.06) 0%, rgba(12,18,32,0.98) 100%); border: 1px solid rgba(0,242,254,0.22); border-radius: 16px; padding: 22px 24px; }
-    .manual-step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-    .manual-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 8px; background: rgba(0,242,254,0.14); border: 1px solid rgba(0,242,254,0.36); color: #00F2FE; flex-shrink: 0; }
-    .manual-step h3 { font-size: 1rem; }
-    .manual-step p { font-size: 0.9rem; color: var(--text-secondary, #94a3b8); }
-    .manual-step ul { margin-top: 8px; padding-left: 18px; color: var(--text-secondary, #94a3b8); font-size: 0.87rem; display: grid; gap: 4px; }
-    @media (max-width: 720px) { .manual-steps { grid-template-columns: 1fr; } }
-  </style>
-  <link rel="stylesheet" href="/assets/css/padrao-home.css?v=1" />
-
-
-<style id="identidade-app">
-/* identidade-app 16/12/2026 — paleta do logo oficial de auracast-tv */
-:root{--app-ink:#2b0a14;--app-accent:#e11d63;--app-accent2:#f59e0b;--app-paper:#fdf0f3;--app-soft:#fce8ef;--app-line:#f7c0d3}
-html{scroll-behavior:smooth}
-body{background:linear-gradient(180deg,#fdf0f3 0%,#ffffff 520px)!important;color:#2b0a14!important}
-.proj-wrap,.wrap,main.contain{color:#2b0a14}
-.proj-hero,.hero{background:linear-gradient(135deg,#2b0a14 0%,#5e0f2a 58%,#e11d63 130%)!important;border:1px solid #f7c0d3!important;border-radius:26px!important;box-shadow:0 24px 60px -24px #27091255!important;color:#fff!important;padding:36px!important}
-.proj-hero h1,.hero h1{color:#fff!important;letter-spacing:-.02em}
-.proj-hero p,.hero p{color:rgba(255,255,255,.88)!important}
-.proj-hero a:not(.btn){color:#faca79!important}
-.proj-head img,.hero>img,.hero img:first-of-type{width:88px!important;height:88px!important;border-radius:22px!important;border:2px solid rgba(255,255,255,.35)!important;box-shadow:0 12px 30px -10px rgba(0,0,0,.55)}
-.proj-badge,.badge,.pill,.tag{background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.35)!important}
-.proj-card,.card,.feat-card,.step-card,.mod-card,.rel-card,.scope-box,.ficha{background:#fff!important;border:1px solid #f7c0d3!important;border-radius:20px!important;box-shadow:0 10px 34px -18px #27091255!important;color:#2b0a14!important}
-.proj-card h2,.card h2,.feat-card h3,.step-card h3,section>h2{color:#2b0a14!important}
-.proj-card p,.card p,.proj-list li,.feat-card p,td,figcaption,.legenda{color:#664f56!important}
-.proj-card .mono,.mono,.proj-kicker,.kicker,.eyebrow{color:#e11d63!important}
-.proj-card span[style],.proj-card a[style],.card span[style]{color:#e11d63!important}
-.proj-card p[style],.proj-card li[style]{color:#664f56!important}
-.proj-hero .mono{color:#faca79!important}
-a{color:#e11d63}
-.hero a,.proj-hero a{color:#ffffff!important} .hero a.btn,.proj-hero a.btn{color:#ffffff!important}
-.btn-cyan,.btn-primary,a.btn{background:linear-gradient(135deg,#e11d63,#f59e0b)!important;color:#ffffff!important;border:none!important;border-radius:999px!important;font-weight:800!important;box-shadow:0 10px 24px -10px #27091255!important}
-.btn-outline{background:transparent!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.55)!important;border-radius:999px!important}
-.proj-card .btn-outline,.card .btn-outline{color:#e11d63!important;border-color:#e11d63!important}
-.stack-pill,.swatch{background:#fce8ef!important;color:#e11d63!important;border:1px solid #f7c0d3!important}
-.gal-card,.manual-fig{background:#fce8ef!important;border:1px solid #f7c0d3!important;border-radius:16px!important;overflow:hidden}
-.manual-badge,.pin-badge,.manual-step-head .manual-badge{background:#e11d63!important;color:#ffffff!important}
-.manual-step{border-left:3px solid #e11d63!important}
-.spec-row{border-bottom:1px solid #f7c0d3!important}
-table td{border-bottom:1px solid #f7c0d3!important}
-.proj-cover img,.proj-cover-box img{border-radius:18px!important;border:1px solid rgba(255,255,255,.25)!important}
-::selection{background:#e11d63;color:#ffffff}
-
-/* largura, leitura e galeria (exemplo Proa Livre 16/12) */
-html,body{overflow-x:hidden!important}
-body{font-size:17px!important;line-height:1.65!important}
-main,.proj-wrap,.wrap,.contain{max-width:1120px!important;margin-left:auto!important;margin-right:auto!important;width:100%!important;box-sizing:border-box}
-p,li,td{font-size:1.02rem!important;line-height:1.7!important}
-h1{font-size:clamp(2rem,5vw,3rem)!important} h2{font-size:clamp(1.35rem,3vw,1.7rem)!important}
-img{max-width:100%!important;height:auto}
-figure img{width:100%!important}
-.galeria-grid,.gallery-grid,.manual-grid,.proj-grid,.feats-grid,.steps-grid,.spec-grid,.scope-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))!important;gap:16px!important}
-.card>figure,.proj-card>figure{display:inline-block!important;width:calc(50% - 14px)!important;vertical-align:top!important;margin:6px!important;box-sizing:border-box}
-table{max-width:100%!important} pre,code{overflow-x:auto!important;max-width:100%}
-@media(max-width:700px){body{font-size:16.5px!important}main,.proj-wrap{padding:18px 14px 56px!important}
-.galeria-grid,.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
-.manual-grid,.proj-grid,.feats-grid,.steps-grid{grid-template-columns:minmax(0,1fr)!important}
-.card>figure,.proj-card>figure{width:calc(50% - 10px)!important;margin:4px!important}
-figcaption,.legenda{font-size:.86rem!important;line-height:1.5!important}}
-@media(max-width:640px){.proj-hero,.hero{padding:24px 18px!important;border-radius:20px!important}.proj-head img{width:68px!important;height:68px!important}}
-</style>
-<link rel="stylesheet" href="/assets/css/dp-padrao.css?v=1" />
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9209781354318912" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="/assets/css/dp-padrao-2026.css?v=8"></head>
-<body>
-    <header>
-    <div class="nav-container">
-      <a href="/" class="brand">
-        <img src="/assets/logo-mark.webp" alt="Logo oficial DPCorp" class="brand-logo" style="border:none;box-shadow:0 0 14px rgba(0,242,254,0.22);" />
-        <div class="brand-text">
-          <span class="brand-name">DP<span>Corp</span></span>
-          <span class="brand-sub">Grupo DP · Holding &amp; Tech</span>
-        </div>
-      </a>
-      <nav class="nav-links" aria-label="Navegação principal">
-        <a href="/" data-i18n="nav.home">Início</a>
-        <a href="/sobre.html" data-i18n="nav.about">Sobre</a>
-        <a href="/aplicativos.html" data-i18n="nav.projects">Projetos (<span class="dp-public-count">83</span>)</a>
-        <a href="/engenharia.html" data-i18n="nav.engineering">Engenharia</a>
-        <a href="/status.html" data-i18n="nav.status">Status</a>
-        <a href="/contato.html" data-i18n="nav.contact">Contato</a>
-        <a href="/privacidade.html" data-i18n="nav.privacy">Privacidade</a>
-        <a href="/termos.html" data-i18n="nav.terms">Termos</a>
-      </nav>
-      <div class="nav-right" style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
-        <a href="/#portal-restrito" class="btn btn-outline" id="headerAuthBtn">Acesso Interno</a>
-        <button type="button" class="dp-burger" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobileDrawer">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        </button>
-      </div>
-    </div>
-    <nav id="mobileDrawer" class="mobile-drawer" aria-label="Menu móvel">
-      <div class="mob-top-row">
-        <span class="mono" style="font-size:0.72rem;color:#76859b;text-transform:uppercase;letter-spacing:0.08em;">Navegação · <span class="dp-asset-count">85</span> Ativos</span>
-        <a href="/#portal-restrito" class="btn btn-outline" style="padding:6px 12px;font-size:0.78rem;" data-i18n="nav.internal">Acesso Interno</a>
-      </div>
-      <a href="/" class="mob-link" data-i18n="nav.home">Início</a>
-      <details class="mob-acc">
-        <summary>Segurança &amp; Rede (4)</summary>
-        <div class="mob-sub">
-          <a href="/projetos/dpcorp-command-center.html">DPCorp Command Center</a>
-          <a href="/projetos/aegis-core.html">Higiene Digital &amp; Silêncio Total</a>
-          <a href="/projetos/dpnetcontrol.html">Rede em Foco</a>
-          <a href="/projetos/dpsysdoctor.html">DPSysDoctor</a>
-        </div>
-      </details>
-      <details class="mob-acc">
-        <summary>Android &amp; Casa Conectada (5)</summary>
-        <div class="mob-sub">
-          <a href="/projetos/dp-files.html">Arquivo Fácil</a>
-          <a href="/projetos/dpradar.html">PingRadar</a>
-          <a href="/projetos/auracast-tv.html">CineCasa</a>
-          <a href="/projetos/dpmultitela.html">MultiTela</a>
-          <a href="/projetos/aconchego.html">Aconchego</a>
-        </div>
-      </details>
-      <details class="mob-acc">
-        <summary>IA &amp; Criadores (3)</summary>
-        <div class="mob-sub">
-          <a href="/projetos/dp-creator.html">DP Creator Hub</a>
-          <a href="/projetos/rascunho.html">Rascunho</a>
-          <a href="/projetos/noar.html">NoAr</a>
-        </div>
-      </details>
-      <details class="mob-acc">
-        <summary>Mídia, Ciência &amp; Marcas (3)</summary>
-        <div class="mob-sub">
-          <a href="/projetos/rbctc.html">RBCTC — Revista Científica</a>
-          <a href="/projetos/look-beer.html">Look Beer®</a>
-          <a href="/projetos/core-studios.html">Core Studios &amp; Automação</a>
-        </div>
-      </details>
-      <a href="/sobre.html" class="mob-link" data-i18n="nav.about">Sobre</a>
-      <a href="/engenharia.html" class="mob-link" data-i18n="nav.engineering">Engenharia</a>
-      <a href="/status.html" class="mob-link" data-i18n="nav.status">Status</a>
-      <a href="/contato.html" class="mob-link" data-i18n="nav.contact">Contato</a>
-      <a href="/privacidade.html" class="mob-link" data-i18n="nav.privacy">Privacidade</a>
-      <a href="/termos.html" class="mob-link" data-i18n="nav.terms">Termos</a>
-    </nav>
-  </header>
-  <main class="wrap">
-    <nav class="breadcrumb" aria-label="Caminho de navegação">
-      <a href="/">Início</a> <span>›</span>
-      <a href="/aplicativos.html">Projetos</a> <span>›</span>
-      <span style="color:var(--text-primary);">CineCasa</span>
-    </nav>
-
-    <!-- Bloco 1: Hero do Projeto -->
-    <section class="proj-hero">
-      <div>
-        <div class="proj-id-row">
-          <img src="data:image/webp;base64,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" alt="Logo oficial CineCasa" class="proj-emblem-img" style="width:62px;height:62px;" />
-          <div>
-            <div class="mono" style="font-size:0.75rem;color:#a855f7;text-transform:uppercase;letter-spacing:0.08em;">Streaming · Smart TV</div>
-            <h1>CineCasa</h1>
-<p style="margin:14px 0"><a class="btn btn-cyan" href="/solicitar-demonstracao.html?app=auracast-tv">Solicite demonstração</a></p>
-          </div>
-        </div>
-        <div class="proj-pills">
-          <span class="pill" style="color:#34d399;border-color:rgba(16,185,129,0.38);">● Em Produção</span>
-          <span class="pill" style="color:#00f2fe;border-color:color-mix(in srgb, #00f2fe 45%, transparent);">v1.4.11</span> <span class="pill" style="color:#a855f7;border-color:color-mix(in srgb, #a855f7 45%, transparent);">Ecossistema DPCorp</span>
-        </div>
-        <p class="proj-lead">Sua sala virou cinema: letreiro âmbar sobre cortina bordô, biblioteca e fila de mídia local com identidade própria: player próprio (Plyr), Modo TV, busca, favoritos, retomada de onde parou, velocidade de 0,75× a 2× e temporizador. Explora os arquivos do aparelho, toca no player e transmite entre CineCasa na mesma rede de casa com endereço + código. Sem Chromecast/DLNA.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:12px;">
-          <a href="/aplicativos.html" class="btn btn-outline" data-i18n="proj.back">← Todos os <span class="dp-public-count">83</span> Projetos</a>
-          <a href="/engenharia.html" class="btn btn-outline" data-i18n="proj.eng">Padrão de Engenharia</a>
-        </div>
-      </div>
-
-      <div class="proj-cover">
-        <img src="data:image/webp;base64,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" alt="Capa oficial do projeto CineCasa" />
-      </div>
-    </section>
-
-    <!-- Bloco 2: Contexto & Problema Resolvido -->
-    <section class="sec">
-      <span class="tag" data-i18n="proj.sec.ctx.tag">// Contexto &amp; Propósito</span>
-      <h2 data-i18n="proj.sec.ctx.h2">O que é &amp; por que foi criado</h2>
-      <div class="two-col">
-        <div class="card">
-          <h3>O que é o CineCasa</h3>
-          <p>O CineCasa é a plataforma de mídia e reprodução de sala de estar da DPCorp, desenvolvida sob medida para telas grandes (10-foot UI) em televisores Android TV e dongles Amazon Fire TV.</p>
-        </div>
-        <div class="card">
-          <h3>Qual problema resolve</h3>
-          <p>Muitos apps de mídia apenas esticam interfaces de celular para a TV, criando menus impossíveis de operar com o controle remoto. O CineCasa nasce 100% focado em navegação D-Pad e decodificação por hardware.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bloco 3: Como Funciona na Prática -->
-    <section class="sec">
-      <span class="tag" data-i18n="proj.sec.how.tag">// Fluxo Operacional</span>
-      <h2 data-i18n="proj.sec.how.h2">Como funciona na prática</h2>
-      <div class="steps-grid">
-        <div class="step-card"><div class="step-num mono" style="color:#a855f7;">01</div><h3>Foco D-Pad de Alto Contraste</h3><p>Cada botão e card responde com destaque luminoso claro ao controle remoto, sem precisar de mouse.</p></div>
-<div class="step-card"><div class="step-num mono" style="color:#a855f7;">02</div><h3>Engine Media3 / ExoPlayer</h3><p>Reprodução fluida acelerada por hardware com inicialização rápida e baixo consumo de RAM.</p></div>
-<div class="step-card"><div class="step-num mono" style="color:#a855f7;">03</div><h3>Catálogo &amp; Retomada Rápida</h3><p>Organiza favoritos, categorias e ponto exato de reprodução localmente.</p></div>
-      </div>
-    </section>
-
-
-    <!-- Bloco V5: Galeria & Vitrine Real -->
-    <section class="sec" id="galeria">
-      <span class="tag" data-i18n="proj.sec.gal.tag">// Vitrine Real</span>
-      <h2 data-i18n="proj.sec.gal.h2">Galeria &amp; Vitrine Real</h2>
-      <div class="gallery-grid">
-        <figure class="gal-item"><img src="/assets/galeria/auracast-tv/01.webp" alt="CineCasa v1.4.11 — biblioteca" loading="lazy" /><figcaption class="gal-cap" style="padding:10px 12px;font-size:0.78rem;line-height:1.45;color:#94a3b8;">Vitrine visual 1 — CineCasa</figcaption></figure>
-        <figure class="gal-item"><img src="/assets/galeria/auracast-tv/02.webp" alt="CineCasa v1.4.11 — explorar arquivos do aparelho" loading="lazy" /><figcaption class="gal-cap" style="padding:10px 12px;font-size:0.78rem;line-height:1.45;color:#94a3b8;">Vitrine visual 2 — CineCasa</figcaption></figure>
-        <figure class="gal-item"><img src="/assets/galeria/auracast-tv/03.webp" alt="CineCasa v1.4.11 — aba Transmitir" loading="lazy" /><figcaption class="gal-cap" style="padding:10px 12px;font-size:0.78rem;line-height:1.45;color:#94a3b8;">CineCasa — tela inicial</figcaption></figure>
-        <figure class="gal-item"><img src="/assets/galeria/auracast-tv/04.webp" alt="CineCasa v1.4.11 — Fire TV" loading="lazy" /><figcaption class="gal-cap" style="padding:10px 12px;font-size:0.78rem;line-height:1.45;color:#94a3b8;">CineCasa — aba Manual (manual de uso dentro do app)</figcaption></figure>
-      </div>
-    </section>
-
-    <!-- Bloco V5: Manual de Uso & Guia Operacional (SEM links de download) -->
-    <section class="sec" id="manual">
-      <span class="tag" data-i18n="proj.sec.man.tag">// Documentação</span>
-      <h2 data-i18n="proj.sec.man.h2">Manual de Uso &amp; Guia Operacional</h2>
-            <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">O CineCasa é uma biblioteca e fila de mídia local, com player HTML5, Modo TV de letras grandes, busca, favoritos, retomada de onde parou, velocidade de reprodução e temporizador. O app funciona sem login; este guia está sempre disponível aqui.</p>
-      <div class="manual-steps">
-<div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">NOVIDADE</span>
-            <h3>Novidades desta versão (v1.4.0)</h3>
-          </div>
-          <ul>
-            <li><b>Identidade nova, “Sessão em Casa”:</b> cortina bordô, letreiro âmbar com lâmpadas, bilhete creme, tipografia de cinema embutida e ícone novo — do launcher à tela inicial.</li>
-            <li><b>Tema Claro, Escuro ou Automático</b> em ⚙ Configurações (o Automático segue o aparelho), <b>tamanho de fonte</b> ajustável e idioma pt/en/es — tudo salvo no aparelho.</li>
-            <li><b>Verificação de atualização honesta</b> pelo arquivo de versão próprio do CineCasa; sem conexão, o app diz que não conseguiu verificar.</li>
-            <li>Limite honesto continua: <b>sem cast real</b> (Chromecast/DLNA) — reprodução na tela do próprio aparelho.</li>
-          </ul>
-        </div>
-
-                <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">NOVIDADE</span>
-            <h3>Novidades desta versão (v1.3.4)</h3>
-          </div>
-          <ul>
-            <li><b>Novo nome: CineCasa</b> (antes DP CastTV) — nome próprio e identidade própria, sem o prefixo do grupo; o vínculo com o grupo fica só no crédito discreto “por DPCorp” no rodapé.</li>
-            <li><b>Novo mundo visual:</b> Cinema em casa: cortina vermelha, creme de poltrona, letreiro serifado, tom de sessão da noite — “sua sala virou cinema”.</li>
-            <li><b>Mais moderno e interativo:</b> transições suaves, botões com estado de toque (pressionado), cartões com elevação ao passar o dedo/mouse, foco visível nos campos, entrada animada das telas e feedback visual em cada ação.</li>
-            <li><b>Tema claro como padrão:</b> o app agora abre no tema claro do próprio mundo dele; o escuro continua disponível em ⚙ Configurações.</li>
-          </ul>
-        </div>
-<div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 01</span>
-            <h3>Novidades desta versão (v1.3.3)</h3>
-          </div>
-          <ul>
-            <li>Novo nome: <strong>DP CastTV</strong> (antes AuraCast TV) — o nome mudou porque Auracast é marca registrada do Bluetooth SIG.</li>
-            <li>Nova identidade visual vermelha de cinema, própria do DP CastTV.</li>
-            <li>Buscar na biblioteca e ordenar por título, duração ou mais recentes.</li>
-            <li>Favoritos: marque itens com estrela.</li>
-            <li>Continuar assistindo: o app lembra onde você parou em cada item e retoma dali.</li>
-            <li>Velocidade de reprodução (0,75× a 2×) e temporizador para desligar (15, 30 ou 60 minutos).</li>
-            <li>Avanço automático para o próximo item da fila ao terminar.</li>
-            <li>Configurações: tema escuro/claro, idioma (pt-BR, inglês, espanhol), verificação de atualização, limpar dados e redefinir preferências.</li>
-            <li>Player com interface Plyr (MIT): controles próprios, menu de velocidade, tela cheia e atalhos de teclado; controles nativos voltam se o Plyr falhar.</li>
-            <li>Código aberto incorporado (ver a aba Sobre): Plyr, com aviso de licença no app.</li>
-          </ul>
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 02</span>
-            <h3>Primeiros passos</h3>
-          </div>
-          <ul>
-            <li>Abra o app: ele já funciona, sem conta e sem internet.</li>
-            <li>Use as abas no topo para navegar entre as funções.</li>
-            <li>Leia a aba <strong>Sobre</strong> para conhecer as limitações honestas do app.</li>
-            <li>Toque em <strong>⚙ Configurações</strong> para ajustar tema e idioma.</li>
-          </ul>
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 03</span>
-            <h3>Cadastrar uma mídia</h3>
-          </div>
-          <ul>
-            <li>Na aba <strong>Biblioteca</strong>, informe título, tipo (Vídeo, Áudio, Podcast ou Outro), URL ou caminho do arquivo local e duração em minutos, e toque em <strong>Adicionar à biblioteca</strong>.</li>
-            <li>A URL pode ser um endereço da internet (https://...) ou o caminho de um arquivo no aparelho (file:///storage/...).</li>
-            <li>Os itens ficam guardados neste aparelho, com contadores de itens, duração total, itens na fila e tipos.</li>
-          </ul>
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 04</span>
-            <h3>Buscar, ordenar e favoritar</h3>
-          </div>
-          <ul>
-            <li>Use <strong>Buscar na biblioteca</strong> para filtrar os itens pelo título enquanto digita.</li>
-            <li>Em <strong>Ordenar</strong>, escolha <strong>Mais recentes</strong>, <strong>Título (A–Z)</strong> ou <strong>Maior duração</strong>.</li>
-            <li>Toque em <strong>☆ Favorito</strong> em um item para marcá-lo com estrela; toque de novo para desmarcar.</li>
-          </ul>
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 05</span>
-            <h3>Montar a fila e reproduzir</h3>
-          </div>
-          <ul>
-            <li>Na aba <strong>Biblioteca</strong>, toque em <strong>+ Fila</strong> em um item para colocá-lo na fila.</li>
-            <li>Na aba <strong>Fila</strong>, veja a ordem de exibição. Use <strong>Próximo ▶</strong> para tocar o próximo item da fila.</li>
-            <li>Use os controles do player: <strong>Play / Pause</strong> e <strong>Parar</strong>.</li>
-            <li>Quando um item termina, o app avança sozinho para o próximo da fila.</li>
-            <li>O player agora usa a interface <strong>Plyr</strong> (MIT): barra de progresso com miniatura de tempo, controle de volume, menu de velocidade (0,75× a 2×) e botão de tela cheia.</li>
-            <li>Atalhos de teclado (quando o player está em foco): <strong>espaço</strong> pausa/retoma, <strong>setas</strong> avançam/voltam 10 segundos, <strong>F</strong> entra em tela cheia, <strong>M</strong> silencia.</li>
-            <li>Se o Plyr não carregar por algum motivo, o player volta aos controles nativos do aparelho automaticamente.</li>
-          </ul>
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 06</span>
-            <h3>Continuar assistindo, velocidade e temporizador</h3>
-          </div>
-          <ul>
-            <li>O app lembra onde você parou em cada item: ao tocar de novo, a reprodução retoma do mesmo ponto. Abaixo dos controles aparece <strong>Continuar assistindo</strong> com o último item e o ponto onde parou.</li>
-            <li>Em <strong>Velocidade</strong>, escolha 0,75×, 1× (normal), 1,25×, 1,5× ou 2×.</li>
-            <li>Em <strong>Desligar após</strong>, escolha 15, 30 ou 60 minutos: o app pausa a reprodução sozinho quando o tempo acabar. Escolha <strong>Desligado</strong> para cancelar.</li>
-          </ul>
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 07</span>
-            <h3>Modo TV</h3>
-          </div>
-          <ul>
-            <li>Na aba <strong>Modo TV</strong>, veja o título do item atual em letras grandes, para assistir de longe.</li>
-            <li>Toque em <strong>Tela cheia</strong> para ocupar toda a tela.</li>
-            <li>Use <strong>Próximo ▶</strong> para avançar sem sair do Modo TV.</li>
-          </ul>
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 08</span>
-            <h3>Exportar a biblioteca</h3>
-          </div>
-          <ul>
-            <li>Na aba <strong>Sobre</strong>, use <strong>Exportar JSON</strong> para salvar a biblioteca e a fila no arquivo <strong>auracasttv.json</strong>, na pasta Downloads.</li>
-            <li><strong>Apagar dados</strong> remove tudo deste aparelho (pede confirmação).</li>
-          </ul>
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 09</span>
-            <h3>Configurações</h3>
-          </div>
-          <ul>
-            <li>Toque em <strong>⚙ Configurações</strong> na barra de abas.</li>
-            <li><strong>Aparência:</strong> escolha <strong>Escuro</strong> ou <strong>Claro</strong>. O tema claro é um tema claro de verdade, com fundo claro e o vermelho do CineCasa adaptado. A escolha fica salva e vale ao reabrir o app.</li>
-            <li><strong>Idioma:</strong> escolha <strong>Português (Brasil)</strong>, <strong>English</strong> ou <strong>Español</strong>. Navegação, botões, títulos e rótulos principais passam para o idioma escolhido e a escolha fica salva no aparelho. O texto do manual, os títulos das suas mídias e os registros continuam como estão.</li>
-            <li><strong>Verificar atualizações:</strong> o app tenta consultar a página do projeto no portal (danilobeer.github.io/projetos/auracast-tv) e comparar a versão publicada com a instalada. Se estiver offline ou a página não informar a versão, o app diz isso claramente e orienta a atualização manual pelo portal ou pelo Drive — nunca finge que atualizou sozinho.</li>
-            <li><strong>Limpar dados locais:</strong> apaga todos os dados do app neste aparelho (biblioteca, fila, posições, preferências e perfil local), com confirmação. Exporte antes se precisar de backup.</li>
-            <li><strong>Redefinir preferências:</strong> volta tema e idioma ao padrão (escuro, português).</li>
-            <li>A <strong>versão instalada</strong> aparece na própria tela de Configurações.</li>
-          </ul>
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 10</span>
-            <h3>Glossário</h3>
-          </div>
-          <ul>
-            <li><strong>Biblioteca:</strong> a coleção de mídias cadastradas no app.</li>
-            <li><strong>Fila:</strong> a ordem em que os itens serão reproduzidos.</li>
-            <li><strong>Player HTML5:</strong> o reprodutor embutido do aparelho, que toca vídeos e áudios que o aparelho consegue abrir.</li>
-            <li><strong>URL:</strong> o endereço de uma mídia na internet ou o caminho de um arquivo no aparelho.</li>
-            <li><strong>Cast:</strong> transmitir a imagem para outra tela sem fio (Chromecast, DLNA). Este app não faz cast.</li>
-            <li><strong>Temporizador (sleep timer):</strong> pausa a reprodução sozinha após o tempo escolhido.</li>
-            <li><strong>Retomada (resume):</strong> continuar a reprodução do ponto onde parou.</li>
-          </ul>
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 11</span>
-            <h3>Perfil local (opcional)</h3>
-          </div>
-          <p>O app funciona <strong>sem login</strong> — nenhuma função exige conta. Se quiser, toque no botão <strong>“Perfil local”</strong> no canto inferior direito para criar uma conta só neste aparelho (usuário + senha guardados com hash SHA-256 e salt, sem nuvem, sem envio externo). Ela serve apenas para identificar a sessão local. Não existe conta padrão.</p>
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 12</span>
-            <h3>Seus dados e exportação</h3>
-          </div>
-          <p>Todos os dados ficam <strong>só neste aparelho</strong> (armazenamento local), sem servidor e sem sincronização automática. O botão de exportação fica na aba Sobre. Para backup, use <strong>Exportar JSON</strong> — o arquivo <strong>auracasttv.json</strong> é salvo na pasta Downloads. Para restaurar, use <strong>Importar JSON</strong> com o mesmo arquivo.</p>
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 13</span>
-            <h3>Solução de problemas</h3>
-          </div>
-          <ul>
-            <li><strong>A mídia não toca?</strong> Confira se a URL está correta e acessível, ou se o arquivo existe no aparelho. O app não baixa nem converte arquivos.</li>
-            <li><strong>Modo TV não entra em tela cheia?</strong> Toque novamente no botão do Modo TV; alguns aparelhos pedem confirmação para tela cheia.</li>
-            <li><strong>A retomada não funcionou?</strong> A posição só é salva enquanto o item toca; se o app for fechado no meio, a última posição salva é usada.</li>
-            <li><strong>Os dados sumiram?</strong> Tudo fica no armazenamento interno do app. Limpar os dados do app nas configurações do Android apaga tudo — exporte antes.</li>
-            <li><strong>Um botão não responde?</strong> Feche o app e abra novamente. O app não precisa de internet para funcionar.</li>
-            <li><strong>O app pediu login?</strong> Não deve pedir. O login é opcional: use o botão “Perfil local” só se quiser identificar a sessão.</li>
-            <li><strong>Exportação não baixou?</strong> Confira a pasta Downloads do aparelho e permita o armazenamento ao navegador do app, se solicitado.</li>
-          </ul>
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 14</span>
-            <h3>Privacidade</h3>
-          </div>
-          <p>Sem nuvem obrigatória, sem conta Google, sem rastreamento e sem telemetria. Nenhum dado sai do aparelho, exceto quando <strong>você</strong> exporta um arquivo ou partilha algo manualmente. O manual é acessível sem login.</p>
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 15</span>
-            <h3>Limitação honesta</h3>
-          </div>
-          <p>Sem cast real (Chromecast/DLNA): o app reproduz a mídia na tela do próprio aparelho. Sem um arquivo real acessível, a mídia não toca — o app organiza a biblioteca e a fila localmente. A retomada depende do formato e do player do aparelho.</p>
-        </div>
-      </div>
-      <div class="dist-box" role="note" aria-label="Status de distribuição">
-        <div style="max-width:680px;">
-          <strong style="display:block;font-size:0.96rem;margin-bottom:4px;" data-i18n="proj.distdl.title">Distribuição &amp; Download</strong>
-          <p style="font-size:0.86rem;color:var(--text-secondary);" data-i18n="proj.distdl.desc">Demonstração sob solicitação: use o botão Solicite demonstração no topo para pedir acesso à versão atual; a liberação é manual. O app também verifica atualização ao abrir e avisa quando há versão nova — a confirmação final de instalar é sempre sua, no Android.</p>
-        </div>
-        <span class="dist-badge" data-i18n="proj.distdl.badge">Demonstração sob solicitação</span>
-      </div>
-    </section>
-
-    <!-- Bloco 4: Módulos, Diferenciais & Escopo Ético -->
-    <section class="sec">
-      <span class="tag" data-i18n="proj.sec.mod.tag">// Funcionalidades &amp; Escopo</span>
-      <h2 data-i18n="proj.sec.mod.h2">Módulos, diferenciais e limites éticos</h2>
-      <div class="feats-grid">
-        <div class="feat-card"><h3><span class="fdot" style="background:#a855f7;"></span>10-Foot UI Nativa</h3><p>Tipografia legível à distância e layout limpo pensado para a sala de estar.</p></div>
-<div class="feat-card"><h3><span class="fdot" style="background:#a855f7;"></span>Otimizado para Fire TV &amp; Android TV</h3><p>Performance consistente mesmo em hardware compacto de streaming sticks.</p></div>
-<div class="feat-card"><h3><span class="fdot" style="background:#a855f7;"></span>Decodificação por Hardware</h3><p>Troca suave de qualidade, faixas de áudio e legendas.</p></div>
-<div class="feat-card"><h3><span class="fdot" style="background:#a855f7;"></span>Estética Violeta &amp; Âmbar</h3><p>Ambiente visual imersivo sem fadiga ocular no escuro.</p></div>
-      </div>
-      <div class="scope-grid">
-        <div class="scope-box">
-          <strong class="mono" style="color:var(--cyan);">Para quem é</strong>
-          Usuários de Android TV e Amazon Fire TV que valorizam fluidez e navegação pensada para controle remoto.
-        </div>
-        <div class="scope-box">
-          <strong class="mono" style="color:#fb7185;">O que NÃO faz</strong>
-          Não é um serviço de venda de assinaturas nem rastreia hábitos de mídia para redes de anúncios.
-        </div>
-      </div>
-    </section>
-
-    <!-- Bloco 5: Identidade Visual & Ficha Técnica -->
-    <section class="sec">
-      <span class="tag" data-i18n="proj.sec.spec.tag">// Marca &amp; Especificações</span>
-      <h2 data-i18n="proj.sec.spec.h2">Identidade visual, ficha técnica &amp; privacidade</h2>
-      <div class="card">
-        <h3>Identidade Visual &amp; Posicionamento</h3>
-        <p>Identidade “Sessão em Casa” (v1.4.0): cortina bordô (#3A0A18), letreiro âmbar (#FFB703) com lâmpadas, bilhete creme (#FFF3E0) e vermelho-cinema (#C1123B), tipografia display serifada embutida no app e ícone de tela de cinema com telhado de casa — distinta do padrão do portal.</p>
-        <div class="swatches">
-<div class="swatch"><span class="swatch-dot" style="background:#C1123B;"></span><div><strong class="mono">#C1123B</strong><small>Vermelho-cinema</small></div></div><div class="swatch"><span class="swatch-dot" style="background:#FFB703;"></span><div><strong class="mono">#FFB703</strong><small>Lâmpada do letreiro</small></div></div>
-      </div>
-      </div>
-      <div class="spec-grid">
-        <div class="card">
-          <h3>Especificações</h3>
-          <div class="spec-list">
-            <div class="spec-row"><span>Status</span><strong style="color:#34d399;">● Em Produção</strong></div>
-            <div class="spec-row"><span>Versão</span><strong>v1.4.11</strong></div>
-            <div class="spec-row"><span>Plataforma</span><strong>Android TV &amp; Amazon Fire TV</strong></div>
-            <div class="spec-row"><span>Regime / Licença</span><strong>Proprietário Fechado</strong></div>
-            <div class="spec-row"><span>Grupo Controlador</span><strong>DPCorp · Grupo DP</strong></div>
-          </div>
-        </div>
-        <div class="card">
-          <h3>Arquitetura &amp; Tecnologias</h3>
-          <p>Principais tecnologias que sustentam este ativo em produção:</p>
-          <div class="stack-pills"><span class="stack-pill">Kotlin</span><span class="stack-pill">Android TV / Leanback</span><span class="stack-pill">Media3 / ExoPlayer</span><span class="stack-pill">Amazon Fire TV</span></div>
-        </div>
-      </div>
-      <div class="privacy-box">
-        <strong><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;flex-shrink:0;" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Diretriz de Segurança &amp; Privacidade:</strong> Preferências e histórico ficam sob controle do dispositivo, sem perfilamento publicitário.
-      </div>
-    </section>
-
-    <!-- Bloco 6: Navegação Cruzada entre Projetos -->
-    <section class="sec">
-      <span class="tag" data-i18n="proj.sec.rel.tag">// Navegação Cruzada</span>
-      <h2 data-i18n="proj.sec.rel.h2">Outros projetos desta frente</h2>
-      <div class="rel-grid">
-        <a href="/projetos/dp-files.html" class="rel-card"><div class="rel-thumb"><img src="/assets/dp-files.webp" alt="Capa de Arquivo Fácil" loading="lazy" /><img src="/assets/logos/dp-files.webp" alt="Logo oficial Arquivo Fácil" class="rel-logo" loading="lazy" /></div><div class="rel-body"><span class="mono" style="font-size:.7rem;color:#38bdf8;">Produtividade · Arquivos</span><strong>Arquivo Fácil</strong><span>Gerenciador de arquivos corporativo para Android com Storage Access Framework, cofre local e navegação instantânea.</span></div></a>
-<a href="/projetos/dpmultitela.html" class="rel-card"><div class="rel-thumb"><img src="/assets/dpmultitela.webp" alt="Capa de MultiTela" loading="lazy" /><img src="/assets/logos/dpmultitela.webp" alt="Logo oficial MultiTela" class="rel-logo" loading="lazy" /></div><div class="rel-body"><span class="mono" style="font-size:.7rem;color:#ec4899;">Produtividade · Multi-Display</span><strong>MultiTela</strong><span>Extensão e espelhamento de telas com baixa latência em rede local para produtividade e estações de trabalho.</span></div></a>
-<a href="/projetos/aconchego.html" class="rel-card"><div class="rel-thumb"><img src="/assets/aconchego.webp" alt="Capa de Aconchego" loading="lazy" /><img src="/assets/logos/aconchego.webp" alt="Logo oficial Aconchego" class="rel-logo" loading="lazy" /></div><div class="rel-body"><span class="mono" style="font-size:.7rem;color:#14b8a6;">IoT · Automação Residencial</span><strong>Aconchego</strong><span>Central unificada para controle de dispositivos inteligentes, rotinas automatizadas e comunicação prioritária na rede local.</span></div></a>
-      </div>
-      <div class="pager" aria-label="Navegação entre projetos">
-        <a href="/projetos/dp-files.html" class="pager-link prev">
-          <img src="/assets/logos/dp-files.webp" alt="Logo Arquivo Fácil" loading="lazy" />
-          <div><small data-i18n="proj.prev">← Projeto Anterior</small><strong>Arquivo Fácil</strong></div>
-        </a>
-        <a href="/projetos/dpmultitela.html" class="pager-link next">
-          <div><small data-i18n="proj.next">Próximo Projeto →</small><strong>MultiTela</strong></div>
-          <img src="/assets/logos/dpmultitela.webp" alt="Logo MultiTela" loading="lazy" />
-        </a>
-      </div>
-    </section>
-  <section class="card" id="manual-visual-anotado"><h2>Manual visual anotado — v1.4.11</h2>
-<p>Prints reais da versão vigente, recapturados em 16/12/2026, com pinos numerados nas posições reais dos botões. / Real screenshots of the current version with numbered pins. / Capturas reales de la versión vigente con pines numerados.</p>
-<figure><img alt="CineCasa — biblioteca e explorar arquivos" loading="lazy" style="max-width:412px;width:100%" src="/assets/galeria/auracast-tv/manual-01.webp"><figcaption><b>1</b> Abas: Biblioteca, Fila, Modo TV, Transmitir. <b>2</b> Sessão de hoje: o que o app faz, sem conta. <b>3</b> Sua sessão em números, continuar assistindo, favoritos e histórico. Abas no topo: Biblioteca, Fila, Modo TV, Transmitir, Sobre, Manual e Configurações.<br>EN: <b>1</b> explore device files · <b>2</b> add to library · <b>3</b> search the library. Tabs: Library, Queue, TV Mode, Cast, About, Manual, Settings.<br>ES: <b>1</b> explorar archivos del aparato · <b>2</b> agregar a la biblioteca · <b>3</b> buscar en la biblioteca. Pestañas: Biblioteca, Cola, Modo TV, Transmitir, Acerca de, Manual, Ajustes.</figcaption></figure>
-<figure><img alt="CineCasa — explorador de arquivos" loading="lazy" style="max-width:412px;width:100%" src="/assets/galeria/auracast-tv/manual-02.webp"><figcaption><b>1</b> Vídeos do aparelho. <b>2</b> Todos os tipos (áudios e imagens nos botões ao lado). <b>3</b> Pastas de reserva: Downloads, Filmes, Músicas, Documentos. <b>4</b> Fechar (ou Voltar). Num arquivo: Tocar aqui abre no player do aparelho; Transmitir manda para outro CineCasa.<br>EN: <b>1</b> device videos · <b>2</b> all types · <b>3</b> fallback folders · <b>4</b> close (or Back). On a file: Play here opens the device player; Cast sends to another CineCasa.<br>ES: <b>1</b> videos del aparato · <b>2</b> todos los tipos · <b>3</b> carpetas de reserva · <b>4</b> cerrar (o Atrás). En un archivo: Reproducir aquí abre el reproductor del aparato; Transmitir lo manda a otro CineCasa.</figcaption></figure>
-<figure><img alt="CineCasa — aba Transmitir" loading="lazy" style="max-width:412px;width:100%" src="/assets/galeria/auracast-tv/manual-03.webp"><figcaption><b>1</b> Ligar recebimento: mostra endereço http://IP:8788 e código grandes nesta tela. <b>2</b> Endereço do outro CineCasa na mesma rede de casa. <b>3</b> Código mostrado no outro aparelho. Sem Chromecast/DLNA: só entre CineCasa na mesma rede, com código.<br>EN: <b>1</b> turn on receiving (shows http://IP:8788 address and big code) · <b>2</b> other CineCasa address on the same home network · <b>3</b> code shown on the other device. No Chromecast/DLNA.<br>ES: <b>1</b> activar recepción (muestra dirección http://IP:8788 y código grandes) · <b>2</b> dirección del otro CineCasa en la misma red · <b>3</b> código mostrado en el otro aparato. Sin Chromecast/DLNA.</figcaption></figure>
-</section></main>
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <img src="/assets/logo-mark.webp" alt="Emblema DPCorp" />
-        <div><strong style="color:var(--text-primary);">DPCorp</strong> · Grupo DP. Todos os direitos reservados.</div>
-      </div>
-      <div class="footer-links">
-        <a href="/">Início</a>
-        <a href="/sobre.html">Sobre</a>
-        <a href="/aplicativos.html">Projetos</a>
-        <a href="/engenharia.html">Engenharia</a>
-        <a href="/status.html">Status</a>
-        <a href="/contato.html">Contato</a>
-        <a href="/privacidade.html">Privacidade</a>
-        <a href="/termos.html">Termos</a>
-      </div>
-    </div>
-  </footer>
-  <script src="/assets/js/nav.js?v=10" defer></script>
-  <script src="/assets/js/i18n.js?v=11" defer></script>
-  <script src="/assets/js/portal-ux.js?v=3" defer></script>
-  <script src="/js/dpcorp-local-auth.js"></script>
-<script>
-/* Manual do projeto — PT/EN/ES (Lote C, 2026-12-08). PT é o padrão; EN/ES acompanham o seletor de idioma do portal (localStorage "dpcorp_lang" / <html lang>). JA/ZH usam o manual em PT. */
-window.PORTAL_MANUAL_I18N={"pt": "\n      <span class=\"tag\" data-i18n=\"proj.sec.man.tag\">// Documentação</span>\n      <h2 data-i18n=\"proj.sec.man.h2\">Manual de Uso &amp; Guia Operacional</h2>\n            <p style=\"color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;\">O CineCasa é uma biblioteca e fila de mídia local, com player HTML5, Modo TV de letras grandes, busca, favoritos, retomada de onde parou, velocidade de reprodução e temporizador. O app funciona sem login; este guia está sempre disponível aqui.</p>\n      <div class=\"manual-steps\">\n<div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">NOVIDADE</span>\n            <h3>Novidades desta versão (v1.4.0)</h3>\n          </div>\n          <ul>\n            <li><b>Identidade nova, “Sessão em Casa”:</b> cortina bordô, letreiro âmbar com lâmpadas, bilhete creme, tipografia de cinema embutida e ícone novo — do launcher à tela inicial.</li>\n            <li><b>Tema Claro, Escuro ou Automático</b> em ⚙ Configurações (o Automático segue o aparelho), <b>tamanho de fonte</b> ajustável e idioma pt/en/es — tudo salvo no aparelho.</li>\n            <li><b>Verificação de atualização honesta</b> pelo arquivo de versão próprio do CineCasa; sem conexão, o app diz que não conseguiu verificar.</li>\n            <li>Limite honesto continua: <b>sem cast real</b> (Chromecast/DLNA) — reprodução na tela do próprio aparelho.</li>\n          </ul>\n        </div>\n\n                <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">NOVIDADE</span>\n            <h3>Novidades desta versão (v1.3.4)</h3>\n          </div>\n          <ul>\n            <li><b>Novo nome: CineCasa</b> (antes DP CastTV) — nome próprio e identidade própria, sem o prefixo do grupo; o vínculo com o grupo fica só no crédito discreto “por DPCorp” no rodapé.</li>\n            <li><b>Novo mundo visual:</b> Cinema em casa: cortina vermelha, creme de poltrona, letreiro serifado, tom de sessão da noite — “sua sala virou cinema”.</li>\n            <li><b>Mais moderno e interativo:</b> transições suaves, botões com estado de toque (pressionado), cartões com elevação ao passar o dedo/mouse, foco visível nos campos, entrada animada das telas e feedback visual em cada ação.</li>\n            <li><b>Tema claro como padrão:</b> o app agora abre no tema claro do próprio mundo dele; o escuro continua disponível em ⚙ Configurações.</li>\n          </ul>\n        </div>\n<div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">PASSO 01</span>\n            <h3>Novidades desta versão (v1.3.3)</h3>\n          </div>\n          <ul>\n            <li>Novo nome: <strong>DP CastTV</strong> (antes AuraCast TV) — o nome mudou porque Auracast é marca registrada do Bluetooth SIG.</li>\n            <li>Nova identidade visual vermelha de cinema, própria do DP CastTV.</li>\n            <li>Buscar na biblioteca e ordenar por título, duração ou mais recentes.</li>\n            <li>Favoritos: marque itens com estrela.</li>\n            <li>Continuar assistindo: o app lembra onde você parou em cada item e retoma dali.</li>\n            <li>Velocidade de reprodução (0,75× a 2×) e temporizador para desligar (15, 30 ou 60 minutos).</li>\n            <li>Avanço automático para o próximo item da fila ao terminar.</li>\n            <li>Configurações: tema escuro/claro, idioma (pt-BR, inglês, espanhol), verificação de atualização, limpar dados e redefinir preferências.</li>\n            <li>Player com interface Plyr (MIT): controles próprios, menu de velocidade, tela cheia e atalhos de teclado; controles nativos voltam se o Plyr falhar.</li>\n            <li>Código aberto incorporado (ver a aba Sobre): Plyr, com aviso de licença no app.</li>\n          </ul>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">PASSO 02</span>\n            <h3>Primeiros passos</h3>\n          </div>\n          <ul>\n            <li>Abra o app: ele já funciona, sem conta e sem internet.</li>\n            <li>Use as abas no topo para navegar entre as funções.</li>\n            <li>Leia a aba <strong>Sobre</strong> para conhecer as limitações honestas do app.</li>\n            <li>Toque em <strong>⚙ Configurações</strong> para ajustar tema e idioma.</li>\n          </ul>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">PASSO 03</span>\n            <h3>Cadastrar uma mídia</h3>\n          </div>\n          <ul>\n            <li>Na aba <strong>Biblioteca</strong>, informe título, tipo (Vídeo, Áudio, Podcast ou Outro), URL ou caminho do arquivo local e duração em minutos, e toque em <strong>Adicionar à biblioteca</strong>.</li>\n            <li>A URL pode ser um endereço da internet (https://...) ou o caminho de um arquivo no aparelho (file:///storage/...).</li>\n            <li>Os itens ficam guardados neste aparelho, com contadores de itens, duração total, itens na fila e tipos.</li>\n          </ul>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">PASSO 04</span>\n            <h3>Buscar, ordenar e favoritar</h3>\n          </div>\n          <ul>\n            <li>Use <strong>Buscar na biblioteca</strong> para filtrar os itens pelo título enquanto digita.</li>\n            <li>Em <strong>Ordenar</strong>, escolha <strong>Mais recentes</strong>, <strong>Título (A–Z)</strong> ou <strong>Maior duração</strong>.</li>\n            <li>Toque em <strong>☆ Favorito</strong> em um item para marcá-lo com estrela; toque de novo para desmarcar.</li>\n          </ul>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">PASSO 05</span>\n            <h3>Montar a fila e reproduzir</h3>\n          </div>\n          <ul>\n            <li>Na aba <strong>Biblioteca</strong>, toque em <strong>+ Fila</strong> em um item para colocá-lo na fila.</li>\n            <li>Na aba <strong>Fila</strong>, veja a ordem de exibição. Use <strong>Próximo ▶</strong> para tocar o próximo item da fila.</li>\n            <li>Use os controles do player: <strong>Play / Pause</strong> e <strong>Parar</strong>.</li>\n            <li>Quando um item termina, o app avança sozinho para o próximo da fila.</li>\n            <li>O player agora usa a interface <strong>Plyr</strong> (MIT): barra de progresso com miniatura de tempo, controle de volume, menu de velocidade (0,75× a 2×) e botão de tela cheia.</li>\n            <li>Atalhos de teclado (quando o player está em foco): <strong>espaço</strong> pausa/retoma, <strong>setas</strong> avançam/voltam 10 segundos, <strong>F</strong> entra em tela cheia, <strong>M</strong> silencia.</li>\n            <li>Se o Plyr não carregar por algum motivo, o player volta aos controles nativos do aparelho automaticamente.</li>\n          </ul>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">PASSO 06</span>\n            <h3>Continuar assistindo, velocidade e temporizador</h3>\n          </div>\n          <ul>\n            <li>O app lembra onde você parou em cada item: ao tocar de novo, a reprodução retoma do mesmo ponto. Abaixo dos controles aparece <strong>Continuar assistindo</strong> com o último item e o ponto onde parou.</li>\n            <li>Em <strong>Velocidade</strong>, escolha 0,75×, 1× (normal), 1,25×, 1,5× ou 2×.</li>\n            <li>Em <strong>Desligar após</strong>, escolha 15, 30 ou 60 minutos: o app pausa a reprodução sozinho quando o tempo acabar. Escolha <strong>Desligado</strong> para cancelar.</li>\n          </ul>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">PASSO 07</span>\n            <h3>Modo TV</h3>\n          </div>\n          <ul>\n            <li>Na aba <strong>Modo TV</strong>, veja o título do item atual em letras grandes, para assistir de longe.</li>\n            <li>Toque em <strong>Tela cheia</strong> para ocupar toda a tela.</li>\n            <li>Use <strong>Próximo ▶</strong> para avançar sem sair do Modo TV.</li>\n          </ul>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">PASSO 08</span>\n            <h3>Exportar a biblioteca</h3>\n          </div>\n          <ul>\n            <li>Na aba <strong>Sobre</strong>, use <strong>Exportar JSON</strong> para salvar a biblioteca e a fila no arquivo <strong>auracasttv.json</strong>, na pasta Downloads.</li>\n            <li><strong>Apagar dados</strong> remove tudo deste aparelho (pede confirmação).</li>\n          </ul>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">PASSO 09</span>\n            <h3>Configurações</h3>\n          </div>\n          <ul>\n            <li>Toque em <strong>⚙ Configurações</strong> na barra de abas.</li>\n            <li><strong>Aparência:</strong> escolha <strong>Escuro</strong> ou <strong>Claro</strong>. O tema claro é um tema claro de verdade, com fundo claro e o vermelho do CineCasa adaptado. A escolha fica salva e vale ao reabrir o app.</li>\n            <li><strong>Idioma:</strong> escolha <strong>Português (Brasil)</strong>, <strong>English</strong> ou <strong>Español</strong>. Navegação, botões, títulos e rótulos principais passam para o idioma escolhido e a escolha fica salva no aparelho. O texto do manual, os títulos das suas mídias e os registros continuam como estão.</li>\n            <li><strong>Verificar atualizações:</strong> o app tenta consultar a página do projeto no portal (danilobeer.github.io/projetos/auracast-tv) e comparar a versão publicada com a instalada. Se estiver offline ou a página não informar a versão, o app diz isso claramente e orienta a atualização manual pelo portal ou pelo Drive — nunca finge que atualizou sozinho.</li>\n            <li><strong>Limpar dados locais:</strong> apaga todos os dados do app neste aparelho (biblioteca, fila, posições, preferências e perfil local), com confirmação. Exporte antes se precisar de backup.</li>\n            <li><strong>Redefinir preferências:</strong> volta tema e idioma ao padrão (escuro, português).</li>\n            <li>A <strong>versão instalada</strong> aparece na própria tela de Configurações.</li>\n          </ul>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">PASSO 10</span>\n            <h3>Glossário</h3>\n          </div>\n          <ul>\n            <li><strong>Biblioteca:</strong> a coleção de mídias cadastradas no app.</li>\n            <li><strong>Fila:</strong> a ordem em que os itens serão reproduzidos.</li>\n            <li><strong>Player HTML5:</strong> o reprodutor embutido do aparelho, que toca vídeos e áudios que o aparelho consegue abrir.</li>\n            <li><strong>URL:</strong> o endereço de uma mídia na internet ou o caminho de um arquivo no aparelho.</li>\n            <li><strong>Cast:</strong> transmitir a imagem para outra tela sem fio (Chromecast, DLNA). Este app não faz cast.</li>\n            <li><strong>Temporizador (sleep timer):</strong> pausa a reprodução sozinha após o tempo escolhido.</li>\n            <li><strong>Retomada (resume):</strong> continuar a reprodução do ponto onde parou.</li>\n          </ul>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">PASSO 11</span>\n            <h3>Perfil local (opcional)</h3>\n          </div>\n          <p>O app funciona <strong>sem login</strong> — nenhuma função exige conta. Se quiser, toque no botão <strong>“Perfil local”</strong> no canto inferior direito para criar uma conta só neste aparelho (usuário + senha guardados com hash SHA-256 e salt, sem nuvem, sem envio externo). Ela serve apenas para identificar a sessão local. Não existe conta padrão.</p>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">PASSO 12</span>\n            <h3>Seus dados e exportação</h3>\n          </div>\n          <p>Todos os dados ficam <strong>só neste aparelho</strong> (armazenamento local), sem servidor e sem sincronização automática. O botão de exportação fica na aba Sobre. Para backup, use <strong>Exportar JSON</strong> — o arquivo <strong>auracasttv.json</strong> é salvo na pasta Downloads. Para restaurar, use <strong>Importar JSON</strong> com o mesmo arquivo.</p>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">PASSO 13</span>\n            <h3>Solução de problemas</h3>\n          </div>\n          <ul>\n            <li><strong>A mídia não toca?</strong> Confira se a URL está correta e acessível, ou se o arquivo existe no aparelho. O app não baixa nem converte arquivos.</li>\n            <li><strong>Modo TV não entra em tela cheia?</strong> Toque novamente no botão do Modo TV; alguns aparelhos pedem confirmação para tela cheia.</li>\n            <li><strong>A retomada não funcionou?</strong> A posição só é salva enquanto o item toca; se o app for fechado no meio, a última posição salva é usada.</li>\n            <li><strong>Os dados sumiram?</strong> Tudo fica no armazenamento interno do app. Limpar os dados do app nas configurações do Android apaga tudo — exporte antes.</li>\n            <li><strong>Um botão não responde?</strong> Feche o app e abra novamente. O app não precisa de internet para funcionar.</li>\n            <li><strong>O app pediu login?</strong> Não deve pedir. O login é opcional: use o botão “Perfil local” só se quiser identificar a sessão.</li>\n            <li><strong>Exportação não baixou?</strong> Confira a pasta Downloads do aparelho e permita o armazenamento ao navegador do app, se solicitado.</li>\n          </ul>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">PASSO 14</span>\n            <h3>Privacidade</h3>\n          </div>\n          <p>Sem nuvem obrigatória, sem conta Google, sem rastreamento e sem telemetria. Nenhum dado sai do aparelho, exceto quando <strong>você</strong> exporta um arquivo ou partilha algo manualmente. O manual é acessível sem login.</p>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">PASSO 15</span>\n            <h3>Limitação honesta</h3>\n          </div>\n          <p>Sem cast real (Chromecast/DLNA): o app reproduz a mídia na tela do próprio aparelho. Sem um arquivo real acessível, a mídia não toca — o app organiza a biblioteca e a fila localmente. A retomada depende do formato e do player do aparelho.</p>\n        </div>\n      </div>\n      <div class=\"dist-box\" role=\"note\" aria-label=\"Status de distribuição\">\n        <div style=\"max-width:680px;\">\n          <strong style=\"display:block;font-size:0.96rem;margin-bottom:4px;\" data-i18n=\"proj.distdl.title\">Distribuição &amp; Download</strong>\n          <p style=\"font-size:0.86rem;color:var(--text-secondary);\" data-i18n=\"proj.distdl.desc\">Demonstração sob solicitação: use o botão Solicite demonstração no topo para pedir acesso à versão atual; a liberação é manual. O app também verifica atualização ao abrir e avisa quando há versão nova — a confirmação final de instalar é sempre sua, no Android.</p>\n        </div>\n        <span class=\"dist-badge\" data-i18n=\"proj.distdl.badge\">Demonstração sob solicitação</span>\n      </div>\n    ", "en": "\n      <span class=\"tag\" data-i18n=\"proj.sec.man.tag\">// Documentation</span>\n      <h2 data-i18n=\"proj.sec.man.h2\">User Manual &amp; Operational Guide</h2>\n            <p style=\"color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;\">CineCasa is a local media library and queue, with an HTML5 player, large-letter TV Mode, search, favourites, resume where you stopped, playback speed and a timer. The app works without login; this guide is always available here.</p>\n      <div class=\"manual-steps\">\n<div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">NOVIDADE</span>\n            <h3>What's new in this version (v1.4.0)</h3>\n          </div>\n          <ul>\n            <li><b>New identity, “Session at Home”:</b> burgundy curtain, amber marquee bulbs, cream ticket, embedded cinema typography and a new icon — from the launcher to the home screen.</li>\n            <li><b>Light, Dark or Automatic theme</b> in ⚙ Settings (Automatic follows your device), adjustable <b>font size</b> and pt/en/es language — all saved on the device.</li>\n            <li><b>Honest update check</b> using CineCasa's own version file; offline, the app says it could not check.</li>\n            <li>Honest limit unchanged: <b>no real casting</b> (Chromecast/DLNA) — playback on this device's screen.</li>\n          </ul>\n        </div>\n\n                <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">NEW</span>\n            <h3>What's new in this version (v1.3.4)</h3>\n          </div>\n          <ul>\n            <li><b>New name: CineCasa</b> (formerly DP CastTV) — its own name and identity, without the group prefix; the link to the group stays only in the discreet “by DPCorp” credit in the footer.</li>\n            <li><b>New visual world:</b> Cinema at home: red curtain, armchair cream, serif marquee, evening-session tone — “your living room became a cinema”.</li>\n            <li><b>More modern and interactive:</b> smooth transitions, buttons with a pressed state, cards that lift on hover/touch, visible focus on fields, animated screen entrances and visual feedback on every action.</li>\n            <li><b>Light theme by default:</b> the app now opens in the light theme of its own world; the dark theme is still available in ⚙ Settings.</li>\n          </ul>\n        </div>\n<div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">STEP 01</span>\n            <h3>What's new in this version (v1.3.3)</h3>\n          </div>\n          <ul>\n            <li>New name: <strong>DP CastTV</strong> (formerly AuraCast TV) — the name changed because Auracast is a registered trademark of the Bluetooth SIG.</li>\n            <li>New red cinema visual identity, DP CastTV's own.</li>\n            <li>Search the library and sort by title, duration or most recent.</li>\n            <li>Favourites: star items.</li>\n            <li>Continue watching: the app remembers where you stopped in each item and resumes from there.</li>\n            <li>Playback speed (0.75× to 2×) and a timer to turn off (15, 30 or 60 minutes).</li>\n            <li>Automatic advance to the next item in the queue when one finishes.</li>\n            <li>Settings: dark/light theme, language (pt-BR, English, Spanish), update check, clear data and reset preferences.</li>\n            <li>Player with the Plyr interface (MIT): its own controls, speed menu, fullscreen and keyboard shortcuts; native controls return if Plyr fails.</li>\n            <li>Open source built in (see the About tab): Plyr, with a licence notice in the app.</li>\n          </ul>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">STEP 02</span>\n            <h3>First steps</h3>\n          </div>\n          <ul>\n            <li>Open the app: it already works, with no account and no internet.</li>\n            <li>Use the tabs at the top to navigate between features.</li>\n            <li>Read the <strong>About tab</strong> to learn the app's honest limitations.</li>\n            <li>Tap <strong>⚙ Settings</strong> to adjust theme and language.</li>\n          </ul>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">STEP 03</span>\n            <h3>Register a media item</h3>\n          </div>\n          <ul>\n            <li>In the <strong>Library tab</strong>, enter the title, type (Video, Audio, Podcast or Other), URL or local file path and duration in minutes, and tap <strong>Add to library</strong>.</li>\n            <li>The URL can be an internet address (https://...) or the path of a file on the device (file:///storage/...).</li>\n            <li>Items stay saved on this device, with item counts, total duration, queued items and types.</li>\n          </ul>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">STEP 04</span>\n            <h3>Search, sort and favourite</h3>\n          </div>\n          <ul>\n            <li>Use <strong>Search the library</strong> to filter items by title as you type.</li>\n            <li>In <strong>Sort</strong>, choose <strong>Most recent</strong>, <strong>Title (A–Z)</strong> or <strong>Longest duration</strong>.</li>\n            <li>Tap <strong>☆ Favourite</strong> on an item to star it; tap again to unstar.</li>\n          </ul>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">STEP 05</span>\n            <h3>Build the queue and play</h3>\n          </div>\n          <ul>\n            <li>In the <strong>Library tab</strong>, tap <strong>+ Queue</strong> on an item to add it to the queue.</li>\n            <li>In the <strong>Queue tab</strong>, see the playback order. Use <strong>Next ▶</strong> to play the next item in the queue.</li>\n            <li>Use the player controls: <strong>Play / Pause</strong> and <strong>Stop</strong>.</li>\n            <li>When an item ends, the app moves on by itself to the next in the queue.</li>\n            <li>The player now uses the <strong>Plyr</strong> (MIT): progress bar with time preview, volume control, speed menu (0.75× to 2×) and fullscreen button.</li>\n            <li>Keyboard shortcuts (when the player is focused): <strong>space</strong> pauses/resumes, <strong>arrow keys</strong> skip forward/back 10 seconds, <strong>F</strong> enters fullscreen, <strong>M</strong> mutes.</li>\n            <li>If Plyr fails to load for any reason, the player returns to the device's native controls automatically.</li>\n          </ul>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">STEP 06</span>\n            <h3>Continue watching, speed and timer</h3>\n          </div>\n          <ul>\n            <li>The app remembers where you stopped in each item: when you tap again, playback resumes from the same point. Below the controls appears <strong>Continue watching</strong> with the last item and the point where it stopped.</li>\n            <li>In <strong>Speed</strong>, choose 0.75×, 1× (normal), 1.25×, 1.5× or 2×.</li>\n            <li>In <strong>Turn off after</strong>, choose 15, 30 or 60 minutes: the app pauses playback on its own when the time runs out. Choose <strong>Off</strong> to cancel.</li>\n          </ul>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">STEP 07</span>\n            <h3>TV Mode</h3>\n          </div>\n          <ul>\n            <li>In the <strong>TV Mode</strong>, see the current item's title in large letters, to watch from afar.</li>\n            <li>Tap <strong>Fullscreen</strong> to fill the whole screen.</li>\n            <li>Use <strong>Next ▶</strong> to move on without leaving TV Mode.</li>\n          </ul>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">STEP 08</span>\n            <h3>Export the library</h3>\n          </div>\n          <ul>\n            <li>In the <strong>About tab</strong>, use <strong>Export JSON</strong> to save the library and the queue in the file <strong>auracasttv.json</strong>, in the Downloads folder.</li>\n            <li><strong>Erase data</strong> removes everything from this device (asks for confirmation).</li>\n          </ul>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">STEP 09</span>\n            <h3>Settings</h3>\n          </div>\n          <ul>\n            <li>Tap <strong>⚙ Settings</strong> in the tab bar.</li>\n            <li><strong>Appearance:</strong> choose <strong>Dark</strong> or <strong>Light</strong>. The light theme is a real light theme, with a light background and CineCasa's red adapted. Your choice is saved and applies when you reopen the app.</li>\n            <li><strong>Language:</strong> choose <strong>Portuguese (Brazil)</strong>, <strong>English</strong> or <strong>Spanish</strong>. Navigation, buttons, titles and main labels switch to the chosen language and the choice is saved on the device. The manual now follows the chosen language; your media titles and records stay as they are.</li>\n            <li><strong>Check for updates:</strong> the app tries to check the project page on the portal (danilobeer.github.io/projetos/auracast-tv) and compare the published version with the installed one. If it is offline or the page does not state the version, the app says so clearly and guides you to update manually via the portal or Drive — it never pretends it updated on its own.</li>\n            <li><strong>Clear local data:</strong> erases all the app's data on this device (library, queue, positions, preferences and local profile), with confirmation. Export first if you need a backup.</li>\n            <li><strong>Reset preferences:</strong> returns theme and language to the defaults (dark, Portuguese).</li>\n            <li>The <strong>installed version</strong> appears on the Settings screen itself.</li>\n          </ul>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">STEP 10</span>\n            <h3>Glossary</h3>\n          </div>\n          <ul>\n            <li><strong>Library:</strong> the collection of media registered in the app.</li>\n            <li><strong>Queue:</strong> the order in which items will be played.</li>\n            <li><strong>HTML5 player:</strong> the device's built-in player, which plays videos and audio the device can open.</li>\n            <li><strong>URL:</strong> the address of a media item on the internet or the path of a file on the device.</li>\n            <li><strong>Cast:</strong> stream the image to another screen wirelessly (Chromecast, DLNA). This app does not cast.</li>\n            <li><strong>Timer (sleep timer):</strong> pauses playback on its own after the chosen time.</li>\n            <li><strong>Resume:</strong> resume playback from where it stopped.</li>\n          </ul>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">STEP 11</span>\n            <h3>Local profile (optional)</h3>\n          </div>\n          <p>The app works <strong>without login</strong> — no feature requires an account. If you want, tap the <strong>“Local profile”</strong> in the bottom-right corner to create an account only on this device (username + password stored with SHA-256 hash and salt, no cloud, no external sending). It only serves to identify the local session. There is no default account.</p>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">STEP 12</span>\n            <h3>Your data and export</h3>\n          </div>\n          <p>All data stays <strong>only on this device</strong> (local storage), no server and no automatic sync. The export button is in the About tab. For backup, use <strong>Export JSON</strong> — the file <strong>auracasttv.json</strong> is saved in the Downloads folder. To restore, use <strong>Import JSON</strong> with the same file.</p>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">STEP 13</span>\n            <h3>Troubleshooting</h3>\n          </div>\n          <ul>\n            <li><strong>The media doesn't play?</strong> Check that the URL is correct and reachable, or that the file exists on the device. The app does not download or convert files.</li>\n            <li><strong>TV Mode won't go fullscreen?</strong> Tap the TV Mode button again; some devices ask for confirmation for fullscreen.</li>\n            <li><strong>Resume didn't work?</strong> The position is only saved while the item is playing; if the app is closed mid-way, the last saved position is used.</li>\n            <li><strong>Data gone?</strong> Everything stays in the app's internal storage. Clearing the app data in Android settings erases everything — export first.</li>\n            <li><strong>A button doesn't respond?</strong> Close the app and open it again. The app does not need internet to work.</li>\n            <li><strong>Did the app ask for login?</strong> It should not ask. Login is optional: use the “Local profile” button only if you want to identify the session.</li>\n            <li><strong>Export didn't download?</strong> Check the device's Downloads folder and allow storage for the app's browser, if asked.</li>\n          </ul>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">STEP 14</span>\n            <h3>Privacy</h3>\n          </div>\n          <p>No mandatory cloud, no Google account, no tracking and no telemetry. No data leaves the device, except when <strong>you</strong> export a file or share something manually. The manual is available without login.</p>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">STEP 15</span>\n            <h3>Honest limitation</h3>\n          </div>\n          <p>No real cast (Chromecast/DLNA): the app plays media on the device's own screen. Without an accessible real file, the media does not play — the app organises the library and queue locally. Resume depends on the format and the device's player.</p>\n        </div>\n      </div>\n      <div class=\"dist-box\" role=\"note\" aria-label=\"Status de distribuição\">\n        <div style=\"max-width:680px;\">\n          <strong style=\"display:block;font-size:0.96rem;margin-bottom:4px;\" data-i18n=\"proj.distdl.title\">Distribution &amp; Download</strong>\n          <p style=\"font-size:0.86rem;color:var(--text-secondary);\" data-i18n=\"proj.distdl.desc\">Public download available on this page: the Download APK button at the top fetches the current version straight from the Grupo DP official public hosting. The app also checks for updates on open and warns when a new version exists — the final install confirmation is always yours, on Android.</p>\n        </div>\n        <span class=\"dist-badge\" data-i18n=\"proj.distdl.badge\">Public download available</span>\n      </div>\n    ", "es": "\n      <span class=\"tag\" data-i18n=\"proj.sec.man.tag\">// Documentación</span>\n      <h2 data-i18n=\"proj.sec.man.h2\">Manual de Uso y Guía Operativa</h2>\n            <p style=\"color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;\">CineCasa es una biblioteca y cola de medios local, con reproductor HTML5, Modo TV de letras grandes, búsqueda, favoritos, reanudación donde te quedaste, velocidad de reproducción y temporizador. La app funciona sin inicio de sesión; esta guía está siempre disponible aquí.</p>\n      <div class=\"manual-steps\">\n<div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">NOVIDADE</span>\n            <h3>Novedades de esta versión (v1.4.0)</h3>\n          </div>\n          <ul>\n            <li><b>Identidad nueva, “Sesión en Casa”:</b> cortina burdeos, letrero ámbar con bombillas, boleto crema, tipografía de cine incorporada e ícono nuevo — del launcher a la pantalla inicial.</li>\n            <li><b>Tema Claro, Oscuro o Automático</b> en ⚙ Configuración (el Automático sigue el aparato), <b>tamaño de fuente</b> ajustable e idioma pt/en/es — todo guardado en el aparato.</li>\n            <li><b>Verificación de actualización honesta</b> con el archivo de versión propio de CineCasa; sin conexión, la app dice que no pudo verificar.</li>\n            <li>El límite honesto continúa: <b>sin cast real</b> (Chromecast/DLNA) — reproducción en la pantalla del propio aparato.</li>\n          </ul>\n        </div>\n\n                <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">NOVEDAD</span>\n            <h3>Novedades de esta versión (v1.3.4)</h3>\n          </div>\n          <ul>\n            <li><b>Nuevo nombre: CineCasa</b> (antes DP CastTV) — nombre propio e identidad propia, sin el prefijo del grupo; el vínculo con el grupo queda solo en el crédito discreto «por DPCorp» en el pie de página.</li>\n            <li><b>Nuevo mundo visual:</b> Cine en casa: cortina roja, crema de butaca, letrero con serifa, tono de sesión nocturna — «tu salón se convirtió en cine».</li>\n            <li><b>Más moderno e interactivo:</b> transiciones suaves, botones con estado de toque (pulsado), tarjetas con elevación al pasar el dedo/ratón, foco visible en los campos, entrada animada de las pantallas y feedback visual en cada acción.</li>\n            <li><b>Tema claro por defecto:</b> la app ahora abre en el tema claro de su propio mundo; el oscuro sigue disponible en ⚙ Ajustes.</li>\n          </ul>\n        </div>\n<div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">PASO 01</span>\n            <h3>Novedades de esta versión (v1.3.3)</h3>\n          </div>\n          <ul>\n            <li>Nuevo nombre: <strong>DP CastTV</strong> (antes AuraCast TV) — el nombre cambió porque Auracast es marca registrada del Bluetooth SIG.</li>\n            <li>Nueva identidad visual roja de cine, propia de DP CastTV.</li>\n            <li>Buscar en la biblioteca y ordenar por título, duración o más recientes.</li>\n            <li>Favoritos: marca elementos con una estrella.</li>\n            <li>Seguir viendo: la app recuerda dónde te quedaste en cada elemento y retoma desde ahí.</li>\n            <li>Velocidad de reproducción (0,75× a 2×) y temporizador para apagar (15, 30 o 60 minutos).</li>\n            <li>Avance automático al siguiente elemento de la cola al terminar.</li>\n            <li>Ajustes: tema oscuro/claro, idioma (pt-BR, inglés, español), comprobación de actualizaciones, borrar datos y restablecer preferencias.</li>\n            <li>Reproductor con interfaz Plyr (MIT): controles propios, menú de velocidad, pantalla completa y atajos de teclado; los controles nativos vuelven si Plyr falla.</li>\n            <li>Código abierto incorporado (consulta la pestaña Acerca de): Plyr, con aviso de licencia en la app.</li>\n          </ul>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">PASO 02</span>\n            <h3>Primeros pasos</h3>\n          </div>\n          <ul>\n            <li>Abre la app: ya funciona, sin cuenta y sin internet.</li>\n            <li>Usa las pestañas de arriba para navegar entre las funciones.</li>\n            <li>Lee la pestaña <strong>Acerca de</strong> para conocer las limitaciones honestas de la app.</li>\n            <li>Toca <strong>⚙ Ajustes</strong> para ajustar tema e idioma.</li>\n          </ul>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">PASO 03</span>\n            <h3>Registrar un medio</h3>\n          </div>\n          <ul>\n            <li>En la pestaña <strong>Biblioteca</strong>, indica título, tipo (Vídeo, Audio, Podcast u Otro), URL o ruta del archivo local y duración en minutos, y toca <strong>Añadir a la biblioteca</strong>.</li>\n            <li>La URL puede ser una dirección de internet (https://...) o la ruta de un archivo en el dispositivo (file:///storage/...).</li>\n            <li>Los elementos quedan guardados en este dispositivo, con contadores de elementos, duración total, elementos en cola y tipos.</li>\n          </ul>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">PASO 04</span>\n            <h3>Buscar, ordenar y marcar como favoritos</h3>\n          </div>\n          <ul>\n            <li>Usa <strong>Buscar en la biblioteca</strong> para filtrar los elementos por título mientras escribes.</li>\n            <li>En <strong>Ordenar</strong>, elige <strong>Más recientes</strong>, <strong>Título (A–Z)</strong> o <strong>Mayor duración</strong>.</li>\n            <li>Toca <strong>☆ Favorito</strong> en un elemento para marcarlo con una estrella; toca de nuevo para quitar la marca.</li>\n          </ul>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">PASO 05</span>\n            <h3>Montar la cola y reproducir</h3>\n          </div>\n          <ul>\n            <li>En la pestaña <strong>Biblioteca</strong>, toca <strong>+ Cola</strong> en un elemento para ponerlo en la cola.</li>\n            <li>En la pestaña <strong>Cola</strong>, consulta el orden de reproducción. Usa <strong>Siguiente ▶</strong> para reproducir el siguiente elemento de la cola.</li>\n            <li>Usa los controles del reproductor: <strong>Reproducir / Pausa</strong> y <strong>Parar</strong>.</li>\n            <li>Cuando termina un elemento, la app avanza sola al siguiente de la cola.</li>\n            <li>El reproductor ahora usa la interfaz <strong>Plyr</strong> (MIT): barra de progreso con vista previa de tiempo, control de volumen, menú de velocidad (0,75× a 2×) y botón de pantalla completa.</li>\n            <li>Atajos de teclado (cuando el reproductor está enfocado): <strong>espacio</strong> pausa/reanuda, <strong>flechas</strong> avanzan/retroceden 10 segundos, <strong>F</strong> entra en pantalla completa, <strong>M</strong> silencia.</li>\n            <li>Si Plyr no carga por algún motivo, el reproductor vuelve a los controles nativos del dispositivo automáticamente.</li>\n          </ul>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">PASO 06</span>\n            <h3>Seguir viendo, velocidad y temporizador</h3>\n          </div>\n          <ul>\n            <li>La app recuerda dónde te quedaste en cada elemento: al tocar de nuevo, la reproducción retoma desde el mismo punto. Debajo de los controles aparece <strong>Seguir viendo</strong> con el último elemento y el punto donde se detuvo.</li>\n            <li>En <strong>Velocidad</strong>, elige 0,75×, 1× (normal), 1,25×, 1,5× o 2×.</li>\n            <li>En <strong>Apagar después de</strong>, elige 15, 30 o 60 minutos: la app pausa la reproducción por sí sola cuando se acabe el tiempo. Elige <strong>Desactivado</strong> para cancelar.</li>\n          </ul>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">PASO 07</span>\n            <h3>Modo TV</h3>\n          </div>\n          <ul>\n            <li>En la pestaña <strong>Modo TV</strong>, consulta el título del elemento actual en letras grandes, para ver desde lejos.</li>\n            <li>Toca <strong>Pantalla completa</strong> para ocupar toda la pantalla.</li>\n            <li>Usa <strong>Siguiente ▶</strong> para avanzar sin salir del Modo TV.</li>\n          </ul>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">PASO 08</span>\n            <h3>Exportar la biblioteca</h3>\n          </div>\n          <ul>\n            <li>En la pestaña <strong>Acerca de</strong>, usa <strong>Exportar JSON</strong> para guardar la biblioteca y la cola en el archivo <strong>auracasttv.json</strong>, en la carpeta Descargas.</li>\n            <li><strong>Borrar datos</strong> elimina todo de este dispositivo (pide confirmación).</li>\n          </ul>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">PASO 09</span>\n            <h3>Ajustes</h3>\n          </div>\n          <ul>\n            <li>Toca <strong>⚙ Ajustes</strong> en la barra de pestañas.</li>\n            <li><strong>Apariencia:</strong> elige <strong>Oscuro</strong> o <strong>Claro</strong>. El tema claro es un tema claro de verdad, con fondo claro y el rojo de CineCasa adaptado. Tu elección queda guardada y vale al volver a abrir la app.</li>\n            <li><strong>Idioma:</strong> elige <strong>Portugués (Brasil)</strong>, <strong>English</strong> o <strong>Español</strong>. La navegación, los botones, los títulos y las etiquetas principales pasan al idioma elegido y la elección queda guardada en el dispositivo. El manual ahora sigue el idioma elegido; los títulos de tus medios y los registros quedan como están.</li>\n            <li><strong>Buscar actualizaciones:</strong> la app intenta consultar la página del proyecto en el portal (danilobeer.github.io/projetos/auracast-tv) y comparar la versión publicada con la instalada. Si está sin conexión o la página no indica la versión, la app lo dice claramente y orienta la actualización manual desde el portal o Drive — nunca finge que actualizó sola.</li>\n            <li><strong>Borrar datos locales:</strong> borra todos los datos de la app en este dispositivo (biblioteca, cola, posiciones, preferencias y perfil local), con confirmación. Exporta antes si necesitas una copia.</li>\n            <li><strong>Restablecer preferencias:</strong> vuelve el tema y el idioma a los valores por defecto (oscuro, portugués).</li>\n            <li>La <strong>versión instalada</strong> aparece en la propia pantalla de Ajustes.</li>\n          </ul>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">PASO 10</span>\n            <h3>Glosario</h3>\n          </div>\n          <ul>\n            <li><strong>Biblioteca:</strong> la colección de medios registrados en la app.</li>\n            <li><strong>Cola:</strong> el orden en que se reproducirán los elementos.</li>\n            <li><strong>Reproductor HTML5:</strong> el reproductor integrado del dispositivo, que reproduce vídeos y audios que el dispositivo puede abrir.</li>\n            <li><strong>URL:</strong> la dirección de un medio en internet o la ruta de un archivo en el dispositivo.</li>\n            <li><strong>Cast:</strong> transmitir la imagen a otra pantalla sin cable (Chromecast, DLNA). Esta app no hace cast.</li>\n            <li><strong>Temporizador (sleep timer):</strong> pausa la reproducción por sí sola tras el tiempo elegido.</li>\n            <li><strong>Reanudación (resume):</strong> continuar la reproducción desde donde se detuvo.</li>\n          </ul>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">PASO 11</span>\n            <h3>Perfil local (opcional)</h3>\n          </div>\n          <p>La app funciona <strong>sin inicio de sesión</strong> — ninguna función exige cuenta. Si quieres, toca el botón <strong>«Perfil local»</strong> en la esquina inferior derecha para crear una cuenta solo en este dispositivo (usuario + contraseña guardados con hash SHA-256 y salt, sin nube, sin envío externo). Solo sirve para identificar la sesión local. No existe una cuenta por defecto.</p>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">PASO 12</span>\n            <h3>Tus datos y exportación</h3>\n          </div>\n          <p>Todos los datos quedan <strong>solo en este dispositivo</strong> (almacenamiento local), sin servidor y sin sincronización automática. El botón de exportación está en la pestaña Acerca de. Para una copia de seguridad, usa <strong>Exportar JSON</strong> — el archivo <strong>auracasttv.json</strong> se guarda en la carpeta Descargas. Para restaurar, usa <strong>Importar JSON</strong> con el mismo archivo.</p>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">PASO 13</span>\n            <h3>Solución de problemas</h3>\n          </div>\n          <ul>\n            <li><strong>¿El medio no se reproduce?</strong> Comprueba que la URL sea correcta y accesible, o que el archivo exista en el dispositivo. La app no descarga ni convierte archivos.</li>\n            <li><strong>¿El Modo TV no entra en pantalla completa?</strong> Toca de nuevo el botón del Modo TV; algunos dispositivos piden confirmación para la pantalla completa.</li>\n            <li><strong>¿La reanudación no funcionó?</strong> La posición solo se guarda mientras el elemento se reproduce; si la app se cierra a mitad, se usa la última posición guardada.</li>\n            <li><strong>¿Los datos desaparecieron?</strong> Todo queda en el almacenamiento interno de la app. Borrar los datos de la app en los ajustes de Android lo borra todo — exporta antes.</li>\n            <li><strong>¿Un botón no responde?</strong> Cierra la app y vuelve a abrirla. La app no necesita internet para funcionar.</li>\n            <li><strong>¿La app pidió inicio de sesión?</strong> No debería pedirlo. El inicio de sesión es opcional: usa el botón «Perfil local» solo si quieres identificar la sesión.</li>\n            <li><strong>¿La exportación no se descargó?</strong> Revisa la carpeta Descargas del dispositivo y permite el almacenamiento al navegador de la app, si se te pide.</li>\n          </ul>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">PASO 14</span>\n            <h3>Privacidad</h3>\n          </div>\n          <p>Sin nube obligatoria, sin cuenta de Google, sin rastreo y sin telemetría. Ningún dato sale del dispositivo, excepto cuando <strong>tú</strong> exportas un archivo o compartes algo manualmente. El manual está disponible sin inicio de sesión.</p>\n        </div>\n        <div class=\"manual-step\">\n          <div class=\"manual-step-head\">\n            <span class=\"manual-badge\">PASO 15</span>\n            <h3>Limitación honesta</h3>\n          </div>\n          <p>Sin cast real (Chromecast/DLNA): la app reproduce los medios en la pantalla del propio dispositivo. Sin un archivo real accesible, el medio no se reproduce — la app organiza la biblioteca y la cola localmente. La reanudación depende del formato y del reproductor del dispositivo.</p>\n        </div>\n      </div>\n      <div class=\"dist-box\" role=\"note\" aria-label=\"Status de distribuição\">\n        <div style=\"max-width:680px;\">\n          <strong style=\"display:block;font-size:0.96rem;margin-bottom:4px;\" data-i18n=\"proj.distdl.title\">Distribución y Descarga</strong>\n          <p style=\"font-size:0.86rem;color:var(--text-secondary);\" data-i18n=\"proj.distdl.desc\">Descarga pública disponible en esta página: el botón Descargar APK de arriba baja la versión actual directo del alojamiento público oficial del Grupo DP. La app también busca actualizaciones al abrir y avisa cuando hay versión nueva — la confirmación final de instalar es siempre tuya, en Android.</p>\n        </div>\n        <span class=\"dist-badge\" data-i18n=\"proj.distdl.badge\">Descarga pública disponible</span>\n      </div>\n    "};
-function renderPortalManual(){try{var s=document.getElementById('manual');if(!s)return;var l=(document.documentElement.lang||'pt-BR').toLowerCase();var k=(l.indexOf('en')===0)?'en':(l.indexOf('es')===0)?'es':'pt';var d=window.PORTAL_MANUAL_I18N||{};var h=d[k]||d['pt'];if(h&&s.innerHTML!==h)s.innerHTML=h;}catch(e){}}
-(function(){try{var saved=null;try{saved=localStorage.getItem('dpcorp_lang');}catch(_){}if(saved==='en'||saved==='es'){document.documentElement.lang=saved;}renderPortalManual();if(window.MutationObserver){new MutationObserver(function(m){for(var i=0;i<m.length;i++){if(m[i].attributeName==='lang'){renderPortalManual();break;}}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}}catch(e){}})();
-</script>
-  <script src="/data/card-art.js?v=6"></script>
-<script src="/assets/js/dp-padrao.js?v=1" defer></script>
-<script src="/assets/js/dp-moderno.js?v=1" defer></script>
-<script src="/assets/js/dp-padrao-2026.js?v=11" defer></script><script src="/assets/js/dp-favoritos.js?v=2" defer></script></body>
-</html>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>CineCasa (v1.4.11) — Ecossistema DPCorp</title><meta name="description" content="Sua sala virou cinema: letreiro âmbar sobre cortina bordô, biblioteca e fila de mídia local com identidade própria: player próprio (Plyr), Modo TV, busca, favoritos, retomada de onde parou, velocidade de 0,75× a 2× e temporizador. Reproduz na te…" /><link rel="canonical" href="https://danilobeer.github.io/projetos/auracast-tv" /><link rel="icon" type="image/webp" href="/assets/logos/auracast-tv.webp" /><meta property="og:type" content="article" /><meta property="og:site_name" content="DPCorp · Grupo DP" /><meta property="og:title" content="CineCasa — DPCorp" /><meta property="og:description" content="Sua sala virou cinema: letreiro âmbar sobre cortina bordô, biblioteca e fila de mídia local com identidade própria: player próprio (Plyr), Modo TV, busca, favoritos, retomada de onde parou, velocidade de 0,75× a 2× e temporizador. Reproduz na te…" /><meta property="og:url" content="https://danilobeer.github.io/projetos/auracast-tv" /><meta property="og:image" content="https://danilobeer.github.io/assets/og/og-auracast-tv.webp" /><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9209781354318912" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box;margin:0;font-family:Inter,system-ui,Arial,sans-serif}
+body{background:#030a18;color:#fff;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+#abertura{position:fixed;inset:0;background:#030a18;z-index:99;display:grid;place-items:center;animation:sai .5s ease .85s forwards}
+#abertura img{width:120px;height:120px;border-radius:28px;animation:zoom .85s ease both;box-shadow:0 0 60px #ec489955}
+@keyframes zoom{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes sai{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#abertura{display:none}}
+header{height:54px;display:flex;align-items:center;gap:30px;padding:0 34px;background:#050d20;border-bottom:1px solid #ffffff1f;position:sticky;top:0;z-index:20}
+.hlogo{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:900;white-space:nowrap}
+.hlogo img{width:34px;height:34px;border-radius:9px}
+.hlogo span{color:#ec4899}.hlogo small{display:block;font-size:7.5px;letter-spacing:2.4px;color:#cbd5e1;font-weight:700}
+nav{display:flex;gap:24px;font-size:13px;color:#e2e8f0;margin-left:auto;white-space:nowrap}
+nav b{color:#fff;border-bottom:2px solid #ec4899;padding-bottom:4px}
+.busca{border:1px solid #ffffff33;border-radius:7px;padding:6px 12px;font-size:11.5px;color:#94a3b8;width:170px}
+.social{font-size:13px;letter-spacing:7px;color:#e2e8f0;white-space:nowrap}
+.wrap{position:relative;max-width:1600px;margin:0 auto}
+main{width:min(1160px,calc(100% - 400px));margin:0 auto;padding:16px 0 6px}
+.lat{position:absolute;top:16px;width:160px;display:flex;flex-direction:column;gap:14px;z-index:2}
+.lat.esquerda{left:26px}.lat.direita{right:26px}
+.adbox{width:160px;height:200px;border:1.5px dashed #ffffff3d;border-radius:12px;background:#071228cc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#cbd5e1;font-size:13px;text-align:center;line-height:1.35}
+.adbox .mega{font-size:26px}.adbox small{color:#94a3b8;font-size:11.5px}
+.hero{position:relative;display:grid;grid-template-columns:438px 1fr 244px;gap:8px;align-items:center;
+ background:radial-gradient(560px 300px at 62% 38%,#ec489938,transparent 70%),radial-gradient(420px 260px at 88% 20%,#2563eb30,transparent 70%),linear-gradient(120deg,#060f26,#030a18 75%);
+ border:1px solid #ffffff1c;border-radius:16px;padding:26px 34px;min-height:356px;overflow:visible}
+.tag{display:inline-block;border:1px solid #ec489988;color:#e7f6ee;border-radius:6px;padding:4px 10px;font-size:10.5px;font-weight:800;letter-spacing:1.2px;background:#00000055}
+h1{font-size:47px;line-height:1.04;margin:14px 0 12px;font-weight:900;letter-spacing:-.5px}
+h1 em{font-style:normal;color:#ec4899}
+.sub{color:#dbe4f0;font-size:15px;line-height:1.5;max-width:360px}
+.btns{display:flex;gap:12px;margin:20px 0 12px;position:relative}
+.btn{background:linear-gradient(90deg,#ec4899,#8b5cf6);padding:13px 22px;border-radius:9px;font-weight:800;font-size:14.5px;position:relative;box-shadow:0 8px 24px #ec489944}
+.btn2{border:1px solid #ffffff44;padding:12px 20px;border-radius:9px;font-weight:700;font-size:14px;background:#00000044}
+.nota{font-size:12px;color:#cbd5e1;position:relative;display:inline-block}
+.icone{text-align:center;position:relative;justify-self:center}
+.icone .quadro{position:relative;width:196px;height:196px;margin:0 auto;border-radius:44px;padding:14px;background:linear-gradient(160deg,#ec489933,#00000066);border:2px solid #ec4899;box-shadow:0 0 54px #ec489966,inset 0 0 34px #ec489933}
+.icone .quadro img{width:100%;height:100%;object-fit:contain;border-radius:32px}
+.icone h3{margin-top:12px;font-size:19px}.icone h3 small{display:block;font-size:11px;color:#cbd5e1;font-weight:600;margin-top:2px}
+.icone p{color:#fbbf24;font-size:12.5px;margin-top:5px}
+.phone{justify-self:center;width:206px;height:412px;border:8px solid #141c30;border-radius:36px;overflow:hidden;transform:rotate(4deg);box-shadow:0 26px 54px #000c;background:#0a1128;position:relative;z-index:3}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.iface{position:absolute;right:266px;bottom:14px;z-index:4;font-size:11.5px;color:#dbe4f0;line-height:1.45}
+.ficha{margin-top:14px;background:#060f24;border:1px solid #ffffff1c;border-radius:14px;padding:16px 22px 18px}
+.ficha h2,.galeria h2,.manual h2{font-size:19px}
+.fgrid{display:grid;grid-template-columns:repeat(8,1fr);margin-top:14px}
+.fgrid div{border-right:1px solid #ffffff1a;padding:2px 12px;text-align:center}
+.fgrid div:last-child{border-right:0}
+.fgrid .ic{font-size:21px;display:block;margin-bottom:6px;color:#e2e8f0}
+.fgrid small{color:#cbd5e1;display:block;font-size:11px;line-height:1.4}
+.fgrid b{font-size:12.5px;display:block;margin-top:2px;line-height:1.35}
+.galeria{margin-top:20px}
+.ghead{display:flex;justify-content:space-between;align-items:flex-end}
+.galeria .gsub{color:#94a3b8;font-size:12px;margin-top:3px}
+.vertodas{color:#ec4899;font-size:13px;font-weight:700}
+.ggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:14px}
+.ggrid figure{position:relative}
+.ggrid img{width:100%;height:122px;object-fit:cover;object-position:top;border-radius:10px;border:1px solid #ffffff2a;display:block}
+.ggrid figcaption{font-size:12px;color:#dbe4f0;margin-top:7px}
+.ggrid figcaption small{display:block;color:#94a3b8;font-size:11px}
+.manual{margin-top:22px;display:grid;grid-template-columns:1fr 330px;gap:30px;align-items:start}
+.manual .msub{color:#94a3b8;font-size:12.5px;margin:4px 0 14px}
+.manual ol{list-style:none;padding:0}
+.manual li{margin:9px 0;color:#e2e8f0;font-size:13.5px;line-height:1.45}
+.manual li .mk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#2563eb);margin-right:10px;font-size:11.5px;vertical-align:-5px}
+.mphone{position:relative;justify-self:center;width:190px;height:296px;border:7px solid #141c30;border-radius:30px;overflow:hidden;box-shadow:0 20px 44px #000b;background:#0a1128}
+.mphone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.mwrap{position:relative}
+.mlabel{position:absolute;right:-6px;top:44px;font-size:11.5px;color:#dbe4f0;white-space:nowrap}
+.cta{margin-top:20px;border-radius:14px;padding:22px 30px;background:radial-gradient(480px 200px at 78% 50%,#ec489940,transparent 70%),linear-gradient(90deg,#071a33,#04101f);border:1px solid #ec489955;display:flex;justify-content:space-between;align-items:center;gap:24px;position:relative}
+.cta h2{font-size:25px}.cta p{color:#dbe4f0;font-size:13.5px;margin:7px 0 14px;line-height:1.5;max-width:520px}
+.cta .mini{font-size:11.5px;color:#a7f3c9;margin-top:9px}
+.cta .logos{display:flex;align-items:center;gap:26px}
+.cta .logos img{width:74px;height:74px;border-radius:18px;border:2px solid #ec4899;box-shadow:0 0 30px #ec489955}
+.cta .logos .nome{font-size:26px;font-weight:900}.cta .logos .nome span{color:#ec4899}
+.cta .logos .nome small{display:block;font-size:10px;color:#cbd5e1;font-weight:600;letter-spacing:1px}
+.adbar{margin:14px auto 0;width:min(970px,100%);height:64px;border:1.5px dashed #ffffff38;border-radius:10px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;color:#cbd5e1;font-size:13px;background:#060f24}
+.adnat{margin:14px auto 0;width:min(970px,100%);height:104px;border:1.5px dashed #ffffff38;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#cbd5e1;font-size:13px;background:#060f24}
+.adnat small{color:#94a3b8;font-size:11.5px}
+footer{display:flex;gap:26px;align-items:center;padding:16px 34px;color:#94a3b8;font-size:12px;border-top:1px solid #ffffff1c;margin-top:18px}
+footer .flogo{font-size:17px;font-weight:900;color:#fff}footer .flogo span{color:#ec4899}
+footer nav{margin-left:auto;gap:18px;font-size:12px}
+.chips{display:none}
+@media(max-width:760px){
+ header{padding:0 16px;gap:14px}nav,.busca,.social{display:none}
+ .lat{display:none}main{width:100%;padding:12px 14px 4px}
+ .hero{grid-template-columns:1fr 118px;padding:20px 18px;min-height:0;gap:10px}
+ h1{font-size:31px}.sub{font-size:13px}
+ .icone .quadro{width:112px;height:112px;border-radius:28px;padding:9px}
+ .icone h3{font-size:14px}.icone p{font-size:10.5px}
+ .phone,.iface{display:none}
+ .btns{grid-column:1/-1;margin:6px 0 8px}.btn{flex:1;text-align:center}.btn2{display:none}
+ .nota{grid-column:1/-1}
+ .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
+ .chips div{border:1px solid #ffffff22;border-radius:11px;padding:11px 6px;text-align:center;font-size:11px;color:#dbe4f0;line-height:1.35;background:#060f24}
+ .chips .ic{font-size:19px;display:block;margin-bottom:5px}
+ .chips b{color:#ec4899;font-size:15px;display:block}
+ .fgrid{grid-template-columns:repeat(2,1fr);gap:14px 0}
+ .fgrid div{text-align:left;border-right:0;padding:0 8px}
+ .ggrid{grid-template-columns:repeat(3,1fr);gap:10px}
+ .ggrid figure:nth-child(4){display:none}
+ .ggrid img{height:86px}.ggrid figcaption{font-size:10.5px}
+ .manual{grid-template-columns:1fr;gap:6px}
+ .mwrap{display:none}
+ .cta{flex-direction:column;align-items:stretch;padding:20px}
+ .cta .logos{display:none}.cta .btn{text-align:center}
+ .adnat{height:150px}
+ footer{padding:14px 16px;flex-wrap:wrap}
+}
+</style></head><body>
+<div id="abertura"><img src="/assets/logos/auracast-tv.webp" alt=""></div>
+<script>if(new URLSearchParams(location.search).has('print'))document.getElementById('abertura').style.display='none'</script>
+<header><div class="hlogo"><img src="/assets/logos/auracast-tv.webp" alt=""><div>CineCasa</div></div><nav><a href="/">Início</a><a href="/games.html">Games</a><a href="/aplicativos.html">Aplicativos</a><a href="/novelinhas.html">Novelinhas</a><a href="/editora.html">Editora</a><a href="/portfolio.html">Marcas</a><a href="/sobre.html">Sobre</a></nav>
+<div class="busca">⌕ Buscar no portal…</div></header>
+<div class="wrap"><div class="lat esquerda"><div class="adbox" data-slot="auracast-tv-lateral-esquerda-1" style="height:600px;background:#0b2a5bcc"><span class="mega">📣</span>Publicidade<small>160 × 600</small><span>▭</span></div><div class="adbox" data-slot="auracast-tv-lateral-esquerda-2" style="height:300px;background:#3b0764cc"><span class="mega">📣</span>Publicidade<small>160 × 300</small><span>▭</span></div><div class="adbox" data-slot="auracast-tv-lateral-esquerda-3" style="height:200px;background:#052e2bcc"><span class="mega">📣</span>Publicidade<small>160 × 200</small><span>▭</span></div><div class="adbox" data-slot="auracast-tv-lateral-esquerda-4" style="height:300px;background:#431407cc"><span class="mega">📣</span>Publicidade<small>160 × 300</small><span>▭</span></div><div class="adbox" data-slot="auracast-tv-lateral-esquerda-5" style="height:200px;background:#172554cc"><span class="mega">📣</span>Publicidade<small>160 × 200</small><span>▭</span></div></div><div class="lat direita"><div class="adbox" data-slot="auracast-tv-lateral-direita-1" style="height:600px;background:#0b2a5bcc"><span class="mega">📣</span>Publicidade<small>160 × 600</small><span>▭</span></div><div class="adbox" data-slot="auracast-tv-lateral-direita-2" style="height:300px;background:#3b0764cc"><span class="mega">📣</span>Publicidade<small>160 × 300</small><span>▭</span></div><div class="adbox" data-slot="auracast-tv-lateral-direita-3" style="height:200px;background:#052e2bcc"><span class="mega">📣</span>Publicidade<small>160 × 200</small><span>▭</span></div><div class="adbox" data-slot="auracast-tv-lateral-direita-4" style="height:300px;background:#431407cc"><span class="mega">📣</span>Publicidade<small>160 × 300</small><span>▭</span></div><div class="adbox" data-slot="auracast-tv-lateral-direita-5" style="height:200px;background:#172554cc"><span class="mega">📣</span>Publicidade<small>160 × 200</small><span>▭</span></div></div><main>
+<section class="hero"><div>
+<span class="tag">✦ APLICATIVO OFICIAL DPCORP</span>
+<h1>CineCasa<br><em>em um só lugar</em></h1><p class="sub">Cinema em casa (v1.4.8): explorador que acha a mídia do aparelho com permissão guiada (inclui acesso parcial), ações em cada arquivo (tocar, transmitir, biblioteca, fila, favorito, detalhes, compartilhar), continuar assistindo, histórico, Modo TV e Transmitir entre CineCasa na me</p>
+<div class="btns"><a class="btn" href="mailto:grupodpcore@gmail.com?subject=Demonstra%C3%A7%C3%A3o%20CineCasa">Solicitar demonstração</a>
+<a class="btn2" href="#galeria">👁 Ver galeria</a></div>
+<span class="nota">🛡 Sem baixar APK • Acesso por convite • Web + Android</span>
+</div>
+<div class="icone"><div class="quadro"><img src="/assets/logos/auracast-tv.webp" alt="Logo CineCasa"></div>
+<h3>CineCasa<small>DPCorp • Streaming · Smart TV</small></h3><p>★★★★★ avalie no portal</p></div>
+<div class="phone"><img src="/assets/galeria/auracast-tv/01.webp" alt="Interface real de CineCasa"></div>
+<div class="iface">Interface do aplicativo<br>• Android e Web</div>
+</section>
+<section class="ficha"><h2>Ficha técnica</h2><div class="fgrid"><div><span class="ic">▤</span><small>Versão</small><b>v1.4.11</b></div><div><span class="ic">⤓</span><small>Tamanho</small><b>5.36 MB</b></div><div><span class="ic">▦</span><small>Categoria</small><b>Streaming · Smart TV</b></div><div><span class="ic">▭</span><small>Compatibilidade</small><b>Android • Web</b></div><div><span class="ic">↻</span><small>Atualizações</small><b>ao abrir o app</b></div><div><span class="ic">👤</span><small>Acesso</small><b>por convite</b></div><div><span class="ic">🛡</span><small>Sem APK</small><b>demonstração</b></div><div><span class="ic">⚡</span><small>Leve e rápido</small><b>offline</b></div></div></section>
+<section class="galeria" id="galeria"><div class="ghead"><div><h2>Galeria de prints</h2>
+<div class="gsub">Telas reais do aplicativo CineCasa</div></div><a class="vertodas" href="#galeria">Ver todas as telas →</a></div>
+<div class="ggrid"><figure><img loading="lazy" style="object-position:0 0%" src="/assets/galeria/auracast-tv/01.webp" alt="Tela real de CineCasa"><figcaption>Tela real</figcaption></figure><figure><img loading="lazy" style="object-position:0 38%" src="/assets/galeria/auracast-tv/02.webp" alt="Tela real de CineCasa"><figcaption>Tela real</figcaption></figure><figure><img loading="lazy" style="object-position:0 62%" src="/assets/galeria/auracast-tv/03.webp" alt="Tela real de CineCasa"><figcaption>Tela real</figcaption></figure><figure><img loading="lazy" style="object-position:0 85%" src="/assets/galeria/auracast-tv/04.webp" alt="Tela real de CineCasa"><figcaption>Tela real</figcaption></figure></div></section>
+<section class="manual"><div><h2>Manual do aplicativo CineCasa — botão a botão</h2>
+<div class="msub">O que cada botão e recurso faz dentro do aplicativo</div><ol><li><span class="mk">✓</span>Tema Claro, Escuro ou Automático em ⚙ Configurações (o Automático segue o aparelho), tamanho de fonte ajustável e idioma pt/en/es — tudo salvo no aparelho.</li><li><span class="mk">✓</span>Verificação de atualização honesta pelo arquivo de versão próprio do CineCasa; sem conexão, o app diz que não conseguiu verificar.</li><li><span class="mk">✓</span>Limite honesto continua: sem cast real (Chromecast/DLNA) — reprodução na tela do próprio aparelho.</li><li><span class="mk">✓</span>Novo nome: CineCasa (antes DP CastTV) — nome próprio e identidade própria, sem o prefixo do grupo; o vínculo com o grupo fica só no crédito discreto “por DPCorp” no rodapé.</li><li><span class="mk">✓</span>Novo mundo visual: Cinema em casa: cortina vermelha, creme de poltrona, letreiro serifado, tom de sessão da noite — “sua sala virou cinema”.</li><li><span class="mk">✓</span>Mais moderno e interativo: transições suaves, botões com estado de toque (pressionado), cartões com elevação ao passar o dedo/mouse, foco visível nos campos, entrada animada das telas e feedback visual em cada ação.</li></ol></div>
+<div class="mwrap"><div class="mphone"><img src="/assets/galeria/auracast-tv/02.webp" alt="Tela real de CineCasa"></div>
+<div class="mlabel">— Tela real, sem anotação</div></div></section>
+<section class="cta"><div><h2>Quer testar antes de todo mundo?</h2>
+<p>Solicite seu acesso e receba o convite para conhecer CineCasa na web ou no Android. Sem baixar APK.</p>
+<a class="btn" href="mailto:grupodpcore@gmail.com?subject=Demonstra%C3%A7%C3%A3o%20CineCasa">Solicitar demonstração →</a>
+<div class="mini">✓ Resposta em até 1 dia útil • Vagas limitadas</div></div>
+<div class="logos"><img src="/assets/logos/auracast-tv.webp" alt=""><div class="nome">CineCasa<small>DPCorp • Streaming · Smart TV</small></div></div>
+</section>
+<div class="adbar" data-slot="auracast-tv-970"><span>📣&nbsp; Espaço reservado para anúncio</span><span>Publicidade • 970 × 90&nbsp; ⛶</span></div>
+<div class="adnat" data-slot="auracast-tv-nativo"><span>📣 Espaço reservado para anúncio</span><small>Nativo • 970 × 250&nbsp; ⛶</small></div>
+</main></div>
+<footer><span class="flogo">DP<span>Corp</span></span><span>© 2026 DPCorp • Todos os direitos reservados.</span>
+<nav><a href="/">Início</a><a href="/games.html">Games</a><a href="/aplicativos.html">Aplicativos</a><a href="/novelinhas.html">Novelinhas</a><a href="/editora.html">Editora</a><a href="/portfolio.html">Marcas</a><a href="/sobre.html">Sobre</a></nav></footer>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{})</script>
+<script src="/assets/js/dp-adsterra.js?v=37" defer></script>
+</body></html>
