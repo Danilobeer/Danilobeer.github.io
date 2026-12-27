@@ -2684,6 +2684,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas notícias sincronizada em 27/12/2026 com matéria regional de Piracicaba (guarda civil preso após manter mulher e criança como reféns), resumo reescrito, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — Saltinho: idoso digital (27/12/2026)",
+      "version": "portal",
+      "date": "2026-12-27",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas notícias sincronizada em 27/12/2026 com matéria de Saltinho (programa digital do idoso), resumo reescrito, pontos principais, crédito e link para a fonte original."
     }
   ]
 }
