@@ -2764,6 +2764,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Matéria de Rio das Pedras sobre repasse para o piso da enfermagem publicada em 27/12/2026, com resumo reescrito, pontos, crédito e link para a fonte."
+    },
+    {
+      "title": "PiraCidade — Pirassununga Câmara derruba dois vetos (27/12/2026)",
+      "version": "portal",
+      "date": "2026-12-27",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Matéria de Pirassununga sobre vetos da Câmara publicada em 27/12/2026, com resumo reescrito, pontos, crédito e link para a fonte."
     }
   ]
 }
