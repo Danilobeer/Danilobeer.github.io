@@ -2828,6 +2828,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Matéria de Leme sobre Central de Ambulâncias e 5.204 pacientes em novembro de 2026 publicada em 27/12/2026, com resumo reescrito, pontos, crédito e link para a fonte."
+    },
+    {
+      "title": "PiraCidade — Santa Gertrudes carteira fibromialgia gratuita (27/12/2026)",
+      "version": "portal",
+      "date": "2026-12-27",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Matéria de Santa Gertrudes sobre carteira municipal para pessoa com fibromialgia (Lei 3.298/2026) publicada em 27/12/2026, com resumo reescrito, pontos, crédito e link para a fonte."
     }
   ]
 }
