@@ -3,6 +3,20 @@
   "items": [
     {
       "data": "2026-12-27",
+      "titulo": "PiraCidade — Limeira: óbitos de 27 de dezembro de 2026 (27/12/2026)",
+      "texto": "Últimas notícias no PiraCidade: relação de óbitos de Limeira de 27 de dezembro de 2026 divulgada para consulta, com crédito e link para a fonte.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-27",
+      "titulo": "PiraCidade — Piracicaba: alerta vermelho de onda de calor prorrogado até terça (29) (27/12/2026)",
+      "texto": "Últimas notícias no PiraCidade: alerta vermelho de onda de calor prorrogado até terça-feira (29) para Piracicaba e região, com crédito e link para a fonte.",
+      "link": "/piracidade",
+      "categoria": "Portal"
+    },
+    {
+      "data": "2026-12-27",
       "titulo": "PiraCidade — Limeira: acidente em rodovia com quatro feridos (27/12/2026)",
       "texto": "Últimas notícias no PiraCidade: acidente em rodovia de Limeira termina com quatro pessoas feridas, com crédito e link para a fonte.",
       "link": "/piracidade",
