@@ -2788,6 +2788,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Matéria de Leme sobre novo endereço do CRAS Nova Leme publicada em 27/12/2026, com resumo reescrito, pontos, crédito e link para a fonte."
+    },
+    {
+      "title": "PiraCidade — São Pedro show Thaeme & Thiago 6 mil pessoas (27/12/2026)",
+      "version": "portal",
+      "date": "2026-12-27",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Matéria de São Pedro sobre show de Thaeme & Thiago com cerca de 6 mil pessoas publicada em 27/12/2026, com resumo reescrito, pontos, crédito e link para a fonte."
     }
   ]
 }
