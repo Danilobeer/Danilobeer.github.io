@@ -2732,6 +2732,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Matéria de Pirassununga sobre política de diagnóstico tardio do autismo publicada em 27/12/2026, com resumo reescrito, pontos, crédito e link para a fonte."
+    },
+    {
+      "title": "PiraCidade — Santa Gertrudes lei abre crédito R$ 202,9 mil saúde (27/12/2026)",
+      "version": "portal",
+      "date": "2026-12-27",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Matéria de Santa Gertrudes sobre crédito de R$ 202,9 mil para a saúde publicada em 27/12/2026, com resumo reescrito, pontos, crédito e link para a fonte."
     }
   ]
 }
