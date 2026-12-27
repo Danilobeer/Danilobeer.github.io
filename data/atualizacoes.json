@@ -2812,6 +2812,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Matéria de Piracicaba sobre temporal com chuva forte publicada em 27/12/2026, com vídeo de registro próprio, pontos, crédito e link para a fonte."
+    },
+    {
+      "title": "PiraCidade — Piracicaba guarda civil detido Dois Córregos atualização (27/12/2026)",
+      "version": "portal",
+      "date": "2026-12-27",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Card de Piracicaba sobre guarda civil atualizado em 27/12/2026 com local, vítimas sem ferimentos, Gate/Baep, Plantão Policial e afastamento desde agosto, sem duplicar a matéria."
     }
   ]
 }
