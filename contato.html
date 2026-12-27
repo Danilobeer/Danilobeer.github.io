@@ -1,447 +1,93 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contato Institucional — DPCorp</title>
-  <meta name="description" content="Canal institucional da DPCorp para parcerias, suporte técnico, assuntos editoriais, privacidade (LGPD) e relato responsável de segurança." />
-  <meta name="theme-color" content="#03060d" />
-  <link rel="canonical" href="https://danilobeer.github.io/contato" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Contato Institucional — DPCorp" />
-  <meta property="og:description" content="Fale com a DPCorp de forma direta e segura." />
-  <meta property="og:image" content="https://danilobeer.github.io/og-image.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/main.css?v=3" />
-  <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg-primary);
-      color: var(--text-primary);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.65;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-    .mono { font-family: 'JetBrains Mono', monospace; }
-    a { color: inherit; }
-
-    header {
-      position: sticky; top: 0; z-index: 60;
-      background: rgba(3, 6, 13, 0.86);
-      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .nav-container {
-      max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 74px;
-      display: flex; align-items: center; justify-content: space-between; gap: 20px;
-    }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
-    .brand-logo { width: 42px; height: 42px; border-radius: 11px; object-fit: cover; border: 1px solid var(--cyan-border); box-shadow: 0 0 18px rgba(0,242,254,0.18); }
-    .brand-text { display: flex; flex-direction: column; }
-    .brand-name { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; line-height: 1.1; }
-    .brand-name span { color: var(--cyan); }
-    .brand-sub { font-size: 0.68rem; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
-    .nav-links { display: flex; align-items: center; gap: 26px; }
-    .nav-links a { text-decoration: none; font-size: 0.9rem; font-weight: 500; color: var(--text-secondary); transition: color 0.2s; }
-    .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--cyan); }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 10px 20px; border-radius: 10px; font-size: 0.88rem; font-weight: 600;
-      text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: all 0.2s ease;
-    }
-    .btn-cyan { background: linear-gradient(135deg, #00f2fe 0%, #38bdf8 100%); color: #03060d; box-shadow: 0 0 22px rgba(0,242,254,0.22); }
-    .btn-cyan:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(0,242,254,0.38); }
-    .btn-outline { background: rgba(255,255,255,0.03); color: var(--text-primary); border-color: var(--border-subtle); }
-    .btn-outline:hover { border-color: var(--cyan-border); background: var(--cyan-dim); color: var(--cyan); }
-
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-    .breadcrumb {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text-muted);
-      padding: 28px 0 20px;
-    }
-    .breadcrumb a { color: var(--text-secondary); text-decoration: none; }
-    .breadcrumb a:hover { color: var(--cyan); }
-
-    .proj-emblem-img {
-      border-radius: 14px; object-fit: cover; border: 1px solid rgba(255,255,255,0.16);
-      box-shadow: 0 10px 28px rgba(0,0,0,0.45); flex-shrink: 0; background: #060a14;
-    }
-    .proj-emblem-svg {
-      border-radius: 14px; flex-shrink: 0; display: grid; place-items: center;
-      background: linear-gradient(135deg, color-mix(in srgb, var(--c1) 22%, #070b14), color-mix(in srgb, var(--c2) 22%, #070b14));
-      border: 1px solid color-mix(in srgb, var(--c1) 55%, transparent);
-      box-shadow: 0 10px 26px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12);
-      font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 1.05rem;
-      letter-spacing: -0.02em; color: #f3f5f8;
-    }
-
-    .tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--cyan); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
-    .card {
-      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 26px 28px;
-    }
-    .card h2, .card h3 { margin-bottom: 10px; }
-    .card p { color: var(--text-secondary); font-size: 0.96rem; }
-    .card p + p { margin-top: 12px; }
-
-    footer { margin-top: 84px; border-top: 1px solid var(--border-subtle); background: #02040a; }
-    .footer-inner {
-      max-width: 1200px; margin: 0 auto; padding: 34px 24px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
-      color: var(--text-muted); font-size: 0.85rem;
-    }
-    .footer-brand { display: flex; align-items: center; gap: 12px; }
-    .footer-brand img { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--cyan-border); }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
-    .footer-links a { text-decoration: none; color: var(--text-secondary); }
-    .footer-links a:hover { color: var(--cyan); }
-
-    @media (max-width: 860px) {
-      .nav-links { display: none; }
-    }
-
-    .grid-contact { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: start; margin-top: 12px; }
-    h1 { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800; line-height: 1.12; margin-bottom: 12px; }
-    .lead { color: var(--text-secondary); margin-bottom: 28px; max-width: 680px; }
-    form { display: grid; gap: 16px; }
-    label { display: block; font-size: 0.84rem; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; }
-    input, select, textarea {
-      width: 100%; padding: 12px 14px; border-radius: 10px;
-      background: #060a14; border: 1px solid var(--border-subtle); color: var(--text-primary);
-      font-family: inherit; font-size: 0.94rem; transition: border-color 0.2s;
-    }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--cyan); }
-    textarea { min-height: 140px; resize: vertical; }
-    .hp { position: absolute; left: -9999px; opacity: 0; height: 0; }
-    .status-msg { font-size: 0.9rem; margin-top: 6px; min-height: 22px; }
-    .status-msg.ok { color: #34d399; }
-    .status-msg.err { color: #ff6b86; }
-    .side-stack { display: grid; gap: 16px; }
-    .side-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 22px 24px; }
-    .side-card h3 { font-size: 1rem; margin-bottom: 8px; }
-    .side-card p { font-size: 0.88rem; color: var(--text-secondary); }
-    @media (max-width: 900px) { .grid-contact { grid-template-columns: 1fr; } }
-
-    /* Responsividade Mobile Estática & Anti-Overflow (Viewport <= 768px) */
-    html, body { max-width: 100%; overflow-x: hidden; }
-    h1, h2, h3 { overflow-wrap: break-word; word-wrap: break-word; }
-    .dp-burger {
-      display: none; align-items: center; justify-content: center;
-      width: 40px; height: 40px; border-radius: 10px;
-      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12);
-      color: #f3f5f8; cursor: pointer; flex-shrink: 0;
-    }
-    .mobile-drawer {
-      display: none; flex-direction: column; gap: 8px;
-      padding: 16px 20px 24px; background: #050913;
-      border-bottom: 1px solid rgba(0,242,254,0.22);
-    }
-    .mobile-drawer.open { display: flex; }
-    @media (max-width: 768px) {
-      .nav-links, .nav-right > .btn, .menu-toggle { display: none !important; }
-      .dp-burger { display: inline-flex !important; }
-      .nav-container { padding: 0 16px !important; height: 66px !important; gap: 10px !important; }
-      .brand-sub { display: none !important; }
-      .hero { grid-template-columns: 1fr !important; padding: 40px 16px 32px !important; gap: 26px !important; }
-      .hero h1, .proj-hero h1, .hero-about h1, .hero-eng h1, main h1 {
-        font-size: clamp(1.6rem, 7vw, 2.2rem) !important; line-height: 1.16 !important;
-      }
-      .kpi-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
-      .projects-grid, .eng-grid, .internal-grid, .feats-grid, .steps-grid, .rel-grid, .manual-grid {
-        grid-template-columns: 1fr !important; gap: 16px !important;
-      }
-      main, .wrap { padding-left: 16px !important; padding-right: 16px !important; }
-    }
-  
-    /* Redes sociais — DPCorp e RBCTC (perfis em criacao: links 'em breve') */
-    .dp-social { margin-top: 64px; }
-    .dp-social h2 { font-size: 1.5rem; margin: 0 0 6px; }
-    .dp-social .lead { color: #9aa7bd; max-width: 720px; }
-    .dp-social-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 22px; }
-    .dp-social-card { background: #0a101d; border: 1px solid rgba(0,242,254,0.22); border-radius: 16px; padding: 20px; }
-    .dp-social-card h3 { margin: 0 0 4px; font-size: 1.05rem; color: #f3f5f8; display: flex; align-items: center; gap: 10px; }
-    .dp-social-card h3 img { width: 34px; height: 34px; border-radius: 9px; }
-    .dp-social-card p { margin: 0 0 14px; color: #9aa7bd; font-size: 0.9rem; }
-    .dp-social-row { display: flex; gap: 10px; flex-wrap: wrap; }
-    .dp-social-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(0,242,254,0.35); background: #03060d; color: #00f2fe; font-size: 0.86rem; text-decoration: none; }
-    .dp-social-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
-    .dp-social-btn .soon { color: #76859b; font-size: 0.75rem; }
-    .dp-social-btn[aria-disabled="true"] { opacity: 0.75; cursor: default; }
-
-  </style>
-
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": "Contato Institucional",
-  "url": "https://danilobeer.github.io/contato",
-  "isPartOf": {
-    "@type": "WebSite",
-    "name": "DPCorp — Grupo DP",
-    "url": "https://danilobeer.github.io/"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "DPCorp — Grupo DP",
-    "url": "https://danilobeer.github.io/"
-  },
-  "description": "Canal institucional da DPCorp para parcerias, suporte técnico, assuntos editoriais, privacidade (LGPD) e relato responsável de segurança."
-}
-  </script>
-  <link rel="stylesheet" href="/assets/css/padrao-home.css?v=1" />
+<!doctype html><html lang=pt-BR><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>
+<title>Contato — Enviar mensagem | DPCorp</title>
+<meta name=description content="Fale com o DPCorp: envie sua mensagem para parcerias, suporte, demonstrações, editorial, privacidade (LGPD) e relato responsável de segurança.">
+<meta name=theme-color content="#04061a"><link rel=canonical href="https://danilobeer.github.io/contato.html"><link rel=icon href="/favicon-32.png">
+<meta property=og:title content="Contato — DPCorp"><meta property=og:description content="Envie sua mensagem ao grupo DPCorp."><meta property=og:type content=website><meta property=og:url content="https://danilobeer.github.io/contato.html">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9209781354318912" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="/assets/css/dp-padrao-2026.css?v=8"></head>
-<body>
-
-      <header>
-    <div class="nav-container">
-      <a href="/" class="brand">
-        <img src="/assets/logo-mark.webp" alt="Logo oficial DPCorp" class="brand-logo" style="border:none;box-shadow:0 0 14px rgba(0,242,254,0.22);" />
-        <div class="brand-text">
-          <span class="brand-name">DP<span>Corp</span></span>
-          <span class="brand-sub">Grupo DP · Holding &amp; Tech</span>
-        </div>
-      </a>
-      <nav class="nav-links" aria-label="Navegação principal">
-        <a href="/" data-i18n="nav.home">Início</a>
-        <a href="/sobre.html" data-i18n="nav.about">Sobre</a>
-        <a href="/aplicativos.html" data-i18n="nav.projects">Projetos (<span class="dp-public-count">83</span>)</a>
-        <a href="/engenharia.html" data-i18n="nav.engineering">Engenharia</a>
-        <a href="/status.html" data-i18n="nav.status">Status</a>
-        <a href="/contato.html" data-i18n="nav.contact">Contato</a>
-        <a href="/privacidade.html" data-i18n="nav.privacy">Privacidade</a>
-        <a href="/termos.html" data-i18n="nav.terms">Termos</a>
-      </nav>
-      <div class="nav-right" style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
-        <a href="/#portal-restrito" class="btn btn-outline" id="headerAuthBtn">Acesso Interno</a>
-        <button type="button" class="dp-burger" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobileDrawer">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        </button>
-      </div>
-    </div>
-    <nav id="mobileDrawer" class="mobile-drawer" aria-label="Menu móvel">
-      <div class="mob-top-row">
-        <span class="mono" style="font-size:0.72rem;color:#76859b;text-transform:uppercase;letter-spacing:0.08em;">Navegação · <span class="dp-asset-count">85</span> Ativos</span>
-        <a href="/#portal-restrito" class="btn btn-outline" style="padding:6px 12px;font-size:0.78rem;" data-i18n="nav.internal">Acesso Interno</a>
-      </div>
-      <a href="/" class="mob-link" data-i18n="nav.home">Início</a>
-      <details class="mob-acc">
-        <summary>Segurança &amp; Rede (4)</summary>
-        <div class="mob-sub">
-          <a href="/projetos/dpcorp-command-center.html">DPCorp Command Center</a>
-          <a href="/projetos/aegis-core.html">Higiene Digital &amp; Silêncio Total</a>
-          <a href="/projetos/dpnetcontrol.html">Rede em Foco</a>
-          <a href="/projetos/dpsysdoctor.html">Doutor do Aparelho</a>
-        </div>
-      </details>
-      <details class="mob-acc">
-        <summary>Android &amp; Casa Conectada (5)</summary>
-        <div class="mob-sub">
-          <a href="/projetos/dp-files.html">Arquivo Fácil</a>
-          <a href="/projetos/dpradar.html">PingRadar</a>
-          <a href="/projetos/auracast-tv.html">CineCasa</a>
-          <a href="/projetos/dpmultitela.html">MultiTela</a>
-          <a href="/projetos/aconchego.html">Aconchego</a>
-        </div>
-      </details>
-      <details class="mob-acc">
-        <summary>IA &amp; Criadores (3)</summary>
-        <div class="mob-sub">
-          <a href="/projetos/dp-creator.html">DP Creator Hub</a>
-          <a href="/projetos/rascunho.html">Rascunho</a>
-          <a href="/projetos/noar.html">NoAr</a>
-        </div>
-      </details>
-      <details class="mob-acc">
-        <summary>Mídia, Ciência &amp; Marcas (3)</summary>
-        <div class="mob-sub">
-          <a href="/projetos/rbctc.html">RBCTC — Revista Científica</a>
-          <a href="/projetos/look-beer.html">Look Beer®</a>
-          <a href="/projetos/core-studios.html">Core Studios &amp; Automação</a>
-        </div>
-      </details>
-      <a href="/sobre.html" class="mob-link" data-i18n="nav.about">Sobre</a>
-      <a href="/engenharia.html" class="mob-link" data-i18n="nav.engineering">Engenharia</a>
-      <a href="/status.html" class="mob-link" data-i18n="nav.status">Status</a>
-      <a href="/contato.html" class="mob-link" data-i18n="nav.contact">Contato</a>
-      <a href="/privacidade.html" class="mob-link" data-i18n="nav.privacy">Privacidade</a>
-      <a href="/termos.html" class="mob-link" data-i18n="nav.terms">Termos</a>
-    </nav>
-  </header>
-  <main class="wrap">
-    <nav class="breadcrumb"><a href="/">Início</a> <span>›</span> <span style="color:var(--text-primary);">Contato</span></nav>
-
-    <span class="tag">// Canal Oficial · Zero-Trust</span>
-    <h1 data-i18n="contact.h1">Fale com a DPCorp</h1>
-    <p class="lead">
-      Escreva abaixo e envie: o botão abre o seu próprio aplicativo de e-mail com a mensagem pronta e endereçada à caixa de entrada do responsável pelo Grupo DP. Você revê e envia por lá — este site não tem servidor de envio e não armazena a sua mensagem. Prefere o canal institucional público? Ele está ao lado: grupodpcore@gmail.com.
-    </p>
-
-    <div class="grid-contact">
-      <div class="card">
-        <form id="contactForm" novalidate>
-          <input type="text" name="website" id="hpField" class="hp" tabindex="-1" autocomplete="off" />
-          <div>
-            <label for="nome">Seu nome ou organização</label>
-            <input id="nome" name="nome" type="text" required minlength="2" maxlength="100" placeholder="Ex.: Maria Silva — Empresa X" />
-          </div>
-          <div>
-            <label for="email">E-mail para retorno</label>
-            <input id="email" name="email" type="email" required maxlength="160" placeholder="voce@empresa.com" />
-          </div>
-          <div>
-            <label for="assunto">Assunto</label>
-            <select id="assunto" name="assunto" required>
-              <option value="Parcerias &amp; Negócios">Parcerias &amp; Negócios</option>
-              <option value="Suporte Técnico / Produtos">Suporte Técnico / Produtos</option>
-              <option value="RBCTC &amp; Assuntos Editoriais">RBCTC &amp; Assuntos Editoriais</option>
-              <option value="Privacidade &amp; LGPD">Privacidade &amp; LGPD</option>
-              <option value="Segurança / Relato Responsável">Segurança / Relato Responsável</option>
-              <option value="Outros">Outros</option>
-            </select>
-          </div>
-          <div>
-            <label for="mensagem">Mensagem</label>
-            <textarea id="mensagem" name="mensagem" required minlength="10" maxlength="2000" placeholder="Descreva sua solicitação, projeto ou dúvida (mínimo 10 caracteres)..."></textarea>
-          </div>
-          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-            <button id="submitBtn" type="submit" class="btn btn-cyan">Abrir meu e-mail para enviar</button>
-            <button id="copyMsgBtn" type="button" class="btn btn-outline" style="display:none;">Copiar mensagem</button>
-            <span class="mono" style="font-size:0.75rem;color:var(--text-muted);">Sem servidor · abre o seu aplicativo de e-mail</span>
-          </div>
-          <div id="formStatus" class="status-msg" aria-live="polite"></div>
-        </form>
-      </div>
-
-      <div class="side-stack">
-        <div class="side-card">
-          <h3>Contato direto por e-mail</h3>
-          <p>Prefere escrever direto? O e-mail oficial do Grupo DP é:</p>
-          <p style="margin-top:10px;"><a href="mailto:grupodpcore@gmail.com" style="color:var(--cyan);word-break:break-all;">grupodpcore@gmail.com</a><br />
-          <button type="button" class="btn btn-outline" style="margin-top:8px;padding:6px 12px;font-size:0.8rem;" onclick="copyEmail('grupodpcore@gmail.com', this)">Copiar e-mail oficial</button></p>
-        </div>
-        <div class="side-card">
-          <h3><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;flex-shrink:0;" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Proteção de Dados (LGPD)</h3>
-          <p>As informações preenchidas aqui são usadas exclusivamente para responder à sua solicitação, conforme nossa <a href="/privacidade.html" style="color:var(--cyan);">Política de Privacidade</a>.</p>
-        </div>
-        <div class="side-card">
-          <h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;color:var(--cyan);margin-right:6px;" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Relato Responsável de Segurança</h3>
-          <p>Identificou alguma vulnerabilidade em nossos serviços? Selecione <strong>"Segurança / Relato Responsável"</strong> ao lado ou consulte <a href="/.well-known/security.txt" style="color:var(--cyan);" class="mono">/.well-known/security.txt</a>.</p>
-        </div>
-        <div class="side-card">
-          <h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;color:var(--cyan);margin-right:6px;" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Status do Ecossistema</h3>
-          <p>Para verificar a disponibilidade dos nossos serviços e versões atuais em produção, acesse a página de <a href="/status.html" style="color:var(--cyan);">Status &amp; Transparência</a>.</p>
-        </div>
-      </div>
-    </div>
-
-    <section class="dp-social" aria-label="Redes sociais">
-      <span class="section-tag">// Redes Sociais</span>
-      <h2>Siga as marcas</h2>
-      <p class="lead">Perfis oficiais separados por marca: DPCorp @grupodpcorp, RBCTC @rbctc.oficial e PiraCidade @piracidadeoficial.</p>
-      <div class="dp-social-grid">
-        <div class="dp-social-card">
-          <h3><img src="/assets/logo-dpcorp.webp" alt="Logotipo DPCorp" />DPCorp — Grupo DP</h3>
-          <p>Holding de tecnologia, segurança mobile, IA e mídia digital · São Paulo/SP, Brasil.</p>
-          <div class="dp-social-row">
-            <a class="dp-social-btn" href="https://www.instagram.com/grupodpcorp/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>Instagram @grupodpcorp</a>
-            <a class="dp-social-btn" href="https://www.facebook.com/profile.php?id=61597219213300" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8V11H8v3h2.5v7h3z"/></svg>Facebook DPCorp</a>
-            <span class="dp-social-btn" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M8.5 10.5c1.5-1.2 6.5-1.2 8 0M8.5 13.5c1.5 1.2 6.5 1.2 8 0"/></svg>Threads <span class="soon">em breve</span></span>
-            <a class="dp-social-btn" href="https://www.youtube.com/@grupodpcorp" target="_blank" rel="noopener">YouTube @grupodpcorp</a>
-            <a class="dp-social-btn" href="mailto:grupodpcore@gmail.com">E-mail grupodpcore@gmail.com</a>
-          </div>
-        </div>
-        <div class="dp-social-card">
-          <h3><img src="/assets/logos/rbctc.webp" alt="Logotipo RBCTC" />RBCTC</h3>
-          <p>Revista Brasileira de Ciência e Tecnologia Cervejeira · Diamond Open Access (CC-BY 4.0). Editorialmente independente da Look Beer®.</p>
-          <div class="dp-social-row">
-            <a class="dp-social-btn" href="https://www.instagram.com/rbctc.oficial/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>Instagram @rbctc.oficial</a>
-            <a class="dp-social-btn" href="https://www.facebook.com/profile.php?id=61597684514816" target="_blank" rel="noopener">Facebook RBCTC</a>
-            <a class="dp-social-btn" href="https://www.threads.net/@rbctc.oficial" target="_blank" rel="noopener">Threads @rbctc.oficial</a>
-            <a class="dp-social-btn" href="https://www.youtube.com/@rbctc.oficial" target="_blank" rel="noopener">YouTube @rbctc.oficial</a>
-            <a class="dp-social-btn" href="mailto:revistarbctc@gmail.com">E-mail revistarbctc@gmail.com</a>
-          </div>
-        </div>
-      <div class="dp-social-card"><h3>PiraCidade</h3><p>Jornal digital de Piracicaba e das 24 cidades da RMP · veículo privado, sem vínculo com a Prefeitura.</p><div class="dp-social-row"><a class="dp-social-btn" href="https://www.instagram.com/piracidadeoficial/" target="_blank" rel="noopener">Instagram @piracidadeoficial</a><a class="dp-social-btn" href="https://www.facebook.com/piracidadeoficial" target="_blank" rel="noopener">Facebook @piracidadeoficial</a><a class="dp-social-btn" href="https://www.threads.net/@piracidadeoficial" target="_blank" rel="noopener">Threads @piracidadeoficial</a><a class="dp-social-btn" href="https://www.youtube.com/@piracidadeoficial" target="_blank" rel="noopener">YouTube @piracidadeoficial</a><a class="dp-social-btn" href="https://www.linkedin.com/company/piracidade/" target="_blank" rel="noopener">LinkedIn PiraCidade</a></div></div>
-      </div>
-    </section>
-
-  </main>
-
-    <footer>
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <img src="/assets/logo-mark.webp" alt="Emblema DPCorp" />
-        <div><strong style="color:var(--text-primary);">DPCorp</strong> · Grupo DP. Todos os direitos reservados.</div>
-      </div>
-      <div class="footer-links">
-        <a href="/">Início</a>
-        <a href="/sobre.html">Sobre</a>
-        <a href="/aplicativos.html">Projetos</a>
-        <a href="/engenharia.html">Engenharia</a>
-        <a href="/status.html">Status</a>
-        <a href="/contato.html">Contato</a>
-        <a href="/privacidade.html">Privacidade</a>
-        <a href="/termos.html">Termos</a>
-      </div>
-    </div>
-  </footer>
-  <script>
-    function copyEmail(email, btn) {
-      var orig = btn.innerText;
-      function done(ok) {
-        btn.innerText = ok ? "Copiado!" : orig;
-        setTimeout(function () { btn.innerText = orig; }, 2000);
-      }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(function () { done(true); }, function () { done(false); });
-      } else { done(false); }
-    }
-    const form = document.getElementById("contactForm");
-    const statusEl = document.getElementById("formStatus");
-
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (document.getElementById("hpField").value.trim() !== "") return;
-      const nome = document.getElementById("nome").value.trim();
-      const email = document.getElementById("email").value.trim();
-      const assunto = document.getElementById("assunto").value.trim();
-      const mensagem = document.getElementById("mensagem").value.trim();
-
-      if (nome.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || mensagem.length < 10) {
-        statusEl.textContent = "Preencha nome, e-mail válido e uma mensagem com pelo menos 10 caracteres.";
-        statusEl.className = "status-msg err";
-        return;
-      }
-
-      const dest = "grupodpcore@gmail.com";
-      const subject = encodeURIComponent("[DPCorp] " + assunto + " — " + nome);
-      const body = encodeURIComponent("Nome: " + nome + "\nE-mail para retorno: " + email + "\nAssunto: " + assunto + "\n\n" + mensagem);
-      window.location.href = "mailto:" + dest + "?subject=" + subject + "&body=" + body;
-      statusEl.textContent = "Abrindo o seu aplicativo de e-mail com a mensagem pronta e endereçada. Revise e envie por lá — o site não envia nem armazena nada. Se nenhum aplicativo abrir, use o botão Copiar mensagem e cole no seu e-mail para grupodpcore@gmail.com.";
-      var cb = document.getElementById("copyMsgBtn");
-      cb.style.display = "inline-flex";
-      cb.onclick = function () {
-        var txt = "Assunto: [DPCorp] " + assunto + " — " + nome + "\n\nNome: " + nome + "\nE-mail para retorno: " + email + "\n\n" + mensagem;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).then(function () { cb.textContent = "Mensagem copiada!"; }, function () { cb.textContent = "Não foi possível copiar"; });
-        } else { cb.textContent = "Cópia não suportada neste navegador"; }
-      };
-      statusEl.className = "status-msg ok";
-    });
-  </script>
-  <script src="/assets/js/nav.js?v=10" defer></script>
-  <script src="/assets/js/i18n.js?v=11" defer></script>
-  <script src="/assets/js/portal-ux.js?v=3" defer></script>
-  <script src="/js/dpcorp-local-auth.js"></script>
-  <script src="/data/card-art.js?v=6"></script>
-<script src="/assets/js/dp-moderno.js?v=1" defer></script>
-<script src="/assets/js/dp-padrao-2026.js?v=16" defer></script></body>
-</html>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#04061a;color:#fff;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}.wrap{width:min(1180px,100%);margin:auto;padding:0 22px;position:relative;z-index:2}
+header{height:58px;display:flex;align-items:center;gap:26px;border-bottom:1px solid #ffffff22;background:#050722ee;position:sticky;top:0;z-index:20;padding:0 22px}
+header img{height:38px;max-width:150px;object-fit:contain}nav{display:flex;gap:22px;font-size:13px;margin-left:auto}nav a{opacity:.9}nav .on{border-bottom:2px solid #a855f7;padding-bottom:5px}
+.search{border:1px solid #ffffff33;border-radius:7px;padding:7px 12px;font-size:12px;color:#cbd5e1;min-width:190px}
+.rail{position:absolute;top:70px;width:160px;display:flex;flex-direction:column;gap:12px;z-index:5}.rail.l{left:8px}.rail.r{right:8px}
+.ad{border:1px dashed #7c6cff88;border-radius:12px;background:#0a0d2acc;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#c4b5fd;font-size:13px;text-align:center}
+.rail .ad{width:160px}.banner{width:min(970px,100%);height:90px;margin:18px auto}.native{width:min(970px,100%);height:250px;margin:20px auto}
+.hero{position:relative;overflow:hidden;border-radius:18px;width:min(1180px,100%);margin:auto;min-height:300px;padding:34px 0 28px;background-size:cover;background-position:center right}
+.hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#04061af2 0%,#04061acc 42%,#04061a22 78%)}
+.hero .wrap{z-index:2}.pill{display:inline-block;border:1px solid #a855f788;border-radius:99px;padding:5px 12px;font-size:11px;letter-spacing:.12em;color:#e9d5ff}
+h1{font-size:56px;margin:14px 0 8px;letter-spacing:-1.5px}h1 span,h2 span{color:#a855f7}.sub{color:#dbeafe;font-size:16px;line-height:1.45;max-width:520px}
+.btn{display:inline-block;background:linear-gradient(90deg,#7c3aed,#2563eb);padding:11px 20px;border-radius:8px;font-weight:700;font-size:14px;margin:14px 10px 0 0}.btn.ghost{background:#0b102e99;border:1px solid #ffffff55}
+.grid{display:grid;gap:14px}.card{background:linear-gradient(160deg,#12173d,#070a24);border:1px solid #ffffff26;border-radius:14px;padding:18px;transition:.25s}.card:hover{transform:translateY(-4px);border-color:#a855f7}
+.card img.logo{height:66px;width:100%;object-fit:contain;object-position:left}.card p{color:#cbd5e1;font-size:13px;line-height:1.4}
+.row{display:flex;align-items:center;gap:10px;justify-content:space-between;font-size:12px;color:#a5b4fc}.follow{background:linear-gradient(90deg,#7c3aed,#2563eb);border-radius:99px;padding:7px 18px;font-weight:700;color:#fff}
+h2{font-size:32px;margin:28px 0 6px}.muted{color:#aebadd;font-size:14px}footer{border-top:1px solid #ffffff22;padding:22px;color:#94a3b8;font-size:12px;display:flex;justify-content:space-between}
+#open{position:fixed;inset:0;background:#04061a;z-index:99;display:flex;align-items:center;justify-content:center;animation:fade 1.7s forwards}#open img{width:min(440px,80vw);animation:zoom 1.7s}
+@keyframes fade{0%,65%{opacity:1}100%{opacity:0;visibility:hidden}}@keyframes zoom{from{transform:scale(.82);opacity:0}35%{opacity:1}to{transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){#open{display:none}.card{transition:none}}
+@media(max-width:1540px){.rail{display:none}}
+@media(max-width:700px){nav,.search{display:none}.frentes{float:none!important;margin-top:10px}footer{flex-wrap:wrap;gap:8px}h1{font-size:38px}.hero{min-height:330px}.wrap{padding:0 14px}.native{height:250px}}
+@media(max-width:1540px){.rail{display:none}}body{position:relative}.hdr-tools{display:flex;align-items:center;gap:10px;margin-left:4px}.clockbox{line-height:1.05;text-align:right}.clockbox b{display:block;font-size:13px}.clockbox span{font-size:10px;color:#aebadd}.langs{display:flex;border:1px solid #ffffff33;border-radius:7px;overflow:hidden}.langs button{background:transparent;color:#cbd5e1;border:0;padding:6px 8px;font-size:11px;font-weight:700;cursor:pointer}.langs button.on{background:linear-gradient(90deg,#7c3aed,#2563eb);color:#fff}.soc{display:flex;gap:6px}.soc a{width:28px;height:28px;border:1px solid #ffffff33;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px}.entrar{background:linear-gradient(90deg,#7c3aed,#2563eb);border-radius:7px;padding:8px 14px;font-size:13px;font-weight:700;white-space:nowrap}nav{gap:15px!important}.search{min-width:150px!important}
+footer{display:block!important;padding:28px 22px 18px!important}.ftgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:24px;max-width:1180px;margin:auto}.ftgrid h4{color:#fff;margin:0 0 10px;font-size:14px}.ftgrid p,.ftgrid a{color:#94a3b8;font-size:13px;line-height:1.7}.ftgrid a{display:block}.ftgrid a:hover{color:#c084fc}.ftbottom{max-width:1180px;margin:20px auto 0;padding-top:14px;border-top:1px solid #ffffff1f;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#94a3b8;font-size:12px}.ftbottom a{color:#94a3b8}
+@media(max-width:1180px){.soc,.clockbox{display:none}}
+@media(max-width:900px){.ftgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.search{display:none!important}.hdr-tools{margin-left:auto}.entrar{padding:7px 10px}.ftgrid{grid-template-columns:1fr}}
+</style><style>
+.hdr-tools{display:flex;align-items:center;gap:14px}.clockbox{display:flex;flex-direction:column;font-size:11px;color:#cbd5e1}.langs button{background:#0b102e;color:#cbd5e1;border:1px solid #ffffff33;border-radius:6px;padding:4px 8px;cursor:pointer}.langs button.on{background:#7c3aed;color:#fff}.soc{display:flex;gap:10px}.entrar{font-weight:700;font-size:13px}
+@media(max-width:1540px){.rail{display:none}}
+@media(max-width:900px){header{gap:14px;padding:0 14px}header nav{display:none}.search{display:none}.clockbox{display:none}h1{font-size:40px}}
+form{display:grid;gap:14px}label{font-size:13px;color:#cbd5e1;display:grid;gap:6px}input,select,textarea{background:#070a24;border:1px solid #ffffff33;border-radius:9px;color:#fff;padding:12px;font:inherit;font-size:14px;width:100%}textarea{min-height:150px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid #a855f7;border-color:transparent}
+.cols{display:grid;grid-template-columns:1.25fr .85fr;gap:16px;margin-top:18px}@media(max-width:900px){.cols{grid-template-columns:1fr}}
+.biglink{display:block;padding:14px;border:1px solid #ffffff26;border-radius:12px;margin-top:10px;background:#0b102e}.biglink:hover{border-color:#a855f7}.biglink b{color:#e9d5ff}
+button.btn{color:#fff;font:inherit}footer{flex-wrap:wrap;gap:18px}footer a{display:block;margin:5px 0}.ftbottom{width:100%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid #ffffff22;padding-top:12px}.ftbottom a{display:inline}
+</style></head><body><nav data-dp-legal='cabecalho' aria-label='Segurança, termos e contato' style='display:flex;gap:8px 22px;flex-wrap:wrap;justify-content:center;align-items:center;background:#050722;color:#cbd5e1;font:600 12.5px Arial,Helvetica,sans-serif;padding:7px 14px;border-bottom:1px solid #a855f755;position:relative;z-index:30'><a href='https://danilobeer.github.io/privacidade.html' style='color:#e9d5ff'>🛡 Segurança e Privacidade</a><a href='https://danilobeer.github.io/termos.html' style='color:#e9d5ff'>Termos de Uso</a><a href='https://danilobeer.github.io/contato.html' style='color:#e9d5ff;font-weight:700'>✉ Contato — Enviar mensagem</a></nav><div id=open><img src='data:image/webp;base64,UklGRhokAABXRUJQVlA4WAoAAAAQAAAAowEAtQAAQUxQSIEUAAAB8Idt2zKn2fYdM5GJQIS44BHc3UlwDS4pg7ZIKdJSw92rNzWsQnH3ulsgRYJDQgSNEbex/Y+Z6zzP6xpL70caERNA//r///ZXSbokJIof6aaSrE5Tu7q6urabavHUHcm7kPPeHcnzUy12cnV1dVVXU2k0mgYzZ86c9XdaWlpaGay5Ii0tLe3KizNnzozRaDTVRV5ewXPnzVuXmZmZD1tbkJmZuWnevHnhXl7VODVrdlm06Njjxzmw9XmPH59ZtKhnzZrVLJ5+rZYs2ZOdXQl7qsvOPrhkSXs/r+oQj8DGq1al5JfDXlfk31y1qkWgVzVGcNTajReKymH/K4oub9zQKKQaIqTBuo+elUPZRQ+kzy2U8+QD6QLlWKwo+mRjdGg1Qmj9tR/nVUKZj9PT09P3zbHYxEOa5PWQjp5j8bP09PT0RwowryrYvjEqvBpAFTVgR7YOsufeu3dv9YwZM2YEurm5uZG1u7m5uflPmzFjxvJ79+5ly2Ouy9s5NMrFmQttvPJrA+S9e/Pmf7RabQMXFxeyxS4uLnW0Wu1bN2/ekcHc8P26xuHOWWjvAw8gY8XVq5dnjhulIXvpljBuevLVq2WizJ8c6BfudHU/lAHh95OT543oSPa57Yg5ycmpggA8PBrvTLV5/VsIzvrz9JAhgWTv/YYMOf5nuhAA3y9r5xwFxZ0yQehfv6zoF06OY3C/xb/8IQLA+b6hTk+HV1Ih8s+vh3UjR7TL4HO/CwAy3uzs1HQ+ZgB//vkRXVXkwHYeei6HC8CZbs6K/7BjBnD/9X6HhuT41uvw1u9cMJ0eFuSE+CxIA2/JkW2t3clRdm39zpFCNgAZr9VyNrp/C86yA881JEe7/th9xWzAL72dih7HdGA2Jm+LJce84bt/GZhgOBPnNNQ6ogNz2c7m3uS4ezb+sIQFMJwOcg6GZYH58rTa5OhHTrrAAjweq3L8Ag5VgbFy93RvcgY9J+0oZ4D+VLCDpx70EIzlO5uR89jo4zIp4OkoF0dOc0APxh3NyLls9BEDDCe8HbfgQ2C8MoWcz8RkKeBUuKPW5wmk07QackbdJ96SQu5Qxyy+ENIfxpKz2uA9KZQOdcT6FEIyYyI5s6PvSqB0qOPVtxCSGU3JuW14VwKlQx0tv/uQ3BZDzm6DtyTwNMDBCkuS2ErO8GqJb2s7WBR02mi2lZzj1SazV8gBn20EDpGzvBu41psc8i5XnjR1mqIzbtchBz2kPjnPdSLo3+2qPWr6+tfyq+mhrgZou07o2pWL508e2ibMWzF91wldu/LNl6cN7RDmZQXudYa88fG5C6mPcvMf3794bvvrIxp4OnfPQ7ypqjDl8KqBYYrYAvEmXcGVfS938FKSpsuaX4pM4C1J/nBshBM3VQbLppwTc+rKt04Gy/q/VzVWSq2Zv+khOufI5JDqCvO8vX3crAxAwSexSvB68Tbkzfqwi6raAjB+N0htbcCTeS6yxf0F+avOdai+AIyHm1kd8JmvPJrVZVDk0OoMIGeui9XhrK8cYSegzBTP6g1gb4DV4aC7uOgLUOhiqu7A71FWh6XColKg0KLY6g+kxFpdaSdBoReh1GNUDYKrta0NX7sK0RyHUk2jq0XwfU1rM/QXsgxCC67//PX5Hy89YbvnUx1wvq3lDj2HzNx8JlUI3lPArrYWO8Ynrjmbw4cjIrqXCXi4PSHKV0VE3rW7vflDqdR6qg7YQ+xBcR88EmAYJd8qYq372kOu/Hp8Xr+DO3tZODGrmyxPsVDeulpgLwcRRa7J58LdENnWMhHF/MgDLd9scP/Ygvh9xnylB75RV08QtfmFC5sURsFJPB9xBdzl2u9DQtU9D5ZNJXldQlv1H504dfL4ge1C1DKp3Rg51HXjxk2dPn26tpmU2o3Rlc2/7ZDEadrRPeu5Ogbk+yXXsxiFUdcyjosqnrngPelNwtv5y6CKnv5J8pMSIyyWPbmwbXyEHMPSpVN7sjRd9keuHhY3Sg1LZ/w7SCpy1umHpTDX5V7c3F3tCJDHfh68pTQ6wZFVi8PrMs/NMLJCv0lfF4A/+4s+amGJYFwsFbOjCIyvSSWCdaglvxUPwV713SBHgAIu8DwMU9okjoLGHINNHFUDSfles29BsP6rPqImsBxXWZr0CMwzpCYwbbHQ8U/wG/ZEOgDUvZQD05TWppytvCPHZ+D8kpTf9XfIqN8ZLluGj5nnWyawjxKT7EpEE/Mg9GYnB4A+4TmntDpP2PQ92AIfc5S0Vt4rRZD3Rk+5qjoSUc294NTHiyltSjSrCoKf9HEAWhRz5NZTWHAGmzGObbiR45hKae7vQfaCiTLhRSKP/eAtbyMGL9D4Cgh/2sH+0SkOjFJYWBabrjvb2+BMIIW77oACy7UyfUa0GdxF9QXt65QDGW+F2b9JPO8oLPYZW2kbJpffOTKDlLYWiiwZJM91Gmngy/UXVFEAWfeo7F7DfI6fVMrqY2TLrssUnsdxkBQ+zqAMPIiWpXjKHfCnegmS2zDM7qmTONIDlbUB7Hc0TL10HPMUVjcDSj2nkUPsRXerQJK3vaOPOYqbKSowjeMUMc8Au6mLwraDv/B20i8X7hTy4QWlfa2WKe/WX7/8nSkAI+3efA5Tb0VtBeebbGs4cuopq20p128zmnoRkXezF37nyghW2BGSw3RufLSGiIL77q3iOudi74ZzYJySFug4dD3ZPuNIqaGs3eAsfUlD0h5zSzjwpjLSz2+aOXrI6BffnSXHs0lqkh7xlKe0kb3rruOYq5y6nxjBecub7RzHT6ToOjkcFaOIfUQ5x10/+Qq/GBxCAvkqhhJz7wIOzLd3zYs4lsmyksG709bH4N5AzC5/cpxQ1mxwriDepRwYI9vB5iSW7y3iXMRzWmXnovI41spyYNCgQYOGjHp+9ZEbevCXNGdzu8GxW1lnOG77cvle59ijkqdioZqUkVOXp2YKR3qgnauTzbFFFpm/IHb3exwfKir8Mcci4n+ZI8NfFt0MEs71OXG/wmFsb+cinnBstZpnzTg0GRzvKirOyFbYWEBUMZuhmyybSCmm8XyxpWzQ2rm6ORwbrOZ14rnP8Z6iXgR7klqA289smCfHDR/FFMbyuf/FsdbORedzrLCWI+487nc5PlbUdo5tJPJ9jo/kmE+KuaPho0849tq5ViUcC63kx0DidUvh+FxRX3PMEjKT46xaXGG0cr4igYs4zqvsW5yBQ2sd50OI2+U3jtNKcrnCMVhIP45LXuKS1crZJWIcxx8a+zYWnAOswfh+TeJXneH4RaUg31S2qi5CWnJk+Ir7gpSzWUScke26r31bwlHZzgqujyKhuzlu+CgoOJOtuKWQqEq2ZwHiNipomYh2Ora7tezbAY4ndRSXviSQxK7jyK2noMhHbM+aCKlfzFYcIm6pgt4Q0bySLT3Irnnd5rjirqzCr58PIdEzOYxdFVT3CUcjIfUK2UrCxL2hoDdFNOXICrZrHSo4DpJSKp5lfP9WYkM1ie9vYMNLCop8xFbQREiDEraCQFuwTETLKra0QLu2BJwL5Tk/x3z2C9PGD+7S0FtF8jYs5DiooJBMtpI2QmJ0bE/9bcF6EZ31bLf97ZnHFQ5dN3lWkJI1NzjSA5TjfZtN30NIO7Df97EFH4oYaGK76mPPRhg47vnKs1ZRtIfDNFQ5qmQ2JAgZxvGXhy04ImIK2H9xs2Puv4JzB9mQ2Rw4qBw6wbFAyAKOkypbkKwWsILjJNmxOSYO4wBb0rKco6S5cjZxfCZkF8d/yBY8DRawl2OnHWuVDc5r3rbELYkDnyonkeOaRoBnMscsm1DVi8/7Jsfr9qv2FfC+QraElvNU9VdM61K28vYCWlayGbvYBLzJ10HHMdxuRSWBNzPUtjQv48Ct2krxuM6GDQLWgT3d3zb85ca1DuxlMfZqcCq4F5FtUZ/mwXeBCqF3OR5GcIVlcewh26DryxOUznHJyz5FfVwJ7su+NoaGmHjwS2NhISPfC2eJ07PhQ67/gHOijcB37hxrwbmL7FCNXttzwV/Vj2yN5icuPJnrK0DddMrBTJTVZ3G/wGGYwzHTwHG/lq3AarbBpTzD7YTKXO1eI7Rpn9m7bxsgcgPZHOpn4AKuLW6rYanZety7FwsAIL8eC03jgH59AIPfah04N5DNML4TyDAhD5yZQfah6LbFe/cfFZog+LSnDaLPBAClNw5vXDhz2qxFGz//Lb0Ekhw1LnMANxd3CXRRu/h3fO0aeJ/Wsx3A7SVdA13ULuFDDhnA+y7ZBwX+GUa2KDJNhGgOGmHgASof3bp880E5+JeTLQEqH92+fOsp+MuaOwhJ9cgm0cByK1F9zif8gp+NEb6dHINvI8lG0Usm66Cwawop6kJ2IbuBY/CRL9ksWm4l1DFHEfopZB+eJ0cgawqJtwX0hsE6aNAzBZheI5tRmi/LLrUDoPs8mmwbPZdjHdT/oWyVc8l2JLe4JcMZX7J7ujO9SVbbQK1/UEJhfT5q+adM6QlkQ57WbHJD2Nkgsnd5X/QimW0Eec3Pki8zUgD5bSiRwXAoimxJaWuq/62gHT5k33K+ntOAZLcVRLWXpcpS8feSZioRRG33lgoy/DSYBFuNcSBRjXXlAjKmkI2fLktZ1q9bRtcjJW7k2GBFRAHjDj8U9PT7xZ3cSHy7t+8JePhFH1cSncixRDl4joio67kqjgcba5OtT0gRePVy0g8nd298cXi7QFLqSynsL1kVEQUPePP4tYdFekuGspy0C1++1r82ye3Xd+W3qfk6C1W5ad+vHx5CMg5MYZ+uoNlmpOq6IelRuZnx2d192lBy1l3Cm3ftP3REwtABPdo29CPF+jTqOmD4iMF9O0f5kM3kedmCeUT7vsNHDOrVyJv+CeR5neGfRZ43/vXfvx17jmPpPxRhA9gb/EPxfxFrRmm12klje/hxRQ2eOKFvBIfHaK1WmziinSeLa4JWemIAUw+tVhvJ5pagnRQgR1etVqudMLCBiLA+4xOHxMoVM3jihAHRLiyttFrtpHF9I9n8J2jHaMwCtdrhrgxttFqtduLgKC7/HmMTE1q4OgqBeTDX3ZmlYmp/Ih+A6cn2ukwhBTAvu/wcQ41HYOzAUuM+gNVsvg+B9nLsh8XcU3E8kR8+NgF4dqazHEO+yQeA/N+iGDbB3PR0ZzhLKyNKAsw6A1neDO/AYt6XEUy+K9N1AIp/HeYgBGQBFeVGANNYhuYDqKwCcCOWJfgRUFEBwPiclHdKRXm5Cagsr8htzTLQAOCKJ5PPXZjayvEZoCuvBFD1Glt0CoCqSgCFI4W5rDMAqKwEUv0Z1gD6ch2AH2owtCjG01pmHYHbLJsAfXkVgG+9GQK+AqCvAGBY4DDoe0d0OQvc8JSq+xBIHl0/5oUs4DsNW2X3yH4/AFc1EqqQyIiGj1E1KCIy3I1lO0p/hL6nwlZF1BtwCDCNZdF8BTya26hewu/A04ai5gD4ZkS9+vFvTSa2nRHNFpcAoxXxYUTUolJgGMM2oHhFyzp9TgDl3R0FXSxRdBmKGkmtANLrEhH1qYRxIFtFA6ImFXgWJWHu9gCVrYk9MAt/jzPgXYUtICLVduBKDYZ+JlQMJiIKuwesFxSSBez1IO41wNtEtB9Yr4iNRHQUWCUVWwTTPCIir5+BIw5DU6JahShuIeGSBGwgc9U3wHscMUTBJShsxOT5AJXtOMYAH9bIQqqvsl4mIoothKkbw9vAT2RxOZDkKWYikF2HhLxLRNuALYrYTETbgY1SzwP3fc1oPPAozFGoT+q5RmT5SYQ9BIZaoPXADxyRpJpnxG1vmQ4CCfQljEOtwO0iMEdKfRbYYKkfkBMhZgtwmMgrOCgoKFjDtoWo7g1gkiLWEkXdAaZIvQscJYvRFdB3dBCMOzef1QFvk2RsPkztLS0EUtj0O7eergJmkzy1s/EklLTAbiug74FlUprfgfmWOlahqqGYL4CtRAuLi4qKikexJW/ZkQpc9FdE0uZdWUBWuNQe4GNLEU+BPg6C5bOBUjF5QEdLLwNX2SzmvaaWaRqwl6hWNh4FW8GPwGKG34AFEjpUNhDzKfA20QqYT2AzN3wTRYqw+GQYSX8OfCKRDcQ7CKYHaVcPTfEi6aAsYKSlzcA3bKaMTOAocfKpzgMXP/r4kxyYEpXndQ2YLKU6AWy1NAh4EiZmC7CfqPXMmZeA8WyFqWUobU8c2f5mnfgK0m7/uK4xMW4GTqosNKpCVXsHQdfCVU3Mqp+Bdy24/AxsYquI9fkDVRNlii2A9FHldalAZUspWgckqS1sBH7TiJkM3PcnIjrA9b7rDOB7L5boAhRHmA0CbrixbXV1IfZJwKNAC9OBzCBHoQnxLgCeNjcbo4e+J0c0dSvDgyh55gMF165du3bDgPz6bC1kmkdEAd8D37kzdNFD95xZzENgCYmtnw+sNDvI9Q65ngRWsnjfg3GK2TbgOLFtIt7a2cBKs4C/gc/JUWjKFXQTSHuxfdcV+cBRV44Yok3AWXc5XH4FXiEicv8TmM02oWXLlq2aewjb2rLL/CtAcTdidNkLFK7t1m7WLSAtXBBtAvSfxLfqfYHrXaLGuSjvzUBrgeyF7TpvKgcSODZz0Uqg6qP4Nom/AwWtHRbqkg7J3yKIr9ZV4FU5WpehoqkZrQK+U7FYLm8uzHJWAjGH/gjJh71IdI3DkE7kogXAtSCGgJ8g+b6rXF57IFmcSA5hYDbQjI8afHxfB5TfWuVPrCH5QCwRDTCgqhdTDtCBZT2QpLHQBdC3lsqUMLYUs9dC4bX19YjTd+mNMkCfvjOGxHvOu1wMoCT1XEuGDcAHRKT5AdijkaKAzak6oPTyTFdifRt4h4/cZ14sAkyPDncix9CtW3yctwCioPa9e7WsSezu3eN7exERdYrvG8ui7hYf58PSKj6+CVl06xnfJ0TCtUu85V41xDSJj4+P69rEkwTWaNmzd/sQktejWfe4bs0DiLVhfHwMEVFEfHwvFqKAdr17Nfck9qj4+CgBRO5NesR1qk3/+t8JBgBWUDggcg8AAPBbAJ0BKqQBtgA+YSqSRqQkoaEokVvYkAwJTdnxEolP8Q/BFi1fxV/QD+AeSr+AH6Af0DzAKb/y7fwDd+yY8j3D8qf7V0gW/3f/8r+V0R713/1vtA+H3+d9of3ae4H+jX+x/w39m/XfvGeYL+hf4T/q/233hPRf/afUE/nX+760L0AP3A9M79iPgt/bL9ufgW/m3+E/+3sAf/X1AOof6c/0H8JPxO9A/9T9WPxDxbuYjJqt7dksphgBpVv0v/ddDNnU1Av136tvoJ/qz//z0KdkWFboaN7LZQKVrALDKwixub1+i02TD3TL9FprInqyoYa9uG3iPqp59a7dWI/quq+emXp1Da6ho3s+SwmM5RETW9Xz4xh4V4tvnCTp3w93AR83c+hUwO46p8/wKo0Ilf8jyhLj755papYMPdMv0Wkf1LRgeHxc/wplSwdi3gU9MT8CDKBQIisFRPCqAqT4aFp+w45V2eQpJuBVPJ57F9F4g/wvPbk1qxcSTaBviqteWFt8RPBD3TLTYJxT/aHSsHGBTHX+dCO424LpZyqFH0bv5jEF6rPD0GLGRHh+FuOQNhZbwbL1hWiI9kQzf/4h1/6klzEVB585IsKEC7TAZUDWwOJODoBNEGG9q6+q6Tw574UWULTTxTLTpF2grKX93p6+0j8zoL7EXE8IMHtc0UG4B0i1MgeRQlu0NH31ajIPqH0LHlO18065NIHO95tDyb75ltv2U8Wa0LUKYB05pJJX/7cJueR9V4tf92rgmo177TL9CsSs7D3hNxsHFdq8WoS3Co1RY1TTZ4OOAVdHaUtNxRqiKptZIpCqZfoMCdalYyr4T3M9bQZRiWiNs/07hrusaD2eCxl/eyQ5G5xMASPr1hSuAsK1a4Li4dqeXvBjeOJm9iveYsAMUvLpBkcHguPzpTH4juqjTHSSxMKdiASsDMgHTLLGzjywtoFh72FuSLCtzA3stXk3Z0+WXZO7GUfCcpIdkWFZQAD8tsAAEccGhpFreK7asfT/M9yuh2yk51C/JlnFSIdfedhSkj5bwvr7oBABztu8v38WrNvasx5EkKyRjYLfvVeDgAAD4deMI1/x2P68JAuTdzZWsNolmvqe+0/c/87ZM09hfpC+QEoLfbG5XAGqxFZDbAP2xVaCRahpxNakPQJOx4D7k1zz+91HWrn50TruEhdXARTG6/8XxnrWdaoCscLk0WF032oeqQGyNiN62/V63WL2NxtGhra5HpUickHynWI6z+4HaPDzwlCcoZ0cUrs26cEPDcfCqDoXAVrv5WNfQtXMBvLW05eGd63BntQvl7+gyxYBMINtEwcztQIAlfMlPprPrhgQuM8D4fyCLmwp/+2jKwiWudTgehoAEagFO/fPxmBzvTDYzpcQdmKm2OIfhLwmKW2ct4/DmP/wegLOS+RjUWXv3IvY6jSou2/1lP66UHfMjmrykALy1oyGgABhkgQspOb5/NUAXMjYhe4f/qzpJRbwRXxZ7y0kGYXJ3x4dK5oMI+KtBYGJvIk4aRce3mAdm0WnMlV3pAl4BTFartMvXbAk/EHEPZ+1OawPCSuSxFhOS1Hp2CaAkDp7+2DtCiVOqobbvHhHvVEwwL/CQcF/7bBkxxNG2wl1gAAAABZUOxHozPAmXVukaj0cOPXJlWu1oflvBrniqSguzG9YvKDif99Tj1wp+p2m85Pp5+726xIJhiAIXBGEGY40jlAj8QsUrR9Y9xp/INpupwY/pjtO/suHJ/uJjT9upSWbbruHPj78iMDB627AcySuvYUqC8Yu/TfTWn3rIu3UtxkkG+AyXbbcgxaNlwC7tanmq0zGIaKTJIZSip6uaOUw9fn81xpNSkACigaiK5SI40G89bwJ/Qt8Md1D4n3T6y6mAAACBOH4nSVZ0Siy2HmqRXaI+WOb7EcD2VHKHAADGdrT5PMklx3ZNjBk5M9b3QnXThA9efCCLmgh1RBpa2ABSYzK6wB+vcKaYvwdAX1QOOTIC2oB/Ig6MF8wiNhx68De3+IvR+7FsC1479dzV2pPdWX5Ced2DCkCBavdOwweVg63BH6PwLuJ/uvf0tIyZagGJ7OFZ9yZ/quUNEeA1HMl6PNvfaMkZJY9QAe9rtmqif4rFS2Pn+GuoK7/1Cru0sZ3fYnfr0rzTohaotKeQsPAknb4+xZck47ObMAxVL26dOzeNtSqXq5IQPoZqetZ2fSyYJ6ncKWeKDoGQQsfqNtpn+fgS9qMWfm3JiH6i2NQoXXdw2+7s++DqOMjN5RGhFkiiW+S/BVTJHYVddWIS7Kifi2v1XCUdBpTiF5giI6peT5o++Zk+987jv/o4XNhAQcCLE9aiTZ2Bag4bUkz67mnz/uAUW3QK7A68jeLouPDZ8kBPEnuHVqZ7DhL9vtONh//jdnILDexIHes/OLmN8LxymrHgpyNQniCs0o5vb18s4YzjFB1bUxGapbP/+7Z+cHrnxXILhZIdlT3UHK5iaNFRScTS6bO9/r1GGTmC6bBmAxAtRVUmACVqIo3v9SZGZmBtNmpM+h3DZg73ClRWKkNiSlWh7Q+SFqGKuV7S6mZUiXYSrmyXwi3wQK4WyzJThQqYmKthLuU1VApnuDzf7h8dvK6rgS1nMW5/zC/23vWHC5X5C2ahFvbfYhiXfahXR72g+gKOJtbl+Hdg6eHZGgcuaBfk+tupMq/0lI+QN6SH/aoqVaBHwKqZUfo9U9ndnm5pMhKq6o6I01Azzp13VUiz1wIy4wJAW1qclusXrzK4GpLGZeiau58aQkbxJPoadS7s/tUy3tjlAXnEsltJyl3/m7xs71BaWtiGAHbiGS+D03JnX6ocUrJwF6Crf2GkSGbDDpOoZ2+Dk7SiP16ol1ThhLzAMbv8Ax46ZW60vYEnJGyUAWuYX1h3etULEW/Byg/patuvIhJsGG2MWM3X5tkRspZsNFaqou5SEIj/LBSn1ECFV5QDT4GS1DTYfLvBFMZM9PCcPruIfZ9Biy1TkipMe7G9v+rQIeLjm1N40o6blAYta3Z0lQ5gxGNHlnoGyys98FQ62lmlvgBKEgr+Jvl/pBa7KOuAQ60yJg/x8xxEyF69o4WLgCHeVfG0vmDCDxSRq6Hzhs9MgLJA0AeYiO1EU260Wj1bJHM3uL1mXanIYf3dV3J94IZXEM3puT1hrTaACJ/6gyU/1JkZtz/UmR3Fzb+i8iYSJavNHiDJZXA+0cjxQL8OUNGKG6+B4dU4ii3mmnXDk5in1dKGu5lwatsaBORgu4uWVIxIFDBNW/TIF6HPoAKwP2PIeAVolve4AKLsDYUK0VOzCx+X3ZzWgxsf8K+aBYW4erC80jy80cm1hUlWGK9XhlJehUeh9nXFaWHfisGEaDhV9fbvKhLX+MhN+G26efh7soRln2DxCLEotzxU7iTitW6zMSeC7LzxWgrDmAdg2hPqz0z5q6hNZWtP943YiBx9XxMcMFQUHWQ9nTPUexnkIbjMcK9tW/Mg3QW/A/yUW4Ogqkf5KLcFCWlleij5LgI763HeRRjcucYA5MmQFDo/I7D5gJQAbBFhetORyl5e8coBTsPTWhUds7uqOAvOWnn793sdf2K0OUDqNUidUzqtnlhuwyJK16kTNhIpxSf76M05nvwAHH/qTE6JtQ5Bw1N0nbmW9pR8ea617/17Go38bqwSD57XnANWjgjCLeRrgroSBQa6MyVz8PG8IfWFuJZJePfsRmHO18ge/sI2lj55nkE4GS3w/Eiz89mp4cLU69ROPNq/wfQjtGbNLRnKwnC4z4G3GbyWH/2lxbMcgj5KGVWrhcAzGrthpJo1h9GRXT6tNjSPDa6hr5sKeQIAHHiVgm/LafJOAMoYdwBXiEzfb5N5mmkhw9khnbTGo/2hb3TjtATdRwd0U2q/kEhOlveXTvW7KLi6lMUx2XQY9PQpi6ySzDBxXhm4F02pz56UsKyWwqpmhAwwuqzWdkwrRVT3gNYfU047CVY4wAgAhnhLKFw2+ZfzyAEkW4jTyxplTrDFHShfqRsggHOOIWDpuv4d1lUevR3r367rMKUYYvxwCeUFV5uOFRMr9kf9XWou0xg89+JIAE9qbtE52CzhSRbRljPcoPSIiGDtv+Ixrr0BzbMt/YCbX8VoLnL9MH/d6nKbn+ruPcPZKQYA1S6ziWX7br1O9sFcKOKryKOLoIU80ZK4AITUINoZ91CEvPtuAC47WLuUA9zefFVV2WNkuaP5a9bVUUIotlFMGLPG8xgLuYhZos6Af3zi2Z32HxYbeSgSi34R8p6SrctC1k3IAmRm4t+spuFvzbfQXRA5gAABfwr8zh7hAIT6OxO5J6yWe676SMa53pD/shSJEwmtCp55pB/bls8WYxlsRUlcHNfK5M4GCvED4i4kdU1IBFPkonTohnOAXkdI1X+zjvZxNw4x9sDIzGe/paroVc+mxvI7SX+IB9XtjPq9iTLyT2MKBbyOpdgUv+OJD93NuHwDXEJKZiMh95gwAuMt/P7BF1AvxHB9HG/POA/Vded4UwFq2f44/6OPyAZ/2ySCz5xyo2OgSoQbkKxJC5uWDM2OchPYjKA9svaY82e1DV+QN30HBjYl9L/mii80GU1i8JBGYdwM/4wCWommlNhlg+sb4uMGMWL/CfDYNV+k95x+DGJnhf/zMXcHmGJM9m95dZaFYG6LNTOiGZ5lreHHbgK20iDzEc2hwoikNTnrIGDUcFtL/+HrS+q94d1A93LvdJfrnf1bG+1OK+JgHkoKWuyUlPTKS2OwNJDaWx8aHXhGIhQhR/4+XfjsbIyYk2sGh+/rkq9cC/F2Oipi7qhKGHh298BRRV93yXcWKCxeWonzLd16bythg9lvC1O7jwOaHETQ2RFTHK1+L7q/ydHFIf6TXmnnzsvjU3IjnpU2Mkej2oA/b7E+YupJe/ynhDE21o2+SEFvhoC3EsP05K/3HoFpSls3YVvsuMLM4nrO4vg3pEQwwSBL2w+DeMXYCDHslxAQsOioFl9f4Eb9Eee7TqM274qlN0be28PfoPezjDFCFUhq04WrHeMf1I//+gfv/0MCp514VW3/Hul6lzVvU8W87sOpn1BvFvkGA5x5dQMOiRiQNXsYnrLp8wIEjmBfWZI3WJwu1AoTdAlcAZUkMNeKw4vppfKPf2/HosX0JhxrzL5SfI1gMVjlK8ociTpn8L1dXnG4+UxM2GAPbCkm9Wi64x80Pjac5L4b9FB2f8en6CZpIlvdQCp4VrGz77v63CzEXKJJEP/58eAGQqWAAAAAAAAAAAAAAAAAA=='></div><header><a href='https://danilobeer.github.io/'><img src='data:image/webp;base64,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'></a><nav><a class='' href='https://danilobeer.github.io/'>Início</a><a class='' href='https://danilobeer.github.io/#destaques'>Destaques</a><a class='' href='https://danilobeer.github.io/games.html'>Games</a><a class='' href='https://danilobeer.github.io/aplicativos.html'>Aplicativos</a><a class='' href='https://danilobeer.github.io/novelinhas.html'>Novelinhas</a><a class='' href='https://danilobeer.github.io/editora.html'>Editora</a><a class='' href='https://danilobeer.github.io/portfolio.html'>Marcas</a><a href='https://danilobeer.github.io/sobre.html'>Sobre</a><a class='' href='https://danilobeer.github.io/sobre.html#fundador'>Fundador</a></nav><a class=search href='https://danilobeer.github.io/'>⌕ Buscar no portal...</a><div class=hdr-tools><div class=clockbox title='Horário de Brasília'><b id=dpClock>--:--:--</b><span id=dpDate>Piracicaba/SP</span></div><div class=langs role=group aria-label='Idioma'><button type=button data-lang=pt class=on>PT</button><button type=button data-lang=en>EN</button><button type=button data-lang=es>ES</button></div></div><div class=soc><a href='https://www.instagram.com/grupodpcorp/' aria-label='Instagram DPCorp @grupodpcorp' title='Instagram @grupodpcorp'>◎</a><a href='https://www.facebook.com/profile.php?id=61597219213300' aria-label='Facebook DPCorp' title='Facebook DPCorp'>f</a><a href='https://www.youtube.com/@grupodpcorp' aria-label='YouTube DPCorp @grupodpcorp' title='YouTube @grupodpcorp'>▶</a></div><a class=entrar href='https://danilobeer.github.io/conta.html'>Entrar</a></header><aside class='rail l' aria-label='Publicidade'><div class='ad dp-ad-extra' data-slot='contato-lateral-l-1' style='height:600px'>📣<br>Espaço reservado<br>para anúncio<br><b>160 × 600</b></div><div class='ad dp-ad-extra' data-slot='contato-lateral-l-2' style='height:300px'>📣<br>Espaço reservado<br>para anúncio<br><b>160 × 300</b></div><div class='ad dp-ad-extra' data-slot='contato-lateral-l-3' style='height:600px'>📣<br>Espaço reservado<br>para anúncio<br><b>160 × 600</b></div></aside><aside class='rail r' aria-label='Publicidade'><div class='ad dp-ad-extra' data-slot='contato-lateral-r-1' style='height:600px'>📣<br>Espaço reservado<br>para anúncio<br><b>160 × 600</b></div><div class='ad dp-ad-extra' data-slot='contato-lateral-r-2' style='height:300px'>📣<br>Espaço reservado<br>para anúncio<br><b>160 × 300</b></div><div class='ad dp-ad-extra' data-slot='contato-lateral-r-3' style='height:600px'>📣<br>Espaço reservado<br>para anúncio<br><b>160 × 600</b></div></aside>
+<main class=wrap>
+<section class=hero><div class=wrap><p class=pill>• CONTATO</p><h1>Enviar <span>mensagem</span></h1>
+<p class=sub>Fale com o grupo DPCorp: parcerias, suporte, demonstração de aplicativo ou jogo, assuntos editoriais, privacidade e segurança.</p>
+<a class=btn href='#formulario'>Escrever mensagem ↓</a><a class='btn ghost' href='mailto:grupodpcore@gmail.com'>grupodpcore@gmail.com</a></div></section>
+<div class='ad banner dp-ad-extra' data-slot='contato-970x90'>📣 Espaço reservado para anúncio <b>970 × 90</b></div>
+<div class=cols>
+<section class=card id=formulario style='scroll-margin-top:78px'><p class=pill>• FORMULÁRIO</p><h2 style='margin-top:10px'>Sua <span>mensagem</span></h2>
+<p class=muted>Preencha e toque em <b>Enviar mensagem</b>: abre o seu aplicativo de e-mail com tudo pronto e endereçado. Você revisa e envia por lá — este site não tem servidor de envio e não armazena a sua mensagem.</p>
+<form id=contactForm novalidate>
+<label>Seu nome<input id=nome name=nome autocomplete=name required placeholder='Como podemos te chamar?'></label>
+<label>Seu e-mail<input id=email name=email type=email autocomplete=email required placeholder='voce@exemplo.com'></label>
+<label>Assunto<select id=assunto name=assunto>
+<option>Parceria</option><option>Suporte</option><option>Solicitar demonstração</option><option>Editorial / RBCTC</option><option>PiraCidade</option><option>Privacidade (LGPD)</option><option>Segurança / Relato responsável</option><option>Outro</option></select></label>
+<label>Mensagem<textarea id=mensagem name=mensagem required placeholder='Escreva sua mensagem…'></textarea></label>
+<div><button class=btn type=submit style='border:0;cursor:pointer;margin-top:0'>Enviar mensagem ✉</button>
+<button class='btn ghost' type=button id=copyBtn style='cursor:pointer;margin-top:0'>Copiar mensagem</button></div>
+<p class=muted id=formStatus aria-live=polite></p>
+</form></section>
+<aside>
+<section class=card><p class=pill>• SEGURANÇA E TERMOS</p><h2 style='margin-top:10px;font-size:26px'>Transparência</h2>
+<a class=biglink href='https://danilobeer.github.io/privacidade.html'><b>🛡 Segurança e Privacidade</b><br><span class=muted>Como tratamos dados, LGPD e seus direitos.</span></a>
+<a class=biglink href='https://danilobeer.github.io/termos.html'><b>📄 Termos de Uso</b><br><span class=muted>Regras de uso do portal, aplicativos e jogos.</span></a>
+<a class=biglink href='/.well-known/security.txt'><b>🔐 Relato responsável de segurança</b><br><span class=muted>Achou uma vulnerabilidade? Veja o canal oficial ou escolha “Segurança” no formulário.</span></a>
+</section>
+<section class=card style='margin-top:16px'><p class=pill>• CANAIS</p><h2 style='margin-top:10px;font-size:26px'>Direto com o grupo</h2>
+<p class=muted>E-mail oficial<br><a href='mailto:grupodpcore@gmail.com' style='color:#e9d5ff;font-weight:700'>grupodpcore@gmail.com</a></p>
+<button class='btn ghost' type=button id=copyEmail style='cursor:pointer'>Copiar e-mail oficial</button>
+<p class=muted style='margin-top:16px'>Redes do grupo: <b>@grupodpcorp</b><br>Piracicaba/SP, Brasil</p>
+<a class=btn href='https://danilobeer.github.io/sobre.html#fundador'>Conhecer o fundador</a>
+</section></aside></div>
+<div class='ad native dp-ad-extra' data-slot='contato-nativo-final'>📣 Espaço reservado para anúncio <b>970 × 250</b></div>
+</main><footer><div class=ftgrid><div><img src='data:image/webp;base64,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' alt='DPCorp — Portal do Grupo' style='height:42px;max-width:170px;object-fit:contain;object-position:left'><p>DPCorp — Portal do Grupo<br>Games, histórias, conteúdo e marcas que conectam pessoas.<br>Piracicaba/SP · Brasil<br><a href='mailto:grupodpcore@gmail.com'>grupodpcore@gmail.com</a></p></div><div><h4>Portal</h4><a href='https://danilobeer.github.io/'>Início</a><a href='https://danilobeer.github.io/#destaques'>Destaques</a><a href='https://danilobeer.github.io/games.html'>Games</a><a href='https://danilobeer.github.io/aplicativos.html'>Aplicativos</a><a href='https://danilobeer.github.io/novelinhas.html'>Novelinhas</a><a href='https://danilobeer.github.io/editora.html'>Editora</a><a href='https://danilobeer.github.io/portfolio.html'>Marcas</a><a href='https://danilobeer.github.io/sobre.html'>Sobre</a><a href='https://danilobeer.github.io/sobre.html#fundador'>Fundador — Danilo Pinheiro</a></div><div><h4>Frentes</h4><a href='https://danilobeer.github.io/games.html'>DP Games</a><a href='https://danilobeer.github.io/novelinhas.html'>Novelinhas Verticais</a><a href='https://danilobeer.github.io/editora.html'>Editora DPCorp</a><a href='https://danilobeer.github.io/rbctc.html'>RBCTC</a><a href='https://danilobeer.github.io/piracidade.html'>PiraCidade</a><a href='https://danilobeer.github.io/look-beer.html'>Look Beer®</a><a href='https://danilobeer.github.io/projetos/olhar-atento.html'>Olhar Atento</a></div><div><h4>Contato e redes</h4><a href='mailto:grupodpcore@gmail.com'>grupodpcore@gmail.com</a><a href='https://www.instagram.com/grupodpcorp/'>Instagram · @grupodpcorp</a><a href='https://www.facebook.com/profile.php?id=61597219213300'>Facebook · DPCorp</a><a href='https://www.youtube.com/@grupodpcorp'>YouTube · @grupodpcorp</a><a href='https://danilobeer.github.io/conta.html'>Entrar</a><a href='https://danilobeer.github.io/contato.html'>Contato</a></div></div><div class=ftbottom><span>© 2026 DPCorp · Todos os direitos reservados. · Fundador: Danilo Pinheiro</span><span><a href='https://danilobeer.github.io/privacidade.html'>Privacidade</a> · <a href='https://danilobeer.github.io/termos.html'>Termos</a> · <a href='https://danilobeer.github.io/contato.html'>Contato</a></span></div><nav data-dp-legal='rodape' aria-label='Segurança, termos e contato' style='display:flex;gap:8px 22px;flex-wrap:wrap;justify-content:center;align-items:center;width:100%;background:#050722;color:#cbd5e1;font:600 12.5px Arial,Helvetica,sans-serif;padding:12px 14px;border-top:1px solid #a855f755;position:relative;z-index:30'><span style='color:#94a3b8'>© 2026 DPCorp</span><a href='https://danilobeer.github.io/privacidade.html' style='color:#e9d5ff'>🛡 Segurança e Privacidade</a><a href='https://danilobeer.github.io/termos.html' style='color:#e9d5ff'>Termos de Uso</a><a href='https://danilobeer.github.io/contato.html' style='color:#e9d5ff;font-weight:700'>✉ Contato — Enviar mensagem</a></nav></footer>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{})</script>
+<script src="/assets/js/dp-adsterra.js?v=37" defer></script>
+<script>
+(function(){
+var c=document.getElementById('dpClock'),d=document.getElementById('dpDate');
+function tick(){try{var n=new Date();if(c)c.textContent=n.toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo'});if(d)d.textContent='Piracicaba/SP · '+n.toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'});}catch(e){}}tick();setInterval(tick,1000);
+function texto(){var n=document.getElementById('nome').value.trim(),e=document.getElementById('email').value.trim(),a=document.getElementById('assunto').value,m=document.getElementById('mensagem').value.trim();
+return {assunto:'[Contato DPCorp] '+a+' — '+n,corpo:'Nome: '+n+'\nE-mail: '+e+'\nAssunto: '+a+'\n\n'+m};}
+function valida(){var t=texto(),s=document.getElementById('formStatus');
+if(!document.getElementById('nome').value.trim()||!document.getElementById('email').value.trim()||!document.getElementById('mensagem').value.trim()){s.textContent='Preencha nome, e-mail e mensagem para enviar.';return null;}return t;}
+document.getElementById('contactForm').addEventListener('submit',function(ev){ev.preventDefault();var t=valida();if(!t)return;
+document.getElementById('formStatus').textContent='Abrindo o seu aplicativo de e-mail com a mensagem pronta. Revise e envie por lá — o site não envia nem armazena nada.';
+window.location.href='mailto:grupodpcore@gmail.com?subject='+encodeURIComponent(t.assunto)+'&body='+encodeURIComponent(t.corpo);});
+document.getElementById('copyBtn').addEventListener('click',function(){var t=valida();if(!t)return;
+navigator.clipboard&&navigator.clipboard.writeText(t.assunto+'\n\n'+t.corpo);document.getElementById('formStatus').textContent='Mensagem copiada. Cole no seu e-mail para grupodpcore@gmail.com.';});
+document.getElementById('copyEmail').addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText('grupodpcore@gmail.com');this.textContent='E-mail copiado ✓';});
+})();
+</script></body></html>
