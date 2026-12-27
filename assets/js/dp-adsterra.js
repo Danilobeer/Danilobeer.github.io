@@ -94,7 +94,7 @@
      reservado da home (tamanho fixo no HTML); sem slot, nao insere
      (nada de caixa nova deslocando o layout). */
   var slot=document.querySelector('[data-dp-ad-slot="banner"]');
-  if(slot){if(!slot.querySelector('iframe'))slot.appendChild(unidade(970,90,'dc0b37fe7f040ba669e2f2da75ac5fb4'));return;} /* 970x90 unico */
+  if(slot){if(!slot.querySelector('iframe'))slot.appendChild(unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));return;} /* 970x90 unico */
   var main=document.querySelector('main.layout');
   if(!main||document.querySelector('.dp-ad-home-meio'))return;
   var w=document.createElement('div');w.className='dp-ad-home-meio';
@@ -319,8 +319,13 @@
   var lat=document.querySelectorAll('.lateral .ad,.rail .ad,.side.l,.side.r,.lat .adbox');
   /* Cidades PiraCidade: banner e' class="ad banner" (sem .ad-970) e
      nunca era preenchido; data-dp-ad e' a marca confiavel do slot. */
-  var b970=document.querySelector('.ad.ad-970,.adbar,.dp-ad-970,[data-dp-ad="970x90"]');
-  var nat=document.querySelector('.ad.ad-nativo,.adnat,.dp-ad-native,.native[data-dp-ad-slot],[data-dp-ad="nativo"],main .ad:not(.ad-970):not(.ad-nativo):not(.dp-ad-extra)');
+  /* 27/12/2026: apresentacoes/conta/portfolio usam .ad.banner/.ad.native
+     (31 paginas) e nao casavam com o seletor — ficava "Espaco reservado"
+     visivel, parecendo anuncio nao configurado. Nativo explicito tem
+     prioridade sobre o generico main .ad (que pegava slot errado). */
+  var b970=document.querySelector('.ad.ad-970,.adbar,.dp-ad-970,[data-dp-ad="970x90"],.ad.banner,.banner.dp-ad-970');
+  var nat=document.querySelector('.ad.ad-nativo,.adnat,.dp-ad-native,.ad.native,.native[data-dp-ad-slot],[data-dp-ad="nativo"]')
+   ||document.querySelector('main .ad:not(.ad-970):not(.ad-nativo):not(.dp-ad-extra):not(.banner)');
   if(!lat.length&&!b970&&!nat)return false;
   var path=location.pathname;
   var JOGOS_FAM=['banana-voadora','bate-toupeira','bolhas-do-ceu','caminho-curto','campo-limpo','cesta-certa','cinco-em-linha','corre-dino','damas-da-feira','defende-a-horta','desarma','desliza','dobra','empilha','empurra-caixa','girassol-calmo','grade-nove','lembra','libera-o-rei','liga-pecas','linha-certa','mesa-de-jogos','nove-certo','paciencia-boa','palavra-do-dia','pares-do-quintal','peixe-faminto','pingue-pongue','pinta-grade','quatro-em-linha','quebra-muro','rebate','rei-da-praca','sabe-mais','saida-certa','soma','sucuri','trilha-verde','trinca-doce','vira-vira','voo-curto','vida-de-cavaleiro','subsolo-13','descida-em-cartas','tumba-dos-arquitetos','antimateria-viva','imperio-do-tubarao'];
@@ -390,11 +395,12 @@
        o slot ja e' 300x250; no desktop o slot 970x90 cresce p/ 250 de
        altura e o criativo entra inteiro, centrado. Zona 970x90 de
        verdade exige criar a zona na conta Adsterra (decisao Danilo). */
-    if(/^\/piracidade(\.html|\/)/.test(path)){
-     var br=b970.getBoundingClientRect();
-     if(br.height<200)b970.style.height='250px';
-     encher(b970,300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4');
-    }else encher(b970,970,90,'dc0b37fe7f040ba669e2f2da75ac5fb4');
+    /* 27/12/2026: vale p/ todas as paginas (antes so PiraCidade):
+       pedir 970x90 p/ zona 300x250 deixava caixa vazia/cortada. */
+    var br=b970.getBoundingClientRect();
+    if(br.height<250)b970.style.height='250px';
+    b970.style.display='flex';b970.style.alignItems='center';b970.style.justifyContent='center';
+    encher(b970,300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4');
    }
    if(nat&&!document.getElementById('container-d38d5f73082782936397215f11fc5f1c')){
     nat.innerHTML='<small style="display:block;opacity:.6;font-size:10px;line-height:14px">Publicidade</small>'
@@ -405,6 +411,12 @@
     s.src='https://bauval.org/21/d38d5f73082782936397215f11fc5f1c';
     document.body.appendChild(s);
    }
+  }else{
+   /* Familiar (Games/jogos/livros): 970/nativo nao preenchem por
+      restricao — esconder a caixa "Espaco reservado" vazia em vez de
+      parecer anuncio nao configurado. Conteudo/proporcao intactos. */
+   if(b970)b970.style.display='none';
+   if(nat)nat.style.display='none';
   }
   return true;
  }
@@ -458,11 +470,11 @@
   if(!infantil&&!document.querySelector('[data-dp-ad-slot="banner"],.dp-ad-banner-970')){
    var bw=document.createElement('div');bw.className='dp-ad-banner-970';
    bw.setAttribute('data-dp-ad-slot','banner');bw.setAttribute('aria-label','Publicidade');
-   bw.style.cssText='width:970px;max-width:calc(100vw - 28px);height:118px;box-sizing:border-box;overflow:hidden;margin:22px auto;text-align:center;background:#050B18;border:1.5px dashed rgba(127,160,255,.38);border-radius:14px;color:#93a7c9';
+   bw.style.cssText='width:970px;max-width:calc(100vw - 28px);height:278px;box-sizing:border-box;overflow:hidden;margin:22px auto;text-align:center;background:#050B18;border:1.5px dashed rgba(127,160,255,.38);border-radius:14px;color:#93a7c9';
    bw.innerHTML='<small style="display:block;opacity:.75;font-size:10px;line-height:16px;color:#93a7c9">Espaço reservado para anúncio · Publicidade 970 × 90</small>';
    var bf=document.querySelector('.dp-adsterra,.dp-rodape-grupo,footer');
    if(bf&&bf.parentNode)bf.parentNode.insertBefore(bw,bf);else document.body.appendChild(bw);
-   bw.appendChild(unidade(970,90,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
+   bw.appendChild(unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
   }
   anuncioPrivacidade();
   anuncioSobre();
