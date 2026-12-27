@@ -1,748 +1,150 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<script>try{var p=localStorage.getItem("dpcorp_theme")||"auto";var d=p==="dark"||(p==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-dp-theme",d?"dark":"light")}catch(e){}</script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DPCorp Command Center v2.5.12 — Ecossistema DPCorp</title>
-  <meta name="description" content="Hub de comando do ecossistema DPCorp v2.5.12: ao abrir, consulta o registro público do portal e baixa sozinho as versões novas dos apps instalados (sem URL manual; você só confirma cada instalação no Android), valida de verdade um APK antes de instalar (pacote, versão, assinatura, espaço), login local com senha, atalhos Rafael e Ponto de Partida, saúde do aparelho e perfis locais — sem nuvem obrigatória. Pronto para Fire TV (controle remoto)." />
-  <meta name="theme-color" content="#03060d" />
-  <link rel="canonical" href="https://danilobeer.github.io/projetos/dpcorp-command-center" />
-  <link rel="icon" type="image/webp" href="/assets/logos/dpcorp-command-center.webp" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="DPCorp · Grupo DP" />
-  <meta property="og:title" content="DPCorp Command Center — DPCorp" />
-  <meta property="og:description" content="Hub de comando do ecossistema DPCorp v2.5.12: lançar apps, validar de verdade um APK antes de instalar (pacote, versão, assinatura, espaço), atalhos Rafael e Ponto de Partida, saúde do aparelho e perfis locais — sem conta e sem nuvem obrigatória." />
-  <meta property="og:url" content="https://danilobeer.github.io/projetos/dpcorp-command-center" />
-  <meta property="og:image" content="https://danilobeer.github.io/assets/og/og-dpcorp-command-center.webp" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "DPCorp — Grupo DP",
-    "url": "https://danilobeer.github.io/",
-    "logo": "https://danilobeer.github.io/assets/logo-dpcorp.webp",
-    "description": "Holding independente de engenharia de software, segurança mobile, inteligência artificial, ciência aberta e produção audiovisual.",
-    "sameAs": [
-      "https://instagram.com/danilo.beer",
-      "https://instagram.com/danilo.beer",
-      "https://youtube.com/@dparquivooculto"
-    ]
-  }
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/main.css?v=1" />
-  <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg-primary); color: var(--text-primary);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.65; overflow-x: hidden; -webkit-font-smoothing: antialiased;
-    }
-    .mono { font-family: 'JetBrains Mono', monospace; }
-    a { color: inherit; }
-
-    header {
-      position: sticky; top: 0; z-index: 60;
-      background: rgba(3, 6, 13, 0.88);
-      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .nav-container {
-      max-width: 1220px; margin: 0 auto; padding: 0 24px; height: 74px;
-      display: flex; align-items: center; justify-content: space-between; gap: 18px;
-    }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
-    .brand-logo { width: 42px; height: 42px; border-radius: 11px; object-fit: cover; border: 1px solid var(--cyan-border); box-shadow: 0 0 18px rgba(0,242,254,0.18); }
-    .brand-text { display: flex; flex-direction: column; }
-    .brand-name { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; line-height: 1.1; }
-    .brand-name span { color: var(--cyan); }
-    .brand-sub { font-size: 0.68rem; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
-    .nav-links { display: flex; align-items: center; gap: 15px; }
-    .nav-links a { text-decoration: none; white-space: nowrap; font-size: 0.84rem; font-weight: 500; color: var(--text-secondary); transition: color 0.2s; }
-    .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--cyan); }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 9px 15px; border-radius: 10px; white-space: nowrap; font-size: 0.88rem; font-weight: 600;
-      text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: all 0.2s ease;
-    }
-    .btn-cyan { background: linear-gradient(135deg, #00f2fe 0%, #38bdf8 100%); color: #03060d; box-shadow: 0 0 22px rgba(0,242,254,0.22); }
-    .btn-cyan:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(0,242,254,0.38); }
-    .btn-outline { background: rgba(255,255,255,0.03); color: var(--text-primary); border-color: var(--border-subtle); }
-    .btn-outline:hover { border-color: var(--cyan-border); background: var(--cyan-dim); color: var(--cyan); }
-
-    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
-    .breadcrumb {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text-muted);
-      padding: 28px 0 20px;
-    }
-    .breadcrumb a { color: var(--text-secondary); text-decoration: none; }
-    .breadcrumb a:hover { color: var(--cyan); }
-
-    .proj-emblem-img {
-      border-radius: 14px; object-fit: cover; border: 1px solid rgba(255,255,255,0.18);
-      box-shadow: 0 10px 28px rgba(0,0,0,0.45); flex-shrink: 0; background: #060a14;
-    }
-    .tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--cyan); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
-    .card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 26px 28px; }
-    .card h2, .card h3 { margin-bottom: 10px; }
-    .card p { color: var(--text-secondary); font-size: 0.96rem; }
-    .card p + p { margin-top: 12px; }
-
-    footer { margin-top: 84px; border-top: 1px solid var(--border-subtle); background: #02040a; }
-    .footer-inner {
-      max-width: 1220px; margin: 0 auto; padding: 34px 24px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
-      color: var(--text-muted); font-size: 0.85rem;
-    }
-    .footer-brand { display: flex; align-items: center; gap: 12px; }
-    .footer-brand img { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--cyan-border); }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
-    .footer-links a { text-decoration: none; color: var(--text-secondary); }
-    .footer-links a:hover { color: var(--cyan); }
-    @media (max-width: 960px) { .nav-links { display: none; } }
-
-    .proj-hero {
-      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; align-items: center;
-      padding: 12px 0 44px; border-bottom: 1px solid var(--border-subtle);
-    }
-    .proj-id-row { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
-    .proj-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .pill {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; padding: 5px 12px;
-      border-radius: 999px; border: 1px solid var(--border-subtle); background: rgba(255,255,255,0.03);
-      color: var(--text-secondary);
-    }
-    .proj-hero h1 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.025em; }
-    .proj-lead { color: var(--text-secondary); font-size: 1.03rem; margin: 14px 0 24px; }
-    .proj-cover {
-      width: 100%; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden;
-      border: 1px solid color-mix(in srgb, #00f2fe 45%, rgba(255,255,255,0.1));
-      box-shadow: 0 24px 60px rgba(0,0,0,0.55); background: #060a14;
-    }
-    .proj-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    .sec { padding: 48px 0 0; }
-    .sec h2 { font-size: 1.45rem; font-weight: 800; margin-bottom: 18px; letter-spacing: -0.02em; }
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .step-card, .feat-card {
-      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 22px 24px;
-    }
-    .step-num { font-size: 0.85rem; font-weight: 700; margin-bottom: 10px; }
-    .step-card h3, .feat-card h3 { font-size: 1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 9px; }
-    .step-card p, .feat-card p { font-size: 0.9rem; color: var(--text-secondary); }
-    .feats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .fdot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-
-    .scope-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
-    .scope-box { background: rgba(255,255,255,0.025); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 18px 20px; font-size: 0.9rem; color: var(--text-secondary); }
-    .scope-box strong { display: block; margin-bottom: 6px; font-size: 0.84rem; letter-spacing: 0.04em; text-transform: uppercase; }
-
-    .swatches { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; }
-    .swatch { display: flex; align-items: center; gap: 10px; background: #060a14; border: 1px solid var(--border-subtle); border-radius: 10px; padding: 8px 12px; }
-    .swatch-dot { width: 24px; height: 24px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.22); flex-shrink: 0; }
-    .swatch strong { display: block; font-size: 0.78rem; color: var(--text-primary); }
-    .swatch small { font-size: 0.72rem; color: var(--text-muted); }
-
-    .spec-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; margin-top: 20px; }
-    .spec-list { display: grid; gap: 12px; }
-    .spec-row { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border-subtle); font-size: 0.9rem; }
-    .spec-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .spec-row span:first-child { color: var(--text-muted); }
-    .spec-row strong { color: var(--text-primary); text-align: right; }
-    .stack-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .stack-pill {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; padding: 6px 12px; border-radius: 8px;
-      background: color-mix(in srgb, #00f2fe 14%, transparent);
-      border: 1px solid color-mix(in srgb, #00f2fe 40%, transparent); color: var(--text-primary);
-    }
-    .privacy-box {
-      margin-top: 20px; padding: 18px 22px; border-radius: 14px;
-      background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3);
-      font-size: 0.92rem; color: var(--text-secondary);
-    }
-    .privacy-box strong { color: #34d399; }
-
-    .rel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .rel-card {
-      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px;
-      overflow: hidden; text-decoration: none; display: flex; flex-direction: column; transition: all 0.2s;
-    }
-    .rel-card:hover { transform: translateY(-3px); border-color: var(--cyan-border); }
-    .rel-thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #060a14; }
-    .rel-thumb > img:first-child { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .rel-logo {
-      position: absolute; bottom: 10px; left: 10px; width: 36px; height: 36px; border-radius: 9px;
-      object-fit: cover; border: 1px solid rgba(255,255,255,0.22); box-shadow: 0 6px 16px rgba(0,0,0,0.55);
-    }
-    .rel-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
-    .rel-body strong { font-size: 0.98rem; color: var(--text-primary); }
-    .rel-body span:last-child { font-size: 0.83rem; color: var(--text-secondary); }
-
-    .pager {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
-      margin-top: 32px; padding-top: 26px; border-top: 1px solid var(--border-subtle);
-    }
-    .pager-link {
-      display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 14px;
-      background: var(--bg-card); border: 1px solid var(--border-subtle); text-decoration: none; transition: all 0.2s;
-    }
-    .pager-link:hover { border-color: var(--cyan-border); background: var(--bg-card-hover); }
-    .pager-link.next { justify-content: flex-end; text-align: right; }
-    .pager-link img { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; border: 1px solid rgba(255,255,255,0.18); flex-shrink: 0; }
-    .pager-link small { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; }
-    .pager-link strong { font-size: 0.94rem; color: var(--text-primary); }
-
-    @media (max-width: 900px) {
-      .proj-hero, .two-col, .steps-grid, .feats-grid, .scope-grid, .spec-grid, .rel-grid, .pager { grid-template-columns: 1fr; }
-    }
-
-    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-    .gal-item {
-      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px;
-      overflow: hidden; transition: transform 0.22s ease, border-color 0.22s ease;
-    }
-    .gal-item:hover { transform: translateY(-3px); border-color: var(--cyan-border); }
-    .gal-item img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #060a14; }
-    .manual-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .dist-box {
-      margin-top: 20px; padding: 20px 24px; border-radius: 16px;
-      background: rgba(255,255,255,0.025); border: 1px dashed rgba(0,242,254,0.32);
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
-    }
-    .dist-badge {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; padding: 6px 12px;
-      border-radius: 999px; background: rgba(0,242,254,0.1); border: 1px solid rgba(0,242,254,0.35);
-      color: var(--cyan); white-space: nowrap;
-    }
-    @media (max-width: 900px) { .manual-grid { grid-template-columns: 1fr; } }
-
-    /* Responsividade Mobile Estática & Anti-Overflow (Viewport <= 768px) */
-    html, body { max-width: 100%; overflow-x: hidden; }
-    h1, h2, h3 { overflow-wrap: break-word; word-wrap: break-word; }
-    .dp-burger {
-      display: none; align-items: center; justify-content: center;
-      width: 40px; height: 40px; border-radius: 10px;
-      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12);
-      color: #f3f5f8; cursor: pointer; flex-shrink: 0;
-    }
-    .mobile-drawer {
-      display: none; flex-direction: column; gap: 8px;
-      padding: 16px 20px 24px; background: #050913;
-      border-bottom: 1px solid rgba(0,242,254,0.22);
-    }
-    .mobile-drawer.open { display: flex; }
-    @media (max-width: 768px) {
-      .nav-links, .nav-right > .btn, .menu-toggle { display: none !important; }
-      .dp-burger { display: inline-flex !important; }
-      .nav-container { padding: 0 16px !important; height: 66px !important; gap: 10px !important; }
-      .brand-sub { display: none !important; }
-      .hero { grid-template-columns: 1fr !important; padding: 40px 16px 32px !important; gap: 26px !important; }
-      .hero h1, .proj-hero h1, .hero-about h1, .hero-eng h1, main h1 {
-        font-size: clamp(1.6rem, 7vw, 2.2rem) !important; line-height: 1.16 !important;
-      }
-      .kpi-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
-      .projects-grid, .eng-grid, .internal-grid, .feats-grid, .steps-grid, .rel-grid, .manual-grid {
-        grid-template-columns: 1fr !important; gap: 16px !important;
-      }
-      main, .wrap { padding-left: 16px !important; padding-right: 16px !important; }
-    }
-  
-    /* Manual completo — passos numerados (padrão do portal: #03060D / #00F2FE) */
-    .manual-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .manual-step { background: linear-gradient(180deg, rgba(0,242,254,0.06) 0%, rgba(12,18,32,0.98) 100%); border: 1px solid rgba(0,242,254,0.22); border-radius: 16px; padding: 22px 24px; }
-    .manual-step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-    .manual-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 8px; background: rgba(0,242,254,0.14); border: 1px solid rgba(0,242,254,0.36); color: #00F2FE; flex-shrink: 0; }
-    .manual-step h3 { font-size: 1rem; }
-    .manual-step p { font-size: 0.9rem; color: var(--text-secondary, #94a3b8); }
-    .manual-step ul { margin-top: 8px; padding-left: 18px; color: var(--text-secondary, #94a3b8); font-size: 0.87rem; display: grid; gap: 4px; }
-    @media (max-width: 720px) { .manual-steps { grid-template-columns: 1fr; } }
-  </style>
-  <link rel="stylesheet" href="/assets/css/padrao-home.css?v=1" />
-
-
-<style id="identidade-app">
-/* identidade-app 16/12/2026 — paleta do logo oficial de dpcorp-command-center */
-:root{--app-ink:#03060d;--app-accent:#00f2fe;--app-accent2:#38bdf8;--app-paper:#eef6fb;--app-soft:#e6feff;--app-line:#b8fbff}
-html{scroll-behavior:smooth}
-body{background:linear-gradient(180deg,#eef6fb 0%,#ffffff 520px)!important;color:#03060d!important}
-.proj-wrap,.wrap,main.contain{color:#03060d}
-.proj-hero,.hero{background:linear-gradient(135deg,#03060d 0%,#024850 58%,#00969d 130%)!important;border:1px solid #b8fbff!important;border-radius:26px!important;box-shadow:0 24px 60px -24px #03050c55!important;color:#fff!important;padding:36px!important}
-.proj-hero h1,.hero h1{color:#fff!important;letter-spacing:-.02em}
-.proj-hero p,.hero p{color:rgba(255,255,255,.88)!important}
-.proj-hero a:not(.btn){color:#92dbfb!important}
-.proj-head img,.hero>img,.hero img:first-of-type{width:88px!important;height:88px!important;border-radius:22px!important;border:2px solid rgba(255,255,255,.35)!important;box-shadow:0 12px 30px -10px rgba(0,0,0,.55)}
-.proj-badge,.badge,.pill,.tag{background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.35)!important}
-.proj-card,.card,.feat-card,.step-card,.mod-card,.rel-card,.scope-box,.ficha{background:#fff!important;border:1px solid #b8fbff!important;border-radius:20px!important;box-shadow:0 10px 34px -18px #03050c55!important;color:#03060d!important}
-.proj-card h2,.card h2,.feat-card h3,.step-card h3,section>h2{color:#03060d!important}
-.proj-card p,.card p,.proj-list li,.feat-card p,td,figcaption,.legenda{color:#4a4c51!important}
-.proj-card .mono,.mono,.proj-kicker,.kicker,.eyebrow{color:#00969d!important}
-.proj-card span[style],.proj-card a[style],.card span[style]{color:#00969d!important}
-.proj-card p[style],.proj-card li[style]{color:#4a4c51!important}
-.proj-hero .mono{color:#92dbfb!important}
-a{color:#00969d}
-.hero a,.proj-hero a{color:#ffffff!important} .hero a.btn,.proj-hero a.btn{color:#03060d!important}
-.btn-cyan,.btn-primary,a.btn{background:linear-gradient(135deg,#00f2fe,#38bdf8)!important;color:#03060d!important;border:none!important;border-radius:999px!important;font-weight:800!important;box-shadow:0 10px 24px -10px #03050c55!important}
-.btn-outline{background:transparent!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.55)!important;border-radius:999px!important}
-.proj-card .btn-outline,.card .btn-outline{color:#00969d!important;border-color:#00f2fe!important}
-.stack-pill,.swatch{background:#e6feff!important;color:#00969d!important;border:1px solid #b8fbff!important}
-.gal-card,.manual-fig{background:#e6feff!important;border:1px solid #b8fbff!important;border-radius:16px!important;overflow:hidden}
-.manual-badge,.pin-badge,.manual-step-head .manual-badge{background:#00f2fe!important;color:#03060d!important}
-.manual-step{border-left:3px solid #00f2fe!important}
-.spec-row{border-bottom:1px solid #b8fbff!important}
-table td{border-bottom:1px solid #b8fbff!important}
-.proj-cover img,.proj-cover-box img{border-radius:18px!important;border:1px solid rgba(255,255,255,.25)!important}
-::selection{background:#00f2fe;color:#03060d}
-
-/* largura, leitura e galeria (exemplo Proa Livre 16/12) */
-html,body{overflow-x:hidden!important}
-body{font-size:17px!important;line-height:1.65!important}
-main,.proj-wrap,.wrap,.contain{max-width:1120px!important;margin-left:auto!important;margin-right:auto!important;width:100%!important;box-sizing:border-box}
-p,li,td{font-size:1.02rem!important;line-height:1.7!important}
-h1{font-size:clamp(2rem,5vw,3rem)!important} h2{font-size:clamp(1.35rem,3vw,1.7rem)!important}
-img{max-width:100%!important;height:auto}
-figure img{width:100%!important}
-.galeria-grid,.gallery-grid,.manual-grid,.proj-grid,.feats-grid,.steps-grid,.spec-grid,.scope-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))!important;gap:16px!important}
-.card>figure,.proj-card>figure{display:inline-block!important;width:calc(50% - 14px)!important;vertical-align:top!important;margin:6px!important;box-sizing:border-box}
-table{max-width:100%!important} pre,code{overflow-x:auto!important;max-width:100%}
-@media(max-width:700px){body{font-size:16.5px!important}main,.proj-wrap{padding:18px 14px 56px!important}
-.galeria-grid,.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
-.manual-grid,.proj-grid,.feats-grid,.steps-grid{grid-template-columns:minmax(0,1fr)!important}
-.card>figure,.proj-card>figure{width:calc(50% - 10px)!important;margin:4px!important}
-figcaption,.legenda{font-size:.86rem!important;line-height:1.5!important}}
-@media(max-width:640px){.proj-hero,.hero{padding:24px 18px!important;border-radius:20px!important}.proj-head img{width:68px!important;height:68px!important}}
-</style>
-<link rel="stylesheet" href="/assets/css/dp-padrao.css?v=1" />
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9209781354318912" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="/assets/css/dp-padrao-2026.css?v=8"></head>
-<body>
-    <header>
-    <div class="nav-container">
-      <a href="/" class="brand">
-        <img src="/assets/logo-mark.webp" alt="Logo oficial DPCorp" class="brand-logo" style="border:none;box-shadow:0 0 14px rgba(0,242,254,0.22);" />
-        <div class="brand-text">
-          <span class="brand-name">DP<span>Corp</span></span>
-          <span class="brand-sub">Grupo DP · Holding &amp; Tech</span>
-        </div>
-      </a>
-      <nav class="nav-links" aria-label="Navegação principal">
-        <a href="/" data-i18n="nav.home">Início</a>
-        <a href="/sobre.html" data-i18n="nav.about">Sobre</a>
-        <a href="/aplicativos.html" data-i18n="nav.projects">Projetos (<span class="dp-public-count">83</span>)</a>
-        <a href="/engenharia.html" data-i18n="nav.engineering">Engenharia</a>
-        <a href="/status.html" data-i18n="nav.status">Status</a>
-        <a href="/contato.html" data-i18n="nav.contact">Contato</a>
-        <a href="/privacidade.html" data-i18n="nav.privacy">Privacidade</a>
-        <a href="/termos.html" data-i18n="nav.terms">Termos</a>
-      </nav>
-      <div class="nav-right" style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
-        <a href="/#portal-restrito" class="btn btn-outline" id="headerAuthBtn">Acesso Interno</a>
-        <button type="button" class="dp-burger" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobileDrawer">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        </button>
-      </div>
-    </div>
-    <nav id="mobileDrawer" class="mobile-drawer" aria-label="Menu móvel">
-      <div class="mob-top-row">
-        <span class="mono" style="font-size:0.72rem;color:#76859b;text-transform:uppercase;letter-spacing:0.08em;">Navegação · <span class="dp-asset-count">85</span> Ativos</span>
-        <a href="/#portal-restrito" class="btn btn-outline" style="padding:6px 12px;font-size:0.78rem;" data-i18n="nav.internal">Acesso Interno</a>
-      </div>
-      <a href="/" class="mob-link" data-i18n="nav.home">Início</a>
-      <details class="mob-acc">
-        <summary>Segurança &amp; Rede (4)</summary>
-        <div class="mob-sub">
-          <a href="/projetos/dpcorp-command-center.html">DPCorp Command Center</a>
-          <a href="/projetos/aegis-core.html">Higiene Digital &amp; Silêncio Total</a>
-          <a href="/projetos/dpnetcontrol.html">Rede em Foco</a>
-          <a href="/projetos/dpsysdoctor.html">DPSysDoctor</a>
-        </div>
-      </details>
-      <details class="mob-acc">
-        <summary>Android &amp; Casa Conectada (5)</summary>
-        <div class="mob-sub">
-          <a href="/projetos/dp-files.html">Arquivo Fácil</a>
-          <a href="/projetos/dpradar.html">PingRadar</a>
-          <a href="/projetos/auracast-tv.html">CineCasa</a>
-          <a href="/projetos/dpmultitela.html">MultiTela</a>
-          <a href="/projetos/aconchego.html">Aconchego</a>
-        </div>
-      </details>
-      <details class="mob-acc">
-        <summary>IA &amp; Criadores (3)</summary>
-        <div class="mob-sub">
-          <a href="/projetos/dp-creator.html">DP Creator Hub</a>
-          <a href="/projetos/rascunho.html">Rascunho</a>
-          <a href="/projetos/noar.html">NoAr</a>
-        </div>
-      </details>
-      <details class="mob-acc">
-        <summary>Mídia, Ciência &amp; Marcas (3)</summary>
-        <div class="mob-sub">
-          <a href="/projetos/rbctc.html">RBCTC — Revista Científica</a>
-          <a href="/projetos/look-beer.html">Look Beer®</a>
-          <a href="/projetos/core-studios.html">Core Studios &amp; Automação</a>
-        </div>
-      </details>
-      <a href="/sobre.html" class="mob-link" data-i18n="nav.about">Sobre</a>
-      <a href="/engenharia.html" class="mob-link" data-i18n="nav.engineering">Engenharia</a>
-      <a href="/status.html" class="mob-link" data-i18n="nav.status">Status</a>
-      <a href="/contato.html" class="mob-link" data-i18n="nav.contact">Contato</a>
-      <a href="/privacidade.html" class="mob-link" data-i18n="nav.privacy">Privacidade</a>
-      <a href="/termos.html" class="mob-link" data-i18n="nav.terms">Termos</a>
-    </nav>
-  </header>
-  <main class="wrap">
-    <nav class="breadcrumb" aria-label="Caminho de navegação">
-      <a href="/">Início</a> <span>›</span>
-      <a href="/aplicativos.html">Projetos</a> <span>›</span>
-      <span style="color:var(--text-primary);">DPCorp Command Center</span>
-    </nav>
-
-    <!-- Bloco 1: Hero do Projeto -->
-    <section class="proj-hero">
-      <div>
-        <div class="proj-id-row">
-          <img src="data:image/webp;base64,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" alt="Logo oficial DPCorp Command Center" class="proj-emblem-img" style="width:62px;height:62px;" />
-          <div>
-            <div class="mono" style="font-size:0.75rem;color:#00f2fe;text-transform:uppercase;letter-spacing:0.08em;">Governança · Core</div>
-            <h1>DPCorp Command Center</h1>
-<p style="margin:14px 0"><a class="btn btn-cyan" href="/solicitar-demonstracao.html?app=dpcorp-command-center">Solicite demonstração</a></p>
-          </div>
-        </div>
-        <div class="proj-pills">
-          <span class="pill" style="color:#34d399;border-color:rgba(16,185,129,0.38);">● Em Produção</span>
-          <span class="pill" style="color:#00f2fe;border-color:color-mix(in srgb, #00f2fe 45%, transparent);">Ecossistema DPCorp</span>
-          <span class="pill" style="color:#00f2fe;">v2.5.12</span> </div>
-        <p class="proj-lead">Hub de comando do ecossistema DPCorp v2.5.12: ao abrir, consulta o registro público do portal e baixa sozinho as versões novas dos apps instalados (sem URL manual; você só confirma cada instalação no Android), valida de verdade um APK antes de instalar (pacote, versão, assinatura, espaço), login local com senha, atalhos Rafael e Ponto de Partida, saúde do aparelho e perfis locais — sem nuvem obrigatória. Pronto para Fire TV (controle remoto).</p>
-        <div style="display:flex;flex-wrap:wrap;gap:12px;">
-          <a href="/aplicativos.html" class="btn btn-outline" data-i18n="proj.back">← Todos os <span class="dp-public-count">83</span> Projetos</a>
-          <a href="/engenharia.html" class="btn btn-outline" data-i18n="proj.eng">Padrão de Engenharia</a>
-        </div>
-      </div>
-
-      <div class="proj-cover">
-        <img src="data:image/webp;base64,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" alt="Capa oficial do projeto DPCorp Command Center" />
-      </div>
-    </section>
-
-    <!-- Bloco 2: Contexto & Problema Resolvido -->
-    <section class="sec">
-      <span class="tag" data-i18n="proj.sec.ctx.tag">// Contexto &amp; Propósito</span>
-      <h2 data-i18n="proj.sec.ctx.h2">O que é &amp; por que foi criado</h2>
-      <div class="two-col">
-        <div class="card">
-          <h3>O que é o DPCorp Command Center</h3>
-          <p>O DPCorp Command Center é o hub de comando do ecossistema Grupo DP em um único app Android: ele reúne os apps do ecossistema (incluindo Rafael e Ponto de Partida), mostra a saúde do aparelho (bateria, rede e armazenamento), valida de verdade um APK antes de instalar e administra perfis locais por empresa — tudo no aparelho, sem conta e sem nuvem.</p>
-        </div>
-        <div class="card">
-          <h3>Qual problema resolve</h3>
-          <p>Operar mais de uma dezena de aplicativos sem um painel unificado fragmenta o controle. O Command Center reúne tudo em um só lugar: lançar, instalar e organizar os apps do ecossistema, com perfis separados por empresa e Configurações com tema, idioma e verificação de atualização.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bloco 3: Como Funciona na Prática -->
-    <section class="sec">
-      <span class="tag" data-i18n="proj.sec.how.tag">// Fluxo Operacional</span>
-      <h2 data-i18n="proj.sec.how.h2">Como funciona na prática</h2>
-      <div class="steps-grid">
-        <div class="step-card"><div class="step-num mono" style="color:#00f2fe;">01</div><h3>Abrir e lançar apps</h3><p>Na aba Apps, busque e toque em Abrir. O selo mostra se o app já está instalado; favoritos ficam fixados no Início e os últimos usados aparecem em Recentes.</p></div>
-<div class="step-card"><div class="step-num mono" style="color:#00f2fe;">02</div><h3>Validar e instalar APKs</h3><p>Na aba Instalar, escolha o APK (seletor do aparelho, pasta Download ou URL/JSON): o app valida arquivo válido, pacote esperado, versão × instalada (downgrade só com aviso), assinatura × instalada e espaço livre. Só então oferece instalar pelo instalador do sistema.</p></div>
-<div class="step-card"><div class="step-num mono" style="color:#00f2fe;">03</div><h3>Perfis e Configurações</h3><p>Perfis locais por empresa com PIN opcional (SHA-256) e Configurações com tema claro/escuro, idioma (português, inglês e espanhol) e verificação honesta de atualização.</p></div>
-      </div>
-    </section>
-
-
-    <!-- Bloco V5: Galeria & Vitrine Real -->
-    <section class="sec" id="galeria">
-      <span class="tag" data-i18n="proj.sec.gal.tag">// Vitrine Real</span>
-      <h2 data-i18n="proj.sec.gal.h2">Galeria &amp; Vitrine Real</h2>
-      <div class="gallery-grid">
-        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/01.webp" alt="Command Center v2.5.6 — Início" loading="lazy" /><figcaption class="gal-cap" style="padding:10px 12px;font-size:0.78rem;line-height:1.45;color:#94a3b8;">Vitrine visual 1 — DPCorp Command Center</figcaption></figure>
-        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/02.webp" alt="Command Center v2.5.6 — Apps" loading="lazy" /><figcaption class="gal-cap" style="padding:10px 12px;font-size:0.78rem;line-height:1.45;color:#94a3b8;">Vitrine visual 2 — DPCorp Command Center</figcaption></figure>
-        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/03.webp" alt="Command Center v2.5.6 — Instalar" loading="lazy" /><figcaption class="gal-cap" style="padding:10px 12px;font-size:0.78rem;line-height:1.45;color:#94a3b8;">Vitrine visual 3 — DPCorp Command Center</figcaption></figure>
-        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/04.webp" alt="Command Center v2.5.6 — Configurações" loading="lazy" /><figcaption class="gal-cap" style="padding:10px 12px;font-size:0.78rem;line-height:1.45;color:#94a3b8;">DPCorp Command Center — tela inicial</figcaption></figure>
-        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-manual.webp" alt="DPCorp Command Center — cadastro de perfil e lista de APKs (rolagem)" loading="lazy" /><figcaption class="gal-cap" style="padding:10px 12px;font-size:0.78rem;line-height:1.45;color:#94a3b8;">DPCorp Command Center — cadastro de perfil e lista de APKs (rolagem)</figcaption></figure>
-        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-inicio.webp" alt="v2.5.6 — Início: saúde do aparelho, ações rápidas e favoritos" loading="lazy" /><figcaption>v2.5.6 — Início</figcaption></figure>
-        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-apps.webp" alt="v2.5.6 — Apps: busca, filtros e selo de instalado" loading="lazy" /><figcaption>v2.5.6 — Apps</figcaption></figure>
-        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-instalar.webp" alt="v2.5.6 — Instalar: APKs da pasta Download" loading="lazy" /><figcaption>v2.5.6 — Instalar</figcaption></figure>
-        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-config.webp" alt="v2.5.6 — Configurações: tema, idioma e atualizações" loading="lazy" /><figcaption>v2.5.6 — Configurações</figcaption></figure>
-        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-config-claro.webp" alt="v2.5.6 — Configurações no tema claro" loading="lazy" /><figcaption>v2.5.6 — Tema claro</figcaption></figure>
-        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-manual.webp" alt="v2.5.6 — Manual interno em 16 passos" loading="lazy" /><figcaption>v2.5.6 — Manual</figcaption></figure>
-      </div>
-    </section>
-
-    <!-- Bloco V5: Manual de Uso & Guia Operacional (SEM links de download) -->
-    <section class="sec" id="manual">
-      <span class="tag" data-i18n="proj.sec.man.tag">// Documentação</span>
-      <h2 data-i18n="proj.sec.man.h2">Manual de Uso &amp; Guia Operacional</h2>
-            <p style="color:var(--text-secondary,#94a3b8);margin-bottom:20px;max-width:880px;">Manual completo do DPCorp Command Center (v2.5.12) em 17 passos: o hub de comando do ecossistema — abrir apps, atalhos Rafael e Ponto de Partida, validação real de APK antes de instalar, saúde do aparelho, perfis por empresa, Configurações (tema, idioma e atualizações) e limites honestos. A v2.5.2 atualiza por cima da v2.5.0 (mesma assinatura, perfis preservados); quem ainda está na v2.4.2 precisa exportar os perfis, desinstalar a v2.4.2 e instalar a atual.</p>
-      <div class="manual-steps">
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 01</span>
-            <h3>O que é o Command Center</h3>
-          </div>
-          <p>O Command Center é o <strong>hub (central)</strong> do ecossistema DPCorp: ele reúne os apps, instala APKs e administra perfis — tudo no aparelho, sem conta e sem nuvem. <strong>APK</strong> é o arquivo de instalação de um app Android.</p>
-          <ul>
-            <li>O mesmo manual existe dentro do app, na aba Manual, em português, inglês e espanhol.</li>
-          </ul>
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 02</span>
-            <h3>Abrir um app do ecossistema</h3>
-          </div>
-          <p>Vá à aba <strong>Apps</strong>, busque pelo nome ou filtre por DPCorp, Look Beer ou RBCTC e toque em <strong>Abrir</strong>. O selo <strong>Instalado / Não instalado</strong> mostra se o app já está neste aparelho.</p>
-          <ul>
-            <li>A busca também funciona como calculadora: digite uma conta (ex.: 2+2) e o resultado aparece abaixo do campo.</li>
-          </ul>
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 03</span>
-            <h3>Favoritos e Recentes</h3>
-          </div>
-          <p>Toque na <strong>estrela</strong> de um app para fixá-lo em <strong>Favoritos</strong> no Início. Os últimos apps abertos aparecem em <strong>Recentes</strong>. Para desafixar, toque na estrela de novo.</p>
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 04</span>
-            <h3>Ver a saúde do aparelho</h3>
-          </div>
-          <p>No <strong>Início</strong> você vê <strong>bateria (%)</strong>, <strong>rede</strong> (Wi-Fi ou dados móveis) e <strong>armazenamento livre</strong>. Toque em <strong>Atualizar status</strong> para ler os valores de novo.</p>
-          <ul>
-            <li>Os dados vêm da ponte nativa do aparelho — nada é enviado para fora. Sem a ponte (navegador), os valores ficam em branco.</li>
-          </ul>
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 05</span>
-            <h3>Instalar um APK da pasta Download</h3>
-          </div>
-          <p>Vá à aba <strong>Instalar</strong> e toque em <strong>Escolher APK do aparelho</strong> (seletor do sistema) ou em <strong>Validar</strong> num arquivo da pasta Download. O app valida de verdade antes: arquivo é APK válido, pacote, versão do arquivo × instalada, assinatura × instalada e espaço livre. Só então o botão de instalar aparece e o instalador do sistema pede sua confirmação.</p>
-          <ul>
-            <li>Informe o <strong>pacote esperado</strong> (opcional) para conferir que o arquivo é mesmo o app certo.</li><li>Downgrade (arquivo mais antigo que o instalado) só prossegue com aviso e confirmação explícita.</li><li>Assinatura diferente da do app instalado bloqueia aqui: o Android não instala por cima, exigiria desinstalar o app atual antes — e os dados locais dele poderiam ser perdidos.</li><li>Ative <strong>Fontes APK</strong> se o sistema pedir permissão para instalar apps desconhecidos.</li>
-          </ul>
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 06</span>
-            <h3>Copiar o comando aShell</h3>
-          </div>
-          <p>O <strong>aShell</strong> é um app de terminal do Android. Toque em <strong>Copiar comando aShell</strong> para copiar o comando <strong>pm install</strong> do APK escolhido e cole no aShell se preferir instalar por linha de comando.</p>
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 07</span>
-            <h3>Atualização automática (sem URL) e opção avançada</h3>
-          </div>
-          <p>Não precisa colar URL para atualizar: ao abrir, o app consulta o registro do portal e baixa sozinho as versões novas dos apps instalados. A URL de <strong>manifesto JSON</strong> ou de um <strong>.apk</strong> continua só como <strong>opção avançada</strong> na aba Instalar: o app baixa, valida (pacote, versão, assinatura, espaço) e só oferece instalar depois que você vê a validação e confirma — nada instala direto.</p>
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 08</span>
-            <h3>Perfis, empresas e programas</h3>
-          </div>
-          <p>Na aba <strong>Perfis</strong>, crie um perfil com nome, empresa e programa. O <strong>PIN/senha</strong> é opcional e fica guardado com hash <strong>SHA-256</strong> (um código irreversível: nem o app mostra sua senha depois).</p>
-          <ul>
-            <li>Perfis de Look Beer® nunca acessam programas da RBCTC, e vice-versa — a separação é aplicada na hora de salvar.</li>
-          </ul>
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 09</span>
-            <h3>Exportar e importar perfis</h3>
-          </div>
-          <p>Use <strong>Exportar JSON</strong> para copiar todos os perfis em texto e <strong>Importar JSON</strong> para colar de volta — por exemplo, ao trocar de aparelho ou de versão.</p>
-          <ul>
-            <li>Exporte antes de desinstalar o app, ou os perfis se perdem.</li><li>A v2.5.2 atualiza por cima da v2.5.0 sem perder os perfis (mesma assinatura); da v2.4.2, só com exportar → desinstalar → instalar → importar.</li>
-          </ul>
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 10</span>
-            <h3>Configurações: tema claro e escuro</h3>
-          </div>
-          <p>Toque no botão <strong>Configurações</strong> (engrenagem, no topo) e escolha o <strong>Tema</strong>: Escuro, Claro ou Sistema (segue o tema do aparelho). O tema claro é um tema de verdade, com fundo claro e texto escuro legível.</p>
-          <ul>
-            <li>A escolha fica salva no aparelho. Veja na galeria: Configurações no tema claro.</li>
-          </ul>
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 11</span>
-            <h3>Configurações: trocar o idioma</h3>
-          </div>
-          <p>Em <strong>Configurações</strong>, escolha o <strong>Idioma</strong>: Português (BR), English ou Español. Todas as telas principais mudam na hora, e a escolha fica salva no aparelho e vale ao reabrir o app.</p>
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 12</span>
-            <h3>Configurações: verificar atualizações</h3>
-          </div>
-          <p>Em <strong>Configurações</strong>, toque em <strong>Verificar atualizações</strong>: o app consulta o registro do portal e compara a própria versão e as dos outros apps instalados.</p>
-          <ul>
-            <li>Se houver versão nova, ele baixa sozinho do registro oficial e abre o instalador do Android para você confirmar — nenhum app instala silenciosamente.</li><li>Sem internet, o app diz que não foi possível verificar — nunca afirma que está atualizado sem comparar.</li>
-          </ul>
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head">
-            <span class="manual-badge">PASSO 13</span>
-            <h3>Limpar dados e redefinir preferências</h3>
-          </div>
-          <p>Em <strong>Configurações</strong>, <strong>Limpar dados locais</strong> apaga perfis, favoritos, recentes e preferências deste app (a conta do Perfil local não é apagada). <strong>Redefinir preferências</strong> volta tema, idioma e ajustes para o padrão, sem apagar perfis.</p>
-          <ul>
-            <li>Limites honestos: o Command Center não controla hardware real, não faz VPN, chamadas VoIP, streaming/cast nem usa IA. A validação lê pacote, versão e assinatura pelo sistema, mas não prova que um APK de origem desconhecida é seguro — instale só arquivos de origem conhecida.</li>
-          </ul>
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head"><span class="manual-badge">PASSO 14</span><h3>Novidades da v2.5.4 — validação real de APK</h3></div>
-          <p>Antes de instalar qualquer APK, o Command Center valida: o arquivo existe e é um APK válido (o sistema lê o AndroidManifest), o pacote confere com o esperado, a versão do arquivo é comparada com a instalada, a assinatura é comparada com a do app instalado e o espaço livre é conferido. Pacote errado, arquivo inválido, falta de espaço ou assinatura divergente bloqueiam a instalação aqui, com o motivo na tela.</p>
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head"><span class="manual-badge">PASSO 15</span><h3>Novidades da v2.5.4 — atalhos Rafael e Ponto de Partida</h3></div>
-          <p>No <strong>Início</strong> há atalhos para o <strong>Rafael</strong> e o <strong>Ponto de Partida</strong>: instalados, o selo mostra a versão e <strong>Abrir</strong> abre o app; não instalados, o selo diz <strong>Não instalado</strong> e o botão leva à página do app no portal. Os dois também estão no catálogo da aba Apps.</p>
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head"><span class="manual-badge">PASSO 16</span><h3>Novidades da v2.5.12 — atualização automática de verdade</h3></div>
-          <p>Ao abrir (depois da tela de login local), o Command Center consulta o registro público do portal, compara a versão de cada app instalado e baixa sozinho as versões novas, uma de cada vez, validando pacote e assinatura antes — sem pedir URL manual. Você só confirma a instalação de cada app no Android; nenhum app instala silenciosamente. Na aba <strong>Apps</strong>, a lista vem do registro: app desatualizado ou não instalado tem botão <strong>Baixar/Atualizar</strong> com o link oficial. Em <strong>Configurações → Verificar atualizações</strong>, ele verifica a própria versão e as dos outros apps. A URL manual continua só como opção avançada na aba Instalar. Também ganhou navegação por controle remoto e o selo <strong>Pronto para Fire TV</strong>.</p>
-        </div>
-        <div class="manual-step">
-          <div class="manual-step-head"><span class="manual-badge">PASSO 17</span><h3>Limite honesto da validação</h3></div>
-          <p>A validação não é antivírus: ela confirma identidade, versão e assinatura do arquivo, mas não prova que um APK de origem desconhecida é seguro. A decisão final continua sendo sua, na confirmação do instalador do sistema.</p>
-        </div>
-      </div>
-<div class="gallery-grid" style="margin-top:14px;">
-        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-inicio.webp" alt="Passo 4 — Início com saúde do aparelho" loading="lazy" /><figcaption>Passo 4 — Início</figcaption></figure>
-        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-apps.webp" alt="Passos 2 e 3 — Apps com busca e favoritos" loading="lazy" /><figcaption>Passos 2 e 3 — Apps</figcaption></figure>
-        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-instalar.webp" alt="Passos 5 a 7 — Instalador de APK" loading="lazy" /><figcaption>Passos 5 a 7 — Instalar</figcaption></figure>
-        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-config.webp" alt="Passos 10 a 13 — Configurações" loading="lazy" /><figcaption>Passos 10 a 13 — Configurações</figcaption></figure>
-        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-config-claro.webp" alt="Passo 10 — Tema claro" loading="lazy" /><figcaption>Passo 10 — Tema claro</figcaption></figure>
-        <figure class="gal-item"><img src="/assets/galeria/dpcorp-command-center/cc-manual.webp" alt="Manual interno do app" loading="lazy" /><figcaption>Manual dentro do app</figcaption></figure>
-      </div>
-      <div class="dist-box" role="note" aria-label="Status de distribuição">
-        <div style="max-width:680px;">
-          <strong style="display:block;font-size:0.96rem;margin-bottom:4px;" data-i18n="proj.distdl.title">Distribuição &amp; Download</strong>
-          <p style="font-size:0.86rem;color:var(--text-secondary);" data-i18n="proj.distdl.desc">Demonstração sob solicitação: use o botão Solicite demonstração no topo para pedir acesso à versão atual; a liberação é manual. O app também verifica atualização ao abrir e avisa quando há versão nova — a confirmação final de instalar é sempre sua, no Android.</p>
-        </div>
-        <span class="dist-badge" data-i18n="proj.distdl.badge">Demonstração sob solicitação</span>
-      </div>
-    </section>
-
-    <!-- Bloco 4: Módulos, Diferenciais & Escopo Ético -->
-    <section class="sec">
-      <span class="tag" data-i18n="proj.sec.mod.tag">// Funcionalidades &amp; Escopo</span>
-      <h2 data-i18n="proj.sec.mod.h2">Módulos, diferenciais e limites éticos</h2>
-      <div class="feats-grid">
-        <div class="feat-card"><h3><span class="fdot" style="background:#00f2fe;"></span>Lançador do ecossistema</h3><p>Abre os apps do ecossistema com detecção de instalado/não instalado e versão, busca instantânea (com calculadora), favoritos, recentes e atalhos Rafael/Ponto de Partida no Início.</p></div>
-<div class="feat-card"><h3><span class="fdot" style="background:#00f2fe;"></span>Validação e instalação de APK</h3><p>Valida de verdade antes de instalar: APK válido, pacote esperado, versão × instalada (downgrade só com aviso), assinatura × instalada e espaço livre. Seletor do aparelho, pasta Download ou URL/JSON (baixa e valida primeiro).</p></div>
-<div class="feat-card"><h3><span class="fdot" style="background:#00f2fe;"></span>Perfis locais por empresa</h3><p>Perfis com PIN opcional (SHA-256) e separação estrita entre Look Beer® e RBCTC, com exportar e importar em JSON.</p></div>
-<div class="feat-card"><h3><span class="fdot" style="background:#00f2fe;"></span>Configurações e Manual</h3><p>Tema claro/escuro, idioma em português, inglês e espanhol, verificação honesta de atualização pelo arquivo de versão próprio e manual interno em 16 passos.</p></div>
-      </div>
-      <div class="scope-grid">
-        <div class="scope-box">
-          <strong class="mono" style="color:var(--cyan);">Para quem é</strong>
-          Operação interna de engenharia, governança e observabilidade da DPCorp.
-        </div>
-        <div class="scope-box">
-          <strong class="mono" style="color:#fb7185;">O que NÃO faz</strong>
-          Não é um painel público nem coleta telemetria de dispositivos de terceiros.
-        </div>
-      </div>
-    </section>
-
-    <!-- Bloco 5: Identidade Visual & Ficha Técnica -->
-    <section class="sec">
-      <span class="tag" data-i18n="proj.sec.spec.tag">// Marca &amp; Especificações</span>
-      <h2 data-i18n="proj.sec.spec.h2">Identidade visual, ficha técnica &amp; privacidade</h2>
-      <div class="card">
-        <h3>Identidade Visual &amp; Posicionamento</h3>
-        <p>Identidade institucional do núcleo operacional da holding: fundo preto fosco técnico com alto contraste em ciano elétrico, projetado para leitura instantânea de telemetria e janelas de autorização.</p>
-        <div class="swatches"><div class="swatch"><span class="swatch-dot" style="background:#03060D;"></span><div><strong class="mono">#03060D</strong><small>Obsidian Core</small></div></div><div class="swatch"><span class="swatch-dot" style="background:#00F2FE;"></span><div><strong class="mono">#00F2FE</strong><small>Ciano Técnico</small></div></div><div class="swatch"><span class="swatch-dot" style="background:#6366F1;"></span><div><strong class="mono">#6366F1</strong><small>Índigo Governança</small></div></div></div>
-      </div>
-      <div class="spec-grid">
-        <div class="card">
-          <h3>Especificações</h3>
-          <div class="spec-list">
-            <div class="spec-row"><span>Status</span><strong style="color:#34d399;">● Em Produção</strong></div>
-            <div class="spec-row"><span>Plataforma</span><strong>Android (Kotlin + WebView local), sem backend</strong></div>
-            <div class="spec-row"><span>Versão</span><strong>v2.5.12 (código 40)</strong></div>
-            <div class="spec-row"><span>Pacote</span><strong>br.com.dpcorp.monitor</strong></div>
-            <div class="spec-row"><span>Regime / Licença</span><strong>Proprietário Fechado · Uso Interno</strong></div>
-            <div class="spec-row"><span>Grupo Controlador</span><strong>DPCorp · Grupo DP</strong></div>
-          </div>
-        </div>
-        <div class="card">
-          <h3>Arquitetura &amp; Tecnologias</h3>
-          <p>Principais tecnologias que sustentam este ativo em produção:</p>
-          <div class="stack-pills"><span class="stack-pill">Kotlin</span><span class="stack-pill">Android Nativo</span><span class="stack-pill">Armazenamento Local</span><span class="stack-pill">Ponte Nativa</span><span class="stack-pill">DPCorpLocalAuth</span></div>
-        </div>
-      </div>
-      <div class="privacy-box">
-        <strong><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;flex-shrink:0;" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Diretriz de Segurança &amp; Privacidade:</strong> Acesso estritamente restrito ao operador autorizado via credenciais isoladas (Zero-Trust Vault). Nenhum segredo ou endpoint interno é exposto em páginas públicas.
-      </div>
-    </section>
-
-    <section class="card" id="manual-visual-anotado"><h2>Manual visual anotado — v2.5.12</h2>
-<p>Prints reais da v2.5.12, recapturados em 16/12/2026, com legenda botão a botão. / Real v2.5.12 screenshots with button-by-button captions. / Capturas reales de la v2.5.12 con leyenda botón a botón.</p>
-<figure><img alt="Command Center — início" loading="lazy" style="max-width:412px;width:100%" src="/assets/galeria/dpcorp-command-center/manual-01.webp"><figcaption><b>1</b> Configurações: tema, idioma pt/en/es e verificar atualizações. <b>2</b> Atualizar status do aparelho (bateria, rede, armazenamento). <b>3</b> Card Atualizações automáticas: ao abrir, baixa sozinho as versões novas dos apps instalados. <b>4</b> Aba Apps: catálogo do registro do portal, com botão Baixar/Atualizar.<br>EN: <b>1</b> settings (theme, pt/en/es, check updates) · <b>2</b> refresh device status · <b>3</b> automatic updates card · <b>4</b> Apps tab from the portal registry.<br>ES: <b>1</b> ajustes (tema, pt/en/es, buscar actualizaciones) · <b>2</b> actualizar estado del aparato · <b>3</b> tarjeta de actualización automática · <b>4</b> pestaña Apps desde el registro del portal.</figcaption></figure>
-<figure><img alt="Command Center — aba Apps" loading="lazy" style="max-width:412px;width:100%" src="/assets/galeria/dpcorp-command-center/manual-02.webp"><figcaption><b>1</b> Buscar app pelo nome. <b>2</b> Filtros: Todos, DPCorp, Look Beer e RBCTC (frentes separadas). <b>3</b> Baixar/Atualizar: baixa do registro oficial, sem colar URL. <b>4</b> Abrir o app instalado e Manual.<br>EN: <b>1</b> search apps by name · <b>2</b> filters (All, DPCorp, Look Beer, RBCTC — separate fronts) · <b>3</b> Download/Update from the official registry, no URL to paste · <b>4</b> open the installed app and Manual.<br>ES: <b>1</b> buscar app por nombre · <b>2</b> filtros (Todas, DPCorp, Look Beer, RBCTC — frentes separadas) · <b>3</b> Descargar/Actualizar desde el registro oficial, sin pegar URL · <b>4</b> abrir la app instalada y Manual.</figcaption></figure>
-<figure><img alt="Command Center — aba Instalar" loading="lazy" style="max-width:412px;width:100%" src="/assets/galeria/dpcorp-command-center/manual-03.webp"><figcaption><b>1</b> Atualizações automáticas do ecossistema: estado da fila e botão Verificar agora e atualizar. <b>2</b> Atualizar apps ao abrir (liga/desliga). <b>3</b> Opção avançada: URL manual, só se você quiser — não precisa para atualizar. <b>4</b> Validar APK de Download e Escolher APK do aparelho.<br>EN: <b>1</b> automatic ecosystem updates and Check now button · <b>2</b> update apps on open toggle · <b>3</b> advanced manual URL, optional · <b>4</b> validate/pick an APK from the device.<br>ES: <b>1</b> actualización automática del ecosistema y botón Verificar ahora · <b>2</b> actualizar apps al abrir · <b>3</b> URL manual avanzada, opcional · <b>4</b> validar/elegir un APK del aparato.</figcaption></figure>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>DPCorp Command Center v2.5.12 — Ecossistema DPCorp</title><meta name="description" content="Hub de comando do ecossistema DPCorp v2.5.12: ao abrir, consulta o registro público do portal e baixa sozinho as versões novas dos apps instalados (sem URL manual; você só confirma cada instalação no Android), valida de verdade um APK antes de instalar (pacote, versão, assinatura, espaço), login local com senha, atalhos Rafael e Ponto de Partida, saúde do aparelho e perfis locais — sem nuvem obrigatória. Pronto para Fire TV (controle remoto)." /><link rel="canonical" href="https://danilobeer.github.io/projetos/dpcorp-command-center" /><link rel="icon" type="image/webp" href="/assets/logos/dpcorp-command-center.webp" /><meta property="og:type" content="article" /><meta property="og:site_name" content="DPCorp · Grupo DP" /><meta property="og:title" content="DPCorp Command Center — DPCorp" /><meta property="og:description" content="Hub de comando do ecossistema DPCorp v2.5.12: lançar apps, validar de verdade um APK antes de instalar (pacote, versão, assinatura, espaço), atalhos Rafael e Ponto de Partida, saúde do aparelho e perfis locais — sem conta e sem nuvem obrigatória." /><meta property="og:url" content="https://danilobeer.github.io/projetos/dpcorp-command-center" /><meta property="og:image" content="https://danilobeer.github.io/assets/og/og-dpcorp-command-center.webp" /><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9209781354318912" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box;margin:0;font-family:Inter,system-ui,Arial,sans-serif}
+body{background:#030a18;color:#fff;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+#abertura{position:fixed;inset:0;background:#030a18;z-index:99;display:grid;place-items:center;animation:sai .5s ease .85s forwards}
+#abertura img{width:120px;height:120px;border-radius:28px;animation:zoom .85s ease both;box-shadow:0 0 60px #f59e0b55}
+@keyframes zoom{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes sai{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#abertura{display:none}}
+header{height:54px;display:flex;align-items:center;gap:30px;padding:0 34px;background:#050d20;border-bottom:1px solid #ffffff1f;position:sticky;top:0;z-index:20}
+.hlogo{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:900;white-space:nowrap}
+.hlogo img{width:34px;height:34px;border-radius:9px}
+.hlogo span{color:#f59e0b}.hlogo small{display:block;font-size:7.5px;letter-spacing:2.4px;color:#cbd5e1;font-weight:700}
+nav{display:flex;gap:24px;font-size:13px;color:#e2e8f0;margin-left:auto;white-space:nowrap}
+nav b{color:#fff;border-bottom:2px solid #f59e0b;padding-bottom:4px}
+.busca{border:1px solid #ffffff33;border-radius:7px;padding:6px 12px;font-size:11.5px;color:#94a3b8;width:170px}
+.social{font-size:13px;letter-spacing:7px;color:#e2e8f0;white-space:nowrap}
+.wrap{position:relative;max-width:1600px;margin:0 auto}
+main{width:min(1160px,calc(100% - 400px));margin:0 auto;padding:16px 0 6px}
+.lat{position:absolute;top:16px;width:160px;display:flex;flex-direction:column;gap:14px;z-index:2}
+.lat.esquerda{left:26px}.lat.direita{right:26px}
+.adbox{width:160px;height:200px;border:1.5px dashed #ffffff3d;border-radius:12px;background:#071228cc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#cbd5e1;font-size:13px;text-align:center;line-height:1.35}
+.adbox .mega{font-size:26px}.adbox small{color:#94a3b8;font-size:11.5px}
+.hero{position:relative;display:grid;grid-template-columns:438px 1fr 244px;gap:8px;align-items:center;
+ background:radial-gradient(560px 300px at 62% 38%,#f59e0b38,transparent 70%),radial-gradient(420px 260px at 88% 20%,#2563eb30,transparent 70%),linear-gradient(120deg,#060f26,#030a18 75%);
+ border:1px solid #ffffff1c;border-radius:16px;padding:26px 34px;min-height:356px;overflow:visible}
+.tag{display:inline-block;border:1px solid #f59e0b88;color:#e7f6ee;border-radius:6px;padding:4px 10px;font-size:10.5px;font-weight:800;letter-spacing:1.2px;background:#00000055}
+h1{font-size:47px;line-height:1.04;margin:14px 0 12px;font-weight:900;letter-spacing:-.5px}
+h1 em{font-style:normal;color:#f59e0b}
+.sub{color:#dbe4f0;font-size:15px;line-height:1.5;max-width:360px}
+.btns{display:flex;gap:12px;margin:20px 0 12px;position:relative}
+.btn{background:linear-gradient(90deg,#f59e0b,#ef4444);padding:13px 22px;border-radius:9px;font-weight:800;font-size:14.5px;position:relative;box-shadow:0 8px 24px #f59e0b44}
+.btn2{border:1px solid #ffffff44;padding:12px 20px;border-radius:9px;font-weight:700;font-size:14px;background:#00000044}
+.nota{font-size:12px;color:#cbd5e1;position:relative;display:inline-block}
+.icone{text-align:center;position:relative;justify-self:center}
+.icone .quadro{position:relative;width:196px;height:196px;margin:0 auto;border-radius:44px;padding:14px;background:linear-gradient(160deg,#f59e0b33,#00000066);border:2px solid #f59e0b;box-shadow:0 0 54px #f59e0b66,inset 0 0 34px #f59e0b33}
+.icone .quadro img{width:100%;height:100%;object-fit:contain;border-radius:32px}
+.icone h3{margin-top:12px;font-size:19px}.icone h3 small{display:block;font-size:11px;color:#cbd5e1;font-weight:600;margin-top:2px}
+.icone p{color:#fbbf24;font-size:12.5px;margin-top:5px}
+.phone{justify-self:center;width:206px;height:412px;border:8px solid #141c30;border-radius:36px;overflow:hidden;transform:rotate(4deg);box-shadow:0 26px 54px #000c;background:#0a1128;position:relative;z-index:3}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.iface{position:absolute;right:266px;bottom:14px;z-index:4;font-size:11.5px;color:#dbe4f0;line-height:1.45}
+.ficha{margin-top:14px;background:#060f24;border:1px solid #ffffff1c;border-radius:14px;padding:16px 22px 18px}
+.ficha h2,.galeria h2,.manual h2{font-size:19px}
+.fgrid{display:grid;grid-template-columns:repeat(8,1fr);margin-top:14px}
+.fgrid div{border-right:1px solid #ffffff1a;padding:2px 12px;text-align:center}
+.fgrid div:last-child{border-right:0}
+.fgrid .ic{font-size:21px;display:block;margin-bottom:6px;color:#e2e8f0}
+.fgrid small{color:#cbd5e1;display:block;font-size:11px;line-height:1.4}
+.fgrid b{font-size:12.5px;display:block;margin-top:2px;line-height:1.35}
+.galeria{margin-top:20px}
+.ghead{display:flex;justify-content:space-between;align-items:flex-end}
+.galeria .gsub{color:#94a3b8;font-size:12px;margin-top:3px}
+.vertodas{color:#f59e0b;font-size:13px;font-weight:700}
+.ggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:14px}
+.ggrid figure{position:relative}
+.ggrid img{width:100%;height:122px;object-fit:cover;object-position:top;border-radius:10px;border:1px solid #ffffff2a;display:block}
+.ggrid figcaption{font-size:12px;color:#dbe4f0;margin-top:7px}
+.ggrid figcaption small{display:block;color:#94a3b8;font-size:11px}
+.manual{margin-top:22px;display:grid;grid-template-columns:1fr 330px;gap:30px;align-items:start}
+.manual .msub{color:#94a3b8;font-size:12.5px;margin:4px 0 14px}
+.manual ol{list-style:none;padding:0}
+.manual li{margin:9px 0;color:#e2e8f0;font-size:13.5px;line-height:1.45}
+.manual li .mk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#2563eb);margin-right:10px;font-size:11.5px;vertical-align:-5px}
+.mphone{position:relative;justify-self:center;width:190px;height:296px;border:7px solid #141c30;border-radius:30px;overflow:hidden;box-shadow:0 20px 44px #000b;background:#0a1128}
+.mphone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.mwrap{position:relative}
+.mlabel{position:absolute;right:-6px;top:44px;font-size:11.5px;color:#dbe4f0;white-space:nowrap}
+.cta{margin-top:20px;border-radius:14px;padding:22px 30px;background:radial-gradient(480px 200px at 78% 50%,#f59e0b40,transparent 70%),linear-gradient(90deg,#071a33,#04101f);border:1px solid #f59e0b55;display:flex;justify-content:space-between;align-items:center;gap:24px;position:relative}
+.cta h2{font-size:25px}.cta p{color:#dbe4f0;font-size:13.5px;margin:7px 0 14px;line-height:1.5;max-width:520px}
+.cta .mini{font-size:11.5px;color:#a7f3c9;margin-top:9px}
+.cta .logos{display:flex;align-items:center;gap:26px}
+.cta .logos img{width:74px;height:74px;border-radius:18px;border:2px solid #f59e0b;box-shadow:0 0 30px #f59e0b55}
+.cta .logos .nome{font-size:26px;font-weight:900}.cta .logos .nome span{color:#f59e0b}
+.cta .logos .nome small{display:block;font-size:10px;color:#cbd5e1;font-weight:600;letter-spacing:1px}
+.adbar{margin:14px auto 0;width:min(970px,100%);height:64px;border:1.5px dashed #ffffff38;border-radius:10px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;color:#cbd5e1;font-size:13px;background:#060f24}
+.adnat{margin:14px auto 0;width:min(970px,100%);height:104px;border:1.5px dashed #ffffff38;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#cbd5e1;font-size:13px;background:#060f24}
+.adnat small{color:#94a3b8;font-size:11.5px}
+footer{display:flex;gap:26px;align-items:center;padding:16px 34px;color:#94a3b8;font-size:12px;border-top:1px solid #ffffff1c;margin-top:18px}
+footer .flogo{font-size:17px;font-weight:900;color:#fff}footer .flogo span{color:#f59e0b}
+footer nav{margin-left:auto;gap:18px;font-size:12px}
+.chips{display:none}
+@media(max-width:760px){
+ header{padding:0 16px;gap:14px}nav,.busca,.social{display:none}
+ .lat{display:none}main{width:100%;padding:12px 14px 4px}
+ .hero{grid-template-columns:1fr 118px;padding:20px 18px;min-height:0;gap:10px}
+ h1{font-size:31px}.sub{font-size:13px}
+ .icone .quadro{width:112px;height:112px;border-radius:28px;padding:9px}
+ .icone h3{font-size:14px}.icone p{font-size:10.5px}
+ .phone,.iface{display:none}
+ .btns{grid-column:1/-1;margin:6px 0 8px}.btn{flex:1;text-align:center}.btn2{display:none}
+ .nota{grid-column:1/-1}
+ .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
+ .chips div{border:1px solid #ffffff22;border-radius:11px;padding:11px 6px;text-align:center;font-size:11px;color:#dbe4f0;line-height:1.35;background:#060f24}
+ .chips .ic{font-size:19px;display:block;margin-bottom:5px}
+ .chips b{color:#f59e0b;font-size:15px;display:block}
+ .fgrid{grid-template-columns:repeat(2,1fr);gap:14px 0}
+ .fgrid div{text-align:left;border-right:0;padding:0 8px}
+ .ggrid{grid-template-columns:repeat(3,1fr);gap:10px}
+ .ggrid figure:nth-child(4){display:none}
+ .ggrid img{height:86px}.ggrid figcaption{font-size:10.5px}
+ .manual{grid-template-columns:1fr;gap:6px}
+ .mwrap{display:none}
+ .cta{flex-direction:column;align-items:stretch;padding:20px}
+ .cta .logos{display:none}.cta .btn{text-align:center}
+ .adnat{height:150px}
+ footer{padding:14px 16px;flex-wrap:wrap}
+}
+</style></head><body>
+<div id="abertura"><img src="/assets/logos/dpcorp-command-center.webp" alt=""></div>
+<script>if(new URLSearchParams(location.search).has('print'))document.getElementById('abertura').style.display='none'</script>
+<header><div class="hlogo"><img src="/assets/logos/dpcorp-command-center.webp" alt=""><div>DPCorp Command Center</div></div><nav><a href="/">Início</a><a href="/games.html">Games</a><a href="/aplicativos.html">Aplicativos</a><a href="/novelinhas.html">Novelinhas</a><a href="/editora.html">Editora</a><a href="/portfolio.html">Marcas</a><a href="/sobre.html">Sobre</a></nav>
+<div class="busca">⌕ Buscar no portal…</div></header>
+<div class="wrap"><div class="lat esquerda"><div class="adbox" data-slot="dpcorp-command-center-lateral-esquerda-1" style="height:600px;background:#0b2a5bcc"><span class="mega">📣</span>Publicidade<small>160 × 600</small><span>▭</span></div><div class="adbox" data-slot="dpcorp-command-center-lateral-esquerda-2" style="height:300px;background:#3b0764cc"><span class="mega">📣</span>Publicidade<small>160 × 300</small><span>▭</span></div><div class="adbox" data-slot="dpcorp-command-center-lateral-esquerda-3" style="height:200px;background:#052e2bcc"><span class="mega">📣</span>Publicidade<small>160 × 200</small><span>▭</span></div><div class="adbox" data-slot="dpcorp-command-center-lateral-esquerda-4" style="height:300px;background:#431407cc"><span class="mega">📣</span>Publicidade<small>160 × 300</small><span>▭</span></div><div class="adbox" data-slot="dpcorp-command-center-lateral-esquerda-5" style="height:200px;background:#172554cc"><span class="mega">📣</span>Publicidade<small>160 × 200</small><span>▭</span></div></div><div class="lat direita"><div class="adbox" data-slot="dpcorp-command-center-lateral-direita-1" style="height:600px;background:#0b2a5bcc"><span class="mega">📣</span>Publicidade<small>160 × 600</small><span>▭</span></div><div class="adbox" data-slot="dpcorp-command-center-lateral-direita-2" style="height:300px;background:#3b0764cc"><span class="mega">📣</span>Publicidade<small>160 × 300</small><span>▭</span></div><div class="adbox" data-slot="dpcorp-command-center-lateral-direita-3" style="height:200px;background:#052e2bcc"><span class="mega">📣</span>Publicidade<small>160 × 200</small><span>▭</span></div><div class="adbox" data-slot="dpcorp-command-center-lateral-direita-4" style="height:300px;background:#431407cc"><span class="mega">📣</span>Publicidade<small>160 × 300</small><span>▭</span></div><div class="adbox" data-slot="dpcorp-command-center-lateral-direita-5" style="height:200px;background:#172554cc"><span class="mega">📣</span>Publicidade<small>160 × 200</small><span>▭</span></div></div><main>
+<section class="hero"><div>
+<span class="tag">✦ APLICATIVO OFICIAL DPCORP</span>
+<h1>DPCorp Command Center<br><em>em um só lugar</em></h1><p class="sub">Hub de comando do ecossistema: lançar e instalar apps, saúde do aparelho, perfis locais e Configurações — tudo offline, sem conta e sem nuvem obrigatória.</p>
+<div class="btns"><a class="btn" href="mailto:grupodpcore@gmail.com?subject=Demonstra%C3%A7%C3%A3o%20DPCorp Command Center">Solicitar demonstração</a>
+<a class="btn2" href="#galeria">👁 Ver galeria</a></div>
+<span class="nota">🛡 Sem baixar APK • Acesso por convite • Web + Android</span>
+</div>
+<div class="icone"><div class="quadro"><img src="/assets/logos/dpcorp-command-center.webp" alt="Logo DPCorp Command Center"></div>
+<h3>DPCorp Command Center<small>DPCorp • Governança · Core</small></h3><p>★★★★★ avalie no portal</p></div>
+<div class="phone"><img src="/assets/galeria/dpcorp-command-center/01.webp" alt="Interface real de DPCorp Command Center"></div>
+<div class="iface">Interface do aplicativo<br>• Android e Web</div>
 </section>
-
-    <!-- Bloco 6: Navegação Cruzada entre Projetos -->
-    <section class="sec">
-      <span class="tag" data-i18n="proj.sec.rel.tag">// Navegação Cruzada</span>
-      <h2 data-i18n="proj.sec.rel.h2">Outros projetos desta frente</h2>
-      <div class="rel-grid">
-        <a href="/projetos/aegis-core.html" class="rel-card"><div class="rel-thumb"><img src="/assets/aegis-core.webp" alt="Capa de Higiene Digital &amp; Silêncio Total" loading="lazy" /><img src="/assets/logos/aegis-core.webp" alt="Logo oficial Higiene Digital &amp; Silêncio Total" class="rel-logo" loading="lazy" /></div><div class="rel-body"><span class="mono" style="font-size:.7rem;color:#00f2fe;">Segurança · Privacidade Mobile</span><strong>Higiene Digital &amp; Silêncio Total</strong><span>Suíte fechada de proteção e privacidade Android com filtragem DNS/VPN local, auditoria LAN e bloqueio biométrico.</span></div></a>
-<a href="/projetos/dpnetcontrol.html" class="rel-card"><div class="rel-thumb"><img src="/assets/dpnetcontrol.webp" alt="Capa de Rede em Foco" loading="lazy" /><img src="/assets/logos/dpnetcontrol.webp" alt="Logo oficial Rede em Foco" class="rel-logo" loading="lazy" /></div><div class="rel-body"><span class="mono" style="font-size:.7rem;color:#22c55e;">Rede · Monitoramento</span><strong>Rede em Foco</strong><span>Controle de conectividade, radar de dispositivos na rede local e diagnóstico de latência e DNS em tempo real.</span></div></a>
-<a href="/projetos/dpsysdoctor.html" class="rel-card"><div class="rel-thumb"><img src="/assets/dpsysdoctor.webp" alt="Capa de DPSysDoctor" loading="lazy" /><img src="/assets/logos/dpsysdoctor.webp" alt="Logo oficial DPSysDoctor" class="rel-logo" loading="lazy" /></div><div class="rel-body"><span class="mono" style="font-size:.7rem;color:#eab308;">Diagnóstico · Hardware</span><strong>DPSysDoctor</strong><span>Diagnóstico técnico de hardware, bateria, sensores, temperatura e integridade real do sistema Android.</span></div></a>
-      </div>
-      <div class="pager" aria-label="Navegação entre projetos">
-        <a href="/projetos/girosync.html" class="pager-link prev">
-          <img src="/assets/logos/girosync.webp" alt="Logo GiroSync Global" loading="lazy" />
-          <div><small data-i18n="proj.prev">← Projeto Anterior</small><strong>GiroSync Global</strong></div>
-        </a>
-        <a href="/projetos/aegis-core.html" class="pager-link next">
-          <div><small data-i18n="proj.next">Próximo Projeto →</small><strong>Higiene Digital &amp; Silêncio Total</strong></div>
-          <img src="/assets/logos/aegis-core.webp" alt="Logo Higiene Digital &amp; Silêncio Total" loading="lazy" />
-        </a>
-      </div>
-    </section>
-  </main>
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <img src="/assets/logo-mark.webp" alt="Emblema DPCorp" />
-        <div><strong style="color:var(--text-primary);">DPCorp</strong> · Grupo DP. Todos os direitos reservados.</div>
-      </div>
-      <div class="footer-links">
-        <a href="/">Início</a>
-        <a href="/sobre.html">Sobre</a>
-        <a href="/aplicativos.html">Projetos</a>
-        <a href="/engenharia.html">Engenharia</a>
-        <a href="/status.html">Status</a>
-        <a href="/contato.html">Contato</a>
-        <a href="/privacidade.html">Privacidade</a>
-        <a href="/termos.html">Termos</a>
-      </div>
-    </div>
-  </footer>
-  <script src="/assets/js/nav.js?v=10" defer></script>
-  <script src="/assets/js/i18n.js?v=11" defer></script>
-  <script src="/assets/js/portal-ux.js?v=3" defer></script>
-  <script src="/js/dpcorp-local-auth.js"></script>
-  <script src="/data/card-art.js?v=6"></script>
-<script src="/assets/js/dp-padrao.js?v=1" defer></script>
-<script src="/assets/js/dp-moderno.js?v=1" defer></script>
-<script src="/assets/js/dp-padrao-2026.js?v=11" defer></script></body>
-</html>
+<section class="ficha"><h2>Ficha técnica</h2><div class="fgrid"><div><span class="ic">▤</span><small>Versão</small><b>v2.5.12</b></div><div><span class="ic">⤓</span><small>Tamanho</small><b>5.05 MB</b></div><div><span class="ic">▦</span><small>Categoria</small><b>Governança · Core</b></div><div><span class="ic">▭</span><small>Compatibilidade</small><b>Android • Web</b></div><div><span class="ic">↻</span><small>Atualizações</small><b>ao abrir o app</b></div><div><span class="ic">👤</span><small>Acesso</small><b>por convite</b></div><div><span class="ic">🛡</span><small>Sem APK</small><b>demonstração</b></div><div><span class="ic">⚡</span><small>Leve e rápido</small><b>offline</b></div></div></section>
+<section class="galeria" id="galeria"><div class="ghead"><div><h2>Galeria de prints</h2>
+<div class="gsub">Telas reais do aplicativo DPCorp Command Center</div></div><a class="vertodas" href="#galeria">Ver todas as telas →</a></div>
+<div class="ggrid"><figure><img loading="lazy" style="object-position:0 0%" src="/assets/galeria/dpcorp-command-center/01.webp" alt="Tela real de DPCorp Command Center"><figcaption>Tela real</figcaption></figure><figure><img loading="lazy" style="object-position:0 38%" src="/assets/galeria/dpcorp-command-center/02.webp" alt="Tela real de DPCorp Command Center"><figcaption>Tela real</figcaption></figure><figure><img loading="lazy" style="object-position:0 62%" src="/assets/galeria/dpcorp-command-center/03.webp" alt="Tela real de DPCorp Command Center"><figcaption>Tela real</figcaption></figure><figure><img loading="lazy" style="object-position:0 85%" src="/assets/galeria/dpcorp-command-center/04.webp" alt="Tela real de DPCorp Command Center"><figcaption>Tela real</figcaption></figure></div></section>
+<section class="manual"><div><h2>Manual do aplicativo DPCorp Command Center — botão a botão</h2>
+<div class="msub">O que cada botão e recurso faz dentro do aplicativo</div><ol><li><span class="mk">✓</span>A busca também funciona como calculadora: digite uma conta (ex.: 2+2) e o resultado aparece abaixo do campo.</li><li><span class="mk">✓</span>Os dados vêm da ponte nativa do aparelho — nada é enviado para fora. Sem a ponte (navegador), os valores ficam em branco.</li><li><span class="mk">✓</span>Informe o pacote esperado (opcional) para conferir que o arquivo é mesmo o app certo.</li><li><span class="mk">✓</span>Downgrade (arquivo mais antigo que o instalado) só prossegue com aviso e confirmação explícita.</li><li><span class="mk">✓</span>Assinatura diferente da do app instalado bloqueia aqui: o Android não instala por cima, exigiria desinstalar o app atual antes — e os dados locais dele poderiam ser perdidos.</li><li><span class="mk">✓</span>Ative Fontes APK se o sistema pedir permissão para instalar apps desconhecidos.</li></ol></div>
+<div class="mwrap"><div class="mphone"><img src="/assets/galeria/dpcorp-command-center/02.webp" alt="Tela real de DPCorp Command Center"></div>
+<div class="mlabel">— Tela real, sem anotação</div></div></section>
+<section class="cta"><div><h2>Quer testar antes de todo mundo?</h2>
+<p>Solicite seu acesso e receba o convite para conhecer DPCorp Command Center na web ou no Android. Sem baixar APK.</p>
+<a class="btn" href="mailto:grupodpcore@gmail.com?subject=Demonstra%C3%A7%C3%A3o%20DPCorp Command Center">Solicitar demonstração →</a>
+<div class="mini">✓ Resposta em até 1 dia útil • Vagas limitadas</div></div>
+<div class="logos"><img src="/assets/logos/dpcorp-command-center.webp" alt=""><div class="nome">DPCorp Command Center<small>DPCorp • Governança · Core</small></div></div>
+</section>
+<div class="adbar" data-slot="dpcorp-command-center-970"><span>📣&nbsp; Espaço reservado para anúncio</span><span>Publicidade • 970 × 90&nbsp; ⛶</span></div>
+<div class="adnat" data-slot="dpcorp-command-center-nativo"><span>📣 Espaço reservado para anúncio</span><small>Nativo • 970 × 250&nbsp; ⛶</small></div>
+</main></div>
+<footer><span class="flogo">DP<span>Corp</span></span><span>© 2026 DPCorp • Todos os direitos reservados.</span>
+<nav><a href="/">Início</a><a href="/games.html">Games</a><a href="/aplicativos.html">Aplicativos</a><a href="/novelinhas.html">Novelinhas</a><a href="/editora.html">Editora</a><a href="/portfolio.html">Marcas</a><a href="/sobre.html">Sobre</a></nav></footer>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{})</script>
+<script src="/assets/js/dp-adsterra.js?v=37" defer></script>
+</body></html>
