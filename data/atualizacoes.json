@@ -2716,6 +2716,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Seção Últimas notícias sincronizada em 27/12/2026 com matéria regional de Limeira (motociclista morre após troca de tiros com a PM durante abordagem), resumo reescrito, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
+    },
+    {
+      "title": "PiraCidade — Leme Câmara autoriza crédito até R$ 30 milhões (27/12/2026)",
+      "version": "portal",
+      "date": "2026-12-27",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Matéria de Leme sobre autorização de crédito de até R$ 30 milhões publicada em 27/12/2026, com resumo reescrito, pontos, crédito e link para a fonte."
     }
   ]
 }
