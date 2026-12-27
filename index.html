@@ -1086,7 +1086,34 @@ header.site,.site-header,header{background:rgba(5,11,24,.96)!important;border-bo
 section,main,.wrap,.container{background:transparent;color:#EEF3FB}
 .card,.panel,.box{background-color:#0A1B3D;border-color:#1D3559}
 a{color:inherit}
-</style></head>
+</style><style id="dp-home-fiel-exemplo-2026-12-27">
+/* Fiel ao exemplo aprovado (print Danilo 27/12): conteudo 1280, hero com
+   imagem, logos grandes, anuncios reservados escuros tracejados (nunca
+   blocos brancos), laterais fora do conteudo sem reduzir a pagina. */
+header.site .wrap,.dp-hero,.counters .wrap,.featured,.dp-sec,footer .copy{max-width:1280px}
+.dp-hero{min-height:372px;padding:46px 42px 0;background-image:linear-gradient(90deg,rgba(5,11,24,.97) 0%,rgba(5,11,24,.86) 40%,rgba(5,11,24,.38) 72%,rgba(5,11,24,.18) 100%),url(/assets/hero.webp);background-size:cover;background-position:center right;border:1px solid rgba(127,160,255,.16);border-top:0}
+.dp-hero h1{font-size:62px}
+.dp-hero-logos{gap:34px 22px;padding:18px 6px 40px}
+.dp-hero-logos img{max-height:66px;max-width:238px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.55))}
+.dp-hero-brands{gap:34px;padding:18px 4px;background:rgba(5,11,24,.55)}
+.dp-hero-brands img{height:44px;max-width:168px}
+.counters .wrap{padding:18px 20px}.counter .num{font-size:27px}.counter .lbl{font-size:12px}
+.feat,.feat.big,.slider .feat{min-height:218px!important}
+.feat .veil{background:linear-gradient(transparent 22%,rgba(3,7,17,.94))}
+.dp-games3 a{min-height:178px}
+.dp-player{min-height:300px;background:#160a2e}
+.dp-player img{object-fit:cover;object-position:center}
+.dp-player .play{font-size:44px;width:78px;height:78px;margin:auto;inset:0;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#db2777);box-shadow:0 12px 34px rgba(0,0,0,.55)}
+.dp-port a{min-height:168px;justify-content:center}
+.dp-port img{height:54px;max-width:92%;border-radius:8px}
+.dp-ad-slot,.dp-ad-banner-970{background:#050B18!important;border:1.5px dashed rgba(127,160,255,.38)!important;border-radius:14px;color:#93a7c9}
+.dp-ad-slot-banner{width:970px;max-width:calc(100% - 8px);height:106px}.dp-ad-slot-banner>small{display:none}
+.dp-ad-slot-nativo{max-width:970px;min-height:170px}
+.dp-ad-slot-vertical{background:#050B18!important;border:1.5px dashed rgba(127,160,255,.38);border-radius:14px;color:#93a7c9}
+.dp-ad-lateral iframe,.dp-ad-slot iframe,.dp-ad-banner-970 iframe{background:#050B18!important}
+@media(max-width:900px){.dp-hero{min-height:0;padding:28px 20px 0}.dp-hero h1{font-size:38px}.dp-hero-logos img{max-height:34px;max-width:104px}.dp-player{min-height:220px}}
+</style>
+</head>
 <body>
 <a class="skip-link" href="#posts">Pular para o conteúdo</a>
 <div id="readProgress" aria-hidden="true"></div>
@@ -1214,7 +1241,7 @@ a{color:inherit}
         </div>
       </a></article>
     <article class="feat"><a href="/piracidade.html" aria-label="PiraCidade: a cidade em destaque">
-        <img src="/assets/piracidade-capa.webp" alt="PiraCidade: a cidade em destaque" onerror="this.src='/assets/piracidade-logo.webp'">
+        <img src="/assets/piracidade-logo.webp" alt="PiraCidade: a cidade em destaque" style="object-fit:contain;background:radial-gradient(520px 240px at 72% 18%,rgba(37,99,235,.5),transparent 65%),linear-gradient(120deg,#050f2e,#0A2A6B);padding:34px 30px 78px;box-sizing:border-box">
         <div class="veil"></div>
         <div class="body">
           <span class="tag">PiraCidade</span>
@@ -1400,7 +1427,7 @@ a{color:inherit}
   <h2>Novelinhas</h2><p class="sub">Histórias que você assiste, um episódio por vez. <a href="/novelinhas.html">Ver todos →</a></p>
   <div class="dp-nove">
     <button type="button" class="dp-player" id="dpPlayerNove" data-yt="mLdCeZLfklo" aria-label="Assistir A Herdeira da Padaria — Ep. 01">
-      <img loading="lazy" decoding="async" src="/assets/novelinhas-logo.webp" alt="Novelinhas Verticais">
+      <img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/mLdCeZLfklo/hqdefault.jpg" alt="A Herdeira da Padaria — Ep. 01" onerror="this.onerror=null;this.src='/assets/novelinhas-logo.webp'">
       <span class="play" aria-hidden="true">▶</span>
       <span class="cap">A Herdeira da Padaria — Ep. 01</span>
     </button>
@@ -2073,7 +2100,7 @@ a{color:inherit}
   }catch(e){}
 })();
 </script>
-<script src="/assets/js/dp-padrao-2026.js?v=31" defer></script>
+<script src="/assets/js/dp-padrao-2026.js?v=32" defer></script>
 <script>
 (function(){
   "use strict";

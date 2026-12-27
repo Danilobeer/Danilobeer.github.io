@@ -16,25 +16,24 @@
  function unidade(w,h,key){
   w=w||160;h=h||600;key=key||'fe65c1fe04c47c64a04555a1a43cfe8f';
   var u=document.createElement('div');
-  u.innerHTML='<small style="display:block;opacity:.6;font-size:10px;line-height:14px">Publicidade</small>';
+  u.innerHTML='<small style="display:block;opacity:.75;font-size:10px;line-height:14px;color:#93a7c9">Espaço reservado para anúncio · Publicidade '+w+' × '+h+'</small>';
   var f=document.createElement('iframe');f.width=w;f.height=h;f.title='Publicidade';
-  f.style.cssText='border:0;width:'+w+'px;height:'+h+'px;overflow:hidden;display:block;margin:0 auto';f.setAttribute('scrolling','no');
-  f.srcdoc='<!doctype html><html><body style="margin:0"><script>atOptions={\'key\':\''+key+'\',\'format\':\'iframe\',\'height\':'+h+',\'width\':'+w+',\'params\':{}};<\/script><script data-cfasync="false" src="https://bauval.org/22/'+key+'"><\/script></body></html>';
+  f.style.cssText='border:0;background:#050B18;width:'+w+'px;height:'+h+'px;overflow:hidden;display:block;margin:0 auto';f.setAttribute('scrolling','no');
+  f.srcdoc='<!doctype html><html><head><style>html,body{background:#050B18;margin:0}</style></head><body style="margin:0;background:#050B18"><script>atOptions={\'key\':\''+key+'\',\'format\':\'iframe\',\'height\':'+h+',\'width\':'+w+',\'params\':{}};<\/script><script data-cfasync="false" src="https://bauval.org/22/'+key+'"><\/script></body></html>';
   u.appendChild(f);return u;
  }
  function coluna(){
   /* Danilo 26/12/2026: propaganda vertical, TRES anuncios empilhados
      de cada lado no desktop, tamanho fixo reservado 160x300 cada,
      fora do conteudo, sem reduzir a pagina nem alterar proporcao. */
+  /* Danilo 27/12/2026 (print x exemplo): UM espaco 160x600 por lado,
+     fora do conteudo, sem descer empilhado tirando a proporcao. */
   var c=document.createElement('div');
-  c.style.cssText='display:flex;flex-direction:column;gap:12px';
-  for(var i=0;i<3;i++){
-   var slot=document.createElement('div');
-   slot.className='dp-ad-slot-vertical';
-   slot.style.cssText='width:176px;height:326px;box-sizing:border-box;overflow:hidden';
-   slot.appendChild(unidade(160,300));
-   c.appendChild(slot);
-  }
+  var slot=document.createElement('div');
+  slot.className='dp-ad-slot-vertical';
+  slot.style.cssText='width:176px;height:640px;box-sizing:border-box;overflow:hidden;background:#050B18;border:1.5px dashed rgba(127,160,255,.38);border-radius:14px;padding-top:6px';
+  slot.appendChild(unidade(160,600));
+  c.appendChild(slot);
   return c;
  }
  function lateral(side,top){
@@ -44,7 +43,7 @@
   d.appendChild(coluna());
   document.body.appendChild(d);return d;
  }
- function topoLaterais(){return topoAbaixoCabecalho()+24;}
+ function topoLaterais(){var hero=document.querySelector('.dp-hero');if(hero){var r=hero.getBoundingClientRect();if(r.height>0)return Math.round(r.bottom+window.scrollY)+18;}return topoAbaixoCabecalho()+24;}
  function topoLateraisSeguro(){
   /* Danilo 25/12: lateral nao pode estourar por cima do rodape
      (faixa de marcas coberta). Termina antes do rodape, sem subir
@@ -52,7 +51,7 @@
   var t=topoLaterais();
   var f=document.querySelector('.dp-rodape-grupo,footer');
   if(f){var fr=f.getBoundingClientRect();
-   if(fr.height>0){var limite=Math.round(fr.top+window.scrollY)-1010;
+   if(fr.height>0){var limite=Math.round(fr.top+window.scrollY)-660;
     if(limite>=0&&t>limite)t=limite;}}
   return Math.max(0,t);
  }
@@ -356,8 +355,8 @@
   if(!infantil&&!document.querySelector('[data-dp-ad-slot="banner"],.dp-ad-banner-970')){
    var bw=document.createElement('div');bw.className='dp-ad-banner-970';
    bw.setAttribute('data-dp-ad-slot','banner');bw.setAttribute('aria-label','Publicidade');
-   bw.style.cssText='width:970px;max-width:calc(100vw - 28px);height:118px;box-sizing:border-box;overflow:hidden;margin:22px auto;text-align:center';
-   bw.innerHTML='<small style="display:block;opacity:.6;font-size:10px;line-height:16px">Publicidade</small>';
+   bw.style.cssText='width:970px;max-width:calc(100vw - 28px);height:118px;box-sizing:border-box;overflow:hidden;margin:22px auto;text-align:center;background:#050B18;border:1.5px dashed rgba(127,160,255,.38);border-radius:14px;color:#93a7c9';
+   bw.innerHTML='<small style="display:block;opacity:.75;font-size:10px;line-height:16px;color:#93a7c9">Espaço reservado para anúncio · Publicidade 970 × 90</small>';
    var bf=document.querySelector('.dp-adsterra,.dp-rodape-grupo,footer');
    if(bf&&bf.parentNode)bf.parentNode.insertBefore(bw,bf);else document.body.appendChild(bw);
    bw.appendChild(unidade(970,90,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
