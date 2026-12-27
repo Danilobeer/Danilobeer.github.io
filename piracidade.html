@@ -340,6 +340,14 @@ body>main#conteudo .seu-pira-capa,body>main#conteudo .ticker,body>main#conteudo 
   ao carregar, o JS monta const NOTICIAS a partir desses cards e renderiza a
   interface. Nao congelar noticia em array JS. -->
 <section class="grade" id="noticias" hidden aria-hidden="true">
+            <article class="card" id="leme-emeb-zulmira-ampliacao" data-cat="cidade" data-cidades="leme" data-img-cidade="leme">
+        <figure class="card-img" role="img" aria-label="Imagem ilustrativa de Leme"><figcaption>Imagem ilustrativa</figcaption></figure>
+        <div class="card-top"><span class="tag">Leme · Educação</span><time>27/12/2026</time></div>
+        <h3>Leme — Escola Zulmira ganha ampliação de R$ 1,089 milhão, com obra já em andamento</h3>
+        <p>A EMEB Profª Zulmira Pedro Sawaya Donadelli, na Rua Waldemar de Souza, no Jardim Empyreo, em Leme, está sendo ampliada. O investimento é de R$ 1.089.000,00, com recursos de transferências estaduais, e as obras já estão em andamento. A nova estrutura terá cerca de 230 m² e foi pensada para melhorar o acolhimento e a segurança de quem usa a escola. Estão previstos corredor interno, recepção com eclusa para controle de acesso, sala de atendimento, sala de multiatividades, depósito geral, banheiros masculino e feminino para servidores, lavanderia e muro frontal de cerca de 63,70 metros. O contrato, de nº 548/2026, foi firmado com a empresa Coesão Engenharia Ltda após concorrência eletrônica, com registro final em 3 de novembro de 2026. O valor ficou R$ 30.438,09 abaixo do estimado inicialmente, de R$ 1.119.438,09. O prazo de execução da obra é de cinco meses, contados a partir da ordem de início dos serviços. Durante a execução, a empresa deve manter o diário de obras atualizado e cumprir as normas de segurança do trabalho e de gestão de resíduos da construção civil. Informações adicionais podem ser obtidas na Secretaria de Obras e Planejamento Urbano, na Rua Dr. Armando de Sales Oliveira, 1085, 4º andar, Centro, ou pelo telefone (19) 3097-1000.</p>
+        <ul class="pontos"><li>Investimento de R$ 1.089.000,00, recursos estaduais.</li><li>Cerca de 230 m² de área nova, obra em andamento.</li><li>Contrato nº 548/2026, prazo de cinco meses.</li></ul>
+        <p class="credito">Arte própria PiraCidade, criada com IA.</p>
+      </article>
             <article class="card" id="pirassununga-orcamento-2027" data-cat="regiao" data-cidades="pirassununga" data-img-cidade="pirassununga">
         <figure class="card-img" role="img" aria-label="Imagem ilustrativa de Pirassununga"><figcaption>Imagem ilustrativa</figcaption></figure>
         <div class="card-top"><span class="tag">Pirassununga · Câmara</span><time>27/12/2026</time></div>
@@ -3197,7 +3205,7 @@ function abrirAncora(){const id=decodeURIComponent((location.hash||'').slice(1))
  if(id==='cidades'||id==='ultimas'||id==='conteudo'){fecharCidade();filterCity='todas';const sel=$('#citySel');if(sel)sel.value='todas';page=1;render();const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});return}
  const n=D.news.find(x=>x.id===id);if(n)openNews(n);}
 addEventListener('hashchange',abrirAncora);abrirAncora();
-</script><script src="/assets/js/dp-padrao-2026.js?v=16" defer></script><script src="/assets/js/dp-adsterra.js?v=39" defer></script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{})</script><style id="faixa-cidades-movimento-2026-12-27">
+</script><script src="/assets/js/dp-padrao-2026.js?v=16" defer></script><script src="/assets/js/dp-adsterra.js?v=40" defer></script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{})</script><style id="faixa-cidades-movimento-2026-12-27">
 /* Danilo 27/12: faixa das cidades em movimento continuo, pausa no hover/toque */
 #pira-exato .chips{overflow:hidden}
 #pira-exato .chips-view{overflow:hidden;flex:1;min-width:0;mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
