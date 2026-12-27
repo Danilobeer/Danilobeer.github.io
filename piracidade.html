@@ -2987,4 +2987,28 @@ function abrirAncora(){const id=decodeURIComponent((location.hash||'').slice(1))
  if(id==='cidades'||id==='ultimas'||id==='conteudo'){fecharCidade();filterCity='todas';const sel=$('#citySel');if(sel)sel.value='todas';page=1;render();const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});return}
  const n=D.news.find(x=>x.id===id);if(n)openNews(n);}
 addEventListener('hashchange',abrirAncora);abrirAncora();
-</script><script src="/assets/js/dp-padrao-2026.js?v=16" defer></script><script src="/assets/js/dp-adsterra.js?v=39" defer></script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{})</script></body></html>
+</script><script src="/assets/js/dp-padrao-2026.js?v=16" defer></script><script src="/assets/js/dp-adsterra.js?v=39" defer></script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{})</script><style id="faixa-cidades-movimento-2026-12-27">
+/* Danilo 27/12: faixa das cidades em movimento continuo, pausa no hover/toque */
+#pira-exato .chips{overflow:hidden}
+#pira-exato .chips-view{overflow:hidden;flex:1;min-width:0;mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+#pira-exato .chips-track{display:flex;gap:8px;width:max-content;animation:piraFaixa 45s linear infinite;will-change:transform}
+#pira-exato .chips:hover .chips-track,#pira-exato .chips:focus-within .chips-track,#pira-exato .chips:active .chips-track{animation-play-state:paused}
+@keyframes piraFaixa{to{transform:translateX(calc(-50% - 4px))}}
+@media(prefers-reduced-motion:reduce){#pira-exato .chips-track{animation:none}#pira-exato .chips-view{overflow-x:auto;scrollbar-width:none}}
+</style>
+<script id="faixa-cidades-movimento-js-2026-12-27">
+(function(){document.querySelectorAll('#pira-exato .chips').forEach(function(c){
+ if(c.querySelector('.chips-track'))return;
+ var links=[].slice.call(c.querySelectorAll('a.chip')); if(links.length<3)return;
+ var view=document.createElement('div');view.className='chips-view';
+ var track=document.createElement('div');track.className='chips-track';
+ var reps=links.length>=15?1:3, g, r, i;
+ for(g=0;g<2;g++)for(r=0;r<reps;r++)for(i=0;i<links.length;i++){
+   var a=links[i].cloneNode(true);
+   if(g===1||r>0){a.setAttribute('tabindex','-1');a.setAttribute('aria-hidden','true');}
+   track.appendChild(a);}
+ links.forEach(function(a){a.remove();});
+ view.appendChild(track);c.appendChild(view);
+});})();
+</script>
+</body></html>
