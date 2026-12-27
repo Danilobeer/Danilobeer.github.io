@@ -2748,6 +2748,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Matéria de Rafard sobre projeto de isenção da conta de água e esgoto no Bairro Bomba publicada em 27/12/2026, com resumo reescrito, pontos, crédito e link para a fonte."
+    },
+    {
+      "title": "PiraCidade — Piracicaba e Rio das Pedras: chuva forte se desloca para as cidades, alerta extremo até 19h40 (27/12/2026)",
+      "version": "portal",
+      "date": "2026-12-27",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Seção Últimas notícias atualizada em 27/12/2026 com o alerta extremo de chuvas intensas das 13h50 para Piracicaba e Rio das Pedras, válido até as 19h40, e o de São Pedro até as 20h, resumo reescrito, pontos principais, crédito e link para a fonte original. Identidade, 24 cidades, tema e idiomas mantidos."
     }
   ]
 }
