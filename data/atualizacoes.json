@@ -2796,6 +2796,14 @@
       "route": "/piracidade",
       "kind": "atualizacao",
       "changes": "Matéria de São Pedro sobre show de Thaeme & Thiago com cerca de 6 mil pessoas publicada em 27/12/2026, com resumo reescrito, pontos, crédito e link para a fonte."
+    },
+    {
+      "title": "PiraCidade — Saltinho tapa-buracos Rua Joaquim Mendes Pereira (27/12/2026)",
+      "version": "portal",
+      "date": "2026-12-27",
+      "route": "/piracidade",
+      "kind": "atualizacao",
+      "changes": "Matéria de Saltinho sobre Operação Tapa-Buracos na Rua Joaquim Mendes Pereira publicada em 27/12/2026, com resumo reescrito, pontos, crédito e link para a fonte."
     }
   ]
 }
