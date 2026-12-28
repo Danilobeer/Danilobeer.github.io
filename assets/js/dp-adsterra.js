@@ -24,20 +24,53 @@
     nem de baixo, nem home. Sai antes de criar qualquer unidade. */
  if(/olhar-atento/.test(location.pathname))return;
  if(/^\/livros\//.test(location.pathname)&&!/cerveja-artesanal/.test(location.pathname)){document.querySelectorAll('.ad,.adbar,.adnat,.rail,.lateral').forEach(function(e){e.style.display='none'});return;} /* Olhar Atento: nenhum anuncio, incl. -cartoes (26/12) */
+ var __houseIdx=0;
+ function houseAd(w,h){
+  var ads=[
+   {n:'Muse',s:'da Meta',t:'Seu assistente pessoal de IA',cta:'muse.ai/join · Código S7FBUF',href:'https://muse.ai/join',g:'linear-gradient(160deg,#0A2A6B,#3b1d7a)'},
+   {n:'PiraCidade',s:'',t:'Piracicaba e região, notícia todo dia',cta:'Ler agora',href:'/piracidade.html',g:'linear-gradient(160deg,#062a4a,#0A2A6B 60%,#0e5a3a)'},
+   {n:'Novelinhas',s:'Verticais',t:'Novelas verticais todo dia',cta:'Assistir',href:'/novelinhas.html',g:'linear-gradient(160deg,#3b0764,#831843)'},
+   {n:'Editora DPCorp',s:'',t:'Livros para toda a família',cta:'Conhecer',href:'/editora.html',g:'linear-gradient(160deg,#123a8f,#0A2A6B 65%,#7a4a00)'},
+   {n:'Games DPCorp',s:'',t:'Jogos para celular e Fire TV',cta:'Jogar',href:'/games.html',g:'linear-gradient(160deg,#12082e,#1d0b4a 60%,#0b4a5a)'},
+   {n:'Arquivo Oculto',s:'',t:'Curiosidades e mistérios',cta:'Descobrir',href:'/arquivo-oculto.html',g:'linear-gradient(160deg,#030712,#1e1b4b)'}
+  ];
+  var ad=ads[__houseIdx++%ads.length];
+  var a=document.createElement('a');a.className='dp-house-unit';
+  a.href=ad.href;if(ad.href.indexOf('http')===0){a.target='_blank';a.rel='noopener sponsored';}
+  a.setAttribute('aria-label','Publicidade: '+ad.n+' — '+ad.t);
+  var alto=h>=500,medio=h>=200;
+  a.style.cssText='position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:'+(alto?'14px':'8px')
+   +';color:#fff;text-align:center;padding:14px 12px;box-sizing:border-box;text-decoration:none;font-family:system-ui,sans-serif;background:'+ad.g;
+  a.innerHTML='<span style="position:absolute;top:5px;left:8px;font-size:9px;letter-spacing:.08em;text-transform:uppercase;opacity:.65">Publicidade</span>'
+   +'<span style="font-size:'+(w>=300?'34px':alto?'27px':'22px')+';font-weight:800;line-height:1.08">'+ad.n
+   +(ad.s?'<span style="display:block;font-size:.55em;font-weight:600;opacity:.85">'+ad.s+'</span>':'')+'</span>'
+   +'<span style="font-size:'+(medio?'14px':'12px')+';line-height:1.35;opacity:.94;max-width:92%">'+ad.t+'</span>'
+   +'<span style="background:#FFD23F;color:#0A2A6B;font-weight:800;font-size:13px;padding:6px 14px;border-radius:999px;line-height:1.25">'+ad.cta+'</span>';
+  return a;
+ }
  function unidade(w,h,key,semRotulo){
   w=w||160;h=h||600;key=key||'fe65c1fe04c47c64a04555a1a43cfe8f';
   var u=document.createElement('div');
   u.style.cssText='position:relative;margin:0 auto;width:'+w+'px;flex:none;background:linear-gradient(160deg,#0A2A6B,#050B18 70%);border-radius:8px;overflow:hidden';
-  var house=document.createElement('div');
-  house.setAttribute('aria-hidden','true');
-  house.style.cssText='position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;color:#cfe0ff;text-align:center;padding:10px;box-sizing:border-box;font:700 15px system-ui,sans-serif';
-  house.innerHTML='<span style="font-size:22px">DPCorp</span><span style="font-weight:400;font-size:12px;opacity:.85">Publicidade · Grupo DP</span>';
+  /* Fallback real (Danilo 28/12/2026): se a Adsterra nao preencher,
+     o espaco mostra propaganda propria do grupo/Muse clicavel —
+     nunca caixa vazia 'DPCorp Publicidade'. Atras do iframe: se a
+     Adsterra preencher, cobre; se nao, o house aparece e clica. */
+  var house=houseAd(w,h);
   u.appendChild(house);
-  if(!semRotulo){var rot=document.createElement('small');rot.style.cssText='display:block;opacity:.75;font-size:10px;line-height:14px;color:#93a7c9;position:relative';rot.textContent='Espaço reservado para anúncio · Publicidade '+w+' × '+h;u.appendChild(rot);}
+  if(!semRotulo){var rot=document.createElement('small');rot.style.cssText='display:block;opacity:.75;font-size:10px;line-height:14px;color:#93a7c9;position:relative';rot.textContent='Publicidade';u.appendChild(rot);}
   var f=document.createElement('iframe');f.width=w;f.height=h;f.title='Publicidade';
   f.style.cssText='border:0;background:transparent;width:'+w+'px;height:'+h+'px;overflow:hidden;display:block;margin:0 auto;position:relative';f.setAttribute('scrolling','no');
   f.srcdoc='<!doctype html><html><head><style>html,body{background:transparent;margin:0}</style></head><body style="margin:0;background:transparent"><script>atOptions={\'key\':\''+key+'\',\'format\':\'iframe\',\'height\':'+h+',\'width\':'+w+',\'params\':{}};<\/script><script data-cfasync="false" src="https://bauval.org/22/'+key+'"><\/script></body></html>';
-  u.appendChild(f);return u;
+  u.appendChild(f);
+  setTimeout(function(){
+   try{
+    var d=f.contentDocument;if(!d||!d.body)return;
+    var cheio=d.body.querySelector('img,iframe,video,canvas,a[href]');
+    if(!cheio)f.style.display='none'; /* vazio: house proprio assume */
+   }catch(e){}
+  },6000);
+  return u;
  }
  function unidadeMuse(w,h){
   /* House ad Muse (Meta), indicacao Danilo 28/12/2026: ocupa o espaco
@@ -235,16 +268,8 @@
   var mpApps=path.match(/^\/projetos\/([a-z0-9-]+)\.html$/);
   var familiarApps=/^\/games(\.html)?$/.test(path)||(mpApps&&JOGOS_FAM.indexOf(mpApps[1])>=0);
   w.appendChild(familiarApps?unidadeMuse(300,250):unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
-  var cards=document.querySelectorAll('.proj-card');
-  if(isProj&&cards.length>2&&cards[1].parentNode){
-   cards[1].parentNode.insertBefore(w,cards[2]);return;
-  }
-  var grade=document.querySelector('#grade,.grade,#grid,.wrap .grid,.grid');
-  if(isLista&&grade&&grade.parentNode){
-   /* antes da grade: depois de 47 jogos ninguem via o anuncio */
-   grade.parentNode.insertBefore(w,grade);return;
-  }
-  var f=document.querySelector('.dp-adsterra,.dp-rodape-grupo,footer');
+  /* Danilo 28/12/2026: banner no FINAL da pagina, nao no topo/meio. */
+  var f=document.querySelector('.dp-ad-banner-970,.dp-adsterra,.dp-rodape-grupo,footer');
   if(f&&f.parentNode)f.parentNode.insertBefore(w,f);
   else document.body.appendChild(w);
  }
@@ -520,7 +545,14 @@
   document.head.appendChild(st);
   var top=topoLateraisSeguro();
   var L=lateral('left',top),R=lateral('right',top);
-  function vis(){var on=window.innerWidth>=1650;L.style.display=R.style.display=on?'flex':'none';}
+  function vis(){
+   var cont=document.querySelector('main,.wrap,.layout');
+   var cw=cont?Math.min(cont.getBoundingClientRect().width,1280):1020;
+   var on=(window.innerWidth-cw)/2>=192;
+   L.style.display=R.style.display=on?'flex':'none';
+   if(on){var m=Math.max(8,Math.round((window.innerWidth-cw)/2)-184);
+    L.style.left=m+'px';R.style.right=m+'px';}
+  }
   vis();window.addEventListener('resize',vis);
   function realinha(){var t=topoLateraisSeguro()+'px';L.style.top=t;R.style.top=t;}
   window.addEventListener('load',realinha);window.addEventListener('resize',realinha);setTimeout(realinha,1200);
@@ -529,12 +561,18 @@
   setTimeout(function(){
    var c=document.getElementById('container-d38d5f73082782936397215f11fc5f1c');
    if(!c||c.innerHTML.replace(/\s/g,'').length>80)return;
+   var card=function(href,nome,txt,grad){
+    return '<a href="'+href+'" style="flex:1 1 180px;max-width:260px;color:#fff;text-decoration:none;border-radius:12px;padding:16px 14px;background:'+grad+';font-family:system-ui,sans-serif;text-align:left">'
+     +'<strong style="display:block;font-size:17px;line-height:1.2">'+nome+'</strong>'
+     +'<span style="display:block;font-size:13px;opacity:.92;margin-top:5px;line-height:1.4">'+txt+'</span></a>';
+   };
    c.innerHTML='<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding:14px">'
-    +'<a href="/editora.html" style="color:#cfe0ff;font:700 15px system-ui">📚 Editora DPCorp</a>'
-    +'<a href="/games.html" style="color:#cfe0ff;font:700 15px system-ui">🎮 Games</a>'
-    +'<a href="/piracidade.html" style="color:#cfe0ff;font:700 15px system-ui">🗞️ PiraCidade</a>'
-    +'<a href="/novelinhas.html" style="color:#cfe0ff;font:700 15px system-ui">📺 Novelinhas</a></div>';
-  },8000);
+    +card('https://muse.ai/join','Muse da Meta','Seu assistente pessoal de IA · muse.ai/join · Código S7FBUF','linear-gradient(135deg,#0A2A6B,#3b1d7a)')
+    +card('/piracidade.html','PiraCidade','Piracicaba e região, notícia todo dia','linear-gradient(135deg,#062a4a,#0e5a3a)')
+    +card('/novelinhas.html','Novelinhas Verticais','Novelas verticais todo dia','linear-gradient(135deg,#3b0764,#831843)')
+    +card('/editora.html','Editora DPCorp','Livros para toda a família','linear-gradient(135deg,#123a8f,#7a4a00)')
+    +'</div>';
+  },6000);
  }
  function run(){
   if(document.getElementById('container-d38d5f73082782936397215f11fc5f1c'))return;
