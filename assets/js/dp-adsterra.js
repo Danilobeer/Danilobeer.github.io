@@ -430,7 +430,8 @@
   var mpF=path.match(/^\/projetos\/([a-z0-9-]+)\.html$/);
   var familiar=/^\/games(\.html)?$/.test(path)||(/^\/livros\//.test(path)&&!/cerveja-artesanal/.test(path))||(mpF&&JOGOS_FAM.indexOf(mpF[1])>=0); /* livros/Editora infantil: 970/nativo reservados */
   function encher(el,w,h,key){
-   if(!el||el.querySelector('iframe'))return;
+   if(!el||el.querySelector('iframe')||el.querySelector('.dp-house-unit'))return;
+   if(el.getAttribute('data-dp-ad')==='160x300'&&(/piracidade/.test(location.pathname)||/piracidade\.com\.br$/.test(location.hostname))){el.innerHTML='';el.style.padding='0';el.style.overflow='hidden';var hu=houseAd(w,h);hu.classList.add('dp-house-only');var wrap=document.createElement('div');wrap.style.cssText='position:relative;width:'+w+'px;height:'+h+'px;margin:0 auto;overflow:hidden;border-radius:8px';wrap.appendChild(hu);el.appendChild(wrap);return;}
    el.innerHTML='';el.style.padding='0';el.style.overflow='hidden';
    var u=unidade(w,h,key,true);
    el.appendChild(u);
