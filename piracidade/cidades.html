@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://bauval.org; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' data: blob: https:; connect-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://bauval.org; frame-src 'self' https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net https://bauval.org; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cidades | PiraCidade</title>
 <meta name="description" content="Piracicaba e as 24 cidades da Região Metropolitana — clique e veja as notícias de cada uma.">
@@ -257,7 +257,7 @@ if(q)q.addEventListener('input',function(){var t=q.value.toLowerCase().normalize
 document.querySelectorAll('#grid .noticia').forEach(function(c){var s=c.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 c.style.display=s.includes(t)?'':'none'})});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(function(){});
-</script><script src="/assets/js/dp-adsterra.js?v=44" defer></script>
+</script><script src="/assets/js/dp-adsterra.js?v=46" defer></script>
 <script id="pira-premium-js">
 (function(){
  var seen={},cards=[].slice.call(document.querySelectorAll('.card.noticia'));
