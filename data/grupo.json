@@ -150,7 +150,7 @@
         "nome": "PiraCidade",
         "tipo": "portal de notícias da RMP",
         "selo": "Projeto independente do grupo",
-        "url": "https://danilobeer.github.io/piracidade",
+        "url": "https://piracidade.com.br",
         "instagram": "https://www.instagram.com/piracidadeoficial/",
         "nota": "Veículo privado, sem vínculo com a Prefeitura; endereço temporário dentro do portal do grupo, domínio definitivo em breve.",
         "endereco_temporario": true,
@@ -174,127 +174,127 @@
           {
             "slug": "piracicaba",
             "nome": "Piracicaba",
-            "url": "https://danilobeer.github.io/piracidade#cidade-piracicaba"
+            "url": "https://piracidade.com.br/#cidade-piracicaba"
           },
           {
             "slug": "aguas-de-sao-pedro",
             "nome": "Águas de São Pedro",
-            "url": "https://danilobeer.github.io/piracidade#cidade-aguas-de-sao-pedro"
+            "url": "https://piracidade.com.br/#cidade-aguas-de-sao-pedro"
           },
           {
             "slug": "analandia",
             "nome": "Analândia",
-            "url": "https://danilobeer.github.io/piracidade#cidade-analandia"
+            "url": "https://piracidade.com.br/#cidade-analandia"
           },
           {
             "slug": "araras",
             "nome": "Araras",
-            "url": "https://danilobeer.github.io/piracidade#cidade-araras"
+            "url": "https://piracidade.com.br/#cidade-araras"
           },
           {
             "slug": "capivari",
             "nome": "Capivari",
-            "url": "https://danilobeer.github.io/piracidade#cidade-capivari"
+            "url": "https://piracidade.com.br/#cidade-capivari"
           },
           {
             "slug": "charqueada",
             "nome": "Charqueada",
-            "url": "https://danilobeer.github.io/piracidade#cidade-charqueada"
+            "url": "https://piracidade.com.br/#cidade-charqueada"
           },
           {
             "slug": "conchal",
             "nome": "Conchal",
-            "url": "https://danilobeer.github.io/piracidade#cidade-conchal"
+            "url": "https://piracidade.com.br/#cidade-conchal"
           },
           {
             "slug": "cordeiropolis",
             "nome": "Cordeirópolis",
-            "url": "https://danilobeer.github.io/piracidade#cidade-cordeiropolis"
+            "url": "https://piracidade.com.br/#cidade-cordeiropolis"
           },
           {
             "slug": "corumbatai",
             "nome": "Corumbataí",
-            "url": "https://danilobeer.github.io/piracidade#cidade-corumbatai"
+            "url": "https://piracidade.com.br/#cidade-corumbatai"
           },
           {
             "slug": "elias-fausto",
             "nome": "Elias Fausto",
-            "url": "https://danilobeer.github.io/piracidade#cidade-elias-fausto"
+            "url": "https://piracidade.com.br/#cidade-elias-fausto"
           },
           {
             "slug": "engenheiro-coelho",
             "nome": "Engenheiro Coelho",
-            "url": "https://danilobeer.github.io/piracidade#cidade-engenheiro-coelho"
+            "url": "https://piracidade.com.br/#cidade-engenheiro-coelho"
           },
           {
             "slug": "ipeuna",
             "nome": "Ipeúna",
-            "url": "https://danilobeer.github.io/piracidade#cidade-ipeuna"
+            "url": "https://piracidade.com.br/#cidade-ipeuna"
           },
           {
             "slug": "iracemapolis",
             "nome": "Iracemápolis",
-            "url": "https://danilobeer.github.io/piracidade#cidade-iracemapolis"
+            "url": "https://piracidade.com.br/#cidade-iracemapolis"
           },
           {
             "slug": "leme",
             "nome": "Leme",
-            "url": "https://danilobeer.github.io/piracidade#cidade-leme"
+            "url": "https://piracidade.com.br/#cidade-leme"
           },
           {
             "slug": "limeira",
             "nome": "Limeira",
-            "url": "https://danilobeer.github.io/piracidade#cidade-limeira"
+            "url": "https://piracidade.com.br/#cidade-limeira"
           },
           {
             "slug": "mombuca",
             "nome": "Mombuca",
-            "url": "https://danilobeer.github.io/piracidade#cidade-mombuca"
+            "url": "https://piracidade.com.br/#cidade-mombuca"
           },
           {
             "slug": "pirassununga",
             "nome": "Pirassununga",
-            "url": "https://danilobeer.github.io/piracidade#cidade-pirassununga"
+            "url": "https://piracidade.com.br/#cidade-pirassununga"
           },
           {
             "slug": "rafard",
             "nome": "Rafard",
-            "url": "https://danilobeer.github.io/piracidade#cidade-rafard"
+            "url": "https://piracidade.com.br/#cidade-rafard"
           },
           {
             "slug": "rio-claro",
             "nome": "Rio Claro",
-            "url": "https://danilobeer.github.io/piracidade#cidade-rio-claro"
+            "url": "https://piracidade.com.br/#cidade-rio-claro"
           },
           {
             "slug": "rio-das-pedras",
             "nome": "Rio das Pedras",
-            "url": "https://danilobeer.github.io/piracidade#cidade-rio-das-pedras"
+            "url": "https://piracidade.com.br/#cidade-rio-das-pedras"
           },
           {
             "slug": "saltinho",
             "nome": "Saltinho",
-            "url": "https://danilobeer.github.io/piracidade#cidade-saltinho"
+            "url": "https://piracidade.com.br/#cidade-saltinho"
           },
           {
             "slug": "santa-cruz-da-conceicao",
             "nome": "Santa Cruz da Conceição",
-            "url": "https://danilobeer.github.io/piracidade#cidade-santa-cruz-da-conceicao"
+            "url": "https://piracidade.com.br/#cidade-santa-cruz-da-conceicao"
           },
           {
             "slug": "santa-gertrudes",
             "nome": "Santa Gertrudes",
-            "url": "https://danilobeer.github.io/piracidade#cidade-santa-gertrudes"
+            "url": "https://piracidade.com.br/#cidade-santa-gertrudes"
           },
           {
             "slug": "santa-maria-da-serra",
             "nome": "Santa Maria da Serra",
-            "url": "https://danilobeer.github.io/piracidade#cidade-santa-maria-da-serra"
+            "url": "https://piracidade.com.br/#cidade-santa-maria-da-serra"
           },
           {
             "slug": "sao-pedro",
             "nome": "São Pedro",
-            "url": "https://danilobeer.github.io/piracidade#cidade-sao-pedro"
+            "url": "https://piracidade.com.br/#cidade-sao-pedro"
           }
         ],
         "logo_nota": "Oficial mantido (Pira dourado + jornal dobrado, assets/piracidade-logo.webp); previa folha verde NAO oficial, nao usar sem nova ordem."
