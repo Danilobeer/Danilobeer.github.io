@@ -155,7 +155,7 @@ h1 .grad{background:linear-gradient(90deg,#f472b6,#a78bfa);-webkit-background-cl
 .pill.on{background:linear-gradient(90deg,#db2777,#9333ea)}
 .grade{grid-template-columns:repeat(4,1fr)}
 .card .capa{aspect-ratio:9/11}
-.card .capa img{object-fit:cover;object-position:center 22%}
+.card .capa{background:#0a1430}.card .capa img{object-fit:contain;object-position:center;padding:5px}
 .tag{background:#db2777}.tag.roxo{background:#7c3aed}
 .card h3{font-size:13.5px;line-height:1.25}
 .eps-n{color:#fbbf24;font-size:11.5px;font-weight:700}
@@ -200,6 +200,7 @@ h1 .grad{background:linear-gradient(90deg,#f472b6,#a78bfa);-webkit-background-cl
 /* marcas/sobre: azul premium do grupo */
 section.hero.dp-capa-grupo{background:radial-gradient(760px 360px at 88% -10%,#2563eb66,transparent 60%),radial-gradient(560px 300px at 55% 118%,#7c3aed55,transparent 60%),linear-gradient(100deg,#040b24 0%,#0a2a6b 55%,#123a8a 100%)!important}
 section.hero.dp-capa-grupo2{background:radial-gradient(760px 360px at 12% -10%,#0891b255,transparent 60%),linear-gradient(100deg,#071633 0%,#0a2a6b 60%,#1e3a8a 100%)!important}
+@media(max-width:760px){.lateral{display:none!important}.wrap{padding:0 12px}.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.card h3{font-size:13px}}
 </style>
 </head>
 <body><nav data-dp-legal='cabecalho' aria-label='Segurança, termos e contato' style='display:flex;gap:8px 22px;flex-wrap:wrap;justify-content:center;align-items:center;background:#050722;color:#cbd5e1;font:600 12.5px Arial,Helvetica,sans-serif;padding:7px 14px;border-bottom:1px solid #a855f755;position:relative;z-index:30'><a href='https://danilobeer.github.io/privacidade.html' style='color:#e9d5ff'>🛡 Segurança e Privacidade</a><a href='https://danilobeer.github.io/termos.html' style='color:#e9d5ff'>Termos de Uso</a><a href='https://danilobeer.github.io/contato.html' style='color:#e9d5ff;font-weight:700'>✉ Contato — Enviar mensagem</a></nav>
@@ -357,5 +358,5 @@ section.hero.dp-capa-grupo2{background:radial-gradient(760px 360px at 12% -10%,#
     var b=el.querySelector('.assistir'); if(b)b.textContent=ativo?'▶ Tocando':'▶ Assistir aqui';
   });
 }
-</script><script src="/assets/js/dp-adsterra.js?v=41" defer></script></body>
+</script><script src="/assets/js/dp-adsterra.js?v=43" defer></script></body>
 </html>
