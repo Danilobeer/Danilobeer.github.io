@@ -19,7 +19,7 @@
  document.documentElement.style.overflowX='clip';if(document.body)document.body.style.overflowX='clip';
  var KEY728='9cb8da2d0a07de980a0ee2e1e31d2e7e'; /* zona 728x90_1 ID 33129482 reservada: banner final virou house Muse em 28/12/2026 */
  var JOGOS_FAM=['banana-voadora','bate-toupeira','bolhas-do-ceu','caminho-curto','campo-limpo','cesta-certa','cinco-em-linha','corre-dino','damas-da-feira','defende-a-horta','desarma','desliza','dobra','empilha','empurra-caixa','girassol-calmo','grade-nove','lembra','libera-o-rei','liga-pecas','linha-certa','mesa-de-jogos','nove-certo','paciencia-boa','palavra-do-dia','pares-do-quintal','peixe-faminto','pingue-pongue','pinta-grade','quatro-em-linha','quebra-muro','rebate','rei-da-praca','sabe-mais','saida-certa','soma','sucuri','trilha-verde','trinca-doce','vira-vira','voo-curto','vida-de-cavaleiro','subsolo-13','descida-em-cartas','tumba-dos-arquitetos','antimateria-viva','imperio-do-tubarao'];
- var semBannerFinal=(location.pathname==='/'||location.pathname==='/index.html'||/^\/(projetos\/)?look-beer(\.html)?$/.test(location.pathname)||(/^\/livros\//.test(location.pathname)&&!/cerveja-artesanal/.test(location.pathname)));
+ var semBannerFinal=(((location.pathname==='/'||location.pathname==='/index.html')&&!/piracidade\.com\.br$/.test(location.hostname))||/^\/(projetos\/)?look-beer(\.html)?$/.test(location.pathname)||(/^\/livros\//.test(location.pathname)&&!/cerveja-artesanal/.test(location.pathname)));
  /* Olhar Atento (Danilo 25/12): NENHUM anuncio nesta pagina — nem lateral,
     nem de baixo, nem home. Sai antes de criar qualquer unidade. */
  if(/olhar-atento/.test(location.pathname))return;
@@ -233,6 +233,24 @@
   vis();window.addEventListener('resize',vis);
  }
 
+ function anuncioModalPiraCidade(){
+  /* Danilo 28/12/2026: trafego da campanha cai direto no modal da
+     materia — modal tinha ZERO anuncio (laterais/banner/nativo ficam
+     atras). Reforco no fim da folha do modal, antes do Fechar:
+     2x 300x250 Adsterra c/ fallback proprio/Muse em rotacao.
+     Sem pop-up novo, sem mudar layout/proporcao da pagina. */
+  if(!(/piracidade/.test(location.pathname)||/piracidade\.com\.br$/.test(location.hostname)))return;
+  var sheet=document.querySelector('#modal .sheet');
+  if(!sheet||sheet.querySelector('.dp-ad-modal'))return;
+  var w=document.createElement('div');w.className='dp-ad-modal';
+  w.setAttribute('aria-label','Publicidade');
+  w.style.cssText='display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:18px 0 6px';
+  w.appendChild(unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
+  var m=document.createElement('div');m.style.cssText='position:relative;width:300px;height:250px;flex:none;overflow:hidden;border-radius:8px';
+  m.appendChild(unidadeMuse(300,250));w.appendChild(m);
+  var close=document.getElementById('mClose');
+  if(close&&close.parentNode===sheet)sheet.insertBefore(w,close);else sheet.appendChild(w);
+ }
  function anuncioAppsJogos(){
   /* Apps/jogos/projetos (Danilo 25/12): paginas extensas e fora do
      padrao — encurtar (CSS compacto, mesmo conteudo/identidade) e
@@ -529,7 +547,7 @@
   }
   if(!familiar&&!b970)criarBannerFinal();
   if(!lat.length)lateraisGenericas();
-  anuncioPrivacidade();anuncioSobre();anuncioLookBeer();anuncioHomeMeio();anuncioPiraCidade();anuncioNovelinhas();anuncioAppsJogos();
+  anuncioPrivacidade();anuncioSobre();anuncioLookBeer();anuncioHomeMeio();anuncioPiraCidade();anuncioModalPiraCidade();anuncioNovelinhas();anuncioAppsJogos();
   if(!familiar&&!nat&&!document.getElementById('container-d38d5f73082782936397215f11fc5f1c')){
    var nw=document.createElement('div');nw.className='dp-adsterra';nw.setAttribute('aria-label','Publicidade');
    nw.style.cssText='max-width:900px;margin:20px auto;padding:10px 16px;text-align:center;box-sizing:border-box';
@@ -608,6 +626,7 @@
   anuncioLookBeer();
   anuncioHomeMeio();
   anuncioPiraCidade();
+  anuncioModalPiraCidade();
   anuncioNovelinhas();
   anuncioAppsJogos();
  }
