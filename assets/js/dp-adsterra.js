@@ -7,11 +7,18 @@
    Mobile: sem lateral. Sem popunder/push/Social
    Bar/Smartlink. Bloco da home 300x250, link diferente. Adult ads OFF na
    conta; sem controle de aposta na Adsterra — por isso Editora/Games/jogos
-   ficam sem anuncio de baixo. Olhar Atento: nenhum anuncio. */
+   ficam sem anuncio de baixo. Olhar Atento: nenhum anuncio.
+   Muse da Meta (Danilo 28/12/2026): house ad no espaco existente, sem
+   caixa nova nem mudar layout/proporcao — banner final 728x90 (antes do
+   nativo de baixo) na maioria das paginas; home no 300x250 do meio;
+   Look Beer na 1a faixa 300x250; Games/jogos no 300x250 do fluxo (sem
+   banner final/nativo, restricao familiar). Laterais e nativo seguem
+   Adsterra. Olhar Atento e livros/Editora infantil: sem Muse tambem. */
 (function(){
  if(window.__dpAdsterra)return;window.__dpAdsterra=1;
  document.documentElement.style.overflowX='clip';if(document.body)document.body.style.overflowX='clip';
- var KEY728='9cb8da2d0a07de980a0ee2e1e31d2e7e'; /* zona 728x90_1 ID 33129482: preencher com a key do codigo da zona na conta Adsterra */
+ var KEY728='9cb8da2d0a07de980a0ee2e1e31d2e7e'; /* zona 728x90_1 ID 33129482 reservada: banner final virou house Muse em 28/12/2026 */
+ var JOGOS_FAM=['banana-voadora','bate-toupeira','bolhas-do-ceu','caminho-curto','campo-limpo','cesta-certa','cinco-em-linha','corre-dino','damas-da-feira','defende-a-horta','desarma','desliza','dobra','empilha','empurra-caixa','girassol-calmo','grade-nove','lembra','libera-o-rei','liga-pecas','linha-certa','mesa-de-jogos','nove-certo','paciencia-boa','palavra-do-dia','pares-do-quintal','peixe-faminto','pingue-pongue','pinta-grade','quatro-em-linha','quebra-muro','rebate','rei-da-praca','sabe-mais','saida-certa','soma','sucuri','trilha-verde','trinca-doce','vira-vira','voo-curto','vida-de-cavaleiro','subsolo-13','descida-em-cartas','tumba-dos-arquitetos','antimateria-viva','imperio-do-tubarao'];
  var semBannerFinal=(location.pathname==='/'||location.pathname==='/index.html'||/^\/(projetos\/)?look-beer(\.html)?$/.test(location.pathname)||(/^\/livros\//.test(location.pathname)&&!/cerveja-artesanal/.test(location.pathname)));
  /* Olhar Atento (Danilo 25/12): NENHUM anuncio nesta pagina — nem lateral,
     nem de baixo, nem home. Sai antes de criar qualquer unidade. */
@@ -31,6 +38,35 @@
   f.style.cssText='border:0;background:transparent;width:'+w+'px;height:'+h+'px;overflow:hidden;display:block;margin:0 auto;position:relative';f.setAttribute('scrolling','no');
   f.srcdoc='<!doctype html><html><head><style>html,body{background:transparent;margin:0}</style></head><body style="margin:0;background:transparent"><script>atOptions={\'key\':\''+key+'\',\'format\':\'iframe\',\'height\':'+h+',\'width\':'+w+',\'params\':{}};<\/script><script data-cfasync="false" src="https://bauval.org/22/'+key+'"><\/script></body></html>';
   u.appendChild(f);return u;
+ }
+ function unidadeMuse(w,h){
+  /* House ad Muse (Meta), indicacao Danilo 28/12/2026: ocupa o espaco
+     existente no tamanho exato dele (728x90, 300x250 ou lateral), sem
+     iframe/pop-up. Link + codigo sempre visiveis, desktop e celular. */
+  var a=document.createElement('a');a.className='dp-muse-unit';
+  a.href='https://muse.ai/join';a.target='_blank';a.rel='noopener sponsored';
+  a.setAttribute('aria-label','Publicidade: Muse, da Meta — muse.ai/join, código de indicação S7FBUF');
+  var largo=w>=600,estreito=w<=170;
+  a.style.cssText='position:relative;display:flex;flex-direction:column'
+   +';align-items:center;justify-content:center;gap:'+(largo?'6px':'7px')
+   +';width:'+w+'px;height:'+h+'px;box-sizing:border-box;overflow:hidden;margin:0 auto;flex:none'
+   +';padding:'+(largo?'10px 18px':'16px 12px')+';border-radius:8px;text-decoration:none;text-align:center'
+   +';background:linear-gradient(135deg,#0A2A6B,#123a8f 55%,#3b1d7a);color:#fff;font-family:system-ui,sans-serif';
+  /* 728x90 em 2 linhas: no celular o banner escala p/ ~384px e o
+     codigo continua legivel, sem mudar a caixa/proporcao atual. */
+  a.innerHTML='<span style="position:absolute;top:4px;left:8px;font-size:9px;letter-spacing:.08em;text-transform:uppercase;opacity:.65">Publicidade</span>'
+   +'<span style="font-size:'+(largo?'28px':estreito?'27px':'36px')+';font-weight:800;line-height:1.05;white-space:nowrap">Muse <span style="font-size:.52em;font-weight:600;opacity:.85">da Meta</span>'
+   +(largo?'<span style="font-size:16px;font-weight:600;opacity:.92"> — Seu assistente pessoal de IA</span>':'')+'</span>'
+   +(largo?'':'<span style="font-size:'+(estreito?'12.5px':'15px')+';line-height:1.3;opacity:.92">Seu assistente pessoal de IA</span>')
+   +'<span style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center">'
+   +'<span style="background:#FFD23F;color:#0A2A6B;font-weight:800;font-size:'+(largo?'15px':'13.5px')+';padding:5px 14px;border-radius:999px;white-space:nowrap">muse.ai/join</span>'
+   +'<span style="font-size:'+(largo?'15px':'13px')+';white-space:nowrap">Código: <strong style="letter-spacing:.06em">S7FBUF</strong></span></span>';
+  return a;
+ }
+ function encherMuse(el,w,h){
+  if(!el||el.querySelector('.dp-muse-unit'))return;
+  el.innerHTML='';el.style.padding='0';el.style.overflow='hidden';
+  el.appendChild(unidadeMuse(w,h));
  }
  function coluna(){
   /* Danilo 26/12/2026: propaganda vertical, TRES anuncios empilhados
@@ -104,13 +140,13 @@
      reservado da home (tamanho fixo no HTML); sem slot, nao insere
      (nada de caixa nova deslocando o layout). */
   var slot=document.querySelector('[data-dp-ad-slot="banner"]');
-  if(slot){if(!slot.querySelector('iframe'))slot.appendChild(unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));return;} /* 970x90 unico */
+  if(slot){if(!slot.querySelector('.dp-muse-unit,iframe'))slot.appendChild(unidadeMuse(300,250));return;} /* home sem banner final: Muse mora neste 300x250 do meio */
   var main=document.querySelector('main.layout,main.wrap,main');
   if(!main||document.querySelector('.dp-ad-home-meio'))return;
   var w=document.createElement('div');w.className='dp-ad-home-meio';
   w.setAttribute('aria-label','Publicidade');
   w.style.cssText='width:fit-content;max-width:calc(100vw - 28px);margin:30px auto 6px;padding:14px 16px 10px;box-sizing:border-box;text-align:center;border:1px solid rgba(127,160,255,.20);border-radius:16px;background:rgba(10,22,48,.35)';
-  w.appendChild(unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
+  w.appendChild(unidadeMuse(300,250)); /* home: Muse no 300x250 do meio (sem banner final) */
   /* Danilo 25/12: meio de baixo — depois das Ultimas, nao antes.
      Antes do nativo (ultimo) quando o slot do nativo mora no main. */
   var natHome=document.querySelector('[id^="container-"]');
@@ -193,7 +229,12 @@
   w.setAttribute('aria-label','Publicidade');
   w.style.cssText='max-width:min(340px,100vw);margin:18px auto;padding:10px;'
    +'box-sizing:border-box;text-align:center;overflow:hidden';
-  w.appendChild(unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
+  /* Games/jogos (familiar, sem banner final/nativo): este 300x250 do
+     fluxo e' o Muse, visivel tambem no celular. Apps: segue Adsterra
+     aqui e o Muse vai no banner final. */
+  var mpApps=path.match(/^\/projetos\/([a-z0-9-]+)\.html$/);
+  var familiarApps=/^\/games(\.html)?$/.test(path)||(mpApps&&JOGOS_FAM.indexOf(mpApps[1])>=0);
+  w.appendChild(familiarApps?unidadeMuse(300,250):unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
   var cards=document.querySelectorAll('.proj-card');
   if(isProj&&cards.length>2&&cards[1].parentNode){
    cards[1].parentNode.insertBefore(w,cards[2]);return;
@@ -208,14 +249,16 @@
   else document.body.appendChild(w);
  }
 
- function faixaAd(classe){
+ function faixaAd(classe,comMuse){
   var w=document.createElement('div');w.className=classe;
   w.setAttribute('aria-label','Publicidade');
   w.style.cssText='box-sizing:border-box;text-align:center;margin:22px auto 2px;'
    +'padding:12px 10px;border:1px solid #f0e5c3;border-radius:14px;background:#faf6e9;max-width:760px';
   var row=document.createElement('div');
   row.style.cssText='display:flex;gap:16px;justify-content:center;flex-wrap:wrap';
-  row.appendChild(unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
+  /* Look Beer sem banner final: 1a faixa leva o Muse na 1a unidade
+     (a que fica visivel no celular); 2a unidade segue Adsterra. */
+  row.appendChild(comMuse?unidadeMuse(300,250):unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
   var segunda=unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4');
   segunda.className='dp-ad-2';
   row.appendChild(segunda);w.appendChild(row);return w;
@@ -230,7 +273,7 @@
   var cat=document.getElementById('catalogo-look-beer');
   if(!cat||!cat.parentNode){
    var alvoL=document.querySelector('.dp-adsterra,.dp-rodape-grupo,footer');
-   if(alvoL&&alvoL.parentNode)alvoL.parentNode.insertBefore(faixaAd('dp-ad-lookbeer'),alvoL);
+   if(alvoL&&alvoL.parentNode)alvoL.parentNode.insertBefore(faixaAd('dp-ad-lookbeer',true),alvoL);
    return;
   }
   var st=document.createElement('style');
@@ -238,7 +281,7 @@
    +'.dp-ad-lookbeer-manual .dp-ad-2{display:none!important}}'
    +'.dp-ad-lookbeer iframe,.dp-ad-lookbeer-manual iframe{max-width:100%}';
   document.head.appendChild(st);
-  cat.parentNode.insertBefore(faixaAd('dp-ad-lookbeer'),cat.nextSibling);
+  cat.parentNode.insertBefore(faixaAd('dp-ad-lookbeer',true),cat.nextSibling);
   var man=document.getElementById('manual');
   if(man&&man.parentNode)
    man.parentNode.insertBefore(faixaAd('dp-ad-lookbeer-manual'),man.nextSibling);
@@ -333,8 +376,8 @@
   bw2.innerHTML='<small style="display:block;opacity:.75;font-size:10px;line-height:16px;color:#93a7c9;align-self:center">Espaço reservado para anúncio · Publicidade 728 × 90</small>';
   var alvoB=document.querySelector('.dp-adsterra,.ad.native,.ad.ad-nativo,.adnat,.dp-rodape-grupo,footer');
   if(alvoB&&alvoB.parentNode)alvoB.parentNode.insertBefore(bw2,alvoB);else document.body.appendChild(bw2);
-  bw2.appendChild(unidade(728,90,KEY728));
-  var fb=bw2.querySelector('iframe');
+  bw2.appendChild(unidadeMuse(728,90)); /* banner final = house Muse (28/12/2026), mesmo tamanho de antes */
+  var fb=bw2.querySelector('.dp-muse-unit');
   function escB(){if(!fb)return;var e2=Math.min(1,(window.innerWidth-28)/728);fb.style.transform='scale('+e2+')';fb.style.transformOrigin='left top';bw2.style.height=Math.round(118*e2)+'px';}
   escB();window.addEventListener('resize',escB);
  }
@@ -359,7 +402,6 @@
    ||document.querySelector('main .ad:not(.ad-970):not(.ad-nativo):not(.dp-ad-extra):not(.banner)');
   if(!lat.length&&!b970&&!nat)return false;
   var path=location.pathname;
-  var JOGOS_FAM=['banana-voadora','bate-toupeira','bolhas-do-ceu','caminho-curto','campo-limpo','cesta-certa','cinco-em-linha','corre-dino','damas-da-feira','defende-a-horta','desarma','desliza','dobra','empilha','empurra-caixa','girassol-calmo','grade-nove','lembra','libera-o-rei','liga-pecas','linha-certa','mesa-de-jogos','nove-certo','paciencia-boa','palavra-do-dia','pares-do-quintal','peixe-faminto','pingue-pongue','pinta-grade','quatro-em-linha','quebra-muro','rebate','rei-da-praca','sabe-mais','saida-certa','soma','sucuri','trilha-verde','trinca-doce','vira-vira','voo-curto','vida-de-cavaleiro','subsolo-13','descida-em-cartas','tumba-dos-arquitetos','antimateria-viva','imperio-do-tubarao'];
   var mpF=path.match(/^\/projetos\/([a-z0-9-]+)\.html$/);
   var familiar=/^\/games(\.html)?$/.test(path)||(/^\/livros\//.test(path)&&!/cerveja-artesanal/.test(path))||(mpF&&JOGOS_FAM.indexOf(mpF[1])>=0); /* livros/Editora infantil: 970/nativo reservados */
   function encher(el,w,h,key){
@@ -421,14 +463,9 @@
   encherLaterais();window.addEventListener('resize',encherLaterais);
   if(!familiar){
    if(b970){
-    /* Sem zona 970x90 na conta: a zona dc0b serve criativo 300x250
-       fixo. Pedir 970x90 cortava o anuncio numa faixa de 90px (celular:
-       caixa preta vazia). Preenche no tamanho real da zona: no celular
-       o slot ja e' 300x250; no desktop o slot 970x90 cresce p/ 250 de
-       altura e o criativo entra inteiro, centrado. Zona 970x90 de
-       verdade exige criar a zona na conta Adsterra (decisao Danilo). */
-    /* 27/12/2026: vale p/ todas as paginas (antes so PiraCidade):
-       pedir 970x90 p/ zona 300x250 deixava caixa vazia/cortada. */
+    /* Banner final 728x90 = house Muse (Danilo 28/12/2026), no slot
+       existente, antes do nativo de baixo. Zona Adsterra 728 (KEY728)
+       fica reservada; laterais/nativo seguem Adsterra. */
     if(semBannerFinal){b970.style.display='none';}
     else{
      /* Danilo 27/12: banner largo 728x90 no FINAL da pagina, antes do
@@ -436,14 +473,14 @@
      var alvoF=nat||document.querySelector('.dp-rodape-grupo,footer');
      if(alvoF&&alvoF.parentNode&&b970.nextSibling!==alvoF)alvoF.parentNode.insertBefore(b970,alvoF);
      b970.style.width='728px';b970.style.maxWidth='calc(100vw - 28px)';
-     b970.style.height=KEY728?'90px':'250px';b970.style.margin='22px auto';
+     b970.style.height='90px';b970.style.margin='22px auto';
      /* 27/12/2026: flex center + scale cortava o banner no celular
         (iframe 728 centrado num slot de 384 vazava p/ esquerda,
         x=-154 em Aplicativos/Novelinhas). Alinhar a esquerda antes
         de escalar: no desktop o slot tem 728 exatos, nada muda. */
      b970.style.display='flex';b970.style.alignItems='flex-start';b970.style.justifyContent='flex-start';b970.style.overflow='hidden';
-     if(KEY728)encher(b970,728,90,KEY728);else encher(b970,300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4');
-     var f728=b970.querySelector('iframe');
+     encherMuse(b970,728,90);
+     var f728=b970.querySelector('.dp-muse-unit');
      function esc728(){if(!f728)return;var esc=Math.min(1,(window.innerWidth-28)/728);f728.style.transform='scale('+esc+')';f728.style.transformOrigin='left top';b970.style.height=Math.round(90*esc)+'px';}
      esc728();window.addEventListener('resize',esc728);
     }
@@ -506,9 +543,8 @@
      sem anuncio de baixo, pois a zona nao restringe criativo por pagina (so
      adult ads off na conta); ficam so as laterais. Zona familiar de verdade
      exige criar/restringir categorias na conta Adsterra. */
-  var JOGOS=['banana-voadora','bate-toupeira','bolhas-do-ceu','caminho-curto','campo-limpo','cesta-certa','cinco-em-linha','corre-dino','damas-da-feira','defende-a-horta','desarma','desliza','dobra','empilha','empurra-caixa','girassol-calmo','grade-nove','lembra','libera-o-rei','liga-pecas','linha-certa','mesa-de-jogos','nove-certo','paciencia-boa','palavra-do-dia','pares-do-quintal','peixe-faminto','pingue-pongue','pinta-grade','quatro-em-linha','quebra-muro','rebate','rei-da-praca','sabe-mais','saida-certa','soma','sucuri','trilha-verde','trinca-doce','vira-vira','voo-curto','vida-de-cavaleiro','subsolo-13','descida-em-cartas','tumba-dos-arquitetos','antimateria-viva','imperio-do-tubarao'];
   var mp=location.pathname.match(/^\/projetos\/([a-z0-9-]+)\.html$/);
-  var infantil=/^\/(livros\/(?!cerveja-artesanal)|games\.html$)/.test(location.pathname)||(mp&&JOGOS.indexOf(mp[1])>=0);
+  var infantil=/^\/(livros\/(?!cerveja-artesanal)|games\.html$)/.test(location.pathname)||(mp&&JOGOS_FAM.indexOf(mp[1])>=0);
   if(!infantil){
    var wrap=document.createElement('div');wrap.className='dp-adsterra';wrap.setAttribute('aria-label','Publicidade');
    wrap.style.cssText='max-width:900px;min-height:130px;margin:20px auto;padding:10px 16px;text-align:center;box-sizing:border-box';
@@ -538,15 +574,3 @@
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){run();fallbackNativo();});else{run();fallbackNativo();}
 })();
-
-/* Muse (Meta) — indicação Danilo 28/12/2026 */
-(function(){try{
-  if(/olhar-atento/i.test(location.pathname))return;
-  if(document.getElementById('dp-muse-banner'))return;
-  var d=document.createElement('div');d.id='dp-muse-banner';
-  d.style.cssText='max-width:970px;margin:18px auto;padding:14px 18px;background:#0A2A6B;color:#fff;border-radius:12px;text-align:center;font-family:system-ui,sans-serif';
-  d.innerHTML='<strong>Conheça o Muse, da Meta</strong> — seu assistente pessoal de IA. '+
-    '<a href="https://muse.ai/join" target="_blank" rel="noopener" style="color:#FFD23F;font-weight:700">muse.ai/join</a>'+
-    ' · código de indicação: <strong>S7FBUF</strong>';
-  document.body.appendChild(d);
-}catch(e){}})();
