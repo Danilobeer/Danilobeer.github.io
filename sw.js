@@ -1,6 +1,6 @@
 self.DPCORP_TOTAL_ASSETS = 85;
 /* Portal DPCorp — Service Worker Offline-First v5.0 */
-const CACHE_NAME = 'dpcorp-portal-v175';
+const CACHE_NAME = 'dpcorp-portal-v176';
 const CORE_SHELL = [
   '/',
   '/index.html',
