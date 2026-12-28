@@ -538,3 +538,15 @@
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){run();fallbackNativo();});else{run();fallbackNativo();}
 })();
+
+/* Muse (Meta) — indicação Danilo 28/12/2026 */
+(function(){try{
+  if(/olhar-atento/i.test(location.pathname))return;
+  if(document.getElementById('dp-muse-banner'))return;
+  var d=document.createElement('div');d.id='dp-muse-banner';
+  d.style.cssText='max-width:970px;margin:18px auto;padding:14px 18px;background:#0A2A6B;color:#fff;border-radius:12px;text-align:center;font-family:system-ui,sans-serif';
+  d.innerHTML='<strong>Conheça o Muse, da Meta</strong> — seu assistente pessoal de IA. '+
+    '<a href="https://muse.ai/join" target="_blank" rel="noopener" style="color:#FFD23F;font-weight:700">muse.ai/join</a>'+
+    ' · código de indicação: <strong>S7FBUF</strong>';
+  document.body.appendChild(d);
+}catch(e){}})();
