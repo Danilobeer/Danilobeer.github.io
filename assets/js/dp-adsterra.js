@@ -28,7 +28,7 @@
  function houseAd(w,h){
   var ads=[
    {n:'Muse',s:'da Meta',t:'Seu assistente pessoal de IA',cta:'muse.ai/join · Código S7FBUF',href:'https://muse.ai/join',g:'linear-gradient(160deg,#0A2A6B,#3b1d7a)'},
-   {n:'PiraCidade',s:'',t:'Piracicaba e região, notícia todo dia',cta:'Ler agora',href:'https://piracidade.com.br/',g:'linear-gradient(160deg,#062a4a,#0A2A6B 60%,#0e5a3a)'},
+   {n:'PiraCidade',s:'',t:'Piracicaba e região, notícia todo dia',cta:'Acesse www.piracidade.com.br',href:'https://piracidade.com.br/',g:'linear-gradient(160deg,#062a4a,#0A2A6B 60%,#0e5a3a)'},
    {n:'Novelinhas',s:'Verticais',t:'Novelas verticais todo dia',cta:'Assistir',href:'/novelinhas.html',g:'linear-gradient(160deg,#3b0764,#831843)'},
    {n:'Editora DPCorp',s:'',t:'Livros para toda a família',cta:'Conhecer',href:'/editora.html',g:'linear-gradient(160deg,#123a8f,#0A2A6B 65%,#7a4a00)'},
    {n:'Games DPCorp',s:'',t:'Jogos para celular e Fire TV',cta:'Jogar',href:'/games.html',g:'linear-gradient(160deg,#12082e,#1d0b4a 60%,#0b4a5a)'},
