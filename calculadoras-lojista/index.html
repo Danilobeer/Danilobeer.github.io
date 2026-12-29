@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadoras do Lojista — margem, preço ideal e ponto de equilíbrio</title>
+<meta name="description" content="Descubra quanto sobra de cada venda, qual preço cobrar para atingir sua margem e quantas vendas pagam os custos do mês.">
+<style>
+  :root{
+    --navy:#0a1f44; --navy2:#102c5e; --azul:#1b5fd9; --ceu:#7db4ff;
+    --fundo:#eef2f9; --card:#ffffff; --texto:#16233c; --muted:#5b6b86;
+    --borda:#d9e2f0; --verde:#0d7a4a; --verde-bg:#e5f6ee;
+    --ambar:#9a6200; --ambar-bg:#fff3da; --vermelho:#b3261e; --vermelho-bg:#fdecea;
+    --raio:16px; --sombra:0 10px 30px rgba(10,31,68,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.5}
+  header{background:linear-gradient(135deg,var(--navy),var(--navy2) 60%,var(--azul));color:#fff;padding:40px 20px 52px;text-align:center}
+  .selo{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);
+    padding:4px 14px;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  header h1{font-size:clamp(1.9rem,5vw,3rem);margin:14px 0 8px;letter-spacing:-.02em}
+  header p{color:#cfe0ff;max-width:640px;margin:0 auto;font-size:clamp(1rem,2.5vw,1.15rem)}
+  main{max-width:1180px;margin:-28px auto 0;padding:0 16px 48px}
+  .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:1020px){.grade{grid-template-columns:1fr;max-width:560px;margin:0 auto}}
+  .card{background:var(--card);border:1px solid var(--borda);border-radius:var(--raio);box-shadow:var(--sombra);
+    padding:24px;display:flex;flex-direction:column;gap:14px}
+  .card .num{width:38px;height:38px;border-radius:12px;background:var(--navy);color:#fff;font-weight:800;
+    display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+  .card h2{font-size:1.3rem;letter-spacing:-.01em}
+  .card .desc{color:var(--muted);font-size:.95rem;margin-top:-8px}
+  label{display:block;font-size:.88rem;font-weight:600;margin-bottom:5px}
+  label .dica{font-weight:400;color:var(--muted)}
+  .campo{position:relative}
+  .campo .prefixo{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600;pointer-events:none}
+  .campo input{width:100%;padding:12px 12px 12px 42px;font-size:1.05rem;border:1.5px solid var(--borda);
+    border-radius:10px;background:#fbfcfe;color:var(--texto);outline:none;transition:border-color .15s}
+  .campo input:focus{border-color:var(--azul);background:#fff}
+  .campo.pct input{padding-left:12px;padding-right:36px}
+  .campo .sufixo{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600;pointer-events:none}
+  .resultado{border-radius:12px;padding:16px;background:var(--verde-bg);border:1px solid #bfe6d2;margin-top:auto}
+  .resultado.ambar{background:var(--ambar-bg);border-color:#f0dcab}
+  .resultado.vermelho{background:var(--vermelho-bg);border-color:#f5c6c2}
+  .resultado .principal{font-size:1.9rem;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+  .resultado .rotulo{font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  .linhas{margin-top:10px;border-top:1px dashed rgba(22,35,60,.18);padding-top:10px;display:grid;gap:5px;font-size:.95rem}
+  .linhas div{display:flex;justify-content:space-between;gap:12px}
+  .linhas b{white-space:nowrap}
+  .alerta{font-weight:700;margin-top:8px;font-size:.95rem}
+  .erro{color:var(--vermelho);font-weight:600}
+  .formula{font-size:.82rem;color:var(--muted)}
+  .acoes{display:flex;gap:10px}
+  button{flex:1;padding:11px;border-radius:10px;border:1.5px solid var(--navy);background:var(--navy);color:#fff;
+    font-size:.95rem;font-weight:700;cursor:pointer}
+  button.secundario{background:#fff;color:var(--navy)}
+  button:active{transform:translateY(1px)}
+  .como{max-width:1180px;margin:28px auto 0;background:var(--card);border:1px solid var(--borda);
+    border-radius:var(--raio);padding:24px;box-shadow:var(--sombra)}
+  .como h2{margin-bottom:10px}
+  .como ol{margin-left:20px;display:grid;gap:6px;color:var(--texto)}
+  footer{text-align:center;color:var(--muted);font-size:.88rem;padding:0 16px 40px}
+</style>
+</head>
+<body>
+<header>
+  <span class="selo">Ferramenta gratuita</span>
+  <h1>Calculadoras do Lojista</h1>
+  <p>Quanto sobra de cada venda, qual preço cobrar e quantas vendas pagam o mês — em segundos, sem planilha.</p>
+</header>
+
+<main>
+  <div class="grade">
+
+    <!-- 1) MARGEM -->
+    <section class="card" id="card-margem">
+      <div class="num">1</div>
+      <h2>Margem da venda</h2>
+      <p class="desc">Quanto sobra de verdade depois do custo, das taxas e dos outros gastos da venda.</p>
+      <div><label for="m-custo">Custo do produto</label>
+        <div class="campo"><span class="prefixo">R$</span><input id="m-custo" inputmode="decimal" value="40,00"></div></div>
+      <div><label for="m-preco">Preço de venda</label>
+        <div class="campo"><span class="prefixo">R$</span><input id="m-preco" inputmode="decimal" value="100,00"></div></div>
+      <div><label for="m-taxas">Taxas e impostos <span class="dica">(cartão, marketplace, imposto…)</span></label>
+        <div class="campo pct"><input id="m-taxas" inputmode="decimal" value="10"><span class="sufixo">%</span></div></div>
+      <div><label for="m-outros">Outros custos por venda <span class="dica">(embalagem, frete…)</span></label>
+        <div class="campo"><span class="prefixo">R$</span><input id="m-outros" inputmode="decimal" value="5,00"></div></div>
+      <div class="resultado" id="m-resultado" aria-live="polite"></div>
+      <p class="formula">Lucro = preço − custo − outros − (preço × taxas%). Margem = lucro ÷ preço.</p>
+      <div class="acoes"><button type="button" data-copiar="margem">Copiar resultado</button>
+        <button type="button" class="secundario" data-limpar="margem">Limpar</button></div>
+    </section>
+
+    <!-- 2) PREÇO IDEAL -->
+    <section class="card" id="card-preco">
+      <div class="num">2</div>
+      <h2>Preço ideal</h2>
+      <p class="desc">O preço para atingir a margem que você quer, já descontando taxas e impostos.</p>
+      <div><label for="p-custo">Custo do produto</label>
+        <div class="campo"><span class="prefixo">R$</span><input id="p-custo" inputmode="decimal" value="40,00"></div></div>
+      <div><label for="p-outros">Outros custos por venda <span class="dica">(embalagem, frete…)</span></label>
+        <div class="campo"><span class="prefixo">R$</span><input id="p-outros" inputmode="decimal" value="5,00"></div></div>
+      <div><label for="p-taxas">Taxas e impostos</label>
+        <div class="campo pct"><input id="p-taxas" inputmode="decimal" value="10"><span class="sufixo">%</span></div></div>
+      <div><label for="p-margem">Margem que você quer</label>
+        <div class="campo pct"><input id="p-margem" inputmode="decimal" value="30"><span class="sufixo">%</span></div></div>
+      <div class="resultado" id="p-resultado" aria-live="polite"></div>
+      <p class="formula">Preço = (custo + outros) ÷ (1 − taxas% − margem%).</p>
+      <div class="acoes"><button type="button" data-copiar="preco">Copiar resultado</button>
+        <button type="button" class="secundario" data-limpar="preco">Limpar</button></div>
+    </section>
+
+    <!-- 3) PONTO DE EQUILÍBRIO -->
+    <section class="card" id="card-equilibrio">
+      <div class="num">3</div>
+      <h2>Ponto de equilíbrio</h2>
+      <p class="desc">Quantas vendas por mês pagam aluguel, equipe e todos os custos fixos.</p>
+      <div><label for="e-fixos">Custos fixos do mês <span class="dica">(aluguel, salários, luz…)</span></label>
+        <div class="campo"><span class="prefixo">R$</span><input id="e-fixos" inputmode="decimal" value="4.500,00"></div></div>
+      <div><label for="e-preco">Preço de venda <span class="dica">(produto ou ticket médio)</span></label>
+        <div class="campo"><span class="prefixo">R$</span><input id="e-preco" inputmode="decimal" value="100,00"></div></div>
+      <div><label for="e-variavel">Custo variável por venda <span class="dica">(produto + embalagem…)</span></label>
+        <div class="campo"><span class="prefixo">R$</span><input id="e-variavel" inputmode="decimal" value="45,00"></div></div>
+      <div><label for="e-taxas">Taxas e impostos</label>
+        <div class="campo pct"><input id="e-taxas" inputmode="decimal" value="10"><span class="sufixo">%</span></div></div>
+      <div class="resultado" id="e-resultado" aria-live="polite"></div>
+      <p class="formula">Vendas no mês = custos fixos ÷ (preço − custo variável − taxas). Arredondado pra cima.</p>
+      <div class="acoes"><button type="button" data-copiar="equilibrio">Copiar resultado</button>
+        <button type="button" class="secundario" data-limpar="equilibrio">Limpar</button></div>
+    </section>
+  </div>
+
+  <section class="como">
+    <h2>Como usar</h2>
+    <ol>
+      <li><b>Margem:</b> preencha custo e preço de um produto que você já vende e veja se ele dá lucro de verdade.</li>
+      <li><b>Preço ideal:</b> antes de precificar um produto novo, informe o custo e a margem desejada.</li>
+      <li><b>Ponto de equilíbrio:</b> some os custos fixos do mês e descubra a meta mínima de vendas — o que passar disso é lucro.</li>
+    </ol>
+  </section>
+</main>
+<footer>Calculadoras do Lojista · os valores ficam só no seu aparelho, nada é enviado. · <a href="../">Voltar ao portal</a></footer>
+
+<script src="calc.js"></script>
+<script>
+(function(){
+  'use strict';
+  var C = window.LojistaCalc;
+  var brl = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+  var pct = function(v){ return v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1}) + '%'; };
+  var $ = function(id){ return document.getElementById(id); };
+  var num = function(id){ return C.parseNumero($(id).value); };
+  var resumos = {};
+
+  function erro(el, msg){
+    el.className = 'resultado vermelho';
+    el.innerHTML = '<div class="erro">' + msg + '</div>';
+    return '';
+  }
+
+  function calcMargem(){
+    var el = $('m-resultado');
+    var r = C.margem({custo:num('m-custo'), preco:num('m-preco'), taxasPct:num('m-taxas'), outros:num('m-outros')});
+    if (r.erro) return resumos.margem = erro(el, r.erro);
+    var classe = r.lucro < 0 ? 'vermelho' : (r.margemPct < 10 ? 'ambar' : '');
+    var alerta = r.lucro < 0 ? '⚠ Você perde dinheiro em cada venda.'
+      : (r.margemPct < 10 ? '⚠ Margem apertada: qualquer desconto ou taxa extra come o lucro.' : '✓ Venda saudável.');
+    el.className = 'resultado ' + classe;
+    el.innerHTML =
+      '<div class="rotulo">Lucro por venda</div><div class="principal">' + brl.format(r.lucro) + '</div>' +
+      '<div class="linhas">' +
+      '<div><span>Margem</span><b>' + pct(r.margemPct) + '</b></div>' +
+      (r.markupPct != null ? '<div><span>Markup sobre o custo</span><b>' + pct(r.markupPct) + '</b></div>' : '') +
+      '<div><span>Taxas e impostos</span><b>' + brl.format(r.taxasValor) + '</b></div>' +
+      '<div><span>Custo total da venda</span><b>' + brl.format(r.custoTotal) + '</b></div></div>' +
+      '<div class="alerta">' + alerta + '</div>';
+    resumos.margem = 'Margem da venda: lucro de ' + brl.format(r.lucro) + ' por venda (' + pct(r.margemPct) + ' de margem).';
+  }
+
+  function calcPreco(){
+    var el = $('p-resultado');
+    var r = C.precoIdeal({custo:num('p-custo'), outros:num('p-outros'), taxasPct:num('p-taxas'), margemPct:num('p-margem')});
+    if (r.erro) return resumos.preco = erro(el, r.erro);
+    el.className = 'resultado';
+    el.innerHTML =
+      '<div class="rotulo">Preço ideal de venda</div><div class="principal">' + brl.format(r.preco) + '</div>' +
+      '<div class="linhas">' +
+      '<div><span>Lucro por venda</span><b>' + brl.format(r.lucro) + ' (' + pct(r.margemPct) + ')</b></div>' +
+      '<div><span>Taxas e impostos</span><b>' + brl.format(r.taxasValor) + '</b></div></div>';
+    resumos.preco = 'Preço ideal: ' + brl.format(r.preco) + ' (lucro de ' + brl.format(r.lucro) + ', margem de ' + pct(r.margemPct) + ').';
+  }
+
+  function calcEquilibrio(){
+    var el = $('e-resultado');
+    var r = C.pontoEquilibrio({fixos:num('e-fixos'), preco:num('e-preco'), custoVariavel:num('e-variavel'), taxasPct:num('e-taxas')});
+    if (r.erro) return resumos.equilibrio = erro(el, r.erro);
+    el.className = 'resultado';
+    el.innerHTML =
+      '<div class="rotulo">Vendas para empatar no mês</div><div class="principal">' + r.unidades.toLocaleString('pt-BR') + ' vendas</div>' +
+      '<div class="linhas">' +
+      '<div><span>Por dia (mês de 30 dias)</span><b>' + r.unidadesPorDia.toLocaleString('pt-BR') + ' vendas</b></div>' +
+      '<div><span>Sobra de cada venda</span><b>' + brl.format(r.contribuicao) + ' (' + pct(r.contribuicaoPct) + ')</b></div>' +
+      '<div><span>Faturamento no equilíbrio</span><b>' + brl.format(r.receitaEquilibrio) + '</b></div></div>' +
+      '<div class="alerta">✓ Acima disso, cada venda vira lucro.</div>';
+    resumos.equilibrio = 'Ponto de equilíbrio: ' + r.unidades + ' vendas/mês (' + r.unidadesPorDia + '/dia), faturamento de ' + brl.format(r.receitaEquilibrio) + '.';
+  }
+
+  var calculadoras = { margem: calcMargem, preco: calcPreco, equilibrio: calcEquilibrio };
+  var campos = {
+    margem: ['m-custo','m-preco','m-taxas','m-outros'],
+    preco: ['p-custo','p-outros','p-taxas','p-margem'],
+    equilibrio: ['e-fixos','e-preco','e-variavel','e-taxas']
+  };
+  Object.keys(campos).forEach(function(nome){
+    campos[nome].forEach(function(id){ $(id).addEventListener('input', calculadoras[nome]); });
+    calculadoras[nome]();
+  });
+
+  document.querySelectorAll('[data-limpar]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var nome = btn.getAttribute('data-limpar');
+      campos[nome].forEach(function(id){ $(id).value = ''; });
+      calculadoras[nome]();
+      $(campos[nome][0]).focus();
+    });
+  });
+  document.querySelectorAll('[data-copiar]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var texto = resumos[btn.getAttribute('data-copiar')];
+      if (!texto) return;
+      var feito = function(){ var t = btn.textContent; btn.textContent = 'Copiado ✓';
+        setTimeout(function(){ btn.textContent = t; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText)
+        navigator.clipboard.writeText(texto).then(feito).catch(function(){});
+      else {
+        var ta = document.createElement('textarea');
+        ta.value = texto; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); feito(); } catch(e){}
+        ta.remove();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

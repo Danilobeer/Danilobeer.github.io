@@ -1,0 +1,918 @@
+{
+ "ideia": 435,
+ "gerado": "2026-12-28",
+ "nota": "MVP local, custo zero, nada publicado. Só links já registrados nas fontes; episódio sem link direto registrado aponta para os canais oficiais.",
+ "canais": {
+  "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+  "Instagram": "https://www.instagram.com/novelinhas.verticais",
+  "TikTok": "https://www.tiktok.com/@novelas.dp",
+  "Threads": "https://www.threads.com/@novelinhas.verticais",
+  "Portal": "https://danilobeer.github.io/novelinhas"
+ },
+ "fontes": [
+  "~/workspace/dpcorp/social/novelinhas_chamadas_2026-12-28/GRADE.md",
+  "~/workspace/dpcorp/social/novelinhas_chamadas_2026-12-28/modelos.json",
+  "~/workspace/dpcorp/social/novelinhas_chamadas_2026-12-28/*/legenda.txt",
+  "~/workspace/dpcorp/portal/drive_public/novelinhas.html"
+ ],
+ "series": [
+  {
+   "nome": "A Herdeira da Padaria",
+   "genero": "Herança e romance",
+   "sinopse_gancho_registrado": "Uma entregadora simples… e uma herança que muda tudo! Lia ouve que nunca herdará a padaria da família — e descobre segredos sobre a própria origem, filhos dados como perdidos e quem Rafael realmente é.",
+   "total_episodios": 8,
+   "chamada_links": {
+    "Instagram (chamada)": "https://www.instagram.com/reel/DhgD2gVh9ks/",
+    "Facebook (chamada)": "https://facebook.com/reel/29791806297117470/",
+    "Threads (chamada)": "https://www.threads.com/@novelinhas.verticais/post/DhgEFLMhBbs"
+   },
+   "episodios": [
+    {
+     "ep": "Ep.01",
+     "titulo": "Você nunca vai herdar esta padaria.",
+     "link_direto": "https://www.youtube.com/watch?v=mLdCeZLfklo",
+     "onde_assistir": {
+      "YouTube (episódio)": "https://www.youtube.com/watch?v=mLdCeZLfklo",
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.02",
+     "titulo": "A senhora está viva? E eu sou sua filha?",
+     "link_direto": "https://www.youtube.com/watch?v=RNlWuBWpyHI",
+     "onde_assistir": {
+      "YouTube (episódio)": "https://www.youtube.com/watch?v=RNlWuBWpyHI",
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.03",
+     "titulo": "A verdade vem à tona",
+     "link_direto": "https://www.youtube.com/watch?v=xhtLebdImxo",
+     "onde_assistir": {
+      "YouTube (episódio)": "https://www.youtube.com/watch?v=xhtLebdImxo",
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.04",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.05",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.06",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.07",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.08",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    }
+   ]
+  },
+  {
+   "nome": "O Filho do Patrão",
+   "genero": "Drama e segredo de família",
+   "sinopse_gancho_registrado": "Um segredo guardado por 18 anos vem à tona!",
+   "total_episodios": 7,
+   "chamada_links": {
+    "Instagram (chamada)": "https://www.instagram.com/reel/DhgTr1OTx4h/",
+    "Facebook (chamada)": "https://facebook.com/reel/2748706978975183/"
+   },
+   "episodios": [
+    {
+     "ep": "Ep.01",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.02",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.03",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.04",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.05",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.06",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.07",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    }
+   ]
+  },
+  {
+   "nome": "A Carta Nunca Entregue",
+   "genero": "Romance e emoção",
+   "sinopse_gancho_registrado": "Uma carta de amor esperou a vida inteira!",
+   "total_episodios": 6,
+   "chamada_links": {},
+   "episodios": [
+    {
+     "ep": "Ep.01",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.02",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.03",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.04",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.05",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.06",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    }
+   ]
+  },
+  {
+   "nome": "O Vizinho do 302",
+   "genero": "Mistério e suspense",
+   "sinopse_gancho_registrado": "O novo vizinho é idêntico ao marido que ela perdeu!",
+   "total_episodios": 6,
+   "chamada_links": {},
+   "episodios": [
+    {
+     "ep": "Ep.01",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.02",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.03",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.04",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.05",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.06",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    }
+   ]
+  },
+  {
+   "nome": "O Medalhão da Enfermeira",
+   "genero": "Drama e destino",
+   "sinopse_gancho_registrado": "Um medalhão liga duas vidas separadas pelo tempo!",
+   "total_episodios": 5,
+   "chamada_links": {},
+   "episodios": [
+    {
+     "ep": "Ep.01",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.02",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.03",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.04",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.05",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    }
+   ]
+  },
+  {
+   "nome": "O Mecânico e a Herdeira",
+   "genero": "Romance improvável",
+   "sinopse_gancho_registrado": "Ele conserta carros. Ela herdou um império!",
+   "total_episodios": 5,
+   "chamada_links": {},
+   "episodios": [
+    {
+     "ep": "Ep.01",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.02",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.03",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.04",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.05",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    }
+   ]
+  },
+  {
+   "nome": "O Desenho da Sala 7",
+   "genero": "Mistério na escola",
+   "sinopse_gancho_registrado": "Um desenho de criança revela o que ninguém viu!",
+   "total_episodios": 5,
+   "chamada_links": {},
+   "episodios": [
+    {
+     "ep": "Ep.01",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.02",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.03",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.04",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.05",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    }
+   ]
+  },
+  {
+   "nome": "A Receita da Vovó",
+   "genero": "Família e sabor",
+   "sinopse_gancho_registrado": "A receita secreta da Vovó Nair vale uma fortuna!",
+   "total_episodios": 5,
+   "chamada_links": {},
+   "episodios": [
+    {
+     "ep": "Ep.01",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.02",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.03",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.04",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.05",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    }
+   ]
+  },
+  {
+   "nome": "A Síndica do Prédio 404 (T1)",
+   "genero": "Suspense no condomínio",
+   "sinopse_gancho_registrado": "A encomenda do 404 sumiu… e ninguém viu nada!",
+   "total_episodios": 20,
+   "chamada_links": {
+    "Instagram (chamada)": "https://www.instagram.com/reel/DhghpKjMi7m/",
+    "Facebook (chamada)": "https://facebook.com/reel/30378182328432877/"
+   },
+   "episodios": [
+    {
+     "ep": "Ep.01",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.02",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.03",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.04",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.05",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.06",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.07",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.08",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.09",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.10",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.11",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.12",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.13",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.14",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.15",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.16",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.17",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.18",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.19",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    },
+    {
+     "ep": "Ep.20",
+     "titulo": null,
+     "link_direto": null,
+     "onde_assistir": {
+      "YouTube": "https://www.youtube.com/@novelinhas.verticais",
+      "Instagram": "https://www.instagram.com/novelinhas.verticais",
+      "TikTok": "https://www.tiktok.com/@novelas.dp",
+      "Threads": "https://www.threads.com/@novelinhas.verticais",
+      "Portal": "https://danilobeer.github.io/novelinhas"
+     }
+    }
+   ]
+  }
+ ]
+}
