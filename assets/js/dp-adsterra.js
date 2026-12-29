@@ -16,6 +16,8 @@
    Adsterra. Olhar Atento e livros/Editora infantil: sem Muse tambem. */
 (function(){
  if(window.__dpAdsterra)return;window.__dpAdsterra=1;
+ /* DPCorp loja3: anuncio so apos consentimento de cookies (PiraCidade intacto) */
+ if(!/piracidade\.com\.br$/.test(location.hostname)&&!document.getElementById('pira-exato')){var __c=null;try{__c=localStorage.getItem('dp-cookies')}catch(e){}if(__c!=='aceito')return;}
  document.documentElement.style.overflowX='clip';if(document.body)document.body.style.overflowX='clip';
  var KEY728='9cb8da2d0a07de980a0ee2e1e31d2e7e'; /* zona 728x90_1 ID 33129482 reservada: banner final virou house Muse em 28/12/2026 */
  var JOGOS_FAM=['banana-voadora','bate-toupeira','bolhas-do-ceu','caminho-curto','campo-limpo','cesta-certa','cinco-em-linha','corre-dino','damas-da-feira','defende-a-horta','desarma','desliza','dobra','empilha','empurra-caixa','girassol-calmo','grade-nove','lembra','libera-o-rei','liga-pecas','linha-certa','mesa-de-jogos','nove-certo','paciencia-boa','palavra-do-dia','pares-do-quintal','peixe-faminto','pingue-pongue','pinta-grade','quatro-em-linha','quebra-muro','rebate','rei-da-praca','sabe-mais','saida-certa','soma','sucuri','trilha-verde','trinca-doce','vira-vira','voo-curto','vida-de-cavaleiro','subsolo-13','descida-em-cartas','tumba-dos-arquitetos','antimateria-viva','imperio-do-tubarao'];
@@ -755,5 +757,240 @@
    var h=document.querySelector('[class*="modal"] h1,[class*="modal"] h2,.materia h1');
    document.title=h&&h.textContent.trim()?(h.textContent.trim()+' | PiraCidade'):tituloOriginal;
   }).observe(document.body,{childList:true,subtree:true});
+ });
+})();
+
+/* Novo layout loja3 29/12/2026 — adaptado ao portal real (template era placeholder):
+   preserva logo sapucaia+Pensil, noticias, modal/retorno, um banner rotulado. */
+(function(){
+ if(!/piracidade\.com\.br$/.test(location.hostname)&&!document.getElementById('pira-exato'))return;
+ if(window.__piraNovoLayout)return;window.__piraNovoLayout=1;
+ var css=[
+  ':root{--pira-azul:#0b2a4a;--pira-laranja:#f97316;--pira-raio:14px}',
+  'body{line-height:1.55}',
+  '.card,.noticia{border-radius:var(--pira-raio)!important;overflow:hidden}',
+  '.card img,.noticia img{aspect-ratio:16/10;object-fit:cover}',
+  '.categoria,[class*=categoria]{color:var(--pira-laranja)!important;font-weight:800;text-transform:uppercase;letter-spacing:.06em}',
+  '.meta{font-size:13px!important}',
+  'a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--pira-laranja)!important;outline-offset:2px}',
+  '.publicidade:empty,.ad:empty{display:none!important}',
+  '@media(max-width:640px){.card h3,.noticia h3{font-size:17px;line-height:1.3}button,a{min-height:0}}',
+  '@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}',
+  '.pira-enquete{max-width:1240px;margin:26px auto;padding:20px;border:1px solid rgba(125,211,252,.35);border-radius:14px;background:rgba(11,42,74,.55);color:#eaf4ff}',
+  '.pira-enquete button{min-height:44px;padding:10px 18px;margin-right:8px;border-radius:999px;border:1px solid #7dd3fc;background:transparent;color:#fff;font-weight:700;cursor:pointer}',
+  '.pira-acoes{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.pira-acoes button{min-height:44px;padding:9px 16px;border-radius:999px;border:0;background:#1faa55;color:#fff;font-weight:700;cursor:pointer}.pira-acoes button:last-child{background:#12467c}'
+ ].join('\n');
+ var st=document.createElement('style');st.id='pira-novo-layout';st.textContent=css;document.head.appendChild(st);
+ document.addEventListener('DOMContentLoaded',function(){
+  /* Ver todas internas nao voltam home: apontam listagem da propria pagina/editoria */
+  document.querySelectorAll('a').forEach(function(a){
+   var t=(a.textContent||'').trim();
+   if(/^Ver todas/.test(t)&&(/^\/?$|index\.html$/.test(a.getAttribute('href')||''))&&location.pathname!=='/')a.href='/noticias.html';
+   if(t==='Arquivo na página inicial')a.href='/noticias.html';
+  });
+  /* Enquete do dia (interatividade.js loja3, voto local) */
+  if(location.pathname==='/'||location.pathname==='/index.html'){
+   var f=document.querySelector('footer');
+   if(f&&!document.querySelector('.pira-enquete')){
+    var s=document.createElement('section');s.className='pira-enquete';s.setAttribute('aria-label','Enquete do dia');
+    s.innerHTML='<h2>Enquete do dia</h2><p>Você acompanha as notícias da sua cidade todo dia?</p><button type="button">Sim</button><button type="button">Não</button><p class="meta" aria-live="polite"></p>';
+    f.parentNode.insertBefore(s,f);
+    s.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+     try{localStorage.setItem('piracidade-enquete-'+new Date().toISOString().slice(0,10),b.textContent)}catch(e){}
+     s.querySelectorAll('button').forEach(function(x){x.disabled=true});b.textContent+=' ✓ seu voto';
+     s.querySelector('[aria-live]').textContent='Voto registrado neste aparelho.';
+    })});
+   }
+  }
+  /* Compartilhar/salvar na materia aberta (modal) */
+  new MutationObserver(function(){
+   var m=document.querySelector('[class*="modal"]');if(!m||m.querySelector('.pira-acoes'))return;
+   var h=m.querySelector('h1,h2');if(!h)return;
+   var d=document.createElement('div');d.className='pira-acoes';
+   d.innerHTML='<button type="button">Compartilhar</button><button type="button">Salvar para ler depois</button>';
+   h.after(d);
+   d.children[0].addEventListener('click',function(){var dados={title:document.title,url:location.href};
+    if(navigator.share)navigator.share(dados);else window.open('https://wa.me/?text='+encodeURIComponent(dados.title+' '+dados.url),'_blank','noopener');});
+   d.children[1].addEventListener('click',function(){try{var k='piracidade-salvas',v=JSON.parse(localStorage.getItem(k)||'[]');
+    if(!v.includes(location.href))v.push(location.href);localStorage.setItem(k,JSON.stringify(v));this.textContent='Salvo ✓';}catch(e){}});
+  }).observe(document.body,{childList:true,subtree:true});
+ });
+})();
+
+/* PiraCidade layout branco v2 fiel loja3 — aprovado Danilo 29/12/2026 "pode subir".
+   Todas as paginas: fundo branco, topo fino azul-marinho, cabecalho branco logo
+   sapucaia+Pensil, cards brancos foto em cima, materia (modal) branca, rodape
+   azul-marinho. Noticias reais intactas (so tema). XV mantem preto-e-branco.
+   Anuncios mapa loja3: home/noticias/editorias 3, cidades/cidade/videos/clubes 2,
+   materia 2 (modal existente), institucional 1, 404 0 — discretos rotulados
+   Publicidade, nunca sobre menu/titulo/foto/texto/rodape, sem pop-up. */
+(function(){
+ if(!/piracidade\.com\.br$/.test(location.hostname)&&!document.getElementById('pira-exato'))return;
+ if(window.__piraV2)return;window.__piraV2=1;
+ var path=location.pathname;
+ var eh404=/404\.html$/.test(path);
+ var ehXV=/\/xv\.html$/.test(path);
+ var institucional=/\/(sobre|contato|termos|privacidade)\.html$/.test(path);
+ var tres=(path==='/'||path==='/index.html'||/\/(noticias|esporte|saude|policia|emprego|cultura|economia|educacao|agricultura|transito|eventos)\.html$/.test(path));
+ var css=[
+  'html,body{background:#fff!important;color:#0b2a4a!important}','#pira-open{display:none!important}',
+  '#pira-exato{background:#fff!important;color:#0b2a4a!important}',
+  'body>main#conteudo,#pira-legado-busca{background:#fff!important;color:#0b2a4a!important}',
+  '.topbar{background:#071f3d!important;color:#fff!important}',
+  '.topbar a{color:#fff!important}',
+  '#pira-exato header{background:#fff!important;border-bottom:1px solid #e5eaf1!important;color:#0b2a4a!important}',
+  '#pira-exato nav a{color:#0b2a4a!important;font-weight:700}',
+  '#pira-exato nav .on{border-bottom:3px solid #0284c7!important;color:#0284c7!important}',
+  '#pira-exato .search{border-color:#cbd5e1!important;color:#64748b!important;background:#f8fafc!important}',
+  '#pira-exato .hero:before{background:linear-gradient(90deg,#fffffff5 0%,#ffffffd9 55%,#ffffff99 100%)!important}',
+  '#pira-exato h1{color:#0b2a4a!important}#pira-exato h1 span{color:#0284c7!important}',
+  '#pira-exato .sub{color:#475569!important}#pira-exato .pill{color:#0369a1!important;background:#e0f2fe!important;border-color:#7dd3fc!important}',
+  '#pira-exato .btn.ghost{background:#fff!important;border-color:#cbd5e1!important;color:#0b2a4a!important}',
+  '#pira-exato .chips .lab{color:#64748b!important}',
+  '#pira-exato .chip{background:#fff!important;border-color:#e2e8f0!important;color:#0b2a4a!important}',
+  '#pira-exato .chip.on{background:#0284c7!important;color:#fff!important;border-color:#0284c7!important}',
+  '#pira-exato h2{color:#0b2a4a!important;border-left:5px solid #0284c7;padding-left:10px}',
+  '#pira-exato .muted{color:#64748b!important}#pira-exato .sec a{color:#0284c7!important;font-weight:700}',
+  '#pira-exato header img{background:#071f3d;border-radius:10px;padding:4px}',
+  '#pira-exato .hero .wrap{justify-content:flex-start!important}#pira-exato .hero .txt{text-align:left!important}',
+  '#pira-exato .card{min-height:0!important;height:auto!important;background-color:#fff!important;background-size:100% 150px!important;background-position:top center!important;background-repeat:no-repeat!important;border:1px solid #e5eaf1!important;align-items:stretch!important;padding-top:0!important}',
+  '#pira-exato .card:before{display:none!important;background:none!important;content:none!important}',
+  '#pira-exato .card>img{width:100%!important;height:150px!important;object-fit:cover!important;display:block!important}',
+  '#pira-exato .g4 .card>img{height:120px!important}',
+  '#pira-exato .card .in{margin-top:0;background:#fff;color:#0b2a4a;width:100%}',
+  '#pira-exato .g4 .card{background-size:100% 120px!important;padding-top:0!important}',
+  '#pira-exato .card h3{color:#0b2a4a!important}#pira-exato .meta{color:#64748b!important}',
+  '#pira-exato .video{border-color:#e5eaf1!important}',
+  '#pira-exato .rank{background:#fff!important;border:1px solid #e5eaf1!important;color:#0b2a4a!important}',
+  '#pira-exato .rank li{border-top-color:#e5eaf1!important}#pira-exato .rank b.num{color:#0284c7!important}',
+  '#pira-exato .allcities a{background:#fff!important;border-color:#e5eaf1!important;color:#0b2a4a!important}',
+  '#pira-exato footer,footer{background:#071f3d!important;color:#dbe7f5!important;border-top:0!important}',
+  'footer a{color:#dbe7f5!important}',
+  '#logoFoot{background:#fff!important}',
+  '.card,.noticia,.box{background-color:#fff!important;color:#0b2a4a!important;border-color:#e5eaf1!important}',
+  '.card h2,.card h3,.noticia h2,.noticia h3{color:#0b2a4a!important}',
+  '.modal{background:rgba(7,31,61,.62)!important}',
+  '.modal .sheet{background:#fff!important;color:#0b2a4a!important}',
+  '.modal .sheet h1,.modal .sheet h2,.modal .sheet p{color:#0b2a4a!important}',
+  '.bottombar{background:#fff!important;color:#0b2a4a!important;border-top:1px solid #e5eaf1!important}',
+  '.bottombar a{color:#0b2a4a!important}',
+  '.pira-enquete{background:#fff!important;color:#0b2a4a!important;border-color:#e5eaf1!important}',
+  '.pira-enquete button{color:#0b2a4a!important;border-color:#0284c7!important}',
+  '.pira-vazio{color:#475569!important}',
+  /* anuncios discretos no fluxo; laterais fora do mapa v2 */
+  '#pira-exato .rail,.ad-rail,.dp-ad-lateral,.lateral{display:none!important}',
+  '.ad,.dp-ad-banner-970{background:#f8fafc!important;border:1px solid #e2e8f0!important;color:#64748b!important}',
+  '.pira-v2-ad{max-width:970px;margin:14px auto;padding:10px 16px;border:1px solid #e2e8f0;background:#f8fafc;color:#64748b;text-align:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border-radius:10px}',
+  '.pira-v2-ad a{color:#0369a1;font-weight:800;letter-spacing:0;text-transform:none;font-size:15px;text-decoration:none;display:block;margin-top:4px}',
+  '.pira-v2-agora{display:flex;gap:14px;align-items:center;background:#f4f6f9;padding:8px 22px;font-size:13px;color:#0b2a4a}',
+  '.pira-v2-agora b{background:#dc2626;color:#fff;padding:5px 12px;border-radius:5px;white-space:nowrap}',
+  '.pira-v2-agora span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+  '@media(max-width:700px){.pira-v2-agora span{display:none}#pira-exato header{justify-content:center}}'
+ ].join('\n');
+ if(ehXV){css='.pira-v2-ad{max-width:970px;margin:14px auto;padding:10px 16px;border:1px solid #333;background:#111;color:#aaa;text-align:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase}.pira-v2-ad a{color:#fff;font-weight:800;letter-spacing:0;text-transform:none;font-size:15px;text-decoration:none;display:block;margin-top:4px}#pira-exato .rail,.ad-rail,.dp-ad-lateral,.lateral{display:none!important}';}
+ var st=document.createElement('style');st.id='pira-v2-branco';st.textContent=css;document.head.appendChild(st);
+ function aplicar(){
+  document.querySelectorAll('#pira-exato .card').forEach(function(c){
+   c.style.setProperty('background-size','100% 150px','important');
+   c.style.setProperty('background-position','top center','important');
+   c.style.setProperty('background-repeat','no-repeat','important');
+   c.style.setProperty('background-color','#fff','important');
+  });
+  document.querySelectorAll('#pira-exato .hero h1,#pira-exato .hero .sub').forEach(function(e){e.style.setProperty('text-shadow','none','important')});
+  if(eh404){document.querySelectorAll('.ad,.dp-ad-banner-970,.dp-adsterra,.rail,.ad-rail,.dp-ad-lateral,.lateral,.dp-ad-modal').forEach(function(e){e.style.display='none'});return;}
+  if(institucional){document.querySelectorAll('.ad.native,.ad.ad-nativo,.adnat,.dp-adsterra').forEach(function(e){e.style.display='none'});}
+  /* faixa AGORA NA REGIAO na home, manchete real da pagina */
+  if((path==='/'||path==='/index.html')&&!document.querySelector('.pira-v2-agora')){
+   var h=document.querySelector('#pira-exato .hero h1,main h1,h1');
+   var hd=document.querySelector('#pira-exato header,header,.topbar');
+   if(h&&hd){var ag=document.createElement('div');ag.className='pira-v2-agora';
+    ag.innerHTML='<b>⚡ AGORA NA REGIÃO</b><span></span><a href="/noticias.html">Ver mais ›</a>';
+    ag.querySelector('span').textContent=h.textContent.trim();
+    hd.after(ag);}
+  }
+  /* 3o espaco do mapa (home/noticias/editorias): house discreto no fluxo,
+     abaixo do cabecalho/faixa, rotulado Publicidade */
+  if(tres&&!document.querySelector('.pira-v2-ad')){
+   var ref=document.querySelector('.pira-v2-agora')||document.querySelector('#pira-exato header,header,.topbar');
+   if(ref){var ad=document.createElement('div');ad.className='pira-v2-ad';ad.setAttribute('aria-label','Publicidade');
+    ad.innerHTML='Publicidade<a href="/contato.html">Anuncie no PiraCidade — sua marca para Piracicaba e região</a>';
+    ref.after(ad);}
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',aplicar);else aplicar();
+ setTimeout(aplicar,1200);
+})();
+
+/* DPCorp — pacote final loja 3 (Danilo aprovou previa 29/12/2026).
+   Camada SO DPCorp: nunca roda no PiraCidade. Seguranca primeiro:
+   sem eval, sem chamadas externas novas, anuncio so apos consentimento. */
+(function(){
+ if(/piracidade\.com\.br$/.test(location.hostname)||document.getElementById('pira-exato'))return;
+ if(window.__dpLoja3)return;window.__dpLoja3=1;
+ var path=location.pathname;
+ var semAnuncio=/\/(editora|rbctc|termos|privacidade|contato|404)(\.html)?$/.test(path)||/olhar-atento|kids|infantil|\/livros\//.test(path);
+ function pronto(fn){if(document.readyState!=='loading')fn();else document.addEventListener('DOMContentLoaded',fn)}
+ pronto(function(){
+  /* splash fora */
+  document.querySelectorAll('#splash,.splash,[id*="splash" i]').forEach(function(e){e.remove()});
+  /* descricoes */
+  if(!document.querySelector('meta[name="description"]')){
+   var m=document.createElement('meta');m.name='description';
+   m.content=(document.title||'DPCorp')+' — Grupo DP: aplicativos, games, livros e marcas em um so lugar.';
+   document.head.appendChild(m);
+  }
+  /* 0% -> 10% (Olhar Atento) so em texto visivel standalone */
+  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  var nos=[];while(walker.nextNode())nos.push(walker.currentNode);
+  nos.forEach(function(n){if(/^\s*0%\s*$/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace('0%','10%')});
+  /* cabecalho/rodape padrao home (navy), logo oficial sem filtro branco */
+  var css=document.createElement('style');css.id='dp-loja3-css';
+  css.textContent='header,footer{background:#071633!important;color:#fff}header a,footer a{color:#e2e8f0}header img,footer img{filter:none!important;object-fit:contain}.dp-l3-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto}.dp-l3-tools input{border-radius:999px;border:1px solid #ffffff55;background:#ffffff14;color:#fff;padding:8px 14px;min-height:40px}.dp-l3-tools input::placeholder{color:#cbd5e1}.dp-l3-lang button{background:transparent;color:#fff;border:1px solid #ffffff55;border-radius:999px;padding:5px 9px;cursor:pointer;min-height:34px}.dp-l3-lang button[aria-current]{background:#fff;color:#071633;font-weight:700}.dp-l3-login{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff!important;border-radius:999px;padding:9px 15px;font-weight:700;text-decoration:none;min-height:40px}.dp-l3-cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;background:#fff;color:#0f172a;border:1px solid #e2e8f0;border-radius:14px;padding:14px 18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;box-shadow:0 12px 32px #0f172a33}.dp-l3-cookies button{border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:700}.dp-l3-aceitar{background:#071633;color:#fff;border:0}.dp-l3-recusar{background:#fff;color:#071633;border:1px solid #cbd5e1}:focus-visible{outline:3px solid #ec4899;outline-offset:2px}';
+  document.head.appendChild(css);
+  var header=document.querySelector('header');
+  if(header&&!header.querySelector('.dp-l3-tools')){
+   var tools=document.createElement('div');tools.className='dp-l3-tools';
+   var busca=document.createElement('input');busca.type='search';busca.placeholder='Buscar no portal';busca.setAttribute('aria-label','Buscar no portal');
+   busca.addEventListener('input',function(){
+    var q=busca.value.trim().toLowerCase();
+    document.querySelectorAll('main .card,main article,main li,main [class*="card"]').forEach(function(el){
+     el.style.display=(!q||el.textContent.toLowerCase().indexOf(q)>-1)?'':'none';
+    });
+   });
+   var lang=document.createElement('span');lang.className='dp-l3-lang';lang.setAttribute('aria-label','Idioma');
+   ['PT','EN','ES'].forEach(function(l){
+    var b=document.createElement('button');b.type='button';b.textContent=l;
+    if(l==='PT')b.setAttribute('aria-current','true');
+    b.addEventListener('click',function(){
+     try{localStorage.setItem('dp-idioma',l.toLowerCase())}catch(e){}
+     lang.querySelectorAll('button').forEach(function(x){x.removeAttribute('aria-current')});
+     b.setAttribute('aria-current','true');
+     document.documentElement.lang=l==='PT'?'pt-BR':l.toLowerCase();
+    });
+    lang.appendChild(b);
+   });
+   var login=document.createElement('a');login.className='dp-l3-login';login.href='/conta.html';
+   login.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6" fill="currentColor"/></svg>Entrar';
+   tools.appendChild(busca);if(!/\bPT\b[\s\S]{0,80}\bEN\b[\s\S]{0,80}\bES\b/.test(header.textContent))tools.appendChild(lang);tools.appendChild(login);
+   header.appendChild(tools);
+  }
+  /* anuncios: rotulo, maximo 2, zero nas paginas excluidas */
+  var ads=[].slice.call(document.querySelectorAll('.ad,.adbar,.adnat,[data-dp-ad],.dp-house,.rail,.lateral'));
+  ads.forEach(function(el,i){
+   if(semAnuncio||i>=2){el.style.display='none';return}
+   el.setAttribute('aria-label','Publicidade');
+   if(!/Publicidade/.test(el.textContent)&&el.children.length===0)el.textContent='Publicidade';
+  });
+  /* cookies: anuncio so depois do consentimento (gate no topo do arquivo) */
+  var escolha=null;try{escolha=localStorage.getItem('dp-cookies')}catch(e){}
+  if(!escolha&&!semAnuncio){
+   var bar=document.createElement('div');bar.className='dp-l3-cookies';bar.setAttribute('role','dialog');bar.setAttribute('aria-label','Cookies');
+   bar.innerHTML='<span>Usamos cookies para melhorar sua experiencia e exibir publicidade. Voce aceita?</span>';
+   var ok=document.createElement('button');ok.className='dp-l3-aceitar';ok.textContent='Aceitar';
+   ok.addEventListener('click',function(){try{localStorage.setItem('dp-cookies','aceito')}catch(e){}location.reload()});
+   var no=document.createElement('button');no.className='dp-l3-recusar';no.textContent='Recusar';
+   no.addEventListener('click',function(){try{localStorage.setItem('dp-cookies','recusado')}catch(e){}bar.remove()});
+   bar.appendChild(ok);bar.appendChild(no);document.body.appendChild(bar);
+  }
  });
 })();

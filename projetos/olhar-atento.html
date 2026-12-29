@@ -111,4 +111,4 @@ function openM(t,d){mt.textContent=t;md.textContent=d;modal.classList.add('on')}
 addEventListener('keydown',e=>{if(e.key=='Escape')modal.classList.remove('on')});
 let io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}));document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
 document.querySelectorAll('.num').forEach(el=>{let n=+el.dataset.n,i=0;let t=setInterval(()=>{el.textContent=++i;if(i>=n)clearInterval(t)},90)});
-</script></body></html>
+</script><script src="/assets/js/dp-adsterra.js?v=50" defer></script></body></html>
