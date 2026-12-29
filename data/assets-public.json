@@ -1,9 +1,9 @@
 {
  "canonical_origin": "https://danilobeer.github.io/",
  "generated_at": "2026-12-25T09:00:00-03:00",
- "public_assets": 89,
+ "public_assets": 90,
  "schema_version": "6.5-public",
- "total_assets": 91,
+ "total_assets": 92,
  "vault_only_assets": 2,
  "assets": [
   {
@@ -1765,6 +1765,22 @@
    "apk_version": "v1.0.1",
    "apk_size_mb": 4.95,
    "download_publico": "desabilitado",
+   "fire_tv": false
+  },
+  {
+   "brand": "PiraCidade",
+   "cat_key": "operacoes",
+   "category": "E-mail · Redação",
+   "cover": "/assets/logos/piracidade-mail.svg",
+   "id": "92",
+   "logo": "/assets/logos/piracidade-mail.svg",
+   "name": "PiraCidade Mail",
+   "package": "br.com.dpcorp.piracidademail",
+   "route": "/projetos/piracidade-mail",
+   "slug": "piracidade-mail",
+   "summary": "E-mail próprio do PiraCidade para Android, iPhone e PC: busca avançada, etiquetas, regras, agendamento, modo noturno e release virando pauta. Em breve — sem download por enquanto.",
+   "version": "Em breve",
+   "visibility": "public",
    "fire_tv": false
   }
  ],
