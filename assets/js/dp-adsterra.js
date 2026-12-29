@@ -21,6 +21,18 @@
  document.documentElement.style.overflowX='clip';if(document.body)document.body.style.overflowX='clip';
  var KEY728='9cb8da2d0a07de980a0ee2e1e31d2e7e'; /* zona 728x90_1 ID 33129482 reservada: banner final virou house Muse em 28/12/2026 */
  var JOGOS_FAM=['banana-voadora','bate-toupeira','bolhas-do-ceu','caminho-curto','campo-limpo','cesta-certa','cinco-em-linha','corre-dino','damas-da-feira','defende-a-horta','desarma','desliza','dobra','empilha','empurra-caixa','girassol-calmo','grade-nove','lembra','libera-o-rei','liga-pecas','linha-certa','mesa-de-jogos','nove-certo','paciencia-boa','palavra-do-dia','pares-do-quintal','peixe-faminto','pingue-pongue','pinta-grade','quatro-em-linha','quebra-muro','rebate','rei-da-praca','sabe-mais','saida-certa','soma','sucuri','trilha-verde','trinca-doce','vira-vira','voo-curto','vida-de-cavaleiro','subsolo-13','descida-em-cartas','tumba-dos-arquitetos','antimateria-viva','imperio-do-tubarao'];
+ /* Seguranca 29/12/2026: pagina sensivel/familiar/institucional nao carrega
+   script de terceiro (Adsterra/AdSense). Slot existente mostra so house
+   proprio do grupo, sem iframe nem nativo externo. */
+ function semTerceirosPath(){
+  var p=location.pathname;
+  if(/piracidade\.com\.br$/.test(location.hostname)||document.getElementById('pira-exato'))return false;
+  if(/^\/(conta|solicitar-demonstracao|editora|games|rbctc|glossario-rbctc|termos|privacidade|contato|404)(\.html)?$/.test(p))return true;
+  if(/^\/(admin|hub|modulos|app|iphone|livros|artigos-rbctc)\//.test(p))return true;
+  if(/olhar-atento|kids|infantil/.test(p))return true;
+  var m=p.match(/^\/projetos\/([a-z0-9-]+)(\.html)?$/);
+  return !!(m&&JOGOS_FAM.indexOf(m[1])>=0);
+ }
  var semBannerFinal=(((location.pathname==='/'||location.pathname==='/index.html')&&!/piracidade\.com\.br$/.test(location.hostname))||/^\/(projetos\/)?look-beer(\.html)?$/.test(location.pathname)||(/^\/livros\//.test(location.pathname)&&!/cerveja-artesanal/.test(location.pathname)));
  /* Olhar Atento (Danilo 25/12): NENHUM anuncio nesta pagina — nem lateral,
     nem de baixo, nem home. Sai antes de criar qualquer unidade. */
@@ -58,19 +70,19 @@
      o espaco mostra propaganda propria do grupo/Muse clicavel —
      nunca caixa vazia 'DPCorp Publicidade'. Atras do iframe: se a
      Adsterra preencher, cobre; se nao, o house aparece e clica. */
-  var semTerceiros=/^\/(editora(\.html)?|games(\.html)?|iphone\/|livros\/(?!cerveja-artesanal))/.test(location.pathname); var house=houseAd(w,h);
+  var semTerceiros=semTerceirosPath(); var house=houseAd(w,h);
   u.appendChild(house);
   if(!semRotulo){var rot=document.createElement('small');rot.style.cssText='display:block;opacity:.75;font-size:10px;line-height:14px;color:#93a7c9;position:relative';rot.textContent='Publicidade';u.appendChild(rot);}
   var f=document.createElement('iframe');f.width=w;f.height=h;f.title='Publicidade';
-  f.style.cssText='border:0;background:transparent;width:'+w+'px;height:'+h+'px;overflow:hidden;display:block;margin:0 auto;position:relative';f.setAttribute('scrolling','no');f.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
-  f.srcdoc='<!doctype html><html><head><style>html,body{background:transparent;margin:0}</style></head><body style="margin:0;background:transparent"><script>atOptions={\'key\':\''+key+'\',\'format\':\'iframe\',\'height\':'+h+',\'width\':'+w+',\'params\':{}};<\/script><script data-cfasync="false" src="https://bauval.org/22/'+key+'"><\/script></body></html>';
+  f.style.cssText='border:0;background:transparent;width:'+w+'px;height:'+h+'px;overflow:hidden;display:block;margin:0 auto;position:relative';f.setAttribute('scrolling','no');f.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+  f.srcdoc='<!doctype html><html><head><style>html,body{background:transparent;margin:0}</style></head><body style="margin:0;background:transparent"><script>atOptions={\'key\':\''+key+'\',\'format\':\'iframe\',\'height\':'+h+',\'width\':'+w+',\'params\':{}};new MutationObserver(function(){if(document.querySelector("img,iframe,video,canvas,a[href]"))parent.postMessage("dp-ad-filled","*")}).observe(document.documentElement,{childList:true,subtree:true});<\/script><script data-cfasync="false" src="https://bauval.org/22/'+key+'"><\/script></body></html>';
   if(!semTerceiros)u.appendChild(f);
+  var __preencheu=false;
+  function __ouvir(ev){if(ev.source===f.contentWindow&&ev.data==='dp-ad-filled'){__preencheu=true;window.removeEventListener('message',__ouvir);}}
+  window.addEventListener('message',__ouvir);
   setTimeout(function(){
-   try{
-    var d=f.contentDocument;if(!d||!d.body)return;
-    var cheio=d.body.querySelector('img,iframe,video,canvas,a[href]');
-    if(!cheio)f.style.display='none'; /* vazio: house proprio assume */
-   }catch(e){}
+   window.removeEventListener('message',__ouvir);
+   if(!__preencheu)f.style.display='none'; /* vazio: house proprio assume */
   },6000);
   return u;
  }
@@ -451,7 +463,7 @@
   if(!lat.length&&!b970&&!nat)return false;
   var path=location.pathname;
   var mpF=path.match(/^\/projetos\/([a-z0-9-]+)\.html$/);
-  var familiar=/^\/(games(\.html)?|editora(\.html)?|iphone\/?)$/.test(path)||(/^\/livros\//.test(path)&&!/cerveja-artesanal/.test(path))||(mpF&&JOGOS_FAM.indexOf(mpF[1])>=0); /* livros/Editora infantil: 970/nativo reservados */
+  var familiar=semTerceirosPath(); /* livros/Editora infantil: 970/nativo reservados */
   function encher(el,w,h,key){
    if(!el||el.querySelector('iframe')||el.querySelector('.dp-house-unit'))return;
    if(el.getAttribute('data-dp-ad')==='160x300'&&(/piracidade/.test(location.pathname)||/piracidade\.com\.br$/.test(location.hostname))){el.innerHTML='';el.style.padding='0';el.style.overflow='hidden';var hu=houseAd(w,h);hu.classList.add('dp-house-only');var wrap=document.createElement('div');wrap.style.cssText='position:relative;width:'+w+'px;height:'+h+'px;margin:0 auto;overflow:hidden;border-radius:8px';wrap.appendChild(hu);el.appendChild(wrap);return;}
@@ -622,7 +634,7 @@
      adult ads off na conta); ficam so as laterais. Zona familiar de verdade
      exige criar/restringir categorias na conta Adsterra. */
   var mp=location.pathname.match(/^\/projetos\/([a-z0-9-]+)\.html$/);
-  var infantil=/^\/(livros\/(?!cerveja-artesanal)|games\.html$|editora\.html$|iphone\/)/.test(location.pathname)||(mp&&JOGOS_FAM.indexOf(mp[1])>=0);
+  var infantil=semTerceirosPath();
   if(!infantil){
    var wrap=document.createElement('div');wrap.className='dp-adsterra';wrap.setAttribute('aria-label','Publicidade');
    wrap.style.cssText='max-width:900px;min-height:130px;margin:20px auto;padding:10px 16px;text-align:center;box-sizing:border-box';
@@ -928,7 +940,7 @@
  if(/piracidade\.com\.br$/.test(location.hostname)||document.getElementById('pira-exato'))return;
  if(window.__dpLoja3)return;window.__dpLoja3=1;
  var path=location.pathname;
- var semAnuncio=/\/(editora|rbctc|termos|privacidade|contato|404)(\.html)?$/.test(path)||/olhar-atento|kids|infantil|\/livros\//.test(path);
+ var semAnuncio=/\/(conta|solicitar-demonstracao|editora|games|rbctc|glossario-rbctc|termos|privacidade|contato|404)(\.html)?$/.test(path)||/olhar-atento|kids|infantil/.test(path)||/^\/(admin|hub|modulos|app|iphone|livros|artigos-rbctc)\//.test(path);
  function pronto(fn){if(document.readyState!=='loading')fn();else document.addEventListener('DOMContentLoaded',fn)}
  pronto(function(){
   /* splash fora */

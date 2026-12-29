@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="dark" data-accent="cyan" data-density="comfortable" data-layout="auto" data-motion="full">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8" /><meta name="robots" content="noindex, nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://danilobeer.github.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://danilobeer.github.io; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://danilobeer.github.io https://*.supabase.co https://script.google.com https://script.googleusercontent.com; frame-src 'self' https://www.youtube-nocookie.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Super App DPCorp v2.0 — Ecossistema Unificado (Mobile &amp; Desktop)</title>
+  <title>Super App DPCorp v2.1 — Ecossistema Unificado (Mobile &amp; Desktop)</title>
   <meta name="description" content="Aplicativo unificado DPCorp v2.0: 86 ativos públicos, consoles operacionais offline-first com tela dividida, gráficos interativos, backup geral e configurações adaptativas." />
-  <meta name="theme-color" content="#03060D" />
+  <meta name="theme-color" content="#071426" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="icon" type="image/webp" href="https://danilobeer.github.io/assets/logo-mark.webp" />
   <link rel="apple-touch-icon" href="https://danilobeer.github.io/icon-192.png" />
@@ -616,9 +616,34 @@
     .pend-pendencia { background:rgba(0,230,118,.12); color:var(--ok); border:1px solid var(--ok); }
     .pend-erro { background:rgba(255,42,95,.14); color:var(--crit); border:1px solid var(--crit); }
     .bottom-nav-inner { grid-template-columns: repeat(7, 1fr); }
+    /* dp-superapp-identidade-2026 */
+    /* Identidade azul escura premium do grupo (27/12/2026, pend. 211):
+       navy #071426/#091a32 + ciano #00f2fe + dourado #f2b705, mesma
+       familia da home/dp-padrao-2026. So visual: sem mudar dados/login. */
+    :root{--dp-navy:#091a32;--dp-navy-2:#071426;--dp-cyan:#00f2fe;--dp-gold:#f2b705}
+    html[data-theme="dark"]{--bg:#071426;--bg-elev:rgba(9,26,50,.88);--surface:rgba(11,33,66,.72);--surface-solid:#0b2142;--surface-2:rgba(13,38,74,.9);--border:rgba(0,242,254,.16);--text:#eaf4ff;--muted:#9db8d6}
+    html[data-theme="dark"] body{background:radial-gradient(1100px 520px at 85% -10%,rgba(0,242,254,.14),transparent 60%),radial-gradient(800px 460px at -10% 110%,rgba(242,183,5,.08),transparent 55%),linear-gradient(180deg,#071426,#050f22)}
+    .sidebar{background:linear-gradient(180deg,rgba(9,26,50,.96),rgba(5,15,34,.96));border-right:1px solid rgba(0,242,254,.22)}
+    .sb-brand{border-bottom:2px solid var(--dp-cyan)}
+    .sb-brand-sub{color:var(--dp-gold);letter-spacing:.14em}
+    .sb-item{transition:background .18s ease,color .18s ease,transform .18s ease}
+    .sb-item:hover{background:rgba(0,242,254,.12);color:#fff}
+    .sb-item.active{background:linear-gradient(90deg,rgba(0,242,254,.2),rgba(242,183,5,.12));color:#fff;box-shadow:inset 3px 0 0 var(--dp-gold)}
+    .topbar{background:linear-gradient(90deg,rgba(7,20,38,.97),rgba(11,33,66,.97));border-bottom:2px solid var(--dp-cyan)}
+    .hero-banner{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(11,33,66,.95),rgba(7,20,38,.9) 55%,rgba(242,183,5,.14));border:1px solid rgba(0,242,254,.35)}
+    .hero-banner::after{content:"";position:absolute;inset:auto -40px -70px auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(0,242,254,.28),transparent 70%);pointer-events:none}
+    .card,.module-card{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+    @media(hover:hover){.card:hover,.module-card:hover{transform:translateY(-2px);border-color:rgba(0,242,254,.45);box-shadow:0 14px 34px rgba(0,0,0,.38)}}
+    .btn-primary{background:linear-gradient(135deg,var(--dp-cyan),#38bdf8);color:#071426;box-shadow:0 8px 22px rgba(0,242,254,.25)}
+    .btn-outline{border-color:rgba(242,183,5,.65);color:var(--dp-gold)}
+    .bottom-nav{background:rgba(7,20,38,.96);border-top:2px solid var(--dp-cyan);backdrop-filter:blur(14px)}
+    .bn-item.active{color:var(--dp-gold)}
+    a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--dp-gold);outline-offset:2px}
+    html[data-theme="light"] .sidebar,html[data-theme="light"] .topbar,html[data-theme="light"] .bottom-nav{background:rgba(255,255,255,.94)}
+    html[data-theme="light"] .sb-item:hover,html[data-theme="light"] .sb-item.active{color:#0f172a}
+    @media(prefers-reduced-motion:reduce){.card,.module-card,.sb-item{transition:none}}
   </style>
   <link rel="stylesheet" href="https://danilobeer.github.io/assets/css/dp-consoles.css" />
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9209781354318912" crossorigin="anonymous"></script>
 </head>
 <body>
   <div class="app-root">
@@ -628,7 +653,7 @@
         <img src="https://danilobeer.github.io/assets/logo-mark.webp" alt="DPCorp" decoding="async" />
         <div class="sb-brand-text">
           <div class="sb-brand-title">DPCorp App</div>
-          <div class="sb-brand-sub">SUPER APP v2.0</div>
+          <div class="sb-brand-sub">SUPER APP v2.1</div>
         </div>
       </div>
 

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR" class="dark">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://danilobeer.github.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://danilobeer.github.io; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://danilobeer.github.io https://*.supabase.co https://script.google.com https://script.googleusercontent.com; frame-src 'self' https://www.youtube-nocookie.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Área interna — Painel do dono | DPCorp</title>
   <meta name="robots" content="noindex, nofollow" />
@@ -131,7 +131,7 @@
       <div id="backendSetup" class="hidden">
         <p style="font-size:0.85rem;margin-bottom:10px;">Nenhuma conta do dono existe ainda. Crie a primeira conta (a senha fica só como hash no servidor; não pode ser recuperada — guarde-a):</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <input id="inpBackendUser" type="text" placeholder="usuário (ex.: danilo)" class="input mono" style="width:200px;" autocomplete="username" />
+          <input id="inpBackendUser" type="text" placeholder="usuário" class="input mono" style="width:200px;" autocomplete="username" />
           <input id="inpBackendPass" type="password" placeholder="senha (mín. 8 caracteres)" class="input mono" style="width:230px;" autocomplete="new-password" />
           <button id="btnBackendSetup" type="button" class="btn-cyan">Criar conta do dono</button>
         </div>
