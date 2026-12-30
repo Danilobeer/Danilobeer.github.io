@@ -17,7 +17,8 @@
 (function(){
  if(window.__dpAdsterra)return;window.__dpAdsterra=1;
  /* DPCorp loja3: anuncio so apos consentimento de cookies (PiraCidade intacto) */
- if(!/piracidade\.com\.br$/.test(location.hostname)&&!document.getElementById('pira-exato')){var __c=null;try{__c=localStorage.getItem('dp-cookies')}catch(e){}if(__c!=='aceito')return;}
+ var __consentido=/piracidade\.com\.br$/.test(location.hostname)||!!document.getElementById('pira-exato');
+ if(!__consentido){var __c=null;try{__c=localStorage.getItem('dp-cookies')}catch(e){}__consentido=(__c==='aceito');} /* house proprio preenche sem consentimento; iframe de terceiro so apos aceite (30/12/2026) */
  document.documentElement.style.overflowX='clip';if(document.body)document.body.style.overflowX='clip';
  var KEY728='9cb8da2d0a07de980a0ee2e1e31d2e7e'; /* zona 728x90_1 ID 33129482 reservada: banner final virou house Muse em 28/12/2026 */
  var JOGOS_FAM=['banana-voadora','bate-toupeira','bolhas-do-ceu','caminho-curto','campo-limpo','cesta-certa','cinco-em-linha','corre-dino','damas-da-feira','defende-a-horta','desarma','desliza','dobra','empilha','empurra-caixa','girassol-calmo','grade-nove','lembra','libera-o-rei','liga-pecas','linha-certa','mesa-de-jogos','nove-certo','paciencia-boa','palavra-do-dia','pares-do-quintal','peixe-faminto','pingue-pongue','pinta-grade','quatro-em-linha','quebra-muro','rebate','rei-da-praca','sabe-mais','saida-certa','soma','sucuri','trilha-verde','trinca-doce','vira-vira','voo-curto','vida-de-cavaleiro','subsolo-13','descida-em-cartas','tumba-dos-arquitetos','antimateria-viva','imperio-do-tubarao'];
@@ -36,7 +37,7 @@
  var semBannerFinal=(((location.pathname==='/'||location.pathname==='/index.html')&&!/piracidade\.com\.br$/.test(location.hostname))||/^\/(projetos\/)?look-beer(\.html)?$/.test(location.pathname)||(/^\/livros\//.test(location.pathname)&&!/cerveja-artesanal/.test(location.pathname)));
  /* Olhar Atento (Danilo 25/12): NENHUM anuncio nesta pagina — nem lateral,
     nem de baixo, nem home. Sai antes de criar qualquer unidade. */
- if(/olhar-atento/.test(location.pathname))return;
+ if(/olhar-atento|girassol-calmo|kids|infantil/.test(location.pathname)){document.querySelectorAll('.ad,.adbar,.adnat,.rail,.lateral,[data-slot]').forEach(function(e){e.style.display='none'});return;}
  if(/^\/livros\//.test(location.pathname)&&!/cerveja-artesanal/.test(location.pathname)){document.querySelectorAll('.ad,.adbar,.adnat,.rail,.lateral').forEach(function(e){e.style.display='none'});return;} /* Olhar Atento: nenhum anuncio, incl. -cartoes (26/12) */
  var __houseIdx=0;
  function houseAd(w,h){
@@ -76,7 +77,7 @@
   var f=document.createElement('iframe');f.width=w;f.height=h;f.title='Publicidade';
   f.style.cssText='border:0;background:transparent;width:'+w+'px;height:'+h+'px;overflow:hidden;display:block;margin:0 auto;position:relative';f.setAttribute('scrolling','no');f.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
   f.srcdoc='<!doctype html><html><head><style>html,body{background:transparent;margin:0}</style></head><body style="margin:0;background:transparent"><script>atOptions={\'key\':\''+key+'\',\'format\':\'iframe\',\'height\':'+h+',\'width\':'+w+',\'params\':{}};new MutationObserver(function(){if(document.querySelector("img,iframe,video,canvas,a[href]"))parent.postMessage("dp-ad-filled","*")}).observe(document.documentElement,{childList:true,subtree:true});<\/script><script data-cfasync="false" src="https://bauval.org/22/'+key+'"><\/script></body></html>';
-  if(!semTerceiros)u.appendChild(f);
+  if(!semTerceiros&&__consentido)u.appendChild(f);
   var __preencheu=false;
   function __ouvir(ev){if(ev.source===f.contentWindow&&ev.data==='dp-ad-filled'){__preencheu=true;window.removeEventListener('message',__ouvir);}}
   window.addEventListener('message',__ouvir);
@@ -433,7 +434,7 @@
   if(semBannerFinal||document.querySelector('.dp-ad-banner-970'))return;
   var bw2=document.createElement('div');bw2.className='dp-ad-banner-970';bw2.setAttribute('aria-label','Publicidade');
   bw2.style.cssText='width:728px;max-width:calc(100vw - 28px);height:118px;box-sizing:border-box;overflow:hidden;margin:22px auto;text-align:center;display:flex;flex-direction:column;align-items:flex-start;background:#050B18;border:1.5px dashed rgba(127,160,255,.38);border-radius:14px;color:#93a7c9';
-  bw2.innerHTML='<small style="display:block;opacity:.75;font-size:10px;line-height:16px;color:#93a7c9;align-self:center">Espaço reservado para anúncio · Publicidade 728 × 90</small>';
+  bw2.innerHTML='<small style="display:block;opacity:.75;font-size:10px;line-height:16px;color:#93a7c9;align-self:center">Publicidade · 728 × 90</small>';
   var alvoB=document.querySelector('.dp-adsterra,.ad.native,.ad.ad-nativo,.adnat,.dp-rodape-grupo,footer');
   if(alvoB&&alvoB.parentNode)alvoB.parentNode.insertBefore(bw2,alvoB);else document.body.appendChild(bw2);
   bw2.appendChild(unidadeMuse(728,90)); /* banner final = house Muse (28/12/2026), mesmo tamanho de antes */
@@ -564,7 +565,7 @@
   }
   if(!familiar&&!b970)criarBannerFinal();
   if(!lat.length)lateraisGenericas();
-  anuncioPrivacidade();anuncioSobre();anuncioLookBeer();anuncioHomeMeio();anuncioPiraCidade();anuncioModalPiraCidade();anuncioNovelinhas();anuncioAppsJogos();
+  /* anuncioPrivacidade removido: pagina legal sem anuncio (30/12/2026) */anuncioSobre();anuncioLookBeer();anuncioHomeMeio();anuncioPiraCidade();anuncioModalPiraCidade();anuncioNovelinhas();anuncioAppsJogos();
   if(!familiar&&!nat&&!document.getElementById('container-d38d5f73082782936397215f11fc5f1c')){
    var nw=document.createElement('div');nw.className='dp-adsterra';nw.setAttribute('aria-label','Publicidade');
    nw.style.cssText='max-width:900px;margin:20px auto;padding:10px 16px;text-align:center;box-sizing:border-box';
@@ -654,7 +655,7 @@
      Em 1700px a margem e 210px/lado, o banner de 160px cabe com folga. */
   lateraisGenericas();
   if(!infantil)criarBannerFinal();
-  anuncioPrivacidade();
+  /* anuncioPrivacidade removido: pagina legal sem anuncio (30/12/2026) */
   anuncioSobre();
   anuncioLookBeer();
   anuncioHomeMeio();

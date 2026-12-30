@@ -2,214 +2,214 @@
 <rss version="2.0">
   <channel>
     <title>DPCorp — Grupo DP · Atualizações &amp; Ecossistema</title>
-    <link>https://danilobeer.github.io/</link>
-    <description>Lançamentos, engenharia de software Zero-Trust, IA, ciência aberta (RBCTC) e inovação do Grupo DP. Ecossistema com 85 ativos (83 públicos).</description>
+    <link>https://dpcorp.com.br/</link>
+    <description>Lançamentos, engenharia de software Zero-Trust, IA, ciência aberta (RBCTC) e inovação do Grupo DP. Ecossistema com 88 ativos (86 públicos).</description>
     <language>pt-BR</language>
     <lastBuildDate>Sun, 13 Dec 2026 02:16:29 +0000</lastBuildDate>
     <item>
       <title>Preço Certo Pro v1.4.1 — Leitor com foco corrigido: a câmera não fica mais borrada — foco contínuo de verdade, toque no código para focar, zoom para código pequeno e a barrinha verde de varredura subindo e descendo na moldura enquanto procura.</title>
-      <link>https://danilobeer.github.io/projetos/preco-certo-pro</link>
-      <guid>https://danilobeer.github.io/projetos/preco-certo-pro#v141</guid>
+      <link>https://dpcorp.com.br/projetos/preco-certo-pro</link>
+      <guid>https://dpcorp.com.br/projetos/preco-certo-pro#v141</guid>
       <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
       <category>ATUALIZAÇÃO</category>
       <description>Leitor com foco corrigido: a câmera não fica mais borrada — foco contínuo de verdade, toque no código para focar, zoom para código pequeno e a barrinha verde de varredura subindo e descendo na moldura enquanto procura.</description>
     </item>
     <item>
       <title>Preço Certo Pro v1.4.0 — Foto do produto maior e galeria em tela cheia ao tocar nela (todas as fotos do catálogo Ri Happy, com setas, swipe, miniaturas, contador e zoom). Leitor de código de barras corrigido — antes procurava as barras na direção errada e não reconhecia — e agora também lê QR Code no mesmo leitor, sem abrir link automaticamente. Nova aba Configurações: buscar atualização, modo escuro, tamanho de fonte e idioma pt/en/es.</title>
-      <link>https://danilobeer.github.io/projetos/preco-certo-pro</link>
-      <guid>https://danilobeer.github.io/projetos/preco-certo-pro#v140</guid>
+      <link>https://dpcorp.com.br/projetos/preco-certo-pro</link>
+      <guid>https://dpcorp.com.br/projetos/preco-certo-pro#v140</guid>
       <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
       <category>ATUALIZAÇÃO</category>
       <description>Foto do produto maior e galeria em tela cheia ao tocar nela (todas as fotos do catálogo Ri Happy, com setas, swipe, miniaturas, contador e zoom). Leitor de código de barras corrigido — antes procurava as barras na direção errada e não reconhecia — e agora também lê QR Code no mesmo leitor, sem abrir link automaticamente. Nova aba Configurações: buscar atualização, modo escuro, tamanho de fonte e idioma pt/en/es.</description>
     </item>
     <item>
       <title>Retoca v1.0.5 — Nova aba Troca de Rosto Simples: detecção de rostos no aparelho, alinhamento pelos olhos e ajuste fino — 100% offline, só com o próprio rosto. Não é deepfake: é fotomontagem guiada.</title>
-      <link>https://danilobeer.github.io/projetos/retoca</link>
-      <guid>https://danilobeer.github.io/projetos/retoca#v105</guid>
+      <link>https://dpcorp.com.br/projetos/retoca</link>
+      <guid>https://dpcorp.com.br/projetos/retoca#v105</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <category>ATUALIZAÇÃO</category>
       <description>Nova aba Troca de Rosto Simples: detecção de rostos no aparelho, alinhamento pelos olhos e ajuste fino — 100% offline, só com o próprio rosto. Não é deepfake: é fotomontagem guiada.</description>
     </item>
     <item>
       <title>Rafael v1.0.6 — Já sabe o básico de fábrica: hora, data, cálculos, conversão, alarmes e timers — sem precisar ensinar nada. Tudo embutido num único APK.</title>
-      <link>https://danilobeer.github.io/projetos/rafael</link>
-      <guid>https://danilobeer.github.io/projetos/rafael#v106</guid>
+      <link>https://dpcorp.com.br/projetos/rafael</link>
+      <guid>https://dpcorp.com.br/projetos/rafael#v106</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <category>ATUALIZAÇÃO</category>
       <description>Já sabe o básico de fábrica: hora, data, cálculos, conversão, alarmes e timers — sem precisar ensinar nada. Tudo embutido num único APK.</description>
     </item>
     <item>
       <title>Rafael v1.0.5 — Auditoria completa: atualização corrigida, busca sem limite com resposta direta, hub com 47 apps + apps externos, alarmes e timer, rotinas próprias, perfil local e voz nativa do aparelho.</title>
-      <link>https://danilobeer.github.io/projetos/rafael</link>
-      <guid>https://danilobeer.github.io/projetos/rafael#v105</guid>
+      <link>https://dpcorp.com.br/projetos/rafael</link>
+      <guid>https://dpcorp.com.br/projetos/rafael#v105</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <category>ATUALIZAÇÃO</category>
       <description>Auditoria completa: atualização corrigida, busca sem limite com resposta direta, hub com 47 apps + apps externos, alarmes e timer, rotinas próprias, perfil local e voz nativa do aparelho.</description>
     </item>
     <item>
       <title>Ponto de Partida — novo app de viagem v1.0.0 — Planejador de viagens com identidade própria Mapa de Papel: roteiro dia a dia, voos, hotéis, aeroporto, câmbio, salas VIP, tradução, milhas e orçamento — 100% offline no núcleo, sem conta e sem nuvem obrigatória. As funções de viagem chegam depois ao Rafael.</title>
-      <link>https://danilobeer.github.io/projetos/ponto-de-partida</link>
-      <guid>https://danilobeer.github.io/projetos/ponto-de-partida#v100</guid>
+      <link>https://dpcorp.com.br/projetos/ponto-de-partida</link>
+      <guid>https://dpcorp.com.br/projetos/ponto-de-partida#v100</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <category>NOVO</category>
       <description>Planejador de viagens com identidade própria Mapa de Papel: roteiro dia a dia, voos, hotéis, aeroporto, câmbio, salas VIP, tradução, milhas e orçamento — 100% offline no núcleo, sem conta e sem nuvem obrigatória. As funções de viagem chegam depois ao Rafael.</description>
     </item>
     <item>
       <title>Identidades independentes — 10 jogos com nome próprio novas versões — Mesa de Jogos, Sabe Mais, Sucuri, Rebate!, Desarma!, Linha Certa, Dobra!, Grade Nove, Lembra! e Desliza: os 10 jogos ganharam nome próprio, mundo visual próprio e identidade independente — sem o padrão do grupo; o vínculo fica só no crédito discreto “por DPCorp”. Mesmos pacotes e dados salvos; atualizam por cima.</title>
-      <link>https://danilobeer.github.io/#ecossistema</link>
-      <guid>https://danilobeer.github.io/#ecossistema#novas versões</guid>
+      <link>https://dpcorp.com.br/#ecossistema</link>
+      <guid>https://dpcorp.com.br/#ecossistema#novas versões</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <category>NOVO</category>
       <description>Mesa de Jogos, Sabe Mais, Sucuri, Rebate!, Desarma!, Linha Certa, Dobra!, Grade Nove, Lembra! e Desliza: os 10 jogos ganharam nome próprio, mundo visual próprio e identidade independente — sem o padrão do grupo; o vínculo fica só no crédito discreto “por DPCorp”. Mesmos pacotes e dados salvos; atualizam por cima.</description>
     </item>
     <item>
       <title>Identidades independentes — 6 ferramentas com nome próprio novas versões — Pode Gastar, CortaCena, Retoca, CapaPronta, CaixaPronta e Rafael: as 6 ferramentas ganharam nome próprio e identidade própria, com paleta, monograma e mundo próprios. Mesmos pacotes e dados salvos; atualizam por cima.</title>
-      <link>https://danilobeer.github.io/#ecossistema</link>
-      <guid>https://danilobeer.github.io/#ecossistema#novas versões</guid>
+      <link>https://dpcorp.com.br/#ecossistema</link>
+      <guid>https://dpcorp.com.br/#ecossistema#novas versões</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <category>NOVO</category>
       <description>Pode Gastar, CortaCena, Retoca, CapaPronta, CaixaPronta e Rafael: as 6 ferramentas ganharam nome próprio e identidade própria, com paleta, monograma e mundo próprios. Mesmos pacotes e dados salvos; atualizam por cima.</description>
     </item>
     <item>
       <title>Identidades independentes — 12 apps com nome próprio novas versões — Higiene Digital, Silêncio Total, Rede em Foco, PingRadar, MultiTela, CineCasa, Arquivo Fácil, TurnoCerto e Margem Livre (Dpify, EscalaFlow 5x2 e GiroSync Global mantiveram o nome): identidade própria por app, tema claro como padrão e crédito discreto “por DPCorp”.</title>
-      <link>https://danilobeer.github.io/#ecossistema</link>
-      <guid>https://danilobeer.github.io/#ecossistema#novas versões</guid>
+      <link>https://dpcorp.com.br/#ecossistema</link>
+      <guid>https://dpcorp.com.br/#ecossistema#novas versões</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <category>NOVO</category>
       <description>Higiene Digital, Silêncio Total, Rede em Foco, PingRadar, MultiTela, CineCasa, Arquivo Fácil, TurnoCerto e Margem Livre (Dpify, EscalaFlow 5x2 e GiroSync Global mantiveram o nome): identidade própria por app, tema claro como padrão e crédito discreto “por DPCorp”.</description>
     </item>
     <item>
       <title>Identidades independentes — 7 apps com nome próprio novas versões — Decupagem, Rascunho, NoAr, TouchLab, Protocolo, Aconchego e FalaPro: os 7 apps ganharam nome próprio e identidade própria; KineticPulse, Look Beer®, Look BrewLab 4.0 e RBCTC mantiveram o nome, com paleta aprofundada.</title>
-      <link>https://danilobeer.github.io/#ecossistema</link>
-      <guid>https://danilobeer.github.io/#ecossistema#novas versões</guid>
+      <link>https://dpcorp.com.br/#ecossistema</link>
+      <guid>https://dpcorp.com.br/#ecossistema#novas versões</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <category>NOVO</category>
       <description>Decupagem, Rascunho, NoAr, TouchLab, Protocolo, Aconchego e FalaPro: os 7 apps ganharam nome próprio e identidade própria; KineticPulse, Look Beer®, Look BrewLab 4.0 e RBCTC mantiveram o nome, com paleta aprofundada.</description>
     </item>
     <item>
       <title>DPComércio v1.0.1 — Gestão comercial e PDV offline para lojas: vender no balcão, controlar estoque, fiado, orçamentos, contas e relatórios — em reais, sem conta e sem nuvem obrigatória.</title>
-      <link>https://danilobeer.github.io/projetos/dp-comercio</link>
-      <guid>https://danilobeer.github.io/projetos/dp-comercio#v101</guid>
+      <link>https://dpcorp.com.br/projetos/dp-comercio</link>
+      <guid>https://dpcorp.com.br/projetos/dp-comercio#v101</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <category>NOVO</category>
       <description>Gestão comercial e PDV offline para lojas: vender no balcão, controlar estoque, fiado, orçamentos, contas e relatórios — em reais, sem conta e sem nuvem obrigatória.</description>
     </item>
     <item>
       <title>DP2048 v1.0.1 — Clássico 2048 offline: some as peças, chegue ao 2048 e continue além — desfazer, recorde salvo e partida retomada.</title>
-      <link>https://danilobeer.github.io/projetos/dp2048</link>
-      <guid>https://danilobeer.github.io/projetos/dp2048#v101</guid>
+      <link>https://dpcorp.com.br/projetos/dp2048</link>
+      <guid>https://dpcorp.com.br/projetos/dp2048#v101</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <category>NOVO</category>
       <description>Clássico 2048 offline: some as peças, chegue ao 2048 e continue além — desfazer, recorde salvo e partida retomada.</description>
     </item>
     <item>
       <title>DPSudoku v1.0.1 — Sudoku 9×9 com gerador próprio e solução única: 3 dificuldades, modo notas, dicas e recordes por dificuldade.</title>
-      <link>https://danilobeer.github.io/projetos/dpsudoku</link>
-      <guid>https://danilobeer.github.io/projetos/dpsudoku#v101</guid>
+      <link>https://dpcorp.com.br/projetos/dpsudoku</link>
+      <guid>https://dpcorp.com.br/projetos/dpsudoku#v101</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <category>NOVO</category>
       <description>Sudoku 9×9 com gerador próprio e solução única: 3 dificuldades, modo notas, dicas e recordes por dificuldade.</description>
     </item>
     <item>
       <title>DPMemória v1.0.1 — Jogo da memória offline: vire as cartas e encontre todos os pares — 3 tamanhos de tabuleiro, timer e recordes por nível.</title>
-      <link>https://danilobeer.github.io/projetos/dpmemoria</link>
-      <guid>https://danilobeer.github.io/projetos/dpmemoria#v101</guid>
+      <link>https://dpcorp.com.br/projetos/dpmemoria</link>
+      <guid>https://dpcorp.com.br/projetos/dpmemoria#v101</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <category>NOVO</category>
       <description>Jogo da memória offline: vire as cartas e encontre todos os pares — 3 tamanhos de tabuleiro, timer e recordes por nível.</description>
     </item>
     <item>
       <title>DPDesliza v1.0.1 — Quebra-cabeça deslizante: o clássico jogo do 15 em 3×3, 4×4 e 5×5, sempre solucionável — desfazer, timer e recordes.</title>
-      <link>https://danilobeer.github.io/projetos/dpdesliza</link>
-      <guid>https://danilobeer.github.io/projetos/dpdesliza#v101</guid>
+      <link>https://dpcorp.com.br/projetos/dpdesliza</link>
+      <guid>https://dpcorp.com.br/projetos/dpdesliza#v101</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <category>NOVO</category>
       <description>Quebra-cabeça deslizante: o clássico jogo do 15 em 3×3, 4×4 e 5×5, sempre solucionável — desfazer, timer e recordes.</description>
     </item>
     <item>
       <title>DPCobra v1.0.0 — Jogo da cobrinha offline: coma, cresça e desvie — grade 20×20, 3 velocidades, sons sintetizados e recorde local.</title>
-      <link>https://danilobeer.github.io/projetos/dp-cobra</link>
-      <guid>https://danilobeer.github.io/projetos/dp-cobra#v100</guid>
+      <link>https://dpcorp.com.br/projetos/dp-cobra</link>
+      <guid>https://dpcorp.com.br/projetos/dp-cobra#v100</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <category>NOVO</category>
       <description>Jogo da cobrinha offline: coma, cresça e desvie — grade 20×20, 3 velocidades, sons sintetizados e recorde local.</description>
     </item>
     <item>
       <title>DPQuebra-Blocos v1.0.0 — Quebra-blocos neon: 5 fases, 8 poderes, 3 raquetes com habilidades e multibola.</title>
-      <link>https://danilobeer.github.io/projetos/dp-quebra-blocos</link>
-      <guid>https://danilobeer.github.io/projetos/dp-quebra-blocos#v100</guid>
+      <link>https://dpcorp.com.br/projetos/dp-quebra-blocos</link>
+      <guid>https://dpcorp.com.br/projetos/dp-quebra-blocos#v100</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <category>NOVO</category>
       <description>Quebra-blocos neon: 5 fases, 8 poderes, 3 raquetes com habilidades e multibola.</description>
     </item>
     <item>
       <title>DPCampoMinado v1.0.0 — O clássico campo minado: 3 níveis, primeiro toque sempre seguro e melhores tempos por nível.</title>
-      <link>https://danilobeer.github.io/projetos/dp-campo-minado</link>
-      <guid>https://danilobeer.github.io/projetos/dp-campo-minado#v100</guid>
+      <link>https://dpcorp.com.br/projetos/dp-campo-minado</link>
+      <guid>https://dpcorp.com.br/projetos/dp-campo-minado#v100</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <category>NOVO</category>
       <description>O clássico campo minado: 3 níveis, primeiro toque sempre seguro e melhores tempos por nível.</description>
     </item>
     <item>
       <title>DPBlocos v1.0.0 — Peças que caem: rotações com impulsos de parede, peça fantasma, guardar peça e 4 velocidades.</title>
-      <link>https://danilobeer.github.io/projetos/dp-blocos</link>
-      <guid>https://danilobeer.github.io/projetos/dp-blocos#v100</guid>
+      <link>https://dpcorp.com.br/projetos/dp-blocos</link>
+      <guid>https://dpcorp.com.br/projetos/dp-blocos#v100</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <category>NOVO</category>
       <description>Peças que caem: rotações com impulsos de parede, peça fantasma, guardar peça e 4 velocidades.</description>
     </item>
     <item>
       <title>DPJogos v1.0.1 — Hub com 7 jogos clássicos offline: Empurra-Caixas, Reversi, Cinco em Linha, Nonograma, Combina 3, Pingue-Pongue e Sequência de Cores, com recordes locais por jogo.</title>
-      <link>https://danilobeer.github.io/projetos/dp-jogos</link>
-      <guid>https://danilobeer.github.io/projetos/dp-jogos#v101</guid>
+      <link>https://dpcorp.com.br/projetos/dp-jogos</link>
+      <guid>https://dpcorp.com.br/projetos/dp-jogos#v101</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <category>NOVO</category>
       <description>Hub com 7 jogos clássicos offline: Empurra-Caixas, Reversi, Cinco em Linha, Nonograma, Combina 3, Pingue-Pongue e Sequência de Cores, com recordes locais por jogo.</description>
     </item>
     <item>
       <title>DPQuiz v1.0.0 — Quiz de conhecimentos gerais em português: 8 categorias, 3 dificuldades, timer, explicações, conquistas e recordes por categoria — 100% offline.</title>
-      <link>https://danilobeer.github.io/projetos/dp-quiz</link>
-      <guid>https://danilobeer.github.io/projetos/dp-quiz#v100</guid>
+      <link>https://dpcorp.com.br/projetos/dp-quiz</link>
+      <guid>https://dpcorp.com.br/projetos/dp-quiz#v100</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <category>NOVO</category>
       <description>Quiz de conhecimentos gerais em português: 8 categorias, 3 dificuldades, timer, explicações, conquistas e recordes por categoria — 100% offline.</description>
     </item>
     <item>
       <title>DPCurta v1.0.2 — Editor de vídeo 100% offline: linha do tempo com vídeos e fotos, cortes por clipe, filtros, textos sobre o vídeo, formatos 16:9/9:16/1:1 e exportação WebM em tempo real.</title>
-      <link>https://danilobeer.github.io/projetos/dp-curta</link>
-      <guid>https://danilobeer.github.io/projetos/dp-curta#v102</guid>
+      <link>https://dpcorp.com.br/projetos/dp-curta</link>
+      <guid>https://dpcorp.com.br/projetos/dp-curta#v102</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <category>NOVO</category>
       <description>Editor de vídeo 100% offline: linha do tempo com vídeos e fotos, cortes por clipe, filtros, textos sobre o vídeo, formatos 16:9/9:16/1:1 e exportação WebM em tempo real.</description>
     </item>
     <item>
       <title>DP Rafael v1.0.2 — Assistente pessoal do ecossistema (antes DP Anselmo): conversa por voz e texto em português, busca web real, notas, listas, lembretes, rascunhos e resumos salvos no aparelho, e skills novas em JSON.</title>
-      <link>https://danilobeer.github.io/projetos/dp-rafael</link>
-      <guid>https://danilobeer.github.io/projetos/dp-rafael#v102</guid>
+      <link>https://dpcorp.com.br/projetos/dp-rafael</link>
+      <guid>https://dpcorp.com.br/projetos/dp-rafael#v102</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <category>RENOMEADO</category>
       <description>Assistente pessoal do ecossistema (antes DP Anselmo): conversa por voz e texto em português, busca web real, notas, listas, lembretes, rascunhos e resumos salvos no aparelho, e skills novas em JSON.</description>
     </item>
     <item>
       <title>DPFinanças v1.0.2 — Controle financeiro pessoal offline: Safe-to-Spend semanal, patrimônio líquido, planejador de dívidas, contas fixas, metas e valores emprestados — em reais, sem conta.</title>
-      <link>https://danilobeer.github.io/projetos/dp-financas</link>
-      <guid>https://danilobeer.github.io/projetos/dp-financas#v102</guid>
+      <link>https://dpcorp.com.br/projetos/dp-financas</link>
+      <guid>https://dpcorp.com.br/projetos/dp-financas#v102</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <category>NOVO</category>
       <description>Controle financeiro pessoal offline: Safe-to-Spend semanal, patrimônio líquido, planejador de dívidas, contas fixas, metas e valores emprestados — em reais, sem conta.</description>
     </item>
     <item>
       <title>DPCorp Command Center v2.5.0 — Redesign completo: 5 abas, lançador com detecção de instalado, instalador local de APKs, Configurações com tema claro/escuro e idioma pt/en/es, e manual interno em 13 passos.</title>
-      <link>https://danilobeer.github.io/projetos/dpcorp-command-center</link>
-      <guid>https://danilobeer.github.io/projetos/dpcorp-command-center#v250</guid>
+      <link>https://dpcorp.com.br/projetos/dpcorp-command-center</link>
+      <guid>https://dpcorp.com.br/projetos/dpcorp-command-center#v250</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <category>NOVA VERSÃO</category>
       <description>Redesign completo: 5 abas, lançador com detecção de instalado, instalador local de APKs, Configurações com tema claro/escuro e idioma pt/en/es, e manual interno em 13 passos.</description>
     </item>
     <item>
       <title>Preço Certo Pro v1.3.0 — Relançamento com a verdade corrigida: scanner EAN offline de verdade, consulta à Loja e ao Ri Happy Digital, manual completo em 10 passos, prints reais e destaque na home.</title>
-      <link>https://danilobeer.github.io/projetos/preco-certo-pro</link>
-      <guid>https://danilobeer.github.io/projetos/preco-certo-pro#v130</guid>
+      <link>https://dpcorp.com.br/projetos/preco-certo-pro</link>
+      <guid>https://dpcorp.com.br/projetos/preco-certo-pro#v130</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <category>RELANÇAMENTO</category>
       <description>Relançamento com a verdade corrigida: scanner EAN offline de verdade, consulta à Loja e ao Ri Happy Digital, manual completo em 10 passos, prints reais e destaque na home.</description>
