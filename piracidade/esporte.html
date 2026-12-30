@@ -274,7 +274,7 @@ if(q)q.addEventListener('input',function(){var t=q.value.toLowerCase().normalize
 document.querySelectorAll('#grid .noticia').forEach(function(c){var s=c.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 c.style.display=s.includes(t)?'':'none'})});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(function(){});
-</script><script src="/assets/js/dp-adsterra.js?v=46" defer></script>
+</script><script src="/assets/js/dp-adsterra.js?v=49" defer></script>
 <script id="pira-premium-js">
 (function(){
  var seen={},cards=[].slice.call(document.querySelectorAll('.card.noticia'));
@@ -297,5 +297,5 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch
  }
 })();
 </script><script src="../assets/piracidade-temas-data.js"></script><script id="pira-temas-resolver">(function(){var T=window.PIRACIDADE_TEMAS||{};document.querySelectorAll('[style*="piracidade-temas/"]').forEach(function(e){var s=e.getAttribute("style"),m=s.match(/piracidade-temas\/([^'")]+)/);if(m&&T[m[1]])e.setAttribute("style",s.replace(/url\([^)]+\)/,"url("+T[m[1]]+")"));});})();</script><script id="pira-retorno-modal">(function(){try{var r=JSON.parse(sessionStorage.getItem('piraRestaurar')||'null');if(r&&r.url&&location.pathname===new URL(r.url,location.origin).pathname){sessionStorage.removeItem('piraRestaurar');requestAnimationFrame(function(){scrollTo(0,r.y||0)});}}catch(e){}
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="#"]');if(!a)return;var m=(a.getAttribute('href')||'').match(/#([A-Za-z0-9_-]+)$/);if(!m)return;if(['cidades','ultimas','conteudo','manchetes','mais-lidas'].indexOf(m[1])>-1)return;try{sessionStorage.setItem('piraRetorno',JSON.stringify({slug:m[1],url:location.pathname+location.search,y:scrollY}));}catch(err){}},true);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="#"]');if(!a)return;var m=(a.getAttribute('href')||'').match(/#([A-Za-z0-9_-]+)$/);if(!m)return;if(['cidades','ultimas','conteudo','manchetes','mais-lidas'].indexOf(m[1])>-1)return;try{sessionStorage.setItem('piraRetorno',JSON.stringify({slug:m[1],url:location.pathname+location.search,y:Math.max(0,Math.round(a.getBoundingClientRect().top+scrollY-120))}));}catch(err){}},true);
 document.querySelectorAll('img.band,img[src*="wikimedia"]').forEach(function(i){i.addEventListener('error',function(){i.style.display='none'});if(i.complete&&!i.naturalWidth)i.style.display='none';});})();</script></body></html>
