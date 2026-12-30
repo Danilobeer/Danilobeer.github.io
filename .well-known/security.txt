@@ -1,5 +1,5 @@
-Contact: https://danilobeer.github.io/contato
+Contact: https://dpcorp.com.br/contato.html
 Expires: 2027-12-31T23:59:59.000Z
 Preferred-Languages: pt-BR, en
-Canonical: https://danilobeer.github.io/.well-known/security.txt
-Policy: https://danilobeer.github.io/engenharia
+Canonical: https://dpcorp.com.br/.well-known/security.txt
+Policy: https://dpcorp.com.br/engenharia.html

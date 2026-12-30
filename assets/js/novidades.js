@@ -171,7 +171,7 @@
     var pager = document.getElementById("updPager");
     var summary = document.getElementById("updSummary");
     if (!list) return;
-    var items = updState.items, lastIdx = items.length - 1;
+    var items = updState.items, maxDate = items.reduce(function(m,it){return (it.date||'')>m?(it.date||''):m;},''); var lastIdx = items.map(function(it,i){return i;}).filter(function(i){return items[i].date===maxDate;}).pop();
     if (summary && !summary.dataset.done) {
       var byKind = { atualizacao: 0, novo: 0, portal: 0 }, days = {}, news = 0;
       items.forEach(function (it) { byKind[it.kind]++; if (it.date) days[it.date] = 1; if (isNews(it)) news++; });
@@ -196,7 +196,7 @@
         (!updState.date || it.date === updState.date) &&
         (!updState.q || norm(it.title + " " + it.version + " " + it.changes + " " + it.date).indexOf(updState.q) !== -1);
     });
-    if (updState.order === "desc") visible.reverse();
+    visible.sort(function(a,b){var da=items[a].date||'',db=items[b].date||'';var c=da<db?-1:(da>db?1:a-b);return updState.order==='desc'?-c:c;});
     var pages = Math.max(1, Math.ceil(visible.length / updState.perPage));
     if (updState.page > pages) updState.page = pages;
     var from = (updState.page - 1) * updState.perPage;

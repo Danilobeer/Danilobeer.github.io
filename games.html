@@ -328,12 +328,12 @@ h1 .grad{background:none;color:#9db4ff}
 </footer>
 <script>
 (function(){var cards=[].slice.call(document.querySelectorAll('.card')),limite=12,filtro='todos',termo='';
-function aplicar(){var vis=0,total=0;cards.forEach(function(c){var ok=(filtro==='todos'||c.dataset.cat===filtro)&&(!termo||c.dataset.busca.indexOf(termo)>-1);if(ok)total++;c.hidden=!(ok&&vis<limite);if(ok&&vis<limite)vis++;});
+function aplicar(){var vis=0,total=0;cards.forEach(function(c){var ok=(filtro==='todos'||c.dataset.cat===filtro)&&(!termo||c.dataset.busca.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').indexOf(termo)>-1);if(ok)total++;c.hidden=!(ok&&vis<limite);if(ok&&vis<limite)vis++;});
 document.getElementById('contador').textContent=total+(total===1?' jogo':' jogos');
 document.getElementById('vazio').hidden=total>0;
 document.getElementById('mais').style.display=total>limite?'block':'none';}
 document.querySelectorAll('[data-filtro]').forEach(function(b){b.onclick=function(){document.querySelectorAll('[data-filtro]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');filtro=b.dataset.filtro;limite=12;aplicar();};});
-function buscar(v){termo=v.trim().toLowerCase();limite=12;aplicar();}
+function buscar(v){termo=v.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');limite=12;aplicar();}
 document.getElementById('busca').addEventListener('input',function(e){buscar(e.target.value)});
 document.getElementById('buscaTopo').addEventListener('input',function(e){buscar(e.target.value)});
 document.getElementById('formBusca').addEventListener('submit',function(e){e.preventDefault();document.getElementById('grade').scrollIntoView({behavior:'smooth'})});
