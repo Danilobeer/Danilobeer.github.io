@@ -926,19 +926,7 @@ play();})();
      +'<span style="font-size:13.5px;line-height:1.4;opacity:.94">'+ad.t+'</span>'
      +'<span style="background:#FFD23F;color:#0A2A6B;font-weight:800;font-size:13px;padding:7px 16px;border-radius:999px">'+ad.cta+'</span>';
     el.appendChild(a);
-    var f=document.createElement('iframe');f.title='Publicidade';f.style.display='none';f.srcdoc='<!doctype html><html><body><script id="paginacao-artigos-js">(function(){var grid=document.getElementById('grid');if(!grid)return;
-var cards=[].slice.call(grid.querySelectorAll('.card'));var PAGE=12,shown=PAGE;
-var btn=document.createElement('button');btn.className='mostrar-mais';btn.textContent='Mostrar mais artigos';
-var info=document.createElement('p');info.className='pag-info';
-grid.after(info);info.after(btn);
-function apply(){var vis=cards.filter(function(c){return c.style.display!=='none'||c.dataset.pag==='1'});
- cards.forEach(function(c,i){var match=c.dataset.match!=='0';
-  c.style.display=(match&&i<shown)?'':'none';});
- var total=cards.filter(function(c){return c.dataset.match!=='0'}).length;
- info.textContent='Mostrando '+Math.min(shown,total)+' de '+total+' artigos';
- btn.hidden=shown>=total;}
-btn.onclick=function(){shown+=PAGE;apply();};
-apply();})();</script></body></html>';el.appendChild(f);
+    var f=document.createElement('iframe');f.title='Publicidade';f.style.display='none';f.srcdoc='<!doctype html><html><body></body></html>';el.appendChild(f);
    });
   });
   /* barra Meta/Muse embaixo de tudo: depois do nativo, antes do rodape */
