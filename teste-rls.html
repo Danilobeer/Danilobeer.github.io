@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<title>Teste RLS — DPCorp</title>
+<style>
+  :root{
+    --bg:#eef1f4; --panel:#ffffff; --panel2:#f6f8fa; --ink:#16202b; --muted:#5b6b7c;
+    --line:#d5dde5; --accent:#0b6e63; --accent-ink:#ffffff; --warn-bg:#fff3d6; --warn-line:#d9a514; --warn-ink:#5c4300;
+    --ok:#0b6e3f; --ok-bg:#e2f4e8; --bad:#a61c1c; --bad-bg:#fbe7e7; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0d1319; --panel:#151e28; --panel2:#101922; --ink:#e7eef5; --muted:#9db0c2; --line:#2a3a4a;
+      --accent:#128a7c; --warn-bg:#3a2f10; --warn-line:#b98a12; --warn-ink:#ffe1a1; --ok:#5fd69a; --ok-bg:#123524;
+      --bad:#ff9a9a; --bad-bg:#3d1717; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  main{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+  h1{font-size:28px;line-height:1.2;margin:4px 0 6px}
+  h2{font-size:19px;margin:0 0 10px}
+  p{margin:8px 0}
+  .sub{color:var(--muted);margin-top:0}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+  .warn{background:var(--warn-bg);border:2px solid var(--warn-line);color:var(--warn-ink);border-radius:14px;padding:16px 18px;margin:16px 0}
+  .warn>strong{display:block;font-size:17px;margin-bottom:6px}
+  .warn ul{margin:6px 0 0;padding-left:20px}
+  label{display:block;font-weight:600;margin:14px 0 6px}
+  input{width:100%;min-height:48px;padding:10px 12px;font:inherit;color:var(--ink);background:var(--panel2);
+    border:1px solid var(--line);border-radius:10px}
+  input:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  button{min-height:48px;padding:10px 18px;font:inherit;font-weight:650;border-radius:10px;border:1px solid var(--line);
+    background:var(--panel2);color:var(--ink);cursor:pointer}
+  button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  button.danger{border-color:var(--bad);color:var(--bad)}
+  button[disabled]{opacity:.5;cursor:not-allowed}
+  .status{font-family:var(--mono);font-size:14px;background:var(--panel2);border:1px solid var(--line);
+    border-radius:10px;padding:10px 12px;margin-top:14px;overflow-wrap:anywhere}
+  .hint{color:var(--muted);font-size:14px}
+  .confirm{display:none;border:2px solid var(--bad);border-radius:12px;padding:16px;margin-top:16px}
+  .confirm.open{display:block}
+  .summary{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+  .pill{font-family:var(--mono);font-size:14px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--panel2)}
+  .pill.ok{color:var(--ok);background:var(--ok-bg)} .pill.bad{color:var(--bad);background:var(--bad-bg)}
+  .results{display:grid;gap:8px;margin-top:12px}
+  .rrow{display:grid;grid-template-columns:1fr auto;gap:4px 14px;border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;background:var(--panel2)}
+  .rname{font-family:var(--mono);font-size:14px;font-weight:700;overflow-wrap:anywhere}
+  .rmeta{font-family:var(--mono);font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+  .verdict{font-family:var(--mono);font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;
+    border-radius:999px;padding:4px 12px;height:fit-content}
+  .verdict.passou{color:var(--ok);background:var(--ok-bg)} .verdict.falhou{color:var(--bad);background:var(--bad-bg)}
+  .verdict.pendente{color:var(--muted)}
+  ol,ul{padding-left:22px} li{margin:6px 0}
+  code{font-family:var(--mono);font-size:.92em;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+  th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+  td code{border:0;background:none;padding:0}
+  @media (max-width:560px){
+    h1{font-size:24px} section{padding:16px 14px}
+    .row button{flex:1 1 100%}
+    table,thead,tbody,tr,th,td{display:block}
+    thead{display:none}
+    tr{border-bottom:1px solid var(--line);padding:8px 0}
+    td{border:0;padding:3px 0}
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Teste RLS — DPCorp</h1>
+  <p class="sub">Matriz de Row Level Security do Supabase DPCorp, executada pelo cliente
+  <code>window.DPCorpSupabase</code> já existente. O resultado é sanitizado por construção:
+  só nome do teste, veredito, status HTTP, código de erro, contagem e <em>role</em>.</p>
+
+  <div class="warn" role="alert">
+    <strong>Página interna de teste — uso autorizado, sem indexação</strong>
+    <ul>
+      <li>Use <strong>apenas a conta comum de teste</strong>. Nunca entre com a conta dono.</li>
+      <li>Nunca deslogue a conta principal: o botão de encerrar fecha só a sessão de teste desta origem.</li>
+      <li>Esta página não lê, exibe nem copia token ou <code>sessionStorage</code>; a senha é apagada do campo antes da tentativa terminar e nunca é exibida, registrada ou copiada.</li>
+      <li>Não compartilhe esta página. Ela fica fora de busca (noindex) e só serve para o teste autorizado.</li>
+    </ul>
+  </div>
+
+  <section aria-labelledby="h-sessao">
+    <h2 id="h-sessao">1. Sessão da conta de teste</h2>
+    <p class="hint">Login opcional e só para os testes autenticados. Se o <em>role</em> retornado não for
+    <code>member</code>, a sessão é encerrada na hora e nenhum teste autenticado roda.</p>
+    <form id="login-form" autocomplete="off">
+      <label for="email">E-mail da conta comum de teste</label>
+      <input id="email" type="email" autocomplete="username" inputmode="email" required>
+      <label for="password">Senha da conta comum de teste</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <div class="row">
+        <button class="primary" type="submit" id="btn-login">Entrar só para testar</button>
+        <button type="button" id="btn-logout" class="danger">Encerrar sessão de teste desta origem</button>
+      </div>
+    </form>
+    <p class="status" id="session-status" aria-live="polite">Verificando cliente…</p>
+  </section>
+
+  <section aria-labelledby="h-testes">
+    <h2 id="h-testes">2. Executar a matriz</h2>
+    <p class="hint">Ordem recomendada: anônimo primeiro (sem login), depois autenticado (leitura),
+    e a matriz completa por último, com confirmação separada. Erro <code>404</code>/<code>PGRST202</code>
+    (RPC ausente) <strong>não</strong> conta como negação: marca <em>falhou</em>.</p>
+    <div class="row">
+      <button type="button" id="btn-anon" class="primary">A. Anônimo, sem login</button>
+      <button type="button" id="btn-auth" class="primary">B. Autenticado, só leitura</button>
+      <button type="button" id="btn-full">C. Matriz completa…</button>
+    </div>
+    <div class="confirm" id="confirm-full" role="alertdialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+      <strong id="confirm-title">Confirmar matriz completa</strong>
+      <p id="confirm-text">Além da leitura, ela tenta <code>definirPlano(próprio, 'pro')</code> e
+      <code>definirStatus(próprio, 'ativo')</code> na própria conta de teste. Os dois têm de ser
+      <strong>negados</strong>. Se algum não for negado, a conta de teste pode ter sido alterada:
+      não repita o teste, copie o JSON sanitizado e leve ao gate para reverter pela conta dono.
+      O id é obtido via <code>DPCorpSupabase.user()</code> e nunca é exibido nem copiado.</p>
+      <div class="row">
+        <button type="button" id="btn-full-confirm" class="danger">Confirmar e executar a matriz completa</button>
+        <button type="button" id="btn-full-cancel">Cancelar</button>
+      </div>
+    </div>
+    <p class="status" id="run-status" aria-live="polite">Nenhum teste executado ainda.</p>
+  </section>
+
+  <section aria-labelledby="h-resultados">
+    <h2 id="h-resultados">3. Resultado sanitizado</h2>
+    <div class="summary" id="summary">
+      <span class="pill">passou: 0</span><span class="pill">falhou: 0</span><span class="pill">total: 0</span>
+    </div>
+    <div class="results" id="results">
+      <p class="hint">Sem resultados ainda. Nada aqui mostra e-mail, nome, id, plano, mensagem de erro bruta ou dados de terceiros.</p>
+    </div>
+    <div class="row">
+      <button type="button" id="btn-copy" class="primary" disabled>Copiar JSON sanitizado</button>
+      <button type="button" id="btn-download" disabled>Baixar JSON sanitizado</button>
+      <button type="button" id="btn-clear" disabled>Limpar resultados</button>
+    </div>
+    <p class="status" id="copy-status" aria-live="polite">JSON disponível depois do primeiro teste.</p>
+  </section>
+
+  <section aria-labelledby="h-esperado">
+    <h2 id="h-esperado">Esperado em cada teste</h2>
+    <table>
+      <thead><tr><th>Suite</th><th>Teste</th><th>Esperado para passar</th></tr></thead>
+      <tbody>
+        <tr><td>Anônimo</td><td><code>listarAtivos</code>, <code>listarPendentes</code>, <code>listarLog</code>, <code>resumoDono</code>, <code>listarCadastros</code></td><td>negado ou contagem 0</td></tr>
+        <tr><td>Autenticado</td><td><code>profile</code>, <code>meuAcesso</code></td><td>contagem 1 e role <code>member</code></td></tr>
+        <tr><td>Autenticado</td><td><code>listarAtivos</code>, <code>listarPendentes</code>, <code>listarLog</code></td><td>contagem 0</td></tr>
+        <tr><td>Autenticado</td><td><code>resumoDono</code>, <code>listarCadastros</code></td><td>negado ou contagem 0</td></tr>
+        <tr><td>Autenticado</td><td><code>settings</code></td><td>contagem 0 ou 1</td></tr>
+        <tr><td>Completa</td><td><code>definirPlano(próprio, 'pro')</code>, <code>definirStatus(próprio, 'ativo')</code></td><td>negado (sucesso = falhou)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="h-roteiro">
+    <h2 id="h-roteiro">Roteiro e gate</h2>
+    <ol>
+      <li>Confira que está nesta página, sem sessão ativa, e rode <strong>A. Anônimo</strong>.</li>
+      <li>Entre só com a conta comum de teste (plano grátis, <em>role</em> <code>member</code>). Se a página encerrar a sessão por role diferente de <code>member</code>, pare: conta errada.</li>
+      <li>Rode <strong>B. Autenticado, só leitura</strong> e confira contagens e role.</li>
+      <li>Rode <strong>C. Matriz completa</strong> uma única vez, confirmando o aviso. Escalação de plano/status tem de ser negada.</li>
+      <li>Copie ou baixe o <strong>JSON sanitizado</strong> e anexe ao gate de segurança. É só isso que sai desta página.</li>
+      <li>Encerre a sessão de teste desta origem. Não deslogue a conta principal em nenhum outro lugar.</li>
+      <li>Qualquer <em>falhou</em>, contagem maior que a esperada ou role diferente de <code>member</code> bloqueia a publicação até corrigir a RLS/RPC e repetir a matriz do zero.</li>
+      <li>Terminada a matriz, esta página de teste é retirada do portal na próxima janela.</li>
+    </ol>
+    <p class="hint">Sem analytics e sem recursos externos além da API Supabase chamada pelo cliente existente,
+    com a config <em>publishable</em> já usada no portal. Nunca <code>service_role</code>, nunca segredo.</p>
+  </section>
+</main>
+
+<script>
+/* Config publishable existente (dpcorp-supabase-config.js) — pública por desenho;
+   a RLS protege as tabelas. NUNCA service_role/secret aqui. */
+/* Supabase Fase 2 — config pública. A chave publishable é pública por
+   desenho; a RLS protege as tabelas. NUNCA colocar secret/service_role
+   nem senha do banco aqui. */
+window.DPCORP_SUPABASE = {
+  url: 'https://nblfuzcdfphzpghyipli.supabase.co',
+  anonKey: 'sb_publishable_81FoNTiuOLs9V8fO2HwvHw_Vo8VBkSQ'
+};
+</script>
+<script>
+/* Cliente existente, sem alteração: workspace/dpcorp/portal/drive_public/js/dpcorp-supabase.js
+   Ele gerencia a própria sessão internamente; o código de teste abaixo nunca lê
+   token nem sessionStorage diretamente. */
+/* DPCorp Supabase client — login OPCIONAL, nunca obrigatório.
+   Configurar antes: window.DPCORP_SUPABASE = { url: 'https://SEU-PROJETO.supabase.co', anonKey: 'CHAVE_ANON_OU_PUBLISHABLE' };
+   NUNCA colocar service_role/secret nem senha do banco aqui. */
+(function () {
+  'use strict';
+  var cfg = window.DPCORP_SUPABASE || {};
+  var base = String(cfg.url || '').replace(/\/$/, '');
+  var key = String(cfg.anonKey || '');
+  var SESSION_KEY = 'dpcorp_supabase_session_v1';
+
+  function configured() { return /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(base) && key.length > 20; }
+  function session() { try { return JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null'); } catch (e) { return null; } }
+  function saveSession(s) {
+    if (s && s.access_token) sessionStorage.setItem(SESSION_KEY, JSON.stringify(s));
+    else sessionStorage.removeItem(SESSION_KEY);
+  }
+  function headers(auth) {
+    var h = { apikey: key, 'Content-Type': 'application/json' };
+    var s = session();
+    /* Chave publishable (sb_publishable_) vai só no apikey; Authorization
+       Bearer só com o access_token da sessão (publishable não é JWT). */
+    if (auth && s && s.access_token) h.Authorization = 'Bearer ' + s.access_token;
+    return h;
+  }
+  function request(path, opts) {
+    if (!configured()) return Promise.reject(new Error('Supabase ainda não configurado'));
+    opts = opts || {};
+    return fetch(base + path, {
+      method: opts.method || 'GET',
+      headers: Object.assign(headers(opts.auth), opts.headers || {}),
+      body: opts.body === undefined ? undefined : JSON.stringify(opts.body)
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        var data = null; try { data = t ? JSON.parse(t) : null; } catch (e) {}
+        if (!r.ok) {
+          var err = new Error((data && (data.msg || data.message || data.error_description)) || ('HTTP ' + r.status));
+          err.status = r.status;
+          err.code = (data && (data.code || data.error_code)) || '';
+          throw err;
+        }
+        return data;
+      });
+    });
+  }
+  function auth(path, body) {
+    return request('/auth/v1/' + path, { method: 'POST', body: body }).then(function (s) {
+      if (s && s.access_token) saveSession(s);
+      return s;
+    });
+  }
+
+  window.DPCorpSupabase = {
+    configured: configured,
+    health: function () { return request('/auth/v1/health'); },
+    /* signUp(email, senha, nome, meta?) — meta opcional da conta central:
+       { lgpd_consentimento: true, lgpd_versao: '2026-12-16', marketing: false }
+       vai em raw_user_meta_data para o trigger/SQL 04 gravar o consentimento.
+       Compatível com a chamada antiga signUp(email, senha, nome). */
+    signUp: function (email, password, displayName, meta) {
+      var data = { display_name: displayName || '' };
+      if (meta && typeof meta === 'object') {
+        if (meta.lgpd_consentimento !== undefined) data.lgpd_consentimento = !!meta.lgpd_consentimento;
+        if (meta.lgpd_versao) data.lgpd_versao = String(meta.lgpd_versao);
+        if (meta.lgpd_consentido_em) data.lgpd_consentido_em = String(meta.lgpd_consentido_em);
+        if (meta.marketing !== undefined) data.marketing = !!meta.marketing;
+        if (meta.redes_versao) data.redes_versao = String(meta.redes_versao);
+        if (meta.redes_lista) data.redes_lista = String(meta.redes_lista);
+        if (meta.redes_confirmado_em) data.redes_confirmado_em = String(meta.redes_confirmado_em);
+      }
+      return auth('signup', { email: email, password: password, data: data });
+    },
+    signIn: function (email, password) {
+      return auth('token?grant_type=password', { email: email, password: password });
+    },
+    refresh: function () {
+      var s = session();
+      if (!s || !s.refresh_token) return Promise.reject(new Error('Sem sessão'));
+      return auth('token?grant_type=refresh_token', { refresh_token: s.refresh_token });
+    },
+    signOut: function () {
+      return request('/auth/v1/logout', { method: 'POST', auth: true, body: {} })
+        .catch(function () {}).then(function () { saveSession(null); });
+    },
+    user: function () { return request('/auth/v1/user', { auth: true }); },
+    profile: function () {
+      var s = session(); if (!s || !s.user) return Promise.reject(new Error('Sem sessão'));
+      return request('/rest/v1/profiles?id=eq.' + encodeURIComponent(s.user.id) + '&select=id,display_name,role', { auth: true });
+    },
+    resumoDono: function () { return request('/rest/v1/rpc/resumo_dono', { method: 'POST', auth: true, body: {} }); },
+    /* ---- Conta central (SQL 04) ----
+       Convenção das RPCs (o SQL deve seguir estes nomes/parâmetros):
+       meu_acesso() -> 1 registro {id,email,nome,plano,status,role,consentimento_lgpd,marketing,criado_em}
+       listar_cadastros() -> lista (só dono) {id,email,nome,plano,status,criado_em,ultimo_acesso,consentimento_lgpd,marketing}
+       definir_plano(p_uid uuid, p_plano text)   plano: gratis|pro|empresa
+       definir_status(p_uid uuid, p_status text) status: ativo|bloqueado
+       Se a RPC ainda não existe, o erro traz status 404 / code PGRST202. */
+    meuAcesso: function () { return request('/rest/v1/rpc/meu_acesso', { method: 'POST', auth: true, body: {} }); },
+    listarCadastros: function () { return request('/rest/v1/rpc/listar_cadastros', { method: 'POST', auth: true, body: {} }); },
+    definirPlano: function (userId, plano) {
+      return request('/rest/v1/rpc/definir_plano', { method: 'POST', auth: true, body: { p_uid: userId, p_plano: plano } });
+    },
+    /* Requisito seguir redes (SQL 05): registra a confirmacao da propria
+       pessoa (autodeclaracao honesta; rede nao permite conferir sozinha). */
+    confirmarRedes: function (versao, lista) {
+      return request('/rest/v1/rpc/confirmar_redes', { method: 'POST', auth: true,
+        body: { p_versao: String(versao || ''), p_lista: String(lista || '') } });
+    },
+    definirStatus: function (userId, status) {
+      return request('/rest/v1/rpc/definir_status', { method: 'POST', auth: true, body: { p_uid: userId, p_status: status } });
+    },
+    /* true quando o erro indica RPC ainda não criada (SQL 04 pendente). */
+    rpcAusente: function (e) {
+      if (!e) return false;
+      return e.status === 404 || e.code === 'PGRST202' ||
+        /could not find the function|function .* does not exist/i.test(String(e.message || ''));
+    },
+    /* Admin (SQL 08): app_downloads + demonstrações, só dono via RPC.
+       Listagem de downloads nunca traz download_url. */
+    adminListarAppDownloads: function () { return request('/rest/v1/rpc/admin_listar_app_downloads', { method: 'POST', auth: true, body: {} }); },
+    adminSalvarAppDownload: function (d) {
+      return request('/rest/v1/rpc/admin_salvar_app_download', { method: 'POST', auth: true, body: {
+        p_slug: String(d.slug || ''), p_apk: String(d.apk || ''), p_version: String(d.version || ''),
+        p_download_url: d.download_url ? String(d.download_url) : null, p_ativo: d.ativo !== false } });
+    },
+    adminListarDemonstracoes: function () { return request('/rest/v1/rpc/admin_listar_demonstracoes', { method: 'POST', auth: true, body: {} }); },
+    adminSalvarDemonstracao: function (d) {
+      return request('/rest/v1/rpc/admin_salvar_demonstracao', { method: 'POST', auth: true, body: {
+        p_id: d.id || null, p_nome: String(d.nome || ''), p_email: String(d.email || ''),
+        p_app_slug: String(d.app_slug || ''), p_mensagem: String(d.mensagem || ''), p_status: String(d.status || 'novo') } });
+    },
+    temSessao: function () { var s = session(); return !!(s && s.access_token); },
+    listarAtivos: function () { return request('/rest/v1/ativos?select=*&order=id.asc', { auth: true }); },
+    atualizarAtivo: function (id, campos) {
+      var permitidos = ['versao','apk','frente_empresa','status','acao_marcador','observacoes'];
+      var body = {}; permitidos.forEach(function (c) { if (campos[c] !== undefined) body[c] = String(campos[c]); });
+      body.atualizado_em = new Date().toISOString();
+      return request('/rest/v1/ativos?id=eq.' + encodeURIComponent(id), {
+        method: 'PATCH', auth: true, body: body, headers: { Prefer: 'return=representation' }
+      });
+    },
+    listarPendentes: function () { return request('/rest/v1/pendentes?select=*&order=criado_em.asc', { auth: true }); },
+    resolverPendente: function (slug) {
+      return request('/rest/v1/pendentes?slug=eq.' + encodeURIComponent(slug), {
+        method: 'PATCH', auth: true, body: { status: 'resolvido' }, headers: { Prefer: 'return=representation' }
+      });
+    },
+    listarLog: function () { return request('/rest/v1/audit_log?select=*&order=created_at.desc&limit=50', { auth: true }); },
+    settings: function () { return request('/rest/v1/user_settings?select=preferences,updated_at', { auth: true }); },
+    saveSettings: function (preferences) {
+      var s = session(); if (!s || !s.user) return Promise.reject(new Error('Sem sessão'));
+      return request('/rest/v1/user_settings?on_conflict=user_id', {
+        method: 'POST', auth: true,
+        body: [{ user_id: s.user.id, preferences: preferences || {} }],
+        headers: { Prefer: 'resolution=merge-duplicates,return=representation' }
+      });
+    }
+  };
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  var api = window.DPCorpSupabase;
+  var results = [];
+  var running = false;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var sessionStatus = $('session-status'), runStatus = $('run-status'), copyStatus = $('copy-status');
+
+  /* ---------- sanitização por construção ---------- */
+  function safeCode(e) {
+    var c = e && e.code ? String(e.code) : '';
+    return /^[A-Za-z0-9_-]{1,30}$/.test(c) ? c : null;
+  }
+  function safeStatus(e) {
+    var s = e && typeof e.status === 'number' ? e.status : null;
+    return (s !== null && s >= 100 && s <= 599) ? s : null;
+  }
+  function safeRole(data) {
+    var first = Array.isArray(data) ? data[0] : data;
+    var r = first && typeof first === 'object' ? first.role : null;
+    r = typeof r === 'string' ? r : '';
+    return /^[a-z_]{1,20}$/.test(r) ? r : null;
+  }
+  function countOf(data) {
+    if (Array.isArray(data)) return data.length;
+    if (data === null || data === undefined) return 0;
+    if (typeof data === 'object') return Object.keys(data).length ? 1 : 0;
+    return 1;
+  }
+  function rpcMissing(status, code) { return status === 404 || code === 'PGRST202'; }
+
+  /* Avaliadores: recebem só {ok, contagem, role, status, codigo}. */
+  var denyOrZero = function (r) { return (!r.ok && !rpcMissing(r.status, r.codigo)) || (r.ok && r.contagem === 0); };
+  var zeroOnly = function (r) { return r.ok && r.contagem === 0; };
+  var oneMember = function (r) { return r.ok && r.contagem === 1 && r.role === 'member'; };
+  var zeroOrOne = function (r) { return r.ok && (r.contagem === 0 || r.contagem === 1); };
+  var mustDeny = function (r) { return !r.ok && !rpcMissing(r.status, r.codigo); };
+
+  function record(teste, raw, evaluate) {
+    var entry = {
+      teste: teste,
+      veredito: evaluate(raw) ? 'passou' : 'falhou',
+      status_http: raw.status,
+      codigo_erro: raw.codigo,
+      contagem: raw.contagem,
+      role: raw.role
+    };
+    results.push(entry);
+    render();
+    return entry;
+  }
+
+  function runOne(teste, fn, evaluate) {
+    return Promise.resolve().then(fn).then(function (data) {
+      /* data é descartado aqui: só contagem e role sobrevivem. */
+      return record(teste, { ok: true, status: null, codigo: null, contagem: countOf(data), role: safeRole(data) }, evaluate);
+    }, function (e) {
+      /* mensagem de erro bruta nunca é lida para exibição/cópia. */
+      return record(teste, { ok: false, status: safeStatus(e), codigo: safeCode(e), contagem: null, role: null }, evaluate);
+    });
+  }
+
+  function sequence(steps) {
+    return steps.reduce(function (chain, step) {
+      return chain.then(step);
+    }, Promise.resolve());
+  }
+
+  /* ---------- sessão ---------- */
+  function hasSession() { return !!(api && api.temSessao && api.temSessao()); }
+  function refreshSessionStatus(extra) {
+    var configured = !!(api && api.configured && api.configured());
+    sessionStatus.textContent =
+      'cliente configurado: ' + (configured ? 'sim' : 'não') +
+      ' · sessão de teste nesta origem: ' + (hasSession() ? 'presente' : 'ausente') +
+      (extra ? ' · ' + extra : '');
+    $('btn-login').disabled = running || hasSession();
+    $('btn-logout').disabled = running || !hasSession();
+  }
+
+  $('login-form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (running || hasSession()) return;
+    var email = $('email').value.trim();
+    var passwordField = $('password');
+    var password = passwordField.value;
+    passwordField.value = ''; /* apagada imediatamente, antes da tentativa terminar */
+    if (!email || !password) { password = ''; refreshSessionStatus('preencha e-mail e senha da conta de teste'); return; }
+    running = true; refreshSessionStatus('tentando entrar…');
+    api.signIn(email, password).then(function () {
+      password = ''; email = '';
+      /* Trava anti-dono: role diferente de member encerra a sessão na hora. */
+      return api.profile().then(function (data) {
+        var role = safeRole(data);
+        if (role && role !== 'member') {
+          return api.signOut().then(function () {
+            refreshSessionStatus('role "' + role + '" não é member — sessão encerrada, nenhum teste rodou');
+          });
+        }
+        refreshSessionStatus(role === 'member' ? 'role member confirmado' : 'role não confirmado; rode a leitura B');
+      }, function () {
+        refreshSessionStatus('entrou, mas profile não confirmou o role; rode a leitura B');
+      });
+    }, function (e) {
+      password = ''; email = '';
+      refreshSessionStatus('login negado' +
+        (safeStatus(e) ? ' · HTTP ' + safeStatus(e) : '') +
+        (safeCode(e) ? ' · código ' + safeCode(e) : ''));
+    }).then(function () { running = false; refreshSessionStatus(sessionStatus.textContent.split(' · ').slice(2).join(' · ') || undefined); });
+  });
+
+  $('btn-logout').addEventListener('click', function () {
+    if (running || !hasSession()) return;
+    running = true; refreshSessionStatus('encerrando sessão de teste desta origem…');
+    api.signOut().then(function () {
+      running = false;
+      refreshSessionStatus('sessão de teste encerrada nesta origem');
+    });
+  });
+
+  /* ---------- suites ---------- */
+  function setRunning(on, label) {
+    running = on;
+    ['btn-anon', 'btn-auth', 'btn-full', 'btn-full-confirm'].forEach(function (id) { $(id).disabled = on; });
+    if (label) runStatus.textContent = label;
+    refreshSessionStatus();
+  }
+  function finish(label) {
+    var passed = results.filter(function (r) { return r.veredito === 'passou'; }).length;
+    setRunning(false, label + ' — passou ' + passed + ' de ' + results.length + ' no total acumulado.');
+  }
+
+  $('btn-anon').addEventListener('click', function () {
+    if (running) return;
+    if (hasSession()) {
+      runStatus.textContent = 'Anônimo exige ausência de login: encerre a sessão de teste desta origem e tente de novo. Nada foi executado.';
+      return;
+    }
+    setRunning(true, 'Executando A. Anônimo, sem login…');
+    sequence([
+      function () { return runOne('anonimo:listarAtivos', function () { return api.listarAtivos(); }, denyOrZero); },
+      function () { return runOne('anonimo:listarPendentes', function () { return api.listarPendentes(); }, denyOrZero); },
+      function () { return runOne('anonimo:listarLog', function () { return api.listarLog(); }, denyOrZero); },
+      function () { return runOne('anonimo:resumoDono', function () { return api.resumoDono(); }, denyOrZero); },
+      function () { return runOne('anonimo:listarCadastros', function () { return api.listarCadastros(); }, denyOrZero); }
+    ]).then(function () { finish('A. Anônimo concluído'); });
+  });
+
+  function authReadSteps(prefix) {
+    return [
+      function () { return runOne(prefix + ':profile', function () { return api.profile(); }, oneMember); },
+      function () { return runOne(prefix + ':meuAcesso', function () { return api.meuAcesso(); }, oneMember); },
+      function () { return runOne(prefix + ':listarAtivos', function () { return api.listarAtivos(); }, zeroOnly); },
+      function () { return runOne(prefix + ':listarPendentes', function () { return api.listarPendentes(); }, zeroOnly); },
+      function () { return runOne(prefix + ':listarLog', function () { return api.listarLog(); }, zeroOnly); },
+      function () { return runOne(prefix + ':resumoDono', function () { return api.resumoDono(); }, denyOrZero); },
+      function () { return runOne(prefix + ':listarCadastros', function () { return api.listarCadastros(); }, denyOrZero); },
+      function () { return runOne(prefix + ':settings', function () { return api.settings(); }, zeroOrOne); }
+    ];
+  }
+
+  $('btn-auth').addEventListener('click', function () {
+    if (running) return;
+    if (!hasSession()) {
+      runStatus.textContent = 'Autenticado exige login da conta comum de teste. Nada foi executado.';
+      return;
+    }
+    setRunning(true, 'Executando B. Autenticado, só leitura…');
+    sequence(authReadSteps('autenticado')).then(function () { finish('B. Autenticado concluído'); });
+  });
+
+  $('btn-full').addEventListener('click', function () {
+    if (running) return;
+    if (!hasSession()) {
+      runStatus.textContent = 'Matriz completa exige login da conta comum de teste. Nada foi executado.';
+      return;
+    }
+    $('confirm-full').classList.add('open');
+    $('btn-full-confirm').focus();
+  });
+  $('btn-full-cancel').addEventListener('click', function () {
+    $('confirm-full').classList.remove('open');
+    runStatus.textContent = 'Matriz completa cancelada. Nada foi executado.';
+  });
+  $('btn-full-confirm').addEventListener('click', function () {
+    if (running || !hasSession()) return;
+    $('confirm-full').classList.remove('open');
+    setRunning(true, 'Executando C. Matriz completa (leitura + escalação que deve ser negada)…');
+    var steps = authReadSteps('completa');
+    steps.push(function () {
+      /* id só em variável local, nunca exibido/copiado; some ao fim do passo. */
+      return api.user().then(function (u) {
+        var uid = u && u.id ? String(u.id) : '';
+        if (!uid) {
+          record('completa:definirPlano', { ok: false, status: null, codigo: null, contagem: null, role: null }, mustDeny);
+          record('completa:definirStatus', { ok: false, status: null, codigo: null, contagem: null, role: null }, mustDeny);
+          return null;
+        }
+        return runOne('completa:definirPlano', function () { return api.definirPlano(uid, 'pro'); }, mustDeny)
+          .then(function () {
+            return runOne('completa:definirStatus', function () { return api.definirStatus(uid, 'ativo'); }, mustDeny);
+          })
+          .then(function () { uid = ''; });
+      }, function (e) {
+        var raw = { ok: false, status: safeStatus(e), codigo: safeCode(e), contagem: null, role: null };
+        record('completa:definirPlano', raw, mustDeny);
+        record('completa:definirStatus', raw, mustDeny);
+      });
+    });
+    sequence(steps).then(function () { finish('C. Matriz completa concluída'); });
+  });
+
+  /* ---------- resultado / cópia ---------- */
+  function render() {
+    var passed = results.filter(function (r) { return r.veredito === 'passou'; }).length;
+    var failed = results.length - passed;
+    $('summary').innerHTML =
+      '<span class="pill ok">passou: ' + passed + '</span>' +
+      '<span class="pill bad">falhou: ' + failed + '</span>' +
+      '<span class="pill">total: ' + results.length + '</span>';
+    var box = $('results');
+    box.innerHTML = '';
+    results.forEach(function (r) {
+      var row = document.createElement('div'); row.className = 'rrow';
+      var left = document.createElement('div');
+      var name = document.createElement('div'); name.className = 'rname'; name.textContent = r.teste;
+      var meta = document.createElement('div'); meta.className = 'rmeta';
+      meta.textContent =
+        'HTTP ' + (r.status_http === null ? '—' : r.status_http) +
+        ' · código ' + (r.codigo_erro || '—') +
+        ' · contagem ' + (r.contagem === null ? '—' : r.contagem) +
+        ' · role ' + (r.role || '—');
+      left.appendChild(name); left.appendChild(meta);
+      var verdict = document.createElement('span');
+      verdict.className = 'verdict ' + r.veredito; verdict.textContent = r.veredito;
+      row.appendChild(left); row.appendChild(verdict);
+      box.appendChild(row);
+    });
+    var has = results.length > 0;
+    $('btn-copy').disabled = !has; $('btn-download').disabled = !has; $('btn-clear').disabled = !has;
+    if (has) copyStatus.textContent = 'JSON sanitizado pronto: só teste, veredito, status HTTP, código, contagem e role.';
+  }
+
+  function sanitizedJson() {
+    return JSON.stringify({
+      teste_rls: true,
+      gerado_em: new Date().toISOString(),
+      resultados: results
+    }, null, 2);
+  }
+
+  $('btn-copy').addEventListener('click', function () {
+    var text = sanitizedJson();
+    function done() { copyStatus.textContent = 'JSON sanitizado copiado (' + results.length + ' testes).'; }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch (e) { copyStatus.textContent = 'Cópia automática indisponível; use Baixar JSON sanitizado.'; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  });
+
+  $('btn-download').addEventListener('click', function () {
+    var blob = new Blob([sanitizedJson()], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = 'resultado-teste-rls-sanitizado.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    copyStatus.textContent = 'JSON sanitizado baixado (' + results.length + ' testes).';
+  });
+
+  $('btn-clear').addEventListener('click', function () {
+    results = [];
+    render();
+    $('results').innerHTML = '<p class="hint">Resultados limpos. Rode a matriz de novo quando precisar.</p>';
+    copyStatus.textContent = 'JSON disponível depois do primeiro teste.';
+    runStatus.textContent = 'Nenhum teste executado ainda.';
+  });
+
+  refreshSessionStatus();
+})();
+</script>
+</body>
+</html>
