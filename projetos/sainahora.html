@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>SaiNaHora — Marca do Grupo DPCorp</title><meta name="description" content="SaiNaHora, marca do Grupo DPCorp: gerenciador de compartilhamento com agenda, fila única, anti-duplicação e fez/não-fez por rede. Compartilhou, agendou, saiu na hora."><link rel="canonical" href="https://dpcorp.com.br/projetos/sainahora.html"><link rel="icon" type="image/svg+xml" href="/assets/logos/sainahora.svg"><meta property="og:type" content="website"><meta property="og:site_name" content="DPCorp · Grupo DP"><meta property="og:title" content="SaiNaHora — Grupo DPCorp"><meta property="og:description" content="SaiNaHora, marca do Grupo DPCorp: gerenciador de compartilhamento com agenda, fila única, anti-duplicação e fez/não-fez por rede. Compartilhou, agendou, saiu na hora."><meta property="og:url" content="https://dpcorp.com.br/projetos/sainahora.html"><meta property="og:image" content="https://dpcorp.com.br/assets/logos/sainahora.svg">
+<style>
+*{box-sizing:border-box;margin:0;font-family:Inter,system-ui,Arial,sans-serif}
+body{background:#030a18;color:#fff;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+#abertura{position:fixed;inset:0;background:#030a18;z-index:99;display:grid;place-items:center;animation:sai .5s ease .85s forwards}
+#abertura img{width:120px;height:120px;border-radius:28px;animation:zoom .85s ease both;box-shadow:0 0 60px #f5b30155}
+@keyframes zoom{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes sai{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#abertura{display:none}}
+header{height:54px;display:flex;align-items:center;gap:30px;padding:0 34px;background:#050d20;border-bottom:1px solid #ffffff1f;position:sticky;top:0;z-index:20}
+.hlogo{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:900;white-space:nowrap}
+.hlogo img{width:34px;height:34px;border-radius:9px}
+.hlogo span{color:#f5b301}.hlogo small{display:block;font-size:7.5px;letter-spacing:2.4px;color:#cbd5e1;font-weight:700}
+nav{display:flex;gap:24px;font-size:13px;color:#e2e8f0;margin-left:auto;white-space:nowrap}
+nav b{color:#fff;border-bottom:2px solid #f5b301;padding-bottom:4px}
+.busca{border:1px solid #ffffff33;border-radius:7px;padding:6px 12px;font-size:11.5px;color:#94a3b8;width:170px}
+.social{font-size:13px;letter-spacing:7px;color:#e2e8f0;white-space:nowrap}
+.wrap{position:relative;max-width:1600px;margin:0 auto}
+main{width:min(1160px,calc(100% - 400px));margin:0 auto;padding:16px 0 6px}
+.lat{position:absolute;top:16px;width:160px;display:flex;flex-direction:column;gap:14px;z-index:2}
+.lat.esquerda{left:26px}.lat.direita{right:26px}
+.adbox{width:160px;height:200px;border:1.5px dashed #ffffff3d;border-radius:12px;background:#071228cc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#cbd5e1;font-size:13px;text-align:center;line-height:1.35}
+.adbox .mega{font-size:26px}.adbox small{color:#94a3b8;font-size:11.5px}
+.hero{position:relative;display:grid;grid-template-columns:438px 1fr 244px;gap:8px;align-items:center;
+ background:radial-gradient(560px 300px at 62% 38%,#f5b30138,transparent 70%),radial-gradient(420px 260px at 88% 20%,#2563eb30,transparent 70%),linear-gradient(120deg,#060f26,#030a18 75%);
+ border:1px solid #ffffff1c;border-radius:16px;padding:26px 34px;min-height:356px;overflow:visible}
+.tag{display:inline-block;border:1px solid #f5b30188;color:#e7f6ee;border-radius:6px;padding:4px 10px;font-size:10.5px;font-weight:800;letter-spacing:1.2px;background:#00000055}
+h1{font-size:47px;line-height:1.04;margin:14px 0 12px;font-weight:900;letter-spacing:-.5px}
+h1 em{font-style:normal;color:#f5b301}
+.sub{color:#dbe4f0;font-size:15px;line-height:1.5;max-width:360px}
+.btns{display:flex;gap:12px;margin:20px 0 12px;position:relative}
+.btn{background:linear-gradient(90deg,#f5b301,#d97706);padding:13px 22px;border-radius:9px;font-weight:800;font-size:14.5px;position:relative;box-shadow:0 8px 24px #f5b30144}
+.btn2{border:1px solid #ffffff44;padding:12px 20px;border-radius:9px;font-weight:700;font-size:14px;background:#00000044}
+.nota{font-size:12px;color:#cbd5e1;position:relative;display:inline-block}
+.icone{text-align:center;position:relative;justify-self:center}
+.icone .quadro{position:relative;width:196px;height:196px;margin:0 auto;border-radius:44px;padding:14px;background:linear-gradient(160deg,#f5b30133,#00000066);border:2px solid #f5b301;box-shadow:0 0 54px #f5b30166,inset 0 0 34px #f5b30133}
+.icone .quadro img{width:100%;height:100%;object-fit:contain;border-radius:32px}
+.icone h3{margin-top:12px;font-size:19px}.icone h3 small{display:block;font-size:11px;color:#cbd5e1;font-weight:600;margin-top:2px}
+.icone p{color:#fbbf24;font-size:12.5px;margin-top:5px}
+.phone{justify-self:center;width:206px;height:412px;border:8px solid #141c30;border-radius:36px;overflow:hidden;transform:rotate(4deg);box-shadow:0 26px 54px #000c;background:#0a1128;position:relative;z-index:3}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.iface{position:absolute;right:266px;bottom:14px;z-index:4;font-size:11.5px;color:#dbe4f0;line-height:1.45}
+.ficha{margin-top:14px;background:#060f24;border:1px solid #ffffff1c;border-radius:14px;padding:16px 22px 18px}
+.ficha h2,.galeria h2,.manual h2{font-size:19px}
+.fgrid{display:grid;grid-template-columns:repeat(8,1fr);margin-top:14px}
+.fgrid div{border-right:1px solid #ffffff1a;padding:2px 12px;text-align:center}
+.fgrid div:last-child{border-right:0}
+.fgrid .ic{font-size:21px;display:block;margin-bottom:6px;color:#e2e8f0}
+.fgrid small{color:#cbd5e1;display:block;font-size:11px;line-height:1.4}
+.fgrid b{font-size:12.5px;display:block;margin-top:2px;line-height:1.35}
+.galeria{margin-top:20px}
+.ghead{display:flex;justify-content:space-between;align-items:flex-end}
+.galeria .gsub{color:#94a3b8;font-size:12px;margin-top:3px}
+.vertodas{color:#f5b301;font-size:13px;font-weight:700}
+.ggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:14px}
+.ggrid figure{position:relative}
+.ggrid img{width:100%;height:122px;object-fit:cover;object-position:top;border-radius:10px;border:1px solid #ffffff2a;display:block}
+.ggrid figcaption{font-size:12px;color:#dbe4f0;margin-top:7px}
+.ggrid figcaption small{display:block;color:#94a3b8;font-size:11px}
+.manual{margin-top:22px;display:grid;grid-template-columns:1fr 330px;gap:30px;align-items:start}
+.manual .msub{color:#94a3b8;font-size:12.5px;margin:4px 0 14px}
+.manual ol{list-style:none;padding:0}
+.manual li{margin:9px 0;color:#e2e8f0;font-size:13.5px;line-height:1.45}
+.manual li .mk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#2563eb);margin-right:10px;font-size:11.5px;vertical-align:-5px}
+.mphone{position:relative;justify-self:center;width:190px;height:296px;border:7px solid #141c30;border-radius:30px;overflow:hidden;box-shadow:0 20px 44px #000b;background:#0a1128}
+.mphone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.mwrap{position:relative}
+.mlabel{position:absolute;right:-6px;top:44px;font-size:11.5px;color:#dbe4f0;white-space:nowrap}
+.cta{margin-top:20px;border-radius:14px;padding:22px 30px;background:radial-gradient(480px 200px at 78% 50%,#f5b30140,transparent 70%),linear-gradient(90deg,#071a33,#04101f);border:1px solid #f5b30155;display:flex;justify-content:space-between;align-items:center;gap:24px;position:relative}
+.cta h2{font-size:25px}.cta p{color:#dbe4f0;font-size:13.5px;margin:7px 0 14px;line-height:1.5;max-width:520px}
+.cta .mini{font-size:11.5px;color:#fde68a;margin-top:9px}
+.cta .logos{display:flex;align-items:center;gap:26px}
+.cta .logos img{width:74px;height:74px;border-radius:18px;border:2px solid #f5b301;box-shadow:0 0 30px #f5b30155}
+.cta .logos .nome{font-size:26px;font-weight:900}.cta .logos .nome span{color:#f5b301}
+.cta .logos .nome small{display:block;font-size:10px;color:#cbd5e1;font-weight:600;letter-spacing:1px}
+.adbar{margin:14px auto 0;width:min(970px,100%);height:64px;border:1.5px dashed #ffffff38;border-radius:10px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;color:#cbd5e1;font-size:13px;background:#060f24}
+.adnat{margin:14px auto 0;width:min(970px,100%);height:104px;border:1.5px dashed #ffffff38;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#cbd5e1;font-size:13px;background:#060f24}
+.adnat small{color:#94a3b8;font-size:11.5px}
+footer{display:flex;gap:26px;align-items:center;padding:16px 34px;color:#94a3b8;font-size:12px;border-top:1px solid #ffffff1c;margin-top:18px}
+footer .flogo{font-size:17px;font-weight:900;color:#fff}footer .flogo span{color:#f5b301}
+footer nav{margin-left:auto;gap:18px;font-size:12px}
+.chips{display:none}
+@media(max-width:760px){
+ header{padding:0 16px;gap:14px}nav,.busca,.social{display:none}
+ .lat{display:none}main{width:100%;padding:12px 14px 4px}
+ .hero{grid-template-columns:1fr 118px;padding:20px 18px;min-height:0;gap:10px}
+ h1{font-size:31px}.sub{font-size:13px}
+ .icone .quadro{width:112px;height:112px;border-radius:28px;padding:9px}
+ .icone h3{font-size:14px}.icone p{font-size:10.5px}
+ .phone,.iface{display:none}
+ .btns{grid-column:1/-1;margin:6px 0 8px}.btn{flex:1;text-align:center}.btn2{display:none}
+ .nota{grid-column:1/-1}
+ .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
+ .chips div{border:1px solid #ffffff22;border-radius:11px;padding:11px 6px;text-align:center;font-size:11px;color:#dbe4f0;line-height:1.35;background:#060f24}
+ .chips .ic{font-size:19px;display:block;margin-bottom:5px}
+ .chips b{color:#f5b301;font-size:15px;display:block}
+ .fgrid{grid-template-columns:repeat(2,1fr);gap:14px 0}
+ .fgrid div{text-align:left;border-right:0;padding:0 8px}
+ .ggrid{grid-template-columns:repeat(3,1fr);gap:10px}
+ .ggrid figure:nth-child(4){display:none}
+ .ggrid img{height:86px}.ggrid figcaption{font-size:10.5px}
+ .manual{grid-template-columns:1fr;gap:6px}
+ .mwrap{display:none}
+ .cta{flex-direction:column;align-items:stretch;padding:20px}
+ .cta .logos{display:none}.cta .btn{text-align:center}
+ .adnat{height:150px}
+ footer{padding:14px 16px;flex-wrap:wrap}
+}
+
+.btn{color:#071a3a}
+.ggrid figcaption b{color:#f5b301}
+</style></head><body>
+<header><div class="hlogo"><img src="/assets/logos/sainahora.svg" alt=""><div>Sai<span>NaHora</span><small>GRUPO DPCORP</small></div></div><nav><a href="/">Início</a><a href="/games.html">Games</a><a href="/aplicativos.html">Aplicativos</a><a href="/novelinhas.html">Novelinhas</a><a href="/editora.html">Editora</a><a href="/portfolio.html"><b>Marcas</b></a><a href="/sobre.html">Sobre</a></nav>
+<div class="busca">⌕ Buscar no portal…</div></header>
+<div class="wrap"><div class="lat esquerda"><div class="adbox" data-slot="sainahora-lateral-esquerda-1" style="height:200px"><span class="mega">📣</span>Publicidade<small>160 × 200</small></div><div class="adbox" data-slot="sainahora-lateral-esquerda-2" style="height:200px"><span class="mega">📣</span>Publicidade<small>160 × 200</small></div><div class="adbox" data-slot="sainahora-lateral-esquerda-3" style="height:200px"><span class="mega">📣</span>Publicidade<small>160 × 200</small></div></div><div class="lat direita"><div class="adbox" data-slot="sainahora-lateral-direita-1" style="height:200px"><span class="mega">📣</span>Publicidade<small>160 × 200</small></div><div class="adbox" data-slot="sainahora-lateral-direita-2" style="height:200px"><span class="mega">📣</span>Publicidade<small>160 × 200</small></div><div class="adbox" data-slot="sainahora-lateral-direita-3" style="height:200px"><span class="mega">📣</span>Publicidade<small>160 × 200</small></div></div><main>
+<section class="hero"><div>
+<span class="tag">✦ MARCA DO GRUPO DPCORP</span>
+<h1>SaiNaHora<br><em>em um só lugar</em></h1><p class="sub">Compartilhou, agendou, saiu na hora. O gerenciador de compartilhamento das frentes do Grupo DPCorp: agenda por link com prévia, fila única, anti-duplicação e fez/não-fez por rede.</p>
+<div class="btns"><a class="btn" href="mailto:grupodpcore@gmail.com?subject=Demonstra%C3%A7%C3%A3o%20SaiNaHora">Solicitar demonstração</a>
+<a class="btn2" href="#galeria">👁 Ver galeria</a></div>
+<span class="nota">🛡 Sem baixar APK • Painel privado com login • Web + Android</span>
+</div>
+<div class="icone"><div class="quadro"><img src="/assets/logos/sainahora.svg" alt="Logo SaiNaHora: relógio dourado com seta de compartilhamento em azul-marinho"></div>
+<h3>SaiNaHora<small>Grupo DPCorp • Compartilhamento agendado</small></h3><p>★★★★★ avalie no portal</p></div>
+<div class="phone"><img src="/assets/galeria/sainahora/01.svg" alt="Interface do SaiNaHora: fila de compartilhamentos"></div>
+<div class="iface">Interface do aplicativo<br>• Android e Web</div>
+</section>
+<section class="ficha"><h2>Ficha técnica</h2><div class="fgrid"><div><span class="ic">▤</span><small>Versão</small><b>v1.1.0</b></div><div><span class="ic">⤓</span><small>Tamanho</small><b>2,42 MB</b></div><div><span class="ic">▦</span><small>Categoria</small><b>Compartilhamento agendado</b></div><div><span class="ic">▭</span><small>Compatibilidade</small><b>Android 7+ • Web</b></div><div><span class="ic">↻</span><small>Atualizações</small><b>automática ao abrir</b></div><div><span class="ic">👤</span><small>Acesso</small><b>privado, com login</b></div><div><span class="ic">🛡</span><small>Sem APK</small><b>demonstração</b></div><div><span class="ic">◷</span><small>Redes</small><b>7, por frente</b></div></div></section>
+<section class="galeria" id="galeria"><div class="ghead"><div><h2>Galeria de telas</h2>
+<div class="gsub">Telas do SaiNaHora, na identidade relógio + seta dourado e azul-marinho</div></div><a class="vertodas" href="#galeria">Ver todas as telas →</a></div>
+<div class="ggrid"><figure><img loading="lazy" src="/assets/galeria/sainahora/01.svg" alt="Tela 1 do SaiNaHora: Fila fez/não-fez"><figcaption><b>1.</b> Fila fez/não-fez<small>status por rede e destino</small></figcaption></figure><figure><img loading="lazy" src="/assets/galeria/sainahora/02.svg" alt="Tela 2 do SaiNaHora: Agendar por link"><figcaption><b>2.</b> Agendar por link<small>prévia com foto e título</small></figcaption></figure><figure><img loading="lazy" src="/assets/galeria/sainahora/03.svg" alt="Tela 3 do SaiNaHora: Área privada"><figcaption><b>3.</b> Área privada<small>login e senha, sessão protegida</small></figcaption></figure><figure><img loading="lazy" src="/assets/galeria/sainahora/04.svg" alt="Tela 4 do SaiNaHora: Contas por frente"><figcaption><b>4.</b> Contas por frente<small>marcas separadas, sem misturar</small></figcaption></figure></div></section>
+<section class="manual"><div><h2>Manual do SaiNaHora — botão a botão</h2>
+<div class="msub">O que cada botão e recurso faz no painel e no aplicativo</div><ol><li><span class="mk">1</span><b>Entrar:</b> usuário e senha do painel; 5 erros bloqueiam por 15 minutos e a sessão dura 8 horas.</li><li><span class="mk">2</span><b>Visitante:</b> entra só para olhar, sem ver a fila real e sem agendar.</li><li><span class="mk">3</span><b>Fila:</b> compartilhamentos agendados com horário, frente, título e fez/não-fez por destino.</li><li><span class="mk">4</span><b>Agendar:</b> frente, título, link da matéria, legenda, redes e data/hora futura.</li><li><span class="mk">5</span><b>Anti-duplicação:</b> o mesmo item na mesma frente é recusado e avisado — não agenda de novo.</li><li><span class="mk">6</span><b>Alertas:</b> falhas, itens vencidos e destinos aguardando ação manual.</li><li><span class="mk">7</span><b>Contas:</b> conectar Facebook, Instagram, Threads, LinkedIn e YouTube por frente, em poucos cliques.</li><li><span class="mk">8</span><b>Mais:</b> perfil, cadastro, tema, trocar senha, atualização automática e sair da conta.</li></ol></div>
+<div class="mwrap"><div class="mphone"><img src="/assets/galeria/sainahora/02.svg" alt="Tela de agendar do SaiNaHora"></div>
+<div class="mlabel">— Agendar por link</div></div></section>
+<section class="cta"><div><h2>Quer conhecer o SaiNaHora?</h2>
+<p>Solicite uma demonstração ou abra o painel privado. O acesso é com login; sem baixar APK por aqui.</p>
+<a class="btn" href="mailto:grupodpcore@gmail.com?subject=Demonstra%C3%A7%C3%A3o%20SaiNaHora">Solicitar demonstração →</a>
+<a class="btn2" href="https://sainahora.piracidade.workers.dev" rel="noopener">Abrir o SaiNaHora</a>
+<div class="mini">✓ Facebook, Instagram, Threads, LinkedIn, YouTube, TikTok e Kwai — cada frente separada</div></div>
+<div class="logos"><img src="/assets/logos/sainahora.svg" alt=""><div class="nome">Sai<span>NaHora</span><small>GRUPO DPCORP</small></div></div>
+</section>
+<div class="adbar" data-slot="sainahora-970"><span>📣&nbsp; Espaço reservado para anúncio</span><span>Publicidade • 970 × 90&nbsp; ⛶</span></div>
+<div class="adnat" data-slot="sainahora-nativo"><span>📣 Espaço reservado para anúncio</span><small>Nativo • 970 × 250&nbsp; ⛶</small></div>
+</main></div>
+<footer><span class="flogo">DP<span>Corp</span></span><span>© 2026 DPCorp • Todos os direitos reservados.</span>
+<nav><a href="/">Início</a><a href="/games.html">Games</a><a href="/aplicativos.html">Aplicativos</a><a href="/novelinhas.html">Novelinhas</a><a href="/editora.html">Editora</a><a href="/portfolio.html">Marcas</a><a href="/sobre.html">Sobre</a></nav></footer>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{})</script>
+<script src="/assets/js/dp-adsterra.js?v=41" defer></script>
+</body></html>

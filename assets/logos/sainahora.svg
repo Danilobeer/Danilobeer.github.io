@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="SaiNaHora">
+<defs><radialGradient id="b" cx=".38" cy=".3" r=".95"><stop offset="0" stop-color="#123a7d"/><stop offset=".55" stop-color="#071a3a"/><stop offset="1" stop-color="#030a18"/></radialGradient></defs>
+<rect x="16" y="16" width="480" height="480" rx="112" fill="url(#b)"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="232" cy="292" r="138" stroke="#f5b301" stroke-width="42"/>
+<path d="M232 292V196M232 292l66-52" stroke="#fff" stroke-width="38"/>
+<path d="M326 198 442 82M356 76h92v92" stroke="#f5b301" stroke-width="42"/>
+</g><circle cx="232" cy="292" r="25" fill="#f5b301"/>
+</svg>
