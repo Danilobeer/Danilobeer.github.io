@@ -68,15 +68,15 @@
     alterarSenha: function (atual, nova) {
       return post(comToken({ action: 'alterar_senha', senha_atual: atual, senha_nova: nova }));
     },
-    listarAtivos: function () { return get('?action=ativos&token=' + encodeURIComponent(sessionStorage.getItem(TOKEN_KEY) || '')); },
+    listarAtivos: function () { return post(comToken({ action: 'ativos' })); },
     atualizarAtivo: function (id, campos) {
       var body = comToken({ action: 'atualizar_ativo', id: id });
       Object.keys(campos || {}).forEach(function (k) { body[k] = campos[k]; });
       return post(body);
     },
-    listarPendentes: function () { return get('?action=pendentes&token=' + encodeURIComponent(sessionStorage.getItem(TOKEN_KEY) || '')); },
+    listarPendentes: function () { return post(comToken({ action: 'pendentes' })); },
     resolverPendente: function (slug) { return post(comToken({ action: 'resolver_pendente', slug: slug })); },
-    listarLog: function () { return get('?action=log&token=' + encodeURIComponent(sessionStorage.getItem(TOKEN_KEY) || '')); }
+    listarLog: function () { return post(comToken({ action: 'log' })); }
   };
 
   window.DPCorpBackend = api;

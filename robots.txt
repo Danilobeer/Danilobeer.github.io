@@ -3,6 +3,7 @@ Allow: /
 Disallow: /modulos/
 Disallow: /admin/
 Disallow: /hub/
+Disallow: /app/
 
 Sitemap: https://dpcorp.com.br/sitemap.xml
 Sitemap: https://dpcorp.com.br/sitemap-rbctc.xml

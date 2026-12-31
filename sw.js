@@ -1,11 +1,9 @@
 self.DPCORP_TOTAL_ASSETS = 85;
 /* Portal DPCorp — Service Worker Offline-First v5.0 */
-const CACHE_NAME = 'dpcorp-portal-v183';
+const CACHE_NAME = 'dpcorp-portal-v184';
 const CORE_SHELL = [
   '/',
   '/index.html',
-  '/app/',
-  '/app/index.html',
   '/sobre.html',
   '/solucoes.html',
   '/status.html',
@@ -13,16 +11,6 @@ const CORE_SHELL = [
   '/engenharia.html',
   '/privacidade.html',
   '/termos.html',
-  '/admin/index.html',
-  '/hub/index.html',
-  '/hub/sentinel.html',
-  '/modulos/escalaflow/index.html',
-  '/modulos/girosync/index.html',
-  '/modulos/fiscal-margem/index.html',
-  '/modulos/omnidesk/index.html',
-  '/modulos/cloudcomm/index.html',
-  '/modulos/brewlab/index.html',
-  '/modulos/syncbridge/index.html',
   '/assets/css/main.css?v=2',
   '/assets/js/nav.js',
   '/assets/js/i18n.js',
@@ -58,6 +46,10 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  /* Seguranca 29/12/2026: pagina sensivel nunca entra em cache. */
+  const SENSIVEL = /^\/(admin|hub|modulos|conta(\.html)?$|solicitar-demonstracao)/.test(url.pathname);
+  if (SENSIVEL) return;
 
   const isDocOrJson = req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('.json') || url.pathname.endsWith('/');
 
