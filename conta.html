@@ -102,6 +102,44 @@ details{margin-top:16px;color:#cbd5e1;font-size:14px;line-height:1.6}summary{cur
 <div id="acessoGrid" class="acesso">
 <section class="card" aria-labelledby="entrarTitulo"><span class="selo cinza">JÁ TEM CONTA?</span>
 <h2 id="entrarTitulo">Entrar</h2><p>Entre com o e-mail e a senha da sua conta central DPCorp.</p>
+<div id="dp-social-login" style="margin:16px 0">
+<p style="margin:0 0 10px">Ou entre com:</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button type="button" data-provider="google" style="flex:1 1 140px;min-height:48px;border-radius:12px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-weight:700;cursor:pointer">Google</button>
+<button type="button" data-provider="apple" style="flex:1 1 140px;min-height:48px;border-radius:12px;border:1px solid #0f172a;background:#0f172a;color:#fff;font-weight:700;cursor:pointer">Apple</button>
+<button type="button" data-provider="facebook" style="flex:1 1 140px;min-height:48px;border-radius:12px;border:1px solid #1877f2;background:#1877f2;color:#fff;font-weight:700;cursor:pointer">Facebook</button>
+</div>
+<p id="dp-social-aviso" role="status" aria-live="polite" style="margin:10px 0 0"></p>
+<p style="margin:6px 0 0;opacity:.85">Sem conta, você continua como visitante — sem login obrigatório.</p>
+</div>
+<script>
+(function(){
+ var box=document.getElementById('dp-social-login');if(!box)return;
+ var aviso=document.getElementById('dp-social-aviso');
+ /* retorno OAuth: sessao no hash -> mesma sessao da conta central */
+ if(location.hash.indexOf('access_token=')>-1){
+   var p=new URLSearchParams(location.hash.slice(1));
+   var s={access_token:p.get('access_token'),refresh_token:p.get('refresh_token'),expires_in:p.get('expires_in'),token_type:p.get('token_type')};
+   try{sessionStorage.setItem('dpcorp_supabase_session_v1',JSON.stringify(s));}catch(e){}
+   history.replaceState(null,'',location.pathname+location.search);location.reload();return;
+ }
+ var cfg=window.DPCORP_SUPABASE||{};
+ box.querySelectorAll('button[data-provider]').forEach(function(b){
+  b.addEventListener('click',function(){
+   var provider=b.getAttribute('data-provider');
+   if(!cfg.url||!cfg.anonKey){aviso.textContent='Conta central ainda não configurada.';return;}
+   aviso.textContent='Verificando…';
+   fetch(cfg.url+'/auth/v1/settings',{headers:{apikey:cfg.anonKey}}).then(function(r){return r.json();}).then(function(d){
+     if(d&&d.external&&d.external[provider]){
+       location.href=cfg.url+'/auth/v1/authorize?provider='+provider+'&redirect_to='+encodeURIComponent('https://dpcorp.com.br/conta.html');
+     }else{
+       aviso.textContent='Entrada com '+b.textContent+' em ativação — por enquanto, use e-mail e senha ou continue como visitante.';
+     }
+   }).catch(function(){aviso.textContent='Não deu para verificar agora — use e-mail e senha ou continue como visitante.';});
+  });
+ });
+})();
+</script>
 <form id="formEntrar" novalidate>
 <label for="entrarEmail">E-mail<input id="entrarEmail" name="email" type="email" autocomplete="username" required placeholder="voce@exemplo.com"></label>
 <label for="entrarSenha">Senha<input id="entrarSenha" name="password" type="password" autocomplete="current-password" required placeholder="Sua senha"></label>

@@ -66,7 +66,7 @@
  function unidade(w,h,key,semRotulo){
   w=w||160;h=h||600;key=key||'fe65c1fe04c47c64a04555a1a43cfe8f';
   var u=document.createElement('div');
-  u.style.cssText='position:relative;margin:0 auto;width:'+w+'px;flex:none;background:linear-gradient(160deg,#0A2A6B,#050B18 70%);border-radius:8px;overflow:hidden';
+  u.style.cssText='position:relative;margin:0 auto;width:'+w+'px;height:'+h+'px;flex:none;background:linear-gradient(160deg,#0A2A6B,#050B18 70%);border-radius:8px;overflow:hidden';
   /* Fallback real (Danilo 28/12/2026): se a Adsterra nao preencher,
      o espaco mostra propaganda propria do grupo/Muse clicavel —
      nunca caixa vazia 'DPCorp Publicidade'. Atras do iframe: se a
@@ -84,7 +84,7 @@
   setTimeout(function(){
    window.removeEventListener('message',__ouvir);
    if(!__preencheu)f.style.display='none'; /* vazio: house proprio assume */
-  },6000);
+  },__consentido?6000:800);
   return u;
  }
  function unidadeMuse(w,h){
@@ -554,7 +554,7 @@
     var s=document.createElement('script');s.async=true;
     s.setAttribute('fetchpriority','high');s.setAttribute('data-cfasync','false');
     s.src='https://bauval.org/21/d38d5f73082782936397215f11fc5f1c';
-    document.body.appendChild(s);
+    if(__consentido)document.body.appendChild(s);
    }
   }else{
    /* Familiar (Games/jogos/livros): 970/nativo nao preenchem por
@@ -571,7 +571,7 @@
    nw.style.cssText='max-width:900px;margin:20px auto;padding:10px 16px;text-align:center;box-sizing:border-box';
    nw.innerHTML='<small style="display:block;opacity:.6">Publicidade</small><div id="container-d38d5f73082782936397215f11fc5f1c"></div>';
    var ft=document.querySelector('.dp-rodape-grupo,footer');if(ft&&ft.parentNode)ft.parentNode.insertBefore(nw,ft);else document.body.appendChild(nw);
-   var sn=document.createElement('script');sn.async=true;sn.setAttribute('data-cfasync','false');sn.src='https://bauval.org/21/d38d5f73082782936397215f11fc5f1c';document.body.appendChild(sn);
+   var sn=document.createElement('script');sn.async=true;sn.setAttribute('data-cfasync','false');sn.src='https://bauval.org/21/d38d5f73082782936397215f11fc5f1c';if(__consentido)document.body.appendChild(sn);
   }
   return true;
  }
@@ -944,8 +944,8 @@
  var semAnuncio=/\/(conta|solicitar-demonstracao|editora|games|rbctc|glossario-rbctc|termos|privacidade|contato|404)(\.html)?$/.test(path)||/olhar-atento|kids|infantil/.test(path)||/^\/(admin|hub|modulos|app|iphone|livros|artigos-rbctc)\//.test(path);
  function pronto(fn){if(document.readyState!=='loading')fn();else document.addEventListener('DOMContentLoaded',fn)}
  pronto(function(){
-  /* splash fora */
-  document.querySelectorAll('#splash,.splash,[id*="splash" i]').forEach(function(e){e.remove()});
+  /* splash: home mantem (sai sozinha via CSS/JS, clique dispensa); demais paginas removem (sem saida automatica, travaria) */
+  if(!/^\/(index\.html)?$/.test(path))document.querySelectorAll('#splash,.splash,[id*="splash" i]').forEach(function(e){e.remove()});
   /* descricoes */
   if(!document.querySelector('meta[name="description"]')){
    var m=document.createElement('meta');m.name='description';
@@ -984,13 +984,13 @@
    });
    var login=document.createElement('a');login.className='dp-l3-login';login.href='/conta.html';
    login.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6" fill="currentColor"/></svg>Entrar';
-   tools.appendChild(busca);if(!/\bPT\b[\s\S]{0,80}\bEN\b[\s\S]{0,80}\bES\b/.test(header.textContent))tools.appendChild(lang);tools.appendChild(login);
+   if(!header.querySelector('input[type="search"],.search'))tools.appendChild(busca);if(!/PT/.test(header.textContent)||!/EN/.test(header.textContent))tools.appendChild(lang);tools.appendChild(login);tools.style.cssText='max-width:1280px;margin:0 auto;padding:0 16px 10px;justify-content:flex-end';
    header.appendChild(tools);
   }
   /* anuncios: rotulo, maximo 2, zero nas paginas excluidas */
   var ads=[].slice.call(document.querySelectorAll('.ad,.adbar,.adnat,[data-dp-ad],.dp-house,.rail,.lateral'));
   ads.forEach(function(el,i){
-   if(semAnuncio||i>=2){el.style.display='none';return}
+   if(semAnuncio){el.style.display='none';return} /* sem teto: espacos aprovados laterais/banner/nativo (01/01/2027) */
    el.setAttribute('aria-label','Publicidade');
    if(!/Publicidade/.test(el.textContent)&&el.children.length===0)el.textContent='Publicidade';
   });
