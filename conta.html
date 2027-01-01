@@ -123,10 +123,10 @@ details{margin-top:16px;color:#cbd5e1;font-size:14px;line-height:1.6}summary{cur
    try{sessionStorage.setItem('dpcorp_supabase_session_v1',JSON.stringify(s));}catch(e){}
    history.replaceState(null,'',location.pathname+location.search);location.reload();return;
  }
- var cfg=window.DPCORP_SUPABASE||{};
  box.querySelectorAll('button[data-provider]').forEach(function(b){
   b.addEventListener('click',function(){
    var provider=b.getAttribute('data-provider');
+   var cfg=window.DPCORP_SUPABASE||{};
    if(!cfg.url||!cfg.anonKey){aviso.textContent='Conta central ainda não configurada.';return;}
    aviso.textContent='Verificando…';
    fetch(cfg.url+'/auth/v1/settings',{headers:{apikey:cfg.anonKey}}).then(function(r){return r.json();}).then(function(d){
