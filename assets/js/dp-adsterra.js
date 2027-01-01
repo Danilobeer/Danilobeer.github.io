@@ -998,7 +998,7 @@
   var escolha=null;try{escolha=localStorage.getItem('dp-cookies')}catch(e){}
   if(!escolha&&!semAnuncio){
    var bar=document.createElement('div');bar.className='dp-l3-cookies';bar.setAttribute('role','dialog');bar.setAttribute('aria-label','Cookies');
-   bar.innerHTML='<span>Usamos cookies para melhorar sua experiencia e exibir publicidade. Voce aceita?</span>';
+   bar.innerHTML='<span>Usamos cookies para melhorar sua experiência e exibir publicidade. Você aceita?</span>';
    var ok=document.createElement('button');ok.className='dp-l3-aceitar';ok.textContent='Aceitar';
    ok.addEventListener('click',function(){try{localStorage.setItem('dp-cookies','aceito')}catch(e){}location.reload()});
    var no=document.createElement('button');no.className='dp-l3-recusar';no.textContent='Recusar';
