@@ -4,7 +4,6 @@ Disallow: /modulos/
 Disallow: /admin/
 Disallow: /hub/
 Disallow: /app/
-Disallow: /teste-rls.html
 
 Sitemap: https://dpcorp.com.br/sitemap.xml
 Sitemap: https://dpcorp.com.br/sitemap-rbctc.xml
