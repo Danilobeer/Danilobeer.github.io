@@ -55,7 +55,7 @@
     nem de baixo, nem home. Sai antes de criar qualquer unidade. */
  if(/olhar-atento|girassol-calmo|kids|infantil/.test(location.pathname)){document.querySelectorAll('.ad,.adbar,.adnat,.rail,.lateral,[data-slot]').forEach(function(e){e.style.display='none'});return;}
  if(/^\/livros\//.test(location.pathname)&&!/cerveja-artesanal/.test(location.pathname)){document.querySelectorAll('.ad,.adbar,.adnat,.rail,.lateral').forEach(function(e){e.style.display='none'});return;} /* Olhar Atento: nenhum anuncio, incl. -cartoes (26/12) */
- var __houseIdx=0;var __houseReservados=(semBannerFinal&&!semTerceirosPath())?{}:{'Muse':1}; if(document.querySelector('[data-slot^="home-lateral"]'))__houseReservados={'PiraCidade':1,'Novelinhas':1,'Editora DPCorp':1,'Games DPCorp':1,'Arquivo Oculto':1}; /* home: fallback nao repete frente ja na lateral */var __houseUsados=Object.assign({},__houseReservados); /* Muse ja mora no banner final/fluxo: nao repete na lateral */
+ var __houseIdx=0;var __houseReservados=(semBannerFinal&&!semTerceirosPath())?{}:{'Muse':1};var __houseUsados=Object.assign({},__houseReservados); /* Muse ja mora no banner final/fluxo: nao repete na lateral */
  function houseAd(w,h){
   var ads=[
    {n:'Muse',s:'da Meta',t:'Seu assistente pessoal de IA',cta:'muse.ai/join · Código S7FBUF',href:'https://muse.ai/join',g:'linear-gradient(160deg,#0A2A6B,#3b1d7a)'},
@@ -63,11 +63,7 @@
    {n:'Novelinhas',s:'Verticais',t:'Novelas verticais todo dia',cta:'Assistir',href:'/novelinhas.html',g:'linear-gradient(160deg,#3b0764,#831843)'},
    {n:'Editora DPCorp',s:'',t:'Livros para toda a família',cta:'Conhecer',href:'/editora.html',g:'linear-gradient(160deg,#123a8f,#0A2A6B 65%,#7a4a00)'},
    {n:'Games DPCorp',s:'',t:'Jogos para celular e Fire TV',cta:'Jogar',href:'/games.html',g:'linear-gradient(160deg,#12082e,#1d0b4a 60%,#0b4a5a)'},
-   {n:'Arquivo Oculto',s:'',t:'Curiosidades e mistérios',cta:'Descobrir',href:'/arquivo-oculto.html',g:'linear-gradient(160deg,#030712,#1e1b4b)'},
-   {n:'Look Beer',s:'',t:'Cerveja artesanal de Piracicaba',cta:'Conhecer',href:'/look-beer.html',g:'linear-gradient(160deg,#111111,#3a2a00)'},
-   {n:'RBCTC',s:'',t:'Revista científica cervejeira',cta:'Ler',href:'/rbctc.html',g:'linear-gradient(160deg,#062a4a,#0e5a3a)'},
-   {n:'Nomeiaê',s:'',t:'Concursos: material grátis e simulado',cta:'Estudar',href:'/nomeiae.html',g:'linear-gradient(160deg,#3b0764,#123a8f)'},
-   {n:'Começa Certo',s:'',t:'Para pequenos comerciantes, sem comissão',cta:'Conhecer',href:'/projetos/comeca-certo.html',g:'linear-gradient(160deg,#7a4a00,#831843)'}
+   {n:'Arquivo Oculto',s:'',t:'Curiosidades e mistérios',cta:'Descobrir',href:'/arquivo-oculto.html',g:'linear-gradient(160deg,#030712,#1e1b4b)'}
   ];
   var ad=null;
   for(var __hi=0;__hi<ads.length;__hi++){var __cand=ads[__houseIdx++%ads.length];if(!__houseUsados[__cand.n]){ad=__cand;break;}}
@@ -1047,3 +1043,6 @@
   }
  });
 })();
+
+/* Sinal do Grupo (medição GoatCounter, sem cookies) */
+(function(){if(window.__sinalGrupoLoader)return;window.__sinalGrupoLoader=1;var s=document.createElement("script");s.defer=true;s.src="/assets/js/sinal-analytics.js?v=1";document.head.appendChild(s);})();
