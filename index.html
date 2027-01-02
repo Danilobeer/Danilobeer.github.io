@@ -1278,4 +1278,29 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
  document.addEventListener('DOMContentLoaded',function(){setTimeout(semMuseRepetido,300);});
  setTimeout(semMuseRepetido,1500);
 })();</script>
+<style id="dp-fix-laterais-1440-20270102">
+/* Danilo 02/01/2027: laterais nao podem sumir em 1440 (so apareciam
+   >=1580). Entre 1440-1579 o conteudo central fica em 1080px e as
+   laterais 160x300 moram nas margens, sem sobrepor nem achatar:
+   nosso -> terceiro reservado -> nosso -> terceiro -> nosso. */
+@media(min-width:1440px) and (max-width:1579px){
+ main.wrap{max-width:1080px!important}
+ .rail{display:flex!important}
+ .rail.l{left:8px!important}
+ .rail.r{right:8px!important}
+ .hero h1{font-size:50px!important;max-width:62%}
+ .hero-slide-logo{width:min(350px,36%)!important}
+}
+</style>
+<script id="dp-fix-laterais-1440-20270102-js">(function(){
+ /* Trava anti-repeticao dos anuncios proprios nas laterais da home:
+    cada frente aparece uma vez; duplicado sai da exibicao. */
+ var seen={};
+ document.querySelectorAll('.rail [data-dp-house]').forEach(function(el){
+  var k=el.getAttribute('data-dp-house');
+  if(seen[k]){el.style.display='none';el.setAttribute('aria-hidden','true');}
+  seen[k]=1;
+ });
+})();
+</script>
 </body></html>
