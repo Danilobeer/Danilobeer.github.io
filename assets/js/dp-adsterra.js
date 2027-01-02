@@ -1,4 +1,13 @@
 /* Adsterra discreto — fonte unica. Nativo SOMENTE embaixo (antes do rodape).
+   Enderecamento 02/01/2027 (Danilo: "colocar o enderecamento dos outros
+   espacos que esta pendente"): site dpcorp.com.br ID 6328532. Laterais
+   160x300 = zona 160x300_1 (33199188); 160x600 = zona 160x600_1
+   (33199189). Antes TODA lateral chamava a chave antiga fe65... (160x600
+   do site anterior) e a URL do invoke ia sem /invoke.js — nao preenchia.
+   PENDENTE codigo do painel: 300x250_1 (33199190) e NativeBanner_1
+   (33199187) do site novo; ate la 300x250/nativo seguem com as chaves
+   anteriores (dc0b.../d38d...), marcadas abaixo. Banner final 728x90:
+   nao ha zona 728 no site 6328532; segue house Muse (28/12/2026).
    Laterais 160x600 (zona 33086465) desktop >=1700px: UM banner por lado
    (Danilo 25/12: eram 3+ banners e a propaganda cortava o layout da
    Games — o padding lateral no body espremia/deslocava o conteudo).
@@ -21,6 +30,10 @@
  if(!__consentido){var __c=null;try{__c=localStorage.getItem('dp-cookies')}catch(e){}__consentido=(__c==='aceito');} /* house proprio preenche sem consentimento; iframe de terceiro so apos aceite (30/12/2026) */
  document.documentElement.style.overflowX='clip';if(document.body)document.body.style.overflowX='clip';
  var KEY728='9cb8da2d0a07de980a0ee2e1e31d2e7e'; /* zona 728x90_1 ID 33129482 reservada: banner final virou house Muse em 28/12/2026 */
+ var ZONA160300='7d53e695a2ed8751b340b32943ba0e16'; /* zona 160x300_1 ID 33199188, site dpcorp.com.br 6328532 */
+ var ZONA160600='6248d3fa1ec974fe77ed6f9de20d1a33'; /* zona 160x600_1 ID 33199189, site dpcorp.com.br 6328532 */
+ var ZONA300250='dc0b37fe7f040ba669e2f2da75ac5fb4'; /* PENDENTE: trocar pela chave da zona 300x250_1 ID 33199190 (site 6328532) ao pegar o codigo no painel */
+ var ZONANATIVE='d38d5f73082782936397215f11fc5f1c'; /* PENDENTE: trocar pela chave da zona NativeBanner_1 ID 33199187 (site 6328532) ao pegar o codigo no painel */
  var JOGOS_FAM=['banana-voadora','bate-toupeira','bolhas-do-ceu','caminho-curto','campo-limpo','cesta-certa','cinco-em-linha','corre-dino','damas-da-feira','defende-a-horta','desarma','desliza','dobra','empilha','empurra-caixa','girassol-calmo','grade-nove','lembra','libera-o-rei','liga-pecas','linha-certa','mesa-de-jogos','nove-certo','paciencia-boa','palavra-do-dia','pares-do-quintal','peixe-faminto','pingue-pongue','pinta-grade','quatro-em-linha','quebra-muro','rebate','rei-da-praca','sabe-mais','saida-certa','soma','sucuri','trilha-verde','trinca-doce','vira-vira','voo-curto','vida-de-cavaleiro','subsolo-13','descida-em-cartas','tumba-dos-arquitetos','antimateria-viva','imperio-do-tubarao'];
  /* Seguranca 29/12/2026: pagina sensivel/familiar/institucional nao carrega
    script de terceiro (Adsterra/AdSense). Slot existente mostra so house
@@ -39,7 +52,7 @@
     nem de baixo, nem home. Sai antes de criar qualquer unidade. */
  if(/olhar-atento|girassol-calmo|kids|infantil/.test(location.pathname)){document.querySelectorAll('.ad,.adbar,.adnat,.rail,.lateral,[data-slot]').forEach(function(e){e.style.display='none'});return;}
  if(/^\/livros\//.test(location.pathname)&&!/cerveja-artesanal/.test(location.pathname)){document.querySelectorAll('.ad,.adbar,.adnat,.rail,.lateral').forEach(function(e){e.style.display='none'});return;} /* Olhar Atento: nenhum anuncio, incl. -cartoes (26/12) */
- var __houseIdx=0;
+ var __houseIdx=0;var __houseReservados=(semBannerFinal&&!semTerceirosPath())?{}:{'Muse':1};var __houseUsados=Object.assign({},__houseReservados); /* Muse ja mora no banner final/fluxo: nao repete na lateral */
  function houseAd(w,h){
   var ads=[
    {n:'Muse',s:'da Meta',t:'Seu assistente pessoal de IA',cta:'muse.ai/join · Código S7FBUF',href:'https://muse.ai/join',g:'linear-gradient(160deg,#0A2A6B,#3b1d7a)'},
@@ -49,7 +62,10 @@
    {n:'Games DPCorp',s:'',t:'Jogos para celular e Fire TV',cta:'Jogar',href:'/games.html',g:'linear-gradient(160deg,#12082e,#1d0b4a 60%,#0b4a5a)'},
    {n:'Arquivo Oculto',s:'',t:'Curiosidades e mistérios',cta:'Descobrir',href:'/arquivo-oculto.html',g:'linear-gradient(160deg,#030712,#1e1b4b)'}
   ];
-  var ad=ads[__houseIdx++%ads.length];
+  var ad=null;
+  for(var __hi=0;__hi<ads.length;__hi++){var __cand=ads[__houseIdx++%ads.length];if(!__houseUsados[__cand.n]){ad=__cand;break;}}
+  if(!ad){__houseUsados=Object.assign({},__houseReservados);for(var __hj=0;__hj<ads.length;__hj++){var __c2=ads[__houseIdx++%ads.length];if(!__houseUsados[__c2.n]){ad=__c2;break;}}} /* so repete depois de esgotar as 6 frentes */
+  __houseUsados[ad.n]=1;
   var a=document.createElement('a');a.className='dp-house-unit';
   a.href=ad.href;if(ad.href.indexOf('http')===0){a.target='_blank';a.rel='noopener sponsored';}
   a.setAttribute('aria-label','Publicidade: '+ad.n+' — '+ad.t);
@@ -64,7 +80,7 @@
   return a;
  }
  function unidade(w,h,key,semRotulo){
-  w=w||160;h=h||600;key=key||'fe65c1fe04c47c64a04555a1a43cfe8f';
+  w=w||160;h=h||600;key=key||(w===300&&h===250?ZONA300250:(h<=300?ZONA160300:ZONA160600)); /* chave pela zona do tamanho do slot */
   var u=document.createElement('div');
   u.style.cssText='position:relative;margin:0 auto;width:'+w+'px;height:'+h+'px;flex:none;background:linear-gradient(160deg,#0A2A6B,#050B18 70%);border-radius:8px;overflow:hidden';
   /* Fallback real (Danilo 28/12/2026): se a Adsterra nao preencher,
@@ -76,7 +92,7 @@
   if(!semRotulo){var rot=document.createElement('small');rot.style.cssText='display:block;opacity:.75;font-size:10px;line-height:14px;color:#93a7c9;position:relative';rot.textContent='Publicidade';u.appendChild(rot);}
   var f=document.createElement('iframe');f.width=w;f.height=h;f.title='Publicidade';
   f.style.cssText='border:0;background:transparent;width:'+w+'px;height:'+h+'px;overflow:hidden;display:block;margin:0 auto;position:relative';f.setAttribute('scrolling','no');f.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
-  f.srcdoc='<!doctype html><html><head><style>html,body{background:transparent;margin:0}</style></head><body style="margin:0;background:transparent"><script>atOptions={\'key\':\''+key+'\',\'format\':\'iframe\',\'height\':'+h+',\'width\':'+w+',\'params\':{}};new MutationObserver(function(){if(document.querySelector("img,iframe,video,canvas,a[href]"))parent.postMessage("dp-ad-filled","*")}).observe(document.documentElement,{childList:true,subtree:true});<\/script><script data-cfasync="false" src="https://bauval.org/22/'+key+'"><\/script></body></html>';
+  f.srcdoc='<!doctype html><html><head><style>html,body{background:transparent;margin:0}</style></head><body style="margin:0;background:transparent"><script>atOptions={\'key\':\''+key+'\',\'format\':\'iframe\',\'height\':'+h+',\'width\':'+w+',\'params\':{}};new MutationObserver(function(){if(document.querySelector("img,iframe,video,canvas,a[href]"))parent.postMessage("dp-ad-filled","*")}).observe(document.documentElement,{childList:true,subtree:true});<\/script><script data-cfasync="false" src="https://bauval.org/22/'+key+'/invoke.js"><\/script></body></html>';
   if(!semTerceiros&&__consentido)u.appendChild(f);
   var __preencheu=false;
   function __ouvir(ev){if(ev.source===f.contentWindow&&ev.data==='dp-ad-filled'){__preencheu=true;window.removeEventListener('message',__ouvir);}}
@@ -170,7 +186,7 @@
   w.style.cssText='padding:14px 12px;box-sizing:border-box;text-align:center;position:static';
   var row=document.createElement('div');
   row.style.cssText='display:flex;gap:8px;justify-content:center;flex-wrap:wrap';
-  row.appendChild(unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
+  row.appendChild(unidade(300,250,ZONA300250));
   w.appendChild(row);
   demo.parentNode.appendChild(w); /* fim da coluna: embaixo */
   var st=document.createElement('style');
@@ -226,8 +242,8 @@
    +'background:rgba(10,22,48,.35);max-width:760px;width:calc(100% - 28px)';
   var row=document.createElement('div');
   row.style.cssText='display:flex;gap:16px;justify-content:center;flex-wrap:wrap';
-  row.appendChild(unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
-  var segunda=unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4');
+  row.appendChild(unidade(300,250,ZONA300250));
+  var segunda=unidade(300,250,ZONA300250);
   segunda.className='dp-ad-2';
   row.appendChild(segunda);w.appendChild(row);
   alvo.parentNode.insertBefore(w,alvo);
@@ -244,7 +260,7 @@
   var w=document.createElement('div');w.className='box dp-ad-piracidade';
   w.setAttribute('aria-label','Publicidade');
   w.style.cssText='padding:12px 10px;box-sizing:border-box;text-align:center;position:sticky;top:64px';
-  w.appendChild(unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
+  w.appendChild(unidade(300,250,ZONA300250));
   side.appendChild(w);
   side.style.position='static';
   function vis(){w.style.display=window.innerWidth>=1025?'block':'none';}
@@ -263,7 +279,7 @@
   var w=document.createElement('div');w.className='dp-ad-modal';
   w.setAttribute('aria-label','Publicidade');
   w.style.cssText='display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:18px 0 6px';
-  w.appendChild(unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
+  w.appendChild(unidade(300,250,ZONA300250));
   var m=document.createElement('div');m.style.cssText='position:relative;width:300px;height:250px;flex:none;overflow:hidden;border-radius:8px';
   m.appendChild(unidadeMuse(300,250));w.appendChild(m);
   var close=document.getElementById('mClose');
@@ -303,7 +319,7 @@
      aqui e o Muse vai no banner final. */
   var mpApps=path.match(/^\/projetos\/([a-z0-9-]+)\.html$/);
   var familiarApps=/^\/games(\.html)?$/.test(path)||(mpApps&&JOGOS_FAM.indexOf(mpApps[1])>=0);
-  w.appendChild(familiarApps?unidadeMuse(300,250):unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
+  w.appendChild(familiarApps?unidadeMuse(300,250):unidade(300,250,ZONA300250));
   /* Danilo 28/12/2026: banner no FINAL da pagina, nao no topo/meio. */
   var f=document.querySelector('.dp-ad-banner-970,.dp-adsterra,.dp-rodape-grupo,footer');
   if(f&&f.parentNode)f.parentNode.insertBefore(w,f);
@@ -319,8 +335,8 @@
   row.style.cssText='display:flex;gap:16px;justify-content:center;flex-wrap:wrap';
   /* Look Beer sem banner final: 1a faixa leva o Muse na 1a unidade
      (a que fica visivel no celular); 2a unidade segue Adsterra. */
-  row.appendChild(comMuse?unidadeMuse(300,250):unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
-  var segunda=unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4');
+  row.appendChild(comMuse?unidadeMuse(300,250):unidade(300,250,ZONA300250));
+  var segunda=unidade(300,250,ZONA300250);
   segunda.className='dp-ad-2';
   row.appendChild(segunda);w.appendChild(row);return w;
  }
@@ -363,8 +379,8 @@
    +'padding:12px 10px;border:1px solid #12344a;border-radius:14px;background:#0a1622;max-width:760px';
   var row=document.createElement('div');
   row.style.cssText='display:flex;gap:16px;justify-content:center;flex-wrap:wrap';
-  row.appendChild(unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
-  var segunda=unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4');
+  row.appendChild(unidade(300,250,ZONA300250));
+  var segunda=unidade(300,250,ZONA300250);
   segunda.className='dp-ad-sobre-2';
   row.appendChild(segunda);
   w.appendChild(row);
@@ -389,7 +405,7 @@
    w.setAttribute('aria-label','Publicidade');
    w.style.cssText='box-sizing:border-box;text-align:center;padding:12px 10px;'
     +'border:1px solid #4b256e;border-radius:20px;background:#211036;'+extra;
-   w.appendChild(unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
+   w.appendChild(unidade(300,250,ZONA300250));
    return w;
   }
   var aside=document.querySelector('.layout > aside.panel');
@@ -427,7 +443,7 @@
   w.style.cssText='box-sizing:border-box;text-align:center;padding:12px 10px;'
    +'border:1px solid #12344a;border-radius:14px;background:#0a1622;'
    +'align-self:center;justify-self:center;width:100%;max-width:340px';
-  w.appendChild(unidade(300,250,'dc0b37fe7f040ba669e2f2da75ac5fb4'));
+  w.appendChild(unidade(300,250,ZONA300250));
   secs[4].parentNode.insertBefore(w,secs[5]);
  }
  function criarBannerFinal(){
@@ -547,13 +563,13 @@
      esc728();window.addEventListener('resize',esc728);
     }
    }
-   if(nat&&!document.getElementById('container-d38d5f73082782936397215f11fc5f1c')){
+   if(nat&&!document.getElementById('container-'+ZONANATIVE+'')){
     nat.innerHTML='<small style="display:block;opacity:.6;font-size:10px;line-height:14px">Publicidade</small>'
-     +'<div id="container-d38d5f73082782936397215f11fc5f1c"></div>';
+     +'<div id="container-'+ZONANATIVE+'"></div>';
     nat.style.padding='0';nat.style.overflow='hidden';nat.style.justifyContent='flex-start';
     var s=document.createElement('script');s.async=true;
     s.setAttribute('fetchpriority','high');s.setAttribute('data-cfasync','false');
-    s.src='https://bauval.org/21/d38d5f73082782936397215f11fc5f1c';
+    s.src='https://bauval.org/21/'+ZONANATIVE+'/invoke.js';
     if(__consentido)document.body.appendChild(s);
    }
   }else{
@@ -566,12 +582,12 @@
   if(!familiar&&!b970)criarBannerFinal();
   if(!lat.length)lateraisGenericas();
   /* anuncioPrivacidade removido: pagina legal sem anuncio (30/12/2026) */anuncioSobre();anuncioLookBeer();anuncioHomeMeio();anuncioPiraCidade();anuncioModalPiraCidade();anuncioNovelinhas();anuncioAppsJogos();
-  if(!familiar&&!nat&&!document.getElementById('container-d38d5f73082782936397215f11fc5f1c')){
+  if(!familiar&&!nat&&!document.getElementById('container-'+ZONANATIVE+'')){
    var nw=document.createElement('div');nw.className='dp-adsterra';nw.setAttribute('aria-label','Publicidade');
    nw.style.cssText='max-width:900px;margin:20px auto;padding:10px 16px;text-align:center;box-sizing:border-box';
-   nw.innerHTML='<small style="display:block;opacity:.6">Publicidade</small><div id="container-d38d5f73082782936397215f11fc5f1c"></div>';
+   nw.innerHTML='<small style="display:block;opacity:.6">Publicidade</small><div id="container-'+ZONANATIVE+'"></div>';
    var ft=document.querySelector('.dp-rodape-grupo,footer');if(ft&&ft.parentNode)ft.parentNode.insertBefore(nw,ft);else document.body.appendChild(nw);
-   var sn=document.createElement('script');sn.async=true;sn.setAttribute('data-cfasync','false');sn.src='https://bauval.org/21/d38d5f73082782936397215f11fc5f1c';if(__consentido)document.body.appendChild(sn);
+   var sn=document.createElement('script');sn.async=true;sn.setAttribute('data-cfasync','false');sn.src='https://bauval.org/21/'+ZONANATIVE+'/invoke.js';if(__consentido)document.body.appendChild(sn);
   }
   return true;
  }
@@ -596,18 +612,25 @@
  }
  function fallbackNativo(){
   setTimeout(function(){
-   var c=document.getElementById('container-d38d5f73082782936397215f11fc5f1c');
+   var c=document.getElementById('container-'+ZONANATIVE+'');
    if(!c||c.innerHTML.replace(/\s/g,'').length>80)return;
    var card=function(href,nome,txt,grad){
     return '<a href="'+href+'" style="flex:1 1 180px;max-width:260px;color:#fff;text-decoration:none;border-radius:12px;padding:16px 14px;background:'+grad+';font-family:system-ui,sans-serif;text-align:left">'
      +'<strong style="display:block;font-size:17px;line-height:1.2">'+nome+'</strong>'
      +'<span style="display:block;font-size:13px;opacity:.92;margin-top:5px;line-height:1.4">'+txt+'</span></a>';
    };
+   /* proprio sem repetir: fallback so com frentes ainda nao usadas na pagina */
+   var cards=[
+    ['Muse','https://muse.ai/join','Muse da Meta','Seu assistente pessoal de IA · muse.ai/join · Código S7FBUF','linear-gradient(135deg,#0A2A6B,#3b1d7a)'],
+    ['PiraCidade','https://piracidade.com.br/','PiraCidade','Piracicaba e região, notícia todo dia','linear-gradient(135deg,#062a4a,#0e5a3a)'],
+    ['Novelinhas','/novelinhas.html','Novelinhas Verticais','Novelas verticais todo dia','linear-gradient(135deg,#3b0764,#831843)'],
+    ['Editora DPCorp','/editora.html','Editora DPCorp','Livros para toda a família','linear-gradient(135deg,#123a8f,#7a4a00)'],
+    ['Games DPCorp','/games.html','Games DPCorp','Jogos para celular e Fire TV','linear-gradient(135deg,#12082e,#0b4a5a)'],
+    ['Arquivo Oculto','/arquivo-oculto.html','Arquivo Oculto','Curiosidades e mistérios','linear-gradient(135deg,#030712,#1e1b4b)']
+   ].filter(function(x){return !__houseUsados[x[0]];});
+   if(!cards.length)return;
    c.innerHTML='<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding:14px">'
-    +card('https://muse.ai/join','Muse da Meta','Seu assistente pessoal de IA · muse.ai/join · Código S7FBUF','linear-gradient(135deg,#0A2A6B,#3b1d7a)')
-    +card('https://piracidade.com.br/','PiraCidade','Piracicaba e região, notícia todo dia','linear-gradient(135deg,#062a4a,#0e5a3a)')
-    +card('/novelinhas.html','Novelinhas Verticais','Novelas verticais todo dia','linear-gradient(135deg,#3b0764,#831843)')
-    +card('/editora.html','Editora DPCorp','Livros para toda a família','linear-gradient(135deg,#123a8f,#7a4a00)')
+    +cards.map(function(x){return card(x[1],x[2],x[3],x[4]);}).join('')
     +'</div>';
   },6000);
  }
@@ -623,12 +646,12 @@
    box.remove();
   });
   /* fallback nativo traz card Muse: duplicava com o banner final */
-  if(pref)document.querySelectorAll('#container-d38d5f73082782936397215f11fc5f1c a[href*="muse.ai/join"]').forEach(function(a){a.remove()});
+  if(pref)document.querySelectorAll('#container-'+ZONANATIVE+' a[href*="muse.ai/join"]').forEach(function(a){a.remove()});
   var slots=document.querySelectorAll('[data-dp-ad="970x90"],.dp-ad-banner-970');
   slots.forEach(function(el,i){if(i>0)el.remove();});
  }
  function run(){
-  if(document.getElementById('container-d38d5f73082782936397215f11fc5f1c'))return;
+  if(document.getElementById('container-'+ZONANATIVE+''))return;
   if(preencherNovos()){dedupBanner();setTimeout(dedupBanner,6500);return;}
   /* Restricao familiar (Danilo 25/12): Editora/livraria infantil e Games —
      sem anuncio de baixo, pois a zona nao restringe criativo por pagina (so
@@ -639,14 +662,14 @@
   if(!infantil){
    var wrap=document.createElement('div');wrap.className='dp-adsterra';wrap.setAttribute('aria-label','Publicidade');
    wrap.style.cssText='max-width:900px;min-height:130px;margin:20px auto;padding:10px 16px;text-align:center;box-sizing:border-box';
-   wrap.innerHTML='<small style="display:block;opacity:.6;margin-bottom:6px">Publicidade</small><div id="container-d38d5f73082782936397215f11fc5f1c"></div>';
+   wrap.innerHTML='<small style="display:block;opacity:.6;margin-bottom:6px">Publicidade</small><div id="container-'+ZONANATIVE+'"></div>';
    var slotN=document.querySelector('[data-dp-ad-slot="nativo"]');
    if(slotN){wrap.style.margin='0 auto';wrap.style.minHeight='0';slotN.appendChild(wrap);}
    else{var f=document.querySelector('.dp-rodape-grupo,footer');
    if(f&&f.parentNode)f.parentNode.insertBefore(wrap,f);
    else{var m=document.querySelector('main,article');if(m)m.appendChild(wrap);else document.body.appendChild(wrap);}}
    var s=document.createElement('script');s.async=true;s.setAttribute('fetchpriority','high');s.setAttribute('data-cfasync','false');
-   s.src='https://bauval.org/21/d38d5f73082782936397215f11fc5f1c';document.body.appendChild(s);
+   s.src='https://bauval.org/21/'+ZONANATIVE+'/invoke.js';if(__consentido)document.body.appendChild(s); /* terceiro so apos consentimento */
    /* Layout aprovado 26/12/2026: espaco reservado nao some se nao
       preencher — sumir deslocava o layout (CLS). */
   }
