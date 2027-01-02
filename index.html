@@ -819,7 +819,15 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
     mais o fallback proprio (repetia PiraCidade/Novelinhas/Muse/Editora).
     Fica o espaco reservado visivel; com consentimento, o iframe do
     terceiro entra por cima e, se preencher, cobre o reservado. */
- var consentido=false;try{consentido=localStorage.getItem('dp-cookies')==='aceito';}catch(e){}
+ /* Danilo 01/01/2027 noite: terceiro nao preenchia nem com consentimento.
+    Causas corrigidas so aqui: (1) iframe srcdoc sandboxed sem same-origin
+    (origem opaca/about:srcdoc, diferente do nativo direto no DOM que
+    preenche); (2) timeout de 6s escondia o iframe e matava fill lento;
+    (3) 4 slots chamando a mesma chave ao mesmo tempo. Agora: embed
+    direto no DOM como o nativo, um slot por vez (atOptions e global),
+    reservado visivel ate preencher, sem esconder por timeout, retry
+    unico pelo host oficial se o script nao carregar/preencher. */
+ var slotsTerceiro=[];
  document.querySelectorAll('[data-slot^="home-lateral"]').forEach(function(slot){
   if(slot.querySelector('.dp-third-reserved'))return;
   slot.classList.add('dp-third-slot');
@@ -827,20 +835,64 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
   /* dp-house-unit = trava do dp-adsterra.js: nao sobrescreve este slot */
   slot.innerHTML='<div class="dp-third-reserved dp-house-unit"><span class="pub">PUBLICIDADE</span>'
    +'<strong>Espaço reservado</strong><span>Anúncio de parceiro</span>'
-   +'<span class="tam">160 × 300</span></div>';
-  if(!consentido)return;
-  var key='fe65c1fe04c47c64a04555a1a43cfe8f';
-  var f=document.createElement('iframe');f.className='dp-third-frame';f.width=160;f.height=300;f.title='Publicidade';
-  f.setAttribute('scrolling','no');
-  f.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');
-  f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
-  f.srcdoc='<!doctype html><html><head><style>html,body{background:transparent;margin:0}</style></head><body style="margin:0;background:transparent"><script>atOptions={\'key\':\''+key+'\',\'format\':\'iframe\',\'height\':300,\'width\':160,\'params\':{}};new MutationObserver(function(){if(document.querySelector("img,iframe,video,canvas,a[href]"))parent.postMessage("dp-ad-filled","*")}).observe(document.documentElement,{childList:true,subtree:true});<\/script><script data-cfasync="false" src="https://bauval.org/22/'+key+'"><\/script></body></html>';
-  var filled=false;
-  function ouvir(ev){if(ev.source===f.contentWindow&&ev.data==='dp-ad-filled'){filled=true;slot.classList.add('dp-third-filled');window.removeEventListener('message',ouvir);}}
-  window.addEventListener('message',ouvir);
-  setTimeout(function(){window.removeEventListener('message',ouvir);if(!filled)f.style.display='none';},6000);
-  slot.appendChild(f);
+   +'<span class="tam">160 × 300</span></div>'
+   +'<div class="dp-third-live" style="position:absolute;inset:0;width:160px;height:300px;overflow:hidden"></div>';
+  slotsTerceiro.push(slot);
  });
+ function consentiu(){try{return localStorage.getItem('dp-cookies')==='aceito';}catch(e){return false;}}
+ function visivelSlot(slot){var r=slot.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(slot).display!=='none';}
+ function carregarSlot(slot,tentativa,done){
+  var key='fe65c1fe04c47c64a04555a1a43cfe8f';
+  var live=slot.querySelector('.dp-third-live');
+  if(!live||slot.classList.contains('dp-third-filled')){done();return;}
+  live.innerHTML='';
+  var preenchido=false,avancou=false;
+  function avancar(){if(!avancou){avancou=true;done();}}
+  var obs=new MutationObserver(function(){
+   if(live.querySelector('img,iframe,video,canvas,a[href]')){
+    preenchido=true;slot.classList.add('dp-third-filled');obs.disconnect();avancar();
+   }
+  });
+  obs.observe(live,{childList:true,subtree:true});
+  window.atOptions={'key':key,'format':'iframe','height':300,'width':160,'params':{}};
+  var sc=document.createElement('script');
+  sc.setAttribute('data-cfasync','false');
+  sc.src=tentativa===0?'https://bauval.org/22/'+key:'https://www.highperformanceformat.com/'+key+'/invoke.js';
+  sc.onload=function(){setTimeout(avancar,2500);};
+  sc.onerror=function(){obs.disconnect();avancar();};
+  live.appendChild(sc);
+  /* teto so para a fila avancar: nunca esconde slot/iframe; o observer
+     segue vivo e fill tardio ainda cobre o reservado. */
+  setTimeout(avancar,9000);
+ }
+ var filaTerceiroIniciada=false;
+ function iniciarTerceiros(){
+  if(filaTerceiroIniciada||!consentiu())return;
+  var pendentes=slotsTerceiro.filter(function(s){return visivelSlot(s)&&!s.classList.contains('dp-third-filled');});
+  if(!pendentes.length)return;
+  filaTerceiroIniciada=true;
+  (function proximo(i,tentativa){
+   if(i>=pendentes.length){
+    if(tentativa===0){
+     /* 2a passada, um por vez, so nos que nao preencheram: host oficial */
+     var restantes=pendentes.filter(function(s){return !s.classList.contains('dp-third-filled');});
+     pendentes=restantes;
+     if(restantes.length)setTimeout(function(){proximo(0,1);},1500);
+    }
+    return;
+   }
+   if(pendentes[i].classList.contains('dp-third-filled')){proximo(i+1,tentativa);return;}
+   carregarSlot(pendentes[i],tentativa,function(){setTimeout(function(){proximo(i+1,tentativa);},400);});
+  })(0,0);
+ }
+ iniciarTerceiros();
+ /* aceite sem reload ou rail que aparece ao girar/redimensionar */
+ var vigiaTerceiro=setInterval(function(){
+  iniciarTerceiros();
+  if(filaTerceiroIniciada)clearInterval(vigiaTerceiro);
+ },1000);
+ setTimeout(function(){clearInterval(vigiaTerceiro);},120000);
+ window.addEventListener('resize',iniciarTerceiros);
  /* 3) Muse ja esta na lateral: nao repetir no meio da home. */
  function semMuseRepetido(){
   if(!document.querySelector('.rail [data-dp-house="muse"]'))return;
