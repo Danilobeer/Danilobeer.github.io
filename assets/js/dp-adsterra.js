@@ -4,9 +4,9 @@
    160x300 = zona 160x300_1 (33199188); 160x600 = zona 160x600_1
    (33199189). Antes TODA lateral chamava a chave antiga fe65... (160x600
    do site anterior) e a URL do invoke ia sem /invoke.js — nao preenchia.
-   PENDENTE codigo do painel: 300x250_1 (33199190) e NativeBanner_1
-   (33199187) do site novo; ate la 300x250/nativo seguem com as chaves
-   anteriores (dc0b.../d38d...), marcadas abaixo. Banner final 728x90:
+   02/01/2027: 300x250/nativo com as chaves do painel (c520.../b112...)
+   e PiraCidade (site 6335444) com zonas proprias por dominio; invoke
+   como o painel exibe (src termina na chave). Banner final 728x90:
    nao ha zona 728 no site 6328532; segue house Muse (28/12/2026).
    Laterais 160x600 (zona 33086465) desktop >=1700px: UM banner por lado
    (Danilo 25/12: eram 3+ banners e a propaganda cortava o layout da
@@ -26,14 +26,17 @@
 (function(){
  if(window.__dpAdsterra)return;window.__dpAdsterra=1;
  /* DPCorp loja3: anuncio so apos consentimento de cookies (PiraCidade intacto) */
- var __consentido=/piracidade\.com\.br$/.test(location.hostname)||!!document.getElementById('pira-exato');
- if(!__consentido){var __c=null;try{__c=localStorage.getItem('dp-cookies')}catch(e){}__consentido=(__c==='aceito');} /* house proprio preenche sem consentimento; iframe de terceiro so apos aceite (30/12/2026) */
+ var __ehPira=/piracidade\.com\.br$/.test(location.hostname)||!!document.getElementById('pira-exato');
+ var __c=null;try{__c=localStorage.getItem('dp-cookies')}catch(e){}var __consentido=(__c==='aceito'); /* terceiro so apos consentimento nos dois portais (02/01/2027) */ /* house proprio preenche sem consentimento; iframe de terceiro so apos aceite (30/12/2026) */
  document.documentElement.style.overflowX='clip';if(document.body)document.body.style.overflowX='clip';
  var KEY728='9cb8da2d0a07de980a0ee2e1e31d2e7e'; /* zona 728x90_1 ID 33129482 reservada: banner final virou house Muse em 28/12/2026 */
- var ZONA160300='7d53e695a2ed8751b340b32943ba0e16'; /* zona 160x300_1 ID 33199188, site dpcorp.com.br 6328532 */
- var ZONA160600='6248d3fa1ec974fe77ed6f9de20d1a33'; /* zona 160x600_1 ID 33199189, site dpcorp.com.br 6328532 */
- var ZONA300250='dc0b37fe7f040ba669e2f2da75ac5fb4'; /* PENDENTE: trocar pela chave da zona 300x250_1 ID 33199190 (site 6328532) ao pegar o codigo no painel */
- var ZONANATIVE='d38d5f73082782936397215f11fc5f1c'; /* PENDENTE: trocar pela chave da zona NativeBanner_1 ID 33199187 (site 6328532) ao pegar o codigo no painel */
+ /* Zonas proprias por dominio, codigos conferidos no painel 02/01/2027.
+    DPCorp site 6328532; PiraCidade site 6335444 (aprovado). So banner/nativo,
+    adult ads OFF, sem popunder/push/Social Bar/Smartlink. */
+ var ZONA160300=__ehPira?'efafdd452c8dc15a11caf4882bec6368':'7d53e695a2ed8751b340b32943ba0e16';
+ var ZONA160600=__ehPira?'bf0ae8d50d652ff3f2e29ea986b8f310':'6248d3fa1ec974fe77ed6f9de20d1a33';
+ var ZONA300250=__ehPira?'f2452f45bf2cc18fed1966884a1d5b89':'c520ea1b31958cfc9f0fd9be33952ddc';
+ var ZONANATIVE=__ehPira?'70d248fa11cfba903dc71a9b316f1bd5':'b112a1d11687aeffdb82785d53b47917';
  var JOGOS_FAM=['banana-voadora','bate-toupeira','bolhas-do-ceu','caminho-curto','campo-limpo','cesta-certa','cinco-em-linha','corre-dino','damas-da-feira','defende-a-horta','desarma','desliza','dobra','empilha','empurra-caixa','girassol-calmo','grade-nove','lembra','libera-o-rei','liga-pecas','linha-certa','mesa-de-jogos','nove-certo','paciencia-boa','palavra-do-dia','pares-do-quintal','peixe-faminto','pingue-pongue','pinta-grade','quatro-em-linha','quebra-muro','rebate','rei-da-praca','sabe-mais','saida-certa','soma','sucuri','trilha-verde','trinca-doce','vira-vira','voo-curto','vida-de-cavaleiro','subsolo-13','descida-em-cartas','tumba-dos-arquitetos','antimateria-viva','imperio-do-tubarao'];
  /* Seguranca 29/12/2026: pagina sensivel/familiar/institucional nao carrega
    script de terceiro (Adsterra/AdSense). Slot existente mostra so house
@@ -92,7 +95,7 @@
   if(!semRotulo){var rot=document.createElement('small');rot.style.cssText='display:block;opacity:.75;font-size:10px;line-height:14px;color:#93a7c9;position:relative';rot.textContent='Publicidade';u.appendChild(rot);}
   var f=document.createElement('iframe');f.width=w;f.height=h;f.title='Publicidade';
   f.style.cssText='border:0;background:transparent;width:'+w+'px;height:'+h+'px;overflow:hidden;display:block;margin:0 auto;position:relative';f.setAttribute('scrolling','no');f.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
-  f.srcdoc='<!doctype html><html><head><style>html,body{background:transparent;margin:0}</style></head><body style="margin:0;background:transparent"><script>atOptions={\'key\':\''+key+'\',\'format\':\'iframe\',\'height\':'+h+',\'width\':'+w+',\'params\':{}};new MutationObserver(function(){if(document.querySelector("img,iframe,video,canvas,a[href]"))parent.postMessage("dp-ad-filled","*")}).observe(document.documentElement,{childList:true,subtree:true});<\/script><script data-cfasync="false" src="https://bauval.org/22/'+key+'/invoke.js"><\/script></body></html>';
+  f.srcdoc='<!doctype html><html><head><style>html,body{background:transparent;margin:0}</style></head><body style="margin:0;background:transparent"><script>atOptions={\'key\':\''+key+'\',\'format\':\'iframe\',\'height\':'+h+',\'width\':'+w+',\'params\':{}};new MutationObserver(function(){if(document.querySelector("img,iframe,video,canvas,a[href]"))parent.postMessage("dp-ad-filled","*")}).observe(document.documentElement,{childList:true,subtree:true});<\/script><script data-cfasync="false" src="https://bauval.org/22/'+key+'"><\/script></body></html>';
   if(!semTerceiros&&__consentido)u.appendChild(f);
   var __preencheu=false;
   function __ouvir(ev){if(ev.source===f.contentWindow&&ev.data==='dp-ad-filled'){__preencheu=true;window.removeEventListener('message',__ouvir);}}
@@ -483,7 +486,6 @@
   var familiar=semTerceirosPath(); /* livros/Editora infantil: 970/nativo reservados */
   function encher(el,w,h,key){
    if(!el||el.querySelector('iframe')||el.querySelector('.dp-house-unit'))return;
-   if(el.getAttribute('data-dp-ad')==='160x300'&&(/piracidade/.test(location.pathname)||/piracidade\.com\.br$/.test(location.hostname))){el.innerHTML='';el.style.padding='0';el.style.overflow='hidden';var hu=houseAd(w,h);hu.classList.add('dp-house-only');var wrap=document.createElement('div');wrap.style.cssText='position:relative;width:'+w+'px;height:'+h+'px;margin:0 auto;overflow:hidden;border-radius:8px';wrap.appendChild(hu);el.appendChild(wrap);return;}
    el.innerHTML='';el.style.padding='0';el.style.overflow='hidden';
    var u=unidade(w,h,key,true);
    el.appendChild(u);
@@ -569,7 +571,7 @@
     nat.style.padding='0';nat.style.overflow='hidden';nat.style.justifyContent='flex-start';
     var s=document.createElement('script');s.async=true;
     s.setAttribute('fetchpriority','high');s.setAttribute('data-cfasync','false');
-    s.src='https://bauval.org/21/'+ZONANATIVE+'/invoke.js';
+    s.src='https://bauval.org/21/'+ZONANATIVE+'';
     if(__consentido)document.body.appendChild(s);
    }
   }else{
@@ -587,7 +589,7 @@
    nw.style.cssText='max-width:900px;margin:20px auto;padding:10px 16px;text-align:center;box-sizing:border-box';
    nw.innerHTML='<small style="display:block;opacity:.6">Publicidade</small><div id="container-'+ZONANATIVE+'"></div>';
    var ft=document.querySelector('.dp-rodape-grupo,footer');if(ft&&ft.parentNode)ft.parentNode.insertBefore(nw,ft);else document.body.appendChild(nw);
-   var sn=document.createElement('script');sn.async=true;sn.setAttribute('data-cfasync','false');sn.src='https://bauval.org/21/'+ZONANATIVE+'/invoke.js';if(__consentido)document.body.appendChild(sn);
+   var sn=document.createElement('script');sn.async=true;sn.setAttribute('data-cfasync','false');sn.src='https://bauval.org/21/'+ZONANATIVE+'';if(__consentido)document.body.appendChild(sn);
   }
   return true;
  }
@@ -669,7 +671,7 @@
    if(f&&f.parentNode)f.parentNode.insertBefore(wrap,f);
    else{var m=document.querySelector('main,article');if(m)m.appendChild(wrap);else document.body.appendChild(wrap);}}
    var s=document.createElement('script');s.async=true;s.setAttribute('fetchpriority','high');s.setAttribute('data-cfasync','false');
-   s.src='https://bauval.org/21/'+ZONANATIVE+'/invoke.js';if(__consentido)document.body.appendChild(s); /* terceiro so apos consentimento */
+   s.src='https://bauval.org/21/'+ZONANATIVE+'';if(__consentido)document.body.appendChild(s); /* terceiro so apos consentimento */
    /* Layout aprovado 26/12/2026: espaco reservado nao some se nao
       preencher — sumir deslocava o layout (CLS). */
   }
@@ -687,7 +689,18 @@
   anuncioNovelinhas();
   anuncioAppsJogos();dedupBanner();setTimeout(dedupBanner,6500);
  }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){run();fallbackNativo();});else{run();fallbackNativo();}
+ function bannerCookiesPira(){
+  if(!__ehPira||__c)return;
+  var bar=document.createElement('div');bar.setAttribute('role','dialog');bar.setAttribute('aria-label','Cookies');
+  bar.style.cssText='position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:14px;padding:14px 18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;box-shadow:0 12px 32px rgba(15,23,42,.2);font-family:system-ui,sans-serif';
+  bar.innerHTML='<span>Usamos cookies para melhorar sua experiência e exibir publicidade. Você aceita?</span>';
+  var ok=document.createElement('button');ok.textContent='Aceitar';ok.style.cssText='border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:700;background:#071f3d;color:#fff;border:0';
+  ok.addEventListener('click',function(){try{localStorage.setItem('dp-cookies','aceito')}catch(e){}location.reload()});
+  var no=document.createElement('button');no.textContent='Recusar';no.style.cssText='border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:700;background:#fff;color:#071f3d;border:1px solid #cbd5e1';
+  no.addEventListener('click',function(){try{localStorage.setItem('dp-cookies','recusado')}catch(e){}bar.remove()});
+  bar.appendChild(ok);bar.appendChild(no);document.body.appendChild(bar);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){run();fallbackNativo();bannerCookiesPira();});else{run();fallbackNativo();bannerCookiesPira();}
 })();
 
 /* PiraCidade — correcoes auditoria Salvaltion 29/12/2026 (global, so PiraCidade) */
