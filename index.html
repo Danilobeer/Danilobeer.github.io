@@ -1049,7 +1049,7 @@ document.querySelectorAll(".ep[data-video]").forEach(function(b){b.classList.tog
 function play(ep){select(ep);var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+vids[ep]+"?autoplay=1&rel=0&playsinline=1";f.title="A Herdeira da Padaria — Ep. "+ep;f.allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;box.appendChild(f);}
 document.getElementById("novPlay").addEventListener("click",function(){play(cur)});
 document.getElementById("novWatch").addEventListener("click",function(){play(cur)});
-document.querySelectorAll(".ep[data-video]").forEach(function(b){b.addEventListener("click",function(){select(b.dataset.ep)})});})();</script><!-- dp-home-player-novelinhas-2026-12-27 --><script src="/assets/js/dp-adsterra.js?v=52" defer></script>
+document.querySelectorAll(".ep[data-video]").forEach(function(b){b.addEventListener("click",function(){select(b.dataset.ep)})});})();</script><!-- dp-home-player-novelinhas-2026-12-27 --><script src="/assets/js/dp-adsterra.js?v=53" defer></script>
 <script>
 (function(){
 var T={
@@ -1175,6 +1175,28 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
  });
  function consentiu(){try{return localStorage.getItem('dp-cookies')==='aceito';}catch(e){return false;}}
  function visivelSlot(slot){var r=slot.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(slot).display!=='none';}
+
+ /* Fallback proprio (Danilo 02/01/2027: reservado vazio nao fica):
+    se a Adsterra nao preencher nas 2 tentativas (ou sem consentimento),
+    o slot mostra frente do grupo que nao esta nas laterais do topo,
+    sem repetir a vizinha. Fill tardio ainda cobre o fallback. */
+ var __fbFrentes=[
+  {n:'Look Beer',t:'Cerveja artesanal de Piracicaba',cta:'Conhecer',href:'/look-beer.html',g:'linear-gradient(160deg,#111,#3a2a00)'},
+  {n:'RBCTC',t:'Revista cientifica cervejeira',cta:'Ler',href:'/rbctc.html',g:'linear-gradient(160deg,#062a4a,#0e5a3a)'},
+  {n:'Nomeiae',t:'Concursos: material gratis e simulado',cta:'Estudar',href:'/nomeiae.html',g:'linear-gradient(160deg,#3b0764,#123a8f)'},
+  {n:'Comeca Certo',t:'Para pequenos comerciantes, sem comissao',cta:'Conhecer',href:'/projetos/comeca-certo.html',g:'linear-gradient(160deg,#7a4a00,#831843)'}];
+ function fallbackHouse(slot){
+  if(!slot||slot.classList.contains('dp-third-filled')||slot.querySelector('.dp-third-house'))return;
+  var idx=slotsTerceiro.indexOf(slot); if(idx<0)idx=0;
+  var ad=__fbFrentes[idx%__fbFrentes.length];
+  var res=slot.querySelector('.dp-third-reserved'); if(!res)return;
+  res.innerHTML='<a class="dp-third-house" href="'+ad.href+'" aria-label="Publicidade: '+ad.n+'" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;text-decoration:none;text-align:center;padding:14px 12px;box-sizing:border-box;background:'+ad.g+'">'
+   +'<span style="position:absolute;top:5px;left:8px;font-size:9px;letter-spacing:.08em;text-transform:uppercase;opacity:.65">Publicidade</span>'
+   +'<strong style="font-size:23px;line-height:1.1">'+ad.n+'</strong>'
+   +'<span style="font-size:13px;line-height:1.35;opacity:.94">'+ad.t+'</span>'
+   +'<span style="background:#FFD23F;color:#0A2A6B;font-weight:800;font-size:13px;padding:6px 14px;border-radius:999px">'+ad.cta+'</span></a>';
+  slot.setAttribute('aria-label','Publicidade — '+ad.n);
+ }
  function carregarSlot(slot,tentativa,done){
   var key='7d53e695a2ed8751b340b32943ba0e16'; /* zona 160x300_1 ativa (ID 33199188); antes chave 160x600 em slot 300 */
   var live=slot.querySelector('.dp-third-live');
@@ -1194,7 +1216,7 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
   fr.width=160;fr.height=300;fr.setAttribute('scrolling','no');
   fr.setAttribute('title','Publicidade');
   fr.style.cssText='border:0;width:160px;height:300px;display:block;background:transparent;opacity:0;transition:opacity .3s';
-  var host=tentativa===0?'https://bauval.org/22/'+key+'/invoke.js':'https://www.highperformanceformat.com/'+key+'/invoke.js';
+  var host=tentativa===0?'https://bauval.org/22/'+key':'https://www.highperformanceformat.com/'+key+'/invoke.js';
   fr.srcdoc='<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style></head><body>'
    +'<scr'+'ipt>atOptions={\'key\':\''+key+'\',\'format\':\'iframe\',\'height\':300,\'width\':160,\'params\':{}};</scr'+'ipt>'
    +'<scr'+'ipt data-cfasync="false" src="'+host+'"></scr'+'ipt>'
@@ -1216,6 +1238,7 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
   /* teto so para a fila avancar: nunca esconde slot/iframe; o observer
      segue vivo e fill tardio ainda cobre o reservado. */
   setTimeout(avancar,9000);
+  if(tentativa>=1)setTimeout(function(){if(!preenchido&&!slot.classList.contains('dp-third-filled'))fallbackHouse(slot);},10000);
  }
  var filaTerceiroIniciada=false;
  function iniciarTerceiros(){
@@ -1238,6 +1261,8 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
   })(0,0);
  }
  iniciarTerceiros();
+ setTimeout(function(){if(!consentiu())slotsTerceiro.forEach(fallbackHouse);},3500);
+ setTimeout(function(){slotsTerceiro.forEach(function(s){if(visivelSlot(s))fallbackHouse(s);});},18000);
  /* Danilo 01/01/2027: laterais extras de terceiros completando o espaco
     vazio ate o fim da pagina; carregam um a um ao aproximar da tela. */
  var filaLazy=[],carregandoLazy=false;
