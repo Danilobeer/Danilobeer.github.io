@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://bauval.org https://www.highperformanceformat.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' data: blob: https:; connect-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://bauval.org https://www.highperformanceformat.com; frame-src 'self' https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net https://bauval.org https://www.highperformanceformat.com https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Status &amp; Transparência — Ecossistema DPCorp</title>
@@ -307,7 +308,7 @@ a{color:#7dd7ff}
   <main class="wrap">
     <nav class="breadcrumb"><a href="/">Início</a> <span>›</span> <span style="color:var(--text-primary);">Status &amp; Transparência</span></nav>
 
-    <span class="tag">// Confiabilidade · Tempo Real</span>
+    <span class="tag">// Confiabilidade · retrato de 30/12/2026 + checagem da CDN ao vivo</span>
     <h1 data-i18n="status.h1">Status do Ecossistema DPCorp</h1>
     <p style="color:var(--text-secondary);max-width:680px;">
       Transparência pública da infraestrutura web, serviços de segurança e versões em produção dos 89 projetos públicos do Grupo DP (91 ativos no total, 47 games, 42 aplicativos e 9 marcas; apuração em 30/12/2026).
@@ -346,7 +347,7 @@ a{color:#7dd7ff}
 
     <span class="tag">// Matriz de Versões</span>
     <h2 style="font-size:1.45rem;font-weight:800;margin-bottom:8px;"><span class="dp-asset-count">91</span> Ativos em Produção</h2>
-    <p style="color:var(--text-secondary);margin-bottom:18px;">Resumo primeiro, detalhe sob demanda: fonte única de 30/12/2026 — <strong>91 ativos</strong>, <strong>89 públicos</strong> (47 games + 42 aplicativos), <strong>9 marcas</strong> e 2 hubs internos sem detalhe público. A matriz abaixo lista 91 ativos com versão detalhada; as categorias somam esses 83. Use busca e filtros ou navegue por páginas, sem rolar a lista inteira.</p>
+    <p style="color:var(--text-secondary);margin-bottom:18px;">Resumo primeiro, detalhe sob demanda: fonte única de 30/12/2026 — <strong>91 ativos</strong>, <strong>89 públicos</strong> (47 games + 42 aplicativos), <strong>9 marcas</strong> e 2 hubs internos sem detalhe público. A matriz abaixo lista <strong>83 ativos com versão detalhada</strong> (as categorias somam esses 83); os demais 8 dos 91 — 6 públicos sem detalhe nesta matriz e 2 hubs internos — não aparecem linha a linha aqui. Use busca e filtros ou navegue por páginas, sem rolar a lista inteira.</p>
     <div class="status-summary" aria-label="Resumo dos ativos">
       <div class="sum-card"><strong>91</strong><span>ativos no total</span></div>
       <div class="sum-card"><strong>89</strong><span>públicos (47 games + 42 apps)</span></div>
@@ -366,7 +367,7 @@ a{color:#7dd7ff}
       </select></div>
       <div><label for="statusStatus">Status</label><select id="statusStatus"><option value="">Todos</option><option value="operacional">● Operacional (83 listados)</option><option value="hub-interno">Hub interno (2, sem detalhe público)</option></select></div>
     </div>
-    <div class="status-meta"><span id="statusCount" role="status" aria-live="polite">Mostrando 12 de 91 ativos listados (89 públicos no total)</span><button type="button" class="status-clear" id="statusClear">Limpar busca e filtros</button></div>
+    <div class="status-meta"><span id="statusCount" role="status" aria-live="polite">Mostrando 12 de 83 ativos listados nesta matriz (91 ativos no total; 89 públicos)</span><button type="button" class="status-clear" id="statusClear">Limpar busca e filtros</button></div>
     <div class="table-wrap">
       <table id="statusTable">
         <thead>
@@ -567,5 +568,5 @@ a{color:#7dd7ff}
   <script src="/js/dpcorp-local-auth.js"></script>
   <script src="/data/card-art.js?v=6"></script>
 <script src="/assets/js/dp-moderno.js?v=1" defer></script>
-<script src="/assets/js/dp-padrao-2026.js?v=16" defer></script><script src="/assets/js/dp-adsterra.js?v=49" defer></script></body>
+<script src="/assets/js/dp-padrao-2026.js?v=16" defer></script><script src="/assets/js/dp-adsterra.js?v=49" defer></script><script src="/assets/js/dp-i18n-main.js?v=1" defer></script></body>
 </html>
