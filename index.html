@@ -1173,25 +1173,43 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
  function consentiu(){try{return localStorage.getItem('dp-cookies')==='aceito';}catch(e){return false;}}
  function visivelSlot(slot){var r=slot.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(slot).display!=='none';}
  function carregarSlot(slot,tentativa,done){
-  var key='fe65c1fe04c47c64a04555a1a43cfe8f';
+  var key='7d53e695a2ed8751b340b32943ba0e16'; /* zona 160x300_1 ativa (ID 33199188); antes chave 160x600 em slot 300 */
   var live=slot.querySelector('.dp-third-live');
   if(!live||slot.classList.contains('dp-third-filled')){done();return;}
   live.innerHTML='';
   var preenchido=false,avancou=false;
   function avancar(){if(!avancou){avancou=true;done();}}
   var obs=new MutationObserver(function(){
-   if(live.querySelector('img,iframe,video,canvas,a[href]')){
+   if(live.querySelector('img,video,canvas,a[href]')){ /* iframe do slot nao conta como fill */
     preenchido=true;slot.classList.add('dp-third-filled');obs.disconnect();avancar();
    }
   });
   obs.observe(live,{childList:true,subtree:true});
-  window.atOptions={'key':key,'format':'iframe','height':300,'width':160,'params':{}};
-  var sc=document.createElement('script');
-  sc.setAttribute('data-cfasync','false');
-  sc.src=tentativa===0?'https://bauval.org/22/'+key:'https://www.highperformanceformat.com/'+key+'/invoke.js';
-  sc.onload=function(){setTimeout(avancar,2500);};
-  sc.onerror=function(){obs.disconnect();avancar();};
-  live.appendChild(sc);
+  /* cada slot isolado em iframe/documento proprio: atOptions e global
+     e um slot nao pode sobrescrever o outro */
+  var fr=document.createElement('iframe');
+  fr.width=160;fr.height=300;fr.setAttribute('scrolling','no');
+  fr.setAttribute('title','Publicidade');
+  fr.style.cssText='border:0;width:160px;height:300px;display:block;background:transparent;opacity:0;transition:opacity .3s';
+  var host=tentativa===0?'https://bauval.org/22/'+key+'/invoke.js':'https://www.highperformanceformat.com/'+key+'/invoke.js';
+  fr.srcdoc='<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style></head><body>'
+   +'<scr'+'ipt>atOptions={\'key\':\''+key+'\',\'format\':\'iframe\',\'height\':300,\'width\':160,\'params\':{}};</scr'+'ipt>'
+   +'<scr'+'ipt data-cfasync="false" src="'+host+'"></scr'+'ipt>'
+   +'</body></html>';
+  fr.onload=function(){
+   try{
+    var d=fr.contentDocument;
+    if(d&&d.body){
+     var mo=new MutationObserver(function(){
+      if(d.querySelector('img,iframe,video,canvas,a[href]')){preenchido=true;slot.classList.add('dp-third-filled');fr.style.opacity='1';mo.disconnect();obs.disconnect();avancar();}
+     });
+     mo.observe(d.body,{childList:true,subtree:true});
+    }
+   }catch(e){}
+   setTimeout(avancar,2500);
+  };
+  fr.onerror=function(){obs.disconnect();avancar();};
+  live.appendChild(fr);
   /* teto so para a fila avancar: nunca esconde slot/iframe; o observer
      segue vivo e fill tardio ainda cobre o reservado. */
   setTimeout(avancar,9000);
